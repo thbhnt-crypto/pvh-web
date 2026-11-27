@@ -1,6 +1,7 @@
 package vn.edu.thptphanvanhon.backend.modules.library;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -140,13 +141,14 @@ public class DigitalLibraryController {
     }
 
     @GetMapping("/resources/{slug}/pdf")
-    public ResponseEntity<StreamingResponseBody> resourcePdf(
+    public void resourcePdf(
             @PathVariable String slug,
             @RequestParam(name = "download", required = false) String download,
             @RequestHeader(name = "Range", required = false) String range,
-            HttpServletRequest request) {
+            HttpServletRequest request,
+            HttpServletResponse response) {
         String pdfUrl = service.resolveResourcePdfUrl(slug);
-        return proxy.streamOpenStaxPdf(slug, pdfUrl, request.getMethod(), range, "1".equals(download));
+        proxy.streamOpenStaxPdf(slug, pdfUrl, request.getMethod(), range, "1".equals(download), response);
     }
 
     @GetMapping("/news")

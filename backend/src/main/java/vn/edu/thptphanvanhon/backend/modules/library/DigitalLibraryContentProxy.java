@@ -1,10 +1,10 @@
 package vn.edu.thptphanvanhon.backend.modules.library;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -311,14 +311,14 @@ public class DigitalLibraryContentProxy {
         return sliceBytes(fetched.data(), verifiedType, null, method, rangeHeader);
     }
 
-    public ResponseEntity<StreamingResponseBody> streamOpenStaxPdf(
-            String slug, String pdfUrl, String method, String rangeHeader, boolean download) {
+    public void streamOpenStaxPdf(
+            String slug, String pdfUrl, String method, String rangeHeader, boolean download, HttpServletResponse response) {
         URI current = validateExternalUrl(pdfUrl, UpstreamKind.OPENSTAX_PDF);
         if (rangeHeader != null && !rangeHeader.isBlank()) {
             if (rangeHeader.length() > 80 || !PDF_RANGE_PATTERN.matcher(rangeHeader.trim()).matches()) {
-                return ResponseEntity.status(416)
-                        .header(HttpHeaders.CONTENT_LENGTH, "0")
-                        .build();
+                response.setStatus(416);
+                response.setHeader(HttpHeaders.CONTENT_LENGTH, "0");
+                return;
             }
         }
 
@@ -347,11 +347,11 @@ public class DigitalLibraryContentProxy {
                 }
                 if (status == 416) {
                     upstream.body().close();
-                    ResponseEntity.BodyBuilder b416 = ResponseEntity.status(416)
-                            .header("X-Content-Type-Options", "nosniff")
-                            .header(HttpHeaders.CONTENT_LENGTH, "0");
-                    upstream.headers().firstValue("Content-Range").ifPresent(v -> b416.header(HttpHeaders.CONTENT_RANGE, v));
-                    return b416.build();
+                    response.setStatus(416);
+                    response.setHeader("X-Content-Type-Options", "nosniff");
+                    response.setHeader(HttpHeaders.CONTENT_LENGTH, "0");
+                    upstream.headers().firstValue("Content-Range").ifPresent(v -> response.setHeader(HttpHeaders.CONTENT_RANGE, v));
+                    return;
                 }
                 String ct = upstream.headers().firstValue("Content-Type").orElse("");
                 if ((status != 200 && status != 206) || !ct.toLowerCase(Locale.ROOT).contains("application/pdf")) {
@@ -359,28 +359,27 @@ public class DigitalLibraryContentProxy {
                     throw new DigitalLibraryException(502, "Nguồn tài liệu PDF OpenStax đang gián đoạn hoặc trả sai định dạng.");
                 }
 
-                ResponseEntity.BodyBuilder builder = ResponseEntity.status(status)
-                        .header("X-Content-Type-Options", "nosniff")
-                        .header(HttpHeaders.CACHE_CONTROL, "public, max-age=300");
+                response.setStatus(status);
+                response.setHeader("X-Content-Type-Options", "nosniff");
+                response.setHeader(HttpHeaders.CACHE_CONTROL, "public, max-age=300");
                 for (String h : List.of("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges")) {
-                    upstream.headers().firstValue(h).ifPresent(val -> builder.header(h, val));
+                    upstream.headers().firstValue(h).ifPresent(val -> response.setHeader(h, val));
                 }
                 if (upstream.headers().firstValue("Accept-Ranges").isEmpty()) {
-                    builder.header(HttpHeaders.ACCEPT_RANGES, "bytes");
+                    response.setHeader(HttpHeaders.ACCEPT_RANGES, "bytes");
                 }
                 if (download) {
-                    builder.header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + slug + ".pdf\"");
+                    response.setHeader(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + slug + ".pdf\"");
                 }
                 if ("HEAD".equalsIgnoreCase(method)) {
                     upstream.body().close();
-                    return builder.body(null);
+                    return;
                 }
-                StreamingResponseBody stream = out -> {
-                    try (InputStream in = upstream.body()) {
-                        in.transferTo(out);
-                    }
-                };
-                return builder.body(stream);
+                try (InputStream in = upstream.body()) {
+                    in.transferTo(response.getOutputStream());
+                    response.flushBuffer();
+                }
+                return;
             }
             throw new DigitalLibraryException(502, "Nguồn tài liệu PDF chuyển hướng quá nhiều lần.");
         } catch (DigitalLibraryException ex) {

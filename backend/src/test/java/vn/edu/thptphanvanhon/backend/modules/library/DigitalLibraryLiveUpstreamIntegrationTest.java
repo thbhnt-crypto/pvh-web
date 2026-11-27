@@ -63,11 +63,8 @@ class DigitalLibraryLiveUpstreamIntegrationTest extends AbstractIntegrationTest 
         assertThat(sgkPage.getResponse().getContentAsByteArray()).hasSize(32);
 
         // 3. Real OpenStax PDF streamed directly from assets.openstax.org with Range 206
-        MvcResult pdfStart = mvc.perform(get("/api/v1/library/resources/physics/pdf")
+        MvcResult pdfDone = mvc.perform(get("/api/v1/library/resources/physics/pdf")
                         .header("Range", "bytes=0-15"))
-                .andExpect(request().asyncStarted())
-                .andReturn();
-        MvcResult pdfDone = mvc.perform(asyncDispatch(pdfStart))
                 .andExpect(status().isPartialContent())
                 .andExpect(header().string("Content-Type", "application/pdf"))
                 .andReturn();

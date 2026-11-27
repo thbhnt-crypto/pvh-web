@@ -226,13 +226,10 @@ class DigitalLibraryIntegrationTest extends AbstractIntegrationTest {
                 .andReturn();
         assertThat(sgkPage.getResponse().getContentAsByteArray()).hasSize(8);
 
-        // 3) Stream 1 OpenStax PDF (StreamingResponseBody -> asyncDispatch) + sanitized SVG cover
-        MvcResult pdfAsync = mvc.perform(get("/api/v1/library/resources/physics/pdf")
+        // 3) Stream 1 OpenStax PDF directly to servlet OutputStream + sanitized SVG cover
+        MvcResult pdfDone = mvc.perform(get("/api/v1/library/resources/physics/pdf")
                         .header("Range", "bytes=0-9")
                         .param("download", "1"))
-                .andExpect(request().asyncStarted())
-                .andReturn();
-        MvcResult pdfDone = mvc.perform(asyncDispatch(pdfAsync))
                 .andExpect(status().isPartialContent())
                 .andExpect(header().string("Content-Type", "application/pdf"))
                 .andExpect(header().string("Content-Range", "bytes 0-9/" + SAMPLE_PDF.length))
