@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>Toán 12 - Nguyên hàm</text></name>
+    <questiontext format="html"><text>Họ nguyên hàm của hàm số f(x) = 2x + 1 là:</text></questiontext>
+    <generalfeedback format="html"><text>Áp dụng công thức nguyên hàm cơ bản: ∫(2x + 1)dx = x^2 + x + C.</text></generalfeedback>
+    <single>true</single>
+    <answer fraction="100"><text>x^2 + x + C</text></answer>
+    <answer fraction="0"><text>2x^2 + x + C</text></answer>
+    <answer fraction="0"><text>x^2 + C</text></answer>
+    <answer fraction="0"><text>2</text></answer>
+  </question>
+  <question type="shortanswer">
+    <name><text>Toán 12 - Tích phân</text></name>
+    <questiontext format="html"><text>Tính tích phân của f(x) = 2x từ 0 đến 3.</text></questiontext>
+    <generalfeedback format="html"><text>∫(0→3) 2x dx = [x^2] từ 0 đến 3 = 9.</text></generalfeedback>
+    <answer fraction="100"><text>9</text></answer>
+    <answer fraction="100"><text>9.0</text></answer>
+  </question>
+  <question type="truefalse">
+    <name><text>Toán 12 - Số phức / Mệnh đề</text></name>
+    <questiontext format="html"><text>Hàm số y = x^2 đồng biến trên khoảng (0; +∞).</text></questiontext>
+    <answer fraction="100"><text>true</text></answer>
+    <answer fraction="0"><text>false</text></answer>
+  </question>
+</quiz>
