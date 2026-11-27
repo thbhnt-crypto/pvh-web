@@ -69,3 +69,13 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 
 ## Lỗi phát hiện và đã sửa
 - **2026-11-28 04:05, cầu thư viện chặn POST qua 5173** (`d3b2e89`): từ lúc tích hợp, chat, đăng ký/đăng nhập, mượn sách và lưu vị trí đọc của `/thu-vien-so/` bị 403 khi mở qua 127.0.0.1:5173; các API GET vẫn chạy bình thường. Kiểm tra parity trước đó chỉ phủ GET nên không bắt được. Đã sửa và thử lại. **Đợt nghiệm thu phải thử cả thao tác POST** (chat, đăng ký, đăng nhập, mượn, lưu vị trí) qua 5173, không chỉ GET.
+
+## Số liệu thư viện số hiện có (đếm qua 5173 lúc 2026-11-28 04:15) — chuyển sang Java (V33) phải khớp
+| Nguồn | API | Số mục |
+|---|---|---|
+| Sách mở GDL (EPUB, có cuốn kèm âm thanh) | `/library/catalog` | **190** |
+| SGK, bộ thống nhất | `/textbooks/catalog?grade=10/11/12` | 47 + 46 + 46 = **139** |
+| SGK, các bộ khác | `…&collection=khac` | 26 + 27 + 27 = **80** |
+| Học liệu OpenStax (PDF) | `/resources/catalog` | **8** |
+| **Tổng** | | **417 đầu sách/tài liệu** (chưa tính tin tức thư viện) |
+Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy theo trang từ taphuan.nxbgd.vn khi đọc.
