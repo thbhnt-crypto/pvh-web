@@ -1,0 +1,45 @@
+/*
+ * Bản chép từ phan-van-hon-local/thu-vien-so/public/open-library.css
+ * (CSS do người dùng tự viết cho sách mở, ghi công và trình đọc).
+ */
+.tv-library .open-credits {
+  border-top: 1px solid #e1e5e7;
+  padding-top: 1rem;
+  margin-top: 1.25rem;
+  font-size: 13px;
+  color: #5d7084;
+}
+
+.tv-library .open-credits p {
+  margin: 0 0 0.45rem;
+}
+
+.tv-library .open-credits a {
+  color: #0959a7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tv-library .open-feedback {
+  font-size: 14px;
+  color: #16558a;
+  margin: 10px 0 0;
+  min-height: 20px;
+}
+
+.tv-library .open-result-count {
+  font-size: 13px;
+  color: #5f7287;
+  margin: 0 0 12px;
+}
+
+.tv-library .public-news-note {
+  font-size: 0.84rem;
+  color: #646d77;
+  margin-top: 0.5rem;
+}
+
+.tv-library .public-news-note a {
+  color: inherit;
+  text-decoration: underline;
+}
