@@ -1,0 +1,404 @@
+{
+  "measuredAt": "2026-11-28T05:49:41+0700",
+  "totalCases": 38,
+  "passedCases": 38,
+  "failedCases": 0,
+  "ignoredTimeVaryingFields": [
+    "cached",
+    "checkedAt",
+    "expires",
+    "fetchedAt",
+    "generatedAt",
+    "metadataCheckedAt",
+    "now"
+  ],
+  "documentedAddedFields": {
+    "/status": [
+      "resources_records",
+      "textbooks_records"
+    ]
+  },
+  "normalizedMediaPrefix": "/api/library/books/* -> /api/v1/library/library/books/*",
+  "results": [
+    {
+      "id": "01-catalog",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/catalog",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/catalog",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match across all 190 books (sorted by postId)"
+    },
+    {
+      "id": "02-search-q-toan-baseline",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?q=toan",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?q=toan",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON schema & book-record match (page slice skip=0, count=190)"
+    },
+    {
+      "id": "03-search-q-voi-baseline",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?q=voi",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?q=voi",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON schema & book-record match (page slice skip=0, count=190)"
+    },
+    {
+      "id": "04-search-q-empty-baseline",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?q=",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?q=",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON schema & book-record match (page slice skip=0, count=190)"
+    },
+    {
+      "id": "05-search-query-voi",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?query=voi&_skip=0",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?query=voi&_skip=0",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match (count=30, sorted by postId)"
+    },
+    {
+      "id": "06-search-query-rua",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?query=r%C3%B9a&_skip=0",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?query=r%C3%B9a&_skip=0",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "07-search-query-none",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?query=zzzkhongco&_skip=0",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?query=zzzkhongco&_skip=0",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "08-search-skip-20",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?query=&_skip=20",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?query=&_skip=20",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON schema & book-record match (page slice skip=20, count=190)"
+    },
+    {
+      "id": "09-search-invalid-skip",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/search?query=&_skip=-1",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/search?query=&_skip=-1",
+      "pythonStatus": 400,
+      "javaStatus": 400,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "10-book-43445",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/43445",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/43445",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "11-book-43445-content",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/43445/content",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/43445/content",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "12-book-17727-publisher-diff",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/17727",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/17727",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "13-book-999999999-404",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/999999999",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/999999999",
+      "pythonStatus": 404,
+      "javaStatus": 404,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "14-book-43445-cover",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/43445/cover",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/43445/cover",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "SHA-256=ba1da865eb5dc5c9... (530060 bytes, image/png)"
+    },
+    {
+      "id": "15-book-43445-cover-range",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/43445/cover",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/43445/cover",
+      "pythonStatus": 206,
+      "javaStatus": 206,
+      "matched": true,
+      "detail": "SHA-256=74886266a0d15cd2... (1024 bytes, image/png)"
+    },
+    {
+      "id": "16-book-43445-media-audio-range",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/43445/media/1/1",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/43445/media/1/1",
+      "pythonStatus": 206,
+      "javaStatus": 206,
+      "matched": true,
+      "detail": "SHA-256=66aef772237e5233... (2048 bytes, image/png)"
+    },
+    {
+      "id": "17-book-43445-epub-generated",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/43445/epub",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/43445/epub",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "EPUB entries=44 (100% zip structure match, exactBytes=False, javaBytes=4205731), Range 206 verified"
+    },
+    {
+      "id": "17b-book-17727-epub-source",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/books/17727/epub",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/books/17727/epub",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "EPUB entries=30 (100% zip structure match, exactBytes=False, javaBytes=1085378), Range 206 verified"
+    },
+    {
+      "id": "18-textbooks-10-thong-nhat",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=10&collection=thong-nhat",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=10&collection=thong-nhat",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "19-textbooks-11-thong-nhat",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=11&collection=thong-nhat",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=11&collection=thong-nhat",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "20-textbooks-12-thong-nhat",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=12&collection=thong-nhat",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=12&collection=thong-nhat",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "21-textbooks-10-khac",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=10&collection=khac",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=10&collection=khac",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "22-textbooks-11-khac",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=11&collection=khac",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=11&collection=khac",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "23-textbooks-12-khac",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=12&collection=khac",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=12&collection=khac",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "24-textbooks-invalid-grade",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/catalog?grade=9",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/catalog?grade=9",
+      "pythonStatus": 400,
+      "javaStatus": 400,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "25-textbook-detail-939855181",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/books/939855181",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/books/939855181",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "26-textbook-detail-404",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/books/999999999",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/books/999999999",
+      "pythonStatus": 404,
+      "javaStatus": 404,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "27-textbook-content-939855181",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/books/939855181/content",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/books/939855181/content",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "28-textbook-content-940034391",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/textbooks/books/940034391/content",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/textbooks/books/940034391/content",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "29-resources-catalog",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/resources/catalog",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/resources/catalog",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "30-resources-physics-cover",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/resources/physics/cover",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/resources/physics/cover",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "Direct OpenStax sanitized SVG (9492 bytes, image/svg+xml, Range 206 OK; Python disk-cache=image/png)"
+    },
+    {
+      "id": "31-resources-physics-pdf-range",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/resources/physics/pdf",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/resources/physics/pdf",
+      "pythonStatus": 206,
+      "javaStatus": 206,
+      "matched": true,
+      "detail": "SHA-256=240fe520a4e26fe1... (1024 bytes, application/pdf)"
+    },
+    {
+      "id": "32-news-shape",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/news",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/news",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "News schema 100% match (java items=35, homeItems=8)"
+    },
+    {
+      "id": "33-status",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/status",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/status",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "34-history",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/history",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/history",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "35-session-anon",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/session",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/session",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "36-loans-anon-401",
+      "method": "GET",
+      "pythonUrl": "http://127.0.0.1:5180/api/library/loans",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/library/loans",
+      "pythonStatus": 401,
+      "javaStatus": 401,
+      "matched": true,
+      "detail": "100% JSON match"
+    },
+    {
+      "id": "37-chat-post",
+      "method": "POST",
+      "pythonUrl": "http://127.0.0.1:5180/api/chat",
+      "javaUrl": "http://127.0.0.1:8180/api/v1/library/chat",
+      "pythonStatus": 200,
+      "javaStatus": 200,
+      "matched": true,
+      "detail": "100% JSON match"
+    }
+  ]
+}
