@@ -289,12 +289,27 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       await gvcnCtx.close();
     }
 
-    // 2b. Đảm bảo Học bạ năm 2025–2026 của DS-HS-0337 (id=1842) đang ở trạng thái SIGNED trước khi sửa điểm sau khóa
+    // 2b. Tra cứu động studentId của DS-HS-0337 và đảm bảo Học bạ năm 2025–2026 đang SIGNED trước khi sửa điểm sau khóa
+    let hs0337Id = 1842;
     const preSignCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const preSignPage = await preSignCtx.newPage();
     try {
       await loginViaUi(preSignPage, 'principal', 'Principal@123');
-      await preSignPage.goto('/portal/hoc-ba/1842');
+      const foundId = await preSignPage.evaluate(async () => {
+        const r = await fetch('/api/v1/profiles/students?q=DS-HS-0337&size=10', {
+          credentials: 'same-origin',
+        });
+        const j = await r.json().catch(() => null);
+        const items = j?.data?.items ?? j?.data ?? [];
+        const match = Array.isArray(items)
+          ? items.find((s: { studentCode?: string }) => s.studentCode === 'DS-HS-0337') ?? items[0]
+          : null;
+        return match?.id ?? null;
+      });
+      if (foundId) {
+        hs0337Id = Number(foundId);
+      }
+      await preSignPage.goto(`/portal/hoc-ba/${hs0337Id}`);
       await preSignPage.getByRole('tab', { name: /Lớp 11A1/i }).click();
       const signBtn = preSignPage
         .getByRole('button', { name: /Hiệu trưởng ký (duyệt|lại) Học bạ/i })
@@ -353,12 +368,12 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       await gvuApproveCtx.close();
     }
 
-    // 2c. Hiệu trưởng mở Học bạ 3 năm của DS-HS-0337 (id=1842): thấy NEEDS_RESIGN ("Cần ký lại"), ký lại -> SIGNED, xem bản in A4, và kiểm 404 trung thực
+    // 2c. Hiệu trưởng mở Học bạ 3 năm của DS-HS-0337: thấy NEEDS_RESIGN ("Cần ký lại"), ký lại -> SIGNED, xem bản in A4, và kiểm 404 trung thực
     const htCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const htPage = await htCtx.newPage();
     try {
       await loginViaUi(htPage, 'principal', 'Principal@123');
-      await htPage.goto('/portal/hoc-ba/1842');
+      await htPage.goto(`/portal/hoc-ba/${hs0337Id}`);
 
       await expect(htPage.getByText('HỌC BẠ TRUNG HỌC PHỔ THÔNG', { exact: true })).toBeVisible();
       await expect(htPage.getByText(/Lớp 10A1/i).first()).toBeVisible();

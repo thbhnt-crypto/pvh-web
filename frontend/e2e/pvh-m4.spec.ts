@@ -261,7 +261,6 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
     let readerUsername = 'demo_school_student_0337';
     let readerPass = 'Demo@2026';
     let readerCardNo = '';
-    let readerCardId = 0;
     let availableBarcode = '';
 
     // Chuẩn bị qua Thủ thư: kiểm tra thẻ của HS 0337 & lấy 1 bản sách AVAILABLE để giao tại quầy
@@ -269,23 +268,26 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
     const prepPage = await prepCtx.newPage();
     try {
       await loginViaUi(prepPage, 'thu_thu', 'Staff@123');
-      const cardsRes = await fetchJsonWithSession(prepPage, '/api/v1/library/cards?q=0337&size=5');
-      const cards = cardsRes.body?.data ?? cardsRes.body?.items ?? [];
-      if (cards.length > 0) {
-        readerCardNo = cards[0].cardNo;
-        readerCardId = cards[0].id;
-        if (cards[0].status === 'LOCKED') {
-          await prepPage.evaluate(async (cid) => {
-            const xsrf = document.cookie
-              .split('; ')
-              .find((c) => c.startsWith('XSRF-TOKEN='))
-              ?.split('=')[1];
-            await fetch(`/api/v1/library/cards/${cid}/unlock`, {
-              method: 'POST',
-              headers: xsrf ? { 'X-XSRF-TOKEN': decodeURIComponent(xsrf) } : {},
-              credentials: 'same-origin',
-            });
-          }, readerCardId);
+      const cardsRes = await fetchJsonWithSession(prepPage, '/api/v1/library/cards?q=0337&size=10');
+      const cards: Array<{ id: number; cardNo: string; status: string }> =
+        cardsRes.body?.data?.items ?? cardsRes.body?.data ?? cardsRes.body?.items ?? [];
+      const currentCard = cards.find((c) => c.status !== 'REPLACED') ?? cards[0];
+      if (currentCard) {
+        readerCardNo = currentCard.cardNo;
+        if (currentCard.status === 'LOCKED') {
+          await prepPage.goto('/portal/thu-vien?tab=cards');
+          const searchCardInput = prepPage.getByLabel('Tra cứu thẻ thư viện theo mã, họ tên hoặc lớp');
+          await searchCardInput.fill(readerCardNo);
+          await searchCardInput.press('Enter');
+          const unlockBtn = prepPage
+            .locator('tr', { hasText: readerCardNo })
+            .first()
+            .getByRole('button', { name: 'Mở khóa' });
+          await expect(unlockBtn).toBeVisible();
+          await unlockBtn.click();
+          await expect(prepPage.locator('tr', { hasText: readerCardNo }).first()).toContainText(
+            /Đang hoạt động/i
+          );
         }
       } else {
         readerUsername = 'student';
@@ -330,8 +332,17 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
       await expect(physSection.getByText(/Số bản còn:/i).first()).toBeVisible();
       await evidence(hsPage, 'TV-01', 1, 'R-HS', 'tra-cuu-sach-giay-so-ban-con');
 
-      const borrowBtn = physSection.getByRole('button', { name: 'Đăng ký mượn' }).first();
-      await borrowBtn.click();
+      const borrowBtns = physSection.getByRole('button', { name: 'Đăng ký mượn' });
+      const btnCount = await borrowBtns.count();
+      for (let idx = 0; idx < Math.min(btnCount, 5); idx++) {
+        await borrowBtns.nth(idx).click();
+        await hsPage.waitForTimeout(500);
+        await expect(physSection.getByRole('alert')).toBeVisible();
+        const alertText = (await physSection.getByRole('alert').textContent()) ?? '';
+        if (/Đã gửi đăng ký mượn/i.test(alertText)) {
+          break;
+        }
+      }
       await expect(physSection.getByRole('alert')).toContainText(/Đã gửi đăng ký mượn/i);
 
       // Mở trang "Thẻ & sách của tôi" (/thu-vien-moi/app) kiểm tra thẻ + yêu cầu chờ
@@ -414,6 +425,9 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
 
       // Mở khóa lại thẻ để không làm bẩn dữ liệu dùng chung (KH4 §2)
       await libPage.getByRole('tab', { name: /Quản lý Thẻ & Lịch sử/i }).click();
+      const searchCardUnlock = libPage.getByLabel('Tra cứu thẻ thư viện theo mã, họ tên hoặc lớp');
+      await searchCardUnlock.fill(readerCardNo);
+      await searchCardUnlock.press('Enter');
       await libPage.locator('tr', { hasText: readerCardNo }).first().getByRole('button', { name: 'Mở khóa' }).click();
       await expect(libPage.locator('tr', { hasText: readerCardNo }).first()).toContainText(/Đang hoạt động/i);
 
@@ -444,6 +458,10 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
 
       const readNext = page.locator('#read-next');
       await expect(readNext).toBeEnabled({ timeout: 30000 });
+      if ((await page.locator('#read-page').inputValue()) !== '0') {
+        await page.locator('#read-page').selectOption('0');
+        await expect(page.locator('#read-page')).toHaveValue('0');
+      }
       await readNext.click();
       await expect(page.locator('#read-page')).toHaveValue('1');
       await expect(page.locator('#read-count')).toContainText(/2\s*\//);
