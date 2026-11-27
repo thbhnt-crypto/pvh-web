@@ -35,7 +35,7 @@ class PortalNewsSync {
             try {
                 loaded = loader.load(key);
             } catch (IOException | IllegalArgumentException failed) {
-                loaded = new LoadedFeeds(Map.of(), "Không lấy được dữ liệu nguồn");
+                loaded = new LoadedFeeds(Map.of(), NewsSyncFailure.label(failed));
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 status.setRollbackOnly();

@@ -40,7 +40,7 @@ public class UserService {
     private final GrantScopeValidator scopeValidator;
 
     private static final Set<String> VALID_SCOPE_TYPES = Set.of(
-            "GLOBAL", "DEPARTMENT", "CLASS", "SUBJECT", "STUDENT"
+            "GLOBAL", "DEPARTMENT", "CLASS", "SUBJECT", "STUDENT", "GRADE", "SELF", "DOMAIN"
     );
 
     @Transactional(readOnly = true)
@@ -373,7 +373,7 @@ public class UserService {
         if ("GLOBAL".equals(scopeType) != "*".equals(scopeId)) {
             throw new AppException(HttpStatus.BAD_REQUEST, "INVALID_SCOPE_ID", "Phạm vi GLOBAL phải có mã *; phạm vi cụ thể phải có mã đích.");
         }
-        scopeValidator.validate(roleId,scopeType,scopeId);
+        scopeValidator.validate(roleId, scopeType, scopeId);
         if (user.getGrants().stream().anyMatch(g -> g.getRole().getId().equals(roleId)
                 && g.getScopeType().equals(scopeType) && g.getScopeId().equals(scopeId))) {
             throw new AppException(HttpStatus.CONFLICT, "DUPLICATE_GRANT", "Quyền này đã được cấp.");

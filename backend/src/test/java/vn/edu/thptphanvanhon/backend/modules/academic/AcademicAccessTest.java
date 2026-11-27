@@ -67,4 +67,18 @@ class AcademicAccessTest {
         assertFalse(access.teaches(p("gv_bomon","DEPARTMENT","TO_VAN"),10L,"TOAN",1L));
         assertFalse(access.teaches(p("gv_bomon","DEPARTMENT","TO_TOAN"),11L,"TOAN",1L));
     }
+    @Test void principalAliasesRequireGlobalGrantAndErrorsDescribeTheOperation() {
+        assertTrue(access.schoolReader(p("hieu_truong","GLOBAL","*")));
+        assertTrue(access.schoolReader(p("pho_hieu_truong","GLOBAL","*")));
+        assertFalse(access.schoolReader(p("pho_hieu_truong","DOMAIN","CHUYEN_MON")));
+        assertTrue(access.role(p("hieu_truong","GLOBAL","*"),"principal"));
+
+        var student = assertThrows(AppException.class,
+                () -> access.readStudent(p("student","SELF","self"),99L,1L));
+        assertTrue(student.getMessage().contains("học sinh này"));
+        assertFalse(student.getMessage().contains("quản trị kỹ thuật"));
+
+        var admin = assertThrows(AppException.class, () -> access.readStudent(p("admin","GLOBAL","*"),99L,1L));
+        assertTrue(admin.getMessage().contains("quản trị kỹ thuật"));
+    }
 }
