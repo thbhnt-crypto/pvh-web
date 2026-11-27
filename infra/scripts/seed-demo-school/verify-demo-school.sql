@@ -1,4 +1,4 @@
--- Only reads synthetic rows in the reserved demo-school namespace.
+-- Only reads synthetic rows in the reserved demo-school namespace + V33 library catalogue.
 WITH
 people AS (
     SELECT * FROM users WHERE starts_with(username,'demo_school_') AND code='DS-'||username
@@ -58,24 +58,60 @@ expected_class_subjects AS (
     JOIN subjects s ON s.is_compulsory OR s.id = 'CHUYEN_DE'
         OR EXISTS (SELECT 1 FROM subject_combination_items sci WHERE sci.combination_id = c.combination_id AND sci.subject_id = s.id)
 ),
-tx_checks AS (
-    SELECT c.id AS class_id, t.id AS term_id, ta.subject_id,
-           CASE WHEN s.evaluation_mode = 'COMMENT' OR s.periods_per_year <= 35 THEN 2
-                WHEN s.periods_per_year <= 70 THEN 3 ELSE 4 END AS expected_tx,
-           count(a.id) FILTER (WHERE a.assessment_type = 'TX') AS actual_tx,
-           count(a.id) FILTER (WHERE a.assessment_type = 'MIDTERM') AS actual_gk,
-           count(a.id) FILTER (WHERE a.assessment_type = 'FINAL') AS actual_ck
+cd_terms_cfg AS (
+    SELECT COALESCE(
+        (SELECT array_agg((el)::int)
+         FROM grading_rules gr, jsonb_array_elements_text(gr.value_json) AS el
+         WHERE lower(gr.rule_key) = 'chuyen_de_tx_terms'
+         LIMIT 1),
+        ARRAY[1, 2]
+    ) AS term_arr
+),
+class_cd_subjects AS (
+    SELECT c.id AS class_id, sub.subject_id
+    FROM school_classes c
+    CROSS JOIN LATERAL (
+        SELECT sci.subject_id
+        FROM subject_combination_items sci
+        JOIN subjects s ON s.id = sci.subject_id
+        WHERE sci.combination_id = c.combination_id AND s.evaluation_mode = 'SCORE'
+        ORDER BY sci.subject_id ASC
+        LIMIT 3
+    ) sub
+),
+active_gradebook_slots AS (
+    SELECT ta.class_id, ta.term_id, ta.subject_id, c.year, t.term_number
     FROM teaching ta
     JOIN school_classes c ON c.id = ta.class_id
     JOIN terms t ON t.id = ta.term_id
-    JOIN subjects s ON s.id = ta.subject_id
-    LEFT JOIN assessments a ON a.class_id = c.id AND a.term_id = t.id AND a.subject_id = ta.subject_id
-    GROUP BY c.id, t.id, ta.subject_id, s.evaluation_mode, s.periods_per_year
+    WHERE ta.subject_id <> 'CHUYEN_DE'
+      AND t.start_date <= DATE '2026-11-28'
+),
+tx_checks AS (
+    SELECT ag.class_id, ag.term_id, ag.subject_id, ag.year, ag.term_number, s.evaluation_mode,
+           (CASE WHEN s.evaluation_mode = 'COMMENT' OR s.periods_per_year <= 35 THEN 2
+                 WHEN s.periods_per_year <= 70 THEN 3 ELSE 4 END)
+           + (CASE WHEN s.evaluation_mode = 'SCORE'
+                    AND EXISTS (SELECT 1 FROM class_cd_subjects cd WHERE cd.class_id = ag.class_id AND cd.subject_id = ag.subject_id)
+                    AND EXISTS (SELECT 1 FROM cd_terms_cfg WHERE ag.term_number = ANY(term_arr))
+                   THEN 1 ELSE 0 END) AS expected_tx,
+           count(a.id) FILTER (WHERE a.assessment_type = 'TX') AS actual_tx,
+           count(a.id) FILTER (WHERE a.assessment_type = 'TX' AND a.title = 'CĐ') AS actual_cd,
+           count(a.id) FILTER (WHERE a.assessment_type = 'MIDTERM') AS actual_gk,
+           count(a.id) FILTER (WHERE a.assessment_type = 'FINAL') AS actual_ck
+    FROM active_gradebook_slots ag
+    JOIN subjects s ON s.id = ag.subject_id
+    LEFT JOIN assessments a ON a.class_id = ag.class_id AND a.term_id = ag.term_id AND a.subject_id = ag.subject_id
+    GROUP BY ag.class_id, ag.term_id, ag.subject_id, ag.year, ag.term_number, s.evaluation_mode, s.periods_per_year
 ),
 effective_cell AS (
-    SELECT a.term_id, a.class_id, a.subject_id, s.evaluation_mode,
-           CASE WHEN s.evaluation_mode = 'COMMENT' OR s.periods_per_year <= 35 THEN 2
-                WHEN s.periods_per_year <= 70 THEN 3 ELSE 4 END AS tx_count,
+    SELECT a.term_id, a.class_id, c.year, t.term_number, a.subject_id, s.evaluation_mode,
+           (CASE WHEN s.evaluation_mode = 'COMMENT' OR s.periods_per_year <= 35 THEN 2
+                 WHEN s.periods_per_year <= 70 THEN 3 ELSE 4 END)
+           + (CASE WHEN s.evaluation_mode = 'SCORE'
+                    AND EXISTS (SELECT 1 FROM class_cd_subjects cd WHERE cd.class_id = c.id AND cd.subject_id = s.id)
+                    AND EXISTS (SELECT 1 FROM cd_terms_cfg WHERE t.term_number = ANY(term_arr))
+                   THEN 1 ELSE 0 END) AS tx_count,
            a.assessment_type, a.ordinal, sc1.student_id,
            CASE
                WHEN sc2.id IS NOT NULL AND sc2.absence_type = 'NONE' AND (sc2.value IS NOT NULL OR sc2.comment_value IS NOT NULL)
@@ -99,7 +135,8 @@ effective_cell AS (
                ELSE (sc1.value IS NOT NULL OR sc1.comment_value IS NOT NULL)
            END AS cell_complete
     FROM assessments a
-    JOIN school_classes c ON c.id = a.class_id
+    JOIN school_classes c ON c.id = a.class_id AND c.year < 2026
+    JOIN terms t ON t.id = a.term_id
     JOIN subjects s ON s.id = a.subject_id
     JOIN scores sc1 ON sc1.assessment_id = a.id AND sc1.attempt = 1
     LEFT JOIN scores sc2 ON sc2.assessment_id = a.id AND sc2.student_id = sc1.student_id AND sc2.attempt = 2
@@ -132,6 +169,7 @@ recomputed_subj_year AS (
     JOIN subject_term_results r2 ON r2.student_id = e.student_id AND r2.term_id = t2.id
     LEFT JOIN subject_term_results r1 ON r1.student_id = e.student_id AND r1.term_id = t1.id AND r1.subject_id = r2.subject_id
     JOIN subjects s ON s.id = r2.subject_id
+    WHERE e.year < 2026
 ),
 demo_tkb_versions AS (
     SELECT tv.*, t.term_number
@@ -139,6 +177,19 @@ demo_tkb_versions AS (
     JOIN terms t ON t.id = tv.term_id
     JOIN academic_years ay ON ay.id = t.academic_year_id
     WHERE tv.name LIKE 'DS-TKB-%' AND tv.status = 'PUBLISHED' AND ay.is_current
+),
+demo_cards AS (
+    SELECT lc.*, p.username, old_c.card_no AS replaced_card_no
+    FROM library_cards lc
+    JOIN people p ON p.id = lc.user_id
+    LEFT JOIN library_cards old_c ON old_c.id = lc.replaced_card_id
+    WHERE lc.card_no LIKE 'DS-TV-%'
+),
+demo_loans AS (
+    SELECT l.*, dc.card_no, bc.barcode, bc.status AS copy_status
+    FROM loans l
+    JOIN demo_cards dc ON dc.id = l.card_id
+    JOIN book_copies bc ON bc.id = l.copy_id
 ),
 canonical AS (
     SELECT 'users' AS name, jsonb_build_array(username,email,full_name,phone,code)::text AS value FROM people
@@ -181,7 +232,7 @@ canonical AS (
         JOIN academic_years ay ON ay.id=ch.academic_year_id JOIN subject_combinations sc ON sc.id=ch.combination_id
     UNION ALL SELECT 'gradebooks', jsonb_build_array(c.year,c.name,t.term_number,g.subject_id,g.status)::text
         FROM gradebooks g JOIN school_classes c ON c.id=g.class_id JOIN terms t ON t.id=g.term_id
-    UNION ALL SELECT 'assessments', jsonb_build_array(c.year,c.name,t.term_number,a.subject_id,a.assessment_type,a.ordinal,a.is_published)::text
+    UNION ALL SELECT 'assessments', jsonb_build_array(c.year,c.name,t.term_number,a.subject_id,a.assessment_type,a.ordinal,a.title,a.is_published)::text
         FROM assessments a JOIN school_classes c ON c.id=a.class_id JOIN terms t ON t.id=a.term_id
     UNION ALL SELECT 'scores', jsonb_build_array(c.year,c.name,t.term_number,a.subject_id,a.assessment_type,a.ordinal,st.username,sc.attempt,sc.value,sc.absence_type,sc.comment_value)::text
         FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id
@@ -202,6 +253,36 @@ canonical AS (
     UNION ALL SELECT 'timetable_entries', jsonb_build_array(tv.term_number,c.name,te.day_of_week,te.session,te.period_no,te.subject_id,p.username,rm.code,te.kind)::text
         FROM timetable_entries te JOIN demo_tkb_versions tv ON tv.id=te.version_id
         JOIN school_classes c ON c.id=te.class_id LEFT JOIN people p ON p.id=te.teacher_id LEFT JOIN rooms rm ON rm.id=te.room_id
+    UNION ALL SELECT 'dept_plans', jsonb_build_array(dp.department_id,extract(year FROM ay.start_date)::int,dp.plan_type,dp.period,dp.period_value,dp.title,dp.status,au.username,dp.progress_percent,dp.version)::text
+        FROM dept_plans dp JOIN academic_years ay ON ay.id=dp.academic_year_id JOIN people au ON au.id=dp.author_id
+    UNION ALL SELECT 'dept_meetings', jsonb_build_array(dm.department_id,dm.title,dm.scheduled_at,dm.location,dm.status,cr.username)::text
+        FROM dept_meetings dm JOIN people cr ON cr.id=dm.created_by
+    UNION ALL SELECT 'dept_meeting_attendees', jsonb_build_array(dm.department_id,dm.title,p.username,dma.attendance,dma.note)::text
+        FROM dept_meeting_attendees dma JOIN dept_meetings dm ON dm.id=dma.meeting_id JOIN people p ON p.id=dma.user_id
+    UNION ALL SELECT 'student_rewards', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,sr.level,sr.title,sr.decision_no,sr.decided_at,sr.status)::text
+        FROM student_rewards sr JOIN school_students st ON st.id=sr.student_id JOIN academic_years ay ON ay.id=sr.academic_year_id
+    UNION ALL SELECT 'student_disciplines', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,sd.form,sd.decision_no,sd.decided_at,sd.status,sd.revoked_at)::text
+        FROM student_disciplines sd JOIN school_students st ON st.id=sd.student_id JOIN academic_years ay ON ay.id=sd.academic_year_id
+    UNION ALL SELECT 'lib_books', jsonb_build_array(source,external_id,post_id,h5p_id,book_code,ordinal,title,license_slug,page_count)::text
+        FROM lib_books WHERE deleted_at IS NULL
+    UNION ALL SELECT 'lib_textbooks', jsonb_build_array(id,grade,subject_id,series,ordinal,title,publisher)::text
+        FROM lib_textbooks
+    UNION ALL SELECT 'lib_resources', jsonb_build_array(slug,ordinal,title,provider,license,pdf_url)::text
+        FROM lib_resources
+    UNION ALL SELECT 'book_titles', jsonb_build_array(external_id,isbn,title,authors,publisher,publish_year,category,subject_id,grade,shelf_location)::text
+        FROM book_titles WHERE external_id LIKE 'DS-BT-%'
+    UNION ALL SELECT 'book_copies', jsonb_build_array(bc.barcode,bt.external_id,bc.acquired_at,bc.source,bc.condition,bc.status)::text
+        FROM book_copies bc JOIN book_titles bt ON bt.id=bc.title_id WHERE bc.barcode LIKE 'DS-BC-%'
+    UNION ALL SELECT 'library_cards', jsonb_build_array(card_no,username,card_type,status,issued_at,expires_at,replaced_card_no)::text
+        FROM demo_cards
+    UNION ALL SELECT 'loan_requests', jsonb_build_array(dc.card_no,bt.external_id,lr.requested_at,lr.status,lr.reviewed_at)::text
+        FROM loan_requests lr JOIN demo_cards dc ON dc.id=lr.card_id JOIN book_titles bt ON bt.id=lr.title_id
+    UNION ALL SELECT 'loans', jsonb_build_array(card_no,barcode,borrowed_at,due_at,returned_at,renew_count,return_condition,late_days,status)::text
+        FROM demo_loans
+    UNION ALL SELECT 'lib_digital_loans', jsonb_build_array(p.username,lb.post_id,dl.borrowed_at,dl.due_at,dl.returned_at,dl.status)::text
+        FROM lib_digital_loans dl JOIN people p ON p.id=dl.user_id JOIN lib_books lb ON lb.id=dl.book_id
+    UNION ALL SELECT 'lib_reading_progress', jsonb_build_array(p.username,lb.post_id,rp.page_index,rp.location,rp.percent,rp.updated_at)::text
+        FROM lib_reading_progress rp JOIN people p ON p.id=rp.user_id JOIN lib_books lb ON lb.id=rp.book_id
 ),
 checks AS (
     SELECT 'DL-01' AS code,
@@ -243,12 +324,12 @@ checks AS (
                 SELECT FROM teaching t WHERE t.class_id=ecs.class_id AND t.term_number=term_no AND t.subject_id=ecs.subject_id
             )
         )
-    UNION ALL SELECT 'DL-07', (SELECT count(*) FROM tx_checks)=36*13*2
+    UNION ALL SELECT 'DL-07', (SELECT count(*) FROM tx_checks)=(24*12*2 + 12*12)
         AND NOT EXISTS (
             SELECT FROM tx_checks WHERE actual_tx<>expected_tx OR actual_gk<>1 OR actual_ck<>1
         )
-        AND (SELECT count(*) FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id) > 190000
-    UNION ALL SELECT 'DL-08', (SELECT count(*) FROM recomputed_subj_term)=36*13*2*42
+        AND (SELECT count(*) FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id) > 140000
+    UNION ALL SELECT 'DL-08', (SELECT count(*) FROM recomputed_subj_term)=24*12*2*42
         AND NOT EXISTS (
             SELECT FROM recomputed_subj_term rc
             LEFT JOIN subject_term_results st ON st.student_id=rc.student_id AND st.subject_id=rc.subject_id AND st.term_id=rc.term_id
@@ -284,6 +365,53 @@ checks AS (
             FROM timetable_entries WHERE version_id IN (SELECT id FROM demo_tkb_versions) AND teacher_id IS NOT NULL
             GROUP BY version_id, teacher_id, day_of_week, session, period_no HAVING count(*)>1
         )
+    UNION ALL SELECT 'DL-10',
+        NOT EXISTS (
+            SELECT copy_id FROM loans WHERE status IN ('BORROWED','OVERDUE') GROUP BY copy_id HAVING count(*)>1
+        )
+        AND NOT EXISTS (
+            SELECT user_id FROM library_cards WHERE status <> 'REPLACED' GROUP BY user_id HAVING count(*)>1
+        )
+        AND (SELECT count(*) FROM lib_books WHERE deleted_at IS NULL)=190
+        AND (SELECT count(*) FROM lib_textbooks)=219
+        AND (SELECT count(*) FROM lib_textbooks WHERE series='thong-nhat')=139
+        AND (SELECT count(*) FROM lib_textbooks WHERE series='khac')=80
+        AND (SELECT count(*) FROM lib_resources)=8
+        AND (SELECT count(*) FROM lib_media_cache)=0
+        AND (SELECT count(*) FROM book_titles WHERE external_id LIKE 'DS-BT-%' AND deleted_at IS NULL)=300
+        AND (SELECT count(*) FROM book_copies WHERE barcode LIKE 'DS-BC-%')=1000
+        AND (SELECT count(*) FROM demo_cards WHERE status <> 'REPLACED')=556
+        AND (SELECT count(*) FROM demo_cards)=562
+        AND (SELECT count(*) FROM demo_loans)=420
+        AND (SELECT count(*) FROM lib_digital_loans dl JOIN people p ON p.id=dl.user_id)=600
+    UNION ALL SELECT 'DL-11',
+        NOT EXISTS (
+            SELECT FROM demo_loans
+            WHERE status='RETURNED'
+              AND late_days <> GREATEST(0, ((returned_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - (due_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date))
+        )
+        AND NOT EXISTS (
+            SELECT FROM demo_loans WHERE status='BORROWED' AND late_days <> 0
+        )
+        AND NOT EXISTS (
+            SELECT FROM demo_loans
+            WHERE status='OVERDUE'
+              AND (late_days <= 0 OR late_days <> (DATE '2026-11-28' - (due_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date))
+        )
+        AND (SELECT count(*) FROM demo_loans WHERE status='RETURNED' AND late_days > 0) >= 30
+        AND (SELECT count(*) FROM demo_loans WHERE status='OVERDUE') >= 25
+        AND (SELECT count(*) FROM demo_loans WHERE status='LOST') >= 5
+        AND NOT EXISTS (
+            SELECT FROM book_copies bc
+            WHERE bc.barcode LIKE 'DS-BC-%'
+              AND (
+                  (bc.status='BORROWED') <> EXISTS (SELECT 1 FROM loans l WHERE l.copy_id=bc.id AND l.status IN ('BORROWED','OVERDUE'))
+                  OR (bc.status='LOST') <> EXISTS (SELECT 1 FROM loans l WHERE l.copy_id=bc.id AND l.status='LOST')
+              )
+        )
+        AND (SELECT count(DISTINCT dp.department_id) FROM dept_plans dp JOIN departments d ON d.id=dp.department_id WHERE d.type='ACADEMIC')=8
+        AND (SELECT count(DISTINCT dm.department_id) FROM dept_meetings dm JOIN departments d ON d.id=dm.department_id WHERE d.type='ACADEMIC')=8
+        AND (SELECT count(*) FROM student_disciplines sd JOIN school_students st ON st.id=sd.student_id WHERE sd.status='REVOKED') >= 5
     UNION ALL SELECT 'DL-12', NOT EXISTS (
         SELECT FROM people WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[1-3][0-9]{6}$'
     ) AND NOT EXISTS (
@@ -293,7 +421,48 @@ checks AS (
     ) AND NOT EXISTS (
         SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[34][0-9]{6}$'
     ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=252
-    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=29
+    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=44
+    UNION ALL SELECT 'DL-14',
+        -- Môn nhận xét (Điều 6 khoản 2 điểm a TT22): đúng 2 cột TX/HK, không có điểm số
+        NOT EXISTS (
+            SELECT FROM tx_checks WHERE evaluation_mode='COMMENT' AND actual_tx <> 2
+        )
+        AND NOT EXISTS (
+            SELECT FROM scores sc JOIN assessments a ON a.id=sc.assessment_id
+            JOIN school_classes c ON c.id=a.class_id JOIN subjects s ON s.id=a.subject_id
+            WHERE s.evaluation_mode='COMMENT' AND sc.value IS NOT NULL
+        )
+    UNION ALL SELECT 'DL-15',
+        -- Cụm chuyên đề học tập (Điều 6 khoản 3 & Điều 7 khoản 1 TT22): không có sổ/điểm/kết quả CHUYEN_DE riêng; 3 môn tổ hợp có cột CĐ; TKB vẫn xếp 3 tiết CHUYEN_DE/tuần
+        NOT EXISTS (SELECT FROM gradebooks g JOIN school_classes c ON c.id=g.class_id WHERE g.subject_id='CHUYEN_DE')
+        AND NOT EXISTS (SELECT FROM assessments a JOIN school_classes c ON c.id=a.class_id WHERE a.subject_id='CHUYEN_DE')
+        AND NOT EXISTS (SELECT FROM subject_term_results r JOIN school_students s ON s.id=r.student_id WHERE r.subject_id='CHUYEN_DE')
+        AND NOT EXISTS (SELECT FROM subject_year_results r JOIN school_students s ON s.id=r.student_id WHERE r.subject_id='CHUYEN_DE')
+        AND NOT EXISTS (
+            SELECT FROM school_classes c
+            JOIN terms t ON t.academic_year_id=c.academic_year_id AND t.start_date <= DATE '2026-11-28'
+            WHERE EXISTS (SELECT 1 FROM cd_terms_cfg WHERE t.term_number = ANY(term_arr))
+              AND (SELECT count(*) FROM assessments a WHERE a.class_id=c.id AND a.term_id=t.id AND a.assessment_type='TX' AND a.title='CĐ') <> 3
+        )
+        AND NOT EXISTS (
+            SELECT FROM demo_tkb_versions tv CROSS JOIN (SELECT id FROM school_classes WHERE year=2026) c
+            WHERE (SELECT count(*) FROM timetable_entries te WHERE te.version_id=tv.id AND te.class_id=c.id AND te.subject_id='CHUYEN_DE') <> 3
+        )
+    UNION ALL SELECT 'DL-16',
+        -- Năm học hiện tại 2026–2027 đang học HK1 tại mốc 28/11/2026: sổ HK1 OPEN, có TX & GK (một phần công bố), chưa có điểm CK HK1, chưa có HK2, chưa có kết quả tổng kết/ký học bạ
+        (SELECT count(*) FROM gradebooks g JOIN school_classes c ON c.id=g.class_id JOIN terms t ON t.id=g.term_id WHERE c.year=2026 AND t.term_number=1 AND g.status='OPEN') = 12*12
+        AND NOT EXISTS (SELECT FROM gradebooks g JOIN school_classes c ON c.id=g.class_id JOIN terms t ON t.id=g.term_id WHERE c.year=2026 AND (t.term_number=2 OR g.status <> 'OPEN'))
+        AND (SELECT count(*) FROM assessments a JOIN school_classes c ON c.id=a.class_id WHERE c.year=2026 AND a.is_published=true) > 0
+        AND (SELECT count(*) FROM assessments a JOIN school_classes c ON c.id=a.class_id WHERE c.year=2026 AND a.is_published=false) > 0
+        AND (SELECT count(*) FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id WHERE c.year=2026 AND a.assessment_type IN ('TX','MIDTERM')) > 10000
+        AND NOT EXISTS (SELECT FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id WHERE c.year=2026 AND a.assessment_type='FINAL')
+        AND NOT EXISTS (SELECT FROM assessments a JOIN school_classes c ON c.id=a.class_id JOIN terms t ON t.id=a.term_id WHERE c.year=2026 AND t.term_number=2)
+        AND NOT EXISTS (SELECT FROM subject_term_results r JOIN school_students s ON s.id=r.student_id JOIN terms t ON t.id=r.term_id JOIN academic_years ay ON ay.id=t.academic_year_id WHERE ay.is_current)
+        AND NOT EXISTS (SELECT FROM subject_year_results r JOIN school_students s ON s.id=r.student_id JOIN academic_years ay ON ay.id=r.academic_year_id WHERE ay.is_current)
+        AND NOT EXISTS (SELECT FROM student_term_results r JOIN school_classes c ON c.id=r.class_id WHERE c.year=2026)
+        AND NOT EXISTS (SELECT FROM student_year_results r JOIN school_classes c ON c.id=r.class_id WHERE c.year=2026)
+        AND NOT EXISTS (SELECT FROM transcript_signoffs sg JOIN school_students s ON s.id=sg.student_id JOIN academic_years ay ON ay.id=sg.academic_year_id WHERE ay.is_current)
+        AND NOT EXISTS (SELECT FROM attendance_sessions s JOIN school_classes c ON c.id=s.class_id WHERE c.year=2026 AND s.session_date > DATE '2026-11-28')
 )
 SELECT jsonb_build_object(
     'checks', (SELECT jsonb_object_agg(code,passed ORDER BY code) FROM checks),
