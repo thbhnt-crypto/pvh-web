@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/search",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "articles": []
+  }
+}

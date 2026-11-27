@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/source-photo?article=https%3A%2F%2Fthptnguyendu.hcm.edu.vn%2Ftin-video%2Fkhoi-cong-du-an-xay-dung-mo-rong-va-cai-tao-truong-thpt-nguyen-du%2Fct%2F62774%2F581416",
+  "status": 200,
+  "contentType": "image/jpeg",
+  "bodyBytes": 137226,
+  "sha256": "9dcdfee0bf6429289b78d51be2ee3d8d37ab06d8497185ee7158202bf0426f37",
+  "magicHex": "ffd8ffe000104a46"
+}

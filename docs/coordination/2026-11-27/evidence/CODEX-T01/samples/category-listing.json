@@ -1,0 +1,35 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/category?url=/tin-tuc-su-kien/c/99750",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "ttthongtin.hcm.edu.vn/thong-bao/ve-tuyen-sinh-lop-boi-duong-trien-khai-thuc-hien-12-tiet-giao-duc-tri-tue-nhan/ct/41155/91164",
+        "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-tuyen-sinh-lop-boi-duong-trien-khai-thuc-hien-12-tiet-giao-duc-tri-tue-nhan/ct/41155/91164",
+        "title": "Về tuyển sinh lớp bồi dưỡng “Triển khai thực hiện 12 tiết giáo dục trí tuệ nhân tạo cốt lõi” khóa tháng 12 năm 2026 - TTTT&CTGD",
+        "date": "23/11/2026 08:36",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trường THPT Phan Văn Hớn",
+        "href": "https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1",
+        "checkedAt": "2026-11-27T16:05:12.928Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.487Z",
+    "cached": false
+  }
+}

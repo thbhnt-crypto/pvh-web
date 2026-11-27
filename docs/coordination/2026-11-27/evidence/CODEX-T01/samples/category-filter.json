@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/category?url=/gioi-thieu/c/99749&key=truong&sx=cu",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "kind": "listing",
+    "articles": [],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": false
+    },
+    "checkedAt": "2026-11-27T16:06:10.357Z",
+    "filtered": true
+  }
+}

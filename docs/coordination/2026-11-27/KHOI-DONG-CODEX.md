@@ -11,7 +11,7 @@ Bạn là **Codex**, một trong 3 bên cùng phát triển dự án web trườ
 - Backend cổng **8180**, frontend **5273**, database **`thptphanvanhon_codex`** (test: `thptphanvanhon_codex_test`) trên PostgreSQL `127.0.0.1:55432` (user/pass demo `postgres`/`postgres`) — đã cấu hình sẵn trong `agents\codex\.env`.
 - Bản chính của dự án (5173, 8080, trang chính 8800, thư viện 5180) do Claude giữ chạy: **không dừng, không khởi động lại, không chạy `native-demo.ps1`**.
 - Máy dùng JDK 23 → trước khi build luôn đặt `$env:MAVEN_ARGS='-Dmaven.compiler.proc=full'`.
-- Nạp biến môi trường: `cd 'D:\Đồ án chuyên ngành\agents\codex'; . .\infra\scripts\native-env.ps1; Import-NativeEnv .\.env`
+- Nạp biến môi trường: `cd 'D:\Đồ án chuyên ngành\agents\codex'; . .\infra\scripts\native-env.ps1; Import-NativeEnv (Resolve-Path .\.env).Path`
 
 ## Luật bắt buộc
 1. Đầu mỗi việc: `git merge master`. Commit nhỏ, tiếng Việt, trên `codex/work`. **Không** merge vào `master`, **không** push, **không** rebase.

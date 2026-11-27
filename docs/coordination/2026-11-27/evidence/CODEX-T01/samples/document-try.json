@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/document?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthong-bao%2Fke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027%2Fct%2F99765%2F581387&index=0",
+  "status": 200,
+  "contentType": "application/pdf",
+  "bodyBytes": 377073,
+  "sha256": "9adfc6c0213712a729f85447776bff6fb2a0c36c4a9a0b83b590ee507b0139dd",
+  "magicHex": "255044462d312e34"
+}

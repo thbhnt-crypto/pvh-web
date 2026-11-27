@@ -69,6 +69,10 @@ management:
 
 app:
   public-base-url: ${PUBLIC_APP_URL:http://127.0.0.1:${FRONTEND_PORT:5173}}
+  portal:
+    news-sync:
+      # Tác vụ định kỳ lấy tin từ 14 + 3 nguồn ngoài (V24, CODEX-M1). Tắt trong profile test.
+      enabled: ${PORTAL_NEWS_SYNC_ENABLED:true}
   ai:
     endpoint: ${AI_SERVICE_URL:http://localhost:8000}
     ingestion-enabled: ${AI_INGESTION_ENABLED:false}

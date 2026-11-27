@@ -1,0 +1,28 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/service?path=/videocate",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "articles": [
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/khoi-cong-du-an-xay-dung-mo-rong-va-cai-tao-truong-thpt-nguyen-du/ct/62774/581416",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/khoi-cong-du-an-xay-dung-mo-rong-va-cai-tao-truong-thpt-nguyen-du/ct/62774/581416",
+        "title": "Khởi công dự án xây dựng mở rộng và cải tạo trường THPT Nguyễn Du",
+        "date": "24/10/2026 08:16",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnguyendu/3f91d44c1263923dcb72_24102026822.jpg?w=600",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      }
+    ],
+    "sources": [
+      {
+        "name": "Trường THPT Nguyễn Du",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/c/62774",
+        "checkedAt": "2026-11-27T16:05:13.085Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.085Z"
+  }
+}

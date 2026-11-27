@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/service?path=/unknown",
+  "status": 400,
+  "contentType": "application/json",
+  "body": {
+    "error": "Chức năng không hợp lệ"
+  }
+}
