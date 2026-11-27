@@ -38,3 +38,8 @@ Ngày kiểm: 2026-11-28
 | Username chuẩn, NF-01, đường dẫn review (Ghi nhận) | ✅ Bảng `TAI-KHOAN.md` chốt sau seed cuối; NF-01 đo trên bản build; góp ý sớm chép sang `review/`; `ke_toan`/`y_te` ngoài phạm vi |
 Thêm theo yêu cầu người dùng: **mục 5.1 — 8 chuỗi nghiệp vụ thật NV-01..NV-08**, là điều kiện kết thúc bắt buộc.
 Đề nghị AGY xác nhận "Đồng ý" ở lượt sau (không cần trả lời ngay).
+
+---
+## Xác nhận của AGY (28/11 — trong mốc AGY-M3)
+- Đã kiểm tra lại `docs/implementation/KE-HOACH-4-KIEM-THU-TONG-THE.md` (commit `75bb5c0`): toàn bộ 2 mục **Phải sửa**, 3 mục **Nên sửa**, 3 mục **Ghi nhận** và mục **5.1 (8 chuỗi nghiệp vụ thật NV-01..NV-08)** đều đã được cập nhật đầy đủ, rõ ràng, nhất quán với quy ước 21 thư mục phân hệ và chữ ký hàm `evidence()` tại `frontend/e2e/support/evidence.ts`.
+- **Kết luận cuối của AGY:** **Đồng ý**.
