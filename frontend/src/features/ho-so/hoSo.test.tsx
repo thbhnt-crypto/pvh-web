@@ -18,6 +18,7 @@ import {
 import { StudentProfileDetailPage } from './StudentProfileDetailPage';
 import { StaffProfileDetailPage } from './StaffProfileDetailPage';
 import { MyProfileBlock } from './MyProfileBlock';
+import { StudentAffairsTab } from './StudentAffairsTab';
 
 vi.mock('@/context/useAuth', () => ({
   useAuth: vi.fn(),
@@ -230,4 +231,99 @@ describe('Profile UI & Honest Live API Handling (AGY-M4 Part A)', () => {
     expect(await screen.findByText('Hồ sơ của tôi', {}, { timeout: 5000 })).toBeInTheDocument();
     expect(await screen.findByText(/Nguyễn Minh Anh/i, {}, { timeout: 5000 })).toBeInTheDocument();
   });
+
+  it('renders StudentAffairsTab with role-scoped permissions and revokes discipline (AGY-M4 Part C)', async () => {
+    const giaoVu = buildViewer(20, 'giao_vu', [{ roleId: 'giao_vu', scopeType: 'GLOBAL', scopeId: '*' }]);
+    mockAuthUser(giaoVu);
+
+    vi.spyOn(apiClient, 'get').mockImplementation(async (path: string) => {
+      if (path === '/profiles/students/13') {
+        return getFixtureStudentDetail(13, giaoVu);
+      }
+      if (path === '/academic/years') {
+        return [{ id: 3, name: '2026–2027', startDate: '2026-09-01', endDate: '2027-05-31', isCurrent: true }];
+      }
+      if (path === '/profiles/students/13/affairs') {
+        return {
+          studentId: 13,
+          rewards: [
+            {
+              id: 101,
+              studentId: 13,
+              academicYearId: 3,
+              academicYearName: '2026–2027',
+              level: 'TRUONG',
+              title: 'Học sinh Xuất sắc HK1',
+              content: 'Đạt danh hiệu tiêu biểu',
+              decisionNo: 'QĐ-KT-01',
+              decidedAt: '2026-12-28',
+              status: 'APPROVED',
+            },
+          ],
+          disciplines: [
+            {
+              id: 202,
+              studentId: 13,
+              academicYearId: 3,
+              academicYearName: '2026–2027',
+              form: 'KHIEN_TRACH',
+              reason: 'Đi học trễ 3 buổi tháng 10',
+              decisionNo: 'QĐ-KL-02',
+              decidedAt: '2026-10-25',
+              status: 'ACTIVE',
+              revokedAt: null,
+              revokeReason: null,
+            },
+          ],
+          permissions: {
+            canPropose: true,
+            canDecide: true,
+            canRevoke: true,
+          },
+        };
+      }
+      return [];
+    });
+
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({
+      id: 202,
+      studentId: 13,
+      academicYearId: 3,
+      form: 'KHIEN_TRACH',
+      reason: 'Đi học trễ 3 buổi tháng 10',
+      decisionNo: 'QĐ-KL-02',
+      decidedAt: '2026-10-25',
+      status: 'REVOKED',
+      revokedAt: '2026-11-28',
+      revokeReason: 'Học sinh đã tiến bộ rõ rệt',
+    });
+
+    render(
+      <AntdApp>
+        <QueryClientProvider
+          client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+        >
+          <StudentAffairsTab studentId={13} studentName="Nguyễn Minh Anh" />
+        </QueryClientProvider>
+      </AntdApp>
+    );
+
+    expect(await screen.findByText('Học sinh Xuất sắc HK1', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getByText('Đi học trễ 3 buổi tháng 10')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Thu hồi Kỷ luật/i }));
+    const reasonBox = await screen.findByLabelText('Lý do thu hồi kỷ luật', {}, { timeout: 5000 });
+    fireEvent.change(reasonBox, { target: { value: 'Học sinh đã tiến bộ rõ rệt' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Xác nhận thu hồi' }));
+
+    await waitFor(
+      () => {
+        expect(postSpy).toHaveBeenCalledWith('/profiles/students/13/disciplines/202/revoke', {
+          revokeReason: 'Học sinh đã tiến bộ rõ rệt',
+          reason: 'Học sinh đã tiến bộ rõ rệt',
+        });
+      },
+      { timeout: 5000 }
+    );
+  }, 15000);
 });

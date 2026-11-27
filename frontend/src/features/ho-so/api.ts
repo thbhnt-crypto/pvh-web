@@ -5,15 +5,21 @@ import type {
   MeProfileResponse,
   ProfileDataResult,
   ProfileListResult,
+  RevokeStudentDisciplinePayload,
+  SaveStudentDisciplinePayload,
+  SaveStudentRewardPayload,
   StaffListParams,
   StaffProfileDetail,
   StaffProfileSummary,
+  StudentAffairsData,
   StudentAttendanceSummaryItem,
+  StudentDisciplineRecord,
   StudentLibraryItem,
   StudentListParams,
   StudentProfileDetail,
   StudentProfileSummary,
   StudentRewardDisciplineItem,
+  StudentRewardRecord,
   UpdateStudentContactPayload,
   UpdateStudentFamilyPayload,
 } from './types';
@@ -96,6 +102,86 @@ export const profileApi = {
       `/profiles/students/${id}/rewards`
     );
     return { data: Array.isArray(data) ? data : [], fromFixture: false };
+  },
+
+  async getStudentAffairs(
+    id: number,
+    academicYearId?: number
+  ): Promise<ProfileDataResult<StudentAffairsData>> {
+    const data = await apiClient.get<StudentAffairsData>(`/profiles/students/${id}/affairs`, {
+      params: { academicYearId },
+    });
+    return {
+      data: {
+        studentId: data?.studentId ?? id,
+        rewards: Array.isArray(data?.rewards) ? data.rewards : [],
+        disciplines: Array.isArray(data?.disciplines) ? data.disciplines : [],
+        permissions: {
+          canPropose: Boolean(data?.permissions?.canPropose),
+          canDecide: Boolean(data?.permissions?.canDecide),
+          canRevoke: Boolean(data?.permissions?.canRevoke),
+        },
+      },
+      fromFixture: false,
+    };
+  },
+
+  async createStudentReward(
+    studentId: number,
+    payload: SaveStudentRewardPayload
+  ): Promise<StudentRewardRecord> {
+    return apiClient.post<StudentRewardRecord, SaveStudentRewardPayload>(
+      `/profiles/students/${studentId}/rewards`,
+      payload
+    );
+  },
+
+  async updateStudentReward(
+    studentId: number,
+    rewardId: number,
+    payload: SaveStudentRewardPayload
+  ): Promise<StudentRewardRecord> {
+    return apiClient.put<StudentRewardRecord, SaveStudentRewardPayload>(
+      `/profiles/students/${studentId}/rewards/${rewardId}`,
+      payload
+    );
+  },
+
+  async deleteStudentReward(studentId: number, rewardId: number): Promise<void> {
+    await apiClient.delete(`/profiles/students/${studentId}/rewards/${rewardId}`);
+  },
+
+  async createStudentDiscipline(
+    studentId: number,
+    payload: SaveStudentDisciplinePayload
+  ): Promise<StudentDisciplineRecord> {
+    return apiClient.post<StudentDisciplineRecord, SaveStudentDisciplinePayload>(
+      `/profiles/students/${studentId}/disciplines`,
+      payload
+    );
+  },
+
+  async updateStudentDiscipline(
+    studentId: number,
+    disciplineId: number,
+    payload: SaveStudentDisciplinePayload
+  ): Promise<StudentDisciplineRecord> {
+    return apiClient.put<StudentDisciplineRecord, SaveStudentDisciplinePayload>(
+      `/profiles/students/${studentId}/disciplines/${disciplineId}`,
+      payload
+    );
+  },
+
+  async revokeStudentDiscipline(
+    studentId: number,
+    disciplineId: number,
+    revokeReason: string
+  ): Promise<StudentDisciplineRecord> {
+    const trimmed = revokeReason.trim();
+    return apiClient.post<StudentDisciplineRecord, RevokeStudentDisciplinePayload>(
+      `/profiles/students/${studentId}/disciplines/${disciplineId}/revoke`,
+      { revokeReason: trimmed, reason: trimmed }
+    );
   },
 
   async getStudentLibrary(

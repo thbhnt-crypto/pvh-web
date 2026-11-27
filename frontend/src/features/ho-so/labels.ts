@@ -96,6 +96,34 @@ export const REWARD_LEVEL_LABELS: Record<string, string> = {
   QUOC_GIA: 'Cấp Quốc gia',
 };
 
+export const DISCIPLINE_FORM_LABELS: Record<string, string> = {
+  KHIEN_TRACH: 'Khiển trách',
+  CANH_CAO: 'Cảnh cáo',
+  TAM_DINH_CHI: 'Tạm dừng học ở trường có thời hạn',
+};
+
+export const DISCIPLINE_FORM_COLORS: Record<string, string> = {
+  KHIEN_TRACH: 'warning',
+  CANH_CAO: 'orange',
+  TAM_DINH_CHI: 'error',
+};
+
+export const AFFAIR_STATUS_LABELS: Record<string, string> = {
+  PROPOSED: 'Đề xuất chờ duyệt',
+  APPROVED: 'Đã ra quyết định',
+  ACTIVE: 'Đang hiệu lực',
+  REVOKED: 'Đã thu hồi (tiến bộ)',
+  REJECTED: 'Không thông qua',
+};
+
+export const AFFAIR_STATUS_COLORS: Record<string, string> = {
+  PROPOSED: 'processing',
+  APPROVED: 'success',
+  ACTIVE: 'volcano',
+  REVOKED: 'cyan',
+  REJECTED: 'default',
+};
+
 function lookupLabel(map: Record<string, string>, code: string | null | undefined, fallback = '—'): string {
   if (!code) return fallback;
   const normalized = code.trim().toUpperCase();
@@ -153,6 +181,19 @@ export function getPoliticalTheoryLabel(code: string | null | undefined): string
 
 export function getRewardLevelLabel(code: string | null | undefined): string {
   return lookupLabel(REWARD_LEVEL_LABELS, code);
+}
+
+export function getDisciplineFormLabel(code: string | null | undefined): string {
+  return lookupLabel(DISCIPLINE_FORM_LABELS, code);
+}
+
+export function getAffairStatusLabel(code: string | null | undefined): string {
+  return lookupLabel(AFFAIR_STATUS_LABELS, code);
+}
+
+export function getAffairStatusColor(code: string | null | undefined): string {
+  if (!code) return 'default';
+  return AFFAIR_STATUS_COLORS[code.trim().toUpperCase()] ?? 'default';
 }
 
 /**
