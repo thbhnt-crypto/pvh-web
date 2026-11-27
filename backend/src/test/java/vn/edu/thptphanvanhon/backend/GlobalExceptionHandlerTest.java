@@ -5,10 +5,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.bind.annotation.RestController;
 import vn.edu.thptphanvanhon.backend.core.error.AppException;
 import vn.edu.thptphanvanhon.backend.core.error.GlobalExceptionHandler;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class GlobalExceptionHandlerTest {
 
@@ -53,5 +58,17 @@ class GlobalExceptionHandlerTest {
         assertNotNull(problem);
         assertEquals("An unexpected server error occurred", problem.getDetail());
         assertEquals("INTERNAL_SERVER_ERROR", problem.getTitle());
+    }
+    @Test
+    void unknownApiPathReturnsProblemDetail404() throws Exception {
+        var mvc = MockMvcBuilders.standaloneSetup(new EmptyController())
+                .setControllerAdvice(handler).build();
+        mvc.perform(get("/api/v1/unknown-profile-path"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+    }
+
+    @RestController
+    private static class EmptyController {
     }
 }

@@ -29,16 +29,22 @@ public class AcademicAccess {
     }
 
     public boolean role(UserPrincipal p, String... roles) {
-        return p.getGrants() != null && p.getGrants().stream().anyMatch(g -> List.of(roles).contains(g.getRoleId()));
+        return p.getGrants() != null && p.getGrants().stream().anyMatch(g -> matchesRole(g, roles));
     }
 
     public boolean global(UserPrincipal p, String... roles) {
         return p.getGrants() != null && p.getGrants().stream().anyMatch(g ->
-                List.of(roles).contains(g.getRoleId()) && "GLOBAL".equals(g.getScopeType()) && "*".equals(g.getScopeId()));
+                matchesRole(g, roles) && "GLOBAL".equals(g.getScopeType()) && "*".equals(g.getScopeId()));
+    }
+
+    private boolean matchesRole(GrantDto grant, String... roles) {
+        List<String> expected = List.of(roles);
+        return expected.contains(grant.getRoleId()) || expected.contains("principal")
+                && List.of("hieu_truong", "pho_hieu_truong").contains(grant.getRoleId());
     }
 
     public void manage(UserPrincipal p) {
-        if (!global(p, "principal", "giao_vu")) denied();
+        if (!schoolReader(p)) deny(p, "Bạn không có quyền quản lý học vụ toàn trường.");
     }
 
     public boolean schoolReader(UserPrincipal p) { return global(p, "principal", "giao_vu"); }
@@ -46,6 +52,8 @@ public class AcademicAccess {
     private boolean matches(GrantDto g, Long classId, String subjectId) {
         return ("GLOBAL".equals(g.getScopeType()) && "*".equals(g.getScopeId()))
             || ("CLASS".equals(g.getScopeType()) && classId.toString().equals(g.getScopeId()))
+            || ("GRADE".equals(g.getScopeType()) && classes.findById(classId)
+                    .filter(c -> Integer.toString(c.getGradeLevel()).equals(g.getScopeId())).isPresent())
             || ("SUBJECT".equals(g.getScopeType()) && Objects.equals(subjectId, g.getScopeId()))
             || ("DEPARTMENT".equals(g.getScopeType()) && subjectId != null && subjects.findById(subjectId)
                 .filter(s -> s.getDepartment()!=null && g.getScopeId().equals(s.getDepartment().getId())).isPresent());
@@ -80,7 +88,7 @@ public class AcademicAccess {
         if (enrollments.findByStudentId(studentId).stream().anyMatch(e ->
                 "STUDYING".equals(e.getStatus()) && (yearId == null || yearId.equals(e.getAcademicYear().getId()))
                         && visible.contains(e.getClassEntity().getId()))) return;
-        denied();
+        deny(p, "Bạn không có quyền xem hồ sơ của học sinh này.");
     }
 
     public void attendanceClass(UserPrincipal p, Long classId) {
@@ -89,13 +97,13 @@ public class AcademicAccess {
         if (c.getHomeroomTeacher() != null && c.getHomeroomTeacher().getId().equals(p.getId())
                 && p.getGrants() != null && p.getGrants().stream().anyMatch(g ->
                 "gv_chunhiem".equals(g.getRoleId()) && matches(g, classId, null))) return;
-        denied();
+        deny(p, "Bạn không có quyền điểm danh lớp này.");
     }
 
     public void teachSubject(UserPrincipal p, Long classId, String subjectId, Long termId) {
         if (schoolReader(p)) return;
         if (teaches(p,classId,subjectId,termId)) return;
-        denied();
+        deny(p, "Bạn chưa được phân công dạy môn này ở lớp và học kỳ đã chọn.");
     }
 
     public boolean teaches(UserPrincipal p, Long classId, String subjectId, Long termId) {
@@ -117,6 +125,13 @@ public class AcademicAccess {
 
     public static void denied() {
         throw new AppException(HttpStatus.FORBIDDEN, "FORBIDDEN_STUDENT_RECORD",
-                "Phân quyền quản trị kỹ thuật không bao gồm quyền truy cập dữ liệu học tập cá nhân. Cần vai trò và phạm vi học vụ phù hợp.");
+                "Vai trò hoặc phạm vi học vụ của bạn không cho phép thực hiện thao tác này.");
+    }
+
+    private void deny(UserPrincipal principal, String message) {
+        if (role(principal, "admin") && principal.getGrants().stream().allMatch(grant -> "admin".equals(grant.getRoleId()))) {
+            message = "Tài khoản quản trị kỹ thuật cần được cấp vai trò học vụ để truy cập dữ liệu học tập.";
+        }
+        throw new AppException(HttpStatus.FORBIDDEN, "FORBIDDEN_STUDENT_RECORD", message);
     }
 }
