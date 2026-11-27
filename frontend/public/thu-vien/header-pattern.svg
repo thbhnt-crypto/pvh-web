@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 140" fill="none">
+  <defs>
+    <linearGradient id="wash"><stop stop-color="#eaf5ff"/><stop offset=".55" stop-color="#f9fcff"/><stop offset="1" stop-color="#eaf5ff"/></linearGradient>
+    <linearGradient id="ribbon"><stop stop-color="#b6d9f2"/><stop offset=".55" stop-color="#e1eef9"/><stop offset="1" stop-color="#81b8df"/></linearGradient>
+  </defs>
+  <path d="M0 0h190L0 140Z" fill="#edf7ff"/>
+  <path d="M0 122C255 72 365 167 652 123s492-46 788-13v30H0Z" fill="url(#wash)"/>
+  <path d="M0 122C255 72 365 167 652 123s492-46 788-13" stroke="url(#ribbon)" stroke-width="1.2"/>
+  <path d="M0 131c250-42 387 40 654 0" stroke="#e5bc69" stroke-opacity=".35"/>
+  <circle cx="1404" cy="-32" r="139" stroke="#c7e0f4" stroke-width="20" opacity=".35"/>
+  <circle cx="1404" cy="-32" r="111" stroke="#aacde8" opacity=".28"/>
+  <g stroke="#1c79bb" stroke-width="1.6" stroke-linejoin="round" opacity=".15" transform="translate(756 31) rotate(-9 33 30)">
+    <path d="M0 8q17-5 33 4 16-9 33-4v46q-17-5-33 4-16-9-33-4Z"/>
+    <path d="M33 12v46M7 19l17 3M7 28l17 3m18-9 17-3m-17 12 17-3"/>
+  </g>
+  <g stroke="#1c79bb" stroke-width="1.4" opacity=".11" transform="translate(882 77) rotate(13)">
+    <rect width="36" height="47" rx="4"/><path d="M8 0v47m6-36h14m-14 7h14m-14 7h10"/>
+  </g>
+  <g fill="#3489c6" opacity=".18"><circle cx="700" cy="47" r="2"/><circle cx="857" cy="24" r="2.5"/><circle cx="956" cy="96" r="2"/><circle cx="727" cy="102" r="2"/></g>
+  <g stroke="#d1a243" stroke-width="1.5" opacity=".35"><path d="M852 58h10m-5-5v10M666 87h8m-4-4v8"/></g>
+</svg>

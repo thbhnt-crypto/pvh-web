@@ -1,0 +1,473 @@
+/*
+ * Bản chép từ phan-van-hon-local/thu-vien-so/public/textbooks.css
+ * (CSS do người dùng tự viết cho danh mục, chi tiết và trình đọc SGK).
+ */
+.tv-library .textbook-heading {
+  padding: 8px 0 24px;
+}
+
+.tv-library .textbook-kicker {
+  color: #277bae;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 12px;
+}
+
+.tv-library .textbook-heading h1 {
+  font-size: 35px;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+  color: #16466b;
+  margin: 0 0 14px;
+}
+
+.tv-library .textbook-heading > p:last-child {
+  font-size: 14px;
+  color: #688095;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.tv-library .textbook-filter {
+  display: flex;
+  gap: 15px;
+  align-items: end;
+  padding: 22px;
+  background: #f0f6fb;
+  border-radius: 12px;
+  scroll-margin-top: 90px;
+}
+
+.tv-library .textbook-filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #43667e;
+  min-width: 140px;
+}
+
+.tv-library .textbook-filter .textbook-keyword {
+  flex: 1;
+}
+
+.tv-library .textbook-filter input,
+.tv-library .textbook-filter select {
+  width: 100%;
+  border: 1px solid #cbdfe9;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #fff;
+  color: #234e70;
+  font-size: 14px;
+  height: 43px;
+  font-family: inherit;
+}
+
+.tv-library .textbook-filter select {
+  appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23436b89' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 14px;
+}
+
+.tv-library .textbook-filter .tv-btn-primary {
+  height: 43px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tv-library .textbook-status {
+  font-size: 14px;
+  color: #5d7890;
+  line-height: 1.8;
+  margin: 21px 0;
+}
+
+.tv-library .textbook-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 23px;
+  min-height: 180px;
+}
+
+.tv-library .textbook-card {
+  text-decoration: none;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-library .textbook-cover {
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f4f7f9;
+  aspect-ratio: 87 / 121;
+  box-shadow: 0 3px 12px #123c5510;
+}
+
+.tv-library .textbook-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.tv-library .textbook-cover img[hidden] {
+  display: none;
+}
+
+.tv-library .textbook-cover.cover-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #e8f2fb, #daeaf7);
+  color: #4f7795;
+  font-size: 13px;
+}
+
+.tv-library .textbook-card:hover .textbook-cover img {
+  transform: scale(1.025);
+}
+
+.tv-library .textbook-card-copy {
+  padding: 13px 0 2px;
+}
+
+.tv-library .textbook-card-meta {
+  font-size: 12px;
+  color: #668399;
+  line-height: 1.6;
+  margin: 0 0 7px;
+}
+
+.tv-library .textbook-card h2 {
+  font-size: 16px;
+  font-weight: 650;
+  color: #204e70;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.tv-library .textbook-card-read {
+  font-size: 12px;
+  color: #1671b3;
+  font-weight: 500;
+}
+
+.tv-library .textbook-source-note {
+  font-size: 12px;
+  color: #6f8596;
+  line-height: 1.8;
+  margin-top: 28px;
+}
+
+.tv-library .textbook-source-note a {
+  color: #0959a7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tv-library .textbook-pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 30px;
+}
+
+.tv-library .textbook-pagination button {
+  min-width: 35px;
+  height: 35px;
+  border: 1px solid #cee0eb;
+  border-radius: 7px;
+  color: #3c739a;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tv-library .textbook-pagination button.active {
+  background: #0a65b0;
+  color: #fff;
+  border-color: #0a65b0;
+}
+
+.tv-library .textbook-empty {
+  grid-column: 1 / -1;
+  padding: 25px;
+  color: #5f7c91;
+  background: #f0f6fa;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.tv-library .textbook-detail-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 50px;
+  align-items: start;
+  padding: 25px 0;
+}
+
+.tv-library .textbook-detail-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px #17405c18;
+}
+
+.tv-library .textbook-detail-copy h1 {
+  font-size: 33px;
+  color: #174b71;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 20px;
+}
+
+.tv-library .textbook-detail-description {
+  font-size: 14px;
+  color: #658096;
+  line-height: 1.9;
+}
+
+.tv-library .textbook-detail-meta {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 11px 20px;
+  font-size: 14px;
+  margin: 26px 0;
+}
+
+.tv-library .textbook-detail-meta dt {
+  font-weight: 500;
+  color: #658398;
+}
+
+.tv-library .textbook-detail-meta dd {
+  margin: 0;
+  color: #274e6c;
+}
+
+.tv-library .textbook-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.tv-library .textbook-detail-actions > a.textbook-ext-link {
+  font-size: 14px;
+  color: #0959a7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Trình đọc SGK theo trang */
+.tv-library .textbook-reader h1 {
+  font-size: 28px;
+  color: #194b6e;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.tv-library .textbook-reader-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #edf5fb;
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin-bottom: 15px;
+}
+
+.tv-library .textbook-reader-tools > label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #4a6f88;
+}
+
+.tv-library .textbook-reader-tools input {
+  width: 68px;
+  max-width: 100%;
+  padding: 7px;
+  border: 1px solid #bdd7e7;
+  border-radius: 6px;
+  background: #fff;
+  color: #1b5278;
+  font-family: inherit;
+}
+
+.tv-library .textbook-zoom {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #557c95;
+  font-size: 12px;
+}
+
+.tv-library .textbook-zoom button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #c1dbea;
+  border-radius: 5px;
+  background: #fff;
+  color: #2f739f;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tv-library .textbook-page-stage {
+  max-width: 950px;
+  margin: auto;
+  background: #e9f0f5;
+  border-radius: 10px;
+  padding: 15px;
+  overflow: auto;
+  text-align: center;
+  min-height: 240px;
+  scrollbar-gutter: stable;
+}
+
+.tv-library .textbook-page-stage img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: auto;
+  box-shadow: 0 4px 18px #183e5c17;
+}
+
+.tv-library .textbook-page-stage img[hidden],
+.tv-library #textbook-page-error[hidden] {
+  display: none;
+}
+
+.tv-library .textbook-page-stage > p {
+  padding: 30px;
+  font-size: 14px;
+  color: #526f84;
+}
+
+.tv-library .textbook-position-note {
+  font-size: 12px;
+  color: #6c8396;
+  text-align: center;
+  line-height: 1.8;
+  margin: 16px 0;
+}
+
+.tv-library .textbook-catalog :focus-visible,
+.tv-library .textbook-reader :focus-visible {
+  outline: 3px solid #87bfe4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 991px) {
+  .tv-library .textbook-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tv-library .textbook-detail-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 30px;
+  }
+  .tv-library .textbook-detail-copy h1 {
+    font-size: 28px;
+  }
+  .tv-library .textbook-filter {
+    flex-wrap: wrap;
+  }
+  .tv-library .textbook-filter label {
+    flex: 1;
+    min-width: 160px;
+  }
+  .tv-library .textbook-filter .textbook-keyword {
+    flex-basis: 65%;
+  }
+}
+
+@media (max-width: 575px) {
+  .tv-library .textbook-heading h1 {
+    font-size: 28px;
+  }
+  .tv-library .textbook-filter {
+    padding: 16px;
+    gap: 12px;
+  }
+  .tv-library .textbook-filter label {
+    min-width: 0;
+    flex-basis: 40%;
+  }
+  .tv-library .textbook-filter .textbook-keyword {
+    flex-basis: 100%;
+  }
+  .tv-library .textbook-filter .tv-btn-primary {
+    width: 100%;
+  }
+  .tv-library .textbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+  .tv-library .textbook-card h2 {
+    font-size: 14px;
+  }
+  .tv-library .textbook-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 15px 0;
+  }
+  .tv-library .textbook-detail-cover {
+    max-width: 230px;
+    margin: auto;
+  }
+  .tv-library .textbook-detail-copy h1 {
+    font-size: 25px;
+  }
+  .tv-library .textbook-detail-meta {
+    grid-template-columns: 110px 1fr;
+    gap: 11px;
+  }
+  .tv-library .textbook-reader h1 {
+    font-size: 22px;
+  }
+  .tv-library .textbook-reader-tools {
+    padding: 12px;
+    gap: 10px;
+  }
+  .tv-library .textbook-reader-tools > label {
+    order: -1;
+    flex-basis: 58%;
+  }
+  .tv-library .textbook-zoom {
+    order: -1;
+  }
+  .tv-library .textbook-reader-tools > .tv-btn-primary,
+  .tv-library .textbook-reader-tools > .tv-btn-outline {
+    flex: 1;
+  }
+  .tv-library .textbook-page-stage {
+    padding: 5px;
+    border-radius: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-library .textbook-cover img {
+    transition: none;
+  }
+  .tv-library .textbook-card:hover .textbook-cover img {
+    transform: none;
+  }
+}

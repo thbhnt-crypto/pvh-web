@@ -1,0 +1,747 @@
+/*
+ * Bản chép có chọn lọc từ phan-van-hon-local/thu-vien-so/public/school-theme.css
+ * (CSS do người dùng tự viết). Đã đổi đường dẫn ảnh từ /school/* sang /thu-vien/*
+ * và giới hạn phạm vi trong .tv-library để không ảnh hưởng cổng nội bộ.
+ */
+.tv-library {
+  --primary-color: #0959a7;
+  --primary-color-hover: #0877c9;
+  --second-color: #ffc55a;
+  --second-color-hover: #ffd27c;
+  --color-dot: #2d86d3;
+  --color-border-primary: #2c87d0;
+  --color-heading: #0959a7;
+  --color-footer: #073969;
+  --school-blue: #0959a7;
+  --school-navy: #082d53;
+  background: #fff;
+  color: #22354c;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-library .header-top {
+  background: #fff url('/thu-vien/header-pattern.svg') center/cover no-repeat;
+  border-top: 4px solid #0877c9;
+}
+
+.tv-library .school-brand-logo {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 12px #0c477319;
+  flex: 0 0 66px;
+}
+
+.tv-library .school-name span:first-child {
+  color: #1b76b9;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.tv-library .school-name span:last-child {
+  color: #084f94;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.tv-library .header-bot {
+  background: #0959a7;
+}
+
+.tv-library .socials__item-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 96px;
+  min-height: 67px;
+  padding: 8px 12px;
+  border: 1px solid #cfe2f3;
+  border-radius: 12px;
+  background: #ffffffd9;
+  color: #0959a7;
+  text-decoration: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.tv-library .socials__item-link span {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: #22354c;
+}
+
+.tv-library .library-portal-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 67px;
+  padding: 10px 16px;
+  border: 1px solid #cfe2f3;
+  border-radius: 12px;
+  background: #edf6ff;
+  color: #0959a7;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.tv-library .socials__item-link:hover,
+.tv-library .library-portal-return:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px #164d7714;
+  color: #084f94;
+}
+
+.tv-library .btn-library {
+  background: #07508f;
+  color: #fff;
+}
+
+.tv-library .footer {
+  background: linear-gradient(115deg, #06345e, #095b9e);
+  color: #fff;
+  margin-top: auto;
+}
+
+.tv-library .footer-school-name {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.tv-library .footer a {
+  color: #e4f3ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tv-library .footer a:hover {
+  color: #fff;
+}
+
+.tv-library .quicklink {
+  background: linear-gradient(125deg, #eaf5ff, #f8fbff);
+}
+
+.tv-library .quicklink-block__item-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #1474be;
+  box-shadow: 0 6px 20px #2d75b21c;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.tv-library .quicklink-block__item:nth-child(2n) .quicklink-block__item-circle {
+  background: #3686c8;
+}
+
+.tv-library .quicklink-block__item:hover .quicklink-block__item-circle {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 24px #2d75b230;
+}
+
+.tv-library .block-title {
+  font-weight: 700;
+  color: #0c5696;
+  font-size: 24px;
+  text-align: center;
+  margin: 0 0 28px;
+}
+
+/* Hero slideshow 5 ảnh */
+.tv-library .school-slideshow {
+  position: relative;
+  height: clamp(345px, 34vw, 455px);
+  overflow: hidden;
+  background: #062a4c;
+  outline: none;
+}
+
+.tv-library .school-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.025);
+  transition: opacity 0.7s ease, transform 6s ease, visibility 0.7s;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tv-library .school-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.tv-library .slide-students {
+  background-image: linear-gradient(90deg, #082d53b5 0%, #082d5370 30%, #082d5310 64%), url('/thu-vien/reading-lights.jpg');
+}
+.tv-library .slide-books {
+  background-image: linear-gradient(90deg, #062848f2 0%, #062848cf 35%, #082d5322 72%), url('/thu-vien/bookshelf-wall.jpg');
+}
+.tv-library .slide-shelves {
+  background-image: linear-gradient(90deg, #062848f0 0%, #062848b8 32%, #082d5322 78%), url('/thu-vien/library-aisle.jpg');
+}
+.tv-library .slide-study {
+  background-image: linear-gradient(90deg, #062848e8 0%, #062848aa 34%, #082d5314 80%), url('/thu-vien/study-table.jpg');
+}
+.tv-library .slide-window {
+  background-image: linear-gradient(90deg, #062848ed 0%, #062848bc 35%, #082d5314 80%), url('/thu-vien/book-window.jpg');
+  background-position: center 58%;
+}
+
+.tv-library .school-slide-copy {
+  max-width: 550px;
+  padding-bottom: 28px;
+  color: #fff;
+}
+
+.tv-library .school-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #b6e1ff;
+  margin: 0 0 14px;
+}
+
+.tv-library .school-slide h1 {
+  font-size: clamp(32px, 4.1vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #fff;
+  margin: 0 0 16px;
+}
+
+.tv-library .school-slide-intro {
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+  color: #dfedfa;
+}
+
+.tv-library .school-hero-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #ffc65b;
+  color: #17314a;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.tv-library .school-hero-button:hover {
+  transform: translateY(-3px);
+  background: #ffda8b;
+  color: #17314a;
+}
+
+.tv-library .school-slide-controls {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  z-index: 2;
+}
+
+.tv-library .school-slide-controls button {
+  border: 1px solid #aad6ff;
+  background: #ffffff24;
+  color: #fff;
+  min-width: 12px;
+  height: 12px;
+  border-radius: 20px;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s, background 0.2s;
+}
+
+.tv-library .school-slide-controls button[aria-pressed='true'][data-slide-to] {
+  width: 38px;
+  background: #fff;
+}
+
+.tv-library .school-slide-controls .slide-step {
+  min-width: 30px;
+  height: 30px;
+  font-size: 20px;
+  border-radius: 50%;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-library .school-slide-controls .slide-pause {
+  width: auto;
+  height: 28px;
+  font-size: 12px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: #062744a6;
+  white-space: nowrap;
+}
+
+/* Book & Spotlight cards */
+.tv-library .book-block__item a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
+.tv-library .book-block__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 87 / 121;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px #12365312;
+  background: #edf4f9;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tv-library .book-block__item:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px #12365324;
+}
+
+.tv-library .school-book-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  min-height: 2.9em;
+  margin-top: 10px;
+  color: #173c60;
+}
+
+.tv-library .book-block__item a:hover .school-book-name {
+  color: #0877c9;
+}
+
+.tv-library .video-block__item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 11px;
+  aspect-ratio: 16 / 10;
+  background: #082d53;
+  text-decoration: none;
+}
+
+.tv-library .video-block__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+.tv-library .video-block__item:hover img {
+  transform: scale(1.045);
+}
+
+.tv-library .video-block__item .meta {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #082d5314 25%, #05244300 38%, #052443d9 100%);
+}
+
+.tv-library .video-block__item .meta .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #fffffff0;
+  color: #07508f;
+  box-shadow: 0 2px 8px #06243c15;
+}
+
+.tv-library .school-spotlight-name {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 14px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Featured 3-col section */
+.tv-library .school-featured {
+  background: linear-gradient(110deg, #f0f8ff, #fff);
+}
+
+.tv-library .school-featured .library-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.tv-library .school-featured .library-icon {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.tv-library .school-feature-icon {
+  width: 100%;
+  aspect-ratio: 1.04;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #0c6eba, #083c74);
+  color: #e0f0ff;
+  position: relative;
+}
+
+.tv-library .school-feature-icon::after {
+  content: '';
+  width: 180px;
+  height: 180px;
+  position: absolute;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  right: -65px;
+  bottom: -60px;
+}
+
+.tv-library .school-feature-icon svg {
+  transition: transform 0.3s;
+}
+
+.tv-library .library-link:hover .school-feature-icon svg {
+  transform: translateY(-7px) rotate(-5deg);
+}
+
+.tv-library .school-feature-photo {
+  position: relative;
+}
+
+.tv-library .school-feature-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tv-library .feature-photo-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 22px 15px 15px;
+  background: linear-gradient(transparent, #063659d9);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tv-library .school-featured .library-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b3654;
+  margin: 14px 0 0;
+}
+
+/* News cards */
+.tv-library .school-news-status {
+  color: #62738a;
+  text-align: center;
+  font-size: 14px;
+  margin: -18px 0 26px;
+}
+
+.tv-library .school-news-source {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #18669c;
+  margin: 10px 0 4px;
+}
+
+.tv-library .school-news-date {
+  display: block;
+  font-size: 12px;
+  color: #617187;
+}
+
+.tv-library .card.box-solid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #e6eef5;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 6px 20px #14466e10;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.tv-library .card.box-solid:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #14466e22;
+}
+
+.tv-library .card.box-solid .card-img-top {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  background: #edf4f9;
+}
+
+.tv-library .card.box-solid .card-body {
+  padding: 16px 18px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tv-library .card.box-solid .card-heading {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #173c60;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 46px;
+}
+
+/* Resource tabs */
+.tv-library .school-resource-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tv-library .school-resource-tabs a {
+  padding: 9px 17px;
+  border: 1px solid #c5dce9;
+  border-radius: 7px;
+  text-decoration: none;
+  background: #f2f8fc;
+  color: #1d587e;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+}
+
+.tv-library .school-resource-tabs a:hover {
+  background: #e2eff9;
+}
+
+.tv-library .school-resource-tabs a[aria-current='page'] {
+  background: #0b60a9;
+  color: #fff;
+  border-color: #0b60a9;
+}
+
+/* Floating assistant */
+.tv-library .school-assistant {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.tv-library .school-assistant-toggle {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #c7dfef;
+  border-radius: 40px;
+  padding: 10px 18px 10px 10px;
+  background: #fff;
+  color: #164465;
+  box-shadow: 0 6px 25px #0d507424;
+  cursor: pointer;
+}
+
+.tv-library .school-assistant-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #0c68ac;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.tv-library .school-assistant-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.tv-library .school-assistant-label small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #647c8c;
+  margin-top: 2px;
+}
+
+.tv-library .school-help-panel {
+  width: 265px;
+  border: 1px solid #c9dfef;
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 30px #0d50742a;
+  margin-bottom: 10px;
+}
+
+.tv-library .school-help-panel h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #155781;
+}
+
+.tv-library .school-help-panel a {
+  display: block;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #245f88;
+  text-decoration: none;
+  border-bottom: 1px solid #eef4f9;
+}
+
+.tv-library .school-help-panel a:last-child {
+  border-bottom: 0;
+}
+
+.tv-library .school-help-panel a:hover {
+  color: #0959a7;
+  text-decoration: underline;
+}
+
+/* Book list item hover */
+.tv-library .book-item {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tv-library .book-item:hover {
+  box-shadow: 0 8px 24px #16578320;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  .tv-library .school-slide {
+    background-position: 60% center;
+  }
+  .tv-library .slide-students {
+    background-image: linear-gradient(90deg, #062d52e0, #062d5290), url('/thu-vien/reading-lights.jpg');
+  }
+  .tv-library .school-slide-copy {
+    max-width: 90%;
+    padding: 5px 0 35px;
+  }
+  .tv-library .school-slideshow {
+    height: 390px;
+  }
+  .tv-library .school-slide h1 {
+    font-size: 36px;
+  }
+  .tv-library .school-slide-intro {
+    font-size: 15px;
+  }
+  .tv-library .school-featured .library-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .tv-library .header-top {
+    display: none;
+  }
+  .tv-library .school-slide-copy {
+    max-width: 100%;
+  }
+  .tv-library .school-slide h1 {
+    font-size: 32px;
+  }
+  .tv-library .school-slide-controls .slide-pause {
+    min-width: 74px;
+  }
+  .tv-library .school-assistant {
+    bottom: 12px;
+    right: 12px;
+  }
+  .tv-library .school-assistant-toggle {
+    padding: 7px;
+  }
+  .tv-library .school-assistant-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-library .school-slide,
+  .tv-library .card.box-solid,
+  .tv-library .book-block__item img,
+  .tv-library .quicklink-block__item-circle,
+  .tv-library .socials__item-link,
+  .tv-library .library-portal-return {
+    transition: none;
+    transform: none;
+  }
+  .tv-library .school-slide.active {
+    transform: none;
+  }
+}
