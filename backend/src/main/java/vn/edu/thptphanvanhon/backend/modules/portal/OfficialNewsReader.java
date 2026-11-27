@@ -16,7 +16,11 @@ public final class OfficialNewsReader {
     }
 
     public List<PortalNewsArticle> load(NewsSourceRegistry.Feed feed) throws IOException, InterruptedException {
-        List<PortalNewsArticle> articles = parser.parse(feed, client.fetch(feed.source().url()));
+        return load(feed, client.fetch(feed.source().url()));
+    }
+
+    List<PortalNewsArticle> load(NewsSourceRegistry.Feed feed, String content) throws IOException, InterruptedException {
+        List<PortalNewsArticle> articles = parser.parse(feed, content);
         if (articles.isEmpty() && feed.source() != NewsSourceRegistry.Source.SCHOOL_DOCUMENTS) {
             throw new IOException("Nguồn không có bản tin phù hợp");
         }
