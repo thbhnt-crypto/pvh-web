@@ -1,6 +1,6 @@
 # Tiến độ theo tiêu chí Kế hoạch 3 (Claude cập nhật sau mỗi lần gộp mốc)
 
-Cập nhật: 2026-11-28 03:50 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
+Cập nhật: 2026-11-28 04:45 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
 
 Ký hiệu: ✅ đạt (đã kiểm trên master) · 🟡 một phần / đạt sơ bộ, còn phải kiểm khi nghiệm thu · 🔧 đang làm · ⬜ chưa bắt đầu.
 Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cuối (Kế hoạch 4), có ảnh minh chứng.
@@ -41,13 +41,13 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 ## Điểm TT22 + học bạ (DT) — đợt 3
 | Mã | Trạng thái | Ghi chú | Mốc |
 |---|---|---|---|
-| DT-01..06 | 🔧 | Backend: AGY-BE-M3 đã commit B–E (03:35), đang chạy test và viết báo cáo. Giao diện: AGY-M3 đã có code A–D, chưa commit. Học bạ có đủ cột TX/GK/CK (hợp đồng bổ sung 28/11) | AGY-BE-M3, AGY-M3 |
+| DT-01..06 | 🟡 | **Đã gộp** AGY-BE-M3 + AGY-M3 (backend 304/304, frontend 86/86). Claude tự kiểm trên dữ liệu thật: 30.240 ĐTBmhk + 15.116 ĐTBmcn tính lại **khớp 100%**, thi bù đúng, HS khác 403, học bạ 3 năm. **Còn sửa** (AGY-BE-M4 Phần H): chuyên đề học tập không phải môn riêng (tính 1 ĐĐGtx vào môn tương ứng, Điều 6.3 TT22), năm hiện tại phải đang học HK1. (Môn nhận xét giữ 02 lần ĐGtx/HK theo Điều 6.2.a — Claude đã nhầm khi nêu 4/3, AGY-BE đối chiếu văn bản gốc.) Giao diện mới thử dữ liệu mẫu → nối API thật ở AGY-M4 A | AGY-BE-M4 H, AGY-M4 A |
 | DT-03 | ⬜ | Tính tay 5 HS mẫu trên Excel để đối chiếu: làm ở đợt 6, **cần thầy cô xác nhận ngưỡng** (lưu ý Thông tư 89/2026) | đợt 6 |
 
 ## Thời khóa biểu (TKB) — đợt 3
 | Mã | Trạng thái | Ghi chú | Mốc |
 |---|---|---|---|
-| TKB-01..05 | 🔧 | Backend: xếp tự động 12 lớp, chỉnh tay, khóa tiết, duyệt rồi công bố (AGY-BE-M3 phần D đã commit). Giao diện AGY-M3 đang làm | AGY-BE-M3, AGY-M3 |
+| TKB-01..05 | 🟡 | **Đã gộp.** Claude kiểm: 2 bản công bố 0 trùng GV/lớp/phòng, đủ tiết mỗi lớp-môn, xếp tự động 0,53 giây (AGY-BE đo); HS xem TKB của tôi 29 tiết. Còn: e2e giao diện trên API thật (AGY-M4 A) | AGY-M4 A |
 
 ## Tổ chuyên môn (TCM), Thư viện + thẻ (TV), Ngân hàng đề (NHD)
 | Nhóm | Trạng thái | Ghi chú | Mốc |
@@ -60,17 +60,17 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | Mã | Trạng thái | Ghi chú |
 |---|---|---|
 | DL-01..06, DL-12, DL-13 | ✅ | Đã kiểm trên `thptphanvanhon_demo` (504 HS, 12 lớp, 52 cán bộ, 252 PH) |
-| DL-07..09 | 🔧 | Chờ seed 3 năm của AGY-BE-M3 (phần E đã commit) |
+| DL-07..09 | ✅ | Đã nạp vào bản chính, verify đạt; Claude kiểm độc lập TX/kết quả/TKB khớp |
 | DL-10..11 | ⬜ | Chờ mượn sách (đợt 4–5) |
 
 ## Tóm tắt
-- ✅ 11 mục · 🟡 14 mục · 🔧 đợt 3 (DT, TKB, DL-07..09) · ⬜ TCM, TV, NHD, TH-06/07/10/11, DT-03, DL-10/11.
+- Trên 61 tiêu chí KH3: ✅ 14 · 🟡 24 (TH-03/04/05/08/09, PQ-01..06, HS-01..03, DT-01/02/04/05/06, TKB-01..05) · 🔧 12 đợt 4 đang làm (TCM-01..04, TV-01..06, TH-06/07) · ⬜ 11 (NHD-01..06, TH-10/11, DT-03, DL-10/11).
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
 
 ## Lỗi phát hiện và đã sửa
 - **2026-11-28 04:05, cầu thư viện chặn POST qua 5173** (`d3b2e89`): từ lúc tích hợp, chat, đăng ký/đăng nhập, mượn sách và lưu vị trí đọc của `/thu-vien-so/` bị 403 khi mở qua 127.0.0.1:5173; các API GET vẫn chạy bình thường. Kiểm tra parity trước đó chỉ phủ GET nên không bắt được. Đã sửa và thử lại. **Đợt nghiệm thu phải thử cả thao tác POST** (chat, đăng ký, đăng nhập, mượn, lưu vị trí) qua 5173, không chỉ GET.
 
-## Số liệu thư viện số hiện có (đếm qua 5173 lúc 2026-11-28 04:15) — chuyển sang Java (V33) phải khớp
+## Số liệu thư viện số hiện có (đếm qua 5173 lúc 2026-11-28 03:40) — chuyển sang Java (V33) phải khớp
 | Nguồn | API | Số mục |
 |---|---|---|
 | Sách mở GDL (EPUB, có cuốn kèm âm thanh) | `/library/catalog` | **190** |
@@ -79,3 +79,8 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | Học liệu OpenStax (PDF) | `/resources/catalog` | **8** |
 | **Tổng** | | **417 đầu sách/tài liệu** (chưa tính tin tức thư viện) |
 Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy theo trang từ taphuan.nxbgd.vn khi đọc.
+
+## Cần thầy cô xác nhận trước nghiệm thu
+1. Ngưỡng xếp loại học tập/rèn luyện, danh hiệu theo TT22 và thay đổi nếu có của Thông tư 89/2026.
+2. Bảng tính tay 5 HS mẫu (DT-03).
+3. Cột ĐĐGtx của **cụm chuyên đề học tập** đặt ở học kỳ nào (mặc định cả HK1 và HK2; đổi được trong `grading_rules`).

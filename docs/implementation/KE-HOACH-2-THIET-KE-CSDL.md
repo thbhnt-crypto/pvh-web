@@ -187,7 +187,7 @@ Hai ràng buộc UQ trên bảo đảm ở mức database: **một lớp không 
 
 - Giao diện thư viện React đọc các bảng này qua API Java; các trang HTML do Python dựng trên khung dlib.vn sẽ bỏ khi bản React đạt kiểm tra (Kế hoạch 1, mục 4.0, bước 3). Không cần bảng nào cho template trang (2.355 trang lưu `data/pages/` không chuyển vào PostgreSQL).
 - Quản trị thư viện dùng vai trò `thu_thu`/`principal`, không còn quản trị viên riêng của thư viện.
-- Nội dung đọc (EPUB, âm thanh, trang SGK) giai đoạn đầu vẫn do dịch vụ Python nội bộ phục vụ; Java chỉ kiểm quyền rồi chuyển tiếp.
+- **Chỉ lưu thông tin sách, không lưu nội dung** (KH1 quyết định số 8): EPUB, âm thanh, trang SGK, PDF, ảnh do Java gọi thẳng bên thứ 3 và chuyển luồng; **không dùng `lib_media_cache`** (giữ bảng trống hoặc bỏ). Python tắt hẳn.
 - Sách giấy, thẻ, mượn tại quầy nằm ở V34; `lib_books` và `book_titles` tách riêng vì một bên là sách số đọc trực tuyến, một bên là sách giấy có bản vật lý.
 
 ### V34 — Thư viện: sách giấy, thẻ, mượn trả
