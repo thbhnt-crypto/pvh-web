@@ -16,7 +16,7 @@ Danh sách theo phạm vi người xem (HS chỉ thấy mình; PH thấy con; GV
 ### `GET /profiles/students/{id}`
 ```json
 {
-  "id": 13, "studentCode": "DEMO-HS-001", "moetStudentId": "7900000001",
+  "id": 13, "version": 0, "studentCode": "DEMO-HS-001", "moetStudentId": "7900000001",
   "identity": { "lastName": "Nguyễn", "middleName": "Minh", "firstName": "Anh", "fullName": "Nguyễn Minh Anh",
     "gender": "FEMALE", "dateOfBirth": "2009-03-14", "birthPlace": "TP. Hồ Chí Minh", "ethnicity": "Kinh",
     "religion": "Không", "nationality": "Việt Nam", "hometown": "Xã Bà Điểm, TP. Hồ Chí Minh",
@@ -28,7 +28,7 @@ Danh sách theo phạm vi người xem (HS chỉ thấy mình; PH thấy con; GV
     "youthUnionJoinedAt": "2025-03-26", "status": "STUDYING",
     "history": [ { "effectiveDate": "2025-09-05", "fromStatus": "STUDYING", "toStatus": "STUDYING",
       "fromClass": "11A2", "toClass": "12A1", "decisionNo": "…", "reason": "Lên lớp" } ] },
-  "family": [ { "relation": "FATHER", "fullName": "…", "birthYear": 1980, "occupation": "…", "workplace": "…",
+  "family": [ { "id": 51, "relation": "FATHER", "fullName": "…", "birthYear": 1980, "occupation": "…", "workplace": "…",
     "phone": "09•••••789", "email": null, "isPrimaryContact": true, "hasAccount": false } ],
   "sensitive": { "policyFlags": ["HO_NGHEO"], "healthInsuranceNo": "HS4•••••", "notesPrivate": null },
   "permissions": { "canEditContact": true, "canEditSchooling": false, "canViewSensitive": false }
@@ -37,11 +37,15 @@ Danh sách theo phạm vi người xem (HS chỉ thấy mình; PH thấy con; GV
 - `sensitive` = **`null`** khi người xem không có quyền (HS/PH/GVBM). Khi có quyền (BGH, giáo vụ, GVCN lớp mình) thì có dữ liệu, và mỗi lần xem được ghi `audit_logs`.
 - Các số CCCD/điện thoại trả **đã che** (`•`) trừ khi người xem có quyền sửa; giao diện chỉ hiển thị, không tự che lại.
 - `permissions` để giao diện ẩn/hiện nút sửa.
+- `version` (cấp ngoài cùng, bắt đầu 0) dùng chung cho cả hai PUT; mỗi PUT trả hồ sơ với `version` mới; sai version → 409.
+- `schooling.combination` = `null` cho tới khi có V29 (tổ hợp môn).
+- **GVBM xem HS lớp mình dạy:** vẫn trả đủ các nhánh để giao diện hiển thị, nhưng `contact = null`, `family = []`, `sensitive = null`; trong `identity` chỉ giữ họ tên, giới tính, ngày sinh, ảnh — các trường khác (CCCD, nơi sinh, quê quán, dân tộc, tôn giáo…) = `null`. HS/PH nhận dữ liệu đã che như trên.
 
 ### `PUT /profiles/students/{id}/contact` — sửa liên lạc (GVCN, giáo vụ)
 Thân: `{ "version": 3, "permanentAddress", "currentAddress", "phone", "personalEmail" }` → trả hồ sơ đầy đủ.
 ### `PUT /profiles/students/{id}/family` — thay danh sách gia đình (GVCN, giáo vụ)
 Thân: `{ "version": 3, "members": [ …như trên, không có hasAccount… ] }`.
+- `id` của member: có `id` = sửa dòng đó (giữ nguyên liên kết tài khoản `guardian_user_id` nếu là dòng của chính HS này); không có `id` = thêm mới (không tự gán tài khoản). Xóa một dòng **đang liên kết tài khoản** → 409 (phải hủy liên kết bằng thao tác riêng ở mốc sau).
 ### `GET /profiles/students/{id}/attendance-summary`, `/rewards`, `/library` — các tab phụ; trả mảng rỗng tới khi các mốc sau có dữ liệu.
 
 ## 2. Cán bộ, giáo viên, BGH
@@ -58,7 +62,7 @@ Thân: `{ "version": 3, "members": [ …như trên, không có hasAccount… ] }
   "identity": { "fullName": "Trần Thị B", "gender": "FEMALE", "dateOfBirth": "1985-07-02", "ethnicity": "Kinh",
     "hometown": "…", "identityNumber": "0791•••••001", "photoUrl": null },
   "contact": { "phone": "09•••••001", "email": "…@demo.example.test", "currentAddress": "…" },
-  "job": { "position": "GIAO_VIEN", "department": { "id": "TO_TOAN", "name": "Tổ Toán", "roleInDept": "HEAD" },
+  "job": { "position": "GIAO_VIEN", "department": { "id": "TO_TOAN", "name": "Tổ Toán", "roleInDept": "HEAD" },  // department = null nếu chưa thuộc tổ
     "mainSubject": "Toán", "employmentType": "BIEN_CHE", "professionalRank": "HANG_II",
     "joinedSectorAt": "2008-09-01", "joinedSchoolAt": "2026-08-15" },
   "qualifications": { "degree": "THAC_SI", "major": "Toán học", "trainingInstitution": "ĐH Sư phạm TP.HCM",
@@ -70,6 +74,8 @@ Thân: `{ "version": 3, "members": [ …như trên, không có hasAccount… ] }
 }
 ```
 ### `GET /profiles/me` — hồ sơ của chính người đăng nhập: `{ "kind": "STUDENT" | "STAFF" | "GUARDIAN", "profile": … }`.
+- `STUDENT` → như `GET /profiles/students/{id}`; `STAFF` → như `GET /profiles/staff/{userId}`.
+- `GUARDIAN` → `{ "userId": 20, "fullName": "…", "email": "…", "phone": "09•••••789", "children": [ StudentListItem… ] }` — chỉ con có liên kết `VERIFIED`.
 
 ## 3. Mã giá trị (hiển thị tiếng Việt ở giao diện)
 - `gender`: `MALE` Nam · `FEMALE` Nữ
@@ -83,3 +89,5 @@ Thân: `{ "version": 3, "members": [ …như trên, không có hasAccount… ] }
 - `policyFlags`: `CON_THUONG_BINH`, `CON_LIET_SI`, `HO_NGHEO`, `HO_CAN_NGHEO`, `KHUYET_TAT`, `DAN_TOC_THIEU_SO`
 
 Thay đổi hợp đồng: chỉ Claude sửa file này; Codex/AGY đề xuất qua hộp thư.
+
+Lịch sử: 28/11 — bổ sung theo CODEX-M2-Q1 (`version`, `family[].id`, hồ sơ GUARDIAN, `department` null, `combination` null, quy tắc GVBM).

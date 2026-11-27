@@ -515,11 +515,12 @@
       "path": "/gioi-thieu/c/99749",
       "file": "desktop--portal--gioi-thieu-c-99749.png",
       "status": 200,
-      "title": "TRƯỜNG THPT PHAN VĂN HỚN - Sở Giáo Dục và Đào Tạo TP. Hồ Chí Minh",
+      "title": "Giới thiệu · Bản duyệt",
       "externalHosts": [
         "fonts.googleapis.com",
         "fonts.gstatic.com"
-      ]
+      ],
+      "note": "Chụp lại 28/11 sau khi sửa lỗi chia đường dẫn (bản 27/11 bị React chiếm)"
     },
     {
       "viewport": "desktop",
@@ -749,11 +750,12 @@
       "path": "/gioi-thieu/c/99749",
       "file": "mobile--portal--gioi-thieu-c-99749.png",
       "status": 200,
-      "title": "TRƯỜNG THPT PHAN VĂN HỚN - Sở Giáo Dục và Đào Tạo TP. Hồ Chí Minh",
+      "title": "Giới thiệu · Bản duyệt",
       "externalHosts": [
         "fonts.googleapis.com",
         "fonts.gstatic.com"
-      ]
+      ],
+      "note": "Chụp lại 28/11 sau khi sửa lỗi chia đường dẫn (bản 27/11 bị React chiếm)"
     },
     {
       "viewport": "mobile",
