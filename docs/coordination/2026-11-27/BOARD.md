@@ -16,9 +16,11 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | [AGY-M1](tasks/AGY-M1.md) ✅ | AGY | **Toàn bộ giao diện thư viện số bằng React** ở `/thu-vien-moi/*`: mọi trang của bản cũ (trừ quản trị), đọc sách/SGK bọc JS cũ, tài khoản trường, so ảnh từng trang, 0 yêu cầu dlib. Gồm luôn AGY-T01 | — | ĐÃ GỘP (24 trang, 0 dlib) |
 | [CODEX-M2](tasks/CODEX-M2.md) ✅ | Codex | Giai đoạn 1 backend (V25, 403/404) + hồ sơ HS/cán bộ (V26, V27, API theo `contracts/PROFILE-API.md`) + script dữ liệu người 500 HS | CODEX-M1 | ĐÃ GỘP (291/291 test) |
 | [CODEX-M3](tasks/CODEX-M3.md) | Codex | Hợp đồng điểm/TKB (gửi AGY trước) + V28–V30 + bộ tính TT22, thi bù, học bạ, ký duyệt + thuật toán xếp TKB + dữ liệu điểm/chuyên cần/TKB 3 năm + mật khẩu demo | CODEX-M2 | PARTIAL — Codex hết quota, dừng ở `b6c1439` (hợp đồng + V28–V30 nháp + bộ tính + solver) |
-| [AGY-BE-M3](tasks/AGY-BE-M3.md) | AGY-BE (phiên Antigravity backend mới) | **Tiếp quản CODEX-M3** phần B–F: migration an toàn với điểm cũ, nối bộ tính + API điểm/học bạ, nối TKB + API, seed 3 năm + mật khẩu demo, test/verify | CODEX-M3 (partial) | **ĐÃ GIAO** |
-| [AGY-M3](tasks/AGY-M3.md) | AGY | Giao diện sổ điểm TT22 + thi bù, tổng kết/rèn luyện, học bạ (in PDF), TKB (xếp tự động, kéo thả, duyệt) + hàm `evidence()` theo KH4 | AGY-M2 | **ĐÃ GIAO** |
+| [AGY-BE-M3](tasks/AGY-BE-M3.md) ✅ | AGY-BE (phiên Antigravity backend mới) | **Tiếp quản CODEX-M3** phần B–F: migration an toàn với điểm cũ, nối bộ tính + API điểm/học bạ, nối TKB + API, seed 3 năm + mật khẩu demo, test/verify | CODEX-M3 (partial) | ĐÃ GỘP (304/304 live, seed 3 năm, TKB 0 trùng) |
+| [AGY-M3](tasks/AGY-M3.md) ✅ | AGY | Giao diện sổ điểm TT22 + thi bù, tổng kết/rèn luyện, học bạ (in PDF), TKB (xếp tự động, kéo thả, duyệt) + hàm `evidence()` theo KH4 | AGY-M2 | ĐÃ GỘP (86/86, e2e 9/9 — mới thử dữ liệu mẫu, nối API thật ở AGY-M4 A) |
 | [AGY-M2](tasks/AGY-M2.md) ✅ | AGY | Giao diện hồ sơ (dữ liệu mẫu → API thật), menu/tab theo vai trò, `?redirect=`, trang chính hiện "Xin chào", ổn định test, Playwright xuyên suốt | AGY-M1 | ĐÃ GỘP (80/80, e2e 5/5) |
+| [AGY-BE-M4](tasks/AGY-BE-M4.md) | AGY-BE | **Đợt 4 backend**: hợp đồng DEPT/LIBRARY trước; V31 khen thưởng/kỷ luật, V32 tổ CM; V33 thư viện số sang Java (190/219/8, đối chiếu Python 100%, chuyển tiếp nội dung); V34 sách giấy/thẻ/mượn trả/quá hạn + tác vụ hằng ngày; seed; DL-10/11 | AGY-BE-M3 | **ĐÃ GIAO** |
+| [AGY-M4](tasks/AGY-M4.md) | AGY | **Đợt 4 giao diện**: nối API thật điểm/TKB/hồ sơ + bỏ fallback dữ liệu mẫu; tổ CM; khen thưởng/kỷ luật; thư viện nối Java, sách giấy, thẻ & sách của tôi, quầy thủ thư; e2e NV-05/06 | AGY-M3, hợp đồng AGY-BE-M4 A | **ĐÃ GIAO** |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
 ## Đã xong
@@ -51,3 +53,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 — Bản chính chuyển sang DB `thptphanvanhon_demo` (V1–V27). Codex hết quota, CODEX-M3 PARTIAL (không gộp). Tạo worktree `agents/agy-be` (nhánh `agy-be/work` từ `b6c1439`), giao AGY-BE-M3 cho phiên Antigravity backend mới.
 - 28/11 — Nạp dữ liệu demo-school lên bản chính (504 HS, 336 tốt nghiệp, 52 cán bộ, 252 PH; verify đạt); mật khẩu demo chung `Demo@2026` cho tài khoản `demo_school_*`.
 - 28/11 — Gộp AGY-M2 (master 80/80 test frontend). Sửa Kế hoạch 4 theo góp ý chéo của AGY + 8 chuỗi nghiệp vụ thật. Giao AGY-M3.
+- 28/11 03:50 — Gộp AGY-BE-M3 (backend 304/304 live) và AGY-M3 (86/86). Sửa cầu thư viện chặn POST qua 5173 (`d3b2e89`). Lập `TIEN-DO-NGHIEM-THU.md`. Giao đợt 4: AGY-BE-M4 (ủy quyền V31–V34, thêm matcher SecurityConfig cho API thư viện công khai, khóa `app.library.*`) và AGY-M4.
