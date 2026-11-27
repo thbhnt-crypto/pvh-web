@@ -1,0 +1,145 @@
+id,title,source_file,source_line
+FEAT-M01-01,Cấu trúc Monorepo & Khởi chạy Docker Compose,docs/implementation/FEATURE-MATRIX.md,64
+FEAT-M01-02,Khởi tạo PostgreSQL 17 + pgvector & Flyway Migrations,docs/implementation/FEATURE-MATRIX.md,65
+FEAT-M01-03,Khởi tạo Redis (Namespace phiên Java & Queue RQ Python),docs/implementation/FEATURE-MATRIX.md,66
+FEAT-M01-04,Lưu trữ File MinIO (S3 compatible) & Dịch vụ Mailpit,docs/implementation/FEATURE-MATRIX.md,67
+FEAT-M01-05,Cấu hình Nginx Reverse Gateway định tuyến Same-Origin,docs/implementation/FEATURE-MATRIX.md,68
+FEAT-M01-06,"Khung Giao diện Tiêu chuẩn (Frontend Shell, AntD, Typography)",docs/implementation/FEATURE-MATRIX.md,69
+FEAT-M01-07,Bảng Transactional Outbox Event & Shared Audit Nền tảng,docs/implementation/FEATURE-MATRIX.md,70
+FEAT-M02-01,Đăng nhập hệ thống (Username/Email + Password),docs/implementation/FEATURE-MATRIX.md,78
+FEAT-M02-02,"Phiên làm việc an toàn (HttpOnly Cookie, Token chống CSRF)",docs/implementation/FEATURE-MATRIX.md,79
+FEAT-M02-03,Lấy thông tin tài khoản hiện tại (`/auth/me`),docs/implementation/FEATURE-MATRIX.md,80
+FEAT-M02-04,Đổi mật khẩu cá nhân có xác thực mật khẩu hiện tại,docs/implementation/FEATURE-MATRIX.md,81
+FEAT-M02-05,Đăng xuất an toàn & Hủy phiên làm việc phía máy chủ,docs/implementation/FEATURE-MATRIX.md,82
+FEAT-M02-06,Đăng ký tài khoản công khai & Xác minh mã qua Email,docs/implementation/FEATURE-MATRIX.md,83
+FEAT-M02-07,Quên mật khẩu & Gửi link đặt lại qua Email,docs/implementation/FEATURE-MATRIX.md,84
+FEAT-M02-08,Quản lý danh sách tài khoản người dùng hệ thống (Admin),docs/implementation/FEATURE-MATRIX.md,85
+FEAT-M02-09,"Tạo mới tài khoản cán bộ, giáo viên, học sinh",docs/implementation/FEATURE-MATRIX.md,86
+FEAT-M02-10,Cập nhật vai trò (Role) & Phạm vi công việc của người dùng,docs/implementation/FEATURE-MATRIX.md,87
+FEAT-M02-11,Đặt lại mật khẩu người dùng (Admin Password Reset),docs/implementation/FEATURE-MATRIX.md,88
+FEAT-M02-12,Xóa tài khoản người dùng (chặn tự xóa chính tài khoản admin),docs/implementation/FEATURE-MATRIX.md,89
+FEAT-M02-13,"Cơ chế phân quyền Scoped Grants (Trường, Tổ, Lớp, Môn, Con)",docs/implementation/FEATURE-MATRIX.md,90
+FEAT-M02-14,"Quản lý Phòng ban & Tổ chuyên môn (`departments`, `members`)",docs/implementation/FEATURE-MATRIX.md,91
+FEAT-M03-01,"Quản lý Năm học & Học kỳ hoạt động (`academic_years`, `terms`)",docs/implementation/FEATURE-MATRIX.md,99
+FEAT-M03-02,Quản lý Khối lớp & Danh mục lớp học (`classes`),docs/implementation/FEATURE-MATRIX.md,100
+FEAT-M03-03,Quản lý Danh mục Môn học (`subjects`) theo chương trình GDPT,docs/implementation/FEATURE-MATRIX.md,101
+FEAT-M03-04,Phân công Giảng dạy (GVCN & GV bộ môn theo môn/lớp),docs/implementation/FEATURE-MATRIX.md,102
+FEAT-M03-05,"Quản lý Hồ sơ học sinh (Thêm, Sửa, Xóa, Tra cứu chi tiết)",docs/implementation/FEATURE-MATRIX.md,103
+FEAT-M03-06,Nhập danh sách học sinh từ file CSV có kiểm tra lỗi & ghi log,docs/implementation/FEATURE-MATRIX.md,104
+FEAT-M03-07,Xuất danh sách học sinh ra file định dạng Excel/CSV,docs/implementation/FEATURE-MATRIX.md,105
+FEAT-M03-08,Xác minh và thiết lập liên kết Phụ huynh - Học sinh,docs/implementation/FEATURE-MATRIX.md,106
+FEAT-M03-09,Theo dõi Sĩ số và Biến động học sinh (chuyển đi/đến),docs/implementation/FEATURE-MATRIX.md,107
+FEAT-M04-01,Điểm danh học sinh theo ngày và buổi (Sáng/Chiều),docs/implementation/FEATURE-MATRIX.md,115
+FEAT-M04-02,"Ghi nhận trạng thái: Có mặt, Vắng có phép, Vắng không phép, Trễ",docs/implementation/FEATURE-MATRIX.md,116
+FEAT-M04-03,Khóa sổ điểm danh & Ràng buộc chống bản ghi trùng lặp,docs/implementation/FEATURE-MATRIX.md,117
+FEAT-M04-04,Nhật ký chỉnh sửa điểm danh có lý do & Optimistic Locking,docs/implementation/FEATURE-MATRIX.md,118
+FEAT-M04-05,Phụ huynh gửi đơn xin phép vắng học / trễ học trực tuyến,docs/implementation/FEATURE-MATRIX.md,119
+FEAT-M04-06,"Quy trình tiếp nhận, phê duyệt hoặc từ chối đơn xin nghỉ học",docs/implementation/FEATURE-MATRIX.md,120
+FEAT-M04-07,Học sinh và Phụ huynh theo dõi trạng thái đơn xin nghỉ,docs/implementation/FEATURE-MATRIX.md,121
+FEAT-M04-08,"Báo cáo chuyên cần theo lớp, khối và toàn trường",docs/implementation/FEATURE-MATRIX.md,122
+FEAT-M05-01,Bảng điểm điện tử kiểu SMAS (Minh họa nghiệp vụ demo),docs/implementation/FEATURE-MATRIX.md,130
+FEAT-M05-02,Giáo viên bộ môn xem bảng điểm lớp được phân công,docs/implementation/FEATURE-MATRIX.md,131
+FEAT-M05-03,"Nhập & Cập nhật điểm kiểm tra (Miệng, 15p, 1 tiết, Thi)",docs/implementation/FEATURE-MATRIX.md,132
+FEAT-M05-04,Quy trình đề xuất chỉnh sửa điểm sau khi đã công bố,docs/implementation/FEATURE-MATRIX.md,133
+FEAT-M05-05,Tra cứu điểm cá nhân của Học sinh (Đã đăng nhập),docs/implementation/FEATURE-MATRIX.md,134
+FEAT-M05-06,Hồi quy bảo mật: Chặn tra cứu điểm công khai không xác thực,docs/implementation/FEATURE-MATRIX.md,135
+FEAT-M05-07,Lịch báo giảng của Giáo viên (Thời khóa biểu giảng dạy),docs/implementation/FEATURE-MATRIX.md,136
+FEAT-M05-08,Quản lý Kế hoạch bài dạy (Giáo án điện tử theo tuần),docs/implementation/FEATURE-MATRIX.md,137
+FEAT-M05-09,Lịch phân công coi thi & Khảo thí giáo viên,docs/implementation/FEATURE-MATRIX.md,138
+FEAT-M05-10,Thời khóa biểu toàn trường theo lớp & tuần học,docs/implementation/FEATURE-MATRIX.md,139
+FEAT-M05-11,Lịch công tác tuần của Ban Giám Hiệu & Sự kiện trường,docs/implementation/FEATURE-MATRIX.md,140
+FEAT-M06-01,"Trang chủ, Banner trình chiếu (HeroSlider), Thanh Ticker",docs/implementation/FEATURE-MATRIX.md,148
+FEAT-M06-02,Menu điều hướng đa cấp & Responsive Mobile Drawer,docs/implementation/FEATURE-MATRIX.md,149
+FEAT-M06-03,"Khối thông tin Giới thiệu, Ban Giám Hiệu, Cơ cấu tổ chức",docs/implementation/FEATURE-MATRIX.md,150
+FEAT-M06-04,Không gian Văn hóa Hồ Chí Minh & Hoạt động truyền thống,docs/implementation/FEATURE-MATRIX.md,151
+FEAT-M06-05,Tin tức sự kiện & Thông báo nhà trường (Public Articles),docs/implementation/FEATURE-MATRIX.md,152
+FEAT-M06-06,Xem chi tiết bài viết trong Modal (ArticleModal),docs/implementation/FEATURE-MATRIX.md,153
+FEAT-M06-07,Luồng tin từ Sở GD&ĐT TP.HCM (Department Feed),docs/implementation/FEATURE-MATRIX.md,154
+FEAT-M06-08,Thư viện hình ảnh & Video hoạt động (Gallery),docs/implementation/FEATURE-MATRIX.md,155
+FEAT-M06-09,Chuyên mục Tuyển sinh vào lớp 10 (AdmissionSection),docs/implementation/FEATURE-MATRIX.md,156
+FEAT-M06-10,Sơ đồ website đầy đủ (SitemapModal),docs/implementation/FEATURE-MATRIX.md,157
+FEAT-M06-11,Tìm kiếm nội dung bài viết toàn trang (SearchModal),docs/implementation/FEATURE-MATRIX.md,158
+FEAT-M06-12,Soạn bài viết mới & Lưu nháp (Admin/BGH/Giáo vụ/Đoàn),docs/implementation/FEATURE-MATRIX.md,159
+FEAT-M06-13,Chỉnh sửa và Xóa bài viết,docs/implementation/FEATURE-MATRIX.md,160
+FEAT-M06-14,Quản lý Danh mục tin tức (Categories CRUD),docs/implementation/FEATURE-MATRIX.md,161
+FEAT-M06-15,Quy trình Duyệt bài viết & Yêu cầu chỉnh sửa của BGH,docs/implementation/FEATURE-MATRIX.md,162
+FEAT-M06-16,Đăng tin tự động theo lịch hẹn giờ (Asia/Ho_Chi_Minh),docs/implementation/FEATURE-MATRIX.md,163
+FEAT-M07-01,Danh mục tài liệu số & Tìm kiếm theo phân quyền,docs/implementation/FEATURE-MATRIX.md,171
+FEAT-M07-02,Đăng ký nhu cầu mượn sách & Tiếp nhận yêu cầu mượn,docs/implementation/FEATURE-MATRIX.md,172
+FEAT-M07-03,"Nộp đơn thủ tục hành chính trực tuyến (Chuyển trường, cấp bản sao)",docs/implementation/FEATURE-MATRIX.md,173
+FEAT-M07-04,Tra cứu tiến độ giải quyết hồ sơ theo mã bí mật,docs/implementation/FEATURE-MATRIX.md,174
+FEAT-M07-05,Hồi quy bảo mật: Chặn lộ toàn bộ danh sách hồ sơ hành chính,docs/implementation/FEATURE-MATRIX.md,175
+FEAT-M07-06,Hồi quy: Chặn cơ chế Fake-Success khi Backend gặp sự cố,docs/implementation/FEATURE-MATRIX.md,176
+FEAT-M07-07,"Cán bộ tiếp nhận, thẩm định & Cập nhật trạng thái hồ sơ",docs/implementation/FEATURE-MATRIX.md,177
+FEAT-M07-08,Tra cứu Lịch tiếp công dân định kỳ của Ban Giám Hiệu,docs/implementation/FEATURE-MATRIX.md,178
+FEAT-M07-09,Gửi thông tin liên hệ & Hộp thư phản ánh góp ý trực tuyến,docs/implementation/FEATURE-MATRIX.md,179
+FEAT-M08-01,Giáo viên xem danh sách bài tập đã giao & Số liệu nộp bài,docs/implementation/FEATURE-MATRIX.md,187
+FEAT-M08-02,Giáo viên giao bài tập về nhà mới kèm hạn nộp và file,docs/implementation/FEATURE-MATRIX.md,188
+FEAT-M08-03,Xem danh sách bài nộp của học sinh theo từng bài tập,docs/implementation/FEATURE-MATRIX.md,189
+FEAT-M08-04,Giáo viên chấm điểm (0-10) và gửi nhận xét bài làm,docs/implementation/FEATURE-MATRIX.md,190
+FEAT-M08-05,Học sinh xem danh sách bài tập được giao & Lọc trạng thái,docs/implementation/FEATURE-MATRIX.md,191
+FEAT-M08-06,Học sinh làm và nộp bài tập về nhà (Text / Attachment),docs/implementation/FEATURE-MATRIX.md,192
+FEAT-M08-07,"Học sinh tự luyện trắc nghiệm ""Chơi Mà Học"" (SGK 12)",docs/implementation/FEATURE-MATRIX.md,193
+FEAT-M08-08,Khởi tạo phòng thi đấu trắc nghiệm trực tiếp (Live Quiz),docs/implementation/FEATURE-MATRIX.md,194
+FEAT-M08-09,Học sinh tham gia Live Quiz bằng mã PIN & Gửi đáp án,docs/implementation/FEATURE-MATRIX.md,195
+FEAT-M08-10,Vòng quay may mắn gọi học sinh ngẫu nhiên (Lucky Wheel),docs/implementation/FEATURE-MATRIX.md,196
+FEAT-M08-11,Soạn câu hỏi trắc nghiệm mới vào Ngân hàng câu hỏi,docs/implementation/FEATURE-MATRIX.md,197
+FEAT-M08-12,Sổ nhận xét học sinh của Giáo viên chủ nhiệm,docs/implementation/FEATURE-MATRIX.md,198
+FEAT-M08-13,Hợp nhất bảo mật ứng dụng `teacher-dashboard.html`,docs/implementation/FEATURE-MATRIX.md,199
+FEAT-M09-01,Bảng điều khiển Tổng quan Đoàn trường (KPI & Thống kê),docs/implementation/FEATURE-MATRIX.md,207
+FEAT-M09-02,"Quản lý danh sách Đoàn viên (Tìm kiếm, Lọc lớp/trạng thái)",docs/implementation/FEATURE-MATRIX.md,208
+FEAT-M09-03,Thêm mới Đoàn viên & Kiểm tra chống trùng mã thẻ Đoàn,docs/implementation/FEATURE-MATRIX.md,209
+FEAT-M09-04,Chỉnh sửa và Xóa hồ sơ Đoàn viên (Tự động cập nhật sĩ số),docs/implementation/FEATURE-MATRIX.md,210
+FEAT-M09-05,"Quản lý danh mục Chi đoàn (30 lớp, Bí thư, Xếp loại)",docs/implementation/FEATURE-MATRIX.md,211
+FEAT-M09-06,Lập Kế hoạch hoạt động Đoàn & Quy trình duyệt 2 cấp (Bí thư / BGH),docs/implementation/FEATURE-MATRIX.md,212
+FEAT-M09-07,Điểm danh hoạt động Đoàn bằng DB Transaction,docs/implementation/FEATURE-MATRIX.md,213
+FEAT-M09-08,Bảng xếp hạng Thi đua các lớp theo tuần & năm học,docs/implementation/FEATURE-MATRIX.md,214
+FEAT-M09-09,"Điều chỉnh điểm thi đua (Cộng/Trừ điểm nề nếp, phong trào)",docs/implementation/FEATURE-MATRIX.md,215
+FEAT-M09-10,Xem lịch sử ghi nhận điểm thi đua của từng lớp,docs/implementation/FEATURE-MATRIX.md,216
+FEAT-M09-11,"Soạn thảo, Phê duyệt & Đăng bài viết Tin tức Đoàn",docs/implementation/FEATURE-MATRIX.md,217
+FEAT-M09-12,Đăng tải & Duyệt Video hoạt động Đoàn thanh niên,docs/implementation/FEATURE-MATRIX.md,218
+FEAT-M09-13,Báo cáo thống kê thi đua và cơ cấu đoàn viên theo khối,docs/implementation/FEATURE-MATRIX.md,219
+FEAT-M09-14,Nhật ký kiểm toán thao tác Đoàn trường (Youth Audit Log),docs/implementation/FEATURE-MATRIX.md,220
+FEAT-M09-15,Bục vinh danh thi đua học sinh (Podium Top 3),docs/implementation/FEATURE-MATRIX.md,221
+FEAT-M09-16,Quy trình 4 bước bình xét Bảng vàng danh hiệu,docs/implementation/FEATURE-MATRIX.md,222
+FEAT-M09-17,Bảng thành tích & Khen thưởng nhà trường (Achievements CRUD),docs/implementation/FEATURE-MATRIX.md,223
+FEAT-M10-01,Bàn làm việc Hiệu trưởng: Bảng điều khiển KPI toàn trường,docs/implementation/FEATURE-MATRIX.md,231
+FEAT-M10-02,Quản lý & Ban hành Thông báo chính thức của nhà trường,docs/implementation/FEATURE-MATRIX.md,232
+FEAT-M10-03,Thu hồi thông báo chính thức có hiệu lực ngay lập tức,docs/implementation/FEATURE-MATRIX.md,233
+FEAT-M10-04,Giám sát danh sách Giáo viên & Số tiết dạy trong tuần,docs/implementation/FEATURE-MATRIX.md,234
+FEAT-M10-05,Giám sát chất lượng học tập và xếp loại Học sinh toàn trường,docs/implementation/FEATURE-MATRIX.md,235
+FEAT-M10-06,Báo cáo phổ điểm khảo thí & Phân tích chất lượng giáo dục,docs/implementation/FEATURE-MATRIX.md,236
+FEAT-M10-07,"Thông báo nội bộ học sinh (Xem, Lọc, Đánh dấu đã đọc)",docs/implementation/FEATURE-MATRIX.md,237
+FEAT-M10-08,Gửi email thông báo khi tài khoản hoặc hồ sơ đổi trạng thái,docs/implementation/FEATURE-MATRIX.md,238
+FEAT-M10-09,Thống kê số lượt truy cập website thời gian thực (Site Stats),docs/implementation/FEATURE-MATRIX.md,239
+FEAT-M10-10,Bảng điều khiển Thống kê kỹ thuật hệ thống (Admin Stats),docs/implementation/FEATURE-MATRIX.md,240
+FEAT-M10-11,Bảng điều khiển Nhật ký kiểm toán hệ thống (Audit Logs UI),docs/implementation/FEATURE-MATRIX.md,241
+FEAT-M10-12,Hồ sơ cá nhân Hiệu trưởng & Cập nhật thông tin BGH,docs/implementation/FEATURE-MATRIX.md,242
+FEAT-M11-01,"Pipeline nạp tài liệu (PDF có text, DOCX, HTML đã duyệt)",docs/implementation/FEATURE-MATRIX.md,250
+FEAT-M11-02,Xử lý file PDF scan chưa OCR (Đánh dấu từ chối lập chỉ mục),docs/implementation/FEATURE-MATRIX.md,251
+FEAT-M11-03,Chia đoạn văn bản (Chunking) theo Tokenizer của Encoder,docs/implementation/FEATURE-MATRIX.md,252
+FEAT-M11-04,Lập chỉ mục Vector (pgvector) kết hợp Từ khóa (Hybrid Search RRF),docs/implementation/FEATURE-MATRIX.md,253
+FEAT-M11-05,Java kiểm tra phạm vi quyền và hiệu lực tài liệu trước LLM,docs/implementation/FEATURE-MATRIX.md,254
+FEAT-M11-06,Sinh câu trả lời có dẫn nguồn cố định qua OpenAI Responses API,docs/implementation/FEATURE-MATRIX.md,255
+FEAT-M11-07,Java tái thẩm định nguồn trích dẫn trước khi trả về Frontend,docs/implementation/FEATURE-MATRIX.md,256
+FEAT-M11-08,Chặn nguồn hết hiệu lực hoặc bị thu hồi tức thời (Mid-request revoke),docs/implementation/FEATURE-MATRIX.md,257
+FEAT-M11-09,Xử lý từ chối trả lời khi thiếu bằng chứng / câu ngoài phạm vi,docs/implementation/FEATURE-MATRIX.md,258
+FEAT-M11-10,Trợ lý hỏi đáp thông tin cá nhân qua Java API mẫu (Không qua RAG),docs/implementation/FEATURE-MATRIX.md,259
+FEAT-M11-11,"Giao diện Trợ lý AI Hỏi đáp, Tóm tắt tài liệu & Soạn nháp tin tức",docs/implementation/FEATURE-MATRIX.md,260
+FEAT-M12-01,Trích xuất đặc trưng với Encoder `paraphrase-multilingual-MiniLM-L12-v2`,docs/implementation/FEATURE-MATRIX.md,268
+FEAT-M12-02,Khởi tạo 3 khối MLP định tuyến (384 -> 128 -> ReLU -> 8),docs/implementation/FEATURE-MATRIX.md,269
+FEAT-M12-03,"Cơ chế học đa nhịp cập nhật sau 1, 4 và 8 minibatch",docs/implementation/FEATURE-MATRIX.md,270
+FEAT-M12-04,Tổng hợp xác suất dự đoán (Ensemble trọng số 1/3 mỗi khối),docs/implementation/FEATURE-MATRIX.md,271
+FEAT-M12-05,Phân loại 8 nhóm ý định phòng ban và gợi ý mở biểu mẫu,docs/implementation/FEATURE-MATRIX.md,272
+FEAT-M12-06,Bộ dữ liệu định tuyến 1.200 mẫu + 120 OOD Grouped Split,docs/implementation/FEATURE-MATRIX.md,273
+FEAT-M12-07,"Luồng huấn luyện 3 giai đoạn: Khởi tạo, Đợt 1, Đợt 2",docs/implementation/FEATURE-MATRIX.md,274
+FEAT-M12-08,Bộ 7 cấu hình đối chứng & Đánh giá mức độ quên (Forgetting Metric),docs/implementation/FEATURE-MATRIX.md,275
+FEAT-M12-09,Quy trình tiếp nhận & Phê duyệt phản hồi người dùng vào tập học,docs/implementation/FEATURE-MATRIX.md,276
+FEAT-M12-10,"Quản lý phiên bản Dataset, Model Checkpoint & Khả năng Rollback",docs/implementation/FEATURE-MATRIX.md,277
+FEAT-M13-01,Chuyển đổi 100% Frontend sang TypeScript nguyên bản,docs/implementation/FEATURE-MATRIX.md,285
+FEAT-M13-02,Loại bỏ hoàn toàn Runtime Node.js Express & Better-sqlite3 cũ,docs/implementation/FEATURE-MATRIX.md,286
+FEAT-M13-03,"Kiểm thử Tải Nghiệp vụ Java (50 người dùng đồng thời, p95 < 1s, lỗi < 1%)",docs/implementation/FEATURE-MATRIX.md,287
+FEAT-M13-04,"Kiểm thử Tải Dịch vụ AI (5 yêu cầu đồng thời, p95 < 15s)",docs/implementation/FEATURE-MATRIX.md,288
+FEAT-M13-05,Kiểm thử Sao lưu & Khôi phục sự cố thảm họa (PostgreSQL & MinIO),docs/implementation/FEATURE-MATRIX.md,289
+FEAT-M13-06,"Diễn tập sự cố: AI Service sập, Nghiệp vụ Java vẫn hoạt động bình thường",docs/implementation/FEATURE-MATRIX.md,290
+FEAT-M13-07,"Đóng gói nghiệm thu Docker Compose, Dữ liệu tổng hợp mẫu & Tài liệu",docs/implementation/FEATURE-MATRIX.md,291

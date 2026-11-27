@@ -1,0 +1,261 @@
+package vn.edu.thptphanvanhon.backend.modules.academic.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import jakarta.persistence.criteria.*;
+import vn.edu.thptphanvanhon.backend.core.audit.AuditService;
+import vn.edu.thptphanvanhon.backend.core.outbox.OutboxService;
+import vn.edu.thptphanvanhon.backend.core.error.AppException;
+import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
+import vn.edu.thptphanvanhon.backend.modules.academic.entity.*;
+import vn.edu.thptphanvanhon.backend.modules.academic.repository.*;
+import vn.edu.thptphanvanhon.backend.modules.academic.dto.AcademicDtos.*;
+import vn.edu.thptphanvanhon.backend.modules.academic.dto.AcademicYearDtos.*;
+import vn.edu.thptphanvanhon.backend.modules.academic.dto.ClassDtos.*;
+import vn.edu.thptphanvanhon.backend.modules.academic.dto.TermDtos.*;
+import vn.edu.thptphanvanhon.backend.modules.organization.repository.DepartmentRepository;
+import vn.edu.thptphanvanhon.backend.modules.user.entity.*;
+import vn.edu.thptphanvanhon.backend.modules.user.repository.*;
+import java.time.*;
+import java.util.*;
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly=true)
+public class AcademicService {
+    private final AcademicYearRepository years;
+    private final TermRepository terms;
+    private final ClassEntityRepository classes;
+    private final SubjectRepository subjects;
+    private final TeachingAssignmentRepository assignments;
+    private final StudentRepository students;
+    private final EnrollmentRepository enrollments;
+    private final UserRepository users;
+    private final RoleRepository roles;
+    private final GuardianRepository guardians;
+    private final GuardianStudentLinkRepository links;
+    private final DepartmentRepository departments;
+    private final PasswordEncoder passwords;
+    private final AcademicAccess access;
+    private final AuditService audit;
+    private final OutboxService outbox;
+
+    public List<TeacherOption> teachers(UserPrincipal p) { access.manage(p); return users.findAcademicTeachers().stream().map(u -> new TeacherOption(u.getId(),u.getFullName())).toList(); }
+
+    public static AppException invalid(String message) { return new AppException(HttpStatus.BAD_REQUEST,"INVALID_ACADEMIC_DATA",message); }
+    public static <T> T required(Optional<T> value) { return value.orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND,"NOT_FOUND","Không tìm thấy dữ liệu")); }
+    private static void dates(LocalDate start, LocalDate end) {
+        if (start == null || end == null || !start.isBefore(end)) throw invalid("Ngày bắt đầu phải trước ngày kết thúc");
+    }
+    private void event(UserPrincipal p, String action, Object id) {
+        audit.record(p.getId().toString(),"USER",action,"ACADEMIC",id.toString(),null,null,null,"SUCCESS");
+        outbox.publishEvent(action,"ACADEMIC",id.toString(),"{}");
+    }
+    public AcademicYearDto yearDto(AcademicYear y) { return new AcademicYearDto(y.getId(),y.getName(),y.getStartDate(),y.getEndDate(),y.isCurrent()); }
+    public TermDto termDto(Term t) { return new TermDto(t.getId(),t.getAcademicYear().getId(),t.getName(),t.getTermNumber(),t.getStartDate(),t.getEndDate(),t.isCurrent()); }
+    public ClassDto classDto(ClassEntity c) { return new ClassDto(c.getId(),c.getAcademicYear().getId(),c.getName(),c.getGradeLevel(),
+            c.getHomeroomTeacher()==null?null:c.getHomeroomTeacher().getId(),c.getHomeroomTeacher()==null?null:c.getHomeroomTeacher().getFullName(),
+            c.getRoomNumber(),Math.toIntExact(enrollments.countByClassEntityIdAndStatus(c.getId(),"STUDYING"))); }
+    public List<AcademicYearDto> years() { return years.findAll(Sort.by(Sort.Direction.DESC,"startDate")).stream().map(this::yearDto).toList(); }
+    @Transactional public AcademicYearDto createYear(CreateAcademicYearRequest r, UserPrincipal p) {
+        access.manage(p); dates(r.getStartDate(),r.getEndDate());
+        var y=years.saveAndFlush(AcademicYear.builder().name(r.getName().trim()).startDate(r.getStartDate()).endDate(r.getEndDate()).build());
+        if (r.isCurrent()) activateYear(y.getId(),p);
+        event(p,"ACADEMIC_YEAR_CREATED",y.getId()); return yearDto(y);
+    }
+    @Transactional public AcademicYearDto updateYear(Long id, UpdateAcademicYearRequest r, UserPrincipal p) {
+        access.manage(p); dates(r.getStartDate(),r.getEndDate()); var y=required(years.findById(id));
+        if (terms.findByAcademicYearIdOrderByTermNumberAsc(id).stream().anyMatch(t -> t.getStartDate().isBefore(r.getStartDate()) || t.getEndDate().isAfter(r.getEndDate())))
+            throw invalid("Khoảng ngày mới không bao gồm các học kỳ hiện có");
+        y.setName(r.getName().trim()); y.setStartDate(r.getStartDate()); y.setEndDate(r.getEndDate()); y.setUpdatedAt(Instant.now());
+        event(p,"ACADEMIC_YEAR_UPDATED",id); return yearDto(y);
+    }
+    @Transactional public AcademicYearDto activateYear(Long id, UserPrincipal p) {
+        access.manage(p); var y=required(years.findById(id));
+        years.deactivateOtherYears(id); years.flush();
+        // A current term must always belong to the current year.
+        terms.findByIsCurrentTrue().filter(t -> !t.getAcademicYear().getId().equals(id)).ifPresent(t -> t.setCurrent(false));
+        y.setCurrent(true); event(p,"ACADEMIC_YEAR_ACTIVATED",id); return yearDto(y);
+    }
+    public List<TermDto> terms(Long year) { return terms.findByAcademicYearIdOrderByTermNumberAsc(year).stream().map(this::termDto).toList(); }
+    @Transactional public TermDto saveTerm(Long yearId, Long id, CreateTermRequest r, UserPrincipal p) {
+        access.manage(p); dates(r.getStartDate(),r.getEndDate()); var y=required(years.findById(yearId));
+        if (r.getTermNumber()<1 || r.getTermNumber()>2 || r.getStartDate().isBefore(y.getStartDate()) || r.getEndDate().isAfter(y.getEndDate()))
+            throw invalid("Học kỳ phải thuộc khoảng ngày của năm học và mang số 1 hoặc 2");
+        var t=id==null?Term.builder().academicYear(y).build():required(terms.findById(id));
+        if (!t.getAcademicYear().getId().equals(yearId)) throw invalid("Học kỳ không thuộc năm học");
+        if (terms.findByAcademicYearIdOrderByTermNumberAsc(yearId).stream().anyMatch(other -> !Objects.equals(other.getId(),id)
+                && !r.getEndDate().isBefore(other.getStartDate()) && !r.getStartDate().isAfter(other.getEndDate())))
+            throw invalid("Các học kỳ không được chồng lấn ngày");
+        t.setName(r.getName().trim()); t.setTermNumber(r.getTermNumber()); t.setStartDate(r.getStartDate()); t.setEndDate(r.getEndDate());
+        t.setUpdatedAt(Instant.now()); t=terms.saveAndFlush(t);
+        if (r.isCurrent()) activateTerm(t.getId(),p);
+        event(p,"TERM_SAVED",t.getId()); return termDto(t);
+    }
+    @Transactional public TermDto activateTerm(Long id, UserPrincipal p) {
+        access.manage(p); var t=required(terms.findById(id));
+        if (!t.getAcademicYear().isCurrent()) throw invalid("Cần kích hoạt năm học trước");
+        terms.deactivateOtherTerms(id); terms.flush(); t.setCurrent(true);
+        event(p,"TERM_ACTIVATED",id); return termDto(t);
+    }
+    public Page<ClassDto> classes(Long yearId,Integer grade,String q,int page,int size,UserPrincipal p) {
+        if (page<1 || size<1 || size>100) throw invalid("Phân trang không hợp lệ");
+        // Catalog data only; student rosters use scoped /students.
+        return classes.searchClasses(yearId,grade,q,PageRequest.of(page-1,size,Sort.by("name"))).map(this::classDto);
+    }
+    private User teacher(Long id) {
+        var u=required(users.findById(id));
+        if (!"ACTIVE".equals(u.getStatus()) || u.getGrants().stream().noneMatch(g -> List.of("teacher","gv_bomon","gv_chunhiem").contains(g.getRole().getId())))
+            throw invalid("Phải chọn tài khoản giáo viên đang hoạt động");
+        return u;
+    }
+    @Transactional public ClassDto saveClass(Long id,CreateClassRequest r,UserPrincipal p) {
+        access.manage(p); if (r.getGradeLevel()<10 || r.getGradeLevel()>12) throw invalid("Khối phải từ 10 đến 12");
+        var y=required(years.findById(r.getAcademicYearId()));
+        var c=id==null?ClassEntity.builder().academicYear(y).build():required(classes.findById(id));
+        if (!c.getAcademicYear().getId().equals(y.getId())) throw invalid("Không đổi năm học của lớp đang có hồ sơ");
+        c.setName(r.getName().trim()); c.setGradeLevel(r.getGradeLevel()); c.setRoomNumber(r.getRoomNumber());
+        c.setHomeroomTeacher(r.getHomeroomTeacherId()==null?null:teacher(r.getHomeroomTeacherId())); c.setUpdatedAt(Instant.now());
+        c=classes.save(c); event(p,"CLASS_SAVED",c.getId()); return classDto(c);
+    }
+    public List<SubjectDto> subjects() { return subjects.findAll(Sort.by("name")).stream().map(this::subjectDto).toList(); }
+    private SubjectDto subjectDto(Subject s) { return new SubjectDto(s.getId(),s.getName(),s.getDepartment()==null?null:s.getDepartment().getId(),s.getCredits(),s.getWeeklyPeriods()); }
+    @Transactional public SubjectDto saveSubject(String id,SubjectInput r,UserPrincipal p) {
+        access.manage(p); if (!id.equals(r.id())) throw invalid("Không được đổi mã môn học");
+        var s=subjects.findById(id).orElseGet(() -> Subject.builder().id(id).build());
+        s.setName(r.name().trim()); s.setCredits(r.credits()); s.setWeeklyPeriods(r.weeklyPeriods());
+        s.setDepartment(r.departmentId()==null || r.departmentId().isBlank()?null:required(departments.findById(r.departmentId())));
+        subjects.save(s); event(p,"SUBJECT_SAVED",id); return subjectDto(s);
+    }
+    public List<AssignmentDto> assignments(Long yearId,Long termId,Long classId,Long teacherId,UserPrincipal p) {
+        var allowed=access.readableClasses(p,yearId);
+        return assignments.findAll().stream().filter(a -> (access.schoolReader(p) || a.getTeacher().getId().equals(p.getId()) || allowed.contains(a.getClassEntity().getId()))
+            && (yearId==null || yearId.equals(a.getAcademicYear().getId())) && (termId==null || a.getTerm()==null || termId.equals(a.getTerm().getId()))
+            && (classId==null || classId.equals(a.getClassEntity().getId())) && (teacherId==null || teacherId.equals(a.getTeacher().getId())))
+            .map(this::assignmentDto).toList();
+    }
+    private AssignmentDto assignmentDto(TeachingAssignment a) { return new AssignmentDto(a.getId(),a.getAcademicYear().getId(),a.getTerm()==null?null:a.getTerm().getId(),
+            a.getClassEntity().getId(),a.getClassEntity().getName(),a.getSubject().getId(),a.getSubject().getName(),a.getTeacher().getId(),a.getTeacher().getFullName()); }
+    @Transactional public AssignmentDto createAssignment(AssignmentInput r,UserPrincipal p) {
+        access.manage(p); var c=required(classes.findById(r.classId())); var t=r.termId()==null?null:required(terms.findById(r.termId()));
+        if (!c.getAcademicYear().getId().equals(r.academicYearId()) || (t!=null && !t.getAcademicYear().getId().equals(r.academicYearId())))
+            throw invalid("Lớp và học kỳ phải cùng năm học");
+        if (assignments.findByClassEntityId(c.getId()).stream().anyMatch(a -> a.getSubject().getId().equals(r.subjectId())
+            && (t==null || a.getTerm()==null || a.getTerm().getId().equals(t.getId())))) throw invalid("Lớp đã có phân công môn học trong kỳ này");
+        var a=assignments.save(TeachingAssignment.builder().academicYear(c.getAcademicYear()).term(t).classEntity(c)
+            .subject(required(subjects.findById(r.subjectId()))).teacher(teacher(r.teacherId())).build());
+        event(p,"TEACHING_ASSIGNED",a.getId()); return assignmentDto(a);
+    }
+    @Transactional public void deleteAssignment(Long id,UserPrincipal p) { access.manage(p); assignments.delete(required(assignments.findById(id))); event(p,"TEACHING_UNASSIGNED",id); }
+
+    public Page<StudentDto> students(Long yearId,Long classId,Integer grade,String status,String q,int page,int size,UserPrincipal p) {
+        if (page<1 || size<1 || size>100) throw invalid("Phân trang không hợp lệ");
+        if (!access.role(p,"principal","giao_vu","gv_chunhiem","gv_bomon","teacher","student","guardian")) AcademicAccess.denied();
+        var visibleClasses=access.readableClasses(p,yearId); var personal=access.personalStudents(p); boolean all=access.schoolReader(p);
+        Specification<Student> spec=(root,query,cb) -> {
+            List<Predicate> predicates=new ArrayList<>();
+            if (q!=null && !q.isBlank()) { String pattern="%"+q.trim().toLowerCase(Locale.ROOT).replace("\\","\\\\").replace("%","\\%").replace("_","\\_")+"%";
+                predicates.add(cb.or(cb.like(cb.lower(root.get("studentCode")),pattern,'\\'),cb.like(cb.lower(root.get("user").get("fullName")),pattern,'\\'))); }
+            var e=query.subquery(Long.class); var er=e.from(Enrollment.class);
+            List<Predicate> ep=new ArrayList<>(); ep.add(cb.equal(er.get("student").get("id"),root.get("id")));
+            if(yearId!=null) ep.add(cb.equal(er.get("academicYear").get("id"),yearId));
+            if(classId!=null) ep.add(cb.equal(er.get("classEntity").get("id"),classId));
+            if(grade!=null) ep.add(cb.equal(er.get("classEntity").get("gradeLevel"),grade));
+            if(status!=null && !status.isBlank()) ep.add(cb.equal(er.get("status"),status));
+            if (!all) {
+                Predicate own=personal.isEmpty()?cb.disjunction():root.get("id").in(personal);
+                // Scope the same enrollment row as the requested year/class.
+                ep.add(cb.or(own,visibleClasses.isEmpty()?cb.disjunction():cb.and(er.get("classEntity").get("id").in(visibleClasses),cb.equal(er.get("status"),"STUDYING"))));
+                if(yearId==null && classId==null && grade==null && (status==null || status.isBlank())) {
+                    e.select(er.get("id")).where(ep.toArray(Predicate[]::new)); predicates.add(cb.or(own,cb.exists(e)));
+                } else { e.select(er.get("id")).where(ep.toArray(Predicate[]::new)); predicates.add(cb.exists(e)); }
+            } else if(yearId!=null || classId!=null || grade!=null || (status!=null && !status.isBlank())) {
+                e.select(er.get("id")).where(ep.toArray(Predicate[]::new)); predicates.add(cb.exists(e));
+            }
+            return cb.and(predicates.toArray(Predicate[]::new));
+        };
+        return students.findAll(spec,PageRequest.of(page-1,size,Sort.by("studentCode"))).map(s -> studentDto(s,yearId));
+    }
+    public StudentDto student(Long id,Long year,UserPrincipal p) {
+        Long effectiveYear=year;
+        if(effectiveYear==null && !access.schoolReader(p) && !access.personalStudents(p).contains(id)) {
+            effectiveYear=required(years.findByIsCurrentTrue()).getId();
+        }
+        access.readStudent(p,id,effectiveYear); return studentDto(required(students.findById(id)),effectiveYear);
+    }
+    public StudentDto studentDto(Student s,Long year) {
+        var e=s.getEnrollments().stream().filter(x -> year==null || year.equals(x.getAcademicYear().getId()))
+            .max(Comparator.comparing(x -> x.getAcademicYear().getStartDate())).orElse(null);
+        return new StudentDto(s.getId(),s.getUser().getId(),s.getStudentCode(),s.getUser().getFullName(),s.getDateOfBirth(),s.getGender(),s.getEthnicity(),s.getBirthPlace(),s.getAddress(),
+            s.getEnrollmentYear(),s.getIdentityNumber(),e==null?null:e.getAcademicYear().getId(),e==null?null:e.getClassEntity().getId(),e==null?null:e.getClassEntity().getName(),e==null?"STUDYING":e.getStatus());
+    }
+    @Transactional public StudentDto createStudent(StudentInput r,UserPrincipal p) {
+        access.manage(p);
+        if (students.existsByStudentCode(r.studentCode()) || users.existsByUsername(r.studentCode())) throw invalid("Mã học sinh đã tồn tại");
+        if ((r.classId()==null)!=(r.academicYearId()==null)) throw invalid("Cần cung cấp cả lớp và năm học");
+        var u=User.builder().username(r.studentCode()).email(r.email()==null || r.email().isBlank()?r.studentCode().toLowerCase(Locale.ROOT)+"@students.invalid":r.email().trim().toLowerCase(Locale.ROOT))
+            .fullName(r.fullName().trim()).passwordHash(passwords.encode(UUID.randomUUID().toString())).mustChangePassword(true).build();
+        u.getGrants().add(UserRoleScope.builder().user(u).role(required(roles.findById("student"))).scopeType("GLOBAL").scopeId("*").build());
+        users.saveAndFlush(u);
+        var s=Student.builder().user(u).studentCode(r.studentCode()).dateOfBirth(r.dateOfBirth()).gender(r.gender()).ethnicity(r.ethnicity()==null||r.ethnicity().isBlank()?"Kinh":r.ethnicity())
+            .birthPlace(r.birthPlace()).address(r.address()).enrollmentYear(r.enrollmentYear()).identityNumber(blankNull(r.identityNumber())).build();
+        students.saveAndFlush(s);
+        if (r.classId()!=null) { var e=enroll(s,new EnrollmentInput(r.academicYearId(),r.classId(),"STUDYING")); s.getEnrollments().add(e); }
+        event(p,"STUDENT_CREATED",s.getId()); return studentDto(s,r.academicYearId());
+    }
+    static String blankNull(String s) { return s==null||s.isBlank()?null:s.trim(); }
+    @Transactional public StudentDto updateStudent(Long id,StudentUpdate r,UserPrincipal p) {
+        access.manage(p); var s=required(students.findForUpdate(id)); s.getUser().setFullName(r.fullName().trim());
+        s.setDateOfBirth(r.dateOfBirth()); s.setGender(r.gender()); s.setEthnicity(r.ethnicity()==null?"Kinh":r.ethnicity()); s.setBirthPlace(r.birthPlace());
+        s.setAddress(r.address()); s.setIdentityNumber(blankNull(r.identityNumber())); s.setUpdatedAt(Instant.now()); event(p,"STUDENT_UPDATED",id); return studentDto(s,null);
+    }
+    private Enrollment enroll(Student s,EnrollmentInput r) {
+        var c=required(classes.findById(r.classId())); if(!c.getAcademicYear().getId().equals(r.academicYearId())) throw invalid("Lớp không thuộc năm học được chọn");
+        var e=enrollments.findByStudentIdAndAcademicYearId(s.getId(),r.academicYearId()).orElseGet(() -> Enrollment.builder().student(s).academicYear(c.getAcademicYear()).build());
+        e.setClassEntity(c); e.setStatus(r.status()); e.setUpdatedAt(Instant.now()); return enrollments.saveAndFlush(e);
+    }
+    @Transactional public EnrollmentDto enrollStudent(Long id,EnrollmentInput r,UserPrincipal p) {
+        access.manage(p); var student=required(students.findForUpdate(id));
+        String before=enrollments.findByStudentIdAndAcademicYearId(id,r.academicYearId()).map(AcademicService::enrollmentSnapshot).orElse("null");
+        var e=enroll(student,r);
+        audit.record(p.getId().toString(),"USER","STUDENT_ENROLLED","ACADEMIC",id.toString(),null,null,
+            "{\"before\":"+before+",\"after\":"+enrollmentSnapshot(e)+"}","SUCCESS");
+        outbox.publishEvent("STUDENT_ENROLLED","ACADEMIC",id.toString(),"{}");
+        return new EnrollmentDto(e.getId(),id,r.academicYearId(),r.classId(),e.getStatus(),e.getEnrollDate());
+    }
+    private static String enrollmentSnapshot(Enrollment e) {
+        return "{\"academicYearId\":"+e.getAcademicYear().getId()+",\"classId\":"+e.getClassEntity().getId()+",\"status\":\""+e.getStatus()+"\"}";
+    }
+    private GuardianLinkDto linkDto(GuardianStudentLink l,boolean revealStudent) {
+        // A pending claim is not evidence of parentage. Do not reveal a child's name/code.
+        var s=revealStudent?students.findById(l.getStudent().getId()).orElse(null):null;
+        return new GuardianLinkDto(l.getId(),l.getGuardian().getId(),l.getGuardian().getUser().getFullName(),l.getStudent().getId(),
+            s==null?null:s.getStudentCode(),s==null?null:s.getUser().getFullName(),l.getRelationship(),l.getStatus(),l.getVerifiedBy(),l.getVerifiedAt(),l.getVerificationNotes(),l.getCreatedAt());
+    }
+    @Transactional public GuardianLinkDto requestLink(LinkRequest r,UserPrincipal p) {
+        if(!access.role(p,"guardian")) AcademicAccess.denied(); var guardian=required(guardians.findByUserId(p.getId()));
+        var student=required(students.findById(r.studentId()));
+        if(links.findByGuardianIdAndStudentId(guardian.getId(),r.studentId()).isPresent()) throw invalid("Đã có yêu cầu liên kết với học sinh này");
+        var l=links.save(GuardianStudentLink.builder().guardian(guardian).student(student.getUser()).relationship(r.relationship()).build());
+        event(p,"GUARDIAN_LINK_REQUESTED",l.getId()); return linkDto(l,false);
+    }
+    public List<GuardianLinkDto> myLinks(UserPrincipal p) {
+        if(!access.role(p,"guardian")) AcademicAccess.denied(); var g=required(guardians.findByUserId(p.getId()));
+        return links.findByGuardianId(g.getId()).stream().map(l -> linkDto(l,"VERIFIED".equals(l.getStatus()))).toList();
+    }
+    public List<GuardianLinkDto> pendingLinks(String status,UserPrincipal p) {
+        access.manage(p); return links.findByStatus(status).stream().map(l -> linkDto(l,true)).toList();
+    }
+    @Transactional public GuardianLinkDto decideLink(LinkDecision r,UserPrincipal p) {
+        access.manage(p); var l=required(links.findForUpdate(r.linkId()));
+        if(l.getGuardian().getUser().getId().equals(p.getId())) throw invalid("Người xác minh phải độc lập với người yêu cầu");
+        if(!"PENDING".equals(l.getStatus()) && !("VERIFIED".equals(l.getStatus()) && "REJECTED".equals(r.status()))) throw invalid("Liên kết không còn chờ duyệt");
+        l.setStatus(r.status()); l.setVerifiedBy(p.getId()); l.setVerifiedAt(Instant.now()); l.setVerificationNotes(r.verificationNotes().trim());
+        event(p,"GUARDIAN_LINK_"+r.status(),l.getId()); return linkDto(l,true);
+    }
+}

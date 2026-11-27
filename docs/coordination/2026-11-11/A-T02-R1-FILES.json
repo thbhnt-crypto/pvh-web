@@ -1,0 +1,173 @@
+{
+  "ticket": "AGY-A-T02-R1",
+  "generated_at": "2026-11-11T18:57:00+07:00",
+  "status": "READY_FOR_REVIEW",
+  "preserved_r0_artifacts": [
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T02.md",
+      "sha256": "29b8cca6d6b469c2e75465e118b70a1cb34bf45868ed25706f7f8849e73e35ae",
+      "description": "Original T02 ticket definition"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-REPORT.md",
+      "sha256": "26a3b539787e025eb3d457d77616a3fb8fb097bbcfe4849eaab60d3182d6fd2f",
+      "description": "Preserved R0 engineering report"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-TESTS.json",
+      "sha256": "e862cd62fbf56209001aa1ed79c5e183835e807964b498f72f631bb23a7359cd",
+      "description": "Preserved R0 test run results"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-FILES.json",
+      "sha256": "caa83aecdb6654a786c57e61601028d341950213eb95b79a11965854e8d8a764",
+      "description": "Preserved R0 file checksum manifest"
+    }
+  ],
+  "review_inputs": [
+    {
+      "path": "docs/coordination/2026-11-11/C-REVIEW-01.md",
+      "sha256": "77b01726e5a55c79f1b0374a3e605a6a22eb09f637d70bff547df01575c6bf24",
+      "description": "Codex review report detailing R0 issues"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T02-R1.md",
+      "sha256": "61044ad6edbef54ba01c743408defb9534fbd6ffe218d20a2185e1c438a47b3f",
+      "description": "Revision R1 ticket authorization and instructions"
+    }
+  ],
+  "r1_summary_reports": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-REPORT.md",
+      "sha256": "ce020b5f139a4068e9c17e636046c454f8775d7bf43df67f996d1f8539fb8787",
+      "description": "Revision R1 comprehensive engineering report"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-TESTS.json",
+      "sha256": "3663f57d473938a59017c3b978371cf2c6ff34aa7677b93de2733b71b58aa4bb",
+      "description": "Revision R1 machine-readable test results"
+    }
+  ],
+  "modified_repository_files": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "41a7a084cb8a457ce8245537bd752f8350a7d7051752628ee89acac4c7b294c9",
+      "change": "Removed Testcontainers dependencies; configured maven-surefire-plugin with -Xmx384m and forkCount=1"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.yml",
+      "sha256": "42950ef1d638f94c5367b181fb4f23b14b2ffa6ef4d90ea8a1b3beacf470839f",
+      "change": "Configured clean native local datasource profile pointing to 127.0.0.1:5432/55432"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AbstractIntegrationTest.java",
+      "sha256": "a141d361ccc3b37244ff44eeab31104b75bb5b73705df03384c4fe4d392ae530",
+      "change": "Native PG dynamic property source, sanitizeJdbcUrl (masks password/credentials/query), validateTestDatabaseSafety, verifyDatabaseReachable"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/DatabaseSafetyGuardTest.java",
+      "sha256": "f8bdf40394a7665bd6d00f62f7b23da08418f4161499b8bf57db580bca072881",
+      "change": "Unit regression tests covering demo/prod database safety refusal, test DB acceptance, safe URL sanitization without leaks, and offline diagnostics"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "01f83370df2c00eb41ec1d952b31dcab1f4a19e093a4ac99590ac14dc24c5d96",
+      "change": "Parameterized for POSTGRES_TEST_DB, POSTGRES_HOST, POSTGRES_PORT; disabled redis and mail health indicators for test profile"
+    },
+    {
+      "path": "infra/scripts/pg-native-preflight.ps1",
+      "sha256": "f25c34d002626ab44272329e4662f1fc56df3891504950ebf32f7e881307c82a",
+      "change": "Preflight script with major version 17 check, dual extension verification (vector AND uuid-ossp per DB), safe TCP socket disposal, PowerShell 5.1 compatibility"
+    },
+    {
+      "path": "infra/scripts/pg-native-setup-dbs.ps1",
+      "sha256": "3e58ce59f4c6a4dbe89bca9828daf242305fbc6a6dea30ce7f612c9f86dacf04",
+      "change": "Database setup script with ON_ERROR_STOP=1, non-interactive -w, portable psql auto-discovery, and UTF-8 stdin piping to bypass Windows Unicode path ANSI bugs"
+    },
+    {
+      "path": "infra/scripts/pg-native-init-dbs.sql",
+      "sha256": "8b23606027c73eeeb5e0d63bd5c4388427bae0039f8dc3b5e66a87609d4a7bfa",
+      "change": "Idempotent SQL creating thptphanvanhon and thptphanvanhon_test databases with uuid-ossp and vector extensions"
+    },
+    {
+      "path": "infra/scripts/pg-native-start.ps1",
+      "sha256": "ee7211655ed50887ce34409c0c55ffee6a53c21e66c47ff24eaac6b7edd2552d",
+      "change": "One-command portable PostgreSQL startup script running pg_ctl in user space"
+    },
+    {
+      "path": "infra/scripts/pg-native-stop.ps1",
+      "sha256": "b8beb732c5c100f86cf54fe36088db83a00616023537b8126df77f5d0808c57f",
+      "change": "One-command portable PostgreSQL fast shutdown script running pg_ctl"
+    }
+  ],
+  "native_postgres_binaries": [
+    {
+      "path": "D:/pvh-native/postgres17/pgsql/bin/postgres.exe",
+      "sha256": "52b66494b50eb6f2df9ec560b09e9ddc7eaa0af5a4247c1c144277ba82080486",
+      "version": "PostgreSQL 17.4 x86_64-windows",
+      "distribution": "EnterpriseDB official portable zip"
+    },
+    {
+      "path": "D:/pvh-native/postgres17/pgsql/bin/psql.exe",
+      "sha256": "2d0289d19cfea2c8c7dcab64fad5f2cbc30937254c1c32d5a928d4d371e13df6",
+      "version": "psql 17.4"
+    },
+    {
+      "path": "D:/pvh-native/postgres17/pgsql/bin/pg_ctl.exe",
+      "sha256": "d7e6d3939fa804da42dbf4c674784d0e35fbed13f3d4eed70b9aacd71f8e593d",
+      "version": "pg_ctl 17.4"
+    },
+    {
+      "path": "D:/pvh-native/postgres17/pgsql/lib/vector.dll",
+      "sha256": "a32db50bd195b00c5f83c0059c2fbbca7306bafe1ca934f7038adeef97beb36f",
+      "version": "pgvector v0.8.7 compiled with MSVC 2022 against PG 17.4 headers"
+    },
+    {
+      "path": "D:/pvh-native/postgres17/pgsql/share/extension/vector.control",
+      "sha256": "4c972b1aa862796dd8207e1030b36c10865726a7e33a74560fe47d957ee325a4"
+    },
+    {
+      "path": "D:/pvh-native/postgres17/data/postgresql.conf",
+      "sha256": "80b40d99da476bd6c8b279e65b0b04930ec8caef7e8d1c0196b392948f5cdc0a",
+      "port": 55432,
+      "listen_addresses": "127.0.0.1"
+    }
+  ],
+  "r1_raw_logs": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/preflight.log",
+      "sha256": "2b84168c270a6a10ef9fd4559ff294e98650b6a622fc1aaa0c9a5424fdb55fa5",
+      "description": "Preflight check on port 55432 - major version 17, extensions vector and uuid-ossp verified in both DBs"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/live-audit-rollback.log",
+      "sha256": "64bb1ec133f79afe2e698fbd9b93c9862fea2282c33fbb9bd2bc48c76d547d2f",
+      "description": "Live integration test log for AuditOutboxRollbackIntegrationTest (Flyway V1-V14 applied, 3 tests passed)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/live-m02-postgres.log",
+      "sha256": "3907bcb2c19ab804b668e6a73ea3b4660a8644acd21e6f647dd0575a79231efb",
+      "description": "Live integration test log for M02PostgresRedisIntegrationTest (2 tests passed)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/live-academic-attendance.log",
+      "sha256": "0fa77889f0e0f8a601a5d941369cccddf344fa5ffb2810934bbc07a3f6e31683",
+      "description": "Live integration test log for AcademicAttendanceIntegrationTest (500 CSV import & 10 concurrent writers, 2 tests passed)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/live-learning-quiz.log",
+      "sha256": "e6db6c7bffaf98e3c375edc64075fb8fa987f6bd86a023c8283c4af24dd08275",
+      "description": "Live integration test log for LearningQuizIntegrationTest (40 concurrent student quiz, 1 test passed)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/live-health-endpoint.log",
+      "sha256": "b32c2fbad8f5463cf27f082f041332b04a6e82227b20079ac43ef7692b719bc5",
+      "description": "Live integration test log for HealthEndpointTest (2 tests passed)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-logs/full-test-suite-live.log",
+      "sha256": "8476cc67a2b9a6650a707438435e13c17b1515baee7562b236294684b5590030",
+      "description": "Full backend test suite execution log with live integration enabled (146 tests run, 146 passed, 0 skipped, 0 failed)"
+    }
+  ]
+}

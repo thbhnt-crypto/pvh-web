@@ -1,0 +1,167 @@
+{
+  "ticket": "AGY-A-T02",
+  "generated_at": "2026-11-11T18:21:04+07:00",
+  "baseline": "PVH-20261111-HANDOFF-01",
+  "modified_files": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "41a7a084cb8a457ce8245537bd752f8350a7d7051752628ee89acac4c7b294c9",
+      "bytes": 5943,
+      "description": "Removed Testcontainers dependencies; added maven-surefire-plugin memory (384M) and single fork config"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AbstractIntegrationTest.java",
+      "sha256": "9aa2c2447f4cd0e5b5f6de60857af9e640ddee5aa57f1ee97c5e66174948649d",
+      "bytes": 4138,
+      "description": "Replaced Testcontainers with native PostgreSQL wiring, demo DB safety guard, and clear offline connection diagnostic"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/DatabaseSafetyGuardTest.java",
+      "sha256": "5138938a889f73964086420c2963ab33e4cb4ec44b13a713cbfa037a80c676c7",
+      "bytes": 2757,
+      "description": "Unit tests verifying safety guard refusal against demo/prod DBs and clear offline error diagnostic"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "3939496a0dc9b8951a470b6d66446ad2b42f53a0a12f8d92050ea8a867737c03",
+      "bytes": 1203,
+      "description": "Test profile configured for native PostgreSQL environment variables and disabled redis health probe"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.yml",
+      "sha256": "42950ef1d638f94c5367b181fb4f23b14b2ffa6ef4d90ea8a1b3beacf470839f",
+      "bytes": 763,
+      "description": "Local development profile configured for native PostgreSQL without modifying session/redis"
+    },
+    {
+      "path": "infra/scripts/pg-native-preflight.ps1",
+      "sha256": "8034b789917678499ced7d639a07e11e937a0b5742a99d5f974f1ff6566696b4",
+      "bytes": 4827,
+      "description": "Preflight diagnostic script for native PG17, pgvector extension, TCP connectivity and CLI tools"
+    },
+    {
+      "path": "infra/scripts/pg-native-init-dbs.sql",
+      "sha256": "8b23606027c73eeeb5e0d63bd5c4388427bae0039f8dc3b5e66a87609d4a7bfa",
+      "bytes": 757,
+      "description": "SQL script to create demo and test databases and install vector and uuid-ossp extensions"
+    },
+    {
+      "path": "infra/scripts/pg-native-setup-dbs.ps1",
+      "sha256": "5a7844a11665f8050a65ab2413023255328156f0766ea7a13a4bf7a03a70f2dc",
+      "bytes": 1261,
+      "description": "PowerShell wrapper to execute pg-native-init-dbs.sql via psql without secret leaks"
+    }
+  ],
+  "input_files": [
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "14304354a3429dc611ae08870cceb50991e8d9f46fbdeacaebd268c81cdd8432",
+      "bytes": 2559
+    },
+    {
+      "path": "backend/src/main/resources/application-demo.yml",
+      "sha256": "1e17a19d93de237b298e39e84bc3760447933e3a50abeac8d4849ac19a02d5fd",
+      "bytes": 73
+    },
+    {
+      "path": "backend/src/test/resources/test-schema.sql",
+      "sha256": "58cf0feba66d74ccfbcee6c8350e53d5eabcdf4aca9033dfe96e3c84d86c4e73",
+      "bytes": 263
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AuditOutboxRollbackIntegrationTest.java",
+      "sha256": "fb02e158b19a1e7de1ac578a04d4ee4657ada488404a1d89842dd894c1c87f0c",
+      "bytes": 6476
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AcademicAttendanceIntegrationTest.java",
+      "sha256": "93caeebdc430d952722ba89a2f3bb4bb5efff57032c7096360484c6969e092e2",
+      "bytes": 5463
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/LearningQuizIntegrationTest.java",
+      "sha256": "ef97c79028bb3145ab8d213b8916b36aaed1e4129add026688c68b8e47cd6543",
+      "bytes": 5056
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/M02PostgresRedisIntegrationTest.java",
+      "sha256": "0530717f06926af1851d125f5f071ce693a81b72e2460d67114ab02dce22fbb9",
+      "bytes": 2693
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/HealthEndpointTest.java",
+      "sha256": "88c8d19244295330cc2a060028aca10053bf3ac33aee1b5a97f39715f9587625",
+      "bytes": 1386
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__init_schema.sql",
+      "sha256": "4b0a0b36131584d0f52abd3c71d55730bbed092ab3df9131f562f1d5b34d6be5",
+      "bytes": 1962
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__identity_and_organization.sql",
+      "sha256": "721b82f661646418fe40faea1ef2379199967d8525ed015a6e0005cfa3bbc186",
+      "bytes": 9649
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__academic_structure.sql",
+      "sha256": "39a9c8d6bce60602b7dee328fba95b1e2b7e54d995937efe794de7de751536d0",
+      "bytes": 5895
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__academic_integrity.sql",
+      "sha256": "ae6a165f7b3bc8a5527b47e5e7b59d756ca113fc2302c57873b8311b151da91d",
+      "bytes": 2518
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__attendance_and_leave.sql",
+      "sha256": "286c05818cde582e03dfcd8244aafa7775fa2353ae036d65f8c8dc886a0caffd",
+      "bytes": 2771
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__grades_and_schedules.sql",
+      "sha256": "7cc7532bc81bbf62545073e579601211a6fd84bf440852788f27751398f786e9",
+      "bytes": 2447
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__public_content.sql",
+      "sha256": "23d5c93fbd5d5fdc03cd2e6baceaed91758c73313b800e53b243936ed5c0c0d3",
+      "bytes": 2497
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__library_and_administrative_requests.sql",
+      "sha256": "a456769b27496d6d8d245dadecda4bfa56db129ae29c1f23ce72c5df903005c9",
+      "bytes": 3181
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__learning_and_live_quiz.sql",
+      "sha256": "645e917e505266789a9e45b60944d649b463b08c5acb4a79ba0f65db055dbd3e",
+      "bytes": 3741
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V10__youth_emulation_and_honors.sql",
+      "sha256": "a3e16dcb18afde839e396b03dfb4809c47d8cbb5e53ae78eb521a169bcb10005",
+      "bytes": 3280
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V11__notifications_mail_and_statistics.sql",
+      "sha256": "3058f192748edb7d36ea91a6b7e1121e03537f4a04b910841dc1f8c4caf96883",
+      "bytes": 1193
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V12__attendance_branch_snapshot.sql",
+      "sha256": "56bba2bee67ae8036ab88581286752b22233acdb206a212eb83a59a2da7deb97",
+      "bytes": 278
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V13__knowledge_and_ai_feedback.sql",
+      "sha256": "276650c6d06a525a330456f73e29c388d2f4eabc56fc77327001545ca79f6141",
+      "bytes": 1804
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V14__model_releases.sql",
+      "sha256": "813d990fc318f3d15fa0597ecfde1334b5a011cb202b1c35e1317997e3658c8f",
+      "bytes": 469
+    }
+  ]
+}

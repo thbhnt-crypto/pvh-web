@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Bản duyệt cổng thông tin THPT Phan Văn Hớn với tin công khai từ trường và Sở GD&ĐT.">
+  <title>Trường THPT Phan Văn Hớn · Bản duyệt giao diện</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%23092e4c%27/%3E%3Cpath d=%27M24 17q-6-5-14-3v17q8-2 14 3 6-5 14-3V14q-8-2-14 3v17%27 fill=%27none%27 stroke=%27%23ffc366%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/assets/qrcode.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/translation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <div class="portal">
+    <header>
+      <div class="topbar">
+        <a class="portal-name" href="https://hcm.edu.vn/" target="_blank" rel="noopener" aria-label="HCM-EDU, cổng thông tin ngành Giáo dục và Đào tạo Thành phố Hồ Chí Minh"><span>HCM</span><b>-EDU</b></a>
+        <time id="now"></time>
+        <div class="top-tools">
+          <span class="text-tools">Cỡ chữ <button type="button" id="shrink" aria-label="Giảm cỡ chữ">A−</button><button type="button" id="grow" aria-label="Tăng cỡ chữ">A+</button></span>
+          <button type="button" class="top-english" data-lang="en">English</button>
+          <details class="school-group"><summary>Khối THPT</summary><div>
+            <a href="https://hcm.edu.vn/dsdonvi.aspx?codekhoi=THPT" target="_blank" rel="noopener">Danh sách khối THPT</a>
+            <a href="/">THPT Phan Văn Hớn</a>
+            <a href="https://thpttueduc.hcm.edu.vn/" target="_blank" rel="noopener">TH, THCS và THPT Tuệ Đức</a>
+            <a href="https://thpttruongchinh.hcm.edu.vn/" target="_blank" rel="noopener">THPT Trường Chinh</a>
+          </div></details>
+          <span class="preview-label">Bản duyệt</span>
+          <button class="icon-button menu-top" type="button" data-open="menu" aria-label="Mở menu" aria-haspopup="dialog"><span class="lines" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="masthead">
+        <a class="school-banner" href="/" aria-label="Về trang chủ Trường THPT Phan Văn Hớn">
+          <svg class="school-banner-art" viewBox="0 0 2000 272" role="img" aria-label="Trường THPT Phan Văn Hớn" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="banner-photo-fade"><stop stop-color="#ffffff"/><stop offset=".27" stop-color="#ffffff" stop-opacity=".97"/><stop offset=".43" stop-color="#ffffff" stop-opacity=".82"/><stop offset=".61" stop-color="#ffffff" stop-opacity=".51"/><stop offset=".78" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="banner-corner-blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3898d3"/><stop offset=".4" stop-color="#1266a6"/><stop offset="1" stop-color="#073873"/></linearGradient>
+              <linearGradient id="banner-corner-gold"><stop stop-color="#ba841d"/><stop offset=".3" stop-color="#ffe6a1"/><stop offset=".65" stop-color="#e2b34b"/><stop offset="1" stop-color="#f8db88"/></linearGradient>
+              <clipPath id="banner-logo-clip"><ellipse cx="201" cy="117" rx="97" ry="98"/></clipPath>
+              <clipPath id="banner-name-clip"><rect x="394" y="18" width="1184" height="139"/></clipPath>
+              <filter id="banner-name-matte" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 2.7"/>
+                <feComponentTransfer><feFuncA type="table" tableValues="0 0 1 1"/></feComponentTransfer>
+              </filter>
+            </defs>
+            <rect width="2000" height="272" fill="#f7fbff"/>
+            <image class="school-campus-photo" href="/assets/school-phoenix-vnn.jpg" x="540" y="0" width="1460" height="272" preserveAspectRatio="xMidYMid slice"/>
+            <rect width="2000" height="272" fill="url(#banner-photo-fade)"/>
+            <g class="banner-corner-decoration" aria-hidden="true">
+              <path d="M0 182C140 230 290 257 665 272H0Z" fill="url(#banner-corner-blue)"/>
+              <path d="M0 175C145 224 316 257 760 272" fill="none" stroke="url(#banner-corner-gold)" stroke-width="6"/>
+              <path d="M0 203C132 248 302 268 506 272" fill="none" stroke="#64c7e1" stroke-width="9" opacity=".8"/>
+              <path d="M2000 182C1860 230 1710 257 1335 272H2000Z" fill="url(#banner-corner-blue)"/>
+              <path d="M2000 175C1855 224 1684 257 1240 272" fill="none" stroke="url(#banner-corner-gold)" stroke-width="6"/>
+              <path d="M2000 203C1868 248 1698 268 1494 272" fill="none" stroke="#64c7e1" stroke-width="9" opacity=".8"/>
+              <path d="M0 270H2000" fill="none" stroke="#12558e" stroke-width="4"/>
+            </g>
+            <desc>Ảnh trang trí sân trường và hoa phượng đỏ từ bài Hoa phượng nở rực rỡ nhưng sân trường vắng bóng học trò, báo VietNamNet.</desc>
+            <image href="/assets/school-banner-original.png" width="2000" height="272" clip-path="url(#banner-logo-clip)"/>
+            <g clip-path="url(#banner-name-clip)"><image href="/assets/school-banner-original.png" width="2000" height="272" filter="url(#banner-name-matte)"/></g>
+          </svg>
+        </a>
+        <h1 class="masthead-title">Trường THPT Phan Văn Hớn</h1>
+      </div>
+    </header>
+    <div class="sticky-tools">
+      <nav class="main-nav" aria-label="Menu chính">
+        <button class="home-button" type="button" data-category="home" aria-label="Trang chủ"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 10v10h4.4v-6h4.2v6h4.4V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><img class="compact-school-mark" alt="" src="https://filethpt.hcm.shieldix.app/uploadimages/config/2026/thptphanvanhon/logo_207202693.jpg" referrerpolicy="no-referrer"></button>
+        <div class="nav-dropdown"><a id="about-label" class="nav-menu-trigger" href="/gioi-thieu/c/99749" data-category="about" aria-haspopup="true" aria-expanded="false">Giới thiệu</a><div id="about-menu" class="nav-options"></div></div>
+        <button type="button" data-category="news">Tin tức sự kiện</button>
+        <button type="button" data-category="documents">Văn bản</button>
+        <button type="button" data-category="calendar">Lịch công tác</button>
+        <button type="button" data-category="professional">Hoạt động chuyên môn</button>
+        <button type="button" data-category="video">Tin video</button>
+        <button type="button" data-category="unions">Hoạt động đoàn thể</button>
+        <a href="/thu-vien-so/" data-category="library">Thư viện số</a>
+        <button type="button" data-category="contact">Liên hệ</button>
+        <button class="nav-grid" type="button" data-open="menu" aria-label="Tất cả chuyên mục" aria-haspopup="dialog"><span class="grid-icon" aria-hidden="true"></span></button>
+      </nav>
+      <div class="utility">
+        <div class="welcome"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 10 4-.4 10-4v12l-10-4-4-.4v-3Zm4 3.5 1.5 5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="welcome-clip"><span class="welcome-motion" data-translate="welcome">Chào mừng bạn đến với website Trường THPT Phan Văn Hớn</span></span></div>
+        <a class="rss-link" href="/rss"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3a12 12 0 0 1 12 12M3 8a7 7 0 0 1 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="3.5" cy="14.5" r="1.5" fill="currentColor"/></svg>RSS</a>
+        <details id="language-picker" class="language"><summary><img src="https://thptphanvanhon.hcm.edu.vn/Images/co/vi.svg" alt="" width="21" height="15" id="language-flag"><span id="language-label">Tiếng Việt</span></summary><div>
+          <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+        </div></details>
+        <div id="translation-status" class="translation-status" role="status" hidden></div>
+        <form id="search-form" class="search" role="search">
+          <input id="query" type="search" maxlength="120" placeholder="Từ khóa tìm kiếm" aria-label="Từ khóa tìm kiếm" required>
+          <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </form>
+      </div>
+    </div>
+
+    <main id="main" class="layout" data-view="home">
+      <aside class="left-column" aria-labelledby="categories-title">
+        <section class="panel categories">
+          <h2 id="categories-title" class="panel-heading" data-translate="categories">Danh mục</h2>
+          <div id="sidebar"></div>
+        </section>
+        <div id="left-modules"></div>
+      </aside>
+
+      <div class="news-column">
+        <section id="home-content" aria-label="Tin nổi bật">
+          <div class="hero" id="hero">
+            <button type="button" id="hero-story" class="hero-story" aria-label="Đọc bài nổi bật">
+              <img id="hero-photo" alt="" hidden>
+              <span class="hero-shade"></span>
+              <span class="hero-copy"><span id="hero-category" class="hero-label">Thông báo</span><strong id="hero-title">Đang tải tin từ nguồn chính thức…</strong></span>
+            </button>
+            <button type="button" class="slide-button previous" id="previous" aria-label="Tin nổi bật trước">‹</button>
+            <button type="button" class="slide-button next" id="next" aria-label="Tin nổi bật sau">›</button>
+            <div class="slide-dots" id="slide-dots" aria-label="Chọn tin nổi bật"></div>
+          </div>
+          <div class="story-grid" id="featured"></div>
+          <div id="middle-modules"></div>
+
+          <section class="panel department" aria-labelledby="department-title">
+            <div class="section-header"><h2 id="department-title" class="panel-heading" data-translate="department">Tin từ Sở GD&ĐT</h2><a href="https://hcm.edu.vn/" target="_blank" rel="noopener" data-translate="source">Xem nguồn</a></div>
+            <div class="tabs" id="department-tabs" aria-label="Loại tin từ Sở"></div>
+            <div id="department-news"></div><div class="sync-row"><span id="sync-status" role="status">Đang đọc nguồn tin…</span><button type="button" id="sync-button" data-translate="refresh">Làm mới tin</button></div>
+          </section>
+
+          <section class="panel latest" aria-labelledby="latest-title">
+            <div class="section-header"><h2 id="latest-title" class="panel-heading" data-translate="latest">Tin mới của trường</h2><button type="button" data-category="allSchool" data-translate="viewAll">Xem tất cả</button></div>
+            <div id="latest-news"></div>
+          </section>
+        </section>
+
+        <section class="browser-content" id="browser-content" aria-labelledby="listing-title" hidden>
+          <nav class="listing-breadcrumb" id="listing-breadcrumb" aria-label="Đường dẫn chuyên mục">
+            <a href="/" data-category="home">Trang chủ</a><span aria-hidden="true">›</span><span id="listing-crumb" aria-current="page"></span>
+          </nav>
+          <div class="listing-header">
+            <div><p id="listing-kicker" hidden></p><h2 id="listing-title" tabindex="-1"></h2></div>
+            <div id="category-search"></div>
+          </div>
+          <nav class="tabs category-tabs" id="subcategories" aria-label="Chuyên mục con"></nav>
+          <div id="listing-tools"></div>
+          <p id="listing-status" class="listing-status" role="status" hidden></p>
+          <div id="list-results"></div>
+        </section>
+        <section id="article-page" class="reading-page" aria-labelledby="article-title" hidden>
+          <nav class="article-breadcrumb" aria-label="Đường dẫn bài viết">
+            <button type="button" data-category="home">Trang chủ</button><span aria-hidden="true">/</span>
+            <button type="button" id="article-parent"></button>
+          </nav>
+          <article id="article-content">
+            <h2 id="article-title" tabindex="-1"></h2>
+            <div class="article-utility">
+              <div class="article-utility-head">
+                <div class="article-facts"><p class="date" id="article-date"></p><p id="article-views" class="date" hidden></p></div>
+                <nav class="article-sharing" aria-label="Chia sẻ bài viết">
+              <a id="article-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <button id="article-zalo" type="button">Zalo</button>
+              <button id="copy-article" type="button">Sao chép liên kết</button>
+              <button id="article-more-share" type="button">Các cách chia sẻ khác</button>
+              <button id="article-qr" type="button" hidden>Mã QR bài viết</button>
+                  <span id="copy-status" role="status"></span>
+                </nav>
+              </div>
+            <div class="article-toolbar" role="group" aria-label="Tiện ích đọc bài">
+              <button type="button" id="article-spacing-down">Giảm giãn dòng</button>
+              <button type="button" id="article-spacing-up">Tăng giãn dòng</button>
+              <button type="button" id="article-smaller" aria-label="Giảm cỡ chữ bài viết">A−</button>
+              <button type="button" id="article-reset" aria-label="Cỡ chữ bài viết mặc định">A</button>
+              <button type="button" id="article-larger" aria-label="Tăng cỡ chữ bài viết">A+</button>
+              <label>Phông chữ<select id="article-font"><option value="Roboto">Roboto</option><option value="Arial">Arial</option><option value="Open Sans">Open Sans</option><option value="Times New Roman">Times New Roman</option><option value="Calibri">Calibri</option><option value="Tahoma">Tahoma</option></select></label>
+              <button type="button" id="article-contrast-up">Tăng tương phản</button>
+              <button type="button" id="article-contrast-down">Giảm tương phản</button>
+              <button type="button" id="article-read" aria-pressed="false">Nghe văn bản</button>
+              <button type="button" id="article-stop" disabled>Dừng nghe</button>
+              <button type="button" id="article-print">In bài</button>
+            </div>
+            </div>
+            <button type="button" id="article-image-button" aria-label="Phóng to ảnh bài viết" hidden><img id="article-photo" alt=""></button>
+            <p id="article-summary" aria-live="polite"></p>
+            <div id="article-body"></div>
+            <div id="article-links"></div><div id="article-files"></div>
+            <div class="article-actions"><a class="source-link" id="article-source" target="_blank" rel="noopener">Đọc toàn văn tại nguồn</a></div>
+          </article>
+          <section class="article-services" aria-label="Tiện ích hành chính số">
+            <h3>Tiện ích hành chính số</h3>
+            <button type="button" data-category="publicServices">Thủ tục hành chính</button>
+            <button type="button" data-category="weekly">Lịch công tác tuần</button>
+            <button type="button" data-category="allDocuments">Văn bản chỉ đạo mới nhất</button>
+          </section>
+          <div id="article-related"></div>
+        </section>
+      </div>
+
+      <aside aria-label="Tiêu điểm và tiện ích" class="right-column">
+        <section class="panel focus-panel">
+          <h2 class="panel-heading" data-translate="focus">Tiêu điểm</h2>
+          <div id="focus-news" class="focus-list" tabindex="0" aria-label="Danh sách tin tiêu điểm"></div>
+        </section>
+        <div id="right-modules"></div>
+        <section class="panel quick">
+          <h2 class="panel-heading" data-translate="quick">Tiện ích</h2>
+          <button type="button" data-category="admissions">Tuyển sinh lớp 10</button>
+          <button type="button" data-category="procedure">Thủ tục hành chính</button>
+          <button type="button" data-category="schedule">Thời khóa biểu</button>
+          <button type="button" data-open="menu" data-translate="sitemap">Sơ đồ chuyên mục</button>
+        </section>
+      </aside>
+      <aside class="panel reading-sidebar" aria-labelledby="reading-sidebar-title" hidden>
+        <h2 id="reading-sidebar-title" class="panel-heading">Tin tức nổi bật</h2>
+        <div id="reading-news"></div>
+      </aside>
+    </main>
+
+    <nav class="footer-menu" aria-label="Điều hướng cuối trang">
+      <button type="button" data-category="home">Trang chủ</button><button type="button" data-category="about">Giới thiệu</button>
+      <button type="button" data-category="news">Tin tức sự kiện</button><button type="button" data-category="documents">Văn bản</button>
+      <button type="button" data-category="calendar">Lịch công tác</button><button type="button" data-category="professional">Hoạt động chuyên môn</button>
+      <button type="button" data-category="video">Tin video</button><button type="button" data-category="unions">Hoạt động đoàn thể</button>
+    </nav>
+    <footer>
+      <div class="footer-portal"><p>Liên hệ với chúng tôi</p><strong>Trường THPT Phan Văn Hớn</strong><span>Bản duyệt giao diện · Tin công khai từ trường và Sở GD&ĐT</span></div>
+      <nav aria-label="Truy cập nhanh">
+        <h2 class="footer-quick-heading">Truy cập nhanh</h2>
+        <a href="https://moet.gov.vn" target="_blank" rel="noopener">Bộ Giáo dục và Đào tạo</a>
+        <a href="https://dichvucong.gov.vn" target="_blank" rel="noopener">Cổng Dịch vụ công Quốc gia</a>
+        <button type="button" data-open="menu" data-translate="sitemap">Sơ đồ chuyên mục</button>
+        <a href="/lienhe" data-category="contact">Liên hệ cổng trường</a>
+        <a href="/rss">RSS</a>
+        <button type="button" data-category="contact">Kết nối với chúng tôi</button>
+      </nav>
+    </footer>
+    <button type="button" id="to-top" aria-label="Về đầu trang" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 15 7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="dialog-header"><h2 id="menu-title" data-translate="menu">Tất cả chuyên mục</h2><form method="dialog"><button class="close" aria-label="Đóng menu">×</button></form></div>
+    <label class="visually-hidden" for="menu-query">Tìm nhanh chuyên mục</label>
+    <input type="search" id="menu-query" placeholder="Tìm nhanh chuyên mục…">
+    <div class="menu-items" id="menu-items"></div><div id="menu-sitemap"></div>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog" aria-label="Ảnh bài viết phóng to">
+    <form method="dialog"><button class="close" aria-label="Đóng ảnh">×</button></form>
+    <img id="enlarged-image" alt="">
+    <a id="original-image" target="_blank" rel="noopener">Mở ảnh gốc</a>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-header"><h2 id="share-title">Chia sẻ bài viết</h2><form method="dialog"><button class="close" aria-label="Đóng chia sẻ">×</button></form></div>
+    <p id="share-help"></p>
+    <img id="share-qr" alt="Mã QR liên kết bài viết" hidden>
+    <div id="share-actions"></div>
+    <p id="share-status" role="status"></p>
+  </dialog>
+</body>
+</html>

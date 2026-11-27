@@ -1,0 +1,68 @@
+{
+  "kind": "SCREENSHOT_SLIDESHOW_NOT_FULL_ACCEPTANCE",
+  "syntheticFixtures": true,
+  "headless": true,
+  "durationSeconds": 30,
+  "steps": [
+    {
+      "step": 1,
+      "title": "Khách — Cổng thông tin công khai",
+      "route": "/",
+      "seconds": 0
+    },
+    {
+      "step": 2,
+      "title": "Khách — Dịch vụ công và mã tra cứu bí mật",
+      "route": "/dich-vu-cong",
+      "seconds": 3
+    },
+    {
+      "step": 3,
+      "title": "Quản trị — Tài khoản và phân quyền theo phạm vi",
+      "route": "/admin/nguoi-dung",
+      "seconds": 6
+    },
+    {
+      "step": 4,
+      "title": "Giáo vụ — Năm học, lớp, hồ sơ và liên kết phụ huynh",
+      "route": "/portal/hoc-vu",
+      "seconds": 9
+    },
+    {
+      "step": 5,
+      "title": "Giám thị — Chuyên cần và đơn xin phép",
+      "route": "/portal/diem-danh",
+      "seconds": 12
+    },
+    {
+      "step": 6,
+      "title": "Phụ huynh — Tra cứu điểm của con đã xác minh",
+      "route": "/portal/tro-ly-ai",
+      "seconds": 15
+    },
+    {
+      "step": 7,
+      "title": "Giáo viên — Bài tập, bài nộp và phản hồi",
+      "route": "/portal/bai-tap",
+      "seconds": 18
+    },
+    {
+      "step": 8,
+      "title": "Ban giám hiệu — Biên tập, duyệt và xuất bản",
+      "route": "/portal/noi-dung",
+      "seconds": 21
+    },
+    {
+      "step": 9,
+      "title": "Thủ thư — Tài liệu, phiên bản và mượn/trả",
+      "route": "/portal/thu-vien",
+      "seconds": 24
+    },
+    {
+      "step": 10,
+      "title": "Đoàn trường — Tổng quan và thi đua",
+      "route": "/portal/doan-truong",
+      "seconds": 27
+    }
+  ]
+}

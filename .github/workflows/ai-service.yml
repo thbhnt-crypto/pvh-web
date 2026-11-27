@@ -1,0 +1,67 @@
+name: AI Service CI
+
+on:
+  push:
+    branches: [ "main", "codex/agy-realignment" ]
+    paths:
+      - "ai-service/**"
+      - "backend/src/main/resources/db/migration/**"
+      - "infra/scripts/ci-native-postgres.sh"
+      - ".github/workflows/ai-service.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "ai-service/**"
+      - "backend/src/main/resources/db/migration/**"
+      - "infra/scripts/ci-native-postgres.sh"
+      - ".github/workflows/ai-service.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 55432
+      POSTGRES_DB: thptphanvanhon_test
+      POSTGRES_TEST_DB: thptphanvanhon_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      LIVE_POSTGRES_TEST: 'true'
+      MAVEN_OPTS: -Xmx384m
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 for Flyway migrations
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'microsoft'
+
+      - name: Start native PostgreSQL17 and pgvector
+        run: bash infra/scripts/ci-native-postgres.sh
+
+      - name: Migrate dedicated test database
+        working-directory: backend
+        run: |
+          chmod +x mvnw
+          ./mvnw test --batch-mode -Dtest=AuditOutboxRollbackIntegrationTest -DliveIntegration=true -DargLine=-Xmx384m -DforkCount=1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        working-directory: ai-service
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Pytest
+        working-directory: ai-service
+        run: |
+          pytest -v

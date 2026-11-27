@@ -1,0 +1,116 @@
+{
+  "ticket": "AGY-B-T01",
+  "revision": "R2",
+  "timestamp": "2026-11-11T19:51:20.735507",
+  "generated_by": "AGY-B",
+  "status": "READY_FOR_REVIEW",
+  "summary": {
+    "features_total": 144,
+    "features_present": 143,
+    "features_absent": 1,
+    "features_partial": 0,
+    "test_cases_total": 144,
+    "test_cases_mapped": 144,
+    "ref_issues_resolved": 237,
+    "validation_errors": 0,
+    "validation_warnings": 0,
+    "self_tests_passed": 4
+  },
+  "files": {
+    "B-FEATURE-TRACE.csv": {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE.csv",
+      "sha256": "aa0824ba7b720bb284eb2da8f89a201f60b30370a42193f824dd0dfd6269c4cd",
+      "bytes": 97532
+    },
+    "B-TC-COVERAGE.csv": {
+      "path": "docs/coordination/2026-11-11/B-TC-COVERAGE.csv",
+      "sha256": "e5d6237e9dbe5282647d5628da94f6c5659b7fe8447fdda68d8e04cab654e6c5",
+      "bytes": 27241
+    },
+    "B-GAPS.md": {
+      "path": "docs/coordination/2026-11-11/B-GAPS.md",
+      "sha256": "40c2c51868467e44271c879572fc6a1eec39c1344304ed395fa61f9e361e226d",
+      "bytes": 4942
+    },
+    "B-VALIDATE.py": {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE.py",
+      "sha256": "2ca7b6483a22a2c6473e36563cbd569b01d0fedf9dd9dc3692401e5d2b634460",
+      "bytes": 17761
+    },
+    "B-VALIDATE-R2.log": {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R2.log",
+      "sha256": "3e7f43a4f8d6b9ea96c84af391df05ba8d710fa2f0fa03ebe9fa7a6ed5b5b627",
+      "bytes": 2984
+    },
+    "B-T01-R2-REPORT.md": {
+      "path": "docs/coordination/2026-11-11/B-T01-R2-REPORT.md",
+      "sha256": "6483d8658c9f16c09cd7579415bfb3e65f0a89076d635c81729a988b65e79607",
+      "bytes": 11958
+    },
+    "B-FEATURE-TRACE-R1.csv": {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE-R1.csv",
+      "sha256": "36dffaab5f140d5c29c978fe1eadd11ef753f4f3d707437dcf65f6d9df4139ea",
+      "bytes": 96703
+    },
+    "B-TC-COVERAGE-R1.csv": {
+      "path": "docs/coordination/2026-11-11/B-TC-COVERAGE-R1.csv",
+      "sha256": "14f724c2fd7a60c1db4927217962a0093fb84166301e0d9d3ecdf084d13d3f37",
+      "bytes": 27437
+    },
+    "B-GAPS-R1.md": {
+      "path": "docs/coordination/2026-11-11/B-GAPS-R1.md",
+      "sha256": "dc36f36ac2760f987d60d2579830b6863363cae6f9b92cd375989d436834039c",
+      "bytes": 12292
+    },
+    "B-VALIDATE-R1.py": {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R1.py",
+      "sha256": "24bc83665334f6eaec1fa229f2f917098765714e257adcd6a52b7d24955c9ba9",
+      "bytes": 16627
+    },
+    "B-VALIDATE-R1.log": {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R1.log",
+      "sha256": "8f9a9621a0240b8dca923cabc87c9ee516ff907558fd186ff7fd86315c4cd6f2",
+      "bytes": 3193
+    },
+    "B-T01-R1-REPORT.md": {
+      "path": "docs/coordination/2026-11-11/B-T01-R1-REPORT.md",
+      "sha256": "a3097d8303281406ed92a3099e528da5547ec0257b0f9893280bb1f9bc67c476",
+      "bytes": 16911
+    },
+    "B-T01-R1-FILES.json": {
+      "path": "docs/coordination/2026-11-11/B-T01-R1-FILES.json",
+      "sha256": "e72124998ba051691ee354b57b9e430375324239e13e69b5d2c92cf9d60c3523",
+      "bytes": 4344
+    },
+    "B-FEATURE-TRACE-R0.csv": {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE-R0.csv",
+      "sha256": "770e09af4aa56c4f1880b3077015796a467517e3b2c3286d594af52d558f04fd",
+      "bytes": 68291
+    },
+    "B-GAPS-R0.md": {
+      "path": "docs/coordination/2026-11-11/B-GAPS-R0.md",
+      "sha256": "286c391e7ef5f9d1772d42efaf8914e404492c9bd24bc5cc3671ac1e8fb8ff4a",
+      "bytes": 24076
+    },
+    "B-VALIDATE-R0.py": {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R0.py",
+      "sha256": "f05b2450a8b1c2cc767b0814870630765c61e1376354c1d840b688133847505c",
+      "bytes": 7539
+    },
+    "B-VALIDATE-R0.log": {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R0.log",
+      "sha256": "7f70c5e8693b9aa0365e9f258b31d425524e7067d1057b367e35866414fc6495",
+      "bytes": 2320
+    },
+    "B-T01-R0-REPORT.md": {
+      "path": "docs/coordination/2026-11-11/B-T01-R0-REPORT.md",
+      "sha256": "5e806ea887612336ac6ce62f3fdf1ef52d526f960015a8d2d0669c84f9a4fbe7",
+      "bytes": 10152
+    },
+    "B-T01-R0-FILES.json": {
+      "path": "docs/coordination/2026-11-11/B-T01-R0-FILES.json",
+      "sha256": "2bd7dddf9b7017dec9807ce91a05845b9ddb703a2e372927c2c2a7459f2daba2",
+      "bytes": 1721
+    }
+  }
+}

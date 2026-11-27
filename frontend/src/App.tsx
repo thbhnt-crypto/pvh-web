@@ -1,0 +1,148 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { App as AntdApp, ConfigProvider } from 'antd';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { pvhTheme } from './theme/antdTheme';
+import { AuthProvider } from './context/AuthContext';
+import { PrivateRoute } from './components/auth/PrivateRoute';
+
+// Layouts
+import { AppShell } from './components/layout/AppShell';
+import { DashboardLayout } from './components/layout/DashboardLayout';
+
+// Public Pages
+const HomePage = React.lazy(() => import('./pages/HomePage').then(m => ({ default: m.HomePage })));
+const AboutPage = React.lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const NewsPage = React.lazy(() => import('./pages/NewsPage').then(m => ({ default: m.NewsPage })));
+const AdmissionsPage = React.lazy(() => import('./pages/AdmissionsPage').then(m => ({ default: m.AdmissionsPage })));
+const ProceduresPage = React.lazy(() => import('./pages/ProceduresPage').then(m => ({ default: m.ProceduresPage })));
+const ContactPage = React.lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
+
+// Auth Pages
+const LoginPage = React.lazy(() => import('./pages/auth/LoginPage').then(m => ({ default: m.LoginPage })));
+const RegisterPage = React.lazy(() => import('./pages/auth/RegisterPage').then(m => ({ default: m.RegisterPage })));
+const ForgotPasswordPage = React.lazy(() => import('./pages/auth/ForgotPasswordPage').then(m => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = React.lazy(() => import('./pages/auth/ResetPasswordPage').then(m => ({ default: m.ResetPasswordPage })));
+const VerifyEmailPage = React.lazy(() => import('./pages/auth/VerifyEmailPage').then(m => ({ default: m.VerifyEmailPage })));
+const ForcedChangePasswordPage = React.lazy(() => import('./pages/auth/ForcedChangePasswordPage').then(m => ({ default: m.ForcedChangePasswordPage })));
+
+// Portal & Admin Pages
+const PortalDashboardPage = React.lazy(() => import('./pages/portal/PortalDashboardPage').then(m => ({ default: m.PortalDashboardPage })));
+const ProfilePage = React.lazy(() => import('./pages/portal/ProfilePage').then(m => ({ default: m.ProfilePage })));
+const AiPage = React.lazy(() => import('./pages/portal/AiPage').then(m => ({ default: m.AiPage })));
+const AcademicPage = React.lazy(() => import('./pages/portal/AcademicPage').then(m => ({ default: m.AcademicPage })));
+const AttendancePage = React.lazy(() => import('./pages/portal/AttendancePage').then(m => ({ default: m.AttendancePage })));
+const GradesPage = React.lazy(() => import('./pages/portal/GradesPage').then(m => ({ default: m.GradesPage })));
+const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
+const LibraryPage = React.lazy(() => import('./pages/LibraryPage').then(m => ({ default: m.LibraryPage })));
+const RequestsPage = React.lazy(() => import('./pages/portal/RequestsPage').then(m => ({ default: m.RequestsPage })));
+const LearningPage = React.lazy(() => import('./pages/portal/LearningPage').then(m => ({ default: m.LearningPage })));
+const YouthPage = React.lazy(() => import('./pages/portal/YouthPage').then(m => ({ default: m.YouthPage })));
+const ReportsPage = React.lazy(() => import('./pages/portal/ReportsPage').then(m => ({ default: m.ReportsPage })));
+const NotificationsPage = React.lazy(() => import('./pages/portal/NotificationsPage').then(m => ({ default: m.NotificationsPage })));
+const ResearchPage = React.lazy(() => import('./pages/portal/ResearchPage').then(m => ({ default: m.ResearchPage })));
+const AdminUsersPage = React.lazy(() => import('./pages/admin/AdminUsersPage').then(m => ({ default: m.AdminUsersPage })));
+const AdminDepartmentsPage = React.lazy(() => import('./pages/admin/AdminDepartmentsPage').then(m => ({ default: m.AdminDepartmentsPage })));
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
+
+export const App: React.FC = () => {
+  return (
+    <ConfigProvider theme={pvhTheme}>
+      <AntdApp>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <BrowserRouter>
+            <React.Suspense fallback={<p role="status" style={{ padding: 24 }}>Đang tải trang…</p>}><Routes>
+              {/* Public Portal Website */}
+              <Route path="/" element={<AppShell />}>
+                <Route index element={<HomePage />} />
+                <Route path="gioi-thieu" element={<AboutPage />} />
+                <Route path="tin-tuc" element={<NewsPage />} />
+                <Route path="thu-vien" element={<LibraryPage />} />
+                <Route path="tuyen-sinh" element={<AdmissionsPage />} />
+                <Route path="dich-vu-cong" element={<ProceduresPage />} />
+                <Route path="lien-he" element={<ContactPage />} />
+              </Route>
+
+              {/* Public Auth Routes */}
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/dang-ky-phu-huynh" element={<RegisterPage />} />
+              <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+              <Route path="/dat-lai-mat-khau" element={<ResetPasswordPage />} />
+              <Route path="/xac-thuc-email" element={<VerifyEmailPage />} />
+
+              {/* Mandatory Password Change */}
+              <Route
+                path="/doi-mat-khau-bat-buoc"
+                element={
+                  <PrivateRoute>
+                    <ForcedChangePasswordPage />
+                  </PrivateRoute>
+                }
+              />
+
+              {/* Authenticated Internal Workspace (Private) */}
+              <Route
+                element={
+                  <PrivateRoute>
+                    <DashboardLayout />
+                  </PrivateRoute>
+                }
+              >
+                <Route path="/portal" element={<PortalDashboardPage />} />
+                <Route path="/ho-so" element={<ProfilePage />} />
+
+                {/* Technical Admin & Principal Scoped Routes */}
+                <Route
+                  path="/admin/nguoi-dung"
+                  element={
+                    <PrivateRoute requiredPermission="USER_READ">
+                      <AdminUsersPage />
+                    </PrivateRoute>
+                  }
+                />
+                <Route
+                  path="/admin/phong-ban"
+                  element={
+                    <PrivateRoute requiredRoles={['admin', 'principal']}>
+                      <AdminDepartmentsPage />
+                    </PrivateRoute>
+                  }
+                />
+
+                {/* Implemented business workspaces */}
+                <Route path="/portal/hoc-vu" element={<AcademicPage />} />
+                <Route path="/portal/thu-vien" element={<LibraryPage />} />
+                <Route path="/portal/ho-so-hanh-chinh" element={<PrivateRoute requiredRoles={['principal', 'giao_vu', 'van_phong']}><RequestsPage /></PrivateRoute>} />
+                <Route path="/portal/diem-danh" element={<AttendancePage />} />
+                <Route path="/portal/so-diem" element={<GradesPage />} />
+                <Route path="/portal/noi-dung" element={<PrivateRoute requiredRoles={['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong']}><ContentPage /></PrivateRoute>} />
+                <Route path="/portal/bai-tap" element={<LearningPage />} />
+                <Route path="/portal/doan-truong" element={<YouthPage />} />
+                <Route path="/portal/bao-cao" element={<ReportsPage />} />
+                <Route path="/portal/thong-bao" element={<NotificationsPage />} />
+                <Route path="/portal/tro-ly-ai" element={<AiPage />} />
+                <Route path="/portal/nghien-cuu-ai" element={<PrivateRoute requiredRoles={['admin', 'principal']}><ResearchPage /></PrivateRoute>} />
+              </Route>
+
+              {/* Fallback 404 */}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes></React.Suspense>
+          </BrowserRouter>
+        </AuthProvider>
+      </QueryClientProvider>
+      </AntdApp>
+    </ConfigProvider>
+  );
+};
+
+export default App;

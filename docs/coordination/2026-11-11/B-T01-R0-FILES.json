@@ -1,0 +1,47 @@
+{
+  "ticket": "AGY-B-T01",
+  "status": "READY_FOR_REVIEW",
+  "baseline": "PVH-20261111-HANDOFF-01",
+  "created_at": "2026-11-11T18:25:00+07:00",
+  "summary": {
+    "total_features": 144,
+    "total_test_cases": 144,
+    "module_distribution": "7/14/9/8/11/16/9/13/17/12/11/10/7",
+    "validation_command": "python docs/coordination/2026-11-11/B-VALIDATE.py",
+    "validation_exit_code": 0,
+    "unverified_areas": "Chưa chạy full live suite trên PG native hoặc browser; chưa có dataset 1.200 mẫu được duyệt (T32)",
+    "risks": "Cần tạo migration bảng spring_session trước khi gỡ Redis; chú ý xóa RequestBody trên DELETE article"
+  },
+  "files": [
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE.csv",
+      "sha256": "770e09af4aa56c4f1880b3077015796a467517e3b2c3286d594af52d558f04fd",
+      "bytes": 68291,
+      "lines": 145
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE.py",
+      "sha256": "f05b2450a8b1c2cc767b0814870630765c61e1376354c1d840b688133847505c",
+      "bytes": 7539,
+      "lines": 209
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE.log",
+      "sha256": "7f70c5e8693b9aa0365e9f258b31d425524e7067d1057b367e35866414fc6495",
+      "bytes": 2320,
+      "lines": 39
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS.md",
+      "sha256": "286c391e7ef5f9d1772d42efaf8914e404492c9bd24bc5cc3671ac1e8fb8ff4a",
+      "bytes": 24076,
+      "lines": 216
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-REPORT.md",
+      "sha256": "5e806ea887612336ac6ce62f3fdf1ef52d526f960015a8d2d0669c84f9a4fbe7",
+      "bytes": 10152,
+      "lines": 116
+    }
+  ]
+}

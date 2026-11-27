@@ -1,0 +1,29 @@
+{
+  "featureCount": 144,
+  "testRequirementsReferenced": 144,
+  "modules": {
+    "M01": 7,
+    "M02": 14,
+    "M03": 9,
+    "M04": 8,
+    "M05": 11,
+    "M06": 16,
+    "M07": 9,
+    "M08": 13,
+    "M09": 17,
+    "M10": 12,
+    "M11": 11,
+    "M12": 10,
+    "M13": 7
+  },
+  "apiDeclarationsChecked": 217,
+  "classification": {
+    "CODE_REFERENCED": 131,
+    "DEMO_STATIC_CONTENT": 1,
+    "CODE_WAITING_REVIEWED_DATA": 9,
+    "DRAFT_1200_PLUS_120_NOT_REVIEWED": 1,
+    "LOAD_SCRIPT_NOT_MEASURED": 2
+  },
+  "passClaimsCreated": 0,
+  "note": "Reference audit only; does not validate test assertions or accept each feature."
+}

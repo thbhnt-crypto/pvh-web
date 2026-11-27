@@ -1,0 +1,330 @@
+import React, { useState } from 'react';
+import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
+import { App, Layout, Menu, Button, Dropdown, Drawer, Tag, Breadcrumb } from 'antd';
+import type { MenuProps } from 'antd';
+import {
+  LayoutDashboard,
+  Users,
+  Building2,
+  User,
+  LogOut,
+  ExternalLink,
+  Menu as MenuIcon,
+  ShieldCheck,
+  GraduationCap,
+  CalendarCheck,
+  BookOpen,
+  HelpCircle,
+  Flag,
+  BarChart3,
+  Bot,
+} from 'lucide-react';
+import { useAuth } from '../../context/useAuth';
+import { SchoolLogo } from '../common/SchoolLogo';
+const NotificationBell = React.lazy(() => import('../../pages/portal/NotificationsPage').then(m => ({ default: m.NotificationBell })));
+
+const { Header, Sider, Content } = Layout;
+
+export const DashboardLayout: React.FC = () => {
+  const { user, logout, isAdmin, isStaff, hasPermission } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { message } = App.useApp();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/login');
+    } catch (error) {
+      void message.error(error instanceof Error ? error.message : 'Chưa kết thúc được phiên trên máy chủ. Vui lòng thử lại.');
+    }
+  };
+
+  // Build navigation items based on user roles
+  const menuItems: MenuProps['items'] = [
+    {
+      key: '/portal',
+      icon: <LayoutDashboard size={18} />,
+      label: 'Bàn làm việc tổng quan',
+    },
+    ...(isAdmin || isStaff
+      ? [
+          {
+            type: 'divider' as const,
+          },
+          {
+            key: 'admin-group',
+            label: 'QUẢN TRỊ & HỆ THỐNG',
+            type: 'group' as const,
+            children: [
+              ...(hasPermission('USER_READ')
+                ? [
+                    {
+                      key: '/admin/nguoi-dung',
+                      icon: <Users size={18} />,
+                      label: 'Quản lý Người dùng & Quyền',
+                    },
+                    {
+                      key: '/admin/phong-ban',
+                      icon: <Building2 size={18} />,
+                      label: 'Phòng ban & Tổ chuyên môn',
+                    },
+                  ]
+                : []),
+            ],
+          },
+        ]
+      : []),
+    {
+      type: 'divider' as const,
+    },
+    {
+      key: 'modules-group',
+      label: 'PHÂN HỆ NGHIỆP VỤ',
+      type: 'group' as const,
+      children: [
+        ...(user?.grants.some(g => ['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong'].includes(g.roleId) && g.scopeType === 'GLOBAL') ? [{ key: '/portal/noi-dung', icon: <BookOpen size={18} />, label: 'Biên tập & xuất bản' }] : []),
+        { key: '/portal/thu-vien', icon: <BookOpen size={18} />, label: 'Thư viện & Mượn sách' },
+        ...(user?.grants.some(g => ['principal', 'giao_vu', 'van_phong'].includes(g.roleId) && g.scopeType === 'GLOBAL') ? [{ key: '/portal/ho-so-hanh-chinh', icon: <Users size={18} />, label: 'Hồ sơ một cửa & Góp ý' }] : []),
+        {
+          key: '/portal/hoc-vu',
+          icon: <GraduationCap size={18} />,
+          label: 'Học vụ & Lớp học',
+        },
+        {
+          key: '/portal/diem-danh',
+          icon: <CalendarCheck size={18} />,
+          label: 'Điểm danh & Chuyên cần',
+        },
+        {
+          key: '/portal/so-diem',
+          icon: <BookOpen size={18} />,
+          label: 'Sổ điểm & Kế hoạch',
+        },
+        {
+          key: '/portal/bai-tap',
+          icon: <HelpCircle size={18} />,
+          label: 'Học trực tuyến & Quiz',
+        },
+        {
+          key: '/portal/doan-truong',
+          icon: <Flag size={18} />,
+          label: 'Đoàn trường & Thi đua',
+        },
+        {
+          key: '/portal/bao-cao',
+          icon: <BarChart3 size={18} />,
+          label: 'Báo cáo & Thống kê BGH',
+        },
+        {
+          key: '/portal/tro-ly-ai',
+          icon: <Bot size={18} />,
+          label: 'Trợ lý AI Nhà trường',
+        },
+        ...(user?.grants.some(g => ['admin', 'principal'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*') ? [{ key: '/portal/nghien-cuu-ai', icon: <Bot size={18} />, label: 'Nghiên cứu & Phiên bản AI' }] : []),
+      ],
+    },
+    {
+      type: 'divider' as const,
+    },
+    {
+      key: '/ho-so',
+      icon: <User size={18} />,
+      label: 'Hồ sơ cá nhân & Bảo mật',
+    },
+  ];
+
+  const userDropdownItems: MenuProps['items'] = [
+    {
+      key: 'profile',
+      icon: <User size={16} />,
+      label: 'Thông tin cá nhân',
+      onClick: () => navigate('/ho-so'),
+    },
+    {
+      type: 'divider',
+    },
+    {
+      key: 'public-site',
+      icon: <ExternalLink size={16} />,
+      label: 'Xem Cổng công khai',
+      onClick: () => window.open('/', '_blank'),
+    },
+    {
+      type: 'divider',
+    },
+    {
+      key: 'logout',
+      icon: <LogOut size={16} color="#E02424" />,
+      danger: true,
+      label: 'Đăng xuất phiên làm việc',
+      onClick: handleLogout,
+    },
+  ];
+
+  // Helper for primary role badge
+  const primaryRole = user?.grants && user.grants.length > 0 ? user.grants[0].roleId : 'guest';
+
+  const roleLabels: Record<string, string> = {
+    admin: 'Quản trị viên',
+    principal: 'Ban Giám Hiệu',
+    giao_vu: 'Giáo vụ',
+    giam_thi: 'Giám thị',
+    gv_chunhiem: 'GV Chủ nhiệm',
+    gv_bomon: 'GV Bộ môn',
+    teacher: 'Giáo viên',
+    doan_truong: 'Bí thư Đoàn',
+    thu_thu: 'Thủ thư',
+    van_phong: 'Cán bộ Văn phòng',
+    student: 'Học sinh',
+    guardian: 'Phụ huynh',
+    guest: 'Khách',
+  };
+
+  return (
+    <Layout style={{ minHeight: '100vh' }}>
+      {/* 1. Desktop Sider */}
+      <Sider
+        breakpoint="lg"
+        collapsedWidth="0"
+        zeroWidthTriggerStyle={{ display: 'none' }}
+        width={260}
+        style={{
+          backgroundColor: '#FFFFFF',
+          borderRight: '1px solid #E8EEF5',
+          overflow: 'hidden',
+        }}
+        className="desktop-sider"
+      >
+        <div
+          style={{
+            padding: '16px 14px',
+            borderBottom: '1px solid #E8EEF5',
+            backgroundColor: '#FAFCFE',
+          }}
+        >
+          <SchoolLogo size="small" showSubtitle={false} />
+        </div>
+        <Menu
+          mode="inline"
+          selectedKeys={[location.pathname]}
+          items={menuItems}
+          onClick={({ key }) => navigate(key)}
+          style={{ borderRight: 0, marginTop: 8 }}
+        />
+      </Sider>
+
+      {/* Mobile Drawer for Navigation */}
+      <Drawer
+        title="Danh mục chuyển trang"
+        placement="left"
+        width={280}
+        onClose={() => setMobileMenuOpen(false)}
+        open={mobileMenuOpen}
+        styles={{ body: { padding: 0 } }}
+      >
+        <Menu
+          mode="inline"
+          selectedKeys={[location.pathname]}
+          items={menuItems}
+          onClick={({ key }) => {
+            navigate(key);
+            setMobileMenuOpen(false);
+          }}
+          style={{ borderRight: 0 }}
+        />
+      </Drawer>
+
+      <Layout style={{ minWidth: 0 }}>
+        {/* 2. Top Header */}
+        <Header
+          className="dashboard-header"
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderBottom: '1px solid #E8EEF5',
+            padding: '0 20px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            height: 64,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
+            <Button
+              className="mobile-sider-btn"
+              type="text"
+              icon={<MenuIcon size={20} />}
+              onClick={() => setMobileMenuOpen(true)}
+              style={{ display: 'none' }}
+              aria-label="Mở menu quản trị"
+            />
+            <div className="dashboard-brand" style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+              <ShieldCheck size={20} color="#0B57D0" />
+              <span style={{ fontWeight: 700, color: '#173B5B', fontSize: '15px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                Hệ sinh thái Nội bộ THPT Phan Văn Hớn
+              </span>
+            </div>
+          </div>
+
+          <div className="dashboard-header-actions" style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
+            <React.Suspense fallback={null}><NotificationBell /></React.Suspense>
+            <Link className="dashboard-public-link" to="/" style={{ color: '#0B57D0', fontSize: '13px', fontWeight: 600, whiteSpace: 'nowrap' }}>
+              Cổng công khai →
+            </Link>
+
+            <Dropdown menu={{ items: userDropdownItems }} placement="bottomRight" trigger={['click']}>
+              <Button aria-label="Menu tài khoản" style={{ display: 'flex', alignItems: 'center', gap: 8, height: 40, borderRadius: 6, maxWidth: 280 }}>
+                <User size={16} color="#173B5B" />
+                <div className="dashboard-user-label" style={{ textAlign: 'left', lineHeight: 1.2, minWidth: 0, overflow: 'hidden' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#173B5B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {user?.fullName || user?.username}
+                  </div>
+                  <div style={{ fontSize: '11px', color: '#64748B' }}>
+                    {roleLabels[primaryRole] || primaryRole}
+                  </div>
+                </div>
+                <Tag className="dashboard-user-status" color={user?.status === 'ACTIVE' ? 'success' : 'warning'} style={{ marginLeft: 4 }}>
+                  {user?.status}
+                </Tag>
+              </Button>
+            </Dropdown>
+          </div>
+        </Header>
+
+        {/* 3. Main Content View */}
+        <Content
+          style={{
+            margin: '16px 20px',
+            minHeight: 280,
+          }}
+        >
+          <div style={{ marginBottom: 16 }}>
+            <Breadcrumb
+              items={[
+                { title: <Link to="/portal">Nội bộ</Link> },
+                { title: location.pathname.replace(/^\/(admin|portal)\//, '').replace(/-/g, ' ') },
+              ]}
+            />
+          </div>
+          <Outlet />
+        </Content>
+      </Layout>
+
+      <style>{`
+        @media (max-width: 991.98px) {
+          .desktop-sider { display: none; }
+          .mobile-sider-btn {
+            display: inline-flex !important;
+          }
+        }
+        @media (max-width: 767.98px) {
+          .dashboard-header { padding: 0 12px !important; }
+          .dashboard-brand, .dashboard-public-link, .dashboard-user-status { display: none !important; }
+          .dashboard-header-actions { gap: 8px !important; }
+          .dashboard-user-label { max-width: 150px; }
+        }
+      `}</style>
+    </Layout>
+  );
+};

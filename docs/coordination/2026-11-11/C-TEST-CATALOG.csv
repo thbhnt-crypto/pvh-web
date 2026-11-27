@@ -1,0 +1,145 @@
+id,title,source_file,source_line
+TC-M01-01,Khởi động toàn bộ cụm hạ tầng Docker Compose,docs/implementation/TEST-PLAN.md,60
+TC-M01-02,Khởi chạy Flyway Database Migrations từ đầu,docs/implementation/TEST-PLAN.md,61
+TC-M01-03,Khởi tạo tách biệt 2 Namespace trên Redis,docs/implementation/TEST-PLAN.md,62
+TC-M01-04,Lưu trữ và tải file đính kèm qua MinIO,docs/implementation/TEST-PLAN.md,63
+TC-M01-05,Nginx Gateway định tuyến cùng Origin (Same-Origin),docs/implementation/TEST-PLAN.md,64
+TC-M01-06,Kiểm tra hiển thị Shell giao diện Ant Design & Font chữ tiếng Việt,docs/implementation/TEST-PLAN.md,65
+TC-M01-07,Transactional Outbox Event khi có thay đổi dữ liệu nghiệp vụ,docs/implementation/TEST-PLAN.md,66
+TC-M02-01,Đăng nhập thành công với tài khoản & mật khẩu đúng,docs/implementation/TEST-PLAN.md,74
+TC-M02-02,Đăng nhập thất bại khi sai mật khẩu & Khóa tạm thời (Rate Limit),docs/implementation/TEST-PLAN.md,75
+TC-M02-03,Duy trì trạng thái phiên sau khi Refresh (`F5`),docs/implementation/TEST-PLAN.md,76
+TC-M02-04,Đổi mật khẩu cá nhân có xác thực mật khẩu hiện tại,docs/implementation/TEST-PLAN.md,77
+TC-M02-05,Đăng xuất an toàn & Hủy phiên làm việc trên máy chủ,docs/implementation/TEST-PLAN.md,78
+TC-M02-06,Đăng ký tài khoản công khai & Kích hoạt qua Email Mailpit,docs/implementation/TEST-PLAN.md,79
+TC-M02-07,Quên mật khẩu & Đặt lại mật khẩu an toàn,docs/implementation/TEST-PLAN.md,80
+TC-M02-08,Admin quản lý danh sách tài khoản người dùng hệ thống,docs/implementation/TEST-PLAN.md,81
+TC-M02-09,Admin tạo mới tài khoản cán bộ kèm vai trò & scope,docs/implementation/TEST-PLAN.md,82
+TC-M02-10,Cập nhật vai trò (Role) & Phạm vi công việc người dùng,docs/implementation/TEST-PLAN.md,83
+TC-M02-11,Admin đặt lại mật khẩu cho người dùng quên thông tin,docs/implementation/TEST-PLAN.md,84
+TC-M02-12,Chặn Admin kỹ thuật tự ý truy cập học bạ cá nhân,docs/implementation/TEST-PLAN.md,85
+TC-M02-13,Chặn Admin tự hạ quyền hoặc tự xóa tài khoản của chính mình,docs/implementation/TEST-PLAN.md,86
+TC-M02-14,Quản lý danh mục Phòng ban & Tổ chuyên môn (`departments`),docs/implementation/TEST-PLAN.md,87
+TC-M03-01,Thiết lập Năm học mới & Kích hoạt Học kỳ hiện hành,docs/implementation/TEST-PLAN.md,95
+TC-M03-02,Khởi tạo Khối lớp & Danh mục lớp học (`classes`),docs/implementation/TEST-PLAN.md,96
+TC-M03-03,Quản lý Danh mục Môn học theo chương trình GDPT,docs/implementation/TEST-PLAN.md,97
+TC-M03-04,"Phân công Giảng dạy theo Lớp, Môn và Giáo viên",docs/implementation/TEST-PLAN.md,98
+TC-M03-05,Thêm mới hồ sơ học sinh thủ công & Chống trùng lặp mã,docs/implementation/TEST-PLAN.md,99
+TC-M03-06,Nhập danh sách học sinh từ file CSV có kiểm tra lỗi & ghi log,docs/implementation/TEST-PLAN.md,100
+TC-M03-07,Xuất danh sách học sinh ra file định dạng Excel/CSV,docs/implementation/TEST-PLAN.md,101
+TC-M03-08,Chặn Phụ huynh chưa xác minh xem thông tin học sinh,docs/implementation/TEST-PLAN.md,102
+TC-M03-09,Theo dõi Sĩ số và Biến động học sinh (chuyển đi/đến),docs/implementation/TEST-PLAN.md,103
+TC-M04-01,Điểm danh học sinh theo ngày và buổi thành công,docs/implementation/TEST-PLAN.md,111
+TC-M04-02,Chống tạo bản ghi điểm danh trùng lặp trong cùng buổi,docs/implementation/TEST-PLAN.md,112
+TC-M04-03,Khóa sổ điểm danh & Cơ chế chỉnh sửa bắt buộc lý do,docs/implementation/TEST-PLAN.md,113
+TC-M04-04,Kiểm soát cập nhật cạnh tranh điểm danh (Optimistic Locking),docs/implementation/TEST-PLAN.md,114
+TC-M04-05,Phụ huynh gửi đơn xin phép vắng học kèm ảnh chứng từ,docs/implementation/TEST-PLAN.md,115
+TC-M04-06,GVCN xem xét và phê duyệt đơn xin nghỉ học,docs/implementation/TEST-PLAN.md,116
+TC-M04-07,Chặn Giáo viên khác lớp phê duyệt đơn xin nghỉ,docs/implementation/TEST-PLAN.md,117
+TC-M04-08,"Thống kê tỷ lệ chuyên cần theo lớp, khối và toàn trường",docs/implementation/TEST-PLAN.md,118
+TC-M05-01,Bảng điểm điện tử kiểu SMAS (Hành vi demo nghiệp vụ),docs/implementation/TEST-PLAN.md,126
+TC-M05-02,Giáo viên bộ môn nhập điểm kiểm tra hợp lệ (0.0 đến 10.0),docs/implementation/TEST-PLAN.md,127
+TC-M05-03,"Chặn nhập điểm không hợp lệ (Điểm âm, điểm > 10, ký tự chữ)",docs/implementation/TEST-PLAN.md,128
+TC-M05-04,Hồi quy lỗ hổng bảo mật: Chặn giáo viên nhập điểm ngoài phân công,docs/implementation/TEST-PLAN.md,129
+TC-M05-05,Quy trình đề xuất chỉnh sửa điểm sau khi đã công bố,docs/implementation/TEST-PLAN.md,130
+TC-M05-06,Học sinh tra cứu điểm cá nhân chính chủ (Đã đăng nhập),docs/implementation/TEST-PLAN.md,131
+TC-M05-07,Hồi quy bảo mật: Chặn API tra cứu điểm công khai lộ thông tin,docs/implementation/TEST-PLAN.md,132
+TC-M05-08,Hiển thị Lịch báo giảng của Giáo viên (Thời khóa biểu dạy),docs/implementation/TEST-PLAN.md,133
+TC-M05-09,Quản lý Kế hoạch bài dạy (Giáo án điện tử theo tuần),docs/implementation/TEST-PLAN.md,134
+TC-M05-10,Lịch phân công coi thi & Khảo thí tập trung,docs/implementation/TEST-PLAN.md,135
+TC-M05-11,Quản lý Lịch công tác tuần của Ban Giám Hiệu & Toàn trường,docs/implementation/TEST-PLAN.md,136
+TC-M06-01,Tải trang chủ công khai & Hiển thị tin tức mới nhất,docs/implementation/TEST-PLAN.md,144
+TC-M06-02,Xem chi tiết bài viết công khai & Tải file đính kèm,docs/implementation/TEST-PLAN.md,145
+TC-M06-03,Biên tập viên soạn bài viết mới & Gửi duyệt,docs/implementation/TEST-PLAN.md,146
+TC-M06-04,Hiệu trưởng phê duyệt và Xuất bản bài viết,docs/implementation/TEST-PLAN.md,147
+TC-M06-05,Hiệu trưởng từ chối hoặc Yêu cầu chỉnh sửa bài viết,docs/implementation/TEST-PLAN.md,148
+TC-M06-06,Lên lịch xuất bản tự động theo giờ hẹn (Asia/Ho_Chi_Minh),docs/implementation/TEST-PLAN.md,149
+TC-M06-07,Chặn xuất bản nội dung chưa được phê duyệt,docs/implementation/TEST-PLAN.md,150
+TC-M06-08,Hiển thị luồng tin từ Sở GD&ĐT TP.HCM (Department Feed),docs/implementation/TEST-PLAN.md,151
+TC-M06-09,Thư viện hình ảnh và Video hoạt động nhà trường,docs/implementation/TEST-PLAN.md,152
+TC-M06-10,Chuyên mục Tuyển sinh vào lớp 10 & Hướng dẫn hồ sơ,docs/implementation/TEST-PLAN.md,153
+TC-M06-11,Sơ đồ website đầy đủ phân cấp (SitemapModal),docs/implementation/TEST-PLAN.md,154
+TC-M06-12,Tìm kiếm nội dung bài viết toàn trang theo từ khóa,docs/implementation/TEST-PLAN.md,155
+TC-M06-13,Chỉnh sửa nội dung bài viết đã xuất bản,docs/implementation/TEST-PLAN.md,156
+TC-M06-14,Xóa bài viết khỏi hệ thống (Có kiểm tra quyền tác giả/BGH),docs/implementation/TEST-PLAN.md,157
+TC-M06-15,Quản lý Danh mục tin tức (Categories CRUD),docs/implementation/TEST-PLAN.md,158
+TC-M06-16,Ghim bài viết nổi bật lên trang chủ (Featured Articles),docs/implementation/TEST-PLAN.md,159
+TC-M07-01,Tìm kiếm tài liệu số trong Thư viện theo phân quyền,docs/implementation/TEST-PLAN.md,167
+TC-M07-02,Đăng ký nhu cầu mượn sách thư viện trực tuyến,docs/implementation/TEST-PLAN.md,168
+TC-M07-03,Nộp hồ sơ thủ tục hành chính công trực tuyến,docs/implementation/TEST-PLAN.md,169
+TC-M07-04,Tra cứu tiến độ hồ sơ hành chính bằng mã bí mật,docs/implementation/TEST-PLAN.md,170
+TC-M07-05,Hồi quy bảo mật: Chặn lộ toàn bộ danh sách hồ sơ hành chính,docs/implementation/TEST-PLAN.md,171
+TC-M07-06,Hồi quy: Chặn cơ chế Fake-Success khi Backend gặp sự cố,docs/implementation/TEST-PLAN.md,172
+TC-M07-07,"Cán bộ tiếp nhận, thẩm định & Cập nhật trạng thái hồ sơ hành chính",docs/implementation/TEST-PLAN.md,173
+TC-M07-08,Tra cứu Lịch tiếp công dân định kỳ của Ban Giám Hiệu,docs/implementation/TEST-PLAN.md,174
+TC-M07-09,Gửi thông tin liên hệ & Hộp thư phản ánh góp ý trực tuyến,docs/implementation/TEST-PLAN.md,175
+TC-M08-01,Giáo viên xem danh sách bài tập đã giao & Số liệu nộp,docs/implementation/TEST-PLAN.md,183
+TC-M08-02,Giáo viên giao bài tập về nhà mới kèm hạn nộp và file đề,docs/implementation/TEST-PLAN.md,184
+TC-M08-03,Xem danh sách bài nộp của học sinh theo từng bài tập,docs/implementation/TEST-PLAN.md,185
+TC-M08-04,Giáo viên chấm điểm (0-10) và gửi nhận xét bài làm,docs/implementation/TEST-PLAN.md,186
+TC-M08-05,Học sinh xem danh sách bài tập được giao & Lọc trạng thái,docs/implementation/TEST-PLAN.md,187
+TC-M08-06,Học sinh làm và nộp bài tập về nhà (Text / Attachment),docs/implementation/TEST-PLAN.md,188
+TC-M08-07,"Học sinh tự luyện trắc nghiệm ""Chơi Mà Học"" (SGK 12)",docs/implementation/TEST-PLAN.md,189
+TC-M08-08,Khởi tạo phòng thi đấu Live Quiz có mã PIN ngẫu nhiên,docs/implementation/TEST-PLAN.md,190
+TC-M08-09,Học sinh tham gia Live Quiz bằng mã PIN & Gửi đáp án,docs/implementation/TEST-PLAN.md,191
+TC-M08-10,Vòng quay may mắn gọi học sinh ngẫu nhiên theo danh sách lớp,docs/implementation/TEST-PLAN.md,192
+TC-M08-11,Soạn câu hỏi trắc nghiệm mới vào Ngân hàng câu hỏi,docs/implementation/TEST-PLAN.md,193
+TC-M08-12,Sổ nhận xét học sinh của Giáo viên chủ nhiệm,docs/implementation/TEST-PLAN.md,194
+TC-M08-13,Hợp nhất bảo mật: Chặn truy cập tự do vào `teacher-dashboard.html`,docs/implementation/TEST-PLAN.md,195
+TC-M09-01,Xem bảng điều khiển Tổng quan Đoàn trường (KPI & Thống kê),docs/implementation/TEST-PLAN.md,203
+TC-M09-02,"Quản lý danh sách Đoàn viên (Tìm kiếm, Lọc lớp/trạng thái)",docs/implementation/TEST-PLAN.md,204
+TC-M09-03,Thêm mới Đoàn viên & Kiểm tra chống trùng mã thẻ Đoàn,docs/implementation/TEST-PLAN.md,205
+TC-M09-04,Chỉnh sửa và Xóa hồ sơ Đoàn viên (Tự động cập nhật sĩ số),docs/implementation/TEST-PLAN.md,206
+TC-M09-05,"Quản lý danh mục Chi đoàn (30 lớp, Bí thư, Xếp loại)",docs/implementation/TEST-PLAN.md,207
+TC-M09-06,Lập kế hoạch hoạt động Đoàn & Quy trình duyệt 2 cấp,docs/implementation/TEST-PLAN.md,208
+TC-M09-07,Điểm danh hoạt động Đoàn bằng DB Transaction,docs/implementation/TEST-PLAN.md,209
+TC-M09-08,Bảng xếp hạng Thi đua tuần các lớp,docs/implementation/TEST-PLAN.md,210
+TC-M09-09,"Điều chỉnh điểm thi đua (Cộng/Trừ điểm nề nếp, phong trào)",docs/implementation/TEST-PLAN.md,211
+TC-M09-10,Xem lịch sử ghi nhận điểm thi đua của từng lớp,docs/implementation/TEST-PLAN.md,212
+TC-M09-11,"Soạn thảo, Duyệt và Đăng bài viết Tin tức Đoàn",docs/implementation/TEST-PLAN.md,213
+TC-M09-12,Đăng tải & Duyệt Video hoạt động Đoàn thanh niên,docs/implementation/TEST-PLAN.md,214
+TC-M09-13,Báo cáo thống kê thi đua và cơ cấu đoàn viên theo khối,docs/implementation/TEST-PLAN.md,215
+TC-M09-14,Nhật ký kiểm toán thao tác Đoàn trường (Youth Audit Log),docs/implementation/TEST-PLAN.md,216
+TC-M09-15,Bục vinh danh thi đua học sinh (Podium Top 3),docs/implementation/TEST-PLAN.md,217
+TC-M09-16,Quy trình 4 bước bình xét Bảng vàng danh hiệu,docs/implementation/TEST-PLAN.md,218
+TC-M09-17,Quản lý Bảng thành tích & Khen thưởng nhà trường (Achievements CRUD),docs/implementation/TEST-PLAN.md,219
+TC-M10-01,Bàn làm việc Hiệu trưởng: Thống kê chỉ đạo toàn trường,docs/implementation/TEST-PLAN.md,227
+TC-M10-02,Ban hành Thông báo chính thức & Phân loại độ khẩn,docs/implementation/TEST-PLAN.md,228
+TC-M10-03,Thu hồi thông báo chính thức có hiệu lực ngay lập tức,docs/implementation/TEST-PLAN.md,229
+TC-M10-04,Giám sát danh sách Giáo viên & Số tiết dạy trong tuần,docs/implementation/TEST-PLAN.md,230
+TC-M10-05,Giám sát chất lượng học tập và xếp loại Học sinh toàn trường,docs/implementation/TEST-PLAN.md,231
+TC-M10-06,Báo cáo phổ điểm khảo thí & Phân tích chất lượng giáo dục,docs/implementation/TEST-PLAN.md,232
+TC-M10-07,"Thông báo nội bộ học sinh (Xem, Lọc, Đánh dấu đã đọc)",docs/implementation/TEST-PLAN.md,233
+TC-M10-08,Gửi email thông báo tự động qua Mailpit khi đổi trạng thái,docs/implementation/TEST-PLAN.md,234
+TC-M10-09,Thống kê số lượt truy cập website thời gian thực (Site Stats Hit),docs/implementation/TEST-PLAN.md,235
+TC-M10-10,Bảng điều khiển Thống kê kỹ thuật hệ thống (Admin Stats),docs/implementation/TEST-PLAN.md,236
+TC-M10-11,Bảng điều khiển Nhật ký kiểm toán toàn hệ thống (Audit Logs UI),docs/implementation/TEST-PLAN.md,237
+TC-M10-12,Hồ sơ cá nhân Hiệu trưởng & Cập nhật thông tin BGH,docs/implementation/TEST-PLAN.md,238
+TC-M11-01,Ingestion Pipeline: Nạp file PDF và chia đoạn (Chunking),docs/implementation/TEST-PLAN.md,246
+TC-M11-02,Từ chối tài liệu scan chất lượng kém chưa qua OCR,docs/implementation/TEST-PLAN.md,247
+TC-M11-03,Lập chỉ mục Hybrid Search (pgvector L2 + Full-Text RRF),docs/implementation/TEST-PLAN.md,248
+TC-M11-04,Luồng RAG 2 lớp: Java thẩm định quyền trước khi gửi LLM,docs/implementation/TEST-PLAN.md,249
+TC-M11-05,Sinh câu trả lời có cấu trúc và dẫn nguồn phiên bản,docs/implementation/TEST-PLAN.md,250
+TC-M11-06,Chặn nguồn tài liệu bị thu hồi ngay trong lúc xử lý (Mid-Request),docs/implementation/TEST-PLAN.md,251
+TC-M11-07,Xử lý minh bạch khi câu hỏi không có đủ nguồn thông tin,docs/implementation/TEST-PLAN.md,252
+TC-M11-08,Hỏi đáp dữ liệu cá nhân sử dụng Java Template (Không qua RAG),docs/implementation/TEST-PLAN.md,253
+TC-M11-09,Đánh giá bộ 240 câu hỏi RAG chuẩn hóa (Chỉ tiêu thực nghiệm),docs/implementation/TEST-PLAN.md,254
+TC-M11-10,"Giao diện Trợ lý AI Hỏi đáp, Tóm tắt tài liệu & Soạn nháp",docs/implementation/TEST-PLAN.md,255
+TC-M11-11,"Giao diện Trợ lý AI Hỏi đáp, Tóm tắt tài liệu & Soạn nháp tin tức",docs/implementation/TEST-PLAN.md,256
+TC-M12-01,Kiểm tra Cấu trúc 3 MLP độc lập (384 -> 128 -> ReLU -> 8),docs/implementation/TEST-PLAN.md,264
+TC-M12-02,"Cơ chế học đa nhịp cập nhật tham số sau 1, 4, 8 minibatches",docs/implementation/TEST-PLAN.md,265
+TC-M12-03,Khả năng Serialization Checkpoint (Lưu đủ buffer & optimizer),docs/implementation/TEST-PLAN.md,266
+TC-M12-04,Đảm bảo tính toàn vẹn của tập phân chia Grouped Split,docs/implementation/TEST-PLAN.md,267
+TC-M12-05,"Thực nghiệm huấn luyện 3 giai đoạn với 3 Seeds (42, 43, 44)",docs/implementation/TEST-PLAN.md,268
+TC-M12-06,Đánh giá so sánh 7 cấu hình đối chứng (Baselines & Ablation),docs/implementation/TEST-PLAN.md,269
+TC-M12-07,Cơ chế Từ chối câu hỏi Ngoài phạm vi (OOD Rejection),docs/implementation/TEST-PLAN.md,270
+TC-M12-08,Tiếp nhận phản hồi đã duyệt vào tập huấn luyện liên tục,docs/implementation/TEST-PLAN.md,271
+TC-M12-09,Định tuyến yêu cầu đến đúng bộ phận và gợi ý mở biểu mẫu,docs/implementation/TEST-PLAN.md,272
+TC-M12-10,"Quản lý phiên bản Dataset, Model Checkpoint & Rollback",docs/implementation/TEST-PLAN.md,273
+TC-M13-01,Kiểm tra biên dịch TypeScript nghiêm ngặt (Zero TS Errors),docs/implementation/TEST-PLAN.md,281
+TC-M13-02,Loại bỏ hoàn toàn runtime Express & SQLite cũ,docs/implementation/TEST-PLAN.md,282
+TC-M13-03,Kiểm thử Tải Nghiệp vụ Java (50 Virtual Users đồng thời),docs/implementation/TEST-PLAN.md,283
+TC-M13-04,Kiểm thử Tải Dịch vụ AI (5 yêu cầu hỏi đáp RAG đồng thời),docs/implementation/TEST-PLAN.md,284
+TC-M13-05,Kiểm thử Phục hồi Thảm họa Cơ sở dữ liệu (Database Disaster Recovery),docs/implementation/TEST-PLAN.md,285
+TC-M13-06,"Diễn tập sự cố: AI Service sập, Nghiệp vụ Java vẫn hoạt động bình thường",docs/implementation/TEST-PLAN.md,286
+TC-M13-07,Đóng gói sản phẩm nghiệm thu hoàn chỉnh & Khởi chạy demo,docs/implementation/TEST-PLAN.md,287

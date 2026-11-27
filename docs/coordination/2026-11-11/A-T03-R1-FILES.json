@@ -1,0 +1,120 @@
+{
+  "ticket": "AGY-A-T03-R1",
+  "generated_at": "2026-11-11T20:40:00+07:00",
+  "status": "READY_FOR_REVIEW",
+  "review_inputs": [
+    {
+      "path": "docs/coordination/2026-11-11/C-REVIEW-03.md",
+      "sha256": "7e5d029786f81730708b657c2ce5223ecebf92c8955fa858bb12e15ddf3e5350",
+      "description": "Codex review report detailing T03 rework requirements"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T03-R1.md",
+      "sha256": "c40765358c359f2f01418a64c7163d4932ccacbef4ccf18eb97445832ca6ed18",
+      "description": "T03 R1 instructions: real loopback HTTP client/server, lifecycle restart proof, rotation, flags, invalidation, timeout"
+    }
+  ],
+  "preserved_t03_r0_artifacts": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-REPORT.md",
+      "sha256": "ee816536afbe8b31cf9b4aa2a5ed1c62777e7a2813fa0a0e58142122315dc60d",
+      "description": "Preserved T03 R0 engineering report"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-TESTS.json",
+      "sha256": "60e2ed47c7d0f164e9fc4bf271f0309355bcaff414cf0750ceeadb4b648524e9",
+      "description": "Preserved T03 R0 test results"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-FILES.json",
+      "sha256": "c58fadfe1cdd2078ab7f422eca74b082100af08c5b6507fe88406d08d30e7e94",
+      "description": "Preserved T03 R0 checksum manifest"
+    }
+  ],
+  "modified_repository_files": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "f1756f3e8ce42169ff56e881b158e787593ce5f2d960d06ecafb866dab42c0f0",
+      "change": "Replaced spring-session-data-redis with spring-session-jdbc (4.1.1); retained spring-boot-starter-data-redis for rate-limiting/site-stats until T04"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "035e421f34846659238bb3d7cf05c0c564618644bec952495b9ded4d81b5992b",
+      "change": "Configured spring.session.store-type=jdbc, initialize-schema=never, table-name=SPRING_SESSION, cleanup-cron='0 * * * * *', timeout=30m"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.yml",
+      "sha256": "1f2492e094802beff8511aa92a2e20674706eda539dc37e5f669d9130f1c2115",
+      "change": "Configured session store-type=jdbc, initialize-schema=never, cookie-secure=false for local HTTP testing"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "24db769060df1ba52335b786a31634e08a3bfb8c2dc9818903fb6f1e7157a327",
+      "change": "Configured session store-type=jdbc, initialize-schema=never, cookie-secure=false for test profile; retained redis/mail health indicator disables"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/SecurityConfig.java",
+      "sha256": "84a8342f1a9b1eba0a4ac06bd4cf41b6e935ac30e8d9fa73246c6522b77b1a51",
+      "change": "Added @EnableJdbcHttpSession and SessionRepositoryCustomizer bean ensuring spring.session.timeout configuration directly customizes JdbcIndexedSessionRepository; preserved SESSIONID cookie serializer with HttpOnly and SameSite=Lax"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/UserPrincipal.java",
+      "sha256": "ed14806b26f4b081f7aee4a815442627f4180e8801a53b359f2630c02fd06322",
+      "change": "Added explicit serialVersionUID = 1L for session serialization compatibility across JVM restarts"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AbstractIntegrationTest.java",
+      "sha256": "e07af2dcdac1b58ebf6733b89f8f5e9b76dac99f1eef60aa562933873cb2378f",
+      "change": "Exposed getTestJdbcUrl, getTestDbUser, getTestDbPassword helper methods for programmatic SpringApplicationBuilder standalone server contexts"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SecurityFilterChainTest.java",
+      "sha256": "10c1a94dd204770a1e51727071721ac58e86afefe3802b8256f156f906abe03c",
+      "change": "Configured MapSessionRepository test configuration with bean-override to isolate slice tests from database requirement"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SessionPrincipalSerializationTest.java",
+      "sha256": "d1a9ef197d3a4baec7038b4562244101150ebc505cca157515f7ae832880f003",
+      "change": "Updated test documentation to reflect JDBC session graph serialization verification"
+    }
+  ],
+  "added_repository_files": [
+    {
+      "path": "backend/src/main/resources/db/migration/V15__jdbc_sessions.sql",
+      "sha256": "3f394d2e674572897e03d74ba57804cff96d9597a8bd780c51e4609857db8437",
+      "change": "Flyway migration creating SPRING_SESSION and SPRING_SESSION_ATTRIBUTES tables, primary keys, foreign key with ON DELETE CASCADE, and btree indices"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/JdbcSessionLiveIntegrationTest.java",
+      "sha256": "f21416ec92229ffaff910d210c8a5fc150d13f58ce2bcc079f35b470516b2542",
+      "change": "Spring Security & Session filter chain integration test suite (PG_LIVE + MOCK_TRANSPORT) covering V15 idempotency, JDBC store verification, login, attribute persistence, logout, cleanup, and CSRF"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/JdbcSessionRealHttpLiveIntegrationTest.java",
+      "sha256": "c0e3ae08173d1357ad37d414d83f6dd4d79cbf26ea8987877c7fc332e4dfe13a",
+      "change": "Real loopback TCP HTTP integration suite (PG_LIVE + REAL_TCP_HTTP) using JDK HttpClient against embedded Tomcat on random port: login, raw Set-Cookie flags, session ID rotation, server shutdown and port dead confirmation BEFORE restart, logout reuse rejection, password change invalidating other sessions via API, role change invalidation, mutation CSRF, and configured timeout verification"
+    }
+  ],
+  "evidence_logs": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-logs/real-http-sessions.log",
+      "sha256": "b29d57cb855493f73a6befeafaf64de35266dba890f4d974dfd89cbe296ef0ce",
+      "description": "Log of 7 real TCP HTTP live integration tests with JDK HttpClient against embedded Tomcat and Native PostgreSQL 17.4"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-logs/mock-transport-sessions.log",
+      "sha256": "104c5bef482a3e27a84fdf49ee8f9e3175dbf851bfb7cca4191cbcd347da9c8b",
+      "description": "Log of 8 mock-transport session tests against Native PostgreSQL 17.4"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-logs/full-test-suite-live.log",
+      "sha256": "50ad1d5f0590d2f3a01d716f335ef9ce1cfc1f9cd72f0e22be27ed2e2f3dc3d6",
+      "description": "Full backend test suite execution log with live integration enabled (161 tests run, 0 failures, 0 errors, 0 skipped)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-logs/db-verification.log",
+      "sha256": "4b8ba0d2808e3625d11fa327684f782a112b0c1760fc63e260a81bb86e46c631",
+      "description": "psql table schemas, Flyway version 15 verification, and live session rows from Native PostgreSQL 17.4"
+    }
+  ]
+}

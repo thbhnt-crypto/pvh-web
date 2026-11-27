@@ -1,0 +1,84 @@
+{
+  "ticket": "AGY-A-T02",
+  "generated_at": "2026-11-11T18:21:40+07:00",
+  "overall_status": "BLOCKED",
+  "blocker_reason": "Native PostgreSQL 17 + pgvector is not installed on host machine (port 5432 unreachable, no Windows service, psql/pg_dump missing from PATH). Installing native PostgreSQL via winget/EDB installer requires Windows Administrator elevation which is unavailable in the current non-elevated user session.",
+  "tests": [
+    {
+      "id": "T02-CHK-01",
+      "command": "powershell -ExecutionPolicy Bypass -File infra/scripts/pg-native-preflight.ps1",
+      "cwd": "D:/đồ án chuyên ngành",
+      "runtime": "PowerShell 5.1 (Windows 10/11 x64)",
+      "started_at": "2026-11-11T18:19:30.9801955+07:00",
+      "finished_at": "2026-11-11T18:19:34.5148986+07:00",
+      "elapsed_ms": 3563,
+      "exit_code": 1,
+      "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      "level": "preflight/host-inspection",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-logs/preflight.log",
+      "safe_target_db": "jdbc:postgresql://localhost:5432/thptphanvanhon_test [masked credentials]",
+      "diagnostics": "psql/pg_dump not found in PATH; no Windows service registered; TCP port 5432 closed or unreachable."
+    },
+    {
+      "id": "T02-CHK-02",
+      "command": ".\\mvnw.cmd test -DargLine=-Xmx384m -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:19:43.9633733+07:00",
+      "finished_at": "2026-11-11T18:19:58.5806822+07:00",
+      "elapsed_ms": 14645,
+      "exit_code": 0,
+      "summary": {
+        "passed": 145,
+        "failed": 0,
+        "skipped": 10
+      },
+      "level": "unit/mock/guard",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-logs/unit-tests.log",
+      "safe_target_db": "N/A (in-memory mock/unit context)",
+      "diagnostics": "All 145 unit and guard tests passed. Testcontainers removed. 10 live integration tests skipped pending real PG."
+    },
+    {
+      "id": "T02-CHK-03",
+      "command": ".\\mvnw.cmd test -Dtest=AuditOutboxRollbackIntegrationTest -DliveIntegration=true -DargLine=-Xmx384m -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:20:06.7032306+07:00",
+      "finished_at": "2026-11-11T18:20:12.5298654+07:00",
+      "elapsed_ms": 5851,
+      "exit_code": 1,
+      "summary": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      },
+      "level": "live/integration",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-logs/live-db-offline.log",
+      "safe_target_db": "jdbc:postgresql://localhost:5432/thptphanvanhon_test [masked credentials]",
+      "diagnostics": "Context failed cleanly with java.lang.IllegalStateException: FAILED: Native PostgreSQL test database is not available at jdbc:postgresql://localhost:5432/thptphanvanhon_test. Underlying error: Connection to localhost:5432 refused."
+    },
+    {
+      "id": "T02-CHK-04",
+      "command": "$env:DATABASE_URL='jdbc:postgresql://localhost:5432/thptphanvanhon'; .\\mvnw.cmd test -Dtest=AuditOutboxRollbackIntegrationTest -DliveIntegration=true -DargLine=-Xmx384m -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:20:30.1735930+07:00",
+      "finished_at": "2026-11-11T18:20:35.7828235+07:00",
+      "elapsed_ms": 5638,
+      "exit_code": 1,
+      "summary": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      },
+      "level": "live/guard",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-logs/live-demo-guard-refusal.log",
+      "safe_target_db": "jdbc:postgresql://localhost:5432/thptphanvanhon [SAFETY_BLOCKED]",
+      "diagnostics": "Safety guard immediately aborted before Flyway or JPA execution with java.lang.IllegalStateException: SAFETY REFUSAL: Integration tests must target a dedicated test database ending with '_test'."
+    }
+  ]
+}

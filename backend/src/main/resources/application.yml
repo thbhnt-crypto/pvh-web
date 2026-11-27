@@ -1,0 +1,92 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  application:
+    name: thpt-phan-van-hon-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:thptphanvanhon}}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Ho_Chi_Minh
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: never
+      table-name: SPRING_SESSION
+      cleanup-cron: "0 * * * * *"
+    timeout: 30m
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+
+app:
+  public-base-url: ${PUBLIC_APP_URL:http://127.0.0.1:${FRONTEND_PORT:5173}}
+  ai:
+    endpoint: ${AI_SERVICE_URL:http://localhost:8000}
+    ingestion-enabled: ${AI_INGESTION_ENABLED:false}
+  mail:
+    encryption-key: ${MAIL_ENCRYPTION_KEY:${SERVICE_JWT_SECRET:demo-service-auth-secret-key-at-least-32-bytes-long!}}
+    from: ${MAIL_FROM:noreply@thpt-phanvanhon.example}
+  storage:
+    provider: ${STORAGE_PROVIDER:local}
+    local-root: ${STORAGE_LOCAL_ROOT:./data/uploads}
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ROOT_USER:minioadmin}
+      secret-key: ${MINIO_ROOT_PASSWORD:minioadmin}
+      bucket-name: ${MINIO_BUCKET_NAME:school-assets}
+  security:
+    cookie-secure: ${COOKIE_SECURE:true}
+    lockout-duration-minutes: ${LOCKOUT_DURATION_MINUTES:15}
+    max-failed-attempts: ${MAX_FAILED_ATTEMPTS:5}
+    service-jwt-secret: ${SERVICE_JWT_SECRET:demo-service-auth-secret-key-at-least-32-bytes-long!}
+    jwt-issuer: "thpt-pvh-backend"
+    jwt-audience: "thpt-pvh-ai"

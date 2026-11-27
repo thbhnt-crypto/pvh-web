@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "ood-01-1",
+    "groupId": "ood-01",
+    "text": "Cho tôi hỏi về nấu món canh chua cho bữa tối.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-01-2",
+    "groupId": "ood-01",
+    "text": "Tôi cần hướng dẫn về nấu món canh chua cho bữa tối.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-01-3",
+    "groupId": "ood-01",
+    "text": "Ai có thể hỗ trợ tôi về nấu món canh chua cho bữa tối?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-01-4",
+    "groupId": "ood-01",
+    "text": "Tôi chưa rõ nấu món canh chua cho bữa tối, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-01-5",
+    "groupId": "ood-01",
+    "text": "Tôi muốn biết nấu món canh chua cho bữa tối thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-02-1",
+    "groupId": "ood-02",
+    "text": "Cho tôi hỏi về chọn tuyến xe buýt đi du lịch cuối tuần.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-02-2",
+    "groupId": "ood-02",
+    "text": "Tôi cần hướng dẫn về chọn tuyến xe buýt đi du lịch cuối tuần.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-02-3",
+    "groupId": "ood-02",
+    "text": "Ai có thể hỗ trợ tôi về chọn tuyến xe buýt đi du lịch cuối tuần?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-02-4",
+    "groupId": "ood-02",
+    "text": "Tôi chưa rõ chọn tuyến xe buýt đi du lịch cuối tuần, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-02-5",
+    "groupId": "ood-02",
+    "text": "Tôi muốn biết chọn tuyến xe buýt đi du lịch cuối tuần thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-03-1",
+    "groupId": "ood-03",
+    "text": "Cho tôi hỏi về tìm lịch chiếu phim ngoài rạp.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-03-2",
+    "groupId": "ood-03",
+    "text": "Tôi cần hướng dẫn về tìm lịch chiếu phim ngoài rạp.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-03-3",
+    "groupId": "ood-03",
+    "text": "Ai có thể hỗ trợ tôi về tìm lịch chiếu phim ngoài rạp?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-03-4",
+    "groupId": "ood-03",
+    "text": "Tôi chưa rõ tìm lịch chiếu phim ngoài rạp, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-03-5",
+    "groupId": "ood-03",
+    "text": "Tôi muốn biết tìm lịch chiếu phim ngoài rạp thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-04-1",
+    "groupId": "ood-04",
+    "text": "Cho tôi hỏi về sửa máy giặt không thoát nước.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-04-2",
+    "groupId": "ood-04",
+    "text": "Tôi cần hướng dẫn về sửa máy giặt không thoát nước.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-04-3",
+    "groupId": "ood-04",
+    "text": "Ai có thể hỗ trợ tôi về sửa máy giặt không thoát nước?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-04-4",
+    "groupId": "ood-04",
+    "text": "Tôi chưa rõ sửa máy giặt không thoát nước, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-04-5",
+    "groupId": "ood-04",
+    "text": "Tôi muốn biết sửa máy giặt không thoát nước thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-05-1",
+    "groupId": "ood-05",
+    "text": "Cho tôi hỏi về chăm sóc cây cảnh trong ban công.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-05-2",
+    "groupId": "ood-05",
+    "text": "Tôi cần hướng dẫn về chăm sóc cây cảnh trong ban công.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-05-3",
+    "groupId": "ood-05",
+    "text": "Ai có thể hỗ trợ tôi về chăm sóc cây cảnh trong ban công?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-05-4",
+    "groupId": "ood-05",
+    "text": "Tôi chưa rõ chăm sóc cây cảnh trong ban công, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-05-5",
+    "groupId": "ood-05",
+    "text": "Tôi muốn biết chăm sóc cây cảnh trong ban công thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-06-1",
+    "groupId": "ood-06",
+    "text": "Cho tôi hỏi về tìm công thức làm bánh sinh nhật.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-06-2",
+    "groupId": "ood-06",
+    "text": "Tôi cần hướng dẫn về tìm công thức làm bánh sinh nhật.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-06-3",
+    "groupId": "ood-06",
+    "text": "Ai có thể hỗ trợ tôi về tìm công thức làm bánh sinh nhật?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-06-4",
+    "groupId": "ood-06",
+    "text": "Tôi chưa rõ tìm công thức làm bánh sinh nhật, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-06-5",
+    "groupId": "ood-06",
+    "text": "Tôi muốn biết tìm công thức làm bánh sinh nhật thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-07-1",
+    "groupId": "ood-07",
+    "text": "Cho tôi hỏi về đặt phòng khách sạn cho chuyến nghỉ hè.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-07-2",
+    "groupId": "ood-07",
+    "text": "Tôi cần hướng dẫn về đặt phòng khách sạn cho chuyến nghỉ hè.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-07-3",
+    "groupId": "ood-07",
+    "text": "Ai có thể hỗ trợ tôi về đặt phòng khách sạn cho chuyến nghỉ hè?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-07-4",
+    "groupId": "ood-07",
+    "text": "Tôi chưa rõ đặt phòng khách sạn cho chuyến nghỉ hè, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-07-5",
+    "groupId": "ood-07",
+    "text": "Tôi muốn biết đặt phòng khách sạn cho chuyến nghỉ hè thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-08-1",
+    "groupId": "ood-08",
+    "text": "Cho tôi hỏi về tra kết quả bóng đá quốc tế.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-08-2",
+    "groupId": "ood-08",
+    "text": "Tôi cần hướng dẫn về tra kết quả bóng đá quốc tế.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-08-3",
+    "groupId": "ood-08",
+    "text": "Ai có thể hỗ trợ tôi về tra kết quả bóng đá quốc tế?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-08-4",
+    "groupId": "ood-08",
+    "text": "Tôi chưa rõ tra kết quả bóng đá quốc tế, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-08-5",
+    "groupId": "ood-08",
+    "text": "Tôi muốn biết tra kết quả bóng đá quốc tế thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-09-1",
+    "groupId": "ood-09",
+    "text": "Cho tôi hỏi về chọn món quà kỷ niệm cho gia đình.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-09-2",
+    "groupId": "ood-09",
+    "text": "Tôi cần hướng dẫn về chọn món quà kỷ niệm cho gia đình.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-09-3",
+    "groupId": "ood-09",
+    "text": "Ai có thể hỗ trợ tôi về chọn món quà kỷ niệm cho gia đình?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-09-4",
+    "groupId": "ood-09",
+    "text": "Tôi chưa rõ chọn món quà kỷ niệm cho gia đình, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-09-5",
+    "groupId": "ood-09",
+    "text": "Tôi muốn biết chọn món quà kỷ niệm cho gia đình thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-10-1",
+    "groupId": "ood-10",
+    "text": "Cho tôi hỏi về đổi vé máy bay của hãng hàng không.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-10-2",
+    "groupId": "ood-10",
+    "text": "Tôi cần hướng dẫn về đổi vé máy bay của hãng hàng không.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-10-3",
+    "groupId": "ood-10",
+    "text": "Ai có thể hỗ trợ tôi về đổi vé máy bay của hãng hàng không?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-10-4",
+    "groupId": "ood-10",
+    "text": "Tôi chưa rõ đổi vé máy bay của hãng hàng không, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-10-5",
+    "groupId": "ood-10",
+    "text": "Tôi muốn biết đổi vé máy bay của hãng hàng không thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-11-1",
+    "groupId": "ood-11",
+    "text": "Cho tôi hỏi về sửa lỗi điện thoại không bắt được wifi tại nhà.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-11-2",
+    "groupId": "ood-11",
+    "text": "Tôi cần hướng dẫn về sửa lỗi điện thoại không bắt được wifi tại nhà.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-11-3",
+    "groupId": "ood-11",
+    "text": "Ai có thể hỗ trợ tôi về sửa lỗi điện thoại không bắt được wifi tại nhà?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-11-4",
+    "groupId": "ood-11",
+    "text": "Tôi chưa rõ sửa lỗi điện thoại không bắt được wifi tại nhà, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-11-5",
+    "groupId": "ood-11",
+    "text": "Tôi muốn biết sửa lỗi điện thoại không bắt được wifi tại nhà thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-12-1",
+    "groupId": "ood-12",
+    "text": "Cho tôi hỏi về tìm đường đến một cửa hàng sửa xe.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-12-2",
+    "groupId": "ood-12",
+    "text": "Tôi cần hướng dẫn về tìm đường đến một cửa hàng sửa xe.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-12-3",
+    "groupId": "ood-12",
+    "text": "Ai có thể hỗ trợ tôi về tìm đường đến một cửa hàng sửa xe?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-12-4",
+    "groupId": "ood-12",
+    "text": "Tôi chưa rõ tìm đường đến một cửa hàng sửa xe, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-12-5",
+    "groupId": "ood-12",
+    "text": "Tôi muốn biết tìm đường đến một cửa hàng sửa xe thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-13-1",
+    "groupId": "ood-13",
+    "text": "Cho tôi hỏi về soạn lời chúc sinh nhật cho người bạn.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-13-2",
+    "groupId": "ood-13",
+    "text": "Tôi cần hướng dẫn về soạn lời chúc sinh nhật cho người bạn.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-13-3",
+    "groupId": "ood-13",
+    "text": "Ai có thể hỗ trợ tôi về soạn lời chúc sinh nhật cho người bạn?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-13-4",
+    "groupId": "ood-13",
+    "text": "Tôi chưa rõ soạn lời chúc sinh nhật cho người bạn, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-13-5",
+    "groupId": "ood-13",
+    "text": "Tôi muốn biết soạn lời chúc sinh nhật cho người bạn thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-14-1",
+    "groupId": "ood-14",
+    "text": "Cho tôi hỏi về tìm bản nhạc để tập đàn guitar.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-14-2",
+    "groupId": "ood-14",
+    "text": "Tôi cần hướng dẫn về tìm bản nhạc để tập đàn guitar.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-14-3",
+    "groupId": "ood-14",
+    "text": "Ai có thể hỗ trợ tôi về tìm bản nhạc để tập đàn guitar?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-14-4",
+    "groupId": "ood-14",
+    "text": "Tôi chưa rõ tìm bản nhạc để tập đàn guitar, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-14-5",
+    "groupId": "ood-14",
+    "text": "Tôi muốn biết tìm bản nhạc để tập đàn guitar thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-15-1",
+    "groupId": "ood-15",
+    "text": "Cho tôi hỏi về mua vé hòa nhạc cuối tuần.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-15-2",
+    "groupId": "ood-15",
+    "text": "Tôi cần hướng dẫn về mua vé hòa nhạc cuối tuần.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-15-3",
+    "groupId": "ood-15",
+    "text": "Ai có thể hỗ trợ tôi về mua vé hòa nhạc cuối tuần?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-15-4",
+    "groupId": "ood-15",
+    "text": "Tôi chưa rõ mua vé hòa nhạc cuối tuần, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-15-5",
+    "groupId": "ood-15",
+    "text": "Tôi muốn biết mua vé hòa nhạc cuối tuần thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-16-1",
+    "groupId": "ood-16",
+    "text": "Cho tôi hỏi về đặt giao hàng thực phẩm tại nhà.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-16-2",
+    "groupId": "ood-16",
+    "text": "Tôi cần hướng dẫn về đặt giao hàng thực phẩm tại nhà.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-16-3",
+    "groupId": "ood-16",
+    "text": "Ai có thể hỗ trợ tôi về đặt giao hàng thực phẩm tại nhà?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-16-4",
+    "groupId": "ood-16",
+    "text": "Tôi chưa rõ đặt giao hàng thực phẩm tại nhà, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-16-5",
+    "groupId": "ood-16",
+    "text": "Tôi muốn biết đặt giao hàng thực phẩm tại nhà thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-17-1",
+    "groupId": "ood-17",
+    "text": "Cho tôi hỏi về tìm cách giặt vết bẩn trên áo khoác.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-17-2",
+    "groupId": "ood-17",
+    "text": "Tôi cần hướng dẫn về tìm cách giặt vết bẩn trên áo khoác.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-17-3",
+    "groupId": "ood-17",
+    "text": "Ai có thể hỗ trợ tôi về tìm cách giặt vết bẩn trên áo khoác?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-17-4",
+    "groupId": "ood-17",
+    "text": "Tôi chưa rõ tìm cách giặt vết bẩn trên áo khoác, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-17-5",
+    "groupId": "ood-17",
+    "text": "Tôi muốn biết tìm cách giặt vết bẩn trên áo khoác thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-18-1",
+    "groupId": "ood-18",
+    "text": "Cho tôi hỏi về tìm địa điểm cắm trại cho gia đình.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-18-2",
+    "groupId": "ood-18",
+    "text": "Tôi cần hướng dẫn về tìm địa điểm cắm trại cho gia đình.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-18-3",
+    "groupId": "ood-18",
+    "text": "Ai có thể hỗ trợ tôi về tìm địa điểm cắm trại cho gia đình?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-18-4",
+    "groupId": "ood-18",
+    "text": "Tôi chưa rõ tìm địa điểm cắm trại cho gia đình, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-18-5",
+    "groupId": "ood-18",
+    "text": "Tôi muốn biết tìm địa điểm cắm trại cho gia đình thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-19-1",
+    "groupId": "ood-19",
+    "text": "Cho tôi hỏi về đăng ký thẻ thành viên thư viện thành phố.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-19-2",
+    "groupId": "ood-19",
+    "text": "Tôi cần hướng dẫn về đăng ký thẻ thành viên thư viện thành phố.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-19-3",
+    "groupId": "ood-19",
+    "text": "Ai có thể hỗ trợ tôi về đăng ký thẻ thành viên thư viện thành phố?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-19-4",
+    "groupId": "ood-19",
+    "text": "Tôi chưa rõ đăng ký thẻ thành viên thư viện thành phố, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-19-5",
+    "groupId": "ood-19",
+    "text": "Tôi muốn biết đăng ký thẻ thành viên thư viện thành phố thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-20-1",
+    "groupId": "ood-20",
+    "text": "Cho tôi hỏi về tra cứu hồ sơ hành chính tại phường.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-20-2",
+    "groupId": "ood-20",
+    "text": "Tôi cần hướng dẫn về tra cứu hồ sơ hành chính tại phường.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-20-3",
+    "groupId": "ood-20",
+    "text": "Ai có thể hỗ trợ tôi về tra cứu hồ sơ hành chính tại phường?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-20-4",
+    "groupId": "ood-20",
+    "text": "Tôi chưa rõ tra cứu hồ sơ hành chính tại phường, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-20-5",
+    "groupId": "ood-20",
+    "text": "Tôi muốn biết tra cứu hồ sơ hành chính tại phường thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-21-1",
+    "groupId": "ood-21",
+    "text": "Cho tôi hỏi về đăng nhập tài khoản mạng xã hội cá nhân.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-21-2",
+    "groupId": "ood-21",
+    "text": "Tôi cần hướng dẫn về đăng nhập tài khoản mạng xã hội cá nhân.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-21-3",
+    "groupId": "ood-21",
+    "text": "Ai có thể hỗ trợ tôi về đăng nhập tài khoản mạng xã hội cá nhân?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-21-4",
+    "groupId": "ood-21",
+    "text": "Tôi chưa rõ đăng nhập tài khoản mạng xã hội cá nhân, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-21-5",
+    "groupId": "ood-21",
+    "text": "Tôi muốn biết đăng nhập tài khoản mạng xã hội cá nhân thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-22-1",
+    "groupId": "ood-22",
+    "text": "Cho tôi hỏi về xem lịch học của một trung tâm ngoại ngữ ngoài trường.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-22-2",
+    "groupId": "ood-22",
+    "text": "Tôi cần hướng dẫn về xem lịch học của một trung tâm ngoại ngữ ngoài trường.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-22-3",
+    "groupId": "ood-22",
+    "text": "Ai có thể hỗ trợ tôi về xem lịch học của một trung tâm ngoại ngữ ngoài trường?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-22-4",
+    "groupId": "ood-22",
+    "text": "Tôi chưa rõ xem lịch học của một trung tâm ngoại ngữ ngoài trường, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-22-5",
+    "groupId": "ood-22",
+    "text": "Tôi muốn biết xem lịch học của một trung tâm ngoại ngữ ngoài trường thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-23-1",
+    "groupId": "ood-23",
+    "text": "Cho tôi hỏi về tra tuyển sinh của một trường đại học khác.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-23-2",
+    "groupId": "ood-23",
+    "text": "Tôi cần hướng dẫn về tra tuyển sinh của một trường đại học khác.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-23-3",
+    "groupId": "ood-23",
+    "text": "Ai có thể hỗ trợ tôi về tra tuyển sinh của một trường đại học khác?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-23-4",
+    "groupId": "ood-23",
+    "text": "Tôi chưa rõ tra tuyển sinh của một trường đại học khác, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-23-5",
+    "groupId": "ood-23",
+    "text": "Tôi muốn biết tra tuyển sinh của một trường đại học khác thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-24-1",
+    "groupId": "ood-24",
+    "text": "Cho tôi hỏi về mượn sách từ nhà sách tư nhân.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-24-2",
+    "groupId": "ood-24",
+    "text": "Tôi cần hướng dẫn về mượn sách từ nhà sách tư nhân.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-24-3",
+    "groupId": "ood-24",
+    "text": "Ai có thể hỗ trợ tôi về mượn sách từ nhà sách tư nhân?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-24-4",
+    "groupId": "ood-24",
+    "text": "Tôi chưa rõ mượn sách từ nhà sách tư nhân, nhờ hỗ trợ.",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  },
+  {
+    "id": "ood-24-5",
+    "groupId": "ood-24",
+    "text": "Tôi muốn biết mượn sách từ nhà sách tư nhân thì liên hệ bộ phận nào?",
+    "label": "OOD",
+    "reviewed": false,
+    "author": "codex-generated-draft",
+    "reviewer": null
+  }
+]

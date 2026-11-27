@@ -1,0 +1,205 @@
+{
+  "ticket": "AGY-A-T02-R1",
+  "generated_at": "2026-11-11T18:57:30+07:00",
+  "overall_status": "READY_FOR_REVIEW",
+  "summary": {
+    "total_tests_run": 146,
+    "total_passed": 146,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "live_integration_tests_passed": 10,
+    "unit_and_guard_tests_passed": 136
+  },
+  "tests": [
+    {
+      "id": "T02-R1-CHK-01",
+      "command": "powershell -ExecutionPolicy Bypass -File infra/scripts/pg-native-preflight.ps1 -Port 55432 -HostName 127.0.0.1",
+      "cwd": "D:/đồ án chuyên ngành",
+      "runtime": "PowerShell 5.1 (Windows 10/11 x64)",
+      "started_at": "2026-11-11T18:45:52+07:00",
+      "finished_at": "2026-11-11T18:45:54+07:00",
+      "elapsed_ms": 2000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "preflight/host-inspection",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/preflight.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "All 5 preflight stages passed: psql/pg_dump found, postgres daemon running on port 55432, TCP open, major version 17.4 confirmed, vector and uuid-ossp verified in both thptphanvanhon and thptphanvanhon_test."
+    },
+    {
+      "id": "T02-R1-CHK-02",
+      "command": "powershell -ExecutionPolicy Bypass -File infra/scripts/pg-native-setup-dbs.ps1 -Port 55432 -HostName 127.0.0.1",
+      "cwd": "D:/đồ án chuyên ngành",
+      "runtime": "PowerShell 5.1 (Windows 10/11 x64)",
+      "started_at": "2026-11-11T18:45:21+07:00",
+      "finished_at": "2026-11-11T18:45:23+07:00",
+      "elapsed_ms": 2000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "setup/db-init",
+      "raw_log": "Captured in session transcript",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/postgres",
+      "diagnostics": "Database setup executed with ON_ERROR_STOP=1 and UTF-8 stdin piping. Both databases and extensions initialized cleanly and idempotently."
+    },
+    {
+      "id": "T02-R1-CHK-03",
+      "command": ".\\mvnw.cmd test -Dtest=DatabaseSafetyGuardTest -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:32:00+07:00",
+      "finished_at": "2026-11-11T18:32:05+07:00",
+      "elapsed_ms": 5000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "unit/safety-guard",
+      "raw_log": "Captured in session transcript",
+      "safe_target_db": "N/A (in-memory assertions)",
+      "diagnostics": "6 safety guard tests passed: accepts valid test DBs, rejects demo DB, rejects prod DBs, rejects non-_test DBs, sanitizes JDBC URL without exposing password or query params, provides sanitized offline diagnostic."
+    },
+    {
+      "id": "T02-R1-CHK-04",
+      "command": ".\\mvnw.cmd test -Dtest=AuditOutboxRollbackIntegrationTest -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:46:43+07:00",
+      "finished_at": "2026-11-11T18:46:56+07:00",
+      "elapsed_ms": 16097,
+      "exit_code": 0,
+      "summary": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/integration",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/live-audit-rollback.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "Flyway applied V1-V14 migrations cleanly (00:00.351s). Hibernate validated schema. testAtomicCommitSuccess, testAtomicRollbackFailure, and testFlywayRepeatStartPreservesData all passed."
+    },
+    {
+      "id": "T02-R1-CHK-05",
+      "command": ".\\mvnw.cmd test -Dtest=M02PostgresRedisIntegrationTest -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:47:45+07:00",
+      "finished_at": "2026-11-11T18:47:57+07:00",
+      "elapsed_ms": 14397,
+      "exit_code": 0,
+      "summary": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/integration",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/live-m02-postgres.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "2 tests passed: User persistence and Department persistence against real native PostgreSQL."
+    },
+    {
+      "id": "T02-R1-CHK-06",
+      "command": ".\\mvnw.cmd test -Dtest=AcademicAttendanceIntegrationTest -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:48:07+07:00",
+      "finished_at": "2026-11-11T18:50:19+07:00",
+      "elapsed_ms": 135000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/integration",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/live-academic-attendance.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "2 tests passed: 500-student CSV import without partial invalid records, and 10 concurrent writers with optimistic locking allowing one winner without lost updates."
+    },
+    {
+      "id": "T02-R1-CHK-07",
+      "command": ".\\mvnw.cmd test -Dtest=LearningQuizIntegrationTest -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:50:30+07:00",
+      "finished_at": "2026-11-11T18:50:44+07:00",
+      "elapsed_ms": 16651,
+      "exit_code": 0,
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/integration",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/live-learning-quiz.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "1 test passed: 40 students joining game room and answering concurrently without lost responses."
+    },
+    {
+      "id": "T02-R1-CHK-08",
+      "command": ".\\mvnw.cmd test -Dtest=HealthEndpointTest -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:51:55+07:00",
+      "finished_at": "2026-11-11T18:52:07+07:00",
+      "elapsed_ms": 14841,
+      "exit_code": 0,
+      "summary": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/integration",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/live-health-endpoint.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "2 tests passed: Actuator /health endpoint accessible and unauthenticated business endpoints rejected."
+    },
+    {
+      "id": "T02-R1-CHK-09",
+      "command": ".\\mvnw.cmd test -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T18:52:19+07:00",
+      "finished_at": "2026-11-11T18:54:50+07:00",
+      "elapsed_ms": 153000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 146,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "full-suite/live",
+      "raw_log": "docs/coordination/2026-11-11/A-T02-R1-logs/full-test-suite-live.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "Complete backend test suite executed with live integration enabled against native PostgreSQL 17.4. All 146 tests passed (136 unit/guard tests + 10 live integration tests). Zero failures, zero errors, zero skipped."
+    },
+    {
+      "id": "T02-R1-CHK-10",
+      "command": "& pg_ctl -D D:/pvh-native/postgres17/data -m fast stop; & postgres.exe -D D:/pvh-native/postgres17/data",
+      "cwd": "D:/pvh-native/postgres17",
+      "runtime": "PostgreSQL 17.4 x64",
+      "started_at": "2026-11-11T18:55:04+07:00",
+      "finished_at": "2026-11-11T18:55:15+07:00",
+      "elapsed_ms": 11000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "restart/persistence",
+      "raw_log": "Captured in session transcript",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "Graceful daemon stop and restart verified: 72 relations and 14 flyway_schema_history entries remained completely intact after cluster restart."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+:root {
+  --brand-navy: #173B5B;
+  --brand-blue: #0B57D0;
+  --brand-blue-hover: #0947A8;
+  --brand-accent: #73CBE8;
+  --brand-bg: #F3F5F8;
+  --brand-card-bg: #FFFFFF;
+  --brand-text-main: #18344F;
+  --brand-text-sub: #64748B;
+  --brand-border: #D9E1EA;
+  --brand-border-light: #E8EEF5;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--brand-text-main);
+  background-color: var(--brand-bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: var(--font-sans);
+  background-color: var(--brand-bg);
+  color: var(--brand-text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--brand-blue);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--brand-blue-hover);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--brand-navy);
+  margin-top: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F1F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1C1C1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A8A8;
+}
+
+/* Responsive adjustments for mobile viewports */
+@media (max-width: 640px) {
+  .hero-banner {
+    padding: 32px 18px !important;
+  }
+  .hero-banner h1 {
+    font-size: 22px !important;
+  }
+  .ant-card .ant-card-body {
+    padding: 16px !important;
+  }
+  .topbar-hide-mobile {
+    display: none !important;
+  }
+}

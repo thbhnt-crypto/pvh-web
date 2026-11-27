@@ -1,0 +1,3894 @@
+{
+  "kind": "WEB_SOURCE_CANDIDATE",
+  "createdAt": "2026-11-12T00:48:12.866651+00:00",
+  "researchStatus": "WAITING_FOR_INDEPENDENT_DATA_REVIEW",
+  "fullAcceptance": false,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 1279,
+      "sha256": "482bcf16c7c1d59d5234b14ede42991576e4fa01510b07bdd1336b82525f8614"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 155,
+      "sha256": "3d6d59b5739a10d69c9c4d6aea1261c6473ca09f6c4c2f94663d2926cda07950"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 886,
+      "sha256": "a9fe56bed8b4f0fdb09caf887695d538e8daf7c00e58f606982bf83e7ef963d4"
+    },
+    {
+      "path": ".oxlintrc.json",
+      "bytes": 231,
+      "sha256": "1be899e45c49b2a2edc715bc3bfb31d8ed8e866ed7ebab2065ff6e55e88c2396"
+    },
+    {
+      "path": "CHAY-WEB-DEMO.bat",
+      "bytes": 203,
+      "sha256": "975191c721962d07514f0864be88a7b570660d81fc3855ef6668485e492ca2c3"
+    },
+    {
+      "path": "HUONG-DAN-CAI-DAT.md",
+      "bytes": 4593,
+      "sha256": "93318dcf64d9899720acee17e21f3902aeb84f3d9300bed0bc32829f1ca96559"
+    },
+    {
+      "path": "HUONG-DAN-TRIEN-KHAI.md",
+      "bytes": 463,
+      "sha256": "bb32cba1cb3420b18f10cd6bf243d2b68a18767deedab84b7fbeded7ef905c74"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3519,
+      "sha256": "fe8766af8782d801e64d0fa13b3005d9d8468c9754228f0d3f854275f52d3b51"
+    },
+    {
+      "path": "SETUP.md",
+      "bytes": 13072,
+      "sha256": "578adc226ffe3d0e0faf3d0d424e6760295509d1f96069665334af5400d74105"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 209,
+      "sha256": "e07625e9c4f5740d63b333c7bb28b2cc64549aad20be18427879b287bf3e2152"
+    },
+    {
+      "path": "package.json",
+      "bytes": 502,
+      "sha256": "b51a6122b64254241fbfccbb90c4b1bc75c3be01a2b279172b6229f8832b2176"
+    },
+    {
+      "path": ".github/workflows/ai-service.yml",
+      "bytes": 1821,
+      "sha256": "0fef2e79264058311653fba58e1d6ab9e5abeb4e7f73fd59d6ecfd5135ba114a"
+    },
+    {
+      "path": ".github/workflows/backend.yml",
+      "bytes": 1227,
+      "sha256": "e50fbf719f4646414f8b714f7d9de69df5939c20d7a2c5cde37044e7de36b358"
+    },
+    {
+      "path": ".github/workflows/frontend.yml",
+      "bytes": 1587,
+      "sha256": "8ba8460873fadb9c64d5849bab5d91ee9d8d608a3283f365c12c34acd3fa262f"
+    },
+    {
+      "path": "ai-service/requirements.txt",
+      "bytes": 308,
+      "sha256": "c9f2bd9b9cdf0d9a4714a27dcbcebe7e9990f18c5d813e6455d61d098c6dbee8"
+    },
+    {
+      "path": "ai-service/app/__init__.py",
+      "bytes": 21,
+      "sha256": "47b73149a46abe0edb8f8819da704a7ce241098bb490b1679c1137601762bbc0"
+    },
+    {
+      "path": "ai-service/app/ai_api.py",
+      "bytes": 3739,
+      "sha256": "bb493013485531bc74288ddb77659eca4797a55cae0af498ca19029b53dadc40"
+    },
+    {
+      "path": "ai-service/app/chatbot_policy.py",
+      "bytes": 2002,
+      "sha256": "423b9dfbcf30479f9e703448a19f10dbff1b9d98611e6d6e79daa842ebecc179"
+    },
+    {
+      "path": "ai-service/app/encoder_setup.py",
+      "bytes": 3810,
+      "sha256": "89623872ef608ed4ff36420cb04a180d862f47f0f7d85b45c3f4987d2328f35c"
+    },
+    {
+      "path": "ai-service/app/evaluate_rag.py",
+      "bytes": 4722,
+      "sha256": "97159a735a3c92b7768f5b96725760df542af9cf2e419aa49fcaad63ee958b04"
+    },
+    {
+      "path": "ai-service/app/knowledge.py",
+      "bytes": 8004,
+      "sha256": "e9393d24404c976a3b33ea5df7f82858c4034094592e585a80df26a099f237c7"
+    },
+    {
+      "path": "ai-service/app/main.py",
+      "bytes": 4291,
+      "sha256": "14d285dffeaab2bdac480ddc23a1a20e3e884e8df0de541abb62f0343e8216c6"
+    },
+    {
+      "path": "ai-service/app/research_api.py",
+      "bytes": 3484,
+      "sha256": "6b9cad92e79812fc5db3f52fc44d678e76a1c56513c17e36581a543f5ae41321"
+    },
+    {
+      "path": "ai-service/app/security.py",
+      "bytes": 2796,
+      "sha256": "6c6c42cdc687279cf7539adef3be574053688a72c397aace63e48c182c61fefd"
+    },
+    {
+      "path": "ai-service/app/worker.py",
+      "bytes": 6153,
+      "sha256": "84eb7b0954c2a4970a1615e2e2d0b7d649c8809976cb57c19fbab3a12af7ffed"
+    },
+    {
+      "path": "ai-service/app/research/__init__.py",
+      "bytes": 83,
+      "sha256": "5095b0e3b7f1937ccaad9425c8bdc604be472574ed0c052536c08b06a34ba7f6"
+    },
+    {
+      "path": "ai-service/app/research/dataset.py",
+      "bytes": 4746,
+      "sha256": "2cf4b51d11f1c7ddefc74f22605251c28f9c80800d793dfe5a65a2fc43ea4224"
+    },
+    {
+      "path": "ai-service/app/research/evaluator.py",
+      "bytes": 2183,
+      "sha256": "efe5c7aaa802b9fbb5bd7fe3ca63aa1696fb072ed287bd4524f8780a460cef8b"
+    },
+    {
+      "path": "ai-service/app/research/model.py",
+      "bytes": 4663,
+      "sha256": "41933130a4d13e4bef5b18219aae4717317257b321f044e338f5609f69b7058a"
+    },
+    {
+      "path": "ai-service/app/research/trainer.py",
+      "bytes": 6530,
+      "sha256": "4b3cb876ade378c2e9cb3ab8ef71d9bb0b0a381ea7305a14a91a240b5375f975"
+    },
+    {
+      "path": "ai-service/tests/__init__.py",
+      "bytes": 19,
+      "sha256": "55928898ebae970b84e174fc7e036c42395d99620e2065bba97799c2d13c92a0"
+    },
+    {
+      "path": "ai-service/tests/test_chatbot_policy.py",
+      "bytes": 1035,
+      "sha256": "3c52e2dea6f8a0136560a252cf750ec02b3bc47fbe42d652fd8431856fdb33e6"
+    },
+    {
+      "path": "ai-service/tests/test_evaluate_rag.py",
+      "bytes": 1767,
+      "sha256": "3711b6877bdb5b4c21a33c5cb0721697ca7bc8ad300ff0e81b02859f0937d098"
+    },
+    {
+      "path": "ai-service/tests/test_generation_adapter.py",
+      "bytes": 2318,
+      "sha256": "f129813fc86c379a8d2e5a7f3e78f6ee8af3a46dd801eea03ac3af9aeda170d6"
+    },
+    {
+      "path": "ai-service/tests/test_health.py",
+      "bytes": 1471,
+      "sha256": "361b4f4ccfa345ec336b791d650e8e2e5c26abdcb11835e1b7931cf9eb92487e"
+    },
+    {
+      "path": "ai-service/tests/test_knowledge.py",
+      "bytes": 2905,
+      "sha256": "03b4940a14ec8205d1f6b199ec86b41968f95a01899a38f04bdf8ecbbabb880e"
+    },
+    {
+      "path": "ai-service/tests/test_postgres_nonce.py",
+      "bytes": 2203,
+      "sha256": "f39237fa7064f7dbdd1c9dce4b2cdd97bba53fc594c319c0236b558ade86e7bb"
+    },
+    {
+      "path": "ai-service/tests/test_postgres_queue.py",
+      "bytes": 9165,
+      "sha256": "df8d4d60915b036f161818a3951c69f975328713b18188e4886b23c10d86847d"
+    },
+    {
+      "path": "ai-service/tests/test_research.py",
+      "bytes": 3660,
+      "sha256": "103eb52faabbe47ecbdb0f61d197bc3d5223da16caaf7277e55393cb3a756c74"
+    },
+    {
+      "path": "ai-service/tests/test_worker.py",
+      "bytes": 711,
+      "sha256": "1de20ddcd65d3bfd9a0e7bc0df87f2068bebd10952124053af57c6de73ff2fd7"
+    },
+    {
+      "path": "backend/mvnw",
+      "bytes": 11790,
+      "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+    },
+    {
+      "path": "backend/mvnw.cmd",
+      "bytes": 8481,
+      "sha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c"
+    },
+    {
+      "path": "backend/pom.xml",
+      "bytes": 5770,
+      "sha256": "d07ba7aab2bfc5f96e7ba34d5771a352729290d381de32009d82c721401d8209"
+    },
+    {
+      "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+      "bytes": 169,
+      "sha256": "c1a1f39f1a4ea61a1ef9fdd70314c31a7d42c02c933bb9f075c39ec74755bc8d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/BackendApplication.java",
+      "bytes": 470,
+      "sha256": "41c5569dbc8fad1b44891b7e150c9fba2e7d1ebb9df10ec0fcab390ea13b6981"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/audit/AuditLog.java",
+      "bytes": 1480,
+      "sha256": "71badcefb2d5ce54127adeba013374955e29c765dec99a48beb90d2b14b61d8b"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/audit/AuditLogRepository.java",
+      "bytes": 823,
+      "sha256": "e4843a59319f34ff1970eb2eaaea3759d91fb055889c18310b9aaf3224223fac"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/audit/AuditRecordEvent.java",
+      "bytes": 314,
+      "sha256": "f663b00ddb9f46093a64c912469e97def77d6d39310b1ab66fac9afb85946ea2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/audit/AuditService.java",
+      "bytes": 4235,
+      "sha256": "8cc02cd2a4ecafc0ad765696cec43eefb7ab9d26e9389213d0727e30416ae459"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/common/ApiResponse.java",
+      "bytes": 1037,
+      "sha256": "5177dbf2f541616ee53cf466e60f7edcefc66e8103a90d485dbb5442d84718d8"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/common/PageMeta.java",
+      "bytes": 347,
+      "sha256": "2349aa0201e13e08065cb776d041209822509acc15ba43ce282f12df3902b74a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/error/AppException.java",
+      "bytes": 735,
+      "sha256": "203a9f52f1b5954da2322fa5722d2ff08de3f7b9e5d8eeee7a2387c989fd8936"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/error/GlobalExceptionHandler.java",
+      "bytes": 6197,
+      "sha256": "2334720ee7aed161b9a409f80a6b355fab57df77c33dac277e57a4a62d65a6dd"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/outbox/OutboxEvent.java",
+      "bytes": 1550,
+      "sha256": "e608d36f3aaf177f68ebeabdaacd003933720dc2467614733d9971167565ae86"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/outbox/OutboxEventRepository.java",
+      "bytes": 1448,
+      "sha256": "ab832d46a0d2fca7b9754692ffb72e3ef83122bf42e90d8ffb53c3cfdee0b922"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/outbox/OutboxService.java",
+      "bytes": 2163,
+      "sha256": "5d0d69bfdb9c4585231b991a3a8736db49af36896bb88b8e311e857b00a93359"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/ApiPrivacyFilter.java",
+      "bytes": 745,
+      "sha256": "984f46b02d403b521bf5f03488a96681559acccbdba66c3b68b4bfcc81a5e03d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/CsrfCookieFilter.java",
+      "bytes": 931,
+      "sha256": "85bca7d20692a9235f8d1bea4cb7fb04e2bdadeaacbff5d09cf5ba0ce0c25d93"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/CustomUserDetailsService.java",
+      "bytes": 1124,
+      "sha256": "236bb3c9837d0cf1c8c4d7e98458154e478673e249ddc123350e974a67f48412"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/ForcedPasswordChangeFilter.java",
+      "bytes": 2686,
+      "sha256": "0a73a487c40a4e255f08fbdce8c4f22278928adee0af3a5448886e12a8aedc3a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/PublicRateLimiter.java",
+      "bytes": 2283,
+      "sha256": "29a1905ff303b96a9dab69a7e0d02356a791eb2f87ad242946a4708806a07cda"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/ScopedAuthorizationService.java",
+      "bytes": 575,
+      "sha256": "59f7fdf77d0eba532ee0d0cd76c7c059fe908c5b458274b9f352441bd45c239a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/SecurityConfig.java",
+      "bytes": 7162,
+      "sha256": "b63339d4666c69b9011c76cdc631745265d4c7e8f8deb79002cbd2d41e17b036"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/SecurityVersionFilter.java",
+      "bytes": 2799,
+      "sha256": "23552d49436722b7270ccff63f099982ae4c90a4267df9c9dce0358f6ad23ab6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/ServiceContextTokenService.java",
+      "bytes": 9540,
+      "sha256": "be5c8a0d000ee99c75c0107eb24f6e394c22df217e1b40ad9df0c739f758b6e2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/SpaCsrfTokenRequestHandler.java",
+      "bytes": 1212,
+      "sha256": "f18eebbcfbee15b1905723ad409afe8af4515c95793d6551cb5e48404f357e1c"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/UserPrincipal.java",
+      "bytes": 3980,
+      "sha256": "ed14806b26f4b081f7aee4a815442627f4180e8801a53b359f2630c02fd06322"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/seed/DemoDataSeeder.java",
+      "bytes": 10884,
+      "sha256": "6ce8b906c5ff1d44ef8b96d9b4d227697887b442d6ae43345446ac87e01e7622"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/FileController.java",
+      "bytes": 3798,
+      "sha256": "0c48578c263ead44cbd70a3b1b565ca993db782698e22d05afa19049d514171d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/FileStorageService.java",
+      "bytes": 464,
+      "sha256": "58ff32f70a0bee5da678809fed3a4844dcbf26b75140a12f4a79e6c534f88718"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/LocalFileStorageService.java",
+      "bytes": 5709,
+      "sha256": "37de026714aa534fec0f3132a19087bbf749ad6fd93d742c5a49eecc3d7a86de"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/MinioFileStorageService.java",
+      "bytes": 12910,
+      "sha256": "d8bf6f8e7485e70ee99506798558d773fcbe323cdd3abc9bd732f6ed3e71e157"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/SafeFileUpload.java",
+      "bytes": 3437,
+      "sha256": "0f5bdece69d8e2ea093b6940962b0ab84452e8be01cae738d7c1fcc1556db407"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/StoredFile.java",
+      "bytes": 1352,
+      "sha256": "1852e82aaaf31ef6aad89b1a6fe809535c4db9827ea3cdd27bdaa0aa2c4755d1"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/storage/StoredFileRepository.java",
+      "bytes": 576,
+      "sha256": "6a09c0c76be0cd1840ab28434198609a89440220ad33b6506c3a99b0585349c3"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/controller/AcademicController.java",
+      "bytes": 8728,
+      "sha256": "cc6f230e13a07dce52bdaefcdb6ad6ad688e4d5bc4912b4b003f1555c58547f2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/controller/StudentResourceController.java",
+      "bytes": 1930,
+      "sha256": "c98a9b8763bef754dff3f71c64e9e900f33e6e7f27783ee355e422b96fdd8ac6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/dto/AcademicDtos.java",
+      "bytes": 3400,
+      "sha256": "52feb51a044943b190f871d2e43ae965be6ae8d0ab27be1ced5502b5d7c99d99"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/dto/AcademicYearDtos.java",
+      "bytes": 1509,
+      "sha256": "4e0658cd01fc552df5694c60db3a5fec5cb6476782f349b61205c4dc8372b0a1"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/dto/ClassDtos.java",
+      "bytes": 1734,
+      "sha256": "c07305570f655a23040cc92d14b653db29cc16673ed454eb57593e6f203d8b19"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/dto/TermDtos.java",
+      "bytes": 1800,
+      "sha256": "d909a6d75a67bf3ff040c3edb7a8809feb8306c0b046acba87e705cfb7b4cc74"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/AcademicYear.java",
+      "bytes": 1246,
+      "sha256": "2e3e238721a18d5423e50b604cc50c78c3b396d8d5b425c39e705949fd0b1c55"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/ClassEntity.java",
+      "bytes": 1385,
+      "sha256": "12d82c2f895856edab689359b289bc5871f3d155faa502da7deb083bbaf9c73d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/Enrollment.java",
+      "bytes": 1466,
+      "sha256": "235a6cbc47e2bea25ce1f6f79d2ba9308497cd538e4501f330ddfdf744c9532f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/Student.java",
+      "bytes": 1704,
+      "sha256": "3867a653a500ddb467464096759eb6f33e3ad1f1c601d601102c738d42f7fb69"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/Subject.java",
+      "bytes": 952,
+      "sha256": "16fe0f5091871e45d3b7f249273896d27f03ead6c6f87e8389f2bce7cdd241e7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/TeachingAssignment.java",
+      "bytes": 1381,
+      "sha256": "70f85387d6b3b610b9d7b332e43f7d5f050f65c802893b1c307171e752d7dc8d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/entity/Term.java",
+      "bytes": 1317,
+      "sha256": "6fe7ace9c966c1d05329fa728f8b9204780b090d692ef9cc247371a19bf7b99d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/AcademicYearRepository.java",
+      "bytes": 841,
+      "sha256": "533d56730bdcdfa26639a5e785e0ae43ef758336720d83f6e19e57e3a962a739"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/ClassEntityRepository.java",
+      "bytes": 1718,
+      "sha256": "52fdce1d5404b3cb69fa8121e9fca85384cbb32a4176b3ec00634be8debf3ecf"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/EnrollmentRepository.java",
+      "bytes": 678,
+      "sha256": "270ec91a6773071ea558c47dd1c214497e1231212c342fa70836afa9162ea7c0"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/StudentRepository.java",
+      "bytes": 2054,
+      "sha256": "d08bd6781c1e531d6bed040d1fab5c0c7164b0cc62106c9f8601ab655e006753"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/SubjectRepository.java",
+      "bytes": 341,
+      "sha256": "1023f0c35e7f8a89229ef5aa479526dc27fceb5b49ad6e9f3b67b38233443c94"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/TeachingAssignmentRepository.java",
+      "bytes": 737,
+      "sha256": "2c6f579021d0dc7a26b430fc9bb35a97492bbfecd0c7d975c4d04fd13b91734f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/repository/TermRepository.java",
+      "bytes": 810,
+      "sha256": "bdfa49e464f6ce30e15690124b2edd90a3dd945b6fa720007c1a3b8b4e1d53bb"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/service/AcademicAccess.java",
+      "bytes": 6519,
+      "sha256": "83f2ee4770220ffe797e601c11cb53f2678974598e5570c519960172a76782b0"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/service/AcademicService.java",
+      "bytes": 22129,
+      "sha256": "da78a2e6522e4faa3f31dd5c7f5c36d8ac4b2394ddc7929e19cfc4727ff462f2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/service/StudentCsvService.java",
+      "bytes": 7815,
+      "sha256": "68ff501dbfcf87dd0fc7e6d18e3deeb8e6c4b55db87dff44b226fbf367f1c781"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/controller/AdministrativeController.java",
+      "bytes": 3883,
+      "sha256": "9efbbe8c74cd6a534e482545f11441371f7a6a242db4823722992c958c857e94"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/dto/AdministrativeDtos.java",
+      "bytes": 1601,
+      "sha256": "1b32f2e44be628d1be7ea02f2c01bc14d05e9c4efba1252744543a79aa57f4c7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/entity/AdministrativeRequest.java",
+      "bytes": 1170,
+      "sha256": "3c3e825699035627620368ca5a80af6d0f386309e2627d4c5deda57b80c2d2bd"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/entity/RequestMessage.java",
+      "bytes": 644,
+      "sha256": "fd8e55909ad39e7f80b62e134c5388590fb1bb9c2d223875afdde5a780b331a2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/repository/AdministrativeRequestRepository.java",
+      "bytes": 780,
+      "sha256": "1d3174e2e3b2490026c35ff55141cf7dae75c6d9388207a69164434b64d4a4b7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/repository/RequestMessageRepository.java",
+      "bytes": 396,
+      "sha256": "8ab94ca81da366af35ee15d64bf4914db8aee9dd74bce3cf7e8a0a9ef69e2686"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/administration/service/AdministrativeService.java",
+      "bytes": 7996,
+      "sha256": "eff0d0f1ae578a61a3a5da8847777a29bc6bf0f96ba2e4e8567a718ab52b3678"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/AiController.java",
+      "bytes": 4188,
+      "sha256": "ba91fae9acb9860ac9ee35115b213f4a6b5280644b58e1aacec4726fcb262e79"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/AiGateway.java",
+      "bytes": 2500,
+      "sha256": "307084aea9691ab14bce5365585147fa120bd04beb3232d0a87c68303cab82aa"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/AiService.java",
+      "bytes": 5382,
+      "sha256": "610fb31caedccd882613d632991b619e90d0ffab292374f721afc6dd491e2a66"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/ChatbotPolicy.java",
+      "bytes": 2205,
+      "sha256": "cf7ff876a4357b6b579a61bb8bfbe4e7c1795184f6554cd42538b7674fd2f9c5"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/KnowledgeGuard.java",
+      "bytes": 4573,
+      "sha256": "7ca18077beb34f151fc331b06fe52ec3cfa5976ec11bee33d6507ddf029ae73d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/KnowledgeScheduler.java",
+      "bytes": 583,
+      "sha256": "320c691427726ac5b0566c5d8e47c1859c6a4b3a0b3cdd3114fa2cd712811941"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/KnowledgeService.java",
+      "bytes": 6915,
+      "sha256": "989fd09847ca28c51f415490483d52dbadaca123450606f6e185e11b5dcedec9"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/PersonalToolsController.java",
+      "bytes": 1058,
+      "sha256": "099d956bfa47dd2cbf3d13aa40cf55b8cb7f6b3b967448bd1afdfdfb48538c4e"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/PersonalToolsService.java",
+      "bytes": 4075,
+      "sha256": "8204fbecc75726c70a6ac01868775f643f78dbd989a050140ddecf7d77271f64"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/ResearchController.java",
+      "bytes": 3194,
+      "sha256": "ad3ab2ba9e9ee1e28eb7ffa21ebad16c41b13987af488d5a5bf35f5d49282ac9"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/ResearchService.java",
+      "bytes": 6811,
+      "sha256": "ac159cb3b6436cf2a282460629f9c632fe93aa5aa8c09f6247935730e0e84550"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/controller/AttendanceController.java",
+      "bytes": 4729,
+      "sha256": "3cd60afdb31912a09a38b66177dd8191aa64b2b9757a43348d6b956fee9072c8"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/dto/AttendanceDtos.java",
+      "bytes": 2735,
+      "sha256": "874ee4fe748241b17f97283f61f6ad4dc3b6ace42a60e28f6c69b5ffbce6c6b4"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/entity/AttendanceChange.java",
+      "bytes": 645,
+      "sha256": "e26db7d77484de3b69a7040cf43917baabb2f996e821d112723178a218086f63"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/entity/AttendanceRecord.java",
+      "bytes": 753,
+      "sha256": "87c39e0c5a92465e8f17085bed69fd237f4ef4a2c71a7ddc8f1bebc247c8110e"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/entity/AttendanceSession.java",
+      "bytes": 973,
+      "sha256": "d8a6f1d5ccb6aeca69bf5e78d20a87bd4d8bf01e843d9029cf5e7d846cc4c675"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/entity/LeaveRequest.java",
+      "bytes": 1337,
+      "sha256": "e475041f45779ead9c2aa5a6827c4063262a9357fbd041b3483a0ffbc9d9e75d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/entity/LeaveReview.java",
+      "bytes": 562,
+      "sha256": "f23cfa320c603a4826f33d4001f74634b2dfc9333b0a992f3c0711488b7ecb14"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/repository/AttendanceChangeRepository.java",
+      "bytes": 406,
+      "sha256": "bf3fb6c5572ca5ef7b25d6e92293c4198ab985b0d551b6bd4397b1ff2beab353"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/repository/AttendanceRecordRepository.java",
+      "bytes": 649,
+      "sha256": "be8f0c3b70533576750335d4efbd41f020fd77ad516c8f9841eae202259b0cdf"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/repository/AttendanceSessionRepository.java",
+      "bytes": 472,
+      "sha256": "38c22e5b869f3b5b5c2cee2a31aad3a8acc19ba1969f159db8d63f3c1fc8ef96"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/repository/LeaveRequestRepository.java",
+      "bytes": 957,
+      "sha256": "9146d2645362121237f73ec042ca0de2533414506a4dfc56b8c1004d9e948d45"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/repository/LeaveReviewRepository.java",
+      "bytes": 387,
+      "sha256": "cf4aab09e39fea7a2309031087de80663dd5b9a93592846e2b8853bf22dc3c76"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/attendance/service/AttendanceService.java",
+      "bytes": 18343,
+      "sha256": "463efbc14339906b0a4f3ea02d382cbd4d5e05ea991ed3c8f3e65bb15b7cee01"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/controller/AuthController.java",
+      "bytes": 4597,
+      "sha256": "6798538bdbd5337e2c1983d27ddf2a13bd3fb6312deed8a687c24612e7054558"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/AuthPrincipalDto.java",
+      "bytes": 496,
+      "sha256": "27a7075f0b06f5b6cd9601ba2ccca6935a985d8002fe9ba2ba3a77de7f08c02a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/ChangePasswordRequest.java",
+      "bytes": 513,
+      "sha256": "eec8b91c0a4616ddb9f350e21086db37b36bdae753a55657a9fcc5ab9798327c"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/CsrfResponse.java",
+      "bytes": 216,
+      "sha256": "b5c372cb957117c6af75fb2535c8247c5fc82d3eb4405212289f09c27fe5a6a4"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/LoginRequest.java",
+      "bytes": 372,
+      "sha256": "06137eaf28d7110277c51eea96630ede82194adb196cd23796ec870ac85bcc2b"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/ProfileUpdateRequest.java",
+      "bytes": 177,
+      "sha256": "4514219ba6dfc67b2d66d1b80dccb181283e838716741c8b2ab9a511f6d172e6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/RegisterRequest.java",
+      "bytes": 809,
+      "sha256": "29e22adda59a1c7def85c18f43d6d54cd1aab5749f791032f4669e4164eae632"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/ResetPasswordConfirmRequest.java",
+      "bytes": 504,
+      "sha256": "c3ca82964f09829193a6a2d204b4d6c9abc213f4b274679757831574cf7ad3b7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/ResetPasswordRequest.java",
+      "bytes": 377,
+      "sha256": "d91d8dd23cb82f4cab64e78270a2f79abe706ad6bdb41d7d0dec34e65956ea32"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/dto/VerifyEmailRequest.java",
+      "bytes": 298,
+      "sha256": "9f377aec180d911442992d226896baf5f8a66d117382dd7af95153a6448aec23"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/entity/EmailVerificationToken.java",
+      "bytes": 963,
+      "sha256": "016ae689427ee3fe8b18ded0522841f2f271174b841476b390180a506240043a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/entity/PasswordResetToken.java",
+      "bytes": 955,
+      "sha256": "d7f853d791b374093e86d2e9107eef757bd0240870dd745ba5f8c35934221367"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/repository/EmailVerificationTokenRepository.java",
+      "bytes": 652,
+      "sha256": "508d75f0b21ef9b8b694d3dda723a3390b03d1c0090b527065b419d8a433a4ca"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/repository/PasswordResetTokenRepository.java",
+      "bytes": 636,
+      "sha256": "69f03fe6fa6463d38c958d14c5bd27162a37637bfba8c39f47f2da6179e89336"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/service/AuthService.java",
+      "bytes": 20885,
+      "sha256": "e686f974c1ba928c19dfd4689891dacd3d55cb20381ef040a4323c2b2810c9c6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/service/EmailService.java",
+      "bytes": 226,
+      "sha256": "317ae319e185cfcf0b3e9549cb93475ee9538fab29f765c1a3f3921133b95038"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/auth/service/SmtpEmailService.java",
+      "bytes": 1446,
+      "sha256": "d2aa97a35ab53a10adc9b8ff99f58880e6955e0d8000d7e3741c14288faca6d8"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/controller/ContentController.java",
+      "bytes": 6180,
+      "sha256": "cfd782f89003ec9ddf7bb7193b54a1287a28fe9e0de370846922c082e0cfd519"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/dto/ContentDtos.java",
+      "bytes": 2212,
+      "sha256": "d2b967e260de3a66255b4c8070b31f4d62747c76b10f27bcb9be56357cca9682"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/entity/ContentApprovalAction.java",
+      "bytes": 593,
+      "sha256": "dca27449f7cc81c0f557f14e2663cd9e9c9bc1cee14e311a59d76986ae74a5a0"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/entity/ContentCategory.java",
+      "bytes": 404,
+      "sha256": "06884250a733c63ab53d73edac5b34bc0d0a9427a5b3d3bbb54d10b325438cbd"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/entity/ContentPost.java",
+      "bytes": 1359,
+      "sha256": "9033e05ffc507cbd4451e3b3cd2da170561c8c387bf3e8a424ce54123cf31f10"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/entity/ContentRevision.java",
+      "bytes": 643,
+      "sha256": "2c9149773cc44482a7665db581437d5297f35a28ad9bdd014230c86767b65338"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/entity/GalleryItem.java",
+      "bytes": 486,
+      "sha256": "e2c67cfced22185fc84db128e38a18a9ee25d38c8425a6b2de3cbbb17559d59d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/repository/ContentApprovalRepository.java",
+      "bytes": 402,
+      "sha256": "0b45412a34f83c0f180dc84addfd07e38fe3f868bd4ac471f2069c2464064079"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/repository/ContentCategoryRepository.java",
+      "bytes": 297,
+      "sha256": "131ccac353fcf152a1e4c00732010a5c1244ccae0c64dbd3bba7d846bab852e7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/repository/ContentPostRepository.java",
+      "bytes": 767,
+      "sha256": "f41eb45eed9b76699053590b42bd3f2a564c55c8d96a08c1fa03a2af31c3f25f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/repository/ContentRevisionRepository.java",
+      "bytes": 383,
+      "sha256": "30d560bc07d14c5aff607ad991199e3305ef89638e917263a5e8bff666a93662"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/repository/GalleryRepository.java",
+      "bytes": 390,
+      "sha256": "2f2497aa04f5e834075623793ee3ed6eace2152f8ccc659c1b031b1c5422b97a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/service/ContentService.java",
+      "bytes": 16064,
+      "sha256": "ebce1f1220f7fa48d82d204c844ef64ea2b310de8e9b4b9c564f41da83ed13cf"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/content/service/PublicationScheduler.java",
+      "bytes": 637,
+      "sha256": "de489d0146101d45cc36236b496de5b32f88a8f0b0bf040250f43e0e78972620"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/controller/GradeController.java",
+      "bytes": 4457,
+      "sha256": "1ae339437071738ccffe259baa557cb59e648e24cade2c20b37b87c76348bc91"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/dto/GradeDtos.java",
+      "bytes": 2935,
+      "sha256": "bf0311614c336dcbd7a8502555e3a2ff05677898120cc65a85e268834c4055a9"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/entity/Assessment.java",
+      "bytes": 1024,
+      "sha256": "d5085a8985239c14b358c34150b8294e61320fa65174e62a7f89c800be64a5c7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/entity/SchoolSchedule.java",
+      "bytes": 838,
+      "sha256": "e2ce527ac2c624638a8561a54a97bd9f25472ed1529c4faaeb5564e5c3a4e2ea"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/entity/Score.java",
+      "bytes": 734,
+      "sha256": "111dbe5465293130cfd36a25adf4485b0c76f5e5bd923db7284f1190e939f741"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/entity/ScoreChangeRequest.java",
+      "bytes": 1089,
+      "sha256": "c1fa913dbae7302f34d8c357b2caf85f6e3cf9c7567a969dcc99bb10978f5e12"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/repository/AssessmentRepository.java",
+      "bytes": 538,
+      "sha256": "b8df68dd16a618b7656f8f1ce225a6adc11c8b212179031e83278bc48332dabc"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/repository/SchoolScheduleRepository.java",
+      "bytes": 749,
+      "sha256": "7f97713b65454a8c673d93ddd3a971f49823cdb40618f641c9a0e9447e486f1f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/repository/ScoreChangeRequestRepository.java",
+      "bytes": 481,
+      "sha256": "5fc7f4d364cf36189db5cdba5e4af7dedcee88a172e107e74d23a87008eef982"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/repository/ScoreRepository.java",
+      "bytes": 590,
+      "sha256": "161abce9bb21d1f07393037835f5d8e184406e66ca82bb4e84c9100a9afa0039"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/service/GradeService.java",
+      "bytes": 13908,
+      "sha256": "8cf7f9719511b5d0b3e8beea8b32f1d04477f3085584475e1645a45d038b9a54"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/service/ScheduleService.java",
+      "bytes": 9007,
+      "sha256": "41fc4ee83c5f5ea6b74d8bd0e2db82e00463572f372e65e97379b5196e711cff"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/controller/LearningController.java",
+      "bytes": 6697,
+      "sha256": "d38dcb002537247b37ba6c6685d4e2ae17a4fde36e80786d2dda33263f589252"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/dto/LearningDtos.java",
+      "bytes": 3183,
+      "sha256": "b4097969fdb8a59a2268eec7d38ca9fadfaf9da30e5b877bd05ef16cf8aee792"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/ClassAssignment.java",
+      "bytes": 906,
+      "sha256": "b7107684e0a8f2ae33f001411322ad198357d3bd3972337a53db26359cf3fbb2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/GameQuestion.java",
+      "bytes": 680,
+      "sha256": "f03b56087581633c77c158ed308b7f079f871b1adaf6a62bf2eb028136c8132f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/GameResponse.java",
+      "bytes": 551,
+      "sha256": "e7b145a6f9800535fcc7d795edfbca72ed3485758329806fd3caf89897118c8b"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/GameRoom.java",
+      "bytes": 903,
+      "sha256": "c63039c46e1c026572c58cf9b24b69672a53ddb257d675ab39abfae04c40a0f4"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/Question.java",
+      "bytes": 712,
+      "sha256": "2a29a81f84c180e3b2212f006ad85a0261a2444e4ebde9c45e3f92ff5a82bc29"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/StudentSubmission.java",
+      "bytes": 776,
+      "sha256": "391e13870948e26743b0a6e9f74806b37a04b592a819044d5781ced7d82849d9"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/entity/TeacherComment.java",
+      "bytes": 630,
+      "sha256": "7d24b1fab9445b2a8b94019a47c438ac56ea64c61e8e4efe889c21691dae8b4d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/ClassAssignmentRepository.java",
+      "bytes": 562,
+      "sha256": "d815abada2848b580c81c242db8be0e6480252cefd9746ae5dc361f2a4df07ae"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/CommentRepository.java",
+      "bytes": 338,
+      "sha256": "9b690e91eb614b28faabb9a115ed3fc536045ec0bbb4c32d52cd51743494d08a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/GameQuestionRepository.java",
+      "bytes": 470,
+      "sha256": "84b163206068bf52f89160611c5473a46640fc685328e8a77a8698c1189761c3"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/GameResponseRepository.java",
+      "bytes": 476,
+      "sha256": "6a542c440e1620491f5918a721f5c01417474cc55c72664e16ec5a29599ae89e"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/GameRoomRepository.java",
+      "bytes": 571,
+      "sha256": "3c6d2ff2fba369b570206cb3382ee463a71a6a69311de9d0408bb0a0a51d8209"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/QuestionRepository.java",
+      "bytes": 321,
+      "sha256": "3f3910f6b17f20c0c45eec2d89fb588b44ad58b05a5a1d1a5d5181a3607037f1"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/repository/SubmissionRepository.java",
+      "bytes": 547,
+      "sha256": "1da92a758d3df576527f30622e628ca0c2f800da3279d4762ee07328eb659beb"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/service/LearningService.java",
+      "bytes": 15972,
+      "sha256": "174d22f35bba519d8b5b72fc23eb7b714164bddac3d400c332bfad0c2f66ef6b"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/learning/service/QuizService.java",
+      "bytes": 8440,
+      "sha256": "b8e8c3f92b0bbb9b99a1ef79aeec90707748b6ea20a3922ee10c3f385b4a8850"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/controller/LibraryController.java",
+      "bytes": 5462,
+      "sha256": "c1b3f7574fc81ed078423c79d4cbc49d600f817e1a4e056512776e2963c56c4b"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/dto/LibraryDtos.java",
+      "bytes": 1545,
+      "sha256": "393b82a14bb3bac03e9d23e839dab833632d348759a94d1730068a85944fc19f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/entity/BorrowingRequest.java",
+      "bytes": 651,
+      "sha256": "e35f72ddac560d40e74c83e3bf382f59aec872d5fe921d50ea2f109a2de1d4e1"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/entity/Document.java",
+      "bytes": 1259,
+      "sha256": "f400f4fb490e92aee0b7922ac25c5b0dbe8fb68bec24cd3ad27d27055fbef47a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/entity/DocumentRevision.java",
+      "bytes": 672,
+      "sha256": "a6a9cd35e6223b5a972e3f5fdb8885e5ae6acd72dad3a7b100a2a8e8762dd9ca"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/repository/BorrowingRepository.java",
+      "bytes": 514,
+      "sha256": "c3c869f5de47d269d605180a0803aa1b3a8a26623eb43f4b0dedf518b5771b3a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/repository/DocumentRepository.java",
+      "bytes": 519,
+      "sha256": "9cc88e6e334405f0349b65e56092be96b91db1e2327595fda41f159d3fd8e78f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/repository/DocumentRevisionRepository.java",
+      "bytes": 391,
+      "sha256": "fe84bd6a6d0100a6815c28b3e8a7ff4f43a29b5afe66c703f19d32ca43592568"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/library/service/LibraryService.java",
+      "bytes": 14133,
+      "sha256": "43fd1643f8a4fe272a08ec3f8e95a79ae239db8b68dba73b50908c38bd5d91e0"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/controller/NotificationController.java",
+      "bytes": 1669,
+      "sha256": "c835b12a17e2460930537d86dd9ba4dd2908fc2a66c73cf92409479398612968"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/entity/MailDelivery.java",
+      "bytes": 737,
+      "sha256": "7842881be160f63451f1d2ef00722a5c6c734cd82b35ff45fd488087c2780cef"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/entity/Notification.java",
+      "bytes": 589,
+      "sha256": "cc1613bbab3340553976c0dc168d2fdd8213acce60a5229f03b93cc785fa049c"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/repository/MailDeliveryRepository.java",
+      "bytes": 580,
+      "sha256": "3064a5b401b74ebeefffa07925075cf3915b062419e68c876bf60bc2fc5b34a6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/repository/NotificationRepository.java",
+      "bytes": 516,
+      "sha256": "537a9214aa5ce336a9aa6aa3764d028081396989a0e38fbe0d0daef39fa762fc"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/service/DeliveryScheduler.java",
+      "bytes": 781,
+      "sha256": "82cbf892d844632652ee56a1e4eac477b7bd85806f0e448753e0ada35f664210"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/service/MailCipher.java",
+      "bytes": 2048,
+      "sha256": "abcb58455d30ab84685f04405964e234dc4ac8d868d6184d72bf81190fb1ecd6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/service/MailQueue.java",
+      "bytes": 2387,
+      "sha256": "84d3e3de6e1185a01c69b50b9626eb8d98e3ec33088b44487fea9688c277a80f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/service/NotificationDispatcher.java",
+      "bytes": 6659,
+      "sha256": "e2c48f1d2e83b57097153dd3c62a02544bc4535630a046d1a1ca2870186ca78f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/notification/service/NotificationService.java",
+      "bytes": 1932,
+      "sha256": "e3affac60c90b8ac21d86e0470ec1a2b3ff13dc4b1bf59c3a346042b23e818f0"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/controller/DepartmentController.java",
+      "bytes": 3181,
+      "sha256": "15434ca98cc42df6335115f259c0e9d1b0b40b2d3e881b524fc4871590888c27"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/controller/PublicLeadershipController.java",
+      "bytes": 1396,
+      "sha256": "bacdd8f51677d924c9fafbca39963ee11bb1c3cc76cb43e4296cddcedc8767e9"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/dto/CreateDepartmentRequest.java",
+      "bytes": 700,
+      "sha256": "7b518c855315d7c29a8cf7f33a347df819acfec3793b1d03efeb5bc8d137f0fc"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/dto/DepartmentDto.java",
+      "bytes": 419,
+      "sha256": "384156f580221c1b6b0c0c1de9b25dcd208ea0c18fa09e44094cc2d924d34ed5"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/dto/DepartmentMemberDto.java",
+      "bytes": 283,
+      "sha256": "7f383d4d172eff4e31adf8ff243829809aa4246199ec8a63feddf7d56a55d483"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/dto/UpdateDepartmentMembersRequest.java",
+      "bytes": 743,
+      "sha256": "8cea8f8998520c4be5ce3999a39afedb0bc20c642e2b985f50fd857d62a3bd83"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/dto/UpdateDepartmentRequest.java",
+      "bytes": 623,
+      "sha256": "f93b0a5c6c54941848377dc4e5ebcbbfd965586d0cd0b138a1a1b24aee06f652"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/entity/Department.java",
+      "bytes": 1388,
+      "sha256": "14240ae8f12fb4ef51f966d6ed0c3fd9edec7e48d9eaeffdca13472295ae7789"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/entity/DepartmentMember.java",
+      "bytes": 955,
+      "sha256": "70458661d8a0d2987cb58469c53feb678f6f3fa7f70c73b58dcb554775b56f2a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/entity/DepartmentMemberId.java",
+      "bytes": 475,
+      "sha256": "4b18fcf5c508be6a939f0b3b5a4bcf4ddb4eb6eb0d2ea5ad8a0c3f1c84bdb298"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/repository/DepartmentMemberRepository.java",
+      "bytes": 679,
+      "sha256": "6ed283dcfeca1c4235fe9a071e5fd23f6b9af46ddad9749abbe6181f91959653"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/repository/DepartmentRepository.java",
+      "bytes": 477,
+      "sha256": "2ba9522779398f2eed6e43da8ba2f98d31d64520b1704bda1beec25fb7bf1f70"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/service/DepartmentService.java",
+      "bytes": 10211,
+      "sha256": "16f5fb5e209bee4320b0a8ba68806f41625c100dfc74b80fbc6d836e63060958"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/organization/service/PublicLeadershipService.java",
+      "bytes": 4341,
+      "sha256": "322e7afcdc79481a7316c3608a00c2f61e6b2712adae2e61fb8cd1239bcab57b"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/reporting/controller/ReportController.java",
+      "bytes": 4796,
+      "sha256": "943029bcc91c5351f3f46cb3c1f3936350be7c1dc3f6c4592135742f0533ccdf"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/reporting/service/ReportService.java",
+      "bytes": 17808,
+      "sha256": "76939b85fed6ca5af099606476d8ae3022496a3b15d00671f855547c9d74c72a"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/reporting/service/SiteStatisticsService.java",
+      "bytes": 2387,
+      "sha256": "816502c3d42ef3f821b7c4af40ef3e878a06eff3e752448fc3263df8b76edff3"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/reporting/service/TeacherWorkloadService.java",
+      "bytes": 4276,
+      "sha256": "ea542b3e48898b004fe585f4535b8c41d01754fb263cede46b50c3105e9606d4"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/controller/AdminUserController.java",
+      "bytes": 4449,
+      "sha256": "ebd8a09a398a4863d45ba05278ca6c3725b57404729e35011a2c057e82a375d6"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/controller/RoleController.java",
+      "bytes": 1029,
+      "sha256": "c04b6908a648225bada9a03408bc1f6c7bb420fd0a06a910e37224d8eeffce72"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/AdminResetPasswordRequest.java",
+      "bytes": 442,
+      "sha256": "8e6e1edd9ae6c15bb16f1eaab6c1f3c8d5f5bc0ed494dee06e6ff19307bc84bc"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/CreateUserRequest.java",
+      "bytes": 911,
+      "sha256": "6e2be83ac76e1a2bbb2b0631bf6f4f81fb75cc175e60e46a25b9414287e2e63e"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/GrantDto.java",
+      "bytes": 544,
+      "sha256": "5b049099b6448e91afbc89b270c9e3ac7a75a0bceccdbc4e2477b9785be50a51"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/RoleDto.java",
+      "bytes": 264,
+      "sha256": "28bcfc45101e12472d6c2ae32c3e81f86882d88b1c55034c8f328efb5b814867"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/UpdateUserRequest.java",
+      "bytes": 644,
+      "sha256": "eac8bad3fe767b08d15e3c03a8406fe28ab039e3a12644600c60a4a7a1b615a4"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/UpdateUserRoleRequest.java",
+      "bytes": 368,
+      "sha256": "2f6a7334f309c43055153a474b7dd4349844d9accbe45ef77ff636f3ee86aa1e"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/dto/UserDto.java",
+      "bytes": 480,
+      "sha256": "4497217d9c748a568d937059e9c0fec6073ea439e29e05a4a1bcd24cd0d70983"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/entity/Guardian.java",
+      "bytes": 950,
+      "sha256": "db560e1b34ee50d490e7ea2c14bca5388de13839503b1e4d33d35a2cd42ebf3d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/entity/GuardianStudentLink.java",
+      "bytes": 1370,
+      "sha256": "91ee8032e7132e52baf1c1aae0cc26a23996929f205f7348f39a3538c53ffc06"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/entity/Permission.java",
+      "bytes": 508,
+      "sha256": "72b47954e1069abbfd29e80b71061759cf1214c4f4f72e13c236c287f96cd69e"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/entity/Role.java",
+      "bytes": 781,
+      "sha256": "bf918b5726ada5b041f94fdb89252554af434b6790ad12348e247cd4de7f0f74"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/entity/User.java",
+      "bytes": 1921,
+      "sha256": "0db05b5c404c7d1e816e970358f8cb17b6169e734f627cbcf5c9bceb1e2543b3"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/entity/UserRoleScope.java",
+      "bytes": 997,
+      "sha256": "caa77c8bdf8189cdb92f1d6e609dc1226cf4105623fc8d25bf9617f7612f9792"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/repository/GuardianRepository.java",
+      "bytes": 413,
+      "sha256": "ad31127e9c0148cb2d385dc6d6ac5c60040de8452a1ff61a96d256b53a47aeef"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/repository/GuardianStudentLinkRepository.java",
+      "bytes": 1221,
+      "sha256": "7b3e3e47c661550bbe1b20fa568c8daf41f3e9ba3f355e2a5be006e133de7691"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/repository/PermissionRepository.java",
+      "bytes": 342,
+      "sha256": "0a77c70dcc9a462fafafd53c8020abd8b64a43223d5d035ef3390f92151625b7"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/repository/RoleRepository.java",
+      "bytes": 576,
+      "sha256": "7a4210d98874cb1a5cf049f63652154ed9f071978425a0622a53d90a023f2fad"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/repository/UserRepository.java",
+      "bytes": 2880,
+      "sha256": "efb1d5d18bdaa07be7e291b47acbe2629907b50c66d790bfbde2c7df02da997d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/repository/UserRoleScopeRepository.java",
+      "bytes": 464,
+      "sha256": "3d16155514fe01f11c2f7a96b7f24bcaecd3f0a3095394cbb3035cd7be8dd7cb"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/service/GrantScopeValidator.java",
+      "bytes": 3069,
+      "sha256": "70ca869d8629569ac3edd12c1350318f45058933f001e347c88490f9a54e5dcd"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/user/service/UserService.java",
+      "bytes": 18376,
+      "sha256": "2cac6abd2ba880f6176ea91573e385cf1ee29f2ff73b34d282e99ab806e34f34"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/controller/YouthController.java",
+      "bytes": 7944,
+      "sha256": "a24b733d71bac9182850ccce9867b77840eae3a63f82f37cfc60663167e5017d"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/dto/YouthDtos.java",
+      "bytes": 3771,
+      "sha256": "88a0517ecab086e57a8b27f1fada04d30cc6569a91d9f35ce13a2d23e025d743"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/ActivityAttendance.java",
+      "bytes": 615,
+      "sha256": "b1c2ba1bde8b842bb67e5a8277fe172d384265ec02b5bbd47c38f5631fbb8af3"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/EmulationLog.java",
+      "bytes": 575,
+      "sha256": "87a69fbc0ea053fed41c6f074b07c69ff162cbf06e94c984185ed3b22d0b7677"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/HonorNominee.java",
+      "bytes": 459,
+      "sha256": "3287a702ac803b5af16f6ace6c40a88ee344defcb1582a7f9fcdef26c2682507"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/HonorPeriod.java",
+      "bytes": 631,
+      "sha256": "8fa9e11a6b18ecdd74babec3c787e3b1caf03d9a3785a6380534db642f3613a2"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/SchoolAchievement.java",
+      "bytes": 541,
+      "sha256": "3056b35d9b8af697bdbe8cf617047f8fbf23ddc64d1208ba19c66f4e66ba84d8"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/YouthActivity.java",
+      "bytes": 973,
+      "sha256": "ea92d81c040e206e79b419fadbfe9447b4d107ec9e3569e6f6cd107af9071f78"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/YouthBranch.java",
+      "bytes": 451,
+      "sha256": "2846e5b8ce3a53b63fc0829734999262cb3da9987d4022c05c8fc7effc01827f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/entity/YouthMember.java",
+      "bytes": 504,
+      "sha256": "922d486eda57f1668da716ffad7887065268a67c3ee84e8cffa36e91eae7caec"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/AchievementRepository.java",
+      "bytes": 345,
+      "sha256": "45865a9aaaa525e227fa999e33eb04fd52e452ebe91191f7a5f795f8274e3077"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/ActivityAttendanceRepository.java",
+      "bytes": 406,
+      "sha256": "79c582b3c5b419ecd8a8cf90f81976651d537036832fae78f439a052b9bba2cf"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/EmulationLogRepository.java",
+      "bytes": 499,
+      "sha256": "23bda8737490aab25431cb7bbea892127d66c223285dc0d6cb1d7b52ef7d464c"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/HonorNomineeRepository.java",
+      "bytes": 420,
+      "sha256": "2dfb01a507a67623299d96ed7ee771c56a2aadafa3823384f24bb5d82b236ee4"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/HonorPeriodRepository.java",
+      "bytes": 483,
+      "sha256": "9baddf61a3c719b640551449d8d5427bbcf24509af2d087e10a70f7fd08f589f"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/YouthActivityRepository.java",
+      "bytes": 495,
+      "sha256": "7f2bb7d7d7803410c93605633b79d403a779d52ec6cc9b7d0d08477dc2850760"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/YouthBranchRepository.java",
+      "bytes": 377,
+      "sha256": "b215f697f1f0bd7df0bb2f3eb02aecbf2064914e493b9386c4b1de248bd35000"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/repository/YouthMemberRepository.java",
+      "bytes": 418,
+      "sha256": "77fd90fafdf1a1234e4cbe0e26187e0401e6fb711ee569139d5c88a59394d295"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/youth/service/YouthService.java",
+      "bytes": 24165,
+      "sha256": "b1f64be2fbe86c0d2c26788a8d2dcfddbf8e4266e075ae363849af0a2ee7db73"
+    },
+    {
+      "path": "backend/src/main/resources/application-demo.yml",
+      "bytes": 102,
+      "sha256": "34472f3c0304e98d4199b320bce52e80b0fa8dddab768e87404537e379171771"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.yml",
+      "bytes": 879,
+      "sha256": "1f2492e094802beff8511aa92a2e20674706eda539dc37e5f669d9130f1c2115"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "bytes": 2637,
+      "sha256": "f985ab1a14b1c2089ce18bc6f2877beca98b01021dc431a6d93bcca1ea1fde28"
+    },
+    {
+      "path": "backend/src/main/resources/chatbot-policy.json",
+      "bytes": 3120,
+      "sha256": "dcbb10571803b5c44dd4b1c1ca184a48e6639eb942d66ac62008c636c94ad623"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V10__youth_emulation_and_honors.sql",
+      "bytes": 3280,
+      "sha256": "a3e16dcb18afde839e396b03dfb4809c47d8cbb5e53ae78eb521a169bcb10005"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V11__notifications_mail_and_statistics.sql",
+      "bytes": 1193,
+      "sha256": "3058f192748edb7d36ea91a6b7e1121e03537f4a04b910841dc1f8c4caf96883"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V12__attendance_branch_snapshot.sql",
+      "bytes": 278,
+      "sha256": "56bba2bee67ae8036ab88581286752b22233acdb206a212eb83a59a2da7deb97"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V13__knowledge_and_ai_feedback.sql",
+      "bytes": 1804,
+      "sha256": "276650c6d06a525a330456f73e29c388d2f4eabc56fc77327001545ca79f6141"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V14__model_releases.sql",
+      "bytes": 469,
+      "sha256": "813d990fc318f3d15fa0597ecfde1334b5a011cb202b1c35e1317997e3658c8f"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V15__jdbc_sessions.sql",
+      "bytes": 1209,
+      "sha256": "3f394d2e674572897e03d74ba57804cff96d9597a8bd780c51e4609857db8437"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V16__public_postgres_counters.sql",
+      "bytes": 567,
+      "sha256": "01f141650e7de25dece289d5cf4a13213b1e05ac0407902fbe47a15ac89b18ad"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V17__ai_request_nonces.sql",
+      "bytes": 222,
+      "sha256": "385ef137436df97ece905c536743e94706c3ee3270f47ebee6835689c3cdacbb"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V18__ai_ingestion_jobs.sql",
+      "bytes": 868,
+      "sha256": "14653767cf8703cfd57ce4be66838d2f147b04c8afcfa67f0689fde02d5a1976"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V19__emulation_request_id.sql",
+      "bytes": 180,
+      "sha256": "fe4071112112e2f0e27961a804fbd45edc13b806531851ad0b2a009c736038b5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__init_schema.sql",
+      "bytes": 1962,
+      "sha256": "4b0a0b36131584d0f52abd3c71d55730bbed092ab3df9131f562f1d5b34d6be5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V20__score_change_evidence.sql",
+      "bytes": 214,
+      "sha256": "065d8c34bd21c21cb6b9067499e04e64ada56a21bb12e7538e73cb38dd7096d3"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V21__public_leadership_profiles.sql",
+      "bytes": 399,
+      "sha256": "981d704effbac5ba5d8cd7e19195b06b8abcc817f0c4e251ef75f9026cc8061d"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V22__teacher_workload_targets.sql",
+      "bytes": 516,
+      "sha256": "2321411bcc87338db0b06852ee45ab58df742bb439665098c74d8d9aebaab4cf"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V23__administrative_appointments.sql",
+      "bytes": 148,
+      "sha256": "61a366feb931ef82b477d1bf457798b1787831a92a1510fb297bb4498fbc9f67"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__identity_and_organization.sql",
+      "bytes": 9649,
+      "sha256": "721b82f661646418fe40faea1ef2379199967d8525ed015a6e0005cfa3bbc186"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__academic_structure.sql",
+      "bytes": 5895,
+      "sha256": "39a9c8d6bce60602b7dee328fba95b1e2b7e54d995937efe794de7de751536d0"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__academic_integrity.sql",
+      "bytes": 2518,
+      "sha256": "ae6a165f7b3bc8a5527b47e5e7b59d756ca113fc2302c57873b8311b151da91d"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__attendance_and_leave.sql",
+      "bytes": 2771,
+      "sha256": "286c05818cde582e03dfcd8244aafa7775fa2353ae036d65f8c8dc886a0caffd"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__grades_and_schedules.sql",
+      "bytes": 2447,
+      "sha256": "7cc7532bc81bbf62545073e579601211a6fd84bf440852788f27751398f786e9"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__public_content.sql",
+      "bytes": 2497,
+      "sha256": "23d5c93fbd5d5fdc03cd2e6baceaed91758c73313b800e53b243936ed5c0c0d3"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__library_and_administrative_requests.sql",
+      "bytes": 3181,
+      "sha256": "a456769b27496d6d8d245dadecda4bfa56db129ae29c1f23ce72c5df903005c9"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__learning_and_live_quiz.sql",
+      "bytes": 3741,
+      "sha256": "645e917e505266789a9e45b60944d649b463b08c5acb4a79ba0f65db055dbd3e"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AbstractIntegrationTest.java",
+      "bytes": 5678,
+      "sha256": "e07af2dcdac1b58ebf6733b89f8f5e9b76dac99f1eef60aa562933873cb2378f"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AcademicAttendanceIntegrationTest.java",
+      "bytes": 5463,
+      "sha256": "93caeebdc430d952722ba89a2f3bb4bb5efff57032c7096360484c6969e092e2"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AuditOutboxRollbackIntegrationTest.java",
+      "bytes": 6476,
+      "sha256": "fb02e158b19a1e7de1ac578a04d4ee4657ada488404a1d89842dd894c1c87f0c"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/AuditOutboxUnitTest.java",
+      "bytes": 5254,
+      "sha256": "6ef6e0f88ba2cfbae58bb043b93e43ad8daff6c490010effe639ab0ee6f4f6cb"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/DatabaseSafetyGuardTest.java",
+      "bytes": 3771,
+      "sha256": "f8bdf40394a7665bd6d00f62f7b23da08418f4161499b8bf57db580bca072881"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/DemoSeedConfigurationTest.java",
+      "bytes": 1908,
+      "sha256": "8676d10400d0b969dd783faf1ae9cd0a2812f788ed185643df8f919afc889cc7"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/DemoSeedIntegrationTest.java",
+      "bytes": 7228,
+      "sha256": "6c557f8f9bf7b43450bf350f36fe22ed869193856c343151a3a6408aa5879675"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/FileStorageServiceTest.java",
+      "bytes": 7266,
+      "sha256": "d081a8da93387f328c812de8f69d287523e0638eceff0f7a10f5f748280f62a4"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/GlobalExceptionHandlerTest.java",
+      "bytes": 2562,
+      "sha256": "66767e4e6a9bf4f65c67f5abfbadf1c1a81be5df5cea45a802a2804f5d5a3033"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/HealthEndpointTest.java",
+      "bytes": 1386,
+      "sha256": "88c8d19244295330cc2a060028aca10053bf3ac33aee1b5a97f39715f9587625"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/JdbcSessionLiveIntegrationTest.java",
+      "bytes": 22754,
+      "sha256": "f21416ec92229ffaff910d210c8a5fc150d13f58ce2bcc079f35b470516b2542"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/JdbcSessionRealHttpLiveIntegrationTest.java",
+      "bytes": 26744,
+      "sha256": "c0e3ae08173d1357ad37d414d83f6dd4d79cbf26ea8987877c7fc332e4dfe13a"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/LearningQuizIntegrationTest.java",
+      "bytes": 5056,
+      "sha256": "ef97c79028bb3145ab8d213b8916b36aaed1e4129add026688c68b8e47cd6543"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/LocalFileStorageIntegrationTest.java",
+      "bytes": 5484,
+      "sha256": "f41e3523e6e95f81ca07973ca0ad55b45a2748e5db742ce0c828283480aac3d7"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/M02PostgresRedisIntegrationTest.java",
+      "bytes": 2693,
+      "sha256": "0530717f06926af1851d125f5f071ce693a81b72e2460d67114ab02dce22fbb9"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/PublicCountersIntegrationTest.java",
+      "bytes": 3832,
+      "sha256": "738aa0d8140d84cd558a43a0664cecfaa799bad9194af14ab5841d4cbd2cb73a"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/PublicRateLimiterTest.java",
+      "bytes": 1068,
+      "sha256": "4ce16d8c03125eadddb03144f7a19ea129ecc5716d7b5d65a991952338087cc9"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SafeFileUploadTest.java",
+      "bytes": 2010,
+      "sha256": "16e7dfc4e92c022341cb4e450d214d6602bc93f4304055fc6400057ceaa96cf5"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SecurityFilterChainTest.java",
+      "bytes": 3064,
+      "sha256": "10c1a94dd204770a1e51727071721ac58e86afefe3802b8256f156f906abe03c"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/ServiceContextTokenServiceTest.java",
+      "bytes": 11271,
+      "sha256": "c08ea114144ba4250b28b8083b3cc6649ab77c2b40ac8b9ceb00edbace8cf334"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SessionPrincipalSerializationTest.java",
+      "bytes": 1536,
+      "sha256": "d1a9ef197d3a4baec7038b4562244101150ebc505cca157515f7ae832880f003"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/core/security/ScopedAuthorizationServiceTest.java",
+      "bytes": 811,
+      "sha256": "4fa847903d1cec88147c0c0955e9782c426704d9574e3d325dbd8ca455a8d6a6"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/fixture/TestBusinessRecord.java",
+      "bytes": 427,
+      "sha256": "995a253ef2ffbb8714a0e0fc673a62b4e8271fbfd97b5b73ea21a36d99a87915"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/fixture/TestBusinessRepository.java",
+      "bytes": 289,
+      "sha256": "68051fd784d64d31d06a65795ea9309fc503f881dcbba05cee963806f073d99e"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/fixture/TestBusinessTransactionService.java",
+      "bytes": 2456,
+      "sha256": "9dfd00f31282c3496c4f815579174c0a77b8e17f0db3c26a40817cee06e8879f"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/academic/AcademicAccessTest.java",
+      "bytes": 5322,
+      "sha256": "d286d6da8a3721fc1aaa181563a752d9193fdc20925417458e9f7cd0ed4ecdbf"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/academic/StudentCsvServiceTest.java",
+      "bytes": 1386,
+      "sha256": "2902d955d08996f09248ba482f93544693f6929c784cb6c0dc90bf74b210feb7"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/academic/StudentResourceControllerTest.java",
+      "bytes": 3682,
+      "sha256": "0668d8330f3f26a8e0fa5949123db13dd1805717cabf987500b4ea303e47d211"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/administration/AdministrativeServiceTest.java",
+      "bytes": 4165,
+      "sha256": "cc02df56d38e46ffa4c4512e6c28dd176ea9462377d018670c11ed740412a662"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/ai/AiServiceTest.java",
+      "bytes": 6073,
+      "sha256": "39b7a99f1107f8d1633e08c209ffca47848130206b5b4c41f31926c3b0cd05f5"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/ai/KnowledgeDispatchTest.java",
+      "bytes": 3114,
+      "sha256": "cdbabd569bd8521fd5c8e6b680db626b2b5073378038fb9d4f39b139e9af7d09"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/ai/PersonalToolsSecurityTest.java",
+      "bytes": 6854,
+      "sha256": "e5bcff504096309c23bb425b4a6bce54302c6f3c24c314e226c9d7e132cd4af6"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/ai/ResearchServiceTest.java",
+      "bytes": 1972,
+      "sha256": "8d0de31bfc4959410ee004224f791e2cb92b8557ebc81156ce9cdde2ed01cd68"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/attendance/AttendanceServiceTest.java",
+      "bytes": 4441,
+      "sha256": "a300e0a1b7572e7650eb2154e09477b145f34736befd96e9a58a95d7f0713ff5"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/auth/AuthControllerTest.java",
+      "bytes": 4928,
+      "sha256": "0fa413f863ea3b885c359f2d6dd45634fd7b67b1a2a3747b06d85f591a0970cd"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/auth/AuthServiceTest.java",
+      "bytes": 13996,
+      "sha256": "2c5c9fdfd11463be7b6e217ef9a4de6a855871507cd067e9745e90154038b67b"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/content/ContentServiceTest.java",
+      "bytes": 5850,
+      "sha256": "ed27c7d1d5f48336694f5323f1bad545c5d2bbcee211c781818427a6c381e32f"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/grading/GradeCalculationTest.java",
+      "bytes": 1856,
+      "sha256": "41520d2d06e86c3f9c04d178171cfa2506227d909d99b372fe2439138e2c7277"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/grading/ScoreEvidenceTest.java",
+      "bytes": 3134,
+      "sha256": "7e58399e2b885e52a38aeafc8ddb9b3dea23995137a30dc00eb306732b9404ad"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/learning/LearningServiceTest.java",
+      "bytes": 6119,
+      "sha256": "9c690a3fb336ca9f7802630528da378d85a0cdf7d633681cedbb433efb5ab2a8"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/learning/QuizServiceTest.java",
+      "bytes": 3256,
+      "sha256": "fb2e11188d99de964784a50ee01a16e26a7e83b21c8bfca36163a7b4c6f663bf"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/library/LibraryServiceTest.java",
+      "bytes": 6487,
+      "sha256": "cf9e008514c289e848af8487bf3ce4b5f19a27be18c7190087f71024baa5d954"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/notification/DeliveryTest.java",
+      "bytes": 4311,
+      "sha256": "332fd623f36cf43d542a5bb8c86a4b1e6293c967f3a7ea13615c76cafacb3b08"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/notification/NotificationDispatcherTest.java",
+      "bytes": 4864,
+      "sha256": "4ecd070f9b8fc408e66c99e3e74de35f81b18bbd059d6efc6cd1dcbdfeab347c"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/organization/DepartmentControllerTest.java",
+      "bytes": 3785,
+      "sha256": "331ee072f306caac746b0da3519bf54a09b44839bd9bb4646b8000e5ccd359ae"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/organization/DepartmentServiceTest.java",
+      "bytes": 6260,
+      "sha256": "0bab4a18e77ffcc15f23698e2a50b873b5875cca86c049bb4fe672bd3b97f478"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/organization/PublicLeadershipTest.java",
+      "bytes": 2402,
+      "sha256": "e5287a3f1e713eef3c953962b7b4ee68c3df88f32932ce6e5cc1d494363f22de"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/reporting/ReportServiceTest.java",
+      "bytes": 5781,
+      "sha256": "740e783ac3b02a97ab2867ce86a7782e4b4ba4a72f9956507b4348e27298d3df"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/reporting/TeacherWorkloadTest.java",
+      "bytes": 2310,
+      "sha256": "c53334ef7e1486a090dece277b0f5d969b970633e1000479aa89dc26b9df6572"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/user/AdminUserControllerTest.java",
+      "bytes": 4339,
+      "sha256": "defe6fad998ccf18c8f98299f3beabd4ed64692e09e49927e950f54dc16e1e78"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/user/UserServiceTest.java",
+      "bytes": 10513,
+      "sha256": "bd281b2dca3e2b1ab234da7326dc611ecef22cabf67e0e07fc9164110e28f385"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/youth/YouthServiceTest.java",
+      "bytes": 8069,
+      "sha256": "05645a89042b2d456554de969bfb78a2003869355df993ca409d997b2172d69f"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "bytes": 1352,
+      "sha256": "6df0e670e7540271d8175c7a7d57e4804cce23ec35eb97b6a9064ff82759dce9"
+    },
+    {
+      "path": "backend/src/test/resources/test-schema.sql",
+      "bytes": 263,
+      "sha256": "58cf0feba66d74ccfbcee6c8350e53d5eabcdf4aca9033dfe96e3c84d86c4e73"
+    },
+    {
+      "path": "backend/src/test/resources/fixtures/students-500.csv",
+      "bytes": 27062,
+      "sha256": "3316db1a89b11ca55652bebd5f7dcfa5e265ce6b78352d4e50d5cf8eb1df5646"
+    },
+    {
+      "path": "data/chatbot-demo-v1/README.md",
+      "bytes": 1837,
+      "sha256": "d4b90c092a4ede03abe372df20978d0b49cf72c8f2aa1b8cd52b8a02c3f4deec"
+    },
+    {
+      "path": "data/chatbot-demo-v1/acceptance-cases.json",
+      "bytes": 8587,
+      "sha256": "616096d6c65d159a5a2e7bc485b7385955b63f6fe42a7ae7fb9f130044c88b8d"
+    },
+    {
+      "path": "data/chatbot-demo-v1/corpus.json",
+      "bytes": 8077,
+      "sha256": "d06827db58de8fbb5aed20f783956473ed54cfb04487f692f0d769e8e9995fbe"
+    },
+    {
+      "path": "data/chatbot-demo-v1/manifest.json",
+      "bytes": 222,
+      "sha256": "7c5e4c9ed0908d897fa24f84cc00b27fe3b608b453461d8c086669d93b8926b5"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/bai-tap.md",
+      "bytes": 347,
+      "sha256": "0d46eeda9cd425a22dc4b3763d31598b6b9434a25a2284a1a4c18402499a3972"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/dang-nhap.md",
+      "bytes": 353,
+      "sha256": "e25df3ded0407fc95f7fbc9a24713d79c460a37f078d588a49ab2f2ad3510eec"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/don-phep.md",
+      "bytes": 356,
+      "sha256": "8d0e298cb6982025944a1e6b6edb94674c3c0de87810e9278b5b40a13da63f3f"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/ho-so.md",
+      "bytes": 367,
+      "sha256": "402b4f7a5e1a962f8b76cf19eb95aa21925cd28d0fa25519602f283b3f8286ea"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/lich-hoc.md",
+      "bytes": 337,
+      "sha256": "667334827bc28b40d3859d05a37ef51854e2432591007f2ff2e0391874d59c16"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/lien-ket-phu-huynh.md",
+      "bytes": 353,
+      "sha256": "d9f6032a198b5abdfde39562e8ad3a5b08bb8412d693975bb44ac4a23eb7d964"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/quen-mat-khau.md",
+      "bytes": 340,
+      "sha256": "41bade43be1392c10bb119f95708058beb02f4e4d28e7de7640f8f4895e4b2b5"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/quiz.md",
+      "bytes": 344,
+      "sha256": "c17e8fe0baae39a443daf462652d1cb8dfe0012a36d360cc56ff578fbd3fe40f"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/thu-vien.md",
+      "bytes": 397,
+      "sha256": "94728265c4c1031bd07ca7221e536d53db6ca549f4a61b3117dc6cf3b044a595"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/tra-cuu-ho-so.md",
+      "bytes": 400,
+      "sha256": "d90c22b0cbdacf9bbc5da168918a8e2aefd1d21509420c7cd7704d03c7b10421"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/tuyen-sinh.md",
+      "bytes": 388,
+      "sha256": "e6ad85374a42a35f99001f304d0506926660276c0476440206ddda3d706c5a76"
+    },
+    {
+      "path": "data/chatbot-demo-v1/documents/xem-diem.md",
+      "bytes": 351,
+      "sha256": "da140b148904ac8878f060bb083f1a29064c68d2fa0bf9081b8050ea7c5249ea"
+    },
+    {
+      "path": "data/research-candidates-v1/README.md",
+      "bytes": 2067,
+      "sha256": "ef4f2d50a3166fd606ce006c353c0c7f847bad1c536fc0684a8b49696f486c77"
+    },
+    {
+      "path": "data/research-candidates-v1/labeled-draft.json",
+      "bytes": 340682,
+      "sha256": "cc060cbfa495ca73f98cda612d43fd3acbe56f31a64c97ea1731cc9b57a972b7"
+    },
+    {
+      "path": "data/research-candidates-v1/manifest.json",
+      "bytes": 489,
+      "sha256": "b17b680f3863f00adadbf549bc839ab23234590ad17abc6fe030e2856112ae93"
+    },
+    {
+      "path": "data/research-candidates-v1/ood-draft.json",
+      "bytes": 30742,
+      "sha256": "6eadc02a7f10fd090bb39c16b181e314e0807b3ea294c589985758f2745fb85b"
+    },
+    {
+      "path": "data/research-candidates-v1/review-sheet.csv",
+      "bytes": 175329,
+      "sha256": "e578065fd5211ec56f2e724d310f11beeb2166eed9a194859ec95d243fc25b0f"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 3314,
+      "sha256": "9207dfcfcf05543dc5625855c379dd1b096154c95b97e942559bae4db8447fd3"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-FILES.json",
+      "bytes": 7100,
+      "sha256": "caa83aecdb6654a786c57e61601028d341950213eb95b79a11965854e8d8a764"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-FILES.json",
+      "bytes": 8404,
+      "sha256": "68c0b7e71e48e1851bb01d2578906bf7a83ea1d9d42c33d1073ced3424d7777e"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-REPORT.md",
+      "bytes": 13133,
+      "sha256": "ce020b5f139a4068e9c17e636046c454f8775d7bf43df67f996d1f8539fb8787"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-TESTS.json",
+      "bytes": 9276,
+      "sha256": "3663f57d473938a59017c3b978371cf2c6ff34aa7677b93de2733b71b58aa4bb"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-REPORT.md",
+      "bytes": 11452,
+      "sha256": "26a3b539787e025eb3d457d77616a3fb8fb097bbcfe4849eaab60d3182d6fd2f"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-TESTS.json",
+      "bytes": 4175,
+      "sha256": "e862cd62fbf56209001aa1ed79c5e183835e807964b498f72f631bb23a7359cd"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-FILES.json",
+      "bytes": 6106,
+      "sha256": "c58fadfe1cdd2078ab7f422eca74b082100af08c5b6507fe88406d08d30e7e94"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-FILES.json",
+      "bytes": 7023,
+      "sha256": "d5acc4377ac756ae76843f09b5c8a6b29bc1fe3240bed0f0e475a294733a12fb"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-REPORT.md",
+      "bytes": 14222,
+      "sha256": "bc9e391b34a1cc168f560c140711383ee243b10b7b0f715962c23235b5f226a5"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-R1-TESTS.json",
+      "bytes": 8365,
+      "sha256": "e85c310550fd5321b5ab23d417f93bba3b458b20007322d74e52169c0cca97a9"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-REPORT.md",
+      "bytes": 14163,
+      "sha256": "ee816536afbe8b31cf9b4aa2a5ed1c62777e7a2813fa0a0e58142122315dc60d"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-TESTS.json",
+      "bytes": 5858,
+      "sha256": "60e2ed47c7d0f164e9fc4bf271f0309355bcaff414cf0750ceeadb4b648524e9"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T02-R1.md",
+      "bytes": 3930,
+      "sha256": "61044ad6edbef54ba01c743408defb9534fbd6ffe218d20a2185e1c438a47b3f"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T02.md",
+      "bytes": 4895,
+      "sha256": "29b8cca6d6b469c2e75465e118b70a1cb34bf45868ed25706f7f8849e73e35ae"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T03-R1.md",
+      "bytes": 4413,
+      "sha256": "c40765358c359f2f01418a64c7163d4932ccacbef4ccf18eb97445832ca6ed18"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T03.md",
+      "bytes": 4847,
+      "sha256": "3439fdabf39992271516057144e6615514cde113577ef38d4bb4891fce87e3ea"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-B-T01-R1.md",
+      "bytes": 4659,
+      "sha256": "fcea592082aa6b9856bab68938a73b91c35e068cb3abe3425cd67a7fdfc41e3e"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-B-T01-R2.md",
+      "bytes": 5360,
+      "sha256": "5cdffb692740aa3003633597fdda7fd07cb41e07b586b3836228a9d413d820be"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-B-T01-R3.md",
+      "bytes": 4579,
+      "sha256": "0e2b3f6d607e9182451f840cea381e8c82cd5c6598816cd87e34f51896304bb5"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-B-T01.md",
+      "bytes": 4494,
+      "sha256": "fe68e0e7527c42ab68b96b40adef9e1ce8e768a54d5a4d8685033e7c7e1a9748"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE-R0.csv",
+      "bytes": 68291,
+      "sha256": "770e09af4aa56c4f1880b3077015796a467517e3b2c3286d594af52d558f04fd"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE-R1.csv",
+      "bytes": 96703,
+      "sha256": "36dffaab5f140d5c29c978fe1eadd11ef753f4f3d707437dcf65f6d9df4139ea"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE-R2.csv",
+      "bytes": 97532,
+      "sha256": "aa0824ba7b720bb284eb2da8f89a201f60b30370a42193f824dd0dfd6269c4cd"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE.csv",
+      "bytes": 110708,
+      "sha256": "970bf0a400dc9701bb1ccb8a0fffbc0e17ade2eed3c4d0847a4997b011a8ead8"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS-R0.md",
+      "bytes": 24076,
+      "sha256": "286c391e7ef5f9d1772d42efaf8914e404492c9bd24bc5cc3671ac1e8fb8ff4a"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS-R1.md",
+      "bytes": 12292,
+      "sha256": "dc36f36ac2760f987d60d2579830b6863363cae6f9b92cd375989d436834039c"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS-R2.md",
+      "bytes": 4942,
+      "sha256": "40c2c51868467e44271c879572fc6a1eec39c1344304ed395fa61f9e361e226d"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS.md",
+      "bytes": 23713,
+      "sha256": "1fa0c03e9512a34ebcd8d88659334156660d2e9207cd1fa1be521e469b8445be"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-FILES.json",
+      "bytes": 8195,
+      "sha256": "7504f670fb3b3af590767d3f73e71b1de8970315bef283d2af9d9ab7e69de713"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R0-FILES.json",
+      "bytes": 1721,
+      "sha256": "2bd7dddf9b7017dec9807ce91a05845b9ddb703a2e372927c2c2a7459f2daba2"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R0-REPORT.md",
+      "bytes": 10152,
+      "sha256": "5e806ea887612336ac6ce62f3fdf1ef52d526f960015a8d2d0669c84f9a4fbe7"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R1-FILES.json",
+      "bytes": 4344,
+      "sha256": "e72124998ba051691ee354b57b9e430375324239e13e69b5d2c92cf9d60c3523"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R1-REPORT.md",
+      "bytes": 16911,
+      "sha256": "a3097d8303281406ed92a3099e528da5547ec0257b0f9893280bb1f9bc67c476"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R2-FILES.json",
+      "bytes": 4434,
+      "sha256": "786965cf7bad7d179b8d51aee59b4b49ed19b973efb17288df320adc35c9b7b0"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R2-REPORT.md",
+      "bytes": 11958,
+      "sha256": "6483d8658c9f16c09cd7579415bfb3e65f0a89076d635c81729a988b65e79607"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R3-FILES.json",
+      "bytes": 8195,
+      "sha256": "7504f670fb3b3af590767d3f73e71b1de8970315bef283d2af9d9ab7e69de713"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R3-REPORT.md",
+      "bytes": 10018,
+      "sha256": "5c67a551808e998671d218988ef66cef49960f911556b5799080f3eb609032b3"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-REPORT.md",
+      "bytes": 10152,
+      "sha256": "5e806ea887612336ac6ce62f3fdf1ef52d526f960015a8d2d0669c84f9a4fbe7"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-TC-COVERAGE-R1.csv",
+      "bytes": 27437,
+      "sha256": "14f724c2fd7a60c1db4927217962a0093fb84166301e0d9d3ecdf084d13d3f37"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-TC-COVERAGE-R2.csv",
+      "bytes": 27241,
+      "sha256": "e5d6237e9dbe5282647d5628da94f6c5659b7fe8447fdda68d8e04cab654e6c5"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-TC-COVERAGE.csv",
+      "bytes": 27241,
+      "sha256": "e5d6237e9dbe5282647d5628da94f6c5659b7fe8447fdda68d8e04cab654e6c5"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R0.py",
+      "bytes": 7539,
+      "sha256": "f05b2450a8b1c2cc767b0814870630765c61e1376354c1d840b688133847505c"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R1.py",
+      "bytes": 16627,
+      "sha256": "24bc83665334f6eaec1fa229f2f917098765714e257adcd6a52b7d24955c9ba9"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R2.py",
+      "bytes": 17761,
+      "sha256": "2ca7b6483a22a2c6473e36563cbd569b01d0fedf9dd9dc3692401e5d2b634460"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE.py",
+      "bytes": 24370,
+      "sha256": "91dd7035bb141cb64b8a6c19d186298b1b4aec9a51e8ff4aa2dc690fb6c195f9"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-B-R1-REF-ISSUES.csv",
+      "bytes": 32241,
+      "sha256": "1c0b87faa02f1279c6aff9d09e2ab1127bd874f2d5b6de0edace1797c5d0488c"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-BUSINESS-ACADEMIC.md",
+      "bytes": 5580,
+      "sha256": "538db165200d9e6f88ba147a59285417b5fa5151b03e352ae33a90eaad678906"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-DIRECT-IMPLEMENTATION-01.md",
+      "bytes": 5438,
+      "sha256": "42e27148aed5f055bf6b95efc32e3a16f4f720858f401a1a0367c81ab377a782"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-FAST-PROGRESS.md",
+      "bytes": 3019,
+      "sha256": "ee8ee7ff9f3c96066747bdb8979164f02905e6625043080e470fb6dd6f2c6172"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-FEATURE-CATALOG.csv",
+      "bytes": 18014,
+      "sha256": "a3bc0f254b75657e76442a40c6a3d87fe2807ecab0e122da2015d9e95d05cba4"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-NATIVE-RUNTIME-01.md",
+      "bytes": 5225,
+      "sha256": "967508dfaa63d393039bd90d21e7a06117cc4ffc50a6c21485e414016936c5a3"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-REVIEW-01.md",
+      "bytes": 5815,
+      "sha256": "77b01726e5a55c79f1b0374a3e605a6a22eb09f637d70bff547df01575c6bf24"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-REVIEW-02.md",
+      "bytes": 5429,
+      "sha256": "2837d72b723e9067f07d7f1896d04bd576670d2f972cc780c4e7dba5455e1763"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-REVIEW-03.md",
+      "bytes": 5519,
+      "sha256": "7e5d029786f81730708b657c2ce5223ecebf92c8955fa858bb12e15ddf3e5350"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-TEST-CATALOG.csv",
+      "bytes": 16908,
+      "sha256": "4836530ac7762352e84ed9343f317f12cd0d1e7d5295fb73946b4c56a1d2c16d"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-WEB-RC.md",
+      "bytes": 7605,
+      "sha256": "3cd5fd79135c11918208a82f59151523b2f7e5256cae7630ecfa8704f6031d2a"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-candidate-code-match.log",
+      "bytes": 112,
+      "sha256": "be7885139da485a011fb7c6e642be8bff771099d3f4dfae74d876d16b45f8d11"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-encoder-inference.log",
+      "bytes": 329,
+      "sha256": "2d35b1aa8775635c13ab0ae3b09e42d4b841c9e8255299633fb578cc3b2fbc0c"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-learning-filter-candidate-build.log",
+      "bytes": 12342,
+      "sha256": "5a86b7220d394f6876276c12542ead0d229554b925f003dfb8fd2df029637ece"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-learning-filter-smoke-R1.log",
+      "bytes": 249,
+      "sha256": "8b1fdde0340690d5543fb5a50286cb09c0e8e47744e80b247e519cb2dcb412df"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-native-backup-resume-R1.log",
+      "bytes": 125,
+      "sha256": "f9f80eb2144446c74c1cf8d4d9fb72ea4ff1da218ecaec248c41991df975a44e"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-native-restore-resume.log",
+      "bytes": 307,
+      "sha256": "a46b25d647efe5b35df967946fca7faf9941b0aa7f1790c55ca90448267912c1"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-native-restore-workflow-R1.log",
+      "bytes": 98,
+      "sha256": "50dca4d22926804fb9644d5afa6ca0ae609bbb012186f2733c96ac19a6ee09b3"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-package-fresh-install.log",
+      "bytes": 12616,
+      "sha256": "e0f66556bfc7faddcd0bcd4cf5799e68486e58f3c530983cce5e1cc1782b4313"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-package-install-smoke.log",
+      "bytes": 341,
+      "sha256": "004e89a5b4f99f9ee695692b86f3cd0d1a813603aa32bda384678e2d4f7fea21"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-ai-build.log",
+      "bytes": 5012,
+      "sha256": "0f1f22abac8d9817a32c8b7a00a1c9693cf893904d8c899cce03e4a5d3a0bd26"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-backend-build-R1.log",
+      "bytes": 5139,
+      "sha256": "a79f71dc49d3ecfe69d23130697877e4c2fe9c47884d4d4fdc1cde88f12cd3f4"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-final-package.log",
+      "bytes": 3566,
+      "sha256": "b240a2b3a0526eb586bc274e23d78c77fe5004e155b0721911ef7e485667dd02"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-ingestion-smoke-final.log",
+      "bytes": 125,
+      "sha256": "b93565fabf4c65b17f4ec33fc3e18b6fd1b79a326aa0b186655aca8868ad52e4"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-python-focused.log",
+      "bytes": 100,
+      "sha256": "6692b5a050a69d4a569af4d052050b1cb61e1797e0afb11fc08ce0efd27a1483"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-search-smoke-R2.log",
+      "bytes": 105,
+      "sha256": "77f4b411fe98209cfd1b3aee0e044f72103361b86897c39651ab09fd27d4750b"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-resume-web-final-build.log",
+      "bytes": 8459,
+      "sha256": "fb40c9491b82941648ba9763756f6577934c7243c664e5147578a6fcc440a61c"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-web-polish-build.log",
+      "bytes": 8459,
+      "sha256": "bbb9d699477d11a3d45858129e67bb31d17d756985e0338474c22b86a46671be"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-web-polish-ui-R1.log",
+      "bytes": 182,
+      "sha256": "a16dc0367a854da74dfc524bda94ff4489cb048bb80fddad9f2eddaac512b84e"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/C-web-polish-ui.log",
+      "bytes": 4197,
+      "sha256": "ade3859e32a3e01e72bbfb8ad43ee4deed8537407e04258b73de216a732d57b3"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/MIGRATION-REGISTRY.md",
+      "bytes": 3106,
+      "sha256": "9f4001663581ec80fd1bb43604899bc0ca8b666d8efcaf38b4a9360c325dbecf"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/STATUS.md",
+      "bytes": 16424,
+      "sha256": "1e1f93dbb328ba4de21770541b37c8bc9f2188c901818eb0e260017e2b06d422"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-CURRENT-REQUIREMENTS-SUMMARY.json",
+      "bytes": 650,
+      "sha256": "71c6eda90238ef1593351a6537dbce593a331976f4437f1642402210ea8837f1"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-CURRENT-REQUIREMENTS.csv",
+      "bytes": 153433,
+      "sha256": "cb66cee57ce5cddd3fe46410b194eb02cc20a8a2c0117e715c691f3491441d59"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-WEB-REMAINING.md",
+      "bytes": 5895,
+      "sha256": "da489bb5cd569118fdbfe1decdf2e55982ca96fc6d60ab8846b8547b5fde10e7"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-code-match.log",
+      "bytes": 112,
+      "sha256": "22216ba4e42769968844eeffff7974efa6fc727858b98f8c956348014989b8cb"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-frontend.log",
+      "bytes": 8297,
+      "sha256": "ecea8d3618f8d57ca0c010d176f77011959bd1e48cfa4b467f31bf9788fc5acf"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-main-check.log",
+      "bytes": 273,
+      "sha256": "272ca17d52e05dd26310686ec46913e2725491d759556e496bef5c683d43f905"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-promotion.log",
+      "bytes": 150,
+      "sha256": "3f135729caf37b859eba31cebc8a1c5cb576aee86dfbc3cd85aa832bd208d971"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-ui-R1.log",
+      "bytes": 16451,
+      "sha256": "0f92798820f7d642ba40fb44e568bfaffaa6945ea2e33b5f13a06f78f3cc018a"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-ui-R2.log",
+      "bytes": 313,
+      "sha256": "a30df4f81489701764b0a067b57bd5b8555274d25fe9706ebf0b25394ddb79f1"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-ui-fixture.log",
+      "bytes": 326,
+      "sha256": "ce3fba9508858243e4ba78015a08dbea5298df019941a5f31fbb7f0c7b5df2a9"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv-import-ui.log",
+      "bytes": 832,
+      "sha256": "ef617e96bc5acc3019ac399b5985ddad2ddba17b63dbc8767de94959319fa0b8"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv500-quiz40-http-R1.log",
+      "bytes": 875,
+      "sha256": "85c8ff8b07a5f9f96b1e572be953bfac76987f5ca95ea7bfbb28cb36ef53fcba"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv500-quiz40-http.log",
+      "bytes": 1037,
+      "sha256": "948cc1015a473b9dd53ccd2538cb4b9007dad10403529c7de80ccb92ba3c10a7"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv500-quiz40-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv500-quiz40-isolated-stop.log",
+      "bytes": 161,
+      "sha256": "78a023b5b00ab34c1e254c598d752e92f2ed80b5ccefb4ef1e5338fab4a0b8f5"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-csv500-quiz40-result.json",
+      "bytes": 368,
+      "sha256": "e0437af92175351dba769af74a182c567835be1cf9faed80cf534c4ac0777bdb"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-backend.log",
+      "bytes": 7079,
+      "sha256": "61a86b93f0e8620048ab8210d83791afd6c1d9e8cd315d281c100a99c49b73da"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-code-match.log",
+      "bytes": 112,
+      "sha256": "f57321f09e425a7673b602a1b91ea20af85a003b9436a23380698f05ee75b717"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-frontend.log",
+      "bytes": 8709,
+      "sha256": "7e3bc31db914b998c97b8defb35312a04c561cfb514f2aa3bba56e4fa8c7165f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-http-R1.log",
+      "bytes": 561,
+      "sha256": "b4ad57b5dee31d202a114c5ac86ad258839873a8bd594fafd10b17804457c359"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-http.log",
+      "bytes": 383,
+      "sha256": "c9c56d01a546769c6c61f7d065e6e891a5bc72ebd46427d7b89281ef671df185"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-isolated-start-R1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-isolated-start-R2.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-main-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-main-status.log",
+      "bytes": 422,
+      "sha256": "754393936ae34e1e6387d098db19565d1a6eaf369de30ef681383547b4bab1ef"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-package-final.log",
+      "bytes": 4218,
+      "sha256": "b7a4db1048ef41c3be021d7765e1fe622b1e844f15c97f4f2dfbc682f6f414a1"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-delivery-audit-ui.log",
+      "bytes": 334,
+      "sha256": "905340ad3b5cec0e99989e831f29189b9444788dba06df78cd8cea002df0b2ba"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-demo-video-slideshow-R1.log",
+      "bytes": 2882,
+      "sha256": "4491fb72eed4ba4e5886b92840673af2ebd874da67614261acf5be80fc32dd54"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-demo-video-slideshow-R2.log",
+      "bytes": 165,
+      "sha256": "854f224573620358411aaa587a331f5c4c9c9ee2e8355c9dfb80474e072e58af"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-demo-video-slideshow.log",
+      "bytes": 1547,
+      "sha256": "1aca72cdfe5474b699f5c832c8534c00cdd8db7225ceb426dc1e3dee1f25688c"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-backend.log",
+      "bytes": 6176,
+      "sha256": "8c2aa7d28a854502d4d0e08bb49a26ec7c169eb54d9fed932f9f625583a13764"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-code-match.log",
+      "bytes": 112,
+      "sha256": "5e9cbe37a426415aebd2e26747f919dd9477e22fa81cb58178ec094b2edfe770"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-final-frontend.log",
+      "bytes": 8378,
+      "sha256": "31dbbd552a5377e1537a59a10a6efc58049a8ce7cb18fc5d8a9d10087d23296b"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-frontend.log",
+      "bytes": 8378,
+      "sha256": "1396905f90ea1d34d0716bfb886f6ae470fc7cf67325a258df99d450446fa226"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-http.log",
+      "bytes": 507,
+      "sha256": "97502161fe8a00ee1fece6b0493113220a681f9f8570e44d273c587eb65263d8"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-main-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-main-status.log",
+      "bytes": 422,
+      "sha256": "bf47e69899449a02eec01928232d47925f0f330debe14d89e5d674d8bc24589d"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-evidence-proctoring-ui.log",
+      "bytes": 337,
+      "sha256": "6ce5271d5b960eb31b2cdb890135bb1001b2ac38b7b94e74c672bab866a68412"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-public-final-build.log",
+      "bytes": 8297,
+      "sha256": "8c651334bbc9ea5b9a114945d5def0f102411cd369249653d22afed2f81a21c6"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-public-final-ui.log",
+      "bytes": 136,
+      "sha256": "93c64c82596ff22c82c6eae19f107d11728b687e2effae8e93e907ff358ed28f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-backend.log",
+      "bytes": 6170,
+      "sha256": "2a8d5fc23818eca74bd3da2fd266acc3713f82f2e26bb4b6024846845fc8061c"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-code-match.log",
+      "bytes": 112,
+      "sha256": "22216ba4e42769968844eeffff7974efa6fc727858b98f8c956348014989b8cb"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-final-frontend.log",
+      "bytes": 8297,
+      "sha256": "4aa54f8a2bb6d5b1ce634835b3e448d9466746488774c74d2eb3846e4a3130e9"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-frontend.log",
+      "bytes": 8297,
+      "sha256": "f878ba4db051286610da9ed42b1dc69e423b5fc5f237b94f646343d45e29c2bb"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-http.log",
+      "bytes": 555,
+      "sha256": "cab547ebcfaf7db07d8c624fbd1365ef241f913509212c1541344b6dbb4a0a64"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-main-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-main-status.log",
+      "bytes": 679,
+      "sha256": "6cd72ab0b0c474a0d49a5197d7a3dd1ed44e0e0696570ff22f29eb9b636a84b1"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-leadership-workload-ui.log",
+      "bytes": 413,
+      "sha256": "5c3487bec1ec354150b973e6698b63a4ba157bf40c4cbb9a1720dca9b3841cdf"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-learning-final-backend.log",
+      "bytes": 5192,
+      "sha256": "1907b2a1e2ddce3a130345f7e41d3060009fcdc62875c03f3faaebf3e6020cf7"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-learning-final-code-match.log",
+      "bytes": 112,
+      "sha256": "be7885139da485a011fb7c6e642be8bff771099d3f4dfae74d876d16b45f8d11"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-learning-final-frontend.log",
+      "bytes": 8459,
+      "sha256": "0570ea9936e292d4422257d86e7b523a214021a739d1333cd602a1784b68d775"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-learning-final-http.log",
+      "bytes": 320,
+      "sha256": "3f866093d2688cf79ec87834b6efbe94182f0a119b229f700ce67f3881837791"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-learning-final-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-learning-final-ui.log",
+      "bytes": 218,
+      "sha256": "2a96f2e224ee86cacc439dcb84f76a2f4b6d432b7435ba747daf3ab3b3eb19c5"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-postgres-launch-check-R1.log",
+      "bytes": 1745,
+      "sha256": "2bdbc8ce4e9992bf44f6a64a091d7fbd319e612239fe200c9220a3325ae66ef9"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-postgres-launch-check-R2.log",
+      "bytes": 595,
+      "sha256": "483474c335b82f105f876371266d6132216ad2dc053fa189b4fe9d4d857f8a1f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-postgres-launch-check.log",
+      "bytes": 729,
+      "sha256": "2416518ef46349a1a346c7855a8d2fea3b4679896f04a3a7b8fe30593320ac51"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-postgres-launch-main-status.log",
+      "bytes": 465,
+      "sha256": "67c3d50ba80edbe713c9bc3dae6451fb3d302654aeca330e018a1c6fd5d37096"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-backend.log",
+      "bytes": 5686,
+      "sha256": "22cb7153a0027e4d9bfd22201344440e6c66355162effe380c88789ed355c9b4"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-code-match.log",
+      "bytes": 112,
+      "sha256": "005b718f000fd92815c75c2573398e7f1ebc5c476f36b5972dccdc5387da2dea"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-final-frontend.log",
+      "bytes": 8297,
+      "sha256": "12df73e021cb782ca2b0310393a5e6a4e5758e14ac09ca379697962342a616de"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-frontend.log",
+      "bytes": 8297,
+      "sha256": "31d395415322395644ac6afd4f2be8af1d80bb96fcf4260e0f1965be45072620"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-http-R1.log",
+      "bytes": 489,
+      "sha256": "48b8082bd91e5de5919202c078f333aa13e207903820f8c3d2dd6b544c96909f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-http.log",
+      "bytes": 793,
+      "sha256": "184c2fa950874b4a2b7795d474a94ba754af2871d9c83e30d473d85347130c16"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-isolated-stop.log",
+      "bytes": 133,
+      "sha256": "debc544fec1c503c3d2640993a1330e9f40002da53354550340c838d1e07f56b"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-main-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-main-status.log",
+      "bytes": 637,
+      "sha256": "5c775bc8368ff7a07c03252e9dfbd96d6fd7336643bbad9bb59f694e2b6dfdc5"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-main-stop.log",
+      "bytes": 87,
+      "sha256": "6f2236291c6e73638b2a393900bb23c54d1a36d05ae81aff1f3fd12f73905d5a"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-mobile-build.log",
+      "bytes": 8297,
+      "sha256": "ce116d60cbc17679679fa9a1c2dcd55f73c6c016e67bb307c08942a0003b5ffb"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-ui-R1.log",
+      "bytes": 1099,
+      "sha256": "65426f87b3ab7d50c1e605915f6c957ac8a45af64db633a07f289f89ed952e91"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-ui-R2.log",
+      "bytes": 430,
+      "sha256": "696565bf1c0e04dd3f05f7d354ddc4fb70e1255bb8bbd79f28145202fa73b2a8"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-ui-R3.log",
+      "bytes": 351,
+      "sha256": "0d4d3b02c55f8fbb84df78a3c99274256d6b5fe99ff8b0fe9b7a5c0da2960b17"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-principal-overview-ui.log",
+      "bytes": 1099,
+      "sha256": "65426f87b3ab7d50c1e605915f6c957ac8a45af64db633a07f289f89ed952e91"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-backend.log",
+      "bytes": 5712,
+      "sha256": "f1f5963d589694d9607410e0b06e7efe180fb4fc053d20572d05270be2d488ff"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-code-match.log",
+      "bytes": 112,
+      "sha256": "5eb2a9aa9fa11f31ffca466329c9e1f430f5ee32a2ba3258cd6a1b8c254acb8c"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-final-build.log",
+      "bytes": 8378,
+      "sha256": "d3dfc4267a20708fea65d812e13387e9bf8678b4cd327b67e3376e3659e2a9c9"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-frontend-build.log",
+      "bytes": 8378,
+      "sha256": "139524a5aecfff64de1f4e486224d838c9ee77ffdbfd43f287aacf26487c76a4"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-frontend-tests.log",
+      "bytes": 1926,
+      "sha256": "0aad7d2cd2722a15c8fae6c3cdb1df80d24b6453be8c297009c690d3bf8abb29"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-http.log",
+      "bytes": 547,
+      "sha256": "5a91a0c38d2e6d5014eb0f677bdb8d68782b4195f5a1d58b2d73b61124e37570"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-isolated-start-R1.log",
+      "bytes": 93,
+      "sha256": "9a777b7057f4e4b6ae43cc1e3920ebf58648e696febdb389dfbd8a6d5b877299"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-isolated-start-R2.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-isolated-stop.log",
+      "bytes": 118,
+      "sha256": "7467e63f7a605d86c66e64924957cb79943d5b7929d48097159b942a831db675"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-main-preservation.log",
+      "bytes": 392,
+      "sha256": "78a493529dbbae12828b451f2effaa24e47c3e37abf4ca1a1a9943f59c09ea1b"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-main-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-main-status.log",
+      "bytes": 365,
+      "sha256": "9fa0e80ed4e8393d05c653e46da7858595b3e9ddbfaef2c1fb8f748d742543af"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-main-stop.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-ui-R1.log",
+      "bytes": 1836,
+      "sha256": "b1c4df57d3d7a52548a3d54cb2f18e0b348a2d545107f3d20aaf4362227dcff0"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-ui-R2.log",
+      "bytes": 940,
+      "sha256": "c0486caa5121ee6b2eb6f935d4a4e3b06ad37c2370d1365aff880c7b0d6e4f19"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-ui-R3.log",
+      "bytes": 2178,
+      "sha256": "9410778c05b44e0930521f37ceb0686610c7c5ee81feae3b8c01b144cf7c607d"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-ui-R4.log",
+      "bytes": 416,
+      "sha256": "bbb5f82fdd6e0c93242345935818d1f1dc1601a83ca6cbe1e4a9d0c43ec98391"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-public-workflows-ui.log",
+      "bytes": 364,
+      "sha256": "6835aabfe26929d7d0162d6d50c41ac12a562473e0e45e46102147e24e8925b4"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-backend.log",
+      "bytes": 5686,
+      "sha256": "8eb76997de2593f313f1e1540a5d153f2b39e87fc8be64af15c8479f4049e67f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-code-match.log",
+      "bytes": 112,
+      "sha256": "f57321f09e425a7673b602a1b91ea20af85a003b9436a23380698f05ee75b717"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-final-frontend.log",
+      "bytes": 8378,
+      "sha256": "3048a63d51fd771ec56a8600bffdf1586afd685536890ad9363a78946560fbbe"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-final-ui.log",
+      "bytes": 270,
+      "sha256": "06e92afe6d4d60f79b25268fdeea86d741573da6947bcf5a74e42d670125fdf0"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-frontend.log",
+      "bytes": 8378,
+      "sha256": "a2718753f6049b7d910e80f1a0f3a244a294d22daea3475170a5e1f95be57eab"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-http.log",
+      "bytes": 481,
+      "sha256": "95b12f84273e2ff426c7e7eca4dd685b0a5836bea2bf0197312bd038a5858653"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-isolated-start.log",
+      "bytes": 161,
+      "sha256": "20a4253b6a66b929858e18cdddb422b839efdb1f115ce0f910b3f6215bcf5e87"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-main-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-main-status.log",
+      "bytes": 422,
+      "sha256": "754393936ae34e1e6387d098db19565d1a6eaf369de30ef681383547b4bab1ef"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-mobile-build-R1.log",
+      "bytes": 8378,
+      "sha256": "39e9f2bdb62afebc5ba44f5a8b8e09efd56a17238a6bd4676c8c573f7bd3f5f3"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-mobile-build.log",
+      "bytes": 8378,
+      "sha256": "9ca0e07f763fa3238bd8ae165299a2b9ec7caea747801011b73a34b6b8415a80"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-ui-R1.log",
+      "bytes": 440,
+      "sha256": "041d79abc3cb20f096bbf0bac0028cb1d78b5ecafeb6d28f779120b51c5a1b95"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-ui-R2.log",
+      "bytes": 762,
+      "sha256": "285adb119a70cb2cae9a9acbd023f6133ae13423a9ef92673b50fc796b1c9f2c"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-ui-R3.log",
+      "bytes": 3444,
+      "sha256": "85973c9e6ef5100f9edba4a932d6ce3fb3d7744d75220aab0a3761a8e7513f9c"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-ui-R4.log",
+      "bytes": 270,
+      "sha256": "06e92afe6d4d60f79b25268fdeea86d741573da6947bcf5a74e42d670125fdf0"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-filters-ui.log",
+      "bytes": 440,
+      "sha256": "c9558aaa03aca8ead494715989bcf8aef5e4b3676dd3bee357cca02b51b40f0e"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-mobile-final-ui.log",
+      "bytes": 375,
+      "sha256": "0a113becd83d8fa75f834d73721aef03f9c267d5249c18d2b7e092a7dcb74998"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-mobile-ui-R1.log",
+      "bytes": 375,
+      "sha256": "0a113becd83d8fa75f834d73721aef03f9c267d5249c18d2b7e092a7dcb74998"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-report-mobile-ui.log",
+      "bytes": 861,
+      "sha256": "bd71d855b05b759827df1e00f99f72d1f2e70bd395a2ee328b51520fa5783abd"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-v20-main-preservation.log",
+      "bytes": 206,
+      "sha256": "0c27b1b8356f5b2f43f38e50962ac249e67828679a889252c47483f0b39fcb7f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-web-final-start.log",
+      "bytes": 161,
+      "sha256": "8a478a7a4c78d027f5b70091c95eadd2e6fa75b7826d9b8b4a1ade9881c5d79f"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-web-final-status-R1.log",
+      "bytes": 444,
+      "sha256": "12eafd6f144c3cb4ae58682ffc40729bd1dbb49138e03f607c6ff8a1b07d3902"
+    },
+    {
+      "path": "docs/coordination/2026-11-12/C-web-final-status.log",
+      "bytes": 287,
+      "sha256": "a26e208b50e2ddece779956d86a07e3fe47b997c8df4b044e191f79c3138fec2"
+    },
+    {
+      "path": "docs/handover/BAN-GIAO-M00-M13.pptx",
+      "bytes": 65674,
+      "sha256": "6016de0f94e552a69d3b65945669d461765d04f9502f14f798893868c90492f4"
+    },
+    {
+      "path": "docs/handover/BAO-CAO-KY-THUAT.md",
+      "bytes": 12782,
+      "sha256": "313ec6b84e903670eb2f8ee2498fcc64ee04627759c85f0ffba8096b0d2853fb"
+    },
+    {
+      "path": "docs/handover/DEMO-10-BUOC.md",
+      "bytes": 3378,
+      "sha256": "83d1749d77c1a3292766fabc134ee5ae8d3a5b447ea2e97c25e6a0f42abc38a3"
+    },
+    {
+      "path": "docs/handover/DEMO-WEB-2026-11-12.chapters.json",
+      "bytes": 1719,
+      "sha256": "964f0c5c521bccba102e083b38b6ee474946709f539ed6c568fdad4e6c7a496c"
+    },
+    {
+      "path": "docs/handover/DEMO-WEB-2026-11-12.webm",
+      "bytes": 1001884,
+      "sha256": "83170bc73da9d8ae765d8e4d393aa70b603c3cfd3a55bb333829effb633fb0e8"
+    },
+    {
+      "path": "docs/handover/WEB-BAN-GIAO-2026-11-11.md",
+      "bytes": 8188,
+      "sha256": "82adb4ef7da8a3259d3d8bc0fcffb0ed92ad164d60cff2edd0f5387df4589a2f"
+    },
+    {
+      "path": "docs/handover/WEB-BAN-GIAO-2026-11-12.md",
+      "bytes": 35816,
+      "sha256": "a6943bb986b1fc4bce5de57951d096dd8f15dd2289e798654f03e01ceb6916e8"
+    },
+    {
+      "path": "docs/implementation/AGY-BACKLOG-2026-11-11.md",
+      "bytes": 30145,
+      "sha256": "a6b5d88ea8c9c3d32597d1b3bd626e0dde3479194358bb60e32d36eb4e7e0167"
+    },
+    {
+      "path": "docs/implementation/DATA-AND-API.md",
+      "bytes": 63499,
+      "sha256": "af7d3018ea8cfb3ebcb5ef97f71cebda299d1842725b4b479e7dd8479d42044c"
+    },
+    {
+      "path": "docs/implementation/FEATURE-MATRIX.md",
+      "bytes": 53276,
+      "sha256": "820e5e3ac0f18ac70c9abb543b813707d967a6a8997f062fecb0805eefe335f8"
+    },
+    {
+      "path": "docs/implementation/KE-HOACH-HOAN-THIEN-KHONG-DOCKER-REDIS-2026-11-11.md",
+      "bytes": 32605,
+      "sha256": "2f83cf2afbe9973e300899fd65ef285539a21f1697684edaa731d7ac7e4ac776"
+    },
+    {
+      "path": "docs/implementation/M00-A-REPORT.md",
+      "bytes": 17411,
+      "sha256": "a1b1cd2f81b7cc0698b0eb87d2874babc23bf8fc9a5361770052855c32d72455"
+    },
+    {
+      "path": "docs/implementation/M00-B-REPORT.md",
+      "bytes": 13481,
+      "sha256": "eb11e1149175c371172703cda50dd8cfced2d49fc6479da92a47fcd40878915c"
+    },
+    {
+      "path": "docs/implementation/M01-A-REPORT.md",
+      "bytes": 16395,
+      "sha256": "5ba02bdf3a47879565d69125a7439b45a6631a2cdc12a84112b6768c28b93620"
+    },
+    {
+      "path": "docs/implementation/M01-B-REPORT.md",
+      "bytes": 15465,
+      "sha256": "bf1884143270dba342f746806fa1844421a04c7cf3fb2898e67b6f9a20a8805b"
+    },
+    {
+      "path": "docs/implementation/M02-A-REPORT.md",
+      "bytes": 20319,
+      "sha256": "033a13aee659833f0811027fe9559fc5c29cb2966e2b24791001e4923b0e97c9"
+    },
+    {
+      "path": "docs/implementation/M03-API-CONTRACT.md",
+      "bytes": 10687,
+      "sha256": "c69582f3271cbe883ca26f9b0e426679b556362ef91d3a5bce53e9f7a9218376"
+    },
+    {
+      "path": "docs/implementation/M04-API-CONTRACT.md",
+      "bytes": 3013,
+      "sha256": "be9a85c258c656f96b29900d12da9d84453712646bd974c0707a021cf44c27d6"
+    },
+    {
+      "path": "docs/implementation/M05-API-CONTRACT.md",
+      "bytes": 3096,
+      "sha256": "6be754ae34784c60f5ca778fa02f33d658bf4b273d4f5bbf925cb31ed2f36b29"
+    },
+    {
+      "path": "docs/implementation/M06-API-CONTRACT.md",
+      "bytes": 1588,
+      "sha256": "ed0cfaff263014fdf9710046e9b3a3981218f87d09ed9a57d0337f66755f7ea2"
+    },
+    {
+      "path": "docs/implementation/M07-API-CONTRACT.md",
+      "bytes": 2800,
+      "sha256": "b01c02421ab73eadc98aeb709e4fbadeb1f47f185101167bdc4cdb8547864d60"
+    },
+    {
+      "path": "docs/implementation/M08-API-CONTRACT.md",
+      "bytes": 3380,
+      "sha256": "c468f4994246c623af4eb0846f5d7d55f6de739d6e01193f8144115e7c1f4153"
+    },
+    {
+      "path": "docs/implementation/M09-API-CONTRACT.md",
+      "bytes": 1747,
+      "sha256": "95dc85754a3f964b249ca35fe62bc9e827ee3c200ddac5144b2468b119285280"
+    },
+    {
+      "path": "docs/implementation/M10-API-CONTRACT.md",
+      "bytes": 2702,
+      "sha256": "4227bcb9fb28c4b870347ff90b978459e38f88d0bfc147a6e14393fc421dc97a"
+    },
+    {
+      "path": "docs/implementation/M11-API-CONTRACT.md",
+      "bytes": 2876,
+      "sha256": "0c1110493b2cb7126930a5aa0b2f03423e1b8b46493b9da9585e724931a2c55c"
+    },
+    {
+      "path": "docs/implementation/M12-RESEARCH-RUNBOOK.md",
+      "bytes": 3896,
+      "sha256": "1712cde272c8cd5b8c2cfee3a3f05febc05b96751ec77d7be4a10b3aa48aec7f"
+    },
+    {
+      "path": "docs/implementation/M13-ACCEPTANCE.md",
+      "bytes": 8292,
+      "sha256": "1c3dd148cffab4cdf5f83296570b3574abdfaf60b24a9108f7f7f5580558ef5d"
+    },
+    {
+      "path": "docs/implementation/M13-RUNBOOK.md",
+      "bytes": 7183,
+      "sha256": "b4bf2521883810312d404d0823c5bc4f37f45f91758c2d4a5ae0e8bc6d27d3ae"
+    },
+    {
+      "path": "docs/implementation/MASTER-PLAN.md",
+      "bytes": 38716,
+      "sha256": "56d0b1f90865968a91294efb9187c2d8ff9c7b2b26a527eab3883d1576a93de9"
+    },
+    {
+      "path": "docs/implementation/PROGRESS.md",
+      "bytes": 9729,
+      "sha256": "87e35202bda7477e40ff42488f241a5fe389ee02625026e7e9a1678bc2ac5f5f"
+    },
+    {
+      "path": "docs/implementation/TEST-PLAN.md",
+      "bytes": 66863,
+      "sha256": "1597e0cd53e85f5611a90baf2cf21841e175581db80c4669d245a3c08698d4aa"
+    },
+    {
+      "path": "docs/nhom/CAI-DAT-CHO-NHOM.md",
+      "bytes": 9369,
+      "sha256": "7dcf28f9ed5d061e4af9903477b9d8f18c636f00b301729ed289ca73766c7a4a"
+    },
+    {
+      "path": "docs/nhom/CHATBOT-DATABASE-VA-API.md",
+      "bytes": 6784,
+      "sha256": "199c9d39e5258d6a692b917515db070c5c36d6c01b9f0aeb071959a3fd80e083"
+    },
+    {
+      "path": "docs/nhom/KHANH-HOC-VU.md",
+      "bytes": 3881,
+      "sha256": "8d89568a44a8bdadb6cb64a3a9417191cde308f18bce236d4278c86463342e5b"
+    },
+    {
+      "path": "docs/nhom/KIET-QUAN-TRI.md",
+      "bytes": 4381,
+      "sha256": "d30d3b9fe6876e01d4d170e275da9e46f2ee9214aae64b681dc380b9ef9d2f94"
+    },
+    {
+      "path": "docs/nhom/PHAN-CONG-4-THANH-VIEN.md",
+      "bytes": 3903,
+      "sha256": "df29e4877bd94a6f6820dd9297a06734d87f98b229724b845ed5c7afb8e4ebdf"
+    },
+    {
+      "path": "docs/nhom/TRI-CHATBOT.md",
+      "bytes": 7193,
+      "sha256": "dc20862599e74498caa4dbfab93e20267818ddcac80237f1eb526d18be813aa6"
+    },
+    {
+      "path": "docs/nhom/VIET-CONG-THONG-TIN.md",
+      "bytes": 4099,
+      "sha256": "77dcbb5ae9fbad59cee1185b8a0ffe849c9cf1a100cf3085a6ab63a6fe928ece"
+    },
+    {
+      "path": "docs/nhom/chatbot-inspect.sql",
+      "bytes": 1201,
+      "sha256": "a8e0021abe09b9b63f0739d72bf30fb5ded2d864b235c762a8d0251439dd3a56"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "bytes": 79,
+      "sha256": "456ec047eb0d42b4ee162a0527937aa7df128623bc2c1e0e1550e59db918ba60"
+    },
+    {
+      "path": "frontend/.oxlintrc.json",
+      "bytes": 231,
+      "sha256": "1be899e45c49b2a2edc715bc3bfb31d8ed8e866ed7ebab2065ff6e55e88c2396"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 1203,
+      "sha256": "649f278fd8dceb961fcbf62b8caff2f46b307d162ac53e27c6430cbe31ef4e0c"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "bytes": 1050,
+      "sha256": "2251dca649b1d402a2f4d5d31bbdd04b7368dc550ec85f8782e9c6a8268dc84a"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 123512,
+      "sha256": "b698b7a205e177316963e96b562435f6c0ae415944b37e1fef288cf88a60d62c"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1273,
+      "sha256": "6318329418dd588388110afd6ac767a3e98c72a2cb102542ba5400bcaaa8024c"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "bytes": 843,
+      "sha256": "b2651e1917ed4765c3dac8246f39c24e654c882eb6d74bcb583bd278188e58dc"
+    },
+    {
+      "path": "frontend/playwright.integration.config.ts",
+      "bytes": 656,
+      "sha256": "85f362c951c54b75ae2ea41b76af525c05c29f94c579bda368cb51ba197be7a6"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 633,
+      "sha256": "01fc96e1ef293a14288983e0650020f36ea6c8710b7cc99b86a56a16e23844b3"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "bytes": 277,
+      "sha256": "a39d9ea56f2d4d3dd6dc37b7f98ac58859ed8d6cc6f55e1f9913754367c07d7a"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "bytes": 790,
+      "sha256": "416a4bf899116b25b88453dbadb7281a82283d4bf27c3fc08445f26290616e63"
+    },
+    {
+      "path": "frontend/e2e/auth-admin.spec.ts",
+      "bytes": 12376,
+      "sha256": "ca1243c44e11d4b6072742efaf238908afc6eb9638e7be81e525f042b7d24ba6"
+    },
+    {
+      "path": "frontend/e2e/gateway-integration.spec.ts",
+      "bytes": 3764,
+      "sha256": "9abb5fce89e72f4373db93a4b6377da9096102c2b6bb179c7964bfaf473885ae"
+    },
+    {
+      "path": "frontend/e2e/modules.spec.ts",
+      "bytes": 2707,
+      "sha256": "01e98f02748844b6ff2e141617f4c5cab1fbaedb5c81d93319aa918e5f79622f"
+    },
+    {
+      "path": "frontend/e2e/smoke.spec.ts",
+      "bytes": 7218,
+      "sha256": "8889e0313c0345ffbdc3a8b61095fb6a248772f0176ace8b4be3a2a81ebf4209"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "bytes": 9522,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "path": "frontend/public/icons.svg",
+      "bytes": 5055,
+      "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d"
+    },
+    {
+      "path": "frontend/public/logo.png",
+      "bytes": 592675,
+      "sha256": "376ec81de9d64939f162e9fc34e73434a068ad92384d0576ef29914f84199313"
+    },
+    {
+      "path": "frontend/public/images/day-phong-hoc.jpg",
+      "bytes": 286024,
+      "sha256": "c968730e864ea749382bda1cd2d6b53896afbf87e0612db0056ae4a079ed3514"
+    },
+    {
+      "path": "frontend/public/images/goc-san-truong.jpg",
+      "bytes": 256638,
+      "sha256": "34d91ae046ed806c9d25493df990136c3a241f5ad4447b1542dd828b7cbafe6a"
+    },
+    {
+      "path": "frontend/public/images/hoat-dong-ngoai-khoa.png",
+      "bytes": 471786,
+      "sha256": "15c6bbaeca857713d70918ab35b125adc0c1c695bbf86b0c4aa630605ca7c4b6"
+    },
+    {
+      "path": "frontend/public/images/hoi-thao-hoc-duong.png",
+      "bytes": 466064,
+      "sha256": "9a5e19cb18520e852941b1c7328913949ab8fc18fdee6df42bcbada52a856ca3"
+    },
+    {
+      "path": "frontend/public/images/phong-hoc-chuc-nang.png",
+      "bytes": 89491,
+      "sha256": "a6816698d02ad2cccb0ea859e781dfedb71160baa50a5d4547c73790c3d8cac1"
+    },
+    {
+      "path": "frontend/public/images/san-truong-khau-hieu.png",
+      "bytes": 575489,
+      "sha256": "23e37786a2e7cd3c2926839e90bfaa2205d909010a4799bb55468a24b120cc04"
+    },
+    {
+      "path": "frontend/public/images/truong-toan-canh.jpg",
+      "bytes": 303159,
+      "sha256": "968ca34188a9cff4cd9ab740079574439b3e8b5aedd3533d2add1e8d35d63065"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 8371,
+      "sha256": "496b936a22c43c089e7b38ecefaf316c8f3b1696452cf1db28f84c2e19309513"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "bytes": 1642,
+      "sha256": "891e663ebe0c9c6743b1b79312d66d26e7226e49d7fcbe933ae51432d428f1b4"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "bytes": 280,
+      "sha256": "9be8453bff70ab844d4a0330c1c9febc8b4f3af6377c1f3b2e12520dec450d35"
+    },
+    {
+      "path": "frontend/src/api/academic.ts",
+      "bytes": 3165,
+      "sha256": "795c20ded8eb9ab427dfcd65eb662177e670c1d4bd31daf909add54625a78b9b"
+    },
+    {
+      "path": "frontend/src/api/admin.ts",
+      "bytes": 2532,
+      "sha256": "8589d4f32c4482a95d94184b396c3c8e0979eff429148ed9fc2a51a9a6dc9899"
+    },
+    {
+      "path": "frontend/src/api/administration.ts",
+      "bytes": 1227,
+      "sha256": "5bc35a83caac7a847990ac3c1e4fcfd53544e7fd16ff6bdaab997b1affa901b1"
+    },
+    {
+      "path": "frontend/src/api/attendance.ts",
+      "bytes": 2069,
+      "sha256": "08cda436bbf54e5fdfebf65f27309a6dd1d9132f4e2a845876078bc74cb2e5eb"
+    },
+    {
+      "path": "frontend/src/api/auth.ts",
+      "bytes": 2444,
+      "sha256": "64cb537c8f82583d149f1340caead5fe03efe816487317f24d8a9b380109bdda"
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "bytes": 9999,
+      "sha256": "28e2ae30a4e5329a28d17e9230b7cf66e37f5bd1f0dcda0b4b08be43e942ef8c"
+    },
+    {
+      "path": "frontend/src/api/content.ts",
+      "bytes": 2708,
+      "sha256": "fcc7f121da45d8b24f7aebc7e3f6e2a81590302d15f927c13c69bb59ec413fad"
+    },
+    {
+      "path": "frontend/src/api/grading.ts",
+      "bytes": 1863,
+      "sha256": "a7bc328b23dec5f3eeeb0c55f551611fe3c76f858f27e2066e4cde2eeb461af0"
+    },
+    {
+      "path": "frontend/src/api/health.ts",
+      "bytes": 542,
+      "sha256": "35fdd3138a1302ed181ce8d4a23e5f0a735426504a66d95a1a4af6dd60abbe52"
+    },
+    {
+      "path": "frontend/src/api/leadership.ts",
+      "bytes": 616,
+      "sha256": "fdbdd61fc8897548cec49c47c06e1d1e37b0bbeedf0a977e7fe595d0be34cdde"
+    },
+    {
+      "path": "frontend/src/api/learning.ts",
+      "bytes": 4523,
+      "sha256": "14961fdcc22345ce63faba1db3f5b0576f0e38969c71a6b4daa56a33f23d0a02"
+    },
+    {
+      "path": "frontend/src/api/library.ts",
+      "bytes": 2349,
+      "sha256": "5c2f61f63b18e96cbadac03b17475bdb06f1e2d8ef8429a38ed4f64347ebbf4a"
+    },
+    {
+      "path": "frontend/src/api/org.ts",
+      "bytes": 1499,
+      "sha256": "a26eac5f6298acba01cf90a71b88c6e30e4c6b0b2bd0ad61d90df273a8422a13"
+    },
+    {
+      "path": "frontend/src/api/public.ts",
+      "bytes": 2104,
+      "sha256": "24111d4b0099bc44137e1f45915a594bdcc6d48bf0eb9eb8d0ed893e8db7496d"
+    },
+    {
+      "path": "frontend/src/api/reporting.ts",
+      "bytes": 5186,
+      "sha256": "6352fc5d8ece35eb6f3f14d3c0f3bf301151cb9196627338535dba4ae86ed019"
+    },
+    {
+      "path": "frontend/src/api/youth.ts",
+      "bytes": 6020,
+      "sha256": "b7b1710217eb80023a459411ccbc322a7e17cb4fd071ac77ce9ca81b39e71523"
+    },
+    {
+      "path": "frontend/src/components/admin/AdminResetPasswordModal.tsx",
+      "bytes": 3554,
+      "sha256": "1a0a9d2b8f60b57a0ebc1919b0117b1211e9d6d05ea2e9bf638d19e720e4216c"
+    },
+    {
+      "path": "frontend/src/components/admin/DepartmentMembersModal.tsx",
+      "bytes": 10111,
+      "sha256": "2f8afd4c747e046418a04521d4eb3680ed821bb67e55fd8bcb012cde1d474fd7"
+    },
+    {
+      "path": "frontend/src/components/admin/DepartmentModal.tsx",
+      "bytes": 8018,
+      "sha256": "88a57cecc22aed1d95b7eb37e966ee4a8a91da18dc78239d7a80622bf30ac144"
+    },
+    {
+      "path": "frontend/src/components/admin/DepartmentTable.tsx",
+      "bytes": 3586,
+      "sha256": "04000f2abd6f2002da766a57f2e18f30fcb75454be7ac31cc0d2230b315071dc"
+    },
+    {
+      "path": "frontend/src/components/admin/UserModal.tsx",
+      "bytes": 10044,
+      "sha256": "28f540861eb1ba62af4dcdcc96488c3d28d04e40a6c59aead4c366f57dd04421"
+    },
+    {
+      "path": "frontend/src/components/admin/UserRoleScopeModal.tsx",
+      "bytes": 9237,
+      "sha256": "6e3d3230da714b65ec6aa4ef9d31191af5ce1efc00bf80acacb700cdd8f4fc81"
+    },
+    {
+      "path": "frontend/src/components/admin/UserTable.tsx",
+      "bytes": 6586,
+      "sha256": "6c2f7591905f7692cbd2d5aed933bd96f467718cbf7ba8fc92022908efac4297"
+    },
+    {
+      "path": "frontend/src/components/auth/ChangePasswordForm.tsx",
+      "bytes": 7057,
+      "sha256": "5d3c8f1f60e6023665ba3339dabbc999be95bff6478b9daac2a25a0c5513aaec"
+    },
+    {
+      "path": "frontend/src/components/auth/ForgotPasswordForm.tsx",
+      "bytes": 6472,
+      "sha256": "40df7894456f9394820033d50deac09e665b91e1f26d8090613290ee96cb2c1f"
+    },
+    {
+      "path": "frontend/src/components/auth/LoginForm.tsx",
+      "bytes": 5854,
+      "sha256": "4c458c59a9a7a8f27a5a8c0c8f7a20150d9e56e0eeccb478f3999e13b1819245"
+    },
+    {
+      "path": "frontend/src/components/auth/PrivateRoute.tsx",
+      "bytes": 3571,
+      "sha256": "d79050aa82ff76635dc2606220edbdaffb6f4b93cb6bbab8a47e5cd4526e2a6d"
+    },
+    {
+      "path": "frontend/src/components/auth/RegisterGuardianForm.tsx",
+      "bytes": 10656,
+      "sha256": "820b9c5ca0ad43869eb9a90a2037825196fd36cc2f4427efdb493e73781a6cf4"
+    },
+    {
+      "path": "frontend/src/components/auth/ResetPasswordForm.tsx",
+      "bytes": 8120,
+      "sha256": "52b62d85228e5e63d7493299c5f047d52c7c71017a58ee8ce39a480c489e3b55"
+    },
+    {
+      "path": "frontend/src/components/common/AsyncStateView.tsx",
+      "bytes": 1851,
+      "sha256": "76d49f108d8332be36e9e18c08ff458497cf5718fc5fa4cca0e7c381acb6f41f"
+    },
+    {
+      "path": "frontend/src/components/common/HealthBadge.tsx",
+      "bytes": 1052,
+      "sha256": "b30ff7df12eb4c3d7d6da1cf1f6313d583e4d0bff10652c5ddc0ea6e410dccab"
+    },
+    {
+      "path": "frontend/src/components/common/Metrics.tsx",
+      "bytes": 382,
+      "sha256": "239f42b72d5f3527c0c7f7ee1b2ff8557aed49be6c77d528a6f4fd27e90a4df7"
+    },
+    {
+      "path": "frontend/src/components/common/RichText.tsx",
+      "bytes": 1123,
+      "sha256": "aa5f3c023795d8da8267944a6aa42ce864b0948e19536bd95c879a819ae72ebd"
+    },
+    {
+      "path": "frontend/src/components/common/SchoolLogo.tsx",
+      "bytes": 1637,
+      "sha256": "a4680d7281ca4ff9ed4b9cd4494cd52a1170e36542ac4a5c85385ba7a0a0a44c"
+    },
+    {
+      "path": "frontend/src/components/layout/AppFooter.tsx",
+      "bytes": 6653,
+      "sha256": "6d640e42e308484ee14ff2bb0b088cb0387c83d537899d4345789da8f2dd024a"
+    },
+    {
+      "path": "frontend/src/components/layout/AppShell.tsx",
+      "bytes": 2547,
+      "sha256": "7041eaa5cfb79fb86ae5fffff9d679b8f994802e187288543ead422cbc877e11"
+    },
+    {
+      "path": "frontend/src/components/layout/DashboardLayout.tsx",
+      "bytes": 11096,
+      "sha256": "0b28ccb070ccc5815057fd75bfcf5c177d52a7664231a45bd38cefb658a04e67"
+    },
+    {
+      "path": "frontend/src/components/layout/MainHeader.tsx",
+      "bytes": 2623,
+      "sha256": "8bf3191d3c04af80b53bd3ef9404e79f71fce8f732644e7b59202c4b5f5cbb3f"
+    },
+    {
+      "path": "frontend/src/components/layout/MainNav.tsx",
+      "bytes": 2381,
+      "sha256": "bffa7006731a834b4c629cb04a2fc606c9748a5f1d3ebd20d8318eaeac5bf055"
+    },
+    {
+      "path": "frontend/src/components/layout/TopBar.tsx",
+      "bytes": 1995,
+      "sha256": "bf6d4f1a0f5bed80713f98094ca61bd52912b53e8b1d0730d9dd80f477286e33"
+    },
+    {
+      "path": "frontend/src/components/public/DepartmentSuggestion.tsx",
+      "bytes": 1293,
+      "sha256": "fe1cdaa6f37a8e5aeae2c99b64defc785ecd238489699e7b20ae0ae4d3d192f7"
+    },
+    {
+      "path": "frontend/src/components/public/FeaturedSection.tsx",
+      "bytes": 3449,
+      "sha256": "102cc25ba6628290f62723653ce54e6c88e3862e1ee6924162b72482027418f9"
+    },
+    {
+      "path": "frontend/src/components/public/HeroSection.tsx",
+      "bytes": 3396,
+      "sha256": "98ac60b20e050ec73885314b6f12456b1be6a54d040e99081ff4429cad94ed02"
+    },
+    {
+      "path": "frontend/src/components/public/NewsSection.tsx",
+      "bytes": 5765,
+      "sha256": "57d1009474b55e9459fab8f3138c957616883e6fa5b1a8ef364ecf8e9e6b7718"
+    },
+    {
+      "path": "frontend/src/components/public/PublicGallery.tsx",
+      "bytes": 967,
+      "sha256": "b25846d24caccb4ec605f9e9a578366a6aebdf57b01e25975e67a856f09499a3"
+    },
+    {
+      "path": "frontend/src/components/public/PublicProceduresForm.tsx",
+      "bytes": 21954,
+      "sha256": "6e59ee8d6ccf2558385d447a6aad2f68bd8fd92ef8734c068f5023f61e781241"
+    },
+    {
+      "path": "frontend/src/components/public/PublicTools.tsx",
+      "bytes": 1623,
+      "sha256": "861e4f8582fc887ac90fd3104dba7f9b1d75aecf141b7dc5695ff66ad22413ba"
+    },
+    {
+      "path": "frontend/src/components/public/SiteStatistics.tsx",
+      "bytes": 1123,
+      "sha256": "90a2951073bfb21ade6e0749480dbf18cb5c3a76ff3ee78f2329399ac8e00a4f"
+    },
+    {
+      "path": "frontend/src/context/AuthContext.tsx",
+      "bytes": 3711,
+      "sha256": "0c0629e9bdb6f36671101ea101a1e83ad52e537c46903dce24cabecb53d6809e"
+    },
+    {
+      "path": "frontend/src/context/authContextInstance.ts",
+      "bytes": 796,
+      "sha256": "2a2c3ac14a7be672b64f417fb0ce247c05929ba415ab2273da18eea233118f7d"
+    },
+    {
+      "path": "frontend/src/context/useAuth.ts",
+      "bytes": 348,
+      "sha256": "da8fa3936240e45a06089763ad75cdde768a4a4b200a07d6c4483d8a166c8c06"
+    },
+    {
+      "path": "frontend/src/data/demoData.ts",
+      "bytes": 3734,
+      "sha256": "5b3203ad781d86961e03fa3dda66df42790354daa163ca1871a53ab737f5bddf"
+    },
+    {
+      "path": "frontend/src/data/sgkGameData.ts",
+      "bytes": 11699,
+      "sha256": "ebfa56756df81d9deb9fd34c5dc0fa985f9c1a61bbd28fd1a0f9d56b45f6646d"
+    },
+    {
+      "path": "frontend/src/pages/AboutPage.tsx",
+      "bytes": 6360,
+      "sha256": "d2e0e7eb6537806134ec7cd3dafa33d02737e1e27b58260713100a1ff59a81b2"
+    },
+    {
+      "path": "frontend/src/pages/AdmissionsPage.tsx",
+      "bytes": 4819,
+      "sha256": "9166ae3d4e82195429b28c5dd831bef066eaf4c810c238e7fa0c73e88c1ae91c"
+    },
+    {
+      "path": "frontend/src/pages/ContactPage.tsx",
+      "bytes": 4583,
+      "sha256": "2b1af365a6c2c780fd58a4fcc5d78acdee8bca5aaf9e4c43aa6c77e10c308d75"
+    },
+    {
+      "path": "frontend/src/pages/HomePage.tsx",
+      "bytes": 1777,
+      "sha256": "1168e7b35276b15e7376a5877372a1e4f699b9317273d99b0864fde05dd9ed01"
+    },
+    {
+      "path": "frontend/src/pages/LibraryPage.tsx",
+      "bytes": 10876,
+      "sha256": "3a9ac257ba14208fef0b28eda12d2b1bdb9a064903431c5b0c1d538ae778f516"
+    },
+    {
+      "path": "frontend/src/pages/NewsPage.tsx",
+      "bytes": 568,
+      "sha256": "a953d51466cd79971f95320c4d4f178930d184d6a1f47b02c05aa7c7090d17e6"
+    },
+    {
+      "path": "frontend/src/pages/NotFoundPage.tsx",
+      "bytes": 817,
+      "sha256": "faea6359f67a4b02a31d981d40cf5e840392d28290f01ffc7bc2005f6fa2c423"
+    },
+    {
+      "path": "frontend/src/pages/ProceduresPage.tsx",
+      "bytes": 622,
+      "sha256": "1e1138336c94987c572aaac81ae8087c00ae450f3efa69a87f6772b4dbab1fca"
+    },
+    {
+      "path": "frontend/src/pages/admin/AdminDepartmentsPage.tsx",
+      "bytes": 4405,
+      "sha256": "632d17e1feeb003b6bc871f16ab49e46bd4f6e4c4ba29de73bc15e81f8711b60"
+    },
+    {
+      "path": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "bytes": 8579,
+      "sha256": "62f78d0ec170e9acbb09a1450633811d712888da5595b03c069e5502b4925b16"
+    },
+    {
+      "path": "frontend/src/pages/auth/ForcedChangePasswordPage.tsx",
+      "bytes": 2982,
+      "sha256": "c78e6740c8686d25a4adc7666937b9dd1d9e1e45ec2c364550056d66fb284c4e"
+    },
+    {
+      "path": "frontend/src/pages/auth/ForgotPasswordPage.tsx",
+      "bytes": 1817,
+      "sha256": "752b87d1fca84ac338f386ed96c17531f6aee6bed216c7c83e5f8b74577a4530"
+    },
+    {
+      "path": "frontend/src/pages/auth/LoginPage.tsx",
+      "bytes": 2430,
+      "sha256": "157c6a7fad97bbe7086d9ffcbf8b65db6f82df8bd01395e5a419308a6941a539"
+    },
+    {
+      "path": "frontend/src/pages/auth/RegisterPage.tsx",
+      "bytes": 2345,
+      "sha256": "2c5e77fa08ba7f0dbcbcfe9318ce7ba7cfb979a58cac3c8e4e6932fedd19e212"
+    },
+    {
+      "path": "frontend/src/pages/auth/ResetPasswordPage.tsx",
+      "bytes": 1813,
+      "sha256": "a5b9f53c4a18b237a03823ebe398aef838d7ff08e37760696a64428523fb3c45"
+    },
+    {
+      "path": "frontend/src/pages/auth/VerifyEmailPage.tsx",
+      "bytes": 8033,
+      "sha256": "af7cbeecb67e5191c9fb18b8504d0a2c359188c15d2cf44b6ccf12bee3651e79"
+    },
+    {
+      "path": "frontend/src/pages/portal/AcademicPage.tsx",
+      "bytes": 24367,
+      "sha256": "a31b8d8212752d82307aa31c7c0fb7357166be850e8f2ac26179dec2c11d486d"
+    },
+    {
+      "path": "frontend/src/pages/portal/AiPage.tsx",
+      "bytes": 10639,
+      "sha256": "b7ce00a7c1a8cfccbec90e1b9324047e87b5b1b291c7660168da9b238c3b0ed5"
+    },
+    {
+      "path": "frontend/src/pages/portal/AttendancePage.tsx",
+      "bytes": 19388,
+      "sha256": "0cf04cc332c854f7dd207e4625b8c3417b356aff5fbad33cd0187c1d7bb0774a"
+    },
+    {
+      "path": "frontend/src/pages/portal/ContentPage.tsx",
+      "bytes": 16163,
+      "sha256": "7543d0f2b2493887f62da9157a27b1f5f265acffc2c80c80f082c6d963097a89"
+    },
+    {
+      "path": "frontend/src/pages/portal/FutureModulePage.tsx",
+      "bytes": 4752,
+      "sha256": "c13a61b571d01d7f729e0d3579c17a3c3f9af3ba1e9eea535e8ce0374aab5ed8"
+    },
+    {
+      "path": "frontend/src/pages/portal/GradesPage.tsx",
+      "bytes": 25267,
+      "sha256": "676066c1b2c224d48ac21d9f48f14db293dbdf574478a9547a00c0199a1899ae"
+    },
+    {
+      "path": "frontend/src/pages/portal/LearningPage.tsx",
+      "bytes": 29463,
+      "sha256": "653f7c209f5889c115250c1c468575665a5ebfd36c7a1c5d77508760f7cfa8a1"
+    },
+    {
+      "path": "frontend/src/pages/portal/NotificationsPage.tsx",
+      "bytes": 3633,
+      "sha256": "24977da5397bc176a391fc3b81b47fe886db674fa24c96d4c2329883de016108"
+    },
+    {
+      "path": "frontend/src/pages/portal/PersonalRecords.tsx",
+      "bytes": 7431,
+      "sha256": "81f6111e974c42a751d65e38dd7e12c19b4fbbde72a1ab28505e70cfef3065c7"
+    },
+    {
+      "path": "frontend/src/pages/portal/PortalDashboardPage.tsx",
+      "bytes": 9570,
+      "sha256": "832c93bed35ad2a75e864eb55f960c0fcfeb8abaa916fe5207d6a1c1ddfe929e"
+    },
+    {
+      "path": "frontend/src/pages/portal/PrincipalOverview.tsx",
+      "bytes": 5721,
+      "sha256": "e970dc3f26322557f3c6ed352ddbc6e15f7ee5ca3eb07a8cf89f2dbba2776ea3"
+    },
+    {
+      "path": "frontend/src/pages/portal/ProfilePage.tsx",
+      "bytes": 6140,
+      "sha256": "f4fcc7b8ef7b73c46f25fb5e2b1f2db5f0b2ab858b442d20f44b5dea933d8d90"
+    },
+    {
+      "path": "frontend/src/pages/portal/PublicProfileForm.tsx",
+      "bytes": 2914,
+      "sha256": "1263a7b8a98f083626c87cf4fc948dc36b296f1a95a7dea5d09f599a1903b699"
+    },
+    {
+      "path": "frontend/src/pages/portal/ReportsPage.tsx",
+      "bytes": 11444,
+      "sha256": "e46cbb2460b02cf2735918f2fd4e957117c902339527768d517240d3b0a352b7"
+    },
+    {
+      "path": "frontend/src/pages/portal/RequestsPage.tsx",
+      "bytes": 5735,
+      "sha256": "249b20c7f5d29401439bed3650747cda15cd83282f4b0726e9211ba6aee42abd"
+    },
+    {
+      "path": "frontend/src/pages/portal/ResearchPage.tsx",
+      "bytes": 9388,
+      "sha256": "cefa73bcccc8ee77b9b1463372b23f966cf55666d191a3a9c348b6ccc7d22e6e"
+    },
+    {
+      "path": "frontend/src/pages/portal/ScheduleWeek.css",
+      "bytes": 1505,
+      "sha256": "d5fe251f4be1a2381d66a9b4e111aa6483d193bfdc1d5c626d139b7c0af3fa55"
+    },
+    {
+      "path": "frontend/src/pages/portal/ScheduleWeek.tsx",
+      "bytes": 5820,
+      "sha256": "b29896f16fbeec972960d07082c190f685ebe96bef306a3f6d7499f21fe43d2b"
+    },
+    {
+      "path": "frontend/src/pages/portal/TeacherWorkloads.tsx",
+      "bytes": 5879,
+      "sha256": "9b9b1819ed6272a1560b80aa9b6d253594f3f7109bb56915b61af9d3dba01b40"
+    },
+    {
+      "path": "frontend/src/pages/portal/YouthPage.tsx",
+      "bytes": 32532,
+      "sha256": "8e984c01116955b96fcc7c81335a11636faf3c58f52ef2b072d5e5c511ac6c70"
+    },
+    {
+      "path": "frontend/src/pages/portal/scheduleWeekData.test.ts",
+      "bytes": 2917,
+      "sha256": "36f450b77a1fe3d34fa8b9dc24e827aecf549d095528e576679223eb84d5dee9"
+    },
+    {
+      "path": "frontend/src/pages/portal/scheduleWeekData.ts",
+      "bytes": 1963,
+      "sha256": "035b27e150e0f8eb16f6477ed5f033fa6ee08ca6881529c9011b880655a33754"
+    },
+    {
+      "path": "frontend/src/test/admin.test.ts",
+      "bytes": 7176,
+      "sha256": "f520e3c85aea187ca0ac388b52d04a3ac4e8065fe0b7d424f92e9f37f9b5da75"
+    },
+    {
+      "path": "frontend/src/test/auth.test.ts",
+      "bytes": 6834,
+      "sha256": "503b20f1e2a515b0dfb9885292983b7d177cd218f432e1a84180f0f33f4230a0"
+    },
+    {
+      "path": "frontend/src/test/authSession.test.tsx",
+      "bytes": 3448,
+      "sha256": "9590556d1782371998b0b356e24308cb0bbc113befda6ef315cc605707945dc3"
+    },
+    {
+      "path": "frontend/src/test/client.test.ts",
+      "bytes": 10287,
+      "sha256": "402bd6a0d52b0582229c94dfe0687c5ed6f464d0317b02de3b9b5c5a33c5ae3e"
+    },
+    {
+      "path": "frontend/src/test/health.test.ts",
+      "bytes": 1019,
+      "sha256": "8dc6d5ff11f2738ed6923e89c7056dd652a5f3047e59c4ebc0d673821536c651"
+    },
+    {
+      "path": "frontend/src/test/newsSection.test.tsx",
+      "bytes": 3271,
+      "sha256": "c7567f915d48676043930e6d534982bd96736563c21a02dea419b9748a7191af"
+    },
+    {
+      "path": "frontend/src/test/org.test.ts",
+      "bytes": 5110,
+      "sha256": "d686ef79a935b805874c589ec485ac74f0d0d2c4a146caba19f644096247dbe5"
+    },
+    {
+      "path": "frontend/src/test/proceduresForm.test.tsx",
+      "bytes": 3786,
+      "sha256": "657797f6238a9138377eb51d8c9b26fe9fee6d66a004d7d851b11ecbc64f03d7"
+    },
+    {
+      "path": "frontend/src/test/reporting.test.ts",
+      "bytes": 746,
+      "sha256": "06310a97447008b405dd672cd2caf7411990092f91506f6e8b1590979bbf3aeb"
+    },
+    {
+      "path": "frontend/src/test/richText.test.tsx",
+      "bytes": 821,
+      "sha256": "ec230daae2131460f461e3ac06cde0f84f19bb522a9ad6b2c4f338b7a4642913"
+    },
+    {
+      "path": "frontend/src/test/setup.ts",
+      "bytes": 418,
+      "sha256": "697aa2c75d3b7f83496d4bcc3ea611a05627e7f2df046671912d7ada73df65cd"
+    },
+    {
+      "path": "frontend/src/theme/antdTheme.ts",
+      "bytes": 829,
+      "sha256": "06f818fe037d4416325ba17d09351064bbf3927aad02c1afac1082f1e732cccd"
+    },
+    {
+      "path": "frontend/src/types/academic.ts",
+      "bytes": 1924,
+      "sha256": "e944b14d574740cd996c002340fa8219494b9eee6f817a89d2ab8339c024de33"
+    },
+    {
+      "path": "frontend/src/types/admin.ts",
+      "bytes": 805,
+      "sha256": "45dce0193b7539d1f49c6546b5b7edf8a6b95551e8c26bbcc575b228e037e2a7"
+    },
+    {
+      "path": "frontend/src/types/api.ts",
+      "bytes": 1874,
+      "sha256": "1cf20f271643a598a1360a4833df5ffe0853571bb10ea63b3ca2980836b9a03f"
+    },
+    {
+      "path": "frontend/src/types/attendance.ts",
+      "bytes": 1658,
+      "sha256": "88a8087ead7477243f562961e37f994b69e6ca1ba8c26052e29cbdbe8746a261"
+    },
+    {
+      "path": "frontend/src/types/auth.ts",
+      "bytes": 1442,
+      "sha256": "16ff87ff3d9b7b9d2412e7735c20b7254edb5d541cee503a24bb554789777e8e"
+    },
+    {
+      "path": "frontend/src/types/content.ts",
+      "bytes": 1181,
+      "sha256": "8e8ffe0f0f8aa6260faba55a482d8bba5a3b157471b5fd076152008c923fc7cf"
+    },
+    {
+      "path": "frontend/src/types/grading.ts",
+      "bytes": 1691,
+      "sha256": "504d1f36a6afcfcf5c5431fc21cafa6f531d2b8e268adbbea3a1472b3d8cdb9b"
+    },
+    {
+      "path": "frontend/src/types/org.ts",
+      "bytes": 897,
+      "sha256": "2c9621c067bf6e7245aa7d751ce8a41ac3d3862596c22f7216889db91106c9a3"
+    },
+    {
+      "path": "infra/archive/docker/README.md",
+      "bytes": 483,
+      "sha256": "e742956b30e380d358f1c953e0c9b3eabbdfd27a5d28d4c4203bbc14a37c97a3"
+    },
+    {
+      "path": "infra/archive/docker/ai-service.Dockerfile.disabled",
+      "bytes": 621,
+      "sha256": "3031bb57c0d488eb51fab348ab6880752bfedcd8b0fd1601b367fee3ea48765e"
+    },
+    {
+      "path": "infra/archive/docker/ai-service.dockerignore.disabled",
+      "bytes": 102,
+      "sha256": "66e0868a96f3ef4982eb30a043264e394e9cda76677f7c89c61cd7a12d6c3a80"
+    },
+    {
+      "path": "infra/archive/docker/backend.Dockerfile.disabled",
+      "bytes": 630,
+      "sha256": "9998401f27388f98db3ae7dc7eb05f48ee25fcc1c00d7fb735fad09063292ea9"
+    },
+    {
+      "path": "infra/archive/docker/backend.dockerignore.disabled",
+      "bytes": 96,
+      "sha256": "fd7d9aed07f1f7fbd5856e2e7f99da262202a435eab21c28b32a18618c0ed191"
+    },
+    {
+      "path": "infra/archive/docker/compose.yaml.disabled",
+      "bytes": 3891,
+      "sha256": "f7c1b95133db882e17f854c58ddfaab1671243263e20bc63021424d182516f17"
+    },
+    {
+      "path": "infra/archive/docker/frontend.Dockerfile.disabled",
+      "bytes": 489,
+      "sha256": "27d0a046aff9dd40ee0f5588cfc07e4d7a3aced099ed03e53408a3e075a0de91"
+    },
+    {
+      "path": "infra/archive/docker/frontend.dockerignore.disabled",
+      "bytes": 186,
+      "sha256": "45d5c8238499962af87a6dca5fc439439b6aeefc8bf9c055a28f3776b0dcb7c9"
+    },
+    {
+      "path": "infra/nginx/default.conf",
+      "bytes": 1261,
+      "sha256": "4450832587647588f2a2e470d810c351bd6b9cf4d097f94871ae351755b56f61"
+    },
+    {
+      "path": "infra/scripts/accept-csv500-quiz40.py",
+      "bytes": 11997,
+      "sha256": "5f69398dcc18c5ccbfeb9dac68ca0a0e5dc9b3a43fb6db4addba159013a846c5"
+    },
+    {
+      "path": "infra/scripts/backup-common.ps1",
+      "bytes": 8651,
+      "sha256": "e37d6237b75a105adc77001ebe072b14d92fcb995125fdcdbc08fb61febef794"
+    },
+    {
+      "path": "infra/scripts/backup.ps1",
+      "bytes": 2915,
+      "sha256": "c20a67f51c1f24b1e0fcfedff8fd54e5d7d0961453e5d90b11bd8bcbc1a05d34"
+    },
+    {
+      "path": "infra/scripts/build-requirement-index.py",
+      "bytes": 17495,
+      "sha256": "ee85c9c2e2d1082161e0b803d38fafc9a3b0af75dca2bfd51975699051c18067"
+    },
+    {
+      "path": "infra/scripts/ci-native-postgres.sh",
+      "bytes": 1013,
+      "sha256": "9897b04f225e8d062a7b31e079bee7592a65b27dba78142f56727d4fc3525009"
+    },
+    {
+      "path": "infra/scripts/import-research-review.py",
+      "bytes": 2315,
+      "sha256": "ce9e3475706dd41d19734b003537edc34b8e59568685a7fc777e9bbd0a687b4c"
+    },
+    {
+      "path": "infra/scripts/load_test.py",
+      "bytes": 4556,
+      "sha256": "940788f0a2148e514436e3878b3b3a40ef4b812337047093a3cc61c21cd28b01"
+    },
+    {
+      "path": "infra/scripts/native-demo.ps1",
+      "bytes": 8949,
+      "sha256": "f399d5e2cb54a81e9ebad13d78b6d00d7222570c88f2e0b470ba22b805dddc15"
+    },
+    {
+      "path": "infra/scripts/native-env.ps1",
+      "bytes": 2635,
+      "sha256": "9633bfa8d5cd4aa514c5c70534bc007e920928cbba6aa6e13b6c28a27c1d6041"
+    },
+    {
+      "path": "infra/scripts/package-web-source.py",
+      "bytes": 11073,
+      "sha256": "a1cbcf396bd9acf80b5a5a0e9c8af927cd7ce7764fb475402f617186163ae037"
+    },
+    {
+      "path": "infra/scripts/pg-native-init-dbs.sql",
+      "bytes": 757,
+      "sha256": "8b23606027c73eeeb5e0d63bd5c4388427bae0039f8dc3b5e66a87609d4a7bfa"
+    },
+    {
+      "path": "infra/scripts/pg-native-preflight.ps1",
+      "bytes": 7480,
+      "sha256": "f25c34d002626ab44272329e4662f1fc56df3891504950ebf32f7e881307c82a"
+    },
+    {
+      "path": "infra/scripts/pg-native-setup-dbs.ps1",
+      "bytes": 2122,
+      "sha256": "3e58ce59f4c6a4dbe89bca9828daf242305fbc6a6dea30ce7f612c9f86dacf04"
+    },
+    {
+      "path": "infra/scripts/pg-native-start.ps1",
+      "bytes": 1128,
+      "sha256": "73705f176fd39a6400ab223cbfb916f1b957e6e6fab685bac82494ca2e602a1c"
+    },
+    {
+      "path": "infra/scripts/pg-native-stop.ps1",
+      "bytes": 785,
+      "sha256": "b8beb732c5c100f86cf54fe36088db83a00616023537b8126df77f5d0808c57f"
+    },
+    {
+      "path": "infra/scripts/prepare-research-candidates.py",
+      "bytes": 19398,
+      "sha256": "16ac59a204552315ed9f08c7f54755f64d2098b58c868a135bbda4d6e22a4ba5"
+    },
+    {
+      "path": "infra/scripts/restore-drill.ps1",
+      "bytes": 5645,
+      "sha256": "45f013cb7a1ffbb218cc708978c8724d189bd40c451eb5cabb2636a479b610e7"
+    },
+    {
+      "path": "infra/scripts/seed-chatbot-demo.py",
+      "bytes": 5115,
+      "sha256": "ef7ee699efab7d9e1cab86345640b7664c7333bad07ebcb23facf58412794b7d"
+    },
+    {
+      "path": "infra/scripts/test-native-demo.py",
+      "bytes": 3591,
+      "sha256": "b5b52b8213d2db8bf2a520ff5259380b502ce0f818d728c827f54bb78fcb0892"
+    },
+    {
+      "path": "infra/scripts/test-native-env.ps1",
+      "bytes": 1568,
+      "sha256": "979bcc6535081d5aa10fc02e0fe565b2f738f4f40bd5cff626d9ce4183af602f"
+    },
+    {
+      "path": "infra/scripts/test_load_test.py",
+      "bytes": 368,
+      "sha256": "1b2241225c7ad39b8371772640e9a10cbfe4722df98f1c73a2e941769c1fc31d"
+    }
+  ],
+  "fileCount": 777
+}

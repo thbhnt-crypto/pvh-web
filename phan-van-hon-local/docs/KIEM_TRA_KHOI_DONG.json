@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 20885
+    },
+    {
+      "path": "/lienhe",
+      "status": 200,
+      "bytes": 20885
+    },
+    {
+      "path": "/thu-vien-so/",
+      "status": 200,
+      "bytes": 56522
+    },
+    {
+      "path": "/thu-vien-so/huong-dan",
+      "status": 200,
+      "bytes": 41509
+    },
+    {
+      "path": "/thu-vien-so/api/library/catalog",
+      "status": 200,
+      "bytes": 172980
+    },
+    {
+      "path": "/thu-vien-so/api/textbooks/catalog?grade=10",
+      "status": 200,
+      "bytes": 29943
+    },
+    {
+      "path": "/thu-vien-so/api/resources/catalog",
+      "status": 200,
+      "bytes": 7055
+    },
+    {
+      "path": "/thu-vien-so/assets/cdn.dlib.vn/web/templates/general/plugins/OwlCarousel2-2.3.4/dist/owl.carousel.min.js",
+      "status": 200,
+      "bytes": 44354
+    },
+    {
+      "path": "/thu-vien-so/assets/cdn.dlib.vn/web/templates/general/plugins/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css",
+      "status": 200,
+      "bytes": 3454
+    }
+  ],
+  "scope": "HTTP startup and integrated routes; not a full UI or account/loan regression"
+}

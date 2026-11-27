@@ -1,0 +1,3 @@
+import puppeteer from "file:///D:/DICH/phan-van-hon-local/web-chinh/.local/qa-deps/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
+const browser=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
+try{const page=await browser.newPage();await page.setViewport({width:1200,height:1000});await page.goto("http://127.0.0.1:5180/tra-cuu-truc-tuyen?keyword=H%E1%BB%95",{waitUntil:"networkidle0"});const box=await(await page.$(".content")).boundingBox();await page.screenshot({path:"D:/DICH/phan-van-hon-local/thu-vien-so/public/school/guides/search.jpg",quality:88,clip:{x:box.x,y:box.y,width:box.width,height:Math.min(box.height,570)}});}finally{await browser.close();}

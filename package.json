@@ -1,0 +1,14 @@
+{
+  "description": "Java/Python backend and TypeScript frontend; original prototype preserved for reference",
+  "scripts": {
+    "test": "npm --prefix frontend test",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "install:frontend": "npm --prefix frontend ci",
+    "test:e2e": "npm --prefix frontend run test:e2e"
+  },
+  "version": "1.0.0",
+  "private": true,
+  "name": "thpt-phan-van-hon"
+}

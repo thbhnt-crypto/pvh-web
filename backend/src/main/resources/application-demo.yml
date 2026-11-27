@@ -1,0 +1,7 @@
+app:
+  ai:
+    demo-answers: true
+  demo:
+    seed-enabled: true
+  security:
+    cookie-secure: false

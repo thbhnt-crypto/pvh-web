@@ -1,0 +1,9 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Local replica service", "version": "1.0.0"},
+  "paths": {
+    "/api/status": {"get": {"responses": {"200": {"description": "Local capabilities", "content": {"application/json": {"schema": {"type": "object", "required": ["mode", "catalog_records", "captured_routes", "upstream_writes", "private_backend_connected"], "properties": {"mode": {"type": "string"}, "catalog_records": {"type": "integer", "minimum": 0}, "captured_routes": {"type": "integer", "minimum": 0}, "upstream_writes": {"type": "boolean", "enum": [false]}, "private_backend_connected": {"type": "boolean", "enum": [false]}}}}}}}}},
+    "/api/history": {"get": {"responses": {"200": {"description": "Empty local conversation", "content": {"application/json": {"schema": {"type": "object", "required": ["messages", "data"], "properties": {"messages": {"type": "array", "items": {"type": "object"}}, "data": {"type": "array", "items": {"type": "object"}}}}}}}}}},
+    "/api/chat": {"post": {"requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["question"], "properties": {"question": {"type": "string", "minLength": 1, "maxLength": 1000}}, "additionalProperties": true}}}}, "responses": {"200": {"description": "Explicitly local substitute", "content": {"application/json": {"schema": {"type": "object", "required": ["answer"], "properties": {"answer": {"type": "string"}}}}}}, "400": {"description": "Invalid request"}, "413": {"description": "Request too large"}, "415": {"description": "Unsupported content type"}}}}
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "ticket": "AGY-B-T01",
+  "revision": "R1",
+  "status": "READY_FOR_REVIEW",
+  "baseline": "PVH-20261111-HANDOFF-01",
+  "created_at": "2026-11-11T19:05:00+07:00",
+  "summary": {
+    "total_features": 144,
+    "total_test_cases": 144,
+    "feature_trace_columns": 15,
+    "tc_coverage_columns": 7,
+    "implementation_states": {
+      "PRESENT": 134,
+      "PARTIAL": 10,
+      "ABSENT": 0
+    },
+    "evidence_states": {
+      "UNIT_MOCK": 122,
+      "HISTORICAL_BUILD": 12,
+      "PENDING": 7,
+      "STATIC_ONLY": 3,
+      "HISTORICAL_LIVE": 0
+    },
+    "tc_coverage": {
+      "MAPPED": 144,
+      "UNMAPPED": 0
+    },
+    "validation_command": "python docs/coordination/2026-11-11/B-VALIDATE.py",
+    "validation_exit_code": 0,
+    "unverified_areas": "Chưa chạy suite kiểm thử live trên PostgreSQL 17 native (nhiệm vụ của Worker A trong T02); chưa nghiệm thu tập dữ liệu định tuyến 1.200 mẫu (thuộc ticket T32)",
+    "risks": "Rủi ro chuyển đổi Session sang JDBC trong T03 cần bảo đảm tạo bảng spring_session trước khi gỡ Redis; rủi ro dependency pgvector native trên Windows sạch"
+  },
+  "r1_artifacts": [
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE.csv",
+      "sha256": "36dffaab5f140d5c29c978fe1eadd11ef753f4f3d707437dcf65f6d9df4139ea",
+      "bytes": 96703,
+      "lines": 145
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS.md",
+      "sha256": "dc36f36ac2760f987d60d2579830b6863363cae6f9b92cd375989d436834039c",
+      "bytes": 12292,
+      "lines": 134
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R1-REPORT.md",
+      "sha256": "a3097d8303281406ed92a3099e528da5547ec0257b0f9893280bb1f9bc67c476",
+      "bytes": 16911,
+      "lines": 166
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-TC-COVERAGE.csv",
+      "sha256": "14f724c2fd7a60c1db4927217962a0093fb84166301e0d9d3ecdf084d13d3f37",
+      "bytes": 27437,
+      "lines": 145
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R1.log",
+      "sha256": "8f9a9621a0240b8dca923cabc87c9ee516ff907558fd186ff7fd86315c4cd6f2",
+      "bytes": 3193,
+      "lines": 47
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE.py",
+      "sha256": "24bc83665334f6eaec1fa229f2f917098765714e257adcd6a52b7d24955c9ba9",
+      "bytes": 16627,
+      "lines": 401
+    }
+  ],
+  "preserved_r0_artifacts": [
+    {
+      "path": "docs/coordination/2026-11-11/B-FEATURE-TRACE-R0.csv",
+      "sha256": "770e09af4aa56c4f1880b3077015796a467517e3b2c3286d594af52d558f04fd",
+      "bytes": 68291,
+      "lines": 145
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-GAPS-R0.md",
+      "sha256": "286c391e7ef5f9d1772d42efaf8914e404492c9bd24bc5cc3671ac1e8fb8ff4a",
+      "bytes": 24076,
+      "lines": 216
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-FILES.json",
+      "sha256": "2bd7dddf9b7017dec9807ce91a05845b9ddb703a2e372927c2c2a7459f2daba2",
+      "bytes": 1721,
+      "lines": 47
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R0-FILES.json",
+      "sha256": "2bd7dddf9b7017dec9807ce91a05845b9ddb703a2e372927c2c2a7459f2daba2",
+      "bytes": 1721,
+      "lines": 47
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-R0-REPORT.md",
+      "sha256": "5e806ea887612336ac6ce62f3fdf1ef52d526f960015a8d2d0669c84f9a4fbe7",
+      "bytes": 10152,
+      "lines": 116
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-T01-REPORT.md",
+      "sha256": "5e806ea887612336ac6ce62f3fdf1ef52d526f960015a8d2d0669c84f9a4fbe7",
+      "bytes": 10152,
+      "lines": 116
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R0.log",
+      "sha256": "7f70c5e8693b9aa0365e9f258b31d425524e7067d1057b367e35866414fc6495",
+      "bytes": 2320,
+      "lines": 39
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE-R0.py",
+      "sha256": "f05b2450a8b1c2cc767b0814870630765c61e1376354c1d840b688133847505c",
+      "bytes": 7539,
+      "lines": 209
+    },
+    {
+      "path": "docs/coordination/2026-11-11/B-VALIDATE.log",
+      "sha256": "7f70c5e8693b9aa0365e9f258b31d425524e7067d1057b367e35866414fc6495",
+      "bytes": 2320,
+      "lines": 39
+    }
+  ]
+}

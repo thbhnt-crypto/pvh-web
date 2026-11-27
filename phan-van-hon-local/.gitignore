@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+.local/
+web-chinh/dist/
+web-chinh/.local/
+thu-vien-so/data/*.sqlite*
+thu-vien-so/data/library-admin-access.txt
+thu-vien-so/data/*admin*access*.txt
+
+# Không đưa vào git (giữ trên máy) — thêm ngày 27/11/2026 khi gộp vào pvh-web
+# Cache nội dung lấy từ nguồn ngoài, tạo lại được
+thu-vien-so/data/epub-cache/
+thu-vien-so/data/epub-verification-cache/
+thu-vien-so/data/media-cache/
+# Bản sao trang/tài nguyên của bên thứ ba (khung dlib.vn, trang trường khác) — sẽ thay bằng thư viện React
+thu-vien-so/data/pages/
+thu-vien-so/data/raw/
+thu-vien-so/data/raw-assets/
+thu-vien-so/data/raw-searches/
+thu-vien-so/public/assets/
+# Gói Python cài sẵn (pymupdf, numpy, onnxruntime…), cài lại được
+thu-vien-so/vendor/
+# Công cụ kiểm thử trình duyệt cũ
+web-chinh/.local/

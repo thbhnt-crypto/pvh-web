@@ -1,0 +1,22 @@
+{
+  "kind": "ISOLATED_FUNCTIONAL_ACCEPTANCE",
+  "database": "pvh_package_demo_20261111",
+  "quizRoomId": 2,
+  "participants": 40,
+  "questions": 5,
+  "answers": 200,
+  "correct": 150,
+  "csvClassId": 19,
+  "imported": 500,
+  "countBefore": [
+    58,
+    41,
+    41
+  ],
+  "countAfter": [
+    558,
+    541,
+    541
+  ],
+  "isLoadBenchmark": false
+}

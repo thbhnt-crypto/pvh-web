@@ -1,0 +1,117 @@
+{
+  "ticket": "AGY-A-T03",
+  "generated_at": "2026-11-11T19:55:00+07:00",
+  "status": "READY_FOR_REVIEW",
+  "review_inputs": [
+    {
+      "path": "docs/coordination/2026-11-11/C-REVIEW-02.md",
+      "sha256": "2837d72b723e9067f07d7f1896d04bd576670d2f972cc780c4e7dba5455e1763",
+      "description": "Codex acceptance of T02 R1 and authorization to execute T03"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/AGY-A-T03.md",
+      "sha256": "3439fdabf39992271516057144e6615514cde113577ef38d4bb4891fce87e3ea",
+      "description": "T03 task definition: Native PostgreSQL Spring Session JDBC"
+    }
+  ],
+  "preserved_t02_r1_artifacts": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-REPORT.md",
+      "sha256": "ce020b5f139a4068e9c17e636046c454f8775d7bf43df67f996d1f8539fb8787",
+      "description": "Accepted T02 R1 engineering report"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-TESTS.json",
+      "sha256": "3663f57d473938a59017c3b978371cf2c6ff34aa7677b93de2733b71b58aa4bb",
+      "description": "Accepted T02 R1 test results"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T02-R1-FILES.json",
+      "sha256": "68c0b7e71e48e1851bb01d2578906bf7a83ea1d9d42c33d1073ced3424d7777e",
+      "description": "Accepted T02 R1 checksum manifest"
+    }
+  ],
+  "t03_summary_reports": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-REPORT.md",
+      "sha256": "ee816536afbe8b31cf9b4aa2a5ed1c62777e7a2813fa0a0e58142122315dc60d",
+      "description": "T03 comprehensive engineering report"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-TESTS.json",
+      "sha256": "60e2ed47c7d0f164e9fc4bf271f0309355bcaff414cf0750ceeadb4b648524e9",
+      "description": "T03 machine-readable test results"
+    }
+  ],
+  "modified_repository_files": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "f1756f3e8ce42169ff56e881b158e787593ce5f2d960d06ecafb866dab42c0f0",
+      "change": "Replaced spring-session-data-redis with spring-session-jdbc (4.1.1); retained spring-boot-starter-data-redis for rate-limiting/site-stats until T04"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "035e421f34846659238bb3d7cf05c0c564618644bec952495b9ded4d81b5992b",
+      "change": "Configured spring.session.store-type=jdbc, initialize-schema=never, table-name=SPRING_SESSION, cleanup-cron='0 * * * * *', timeout=30m"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.yml",
+      "sha256": "1f2492e094802beff8511aa92a2e20674706eda539dc37e5f669d9130f1c2115",
+      "change": "Configured session store-type=jdbc, initialize-schema=never, cookie-secure=false for local HTTP testing"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "24db769060df1ba52335b786a31634e08a3bfb8c2dc9818903fb6f1e7157a327",
+      "change": "Configured session store-type=jdbc, initialize-schema=never, cookie-secure=false for test profile; retained redis/mail health indicator disables"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/SecurityConfig.java",
+      "sha256": "7e0b2b35a19235d8faf8ee90730ed87173020612a9f25b6de3160a3b34910980",
+      "change": "Added @EnableJdbcHttpSession to enable Spring Session JDBC filter and repository; preserved SESSIONID cookie serializer with HttpOnly and SameSite=Lax"
+    },
+    {
+      "path": "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/UserPrincipal.java",
+      "sha256": "ed14806b26f4b081f7aee4a815442627f4180e8801a53b359f2630c02fd06322",
+      "change": "Added explicit serialVersionUID = 1L for session serialization compatibility across JVM restarts"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SecurityFilterChainTest.java",
+      "sha256": "10c1a94dd204770a1e51727071721ac58e86afefe3802b8256f156f906abe03c",
+      "change": "Configured MapSessionRepository test configuration with bean-override to isolate slice tests from database requirement"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/SessionPrincipalSerializationTest.java",
+      "sha256": "d1a9ef197d3a4baec7038b4562244101150ebc505cca157515f7ae832880f003",
+      "change": "Updated test documentation to reflect JDBC session graph serialization verification"
+    }
+  ],
+  "added_repository_files": [
+    {
+      "path": "backend/src/main/resources/db/migration/V15__jdbc_sessions.sql",
+      "sha256": "3f394d2e674572897e03d74ba57804cff96d9597a8bd780c51e4609857db8437",
+      "change": "Flyway migration creating SPRING_SESSION and SPRING_SESSION_ATTRIBUTES tables, primary keys, foreign key with ON DELETE CASCADE, and btree indices"
+    },
+    {
+      "path": "backend/src/test/java/vn/edu/thptphanvanhon/backend/JdbcSessionLiveIntegrationTest.java",
+      "sha256": "f21416ec92229ffaff910d210c8a5fc150d13f58ce2bcc079f35b470516b2542",
+      "change": "Live integration suite covering Flyway V15 idempotency, JDBC repository verification, HTTP login, attribute persistence, context restart survival, logout destruction, expired session cleanup, securityVersion invalidation, and CSRF protection"
+    }
+  ],
+  "evidence_logs": [
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-logs/live-jdbc-sessions.log",
+      "sha256": "46951439ee0a8e3f9eceafe2cb71bb6d2285f561a1e91c5e8883ea63bd6f88c8",
+      "description": "Detailed log of 8 live JDBC session integration tests against native PostgreSQL 17.4"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-logs/full-test-suite-live.log",
+      "sha256": "3ce5ba537fa2fd38c90e8ae435a1834e2c6c1d362095d9b794887d677b032182",
+      "description": "Full backend test suite execution log with live integration enabled (154 tests run, 0 failures, 0 errors, 0 skipped)"
+    },
+    {
+      "path": "docs/coordination/2026-11-11/A-T03-logs/db-verification.log",
+      "sha256": "31a9e749b5c30666d9c9313e875c7f605b0c30bc1566bec0b860357bed5aac8f",
+      "description": "psql table definitions, Flyway schema history V15 entry, and session counts from PostgreSQL 17.4"
+    }
+  ]
+}

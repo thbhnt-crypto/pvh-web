@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27",
+  "checks": [
+    {
+      "kind": "frontend_assets_sha256",
+      "target": "web-chinh/public",
+      "matched_files": 14
+    },
+    {
+      "kind": "frontend_assets_sha256",
+      "target": "thu-vien-so/public",
+      "matched_files": 5889
+    },
+    {
+      "kind": "sqlite_integrity_and_business_row_counts",
+      "file": "web-chinh/.local/questions.sqlite",
+      "result": "ok"
+    },
+    {
+      "kind": "sqlite_integrity_and_business_row_counts",
+      "file": "thu-vien-so/data/library.sqlite",
+      "result": "ok"
+    },
+    {
+      "kind": "local_only_and_python_syntax",
+      "result": "ok"
+    }
+  ]
+}

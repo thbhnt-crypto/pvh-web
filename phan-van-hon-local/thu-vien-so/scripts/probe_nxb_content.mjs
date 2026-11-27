@@ -1,0 +1,6 @@
+import {writeFile} from "node:fs/promises";
+import puppeteer from "file:///D:/DICH/phan-van-hon-local/web-chinh/.local/qa-deps/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
+const root="D:/DICH/phan-van-hon-local/thu-vien-so/evidence/guide-review-2026-11-24",browser=await puppeteer.launch({executablePath:"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
+try{const page=await browser.newPage();const responses=[];page.on("response",async r=>{const type=r.headers()["content-type"]||"";if(/json|pdf/.test(type)){const file="nxb-reader-"+responses.length+".json";responses.push({url:r.url(),status:r.status(),type,frame:r.headers()["x-frame-options"],file});if(/json/.test(type))await writeFile(root+"/"+file,await r.text()).catch(()=>{});}});
+await page.goto("https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-ngu-van-10-tap-mot.21113",{waitUntil:"networkidle2",timeout:30000});await writeFile(root+"/nxb-reader.html",await page.content());console.log(JSON.stringify({text:(await page.$eval("body",e=>e.innerText)).slice(0,1800),frames:page.frames().map(f=>f.url()),responses}));await writeFile(root+"/nxb-reader-network.json",JSON.stringify(responses,null,2));
+}finally{await browser.close();}

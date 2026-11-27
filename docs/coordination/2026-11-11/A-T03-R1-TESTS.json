@@ -1,0 +1,137 @@
+{
+  "ticket": "AGY-A-T03-R1",
+  "generated_at": "2026-11-11T20:42:00+07:00",
+  "overall_status": "READY_FOR_REVIEW",
+  "summary": {
+    "total_tests_run": 161,
+    "total_passed": 161,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "real_tcp_http_tests_passed": 7,
+    "mock_transport_live_tests_passed": 8,
+    "t02_database_live_tests_passed": 10,
+    "unit_and_guard_tests_passed": 136
+  },
+  "tests": [
+    {
+      "id": "T03-R1-CHK-01",
+      "command": ".\\mvnw.cmd test -Dtest=JdbcSessionRealHttpLiveIntegrationTest -DliveIntegration=true -DargLine='-Xmx384m'",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T20:27:02+07:00",
+      "finished_at": "2026-11-11T20:28:03+07:00",
+      "elapsed_ms": 60500,
+      "exit_code": 0,
+      "summary": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/real-tcp-http",
+      "transport": "PG_LIVE + REAL_TCP_HTTP",
+      "raw_log": "docs/coordination/2026-11-11/A-T03-R1-logs/real-http-sessions.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "7 end-to-end TCP loopback test cases passed against Native PostgreSQL 17.4 using JDK HttpClient: (1) Real HTTP login, raw Set-Cookie header inspection (SESSIONID, HttpOnly, SameSite=Lax), and session ID rotation asserting anonymous pre-login session fixture ID is replaced with new ID upon authentication while old ID is rejected; (2) Session survival across server shutdown and restart: Server 1 context closed, TCP port confirmed dead via ConnectException on Socket connection BEFORE Server 2 is started on new random port, and session cookie successfully authenticated on Server 2 returning matching UserPrincipal and grants; (3) Logout deletes session from PostgreSQL and subsequent request returns 401; (4) Password change flow via POST /api/v1/auth/change-password preserves current session while invalidating other concurrent sessions with 401 ProblemDetail (SESSION_INVALIDATED) via securityVersion; (5) User role change/deactivation flow invalidates session with 401 ProblemDetail (SESSION_INVALIDATED); (6) CSRF protection enforced on mutation requests (403 Forbidden); (7) Configured timeout (--spring.session.timeout=15s) verified in PostgreSQL columns max_inactive_interval=15 and expiry_time=last_access_time+15000."
+    },
+    {
+      "id": "T03-R1-CHK-02",
+      "command": ".\\mvnw.cmd test -Dtest=JdbcSessionLiveIntegrationTest -DliveIntegration=true -DargLine='-Xmx384m'",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T20:28:18+07:00",
+      "finished_at": "2026-11-11T20:28:55+07:00",
+      "elapsed_ms": 36918,
+      "exit_code": 0,
+      "summary": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "live/mock-transport",
+      "transport": "PG_LIVE + MOCK_TRANSPORT",
+      "raw_log": "docs/coordination/2026-11-11/A-T03-R1-logs/mock-transport-sessions.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "All 8 PG_LIVE + MOCK_TRANSPORT tests passed: (1) Flyway V15 idempotent second run verified; (2) Session store verified as JdbcIndexedSessionRepository with 0 Redis interactions; (3) Login receives SESSIONID, persists session and attributes into PostgreSQL, and /auth/me returns UserPrincipal; (4) Active session survives complete ApplicationContext restart with fresh MockMvc; (5) Logout deletes session from PostgreSQL; (6) Expired session rejected by server and cleanup retains valid active sessions; (7) securityVersion update on user deactivation invalidates existing session; (8) CSRF protection verified on POST mutation requests."
+    },
+    {
+      "id": "T03-R1-CHK-03",
+      "command": ".\\mvnw.cmd test -Dtest=SecurityFilterChainTest -DargLine='-Xmx384m'",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T20:30:10+07:00",
+      "finished_at": "2026-11-11T20:30:20+07:00",
+      "elapsed_ms": 9800,
+      "exit_code": 0,
+      "summary": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "slice/security-filter",
+      "transport": "IN_MEMORY_SLICE",
+      "raw_log": "backend/target/surefire-reports/vn.edu.thptphanvanhon.backend.SecurityFilterChainTest.txt",
+      "safe_target_db": "N/A (MockMvc slice test with MapSessionRepository)",
+      "diagnostics": "2 tests passed: anonymous /auth/me returns 401 ProblemDetail, login without CSRF returns 403 Forbidden, and /auth/csrf issues readable cookie XSRF-TOKEN and header contract."
+    },
+    {
+      "id": "T03-R1-CHK-04",
+      "command": ".\\mvnw.cmd test -Dtest=SessionPrincipalSerializationTest -DargLine='-Xmx384m'",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T20:34:35+07:00",
+      "finished_at": "2026-11-11T20:34:35+07:00",
+      "elapsed_ms": 20,
+      "exit_code": 0,
+      "summary": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "unit/serialization-safety",
+      "transport": "IN_MEMORY_UNIT",
+      "raw_log": "backend/target/surefire-reports/vn.edu.thptphanvanhon.backend.SessionPrincipalSerializationTest.txt",
+      "safe_target_db": "N/A (In-memory serialization check)",
+      "diagnostics": "2 tests passed: UserPrincipal serialization/deserialization verified across Java standard serialization byte streams; password hash never serialized; serialVersionUID stability confirmed."
+    },
+    {
+      "id": "T03-R1-CHK-05",
+      "command": "psql -h 127.0.0.1 -p 55432 -U postgres -d thptphanvanhon_test -c '\\d+ spring_session' -c '\\d+ spring_session_attributes' -c 'SELECT installed_rank, version, description, script, checksum, success FROM flyway_schema_history WHERE version = 15;' -c 'SELECT count(*) FROM spring_session;'",
+      "cwd": "D:/đồ án chuyên ngành",
+      "runtime": "PostgreSQL 17.4 x64 native (127.0.0.1:55432)",
+      "started_at": "2026-11-11T20:34:40+07:00",
+      "finished_at": "2026-11-11T20:34:41+07:00",
+      "elapsed_ms": 1000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "postgres/schema-inspection",
+      "transport": "NATIVE_POSTGRES_IPC",
+      "raw_log": "docs/coordination/2026-11-11/A-T03-R1-logs/db-verification.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "PostgreSQL 17 schema confirmed: spring_session PK primary_id, unique index spring_session_ix1(session_id), btree index spring_session_ix2(expiry_time), btree index spring_session_ix3(principal_name). spring_session_attributes PK (session_primary_id, attribute_name) with FK cascading delete. Flyway version 15 recorded successfully with checksum -898060039. Live session rows verified: 48 total sessions (31 authenticated sessions)."
+    },
+    {
+      "id": "T03-R1-CHK-06",
+      "command": ".\\mvnw.cmd test -DliveIntegration=true -DargLine='-Xmx384m' -DforkCount=1",
+      "cwd": "D:/đồ án chuyên ngành/backend",
+      "runtime": "Java 21.0.10 (HotSpot 64-Bit) / Maven 3.9 / Spring Boot 4.1.1",
+      "started_at": "2026-11-11T20:29:06+07:00",
+      "finished_at": "2026-11-11T20:34:36+07:00",
+      "elapsed_ms": 330000,
+      "exit_code": 0,
+      "summary": {
+        "passed": 161,
+        "failed": 0,
+        "skipped": 0
+      },
+      "level": "full-suite/live",
+      "transport": "PG_LIVE_FULL_SUITE",
+      "raw_log": "docs/coordination/2026-11-11/A-T03-R1-logs/full-test-suite-live.log",
+      "safe_target_db": "jdbc:postgresql://127.0.0.1:55432/thptphanvanhon_test",
+      "diagnostics": "Complete backend test suite passed with live integration enabled against native PostgreSQL 17.4. All 161 tests passed (136 unit/guard tests + 10 T02 live tests + 8 session mock-transport tests + 7 session real HTTP loopback tests). Zero failures, zero errors, zero skipped. Heap memory strictly restricted to 384 MB."
+    }
+  ]
+}

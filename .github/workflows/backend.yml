@@ -1,0 +1,47 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [ "main", "codex/agy-realignment" ]
+    paths:
+      - "backend/**"
+      - "infra/scripts/ci-native-postgres.sh"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "backend/**"
+      - "infra/scripts/ci-native-postgres.sh"
+      - ".github/workflows/backend.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 55432
+      POSTGRES_TEST_DB: thptphanvanhon_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      MAVEN_OPTS: -Xmx384m
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'microsoft'
+
+      - name: Make Maven Wrapper executable
+        working-directory: backend
+        run: chmod +x mvnw
+
+      - name: Start native PostgreSQL17 and pgvector
+        run: bash infra/scripts/ci-native-postgres.sh
+
+      - name: Run Backend Tests with Maven Wrapper
+        working-directory: backend
+        run: ./mvnw clean test --batch-mode -DliveIntegration=true -DargLine=-Xmx384m -DforkCount=1

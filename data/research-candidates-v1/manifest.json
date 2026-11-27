@@ -1,0 +1,11 @@
+{
+  "status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "reviewedSamples": 0,
+  "counts": {
+    "labeled": 1200,
+    "ood": 120
+  },
+  "labeledSha256": "cc060cbfa495ca73f98cda612d43fd3acbe56f31a64c97ea1731cc9b57a972b7",
+  "oodSha256": "6eadc02a7f10fd090bb39c16b181e314e0807b3ea294c589985758f2745fb85b",
+  "warning": "Synthetic candidates use shared paraphrase templates. Review labels, replace repetitive wording and inspect group isolation before any experiment. Not a measured benchmark."
+}

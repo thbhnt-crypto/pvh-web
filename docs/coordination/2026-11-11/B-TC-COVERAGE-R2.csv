@@ -1,0 +1,145 @@
+test_id,module,test_name,actor,mapped_feature_ids,coverage_status,justification
+TC-M01-01,M01,Khởi động toàn bộ cụm hạ tầng Docker Compose,DevOps / Admin,FEAT-M01-01,MAPPED,Được bao phủ bởi tính năng FEAT-M01-01 thuộc phân hệ M01.
+TC-M01-02,M01,Khởi chạy Flyway Database Migrations từ đầu,Hệ thống,FEAT-M01-02,MAPPED,Được bao phủ bởi tính năng FEAT-M01-02 thuộc phân hệ M01.
+TC-M01-03,M01,Khởi tạo tách biệt 2 Namespace trên Redis,Hệ thống,FEAT-M01-03,MAPPED,Được bao phủ bởi tính năng FEAT-M01-03 thuộc phân hệ M01.
+TC-M01-04,M01,Lưu trữ và tải file đính kèm qua MinIO,"P-GVBM, P-STUDENT",FEAT-M01-04,MAPPED,Được bao phủ bởi tính năng FEAT-M01-04 thuộc phân hệ M01.
+TC-M01-05,M01,Nginx Gateway định tuyến cùng Origin (Same-Origin),P-GUEST,FEAT-M01-05,MAPPED,Được bao phủ bởi tính năng FEAT-M01-05 thuộc phân hệ M01.
+TC-M01-06,M01,Kiểm tra hiển thị Shell giao diện Ant Design & Font chữ tiếng Việt,P-GUEST,FEAT-M01-06,MAPPED,Được bao phủ bởi tính năng FEAT-M01-06 thuộc phân hệ M01.
+TC-M01-07,M01,Transactional Outbox Event khi có thay đổi dữ liệu nghiệp vụ,P-BGH,FEAT-M01-07,MAPPED,Được bao phủ bởi tính năng FEAT-M01-07 thuộc phân hệ M01.
+TC-M02-01,M02,Đăng nhập thành công với tài khoản & mật khẩu đúng,P-GVCN,FEAT-M02-01,MAPPED,Được bao phủ bởi tính năng FEAT-M02-01 thuộc phân hệ M02.
+TC-M02-02,M02,Đăng nhập thất bại khi sai mật khẩu & Khóa tạm thời (Rate Limit),P-GUEST,FEAT-M02-02,MAPPED,Được bao phủ bởi tính năng FEAT-M02-02 thuộc phân hệ M02.
+TC-M02-03,M02,Duy trì trạng thái phiên sau khi Refresh (`F5`),P-STUDENT,FEAT-M02-03,MAPPED,Được bao phủ bởi tính năng FEAT-M02-03 thuộc phân hệ M02.
+TC-M02-04,M02,Đổi mật khẩu cá nhân có xác thực mật khẩu hiện tại,P-GVBM,FEAT-M02-04,MAPPED,Được bao phủ bởi tính năng FEAT-M02-04 thuộc phân hệ M02.
+TC-M02-05,M02,Đăng xuất an toàn & Hủy phiên làm việc trên máy chủ,P-GVCN,FEAT-M02-05,MAPPED,Được bao phủ bởi tính năng FEAT-M02-05 thuộc phân hệ M02.
+TC-M02-06,M02,Đăng ký tài khoản công khai & Kích hoạt qua Email Mailpit,P-GUEST,FEAT-M02-06,MAPPED,Được bao phủ bởi tính năng FEAT-M02-06 thuộc phân hệ M02.
+TC-M02-07,M02,Quên mật khẩu & Đặt lại mật khẩu an toàn,P-STUDENT,FEAT-M02-07,MAPPED,Được bao phủ bởi tính năng FEAT-M02-07 thuộc phân hệ M02.
+TC-M02-08,M02,Admin quản lý danh sách tài khoản người dùng hệ thống,P-ADMIN,FEAT-M02-08,MAPPED,Được bao phủ bởi tính năng FEAT-M02-08 thuộc phân hệ M02.
+TC-M02-09,M02,Admin tạo mới tài khoản cán bộ kèm vai trò & scope,P-ADMIN,FEAT-M02-09,MAPPED,Được bao phủ bởi tính năng FEAT-M02-09 thuộc phân hệ M02.
+TC-M02-10,M02,Cập nhật vai trò (Role) & Phạm vi công việc người dùng,P-ADMIN,FEAT-M02-10,MAPPED,Được bao phủ bởi tính năng FEAT-M02-10 thuộc phân hệ M02.
+TC-M02-11,M02,Admin đặt lại mật khẩu cho người dùng quên thông tin,P-ADMIN,FEAT-M02-11,MAPPED,Được bao phủ bởi tính năng FEAT-M02-11 thuộc phân hệ M02.
+TC-M02-12,M02,Chặn Admin kỹ thuật tự ý truy cập học bạ cá nhân,P-ADMIN,FEAT-M02-13,MAPPED,Được bao phủ bởi tính năng FEAT-M02-13 thuộc phân hệ M02.
+TC-M02-13,M02,Chặn Admin tự hạ quyền hoặc tự xóa tài khoản của chính mình,P-ADMIN,FEAT-M02-12,MAPPED,Được bao phủ bởi tính năng FEAT-M02-12 thuộc phân hệ M02.
+TC-M02-14,M02,Quản lý danh mục Phòng ban & Tổ chuyên môn (`departments`),"P-ADMIN, P-BGH",FEAT-M02-14,MAPPED,Được bao phủ bởi tính năng FEAT-M02-14 thuộc phân hệ M02.
+TC-M03-01,M03,Thiết lập Năm học mới & Kích hoạt Học kỳ hiện hành,P-GIAOVU,FEAT-M03-01,MAPPED,Được bao phủ bởi tính năng FEAT-M03-01 thuộc phân hệ M03.
+TC-M03-02,M03,Khởi tạo Khối lớp & Danh mục lớp học (`classes`),P-GIAOVU,FEAT-M03-02,MAPPED,Được bao phủ bởi tính năng FEAT-M03-02 thuộc phân hệ M03.
+TC-M03-03,M03,Quản lý Danh mục Môn học theo chương trình GDPT,P-GIAOVU,FEAT-M03-03,MAPPED,Được bao phủ bởi tính năng FEAT-M03-03 thuộc phân hệ M03.
+TC-M03-04,M03,"Phân công Giảng dạy theo Lớp, Môn và Giáo viên",P-GIAOVU,FEAT-M03-04,MAPPED,Được bao phủ bởi tính năng FEAT-M03-04 thuộc phân hệ M03.
+TC-M03-05,M03,Thêm mới hồ sơ học sinh thủ công & Chống trùng lặp mã,P-GIAOVU,FEAT-M03-05,MAPPED,Được bao phủ bởi tính năng FEAT-M03-05 thuộc phân hệ M03.
+TC-M03-06,M03,Nhập danh sách học sinh từ file CSV có kiểm tra lỗi & ghi log,P-GIAOVU,FEAT-M03-06,MAPPED,Được bao phủ bởi tính năng FEAT-M03-06 thuộc phân hệ M03.
+TC-M03-07,M03,Xuất danh sách học sinh ra file định dạng Excel/CSV,P-GIAOVU,FEAT-M03-07,MAPPED,Được bao phủ bởi tính năng FEAT-M03-07 thuộc phân hệ M03.
+TC-M03-08,M03,Chặn Phụ huynh chưa xác minh xem thông tin học sinh,P-PARENT (Unverified),FEAT-M03-08,MAPPED,Được bao phủ bởi tính năng FEAT-M03-08 thuộc phân hệ M03.
+TC-M03-09,M03,Theo dõi Sĩ số và Biến động học sinh (chuyển đi/đến),"P-GIAOVU, P-BGH",FEAT-M03-09,MAPPED,Được bao phủ bởi tính năng FEAT-M03-09 thuộc phân hệ M03.
+TC-M04-01,M04,Điểm danh học sinh theo ngày và buổi thành công,P-GVCN,FEAT-M04-01; FEAT-M04-02,MAPPED,Được bao phủ bởi tính năng FEAT-M04-01; FEAT-M04-02 thuộc phân hệ M04.
+TC-M04-02,M04,Chống tạo bản ghi điểm danh trùng lặp trong cùng buổi,P-GVCN,FEAT-M04-03,MAPPED,Được bao phủ bởi tính năng FEAT-M04-03 thuộc phân hệ M04.
+TC-M04-03,M04,Khóa sổ điểm danh & Cơ chế chỉnh sửa bắt buộc lý do,"P-GVCN, P-GIAMTHI",FEAT-M04-04,MAPPED,Được bao phủ bởi tính năng FEAT-M04-04 thuộc phân hệ M04.
+TC-M04-04,M04,Kiểm soát cập nhật cạnh tranh điểm danh (Optimistic Locking),"P-GVCN, P-GIAMTHI",FEAT-M04-04,MAPPED,Được bao phủ bởi tính năng FEAT-M04-04 thuộc phân hệ M04.
+TC-M04-05,M04,Phụ huynh gửi đơn xin phép vắng học kèm ảnh chứng từ,P-PARENT,FEAT-M04-05; FEAT-M04-07,MAPPED,Được bao phủ bởi tính năng FEAT-M04-05; FEAT-M04-07 thuộc phân hệ M04.
+TC-M04-06,M04,GVCN xem xét và phê duyệt đơn xin nghỉ học,P-GVCN,FEAT-M04-06,MAPPED,Được bao phủ bởi tính năng FEAT-M04-06 thuộc phân hệ M04.
+TC-M04-07,M04,Chặn Giáo viên khác lớp phê duyệt đơn xin nghỉ,P-GVBM,FEAT-M04-06,MAPPED,Được bao phủ bởi tính năng FEAT-M04-06 thuộc phân hệ M04.
+TC-M04-08,M04,"Thống kê tỷ lệ chuyên cần theo lớp, khối và toàn trường","P-BGH, P-GIAMTHI",FEAT-M04-08,MAPPED,Được bao phủ bởi tính năng FEAT-M04-08 thuộc phân hệ M04.
+TC-M05-01,M05,Bảng điểm điện tử kiểu SMAS (Hành vi demo nghiệp vụ),P-GVBM,FEAT-M05-01,MAPPED,Được bao phủ bởi tính năng FEAT-M05-01 thuộc phân hệ M05.
+TC-M05-02,M05,Giáo viên bộ môn nhập điểm kiểm tra hợp lệ (0.0 đến 10.0),P-GVBM,FEAT-M05-03,MAPPED,Được bao phủ bởi tính năng FEAT-M05-03 thuộc phân hệ M05.
+TC-M05-03,M05,"Chặn nhập điểm không hợp lệ (Điểm âm, điểm > 10, ký tự chữ)",P-GVBM,FEAT-M05-03,MAPPED,Được bao phủ bởi tính năng FEAT-M05-03 thuộc phân hệ M05.
+TC-M05-04,M05,Hồi quy lỗ hổng bảo mật: Chặn giáo viên nhập điểm ngoài phân công,P-GVBM (Toán),FEAT-M05-02,MAPPED,Được bao phủ bởi tính năng FEAT-M05-02 thuộc phân hệ M05.
+TC-M05-05,M05,Quy trình đề xuất chỉnh sửa điểm sau khi đã công bố,"P-GVBM, P-GIAOVU",FEAT-M05-04,MAPPED,Được bao phủ bởi tính năng FEAT-M05-04 thuộc phân hệ M05.
+TC-M05-06,M05,Học sinh tra cứu điểm cá nhân chính chủ (Đã đăng nhập),P-STUDENT,FEAT-M05-05,MAPPED,Được bao phủ bởi tính năng FEAT-M05-05 thuộc phân hệ M05.
+TC-M05-07,M05,Hồi quy bảo mật: Chặn API tra cứu điểm công khai lộ thông tin,P-GUEST,FEAT-M05-06,MAPPED,Được bao phủ bởi tính năng FEAT-M05-06 thuộc phân hệ M05.
+TC-M05-08,M05,Hiển thị Lịch báo giảng của Giáo viên (Thời khóa biểu dạy),P-GVBM,FEAT-M05-07; FEAT-M05-10,MAPPED,Được bao phủ bởi tính năng FEAT-M05-07; FEAT-M05-10 thuộc phân hệ M05.
+TC-M05-09,M05,Quản lý Kế hoạch bài dạy (Giáo án điện tử theo tuần),P-GVBM,FEAT-M05-08,MAPPED,Được bao phủ bởi tính năng FEAT-M05-08 thuộc phân hệ M05.
+TC-M05-10,M05,Lịch phân công coi thi & Khảo thí tập trung,"P-GVBM, P-GIAOVU",FEAT-M05-09,MAPPED,Được bao phủ bởi tính năng FEAT-M05-09 thuộc phân hệ M05.
+TC-M05-11,M05,Quản lý Lịch công tác tuần của Ban Giám Hiệu & Toàn trường,P-BGH,FEAT-M05-11,MAPPED,Được bao phủ bởi tính năng FEAT-M05-11 thuộc phân hệ M05.
+TC-M06-01,M06,Tải trang chủ công khai & Hiển thị tin tức mới nhất,P-GUEST,FEAT-M06-01; FEAT-M06-02; FEAT-M06-03; FEAT-M06-04; FEAT-M06-05,MAPPED,Được bao phủ bởi tính năng FEAT-M06-01; FEAT-M06-02; FEAT-M06-03; FEAT-M06-04; FEAT-M06-05 thuộc phân hệ M06.
+TC-M06-02,M06,Xem chi tiết bài viết công khai & Tải file đính kèm,P-GUEST,FEAT-M06-06,MAPPED,Được bao phủ bởi tính năng FEAT-M06-06 thuộc phân hệ M06.
+TC-M06-03,M06,Biên tập viên soạn bài viết mới & Gửi duyệt,P-GVBM,FEAT-M06-12,MAPPED,Được bao phủ bởi tính năng FEAT-M06-12 thuộc phân hệ M06.
+TC-M06-04,M06,Hiệu trưởng phê duyệt và Xuất bản bài viết,P-BGH,FEAT-M06-15,MAPPED,Được bao phủ bởi tính năng FEAT-M06-15 thuộc phân hệ M06.
+TC-M06-05,M06,Hiệu trưởng từ chối hoặc Yêu cầu chỉnh sửa bài viết,P-BGH,FEAT-M06-15,MAPPED,Được bao phủ bởi tính năng FEAT-M06-15 thuộc phân hệ M06.
+TC-M06-06,M06,Lên lịch xuất bản tự động theo giờ hẹn (Asia/Ho_Chi_Minh),P-BGH,FEAT-M06-16,MAPPED,Được bao phủ bởi tính năng FEAT-M06-16 thuộc phân hệ M06.
+TC-M06-07,M06,Chặn xuất bản nội dung chưa được phê duyệt,P-GUEST,FEAT-M06-15,MAPPED,Được bao phủ bởi tính năng FEAT-M06-15 thuộc phân hệ M06.
+TC-M06-08,M06,Hiển thị luồng tin từ Sở GD&ĐT TP.HCM (Department Feed),P-GUEST,FEAT-M06-07,MAPPED,Được bao phủ bởi tính năng FEAT-M06-07 thuộc phân hệ M06.
+TC-M06-09,M06,Thư viện hình ảnh và Video hoạt động nhà trường,P-GUEST,FEAT-M06-08,MAPPED,Được bao phủ bởi tính năng FEAT-M06-08 thuộc phân hệ M06.
+TC-M06-10,M06,Chuyên mục Tuyển sinh vào lớp 10 & Hướng dẫn hồ sơ,P-GUEST,FEAT-M06-09,MAPPED,Được bao phủ bởi tính năng FEAT-M06-09 thuộc phân hệ M06.
+TC-M06-11,M06,Sơ đồ website đầy đủ phân cấp (SitemapModal),P-GUEST,FEAT-M06-10,MAPPED,Được bao phủ bởi tính năng FEAT-M06-10 thuộc phân hệ M06.
+TC-M06-12,M06,Tìm kiếm nội dung bài viết toàn trang theo từ khóa,P-GUEST,FEAT-M06-11,MAPPED,Được bao phủ bởi tính năng FEAT-M06-11 thuộc phân hệ M06.
+TC-M06-13,M06,Chỉnh sửa nội dung bài viết đã xuất bản,"P-GVBM, P-BGH",FEAT-M06-13,MAPPED,Được bao phủ bởi tính năng FEAT-M06-13 thuộc phân hệ M06.
+TC-M06-14,M06,Xóa bài viết khỏi hệ thống (Có kiểm tra quyền tác giả/BGH),P-BGH,FEAT-M06-13,MAPPED,Được bao phủ bởi tính năng FEAT-M06-13 thuộc phân hệ M06.
+TC-M06-15,M06,Quản lý Danh mục tin tức (Categories CRUD),P-ADMIN,FEAT-M06-14,MAPPED,Được bao phủ bởi tính năng FEAT-M06-14 thuộc phân hệ M06.
+TC-M06-16,M06,Ghim bài viết nổi bật lên trang chủ (Featured Articles),P-BGH,FEAT-M06-05,MAPPED,Được bao phủ bởi tính năng FEAT-M06-05 thuộc phân hệ M06.
+TC-M07-01,M07,Tìm kiếm tài liệu số trong Thư viện theo phân quyền,"P-STUDENT, P-GUEST",FEAT-M07-01,MAPPED,Được bao phủ bởi tính năng FEAT-M07-01 thuộc phân hệ M07.
+TC-M07-02,M07,Đăng ký nhu cầu mượn sách thư viện trực tuyến,P-STUDENT,FEAT-M07-02,MAPPED,Được bao phủ bởi tính năng FEAT-M07-02 thuộc phân hệ M07.
+TC-M07-03,M07,Nộp hồ sơ thủ tục hành chính công trực tuyến,P-GUEST / P-PARENT,FEAT-M07-03,MAPPED,Được bao phủ bởi tính năng FEAT-M07-03 thuộc phân hệ M07.
+TC-M07-04,M07,Tra cứu tiến độ hồ sơ hành chính bằng mã bí mật,P-GUEST / P-PARENT,FEAT-M07-04,MAPPED,Được bao phủ bởi tính năng FEAT-M07-04 thuộc phân hệ M07.
+TC-M07-05,M07,Hồi quy bảo mật: Chặn lộ toàn bộ danh sách hồ sơ hành chính,P-GUEST,FEAT-M07-05,MAPPED,Được bao phủ bởi tính năng FEAT-M07-05 thuộc phân hệ M07.
+TC-M07-06,M07,Hồi quy: Chặn cơ chế Fake-Success khi Backend gặp sự cố,P-GUEST,FEAT-M07-06,MAPPED,Được bao phủ bởi tính năng FEAT-M07-06 thuộc phân hệ M07.
+TC-M07-07,M07,"Cán bộ tiếp nhận, thẩm định & Cập nhật trạng thái hồ sơ hành chính","P-GIAOVU, P-ADMIN",FEAT-M07-07,MAPPED,Được bao phủ bởi tính năng FEAT-M07-07 thuộc phân hệ M07.
+TC-M07-08,M07,Tra cứu Lịch tiếp công dân định kỳ của Ban Giám Hiệu,P-GUEST,FEAT-M07-08,MAPPED,Được bao phủ bởi tính năng FEAT-M07-08 thuộc phân hệ M07.
+TC-M07-09,M07,Gửi thông tin liên hệ & Hộp thư phản ánh góp ý trực tuyến,P-GUEST,FEAT-M07-09,MAPPED,Được bao phủ bởi tính năng FEAT-M07-09 thuộc phân hệ M07.
+TC-M08-01,M08,Giáo viên xem danh sách bài tập đã giao & Số liệu nộp,P-GVBM,FEAT-M08-01,MAPPED,Được bao phủ bởi tính năng FEAT-M08-01 thuộc phân hệ M08.
+TC-M08-02,M08,Giáo viên giao bài tập về nhà mới kèm hạn nộp và file đề,P-GVBM,FEAT-M08-02,MAPPED,Được bao phủ bởi tính năng FEAT-M08-02 thuộc phân hệ M08.
+TC-M08-03,M08,Xem danh sách bài nộp của học sinh theo từng bài tập,P-GVBM,FEAT-M08-03,MAPPED,Được bao phủ bởi tính năng FEAT-M08-03 thuộc phân hệ M08.
+TC-M08-04,M08,Giáo viên chấm điểm (0-10) và gửi nhận xét bài làm,P-GVBM,FEAT-M08-04,MAPPED,Được bao phủ bởi tính năng FEAT-M08-04 thuộc phân hệ M08.
+TC-M08-05,M08,Học sinh xem danh sách bài tập được giao & Lọc trạng thái,P-STUDENT,FEAT-M08-05,MAPPED,Được bao phủ bởi tính năng FEAT-M08-05 thuộc phân hệ M08.
+TC-M08-06,M08,Học sinh làm và nộp bài tập về nhà (Text / Attachment),P-STUDENT,FEAT-M08-06,MAPPED,Được bao phủ bởi tính năng FEAT-M08-06 thuộc phân hệ M08.
+TC-M08-07,M08,"Học sinh tự luyện trắc nghiệm ""Chơi Mà Học"" (SGK 12)",P-STUDENT,FEAT-M08-07,MAPPED,Được bao phủ bởi tính năng FEAT-M08-07 thuộc phân hệ M08.
+TC-M08-08,M08,Khởi tạo phòng thi đấu Live Quiz có mã PIN ngẫu nhiên,P-GVBM,FEAT-M08-08,MAPPED,Được bao phủ bởi tính năng FEAT-M08-08 thuộc phân hệ M08.
+TC-M08-09,M08,Học sinh tham gia Live Quiz bằng mã PIN & Gửi đáp án,P-STUDENT,FEAT-M08-09,MAPPED,Được bao phủ bởi tính năng FEAT-M08-09 thuộc phân hệ M08.
+TC-M08-10,M08,Vòng quay may mắn gọi học sinh ngẫu nhiên theo danh sách lớp,P-GVCN,FEAT-M08-10,MAPPED,Được bao phủ bởi tính năng FEAT-M08-10 thuộc phân hệ M08.
+TC-M08-11,M08,Soạn câu hỏi trắc nghiệm mới vào Ngân hàng câu hỏi,P-GVBM,FEAT-M08-11,MAPPED,Được bao phủ bởi tính năng FEAT-M08-11 thuộc phân hệ M08.
+TC-M08-12,M08,Sổ nhận xét học sinh của Giáo viên chủ nhiệm,P-GVCN,FEAT-M08-12,MAPPED,Được bao phủ bởi tính năng FEAT-M08-12 thuộc phân hệ M08.
+TC-M08-13,M08,Hợp nhất bảo mật: Chặn truy cập tự do vào `teacher-dashboard.html`,P-GUEST,FEAT-M08-13,MAPPED,Được bao phủ bởi tính năng FEAT-M08-13 thuộc phân hệ M08.
+TC-M09-01,M09,Xem bảng điều khiển Tổng quan Đoàn trường (KPI & Thống kê),P-DOAN,FEAT-M09-01,MAPPED,Được bao phủ bởi tính năng FEAT-M09-01 thuộc phân hệ M09.
+TC-M09-02,M09,"Quản lý danh sách Đoàn viên (Tìm kiếm, Lọc lớp/trạng thái)",P-DOAN,FEAT-M09-02,MAPPED,Được bao phủ bởi tính năng FEAT-M09-02 thuộc phân hệ M09.
+TC-M09-03,M09,Thêm mới Đoàn viên & Kiểm tra chống trùng mã thẻ Đoàn,P-DOAN,FEAT-M09-03,MAPPED,Được bao phủ bởi tính năng FEAT-M09-03 thuộc phân hệ M09.
+TC-M09-04,M09,Chỉnh sửa và Xóa hồ sơ Đoàn viên (Tự động cập nhật sĩ số),P-DOAN,FEAT-M09-04,MAPPED,Được bao phủ bởi tính năng FEAT-M09-04 thuộc phân hệ M09.
+TC-M09-05,M09,"Quản lý danh mục Chi đoàn (30 lớp, Bí thư, Xếp loại)",P-DOAN,FEAT-M09-05,MAPPED,Được bao phủ bởi tính năng FEAT-M09-05 thuộc phân hệ M09.
+TC-M09-06,M09,Lập kế hoạch hoạt động Đoàn & Quy trình duyệt 2 cấp,"P-DOAN, P-BGH",FEAT-M09-06,MAPPED,Được bao phủ bởi tính năng FEAT-M09-06 thuộc phân hệ M09.
+TC-M09-07,M09,Điểm danh hoạt động Đoàn bằng DB Transaction,P-DOAN,FEAT-M09-07,MAPPED,Được bao phủ bởi tính năng FEAT-M09-07 thuộc phân hệ M09.
+TC-M09-08,M09,Bảng xếp hạng Thi đua tuần các lớp,P-DOAN,FEAT-M09-08,MAPPED,Được bao phủ bởi tính năng FEAT-M09-08 thuộc phân hệ M09.
+TC-M09-09,M09,"Điều chỉnh điểm thi đua (Cộng/Trừ điểm nề nếp, phong trào)","P-DOAN, P-GIAMTHI",FEAT-M09-09,MAPPED,Được bao phủ bởi tính năng FEAT-M09-09 thuộc phân hệ M09.
+TC-M09-10,M09,Xem lịch sử ghi nhận điểm thi đua của từng lớp,"P-GVCN, P-DOAN",FEAT-M09-10,MAPPED,Được bao phủ bởi tính năng FEAT-M09-10 thuộc phân hệ M09.
+TC-M09-11,M09,"Soạn thảo, Duyệt và Đăng bài viết Tin tức Đoàn",P-DOAN,FEAT-M09-11,MAPPED,Được bao phủ bởi tính năng FEAT-M09-11 thuộc phân hệ M09.
+TC-M09-12,M09,Đăng tải & Duyệt Video hoạt động Đoàn thanh niên,P-DOAN,FEAT-M09-12,MAPPED,Được bao phủ bởi tính năng FEAT-M09-12 thuộc phân hệ M09.
+TC-M09-13,M09,Báo cáo thống kê thi đua và cơ cấu đoàn viên theo khối,"P-DOAN, P-BGH",FEAT-M09-13,MAPPED,Được bao phủ bởi tính năng FEAT-M09-13 thuộc phân hệ M09.
+TC-M09-14,M09,Nhật ký kiểm toán thao tác Đoàn trường (Youth Audit Log),"P-DOAN, P-BGH",FEAT-M09-14,MAPPED,Được bao phủ bởi tính năng FEAT-M09-14 thuộc phân hệ M09.
+TC-M09-15,M09,Bục vinh danh thi đua học sinh (Podium Top 3),"P-GVCN, P-DOAN",FEAT-M09-15,MAPPED,Được bao phủ bởi tính năng FEAT-M09-15 thuộc phân hệ M09.
+TC-M09-16,M09,Quy trình 4 bước bình xét Bảng vàng danh hiệu,"P-GVCN, P-DOAN",FEAT-M09-16,MAPPED,Được bao phủ bởi tính năng FEAT-M09-16 thuộc phân hệ M09.
+TC-M09-17,M09,Quản lý Bảng thành tích & Khen thưởng nhà trường (Achievements CRUD),P-BGH,FEAT-M09-17,MAPPED,Được bao phủ bởi tính năng FEAT-M09-17 thuộc phân hệ M09.
+TC-M10-01,M10,Bàn làm việc Hiệu trưởng: Thống kê chỉ đạo toàn trường,P-BGH,FEAT-M10-01,MAPPED,Được bao phủ bởi tính năng FEAT-M10-01 thuộc phân hệ M10.
+TC-M10-02,M10,Ban hành Thông báo chính thức & Phân loại độ khẩn,P-BGH,FEAT-M10-02,MAPPED,Được bao phủ bởi tính năng FEAT-M10-02 thuộc phân hệ M10.
+TC-M10-03,M10,Thu hồi thông báo chính thức có hiệu lực ngay lập tức,P-BGH,FEAT-M10-03,MAPPED,Được bao phủ bởi tính năng FEAT-M10-03 thuộc phân hệ M10.
+TC-M10-04,M10,Giám sát danh sách Giáo viên & Số tiết dạy trong tuần,P-BGH,FEAT-M10-04,MAPPED,Được bao phủ bởi tính năng FEAT-M10-04 thuộc phân hệ M10.
+TC-M10-05,M10,Giám sát chất lượng học tập và xếp loại Học sinh toàn trường,P-BGH,FEAT-M10-05,MAPPED,Được bao phủ bởi tính năng FEAT-M10-05 thuộc phân hệ M10.
+TC-M10-06,M10,Báo cáo phổ điểm khảo thí & Phân tích chất lượng giáo dục,P-BGH,FEAT-M10-06,MAPPED,Được bao phủ bởi tính năng FEAT-M10-06 thuộc phân hệ M10.
+TC-M10-07,M10,"Thông báo nội bộ học sinh (Xem, Lọc, Đánh dấu đã đọc)",P-STUDENT,FEAT-M10-07,MAPPED,Được bao phủ bởi tính năng FEAT-M10-07 thuộc phân hệ M10.
+TC-M10-08,M10,Gửi email thông báo tự động qua Mailpit khi đổi trạng thái,Hệ thống,FEAT-M10-08,MAPPED,Được bao phủ bởi tính năng FEAT-M10-08 thuộc phân hệ M10.
+TC-M10-09,M10,Thống kê số lượt truy cập website thời gian thực (Site Stats Hit),P-GUEST,FEAT-M10-09,MAPPED,Được bao phủ bởi tính năng FEAT-M10-09 thuộc phân hệ M10.
+TC-M10-10,M10,Bảng điều khiển Thống kê kỹ thuật hệ thống (Admin Stats),P-ADMIN,FEAT-M10-10,MAPPED,Được bao phủ bởi tính năng FEAT-M10-10 thuộc phân hệ M10.
+TC-M10-11,M10,Bảng điều khiển Nhật ký kiểm toán toàn hệ thống (Audit Logs UI),"P-ADMIN, P-BGH",FEAT-M10-11,MAPPED,Được bao phủ bởi tính năng FEAT-M10-11 thuộc phân hệ M10.
+TC-M10-12,M10,Hồ sơ cá nhân Hiệu trưởng & Cập nhật thông tin BGH,P-BGH,FEAT-M10-12,MAPPED,Được bao phủ bởi tính năng FEAT-M10-12 thuộc phân hệ M10.
+TC-M11-01,M11,Ingestion Pipeline: Nạp file PDF và chia đoạn (Chunking),AI Worker,FEAT-M11-01; FEAT-M11-03,MAPPED,Được bao phủ bởi tính năng FEAT-M11-01; FEAT-M11-03 thuộc phân hệ M11.
+TC-M11-02,M11,Từ chối tài liệu scan chất lượng kém chưa qua OCR,AI Worker,FEAT-M11-02,MAPPED,Được bao phủ bởi tính năng FEAT-M11-02 thuộc phân hệ M11.
+TC-M11-03,M11,Lập chỉ mục Hybrid Search (pgvector L2 + Full-Text RRF),AI Worker,FEAT-M11-04,MAPPED,Được bao phủ bởi tính năng FEAT-M11-04 thuộc phân hệ M11.
+TC-M11-04,M11,Luồng RAG 2 lớp: Java thẩm định quyền trước khi gửi LLM,P-STUDENT,FEAT-M11-05,MAPPED,Được bao phủ bởi tính năng FEAT-M11-05 thuộc phân hệ M11.
+TC-M11-05,M11,Sinh câu trả lời có cấu trúc và dẫn nguồn phiên bản,Python AI,FEAT-M11-06; FEAT-M11-07,MAPPED,Được bao phủ bởi tính năng FEAT-M11-06; FEAT-M11-07 thuộc phân hệ M11.
+TC-M11-06,M11,Chặn nguồn tài liệu bị thu hồi ngay trong lúc xử lý (Mid-Request),P-BGH,FEAT-M11-08,MAPPED,Được bao phủ bởi tính năng FEAT-M11-08 thuộc phân hệ M11.
+TC-M11-07,M11,Xử lý minh bạch khi câu hỏi không có đủ nguồn thông tin,P-GUEST,FEAT-M11-09,MAPPED,Được bao phủ bởi tính năng FEAT-M11-09 thuộc phân hệ M11.
+TC-M11-08,M11,Hỏi đáp dữ liệu cá nhân sử dụng Java Template (Không qua RAG),P-STUDENT,FEAT-M11-10,MAPPED,Được bao phủ bởi tính năng FEAT-M11-10 thuộc phân hệ M11.
+TC-M11-09,M11,Đánh giá bộ 240 câu hỏi RAG chuẩn hóa (Chỉ tiêu thực nghiệm),AI Researcher,FEAT-M11-06,MAPPED,Được bao phủ bởi tính năng FEAT-M11-06 thuộc phân hệ M11.
+TC-M11-10,M11,"Giao diện Trợ lý AI Hỏi đáp, Tóm tắt tài liệu & Soạn nháp","P-GUEST, P-GVBM",FEAT-M11-11,MAPPED,Được bao phủ bởi tính năng FEAT-M11-11 thuộc phân hệ M11.
+TC-M11-11,M11,"Giao diện Trợ lý AI Hỏi đáp, Tóm tắt tài liệu & Soạn nháp tin tức","P-GUEST, P-GVBM",FEAT-M11-11,MAPPED,Được bao phủ bởi tính năng FEAT-M11-11 thuộc phân hệ M11.
+TC-M12-01,M12,Kiểm tra Cấu trúc 3 MLP độc lập (384 -> 128 -> ReLU -> 8),AI Researcher,FEAT-M12-01; FEAT-M12-02; FEAT-M12-04,MAPPED,Được bao phủ bởi tính năng FEAT-M12-01; FEAT-M12-02; FEAT-M12-04 thuộc phân hệ M12.
+TC-M12-02,M12,"Cơ chế học đa nhịp cập nhật tham số sau 1, 4, 8 minibatches",AI Researcher,FEAT-M12-03,MAPPED,Được bao phủ bởi tính năng FEAT-M12-03 thuộc phân hệ M12.
+TC-M12-03,M12,Khả năng Serialization Checkpoint (Lưu đủ buffer & optimizer),AI Researcher,FEAT-M12-10,MAPPED,Được bao phủ bởi tính năng FEAT-M12-10 thuộc phân hệ M12.
+TC-M12-04,M12,Đảm bảo tính toàn vẹn của tập phân chia Grouped Split,AI Researcher,FEAT-M12-06,MAPPED,Được bao phủ bởi tính năng FEAT-M12-06 thuộc phân hệ M12.
+TC-M12-05,M12,"Thực nghiệm huấn luyện 3 giai đoạn với 3 Seeds (42, 43, 44)",AI Researcher,FEAT-M12-07,MAPPED,Được bao phủ bởi tính năng FEAT-M12-07 thuộc phân hệ M12.
+TC-M12-06,M12,Đánh giá so sánh 7 cấu hình đối chứng (Baselines & Ablation),AI Researcher,FEAT-M12-08,MAPPED,Được bao phủ bởi tính năng FEAT-M12-08 thuộc phân hệ M12.
+TC-M12-07,M12,Cơ chế Từ chối câu hỏi Ngoài phạm vi (OOD Rejection),AI Researcher,FEAT-M12-06,MAPPED,Được bao phủ bởi tính năng FEAT-M12-06 thuộc phân hệ M12.
+TC-M12-08,M12,Tiếp nhận phản hồi đã duyệt vào tập huấn luyện liên tục,P-GIAOVU,FEAT-M12-09,MAPPED,Được bao phủ bởi tính năng FEAT-M12-09 thuộc phân hệ M12.
+TC-M12-09,M12,Định tuyến yêu cầu đến đúng bộ phận và gợi ý mở biểu mẫu,P-GUEST,FEAT-M12-05,MAPPED,Được bao phủ bởi tính năng FEAT-M12-05 thuộc phân hệ M12.
+TC-M12-10,M12,"Quản lý phiên bản Dataset, Model Checkpoint & Rollback",AI Researcher,FEAT-M12-10,MAPPED,Được bao phủ bởi tính năng FEAT-M12-10 thuộc phân hệ M12.
+TC-M13-01,M13,Kiểm tra biên dịch TypeScript nghiêm ngặt (Zero TS Errors),Frontend Team,FEAT-M13-01,MAPPED,Được bao phủ bởi tính năng FEAT-M13-01 thuộc phân hệ M13.
+TC-M13-02,M13,Loại bỏ hoàn toàn runtime Express & SQLite cũ,DevOps / QA,FEAT-M13-02,MAPPED,Được bao phủ bởi tính năng FEAT-M13-02 thuộc phân hệ M13.
+TC-M13-03,M13,Kiểm thử Tải Nghiệp vụ Java (50 Virtual Users đồng thời),QA Team,FEAT-M13-03,MAPPED,Được bao phủ bởi tính năng FEAT-M13-03 thuộc phân hệ M13.
+TC-M13-04,M13,Kiểm thử Tải Dịch vụ AI (5 yêu cầu hỏi đáp RAG đồng thời),QA Team,FEAT-M13-04,MAPPED,Được bao phủ bởi tính năng FEAT-M13-04 thuộc phân hệ M13.
+TC-M13-05,M13,Kiểm thử Phục hồi Thảm họa Cơ sở dữ liệu (Database Disaster Recovery),DevOps,FEAT-M13-05,MAPPED,Được bao phủ bởi tính năng FEAT-M13-05 thuộc phân hệ M13.
+TC-M13-06,M13,"Diễn tập sự cố: AI Service sập, Nghiệp vụ Java vẫn hoạt động bình thường",QA Team,FEAT-M13-06,MAPPED,Được bao phủ bởi tính năng FEAT-M13-06 thuộc phân hệ M13.
+TC-M13-07,M13,Đóng gói sản phẩm nghiệm thu hoàn chỉnh & Khởi chạy demo,GVHD / Reviewer,FEAT-M13-07,MAPPED,Được bao phủ bởi tính năng FEAT-M13-07 thuộc phân hệ M13.

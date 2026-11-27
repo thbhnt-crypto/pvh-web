@@ -1,0 +1,176 @@
+{
+  "version": "school-demo-v1",
+  "kind": "SYNTHETIC_DEMO_NOT_SCHOOL_POLICY",
+  "official": false,
+  "warning": "Dữ liệu minh họa cách dùng website, không phải thông tin hoặc quy định chính thức của nhà trường. Không chứa hồ sơ cá nhân.",
+  "entries": [
+    {
+      "id": "dang-nhap",
+      "slug": "chatbot-demo-v1-dang-nhap",
+      "title": "DEMO — Đăng nhập tài khoản",
+      "question": "Đăng nhập tài khoản ở đâu?",
+      "aliases": [
+        "Đăng nhập cổng trường như thế nào?",
+        "Tai khoan dang nhap o dau?"
+      ],
+      "answer": "Mở Cổng nội bộ, nhập tài khoản và mật khẩu DEMO. Không chia sẻ mật khẩu. Nếu không đăng nhập được, dùng Quên mật khẩu hoặc liên hệ quản trị tài khoản.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "quen-mat-khau",
+      "slug": "chatbot-demo-v1-quen-mat-khau",
+      "title": "DEMO — Quên mật khẩu",
+      "question": "Quên mật khẩu thì làm sao?",
+      "aliases": [
+        "Cách đặt lại mật khẩu?",
+        "Quen mat khau tai khoan"
+      ],
+      "answer": "Chọn Quên mật khẩu trên trang đăng nhập, nhập email tài khoản rồi mở thư đặt lại mật khẩu trong Mailpit của bản DEMO. Liên kết chỉ dùng một lần và có hạn.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "lien-ket-phu-huynh",
+      "slug": "chatbot-demo-v1-lien-ket-phu-huynh",
+      "title": "DEMO — Liên kết phụ huynh",
+      "question": "Phụ huynh liên kết với học sinh thế nào?",
+      "aliases": [
+        "Phụ huynh xác minh liên kết ở đâu?",
+        "Lien ket phu huynh hoc sinh"
+      ],
+      "answer": "Phụ huynh đăng nhập, mở Học vụ → Phụ huynh và gửi yêu cầu liên kết đúng học sinh. Giáo vụ xác minh trước khi phụ huynh được xem dữ liệu của con.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "xem-diem",
+      "slug": "chatbot-demo-v1-xem-diem",
+      "title": "DEMO — Hướng dẫn xem điểm",
+      "question": "Xem điểm học tập ở đâu?",
+      "aliases": [
+        "Hướng dẫn tra cứu điểm học tập",
+        "Xem diem hoc ky o dau?"
+      ],
+      "answer": "Đăng nhập, mở Tra cứu học tập cá nhân, chọn học sinh được phép xem và học kỳ. Hệ thống chỉ hiển thị điểm đã công bố; điểm chưa nhập khác điểm không.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "lich-hoc",
+      "slug": "chatbot-demo-v1-lich-hoc",
+      "title": "DEMO — Hướng dẫn xem lịch học",
+      "question": "Xem lịch học theo tuần ở đâu?",
+      "aliases": [
+        "Thời khóa biểu nằm ở đâu?",
+        "Xem lich hoc theo tuan"
+      ],
+      "answer": "Mở Tra cứu học tập cá nhân, chọn công cụ Lịch học, năm học và khoảng ngày. Giáo viên xem Báo giảng trong Sổ điểm; chọn đúng lớp và tuần.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "don-phep",
+      "slug": "chatbot-demo-v1-don-phep",
+      "title": "DEMO — Đơn xin nghỉ học",
+      "question": "Gửi đơn xin phép nghỉ học thế nào?",
+      "aliases": [
+        "Cách nộp đơn xin phép vắng học",
+        "Gui don xin nghi hoc"
+      ],
+      "answer": "Học sinh hoặc phụ huynh được xác minh mở Chuyên cần → Đơn phép, chọn ngày, buổi và ghi lý do. Chờ cán bộ duyệt; gửi đơn chưa đồng nghĩa đã được duyệt.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "bai-tap",
+      "slug": "chatbot-demo-v1-bai-tap",
+      "title": "DEMO — Nộp bài tập",
+      "question": "Nộp bài tập về nhà ở đâu?",
+      "aliases": [
+        "Hướng dẫn nộp bài tập trước hạn",
+        "Nop bai tap ve nha"
+      ],
+      "answer": "Mở Học tập → Bài tập, chọn bài còn hạn, nhập bài làm hoặc tải tệp rồi nộp. Kiểm tra trạng thái Đã nộp. Bài tập bị hủy hoặc quá hạn không nhận bài mới.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "quiz",
+      "slug": "chatbot-demo-v1-quiz",
+      "title": "DEMO — Tham gia Quiz",
+      "question": "Tham gia phòng Quiz thế nào?",
+      "aliases": [
+        "Nhập mã PIN Quiz ở đâu?",
+        "Tham gia phong quiz"
+      ],
+      "answer": "Mở Học tập → Quiz, nhập PIN do giáo viên cung cấp trước khi phòng bắt đầu. Mỗi câu chỉ gửi một đáp án trong thời gian cho phép. Kết quả hiện khi giáo viên kết thúc.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "thu-vien",
+      "slug": "chatbot-demo-v1-thu-vien",
+      "title": "DEMO — Mượn sách thư viện",
+      "question": "Đăng ký mượn sách thư viện thế nào?",
+      "aliases": [
+        "Cách đăng ký mượn tài liệu thư viện",
+        "Dang ky muon sach thu vien"
+      ],
+      "answer": "Đăng nhập, mở Thư viện, chọn tài liệu được phép mượn và gửi yêu cầu. Chờ thủ thư duyệt, nhận sách rồi trả theo ngày hẹn được ghi trên yêu cầu; không có hạn mặc định trong DEMO.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "ho-so",
+      "slug": "chatbot-demo-v1-ho-so",
+      "title": "DEMO — Nộp hồ sơ hành chính",
+      "question": "Nộp hồ sơ hành chính online thế nào?",
+      "aliases": [
+        "Xin cấp bản sao học bạ trực tuyến",
+        "Nop ho so thu tuc hanh chinh"
+      ],
+      "answer": "Mở Dịch vụ công, chọn thủ tục, điền thông tin và đính kèm tệp nếu cần. Sau khi gửi thành công, giữ mã HS- bí mật để tra cứu; không đăng mã lên nơi công cộng.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "tra-cuu-ho-so",
+      "slug": "chatbot-demo-v1-tra-cuu-ho-so",
+      "title": "DEMO — Tra cứu hồ sơ và ngày hẹn",
+      "question": "Tra cứu tiến độ hồ sơ thế nào?",
+      "aliases": [
+        "Xem ngày hẹn trả kết quả hồ sơ",
+        "Tra cuu tien do ho so"
+      ],
+      "answer": "Mở Dịch vụ công → Tra cứu, nhập đầy đủ mã HS- đã nhận. Kết quả có trạng thái, phản hồi, cán bộ phân công và ngày hẹn nếu đã được đặt; xem timeline để biết lịch sử xử lý.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    },
+    {
+      "id": "tuyen-sinh",
+      "slug": "chatbot-demo-v1-tuyen-sinh",
+      "title": "DEMO — Thông tin tuyển sinh DEMO",
+      "question": "Tìm thông tin tuyển sinh ở đâu?",
+      "aliases": [
+        "Xem hướng dẫn tuyển sinh lớp 10 ở đâu?",
+        "Thong tin tuyen sinh lop 10"
+      ],
+      "answer": "Mở chuyên mục Tuyển sinh trên cổng trường để xem hướng dẫn và đường dẫn cổng tuyển sinh. Bộ DEMO không quy định chỉ tiêu, học phí, điểm chuẩn hoặc thời gian tuyển sinh thực tế.",
+      "classification": "SCHOOL_KNOWLEDGE",
+      "public": true,
+      "sourceVersion": 1
+    }
+  ]
+}

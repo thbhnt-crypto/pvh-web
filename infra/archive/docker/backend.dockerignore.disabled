@@ -1,0 +1,10 @@
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+build/
+.gradle/
+.env*
+*.log
+.git
+.idea/
+.vscode/
