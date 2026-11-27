@@ -118,6 +118,7 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
         mustSee: [
           'Quản lý Người dùng & Quyền',
           'Phòng ban & Tổ chuyên môn',
+          'Tổ chuyên môn & Sinh hoạt',
           'Hồ sơ học sinh',
           'Hồ sơ cán bộ',
           'Học vụ & Lớp học',
@@ -134,6 +135,7 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
         password: 'Teacher@123',
         roleCode: 'R-GVCN',
         mustSee: [
+          'Tổ chuyên môn & Sinh hoạt',
           'Hồ sơ học sinh',
           'Hồ sơ cán bộ',
           'Học vụ & Lớp học',
@@ -158,7 +160,13 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
           'Sổ điểm & Kế hoạch',
           'Học bạ & Tổng kết',
         ],
-        mustNotSee: ['Báo cáo & Thống kê BGH', 'Hồ sơ cán bộ', 'Quản lý Người dùng & Quyền', 'Biên tập & xuất bản'],
+        mustNotSee: [
+          'Tổ chuyên môn & Sinh hoạt',
+          'Báo cáo & Thống kê BGH',
+          'Hồ sơ cán bộ',
+          'Quản lý Người dùng & Quyền',
+          'Biên tập & xuất bản',
+        ],
         extraCheck: async page => {
           await page.goto('/portal/hoc-vu');
           await expect(page.getByRole('tab', { name: 'Học sinh', exact: true })).toBeVisible();
@@ -185,7 +193,12 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
           'Sổ điểm & Kế hoạch',
           'Học bạ & Tổng kết',
         ],
-        mustNotSee: ['Báo cáo & Thống kê BGH', 'Hồ sơ cán bộ', 'Quản lý Người dùng & Quyền'],
+        mustNotSee: [
+          'Tổ chuyên môn & Sinh hoạt',
+          'Báo cáo & Thống kê BGH',
+          'Hồ sơ cán bộ',
+          'Quản lý Người dùng & Quyền',
+        ],
         extraCheck: async page => {
           await page.goto('/portal/hoc-vu');
           await expect(page.getByRole('tab', { name: 'Học sinh', exact: true })).toBeVisible();
@@ -206,6 +219,7 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
         roleCode: 'R-THU',
         mustSee: ['Thư viện & Mượn sách', 'Trợ lý AI Nhà trường'],
         mustNotSee: [
+          'Tổ chuyên môn & Sinh hoạt',
           'Học vụ & Lớp học',
           'Thời khóa biểu',
           'Điểm danh & Chuyên cần',

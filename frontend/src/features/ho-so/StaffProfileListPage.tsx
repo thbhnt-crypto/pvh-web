@@ -7,7 +7,6 @@ import { Briefcase, Eye } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { apiClient } from '@/api/client';
 import { profileApi } from './api';
-import { FIXTURE_DEPARTMENT_OPTIONS } from './fixtures';
 import { STAFF_POSITION_LABELS, getStaffPositionLabel } from './labels';
 import type { StaffProfileSummary } from './types';
 
@@ -27,10 +26,10 @@ export const StaffProfileListPage: React.FC = () => {
     retry: false,
   });
 
-  const departmentOptions =
-    departmentsQuery.data && departmentsQuery.data.length > 0
-      ? departmentsQuery.data.map((d) => ({ value: d.id, label: d.name }))
-      : FIXTURE_DEPARTMENT_OPTIONS.map((d) => ({ value: d.id, label: d.name }));
+  const departmentOptions = (departmentsQuery.data ?? []).map((d) => ({
+    value: d.id,
+    label: d.name,
+  }));
 
   const query = useQuery({
     queryKey: ['profiles', 'staff', user?.id, departmentId, position, q, page],
@@ -135,6 +134,11 @@ export const StaffProfileListPage: React.FC = () => {
           showIcon
           message="Không thể tải danh sách hồ sơ cán bộ"
           description={query.error instanceof Error ? query.error.message : 'Đã xảy ra lỗi truy cập.'}
+          action={
+            <Button size="small" onClick={() => void query.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
       )}
 

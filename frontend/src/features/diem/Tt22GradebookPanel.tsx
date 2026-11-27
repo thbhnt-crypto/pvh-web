@@ -38,6 +38,8 @@ import {
   computeSubjectTermResult,
   formatScoreNumber,
   getScoreColor,
+  isChuyenDeColumn,
+  isRegularGradebookColumn,
 } from './tt22Utils';
 import type {
   AbsenceType,
@@ -324,6 +326,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
         return <Typography.Text type="secondary">Chưa tạo</Typography.Text>;
       }
       const assessmentId = col.assessmentId;
+      const colDisplayLabel = isChuyenDeColumn(col) ? 'CĐ' : col.title;
       const cell = getEffectiveCell(row, assessmentId, attempt);
       const attempt1 = attempt === 2 ? getEffectiveCell(row, assessmentId, 1) : undefined;
       const makeupAllowed = attempt === 1 || canEnterMakeupAttempt(attempt1, cell);
@@ -369,13 +372,13 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
                 <Button
                   size="small"
                   type="link"
-                  aria-label={`Đề xuất sửa ${col.title} L${attempt} ${row.studentCode}`}
+                  aria-label={`Đề xuất sửa ${colDisplayLabel} L${attempt} ${row.studentCode}`}
                   style={{ padding: 0, height: 20, fontSize: 11 }}
                   icon={<FilePenLine size={12} />}
                   onClick={() => {
                     setChangeTarget({
                       studentName: row.fullName,
-                      assessmentTitle: attempt === 2 ? `${col.title} (Thi bù L2)` : col.title,
+                      assessmentTitle: attempt === 2 ? `${colDisplayLabel} (Thi bù L2)` : colDisplayLabel,
                       cell: cell!,
                     });
                     setEvidenceName('');
@@ -427,7 +430,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
               size="small"
               allowClear
               placeholder="Chọn"
-              aria-label={`${col.title} L${attempt} ${row.studentCode}`}
+              aria-label={`${colDisplayLabel} L${attempt} ${row.studentCode}`}
               style={{ width: 98 }}
               value={cell?.commentValue ?? undefined}
               onChange={(val) =>
@@ -448,7 +451,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
               max={10}
               step={0.1}
               precision={1}
-              aria-label={`${col.title} L${attempt} ${row.studentCode}`}
+              aria-label={`${colDisplayLabel} L${attempt} ${row.studentCode}`}
               style={{ width: 72 }}
               value={cell?.value ?? null}
               onChange={(val) =>
@@ -472,11 +475,11 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
           {attempt === 1 && (
             <Popover
               trigger="click"
-              title={`Trạng thái dự thi — ${row.fullName} (${col.title})`}
+              title={`Trạng thái dự thi — ${row.fullName} (${colDisplayLabel})`}
               content={
                 <Space direction="vertical" size="small" style={{ width: 230 }}>
                   <Select<AbsenceType>
-                    aria-label={`Trạng thái vắng ${col.title} ${row.studentCode}`}
+                    aria-label={`Trạng thái vắng ${colDisplayLabel} ${row.studentCode}`}
                     style={{ width: '100%' }}
                     value={absenceType}
                     onChange={(nextAbs) =>
@@ -504,7 +507,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
               <Button
                 size="small"
                 type={absenceType === 'NONE' ? 'text' : 'default'}
-                aria-label={`Đánh dấu vắng ${col.title} ${row.studentCode}`}
+                aria-label={`Đánh dấu vắng ${colDisplayLabel} ${row.studentCode}`}
                 style={{ padding: '0 4px', fontSize: 11, height: 22 }}
               >
                 {absenceType === 'NONE' ? 'Vắng?' : ABSENCE_TYPE_SHORT_LABELS[absenceType]}
@@ -517,9 +520,24 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
 
     const dynamicCols: ColumnsType<GradebookStudentRow> = [];
     for (const col of book.columns) {
+      const isCd = isChuyenDeColumn(col);
+      const headerNode = isCd ? (
+        <Tooltip
+          title={
+            col.title && col.title.toUpperCase() !== 'CĐ'
+              ? `${col.title} (Điều 6 khoản 3 TT22)`
+              : 'ĐĐGtx cụm chuyên đề học tập (Điều 6 khoản 3 TT22)'
+          }
+        >
+          <span style={{ color: '#0F766E', fontWeight: 700 }}>CĐ</span>
+        </Tooltip>
+      ) : (
+        col.title
+      );
+
       if (col.maxAttempts >= 2) {
         dynamicCols.push({
-          title: col.title,
+          title: headerNode,
           key: col.key,
           children: [
             {
@@ -538,7 +556,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
         });
       } else {
         dynamicCols.push({
-          title: col.title,
+          title: headerNode,
           key: col.key,
           width: 125,
           render: (_, row, idx) => renderCellEditor(col, 1, row, idx),
@@ -616,11 +634,21 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
         showIcon
         message="Không thể tải sổ điểm lớp – môn"
         description={query.error instanceof Error ? query.error.message : 'Lỗi truy cập sổ điểm'}
+        action={
+          <Button size="small" onClick={() => void query.refetch()}>
+            Thử lại
+          </Button>
+        }
       />
     );
   }
 
   if (!book) return null;
+
+  const regularColsCount =
+    book.columns.filter((c) => isRegularGradebookColumn(c)).length || book.txCount;
+  const hasChuyenDeCol = book.columns.some((c) => isChuyenDeColumn(c));
+  const baseTxCount = hasChuyenDeCol ? Math.max(2, regularColsCount - 1) : regularColsCount;
 
   return (
     <Space direction="vertical" size="middle" style={{ width: '100%', minWidth: 0 }}>
@@ -646,14 +674,12 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
             </Typography.Text>
             <Tag color="blue">{EVALUATION_MODE_LABELS[book.evaluationMode]}</Tag>
             <Tag color="geekblue">
-              {book.periodsPerYear} tiết/năm → {book.txCount} cột ĐĐGtx
+              {book.periodsPerYear} tiết/năm →{' '}
+              {hasChuyenDeCol ? `${baseTxCount} cột ĐĐGtx + 1 CĐ` : `${regularColsCount} cột ĐĐGtx`}
             </Tag>
             <Tag color={GRADEBOOK_STATUS_COLORS[book.status]}>
               {GRADEBOOK_STATUS_LABELS[book.status]} (v{book.version})
             </Tag>
-            {query.data?.fromFixture && (
-              <Tag color="gold">Dữ liệu mẫu TT22 · Tự chuyển API thật khi gộp</Tag>
-            )}
           </Space>
 
           <Space wrap>
@@ -738,7 +764,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
         <div style={{ marginTop: 8, fontSize: 12, color: '#475569' }}>
           {isCommentSubject
             ? 'Quy tắc Thông tư 22 (môn nhận xét): Đánh giá Đạt / Chưa đạt; đạt tất cả cột thường xuyên và định kỳ thì xếp loại Đạt.'
-            : `Công thức Thông tư 22: ĐTBmhk = (Tổng ${book.txCount} cột TX + 2 × GK + 3 × CK) / ${book.txCount + 5} (làm tròn 1 chữ số thập phân). Vắng có phép được thi bù ở Lần 2; vắng không phép chưa thi bù tính 0 điểm.`}
+            : `Công thức Thông tư 22: ĐTBmhk = (Tổng ${regularColsCount} cột ĐĐGtx${hasChuyenDeCol ? ' [gồm CĐ]' : ''} + 2 × GK + 3 × CK) / ${regularColsCount + 5} (làm tròn 1 chữ số thập phân). Vắng có phép được thi bù ở Lần 2; vắng không phép chưa thi bù tính 0 điểm.`}
         </div>
       </Card>
 

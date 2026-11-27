@@ -22,7 +22,6 @@ import { Award, CheckCircle2, FileCheck2, FileSpreadsheet, Printer } from 'lucid
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { diemApi } from './api';
-import { FIXTURE_GRADING_STUDENTS } from './fixtures';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -64,6 +63,18 @@ const TranscriptYearSection: React.FC<{
 }> = ({ yearItem, componentTerm, onSign, signing, onExportYear }) => {
   const hk1Summary = yearItem.terms.find((t) => t.termNumber === 1);
   const hk2Summary = yearItem.terms.find((t) => t.termNumber === 2);
+  const visibleSubjects = yearItem.subjects.filter((r) => r.subjectId !== 'CHUYEN_DE');
+  const maxTxCols = Math.max(
+    4,
+    ...visibleSubjects.map((r) => {
+      const term = r.terms.find((t) => t.termNumber === componentTerm);
+      return term?.txScores?.length ?? 0;
+    })
+  );
+  const hasSeparateCdCol = visibleSubjects.some((r) => {
+    const term = r.terms.find((t) => t.termNumber === componentTerm);
+    return term?.chuyenDeScore !== undefined;
+  });
 
   const columns: ColumnsType<TranscriptSubjectRow> = [
     {
@@ -85,8 +96,8 @@ const TranscriptYearSection: React.FC<{
         </Space>
       ),
     },
-    ...[0, 1, 2, 3].map((idx) => ({
-      title: `TX${idx + 1}`,
+    ...Array.from({ length: maxTxCols }, (_, idx) => ({
+      title: idx >= 4 ? 'CĐ' : `TX${idx + 1}`,
       key: `tx-${idx}`,
       width: 64,
       align: 'center' as const,
@@ -95,6 +106,20 @@ const TranscriptYearSection: React.FC<{
         return renderScoreOrComment(term?.txScores?.[idx], r.evaluationMode === 'COMMENT');
       },
     })),
+    ...(hasSeparateCdCol
+      ? [
+          {
+            title: 'CĐ',
+            key: 'tx-cd',
+            width: 64,
+            align: 'center' as const,
+            render: (_: unknown, r: TranscriptSubjectRow) => {
+              const term = r.terms.find((t) => t.termNumber === componentTerm);
+              return renderScoreOrComment(term?.chuyenDeScore, r.evaluationMode === 'COMMENT');
+            },
+          },
+        ]
+      : []),
     {
       title: `GK (HK${componentTerm})`,
       key: 'gk',
@@ -279,7 +304,7 @@ const TranscriptYearSection: React.FC<{
         pagination={false}
         scroll={{ x: 980 }}
         columns={columns}
-        dataSource={yearItem.subjects}
+        dataSource={visibleSubjects}
         style={{ marginBottom: 16 }}
       />
 
@@ -365,28 +390,19 @@ export const StudentTranscriptPage: React.FC = () => {
   const studentsQuery = useQuery({
     queryKey: ['academic', 'transcript-student-options', user?.id],
     queryFn: () => academicApi.students({ size: 100 }),
-    enabled: !isStudent,
     retry: false,
   });
 
-  const studentOptions =
-    studentsQuery.data?.items && studentsQuery.data.items.length > 0
-      ? studentsQuery.data.items.map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName} (${s.className ?? 'THPT'})`,
-        }))
-      : FIXTURE_GRADING_STUDENTS.map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName} (${s.className})`,
-        }));
+  const studentOptions = (studentsQuery.data?.items ?? []).map((s) => ({
+    value: s.id,
+    label: `${s.studentCode} — ${s.fullName} (${s.className ?? 'THPT'})`,
+  }));
 
   const parsedRouteId = routeStudentId ? Number(routeStudentId) : undefined;
   const effectiveStudentId =
-    parsedRouteId && Number.isFinite(parsedRouteId)
+    parsedRouteId && Number.isFinite(parsedRouteId) && parsedRouteId > 0
       ? parsedRouteId
-      : isStudent
-        ? (user?.id ?? 14)
-        : (studentOptions[0]?.value ?? 1);
+      : studentOptions[0]?.value;
 
   const [componentTerm, setComponentTerm] = useState<1 | 2>(1);
   const [activeYearTab, setActiveYearTab] = useState<string>('ALL_3_YEARS');
@@ -395,14 +411,15 @@ export const StudentTranscriptPage: React.FC = () => {
 
   const transcriptQuery = useQuery({
     queryKey: ['diem', 'transcript', effectiveStudentId, user?.id],
-    queryFn: () => diemApi.getStudentTranscript(effectiveStudentId, user),
+    queryFn: () => diemApi.getStudentTranscript(effectiveStudentId!, user),
     enabled: !!effectiveStudentId,
+    retry: false,
   });
 
   const signMutation = useMutation({
     mutationFn: (yearItem: TranscriptYear) =>
       diemApi.signTranscript(
-        effectiveStudentId,
+        effectiveStudentId!,
         yearItem.academicYearId,
         { revision: yearItem.signoff.revision },
         user
@@ -421,7 +438,7 @@ export const StudentTranscriptPage: React.FC = () => {
 
   const exportMutation = useMutation({
     mutationFn: (academicYearId?: number) =>
-      diemApi.exportTranscriptHtml(effectiveStudentId, academicYearId, user),
+      diemApi.exportTranscriptHtml(effectiveStudentId!, academicYearId, user),
     onSuccess: (res) => {
       setActionError(null);
       setExportPreviewHtml(res.data);
@@ -449,7 +466,34 @@ export const StudentTranscriptPage: React.FC = () => {
   };
 
   return (
-    <Space direction="vertical" size="large" style={{ width: '100%', minWidth: 0 }}>
+    <Space
+      className="pvh-transcript-page"
+      direction="vertical"
+      size="large"
+      style={{ width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden' }}
+    >
+      <style>{`
+        .pvh-transcript-page .ant-card-head-wrapper {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .pvh-transcript-page .ant-card-head-title,
+        .pvh-transcript-page .ant-card-extra {
+          white-space: normal;
+          min-width: 0;
+          max-width: 100%;
+        }
+        .pvh-transcript-page .ant-descriptions-view {
+          overflow-x: auto;
+        }
+        .pvh-transcript-page code {
+          word-break: break-all;
+        }
+        .pvh-transcript-page .ant-segmented {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+      `}</style>
       <div
         style={{
           display: 'flex',
@@ -497,13 +541,11 @@ export const StudentTranscriptPage: React.FC = () => {
             type="primary"
             icon={<Printer size={16} />}
             loading={exportMutation.isPending}
+            disabled={!effectiveStudentId || !transcript}
             onClick={() => exportMutation.mutate(undefined)}
           >
             In A4 / Lưu PDF (3 năm)
           </Button>
-          {transcriptQuery.data?.fromFixture && (
-            <Tag color="gold">Dữ liệu mẫu 3 năm · Tự chuyển API thật khi gộp</Tag>
-          )}
         </Space>
       </div>
 
@@ -517,6 +559,32 @@ export const StudentTranscriptPage: React.FC = () => {
         />
       )}
 
+      {studentsQuery.error && !parsedRouteId && (
+        <Alert
+          type="error"
+          showIcon
+          message="Không thể tải danh sách học sinh"
+          description={
+            studentsQuery.error instanceof Error
+              ? studentsQuery.error.message
+              : 'Lỗi tải danh sách học sinh'
+          }
+          action={
+            <Button size="small" onClick={() => void studentsQuery.refetch()}>
+              Thử lại
+            </Button>
+          }
+        />
+      )}
+
+      {studentsQuery.isSuccess && !effectiveStudentId && (
+        <Alert
+          type="warning"
+          showIcon
+          message="Chưa có học sinh phù hợp trong phạm vi truy cập Học bạ của tài khoản hiện tại."
+        />
+      )}
+
       {transcriptQuery.error && (
         <Alert
           type="error"
@@ -526,6 +594,11 @@ export const StudentTranscriptPage: React.FC = () => {
             transcriptQuery.error instanceof Error
               ? transcriptQuery.error.message
               : 'Lỗi truy cập Học bạ'
+          }
+          action={
+            <Button size="small" onClick={() => void transcriptQuery.refetch()}>
+              Thử lại
+            </Button>
           }
         />
       )}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useAuth } from '@/context/useAuth';
 import { getLibraryApiPrefix } from '../api';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 import { mountTextbookReader } from '../legacy/textbookReader';
@@ -7,6 +8,7 @@ import '../styles/textbooks.css';
 
 export const LibraryTextbookReaderPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { isAuthenticated } = useAuth();
   const readerRef = useRef<HTMLDivElement | null>(null);
   const isValidId = Boolean(id && /^\d{1,14}$/.test(id));
 
@@ -19,12 +21,13 @@ export const LibraryTextbookReaderPage: React.FC = () => {
     const cleanup = mountTextbookReader(readerRef.current, {
       bookId: id,
       apiPrefix: getLibraryApiPrefix(),
+      syncServerProgress: isAuthenticated,
       onLoaded: data => {
         document.title = `Đọc ${data.book.title} | Thư viện ${SCHOOL_DISPLAY_NAME}`;
       },
     });
     return cleanup;
-  }, [isValidId, id]);
+  }, [isValidId, id, isAuthenticated]);
 
   if (!isValidId || !id) {
     return (

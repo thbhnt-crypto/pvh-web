@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Search } from 'lucide-react';
+import { useAuth } from '@/context/useAuth';
 import {
   fetchLibraryCatalog,
   foldVietnamese,
@@ -11,6 +12,11 @@ import {
   searchLibraryBooks,
   type OpenBook,
 } from '../api';
+import {
+  formatLibraryBusinessError,
+  schoolLibraryApi,
+  type BookTitleDto,
+} from '../physicalApi';
 
 type SearchField = 'all' | 'title' | 'author' | 'topic' | 'classification';
 
@@ -51,6 +57,10 @@ function buildPaginationWindow(current: number, total: number): Array<number | '
 
 export const LibraryCatalogPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const queryClient = useQueryClient();
+  const { isAuthenticated } = useAuth();
+  const [loanBanner, setLoanBanner] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   const keywordParam = (searchParams.get('keyword') || '').trim().slice(0, 120);
   const fieldParam = parseField(searchParams.get('field'));
@@ -73,6 +83,31 @@ export const LibraryCatalogPage: React.FC = () => {
     queryFn: ({ signal }) => searchLibraryBooks(keywordParam, 0, signal),
     enabled: keywordParam.length > 0,
     staleTime: 60_000,
+  });
+
+  const physicalQuery = useQuery({
+    queryKey: ['thu-vien', 'physical-titles', keywordParam],
+    queryFn: () => schoolLibraryApi.listPhysicalTitles({ q: keywordParam || undefined, page: 1, size: 8 }),
+    retry: false,
+    staleTime: 60_000,
+  });
+
+  const requestLoanMutation = useMutation({
+    mutationFn: (bookTitle: BookTitleDto) => schoolLibraryApi.createLoanRequest(bookTitle.id),
+    onSuccess: (created) => {
+      setLoanBanner({
+        kind: 'ok',
+        text: `Đã gửi đăng ký mượn sách giấy "${created.bookTitle || created.title || ''}" — vui lòng theo dõi trong mục Thẻ & sách của tôi.`,
+      });
+      void queryClient.invalidateQueries({ queryKey: ['thu-vien', 'physical-titles'] });
+      void queryClient.invalidateQueries({ queryKey: ['thu-vien', 'my-overview'] });
+    },
+    onError: (err) => {
+      setLoanBanner({
+        kind: 'err',
+        text: formatLibraryBusinessError(err),
+      });
+    },
   });
 
   const categories = useMemo(() => {
@@ -440,6 +475,141 @@ export const LibraryCatalogPage: React.FC = () => {
                   <div key={idx} className="tv-skeleton" />
                 ))}
               </div>
+            )}
+
+            {/* Kho sách giấy vật lý tại Thư viện trường (V34) */}
+            {(physicalQuery.data?.items?.length ?? 0) > 0 && (
+              <section
+                className="tv-detail-card"
+                style={{ marginTop: 28 }}
+                aria-label="Sách giấy tại Thư viện trường"
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: 8,
+                    marginBottom: 14,
+                  }}
+                >
+                  <h2 style={{ fontSize: 19, fontWeight: 700, color: '#163d61', margin: 0 }}>
+                    Sách giấy tại Thư viện trường (Mượn trực tiếp bằng thẻ)
+                  </h2>
+                  <Link to="/thu-vien-moi/app" className="tv-link-primary">
+                    Thẻ &amp; sách của tôi →
+                  </Link>
+                </div>
+
+                {loanBanner && (
+                  <div
+                    role="alert"
+                    className="tv-alert"
+                    style={{
+                      marginBottom: 14,
+                      borderColor: loanBanner.kind === 'ok' ? '#86EFAC' : '#FCA5A5',
+                      backgroundColor: loanBanner.kind === 'ok' ? '#F0FDF4' : '#FEF2F2',
+                      color: loanBanner.kind === 'ok' ? '#166534' : '#991B1B',
+                    }}
+                  >
+                    {loanBanner.text}
+                  </div>
+                )}
+
+                <div className="tv-book-list">
+                  {(physicalQuery.data?.items ?? []).map((item) => (
+                    <article
+                      key={`phys-${item.id}`}
+                      className="tv-book-card book-item"
+                      data-physical-title-id={item.id}
+                    >
+                      <div
+                        className="tv-book-cover-link"
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          background: '#EFF6FF',
+                          color: '#1E3A8A',
+                          fontWeight: 700,
+                          fontSize: 13,
+                          textAlign: 'center',
+                          padding: 8,
+                          borderRadius: 6,
+                        }}
+                      >
+                        {item.coverUrl ? (
+                          <img
+                            src={item.coverUrl}
+                            alt=""
+                            className="tv-book-cover"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
+                        ) : (
+                          <span>Sách giấy · {item.category || 'THPT'}</span>
+                        )}
+                      </div>
+
+                      <div>
+                        <h3 className="tv-book-title" style={{ marginBottom: 6 }}>
+                          {item.title}
+                        </h3>
+                        <div className="tv-book-meta">
+                          <div>
+                            <strong>Tác giả:</strong> {item.authors || 'Nhiều tác giả'}
+                          </div>
+                          <div>
+                            <strong>Nhà xuất bản:</strong> {item.publisher || 'NXB Giáo dục VN'}
+                          </div>
+                          <div>
+                            <strong>Vị trí kệ:</strong> {item.shelfLocation || 'Phòng đọc chính'}
+                          </div>
+                          <div>
+                            <strong>ISBN / Mã:</strong> {item.isbn || item.externalId || `#${item.id}`}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="tv-book-availability">
+                        <div>
+                          <strong>Số bản còn:</strong>{' '}
+                          <span
+                            style={{
+                              fontWeight: 700,
+                              color: item.availableCopies > 0 ? '#15803D' : '#DC2626',
+                            }}
+                          >
+                            {item.availableCopies} / {item.totalCopies} bản
+                          </span>
+                        </div>
+                        <div style={{ marginTop: 8 }}>
+                          {!isAuthenticated ? (
+                            <Link
+                              to={`/login?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`}
+                              className="tv-btn-outline"
+                            >
+                              Đăng ký mượn
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              className="tv-btn-primary"
+                              disabled={
+                                item.availableCopies <= 0 || requestLoanMutation.isPending
+                              }
+                              onClick={() => requestLoanMutation.mutate(item)}
+                            >
+                              {item.availableCopies > 0 ? 'Đăng ký mượn' : 'Tạm hết bản rảnh'}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         </div>

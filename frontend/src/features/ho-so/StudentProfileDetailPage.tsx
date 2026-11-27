@@ -25,6 +25,7 @@ import {
 import { ArrowLeft, Edit3, Plus, ShieldAlert, Trash2, Users } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { profileApi } from './api';
+import { StudentAffairsTab } from './StudentAffairsTab';
 import {
   FAMILY_RELATION_LABELS,
   formatProfileDate,
@@ -32,7 +33,6 @@ import {
   getFamilyRelationLabel,
   getGenderLabel,
   getPolicyFlagLabel,
-  getRewardLevelLabel,
   getStudentStatusColor,
   getStudentStatusLabel,
 } from './labels';
@@ -71,13 +71,6 @@ export const StudentProfileDetailPage: React.FC = () => {
     queryKey: ['profiles', 'student-attendance', user?.id, numericId],
     queryFn: () => profileApi.getStudentAttendanceSummary(numericId, user),
     enabled: validId && activeTab === 'attendance' && detailQuery.isSuccess,
-    retry: false,
-  });
-
-  const rewardsQuery = useQuery({
-    queryKey: ['profiles', 'student-rewards', user?.id, numericId],
-    queryFn: () => profileApi.getStudentRewards(numericId, user),
-    enabled: validId && activeTab === 'rewards' && detailQuery.isSuccess,
     retry: false,
   });
 
@@ -149,6 +142,11 @@ export const StudentProfileDetailPage: React.FC = () => {
               ? detailQuery.error.message
               : 'Hồ sơ học sinh nằm ngoài phạm vi phân quyền của tài khoản hiện tại.'
           }
+          action={
+            <Button size="small" onClick={() => void detailQuery.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
         <Link to="/portal/ho-so-hoc-sinh">
           <Button icon={<ArrowLeft size={16} />}>Quay lại danh sách học sinh</Button>
@@ -166,9 +164,6 @@ export const StudentProfileDetailPage: React.FC = () => {
         <Link to="/portal/ho-so-hoc-sinh">
           <Button icon={<ArrowLeft size={16} />}>Danh sách học sinh</Button>
         </Link>
-        {detailQuery.data.fromFixture && (
-          <Tag color="gold">Dữ liệu mẫu hợp đồng · Tự chuyển API thật khi sẵn sàng</Tag>
-        )}
       </div>
 
       {/* Header Summary Card */}
@@ -530,26 +525,10 @@ export const StudentProfileDetailPage: React.FC = () => {
             {
               key: 'rewards',
               label: 'Khen thưởng/Kỷ luật',
-              children: rewardsQuery.error ? (
-                <Alert type="error" showIcon message={(rewardsQuery.error as Error).message} />
-              ) : (rewardsQuery.data?.data.length ?? 0) === 0 ? (
-                <Empty description="Chưa có hồ sơ khen thưởng hoặc kỷ luật cá nhân ở giai đoạn hiện tại." />
-              ) : (
-                <Table
-                  rowKey={(r, i) => String(r.id ?? i)}
-                  loading={rewardsQuery.isLoading}
-                  dataSource={rewardsQuery.data?.data ?? []}
-                  pagination={false}
-                  columns={[
-                    { title: 'Danh hiệu / Nội dung', dataIndex: 'title' },
-                    {
-                      title: 'Cấp quyết định',
-                      dataIndex: 'level',
-                      render: (lv: string | null | undefined) => getRewardLevelLabel(lv),
-                    },
-                    { title: 'Số quyết định', dataIndex: 'decisionNo', render: (v: string | null | undefined) => v || '—' },
-                    { title: 'Ngày hiệu lực', render: (_, r) => formatProfileDate(r.effectiveDate ?? r.date) },
-                  ]}
+              children: (
+                <StudentAffairsTab
+                  studentId={profile.id}
+                  studentName={profile.identity.fullName}
                 />
               ),
             },
@@ -557,7 +536,16 @@ export const StudentProfileDetailPage: React.FC = () => {
               key: 'library',
               label: 'Thư viện',
               children: libraryQuery.error ? (
-                <Alert type="error" showIcon message={(libraryQuery.error as Error).message} />
+                <Alert
+                  type="error"
+                  showIcon
+                  message={(libraryQuery.error as Error).message}
+                  action={
+                    <Button size="small" onClick={() => void libraryQuery.refetch()}>
+                      Thử lại
+                    </Button>
+                  }
+                />
               ) : (libraryQuery.data?.data.length ?? 0) === 0 ? (
                 <Empty description="Chưa phát sinh lượt mượn sách tại thư viện trường ở giai đoạn hiện tại." />
               ) : (
@@ -566,11 +554,66 @@ export const StudentProfileDetailPage: React.FC = () => {
                   loading={libraryQuery.isLoading}
                   dataSource={libraryQuery.data?.data ?? []}
                   pagination={false}
+                  scroll={{ x: 680 }}
                   columns={[
+                    {
+                      title: 'Loại sách',
+                      dataIndex: 'kind',
+                      width: 120,
+                      render: (k: string | undefined) =>
+                        k === 'DIGITAL' ? (
+                          <Tag color="blue">Sách số</Tag>
+                        ) : (
+                          <Tag color="geekblue">Sách giấy</Tag>
+                        ),
+                    },
                     { title: 'Nhan đề sách', dataIndex: 'title' },
-                    { title: 'Ngày mượn', dataIndex: 'borrowedAt', render: (d: string) => formatProfileDate(d) },
-                    { title: 'Hạn trả', dataIndex: 'dueAt', render: (d: string | null | undefined) => formatProfileDate(d) },
-                    { title: 'Trạng thái', dataIndex: 'status' },
+                    {
+                      title: 'Mã vạch / Mã sách',
+                      key: 'ref',
+                      width: 145,
+                      render: (_, r) =>
+                        r.barcodeOrRef || r.barcode || r.bookCode ? (
+                          <code>{r.barcodeOrRef || r.barcode || r.bookCode}</code>
+                        ) : (
+                          '—'
+                        ),
+                    },
+                    {
+                      title: 'Ngày mượn',
+                      dataIndex: 'borrowedAt',
+                      width: 120,
+                      render: (d: string) => formatProfileDate(d),
+                    },
+                    {
+                      title: 'Hạn trả',
+                      dataIndex: 'dueAt',
+                      width: 120,
+                      render: (d: string | null | undefined) => formatProfileDate(d),
+                    },
+                    {
+                      title: 'Trạng thái',
+                      key: 'status',
+                      width: 160,
+                      render: (_, r) => (
+                        <Space size={4}>
+                          <Tag
+                            color={
+                              r.status === 'OVERDUE'
+                                ? 'error'
+                                : r.status === 'RETURNED'
+                                  ? 'success'
+                                  : 'processing'
+                            }
+                          >
+                            {r.status}
+                          </Tag>
+                          {typeof r.lateDays === 'number' && r.lateDays > 0 && (
+                            <Tag color="red">Trễ {r.lateDays} ngày</Tag>
+                          )}
+                        </Space>
+                      ),
+                    },
                   ]}
                 />
               ),
