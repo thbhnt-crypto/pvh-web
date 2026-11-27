@@ -66,3 +66,6 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 ## Tóm tắt
 - ✅ 11 mục · 🟡 14 mục · 🔧 đợt 3 (DT, TKB, DL-07..09) · ⬜ TCM, TV, NHD, TH-06/07/10/11, DT-03, DL-10/11.
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
+
+## Lỗi phát hiện và đã sửa
+- **2026-11-28 04:05, cầu thư viện chặn POST qua 5173** (`d3b2e89`): từ lúc tích hợp, chat, đăng ký/đăng nhập, mượn sách và lưu vị trí đọc của `/thu-vien-so/` bị 403 khi mở qua 127.0.0.1:5173; các API GET vẫn chạy bình thường. Kiểm tra parity trước đó chỉ phủ GET nên không bắt được. Đã sửa và thử lại. **Đợt nghiệm thu phải thử cả thao tác POST** (chat, đăng ký, đăng nhập, mượn, lưu vị trí) qua 5173, không chỉ GET.
