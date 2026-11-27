@@ -34,6 +34,24 @@ public class Subject {
     @Builder.Default
     private int weeklyPeriods = 2;
 
+    @Column(name = "evaluation_mode", nullable = false, length = 8)
+    @Builder.Default
+    private String evaluationMode = "SCORE";
+
+    @Column(name = "periods_per_year")
+    private Integer periodsPerYear;
+
+    @Column(name = "periods_per_week")
+    private Integer periodsPerWeek;
+
+    @Column(name = "is_compulsory", nullable = false)
+    @Builder.Default
+    private boolean compulsory = false;
+
+    @Column(name = "subject_group", nullable = false, length = 20)
+    @Builder.Default
+    private String subjectGroup = "ELECTIVE";
+
     @Column(name = "created_at", nullable = false, updatable = false)
     @Builder.Default
     private Instant createdAt = Instant.now();

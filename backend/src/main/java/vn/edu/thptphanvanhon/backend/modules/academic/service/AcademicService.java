@@ -129,6 +129,7 @@ public class AcademicService {
         access.manage(p); if (!id.equals(r.id())) throw invalid("Không được đổi mã môn học");
         var s=subjects.findById(id).orElseGet(() -> Subject.builder().id(id).build());
         s.setName(r.name().trim()); s.setCredits(r.credits()); s.setWeeklyPeriods(r.weeklyPeriods());
+        s.setPeriodsPerWeek(r.weeklyPeriods()); s.setPeriodsPerYear(r.weeklyPeriods() * 35);
         s.setDepartment(r.departmentId()==null || r.departmentId().isBlank()?null:required(departments.findById(r.departmentId())));
         subjects.save(s); event(p,"SUBJECT_SAVED",id); return subjectDto(s);
     }

@@ -1,4 +1,4 @@
-"""Create the synthetic M2 people dataset on an explicitly guarded local demo database."""
+"""Create the synthetic M2+M3 school dataset on an explicitly guarded local demo database."""
 import argparse
 import json
 import os
@@ -8,18 +8,23 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parent.parent.parent
 SEED = 27112026
 YEARS = (2024, 2025, 2026)
 CURRENT = YEARS[-1]
 PER_CLASS = 42
+DEFAULT_DEMO_PASSWORD = "Demo@2026"
+
 FAMILY_NAMES = ["Nguyễn", "Trần", "Lê", "Phạm", "Huỳnh", "Võ", "Phan", "Đặng", "Bùi", "Đỗ", "Hồ", "Mai", "Lý"]
 FEMALE_MIDDLE = ["Thị", "Ngọc", "Minh", "Hồng", "Bảo", "Thanh", "Khánh"]
 MALE_MIDDLE = ["Văn", "Minh", "Đức", "Gia", "Nhật", "Hữu", "Hoàng"]
 FEMALE_NAMES = ["Anh", "Chi", "Hà", "Hân", "Hương", "Linh", "Mai", "My", "Ngân", "Nhi", "Thảo", "Trâm", "Vy"]
 MALE_NAMES = ["An", "Bảo", "Đạt", "Duy", "Hải", "Hiếu", "Hùng", "Khang", "Long", "Nam", "Phúc", "Quân", "Trí"]
 ADDRESSES = ["Xã Bà Điểm, TP.HCM", "Xã Hóc Môn, TP.HCM", "Phường Đông Hưng Thuận, TP.HCM", "Phường Trung Mỹ Tây, TP.HCM"]
+
 SUBJECTS = {
     "TO_TOAN": ("Tổ Toán", {"TOAN": 6}),
     "TO_VAN": ("Tổ Ngữ văn", {"VAN": 6}),
@@ -34,6 +39,33 @@ OFFICES = {"VAN_PHONG": "Văn phòng", "GIAM_THI": "Giám thị", "BGH": "Ban Gi
 SUPPORT = [
     ("giao_vu", "VAN_PHONG"), ("van_phong", "VAN_PHONG"), ("van_phong", "VAN_PHONG"),
     ("thu_thu", "VAN_PHONG"), ("ke_toan", "VAN_PHONG"), ("y_te", "VAN_PHONG"), ("giam_thi", "GIAM_THI"),
+]
+
+CURRICULUM_META = {
+    "TOAN": ("SCORE", 105, 3, True),
+    "VAN": ("SCORE", 105, 3, True),
+    "ANH": ("SCORE", 105, 3, False),
+    "SU": ("SCORE", 52, 2, False),
+    "THE_DUC": ("COMMENT", 70, 2, False),
+    "QPAN": ("SCORE", 35, 1, False),
+    "HDTN_HN": ("COMMENT", 105, 3, False),
+    "GD_DIA_PHUONG": ("COMMENT", 35, 1, False),
+    "LY": ("SCORE", 70, 2, False),
+    "HOA": ("SCORE", 70, 2, False),
+    "SINH": ("SCORE", 70, 2, False),
+    "DIA": ("SCORE", 70, 2, False),
+    "GDCD": ("SCORE", 70, 2, False),
+    "TIN_HOC": ("SCORE", 70, 2, False),
+    "CONG_NGHE": ("SCORE", 70, 2, False),
+    "CHUYEN_DE": ("SCORE", 105, 3, False),
+}
+
+COMPULSORY_SUBJECTS = ["TOAN", "VAN", "ANH", "SU", "THE_DUC", "QPAN", "HDTN_HN", "GD_DIA_PHUONG"]
+COMBINATIONS = [
+    {"code": "DS-KHTN-1", "name": "Tổ hợp KHTN 1 (Lí – Hóa – Sinh – Tin)", "subjects": ["LY", "HOA", "SINH", "TIN_HOC"]},
+    {"code": "DS-KHTN-2", "name": "Tổ hợp KHTN 2 (Lí – Hóa – Tin – Công nghệ)", "subjects": ["LY", "HOA", "TIN_HOC", "CONG_NGHE"]},
+    {"code": "DS-KHXH-1", "name": "Tổ hợp KHXH 1 (Địa – GDKT&PL – Tin – Công nghệ)", "subjects": ["DIA", "GDCD", "TIN_HOC", "CONG_NGHE"]},
+    {"code": "DS-KHXH-2", "name": "Tổ hợp KHXH 2 (Lí – Địa – GDKT&PL – Sinh)", "subjects": ["LY", "DIA", "GDCD", "SINH"]},
 ]
 
 
@@ -87,10 +119,25 @@ def staff_data(rng):
     return staff, pools, roster
 
 
+def build_rooms():
+    rooms = []
+    for position in range(12):
+        floor = 1 + position // 4
+        num = position % 4 + 1
+        code = f"DS-P{floor}0{num}"
+        rooms.append({"code": code, "name": f"Phòng {floor}0{num}", "type": "CLASSROOM", "capacity": 45})
+    rooms.append({"code": "DS-LAB01", "name": "Phòng Tin học 1", "type": "LAB", "capacity": 45})
+    rooms.append({"code": "DS-LAB02", "name": "Phòng Thí nghiệm KHTN", "type": "LAB", "capacity": 45})
+    rooms.append({"code": "DS-GYM01", "name": "Nhà đa năng 1", "type": "GYM", "capacity": 45})
+    rooms.append({"code": "DS-GYM02", "name": "Sân thể chất 2", "type": "GYM", "capacity": 45})
+    return rooms
+
+
 def school_data():
     rng = random.Random(SEED)
     staff, pools, teachers = staff_data(rng)
     students, families, guardians, enrollments, history = [], [], [], [], []
+    guardian_by_student = {}
     for cohort in range(2022, CURRENT + 1):
         for index in range(4 * PER_CLASS):
             number = len(students) + 1
@@ -123,27 +170,146 @@ def school_data():
                             number if mother_account else number * 2 - 1, cohort - 39, "FEMALE")
             if mother_account:
                 guardians.append(mother | {"student": username})
+                guardian_by_student[username] = mother["username"]
             for member, relation in ((father, "FATHER"), (mother, "MOTHER")):
                 primary = relation == "MOTHER"
                 families.append({"student": username, "relation": relation, "full_name": member["full_name"],
                                  "birth_year": int(member["birth"][:4]), "phone": member["phone"],
                                  "email": member["email"], "occupation": "Nhân viên" if primary else "Kỹ thuật viên",
                                  "primary": primary, "guardian": mother["username"] if primary and mother_account else None})
+
+    rooms = build_rooms()
+    gddp_pool = pools["DIA"] + pools["GDCD"]
+    chuyen_de_pool = pools["TOAN"] + pools["VAN"]
+
     classes, assignments = [], []
     for year in YEARS:
+        year_idx = year - YEARS[0]
         for position in range(12):
             grade = 10 + position // 4
-            name = f"{grade}A{position % 4 + 1}"
-            teacher = teachers[((year - YEARS[0]) * 12 + position) % len(teachers)]
-            classes.append({"year": year, "name": name, "grade": grade, "teacher": teacher, "number": position + 1})
-            for subject, pool in pools.items():
-                teacher = pool[(position + year - YEARS[0]) % len(pool)]
-                assignments.append({"year": year, "class_name": name, "subject": subject, "teacher": teacher})
+            combo_idx = position % 4
+            combo = COMBINATIONS[combo_idx]
+            name = f"{grade}A{combo_idx + 1}"
+            homeroom = teachers[(year_idx * 12 + position) % len(teachers)]
+            session = "AFTERNOON" if grade == 10 else "MORNING"
+            room_code = rooms[position]["code"]
+            classes.append({
+                "year": year, "name": name, "grade": grade, "teacher": homeroom,
+                "number": position + 1, "session": session, "room_code": room_code,
+                "combination_code": combo["code"],
+            })
+            class_subjects = COMPULSORY_SUBJECTS + combo["subjects"] + ["CHUYEN_DE"]
+            for subject in class_subjects:
+                if subject == "HDTN_HN":
+                    assigned = homeroom
+                elif subject == "GD_DIA_PHUONG":
+                    assigned = gddp_pool[(position + year_idx) % len(gddp_pool)]
+                elif subject == "CHUYEN_DE":
+                    assigned = chuyen_de_pool[(position + year_idx) % len(chuyen_de_pool)]
+                else:
+                    pool = pools[subject]
+                    assigned = pool[(position + year_idx) % len(pool)]
+                assignments.append({"year": year, "class_name": name, "subject": subject, "teacher": assigned})
+
     departments = [{"id": code, "name": dept[0], "type": "ACADEMIC"} for code, dept in SUBJECTS.items()]
     departments += [{"id": code, "name": label, "type": "ADMINISTRATIVE"} for code, label in OFFICES.items()]
-    return {"staff": staff, "students": students, "guardians": guardians, "families": families,
-            "enrollments": enrollments, "history": history, "classes": classes, "assignments": assignments,
-            "departments": departments}
+    return {
+        "staff": staff, "students": students, "guardians": guardians, "families": families,
+        "enrollments": enrollments, "history": history, "classes": classes, "assignments": assignments,
+        "departments": departments, "rooms": rooms, "combinations": COMBINATIONS,
+        "_teachers": teachers, "_guardian_by_student": guardian_by_student,
+    }
+
+
+def find_crypto_jar():
+    m2 = Path.home() / ".m2" / "repository" / "org" / "springframework" / "security" / "spring-security-crypto"
+    if m2.is_dir():
+        jars = sorted(
+            p for p in m2.rglob("spring-security-crypto-*.jar")
+            if not p.name.endswith(("-sources.jar", "-javadoc.jar"))
+        )
+        if jars:
+            return str(jars[-1])
+    raise ValueError("Không tìm thấy spring-security-crypto trong ~/.m2; hãy build backend trước.")
+
+
+def ensure_java_engine_classpath():
+    crypto_jar = find_crypto_jar()
+    temp_dir = tempfile.TemporaryDirectory(prefix="pvh_seed_m3_")
+    tpath = Path(temp_dir.name)
+    for src in (
+        REPO_ROOT / "backend" / "src" / "main" / "java" / "vn" / "edu" / "thptphanvanhon" / "backend" / "modules" / "grading" / "service" / "Tt22Calculator.java",
+        REPO_ROOT / "backend" / "src" / "main" / "java" / "vn" / "edu" / "thptphanvanhon" / "backend" / "modules" / "timetable" / "TimetableSolver.java",
+        HERE / "SeedM3Engine.java",
+    ):
+        shutil.copy2(src, tpath / src.name)
+    javac = shutil.which("javac") or "javac"
+    comp = subprocess.run(
+        [javac, "--release", "21", "-encoding", "UTF-8", "-cp", crypto_jar, "-d", ".",
+         "Tt22Calculator.java", "TimetableSolver.java", "SeedM3Engine.java"],
+        cwd=temp_dir.name, check=False, capture_output=True,
+    )
+    if comp.returncode != 0:
+        temp_dir.cleanup()
+        raise RuntimeError("Biên dịch SeedM3Engine thất bại: " + comp.stderr.decode("utf-8", errors="replace"))
+    return f"{temp_dir.name}{os.pathsep}{crypto_jar}", temp_dir
+
+
+def resolve_bcrypt_hash(classpath):
+    explicit = os.environ.get("PVH_DEMO_SCHOOL_BCRYPT", "")
+    if explicit:
+        if not re.fullmatch(r"\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}", explicit):
+            raise ValueError("PVH_DEMO_SCHOOL_BCRYPT phải là hash BCrypt.")
+        return explicit
+    password = os.environ.get("DEMO_SCHOOL_PASSWORD") or os.environ.get("PVH_DEMO_SCHOOL_PASSWORD") or DEFAULT_DEMO_PASSWORD
+    if len(password.encode("utf-8")) > 72:
+        raise ValueError("DEMO_SCHOOL_PASSWORD tối đa 72 byte UTF-8.")
+    java_exe = shutil.which("java") or "java"
+    child_env = os.environ.copy()
+    child_env["PVH_DEMO_SCHOOL_PASSWORD"] = password
+    res = subprocess.run(
+        [java_exe, "-Dfile.encoding=UTF-8", "-cp", classpath, "SeedM3Engine", "--bcrypt-only"],
+        capture_output=True, env=child_env, timeout=30, check=False,
+    )
+    if res.returncode != 0:
+        raise RuntimeError("Băm mật khẩu thất bại: " + res.stderr.decode("utf-8", errors="replace"))
+    hashed = res.stdout.decode("utf-8").strip()
+    if not re.fullmatch(r"\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}", hashed):
+        raise ValueError("Không sinh được BCrypt hợp lệ cho DEMO_SCHOOL_PASSWORD.")
+    return hashed
+
+
+def run_m3_engine(classpath, payload):
+    lines = []
+    for idx, room in enumerate(payload["rooms"], start=1):
+        lines.append(f"ROOM\t{room['code']}\t{idx}")
+    for idx, t_uname in enumerate(payload["_teachers"], start=1):
+        lines.append(f"TEACHER\t{t_uname}\t{idx}")
+    for cls in payload["classes"]:
+        lines.append(
+            f"CLASS\t{cls['year']}\t{cls['name']}\t{cls['grade']}\t{cls['session']}\t"
+            f"{cls['room_code']}\t{cls['teacher']}\t{cls['combination_code']}"
+        )
+    for assign in payload["assignments"]:
+        mode, ppy, ppw, pref_double = CURRICULUM_META[assign["subject"]]
+        lines.append(
+            f"ASSIGN\t{assign['year']}\t{assign['class_name']}\t{assign['subject']}\t"
+            f"{assign['teacher']}\t{mode}\t{ppy}\t{ppw}\t{'true' if pref_double else 'false'}"
+        )
+    g_map = payload["_guardian_by_student"]
+    for enr in payload["enrollments"]:
+        guardian = g_map.get(enr["student"], "")
+        lines.append(f"ENROLL\t{enr['student']}\t{enr['year']}\t{enr['class_name']}\t{enr['status']}\t{guardian}")
+
+    java_exe = shutil.which("java") or "java"
+    res = subprocess.run(
+        [java_exe, "-Dfile.encoding=UTF-8", "-cp", classpath, "SeedM3Engine"],
+        input=("\n".join(lines) + "\n").encode("utf-8"),
+        capture_output=True, timeout=60, check=False,
+    )
+    if res.returncode != 0:
+        raise RuntimeError("SeedM3Engine thất bại: " + res.stderr.decode("utf-8", errors="replace"))
+    return res.stdout.decode("utf-8")
 
 
 def sql_literal(value):
@@ -176,28 +342,35 @@ def main():
     args = parser.parse_args()
     if args.reset and args.verify:
         parser.error("--verify chỉ đọc và không dùng với --reset.")
+    temp_holder = None
     try:
         psql = validated_connection(args)
         if not psql:
             raise ValueError("Không tìm thấy psql; chỉ định --psql.")
-        bcrypt = os.environ.get("PVH_DEMO_SCHOOL_BCRYPT", "")
-        if bcrypt and not re.fullmatch(r"\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}", bcrypt):
-            raise ValueError("PVH_DEMO_SCHOOL_BCRYPT phải là hash BCrypt.")
+        verify = (HERE / "verify-demo-school.sql").read_text(encoding="utf-8")
+        guard = (HERE / "guard.sql").read_text(encoding="utf-8").replace("{{database}}", sql_literal(args.database))
+        if args.verify:
+            sql = "BEGIN READ ONLY;\n" + guard + "\n" + verify + "\nCOMMIT;\n"
+        else:
+            classpath, temp_holder = ensure_java_engine_classpath()
+            bcrypt = resolve_bcrypt_hash(classpath)
+            payload = school_data()
+            m3_copy = run_m3_engine(classpath, payload)
+            public_payload = {k: v for k, v in payload.items() if not k.startswith("_")}
+            seed = (HERE / "seed.sql").read_text(encoding="utf-8")
+            supplied = sql_literal(bcrypt)
+            data = sql_literal(json.dumps(public_payload, ensure_ascii=False, separators=(",", ":")))
+            seed = seed.replace("{{payload}}", data).replace("{{bcrypt}}", supplied).replace("{{m3_copy}}", m3_copy)
+            reset = (HERE / "reset.sql").read_text(encoding="utf-8") if args.reset else ""
+            sql = "BEGIN;\n" + guard + "\nSELECT pg_advisory_xact_lock(96125027);\n" + seed + "\nCOMMIT;\n"
+            sql = sql.replace("{{reset}}", reset)
     except ValueError as failure:
         print(str(failure), file=sys.stderr)
         return 2
-    verify = (HERE / "verify-demo-school.sql").read_text(encoding="utf-8")
-    guard = (HERE / "guard.sql").read_text(encoding="utf-8").replace("{{database}}", sql_literal(args.database))
-    if args.verify:
-        sql = "BEGIN READ ONLY;\n" + guard + "\n" + verify + "\nCOMMIT;\n"
-    else:
-        seed = (HERE / "seed.sql").read_text(encoding="utf-8")
-        supplied = sql_literal(bcrypt or "DISABLED")
-        data = sql_literal(json.dumps(school_data(), ensure_ascii=False, separators=(",", ":")))
-        seed = seed.replace("{{payload}}", data).replace("{{bcrypt}}", supplied)
-        reset = (HERE / "reset.sql").read_text(encoding="utf-8") if args.reset else ""
-        sql = "BEGIN;\n" + guard + "\nSELECT pg_advisory_xact_lock(96125027);\n" + seed + "\nCOMMIT;\n"
-        sql = sql.replace("{{reset}}", reset)
+    finally:
+        if temp_holder is not None:
+            temp_holder.cleanup()
+
     sql = "SET search_path TO public, pg_temp;\n" + sql
     env = os.environ.copy()
     for key in ("PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"):
@@ -208,9 +381,10 @@ def main():
     cmd = [psql, "-X", "-w", "-q", "-A", "-t", "--set=ON_ERROR_STOP=1",
            "--set=VERBOSITY=sqlstate", "--host", args.host, "--port", str(args.port),
            "--username", args.user, "--dbname", args.database]
-    result = subprocess.run(cmd, input=sql.encode("utf-8"), capture_output=True, env=env, timeout=120, check=False)
+    result = subprocess.run(cmd, input=sql.encode("utf-8"), capture_output=True, env=env, timeout=180, check=False)
     if result.returncode:
-        codes = re.findall(r"(?:ERROR|FATAL):\s+([0-9A-Z]{5})\b", result.stderr.decode("utf-8", errors="replace"))
+        err_text = result.stderr.decode("utf-8", errors="replace")
+        codes = re.findall(r"(?:ERROR|FATAL):\s+([0-9A-Z]{5})\b", err_text)
         suffix = " SQLSTATE=" + ",".join(codes) if codes else ""
         print("Dừng seed/verify. Kiểm tra điều kiện demo, migrations và kết nối." + suffix, file=sys.stderr)
         return result.returncode

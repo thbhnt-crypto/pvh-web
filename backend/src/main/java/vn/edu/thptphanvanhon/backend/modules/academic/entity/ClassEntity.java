@@ -42,6 +42,16 @@ public class ClassEntity {
     @Builder.Default
     private int studentCount = 0;
 
+    @Column(name = "combination_id")
+    private Long combinationId;
+
+    @Column(name = "session", nullable = false, length = 10)
+    @Builder.Default
+    private String session = "MORNING";
+
+    @Column(name = "room_id")
+    private Long roomId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     @Builder.Default
     private Instant createdAt = Instant.now();
