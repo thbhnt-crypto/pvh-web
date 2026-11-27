@@ -100,6 +100,11 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       await fillCell(/TX2.*L1 DEMO-HS-001/i, '8');
       await fillCell(/TX3.*L1 DEMO-HS-001/i, '9');
       await fillCell(/TX4.*L1 DEMO-HS-001/i, '7');
+      const cdSpin = gvbmPage.getByRole('spinbutton', { name: /CĐ.*L1 DEMO-HS-001/i });
+      if ((await cdSpin.count()) > 0) {
+        await cdSpin.first().fill('8');
+        await cdSpin.first().press('Tab');
+      }
 
       // Đánh dấu GK L1 Vắng có phép để mở ô Thi bù L2
       const gkAbsBtn = gvbmPage.getByRole('button', { name: /Đánh dấu vắng.*Giữa kỳ.*DEMO-HS-001/i }).first();
@@ -139,24 +144,35 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       }
 
       // 1c. Giáo vụ thử khóa sổ DEMO-12A1 khi còn HS chưa đủ điểm -> hệ thống chặn đúng quy tắc TT22;
-      // sau đó mở khóa -> khóa lại sổ 12A1 (đã đủ điểm 42 HS) để kiểm trọn luồng sửa điểm sau khóa -> duyệt -> công bố!
+      // đồng thời kiểm danh mục môn không còn "Chuyên đề học tập" riêng, rồi mở khóa -> khóa lại sổ 11A1 (2025–2026 đã đủ điểm 42 HS)
       const lockCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const lockPage = await lockCtx.newPage();
       try {
         await loginViaUi(lockPage, 'giao_vu', 'Staff@123');
         await lockPage.goto('/portal/so-diem?tab=book');
         await selectAntOption(lockPage, 'Lớp sổ điểm', 'DEMO-12A1');
+
+        // Xác minh không còn môn riêng "Chuyên đề học tập" trong bộ chọn sổ điểm
+        await lockPage.locator('[aria-label="Môn sổ điểm"]').first().click();
+        await expect(
+          lockPage
+            .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+            .filter({ hasText: /Chuyên đề học tập/i })
+        ).toHaveCount(0);
+        await lockPage.keyboard.press('Escape');
+
         await selectAntOption(lockPage, 'Môn sổ điểm', 'Toán');
         await lockPage.getByRole('button', { name: 'Khóa sổ' }).click();
         await lockPage.getByRole('button', { name: /OK|Đồng ý|Xác nhận/i }).first().click();
         await expect(lockPage.getByText(/còn học sinh thiếu điểm/i)).toBeVisible();
 
-        // Chuyển sang lớp 12A1 (đủ điểm toàn lớp): Mở khóa -> Khóa sổ
-        await selectAntOption(lockPage, 'Lớp sổ điểm', '12A1');
+        // Chuyển sang năm 2025–2026 lớp 11A1 (đủ điểm toàn lớp): Mở khóa -> Khóa sổ
+        await selectAntOption(lockPage, 'Năm học sổ điểm', /2025–2026/);
+        await selectAntOption(lockPage, 'Lớp sổ điểm', '11A1');
         await selectAntOption(lockPage, 'Môn sổ điểm', 'Toán');
-        const reopen12A1 = lockPage.getByRole('button', { name: /Mở khóa sổ/i });
-        if (await reopen12A1.isVisible()) {
-          await reopen12A1.click();
+        const reopen11A1 = lockPage.getByRole('button', { name: /Mở khóa sổ/i });
+        if (await reopen11A1.isVisible()) {
+          await reopen11A1.click();
           await lockPage.locator('.ant-modal textarea').fill('Mở khóa kiểm tra quy trình khóa sổ');
           await lockPage.getByRole('button', { name: 'Xác nhận mở khóa' }).click();
           await expect(lockPage.getByText(/Đang mở nhập điểm/i).first()).toBeVisible();
@@ -174,28 +190,29 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       await gvbmCtx.close();
     }
 
-    // 1d. GVBM dạy Toán 12A1 (demo_school_staff_0005) gửi yêu cầu sửa điểm sau khóa cho DS-HS-0337
-    const t12Ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const t12Page = await t12Ctx.newPage();
+    // 1d. GVBM dạy Toán 11A1 năm 2025–2026 (demo_school_staff_0006) gửi yêu cầu sửa điểm sau khóa cho DS-HS-0337
+    const t11Ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const t11Page = await t11Ctx.newPage();
     try {
-      await loginViaUi(t12Page, 'demo_school_staff_0005', 'Demo@2026');
-      await t12Page.goto('/portal/so-diem?tab=book');
-      await selectAntOption(t12Page, 'Lớp sổ điểm', '12A1');
-      await selectAntOption(t12Page, 'Môn sổ điểm', 'Toán');
+      await loginViaUi(t11Page, 'demo_school_staff_0006', 'Demo@2026');
+      await t11Page.goto('/portal/so-diem?tab=book');
+      await selectAntOption(t11Page, 'Năm học sổ điểm', /2025–2026/);
+      await selectAntOption(t11Page, 'Lớp sổ điểm', '11A1');
+      await selectAntOption(t11Page, 'Môn sổ điểm', 'Toán');
 
-      await t12Page.getByRole('button', { name: /Đề xuất sửa TX1.*L1 DS-HS-0337/i }).first().click();
-      const spin = t12Page.locator('.ant-modal').getByRole('spinbutton').first();
+      await t11Page.getByRole('button', { name: /Đề xuất sửa TX1.*L1 DS-HS-0337/i }).first().click();
+      const spin = t11Page.locator('.ant-modal').getByRole('spinbutton').first();
       const curVal = Number((await spin.inputValue()) || '8');
       const nextVal = curVal >= 9.5 ? '8.5' : (curVal + 0.5).toFixed(1);
       await spin.fill(nextVal);
-      await t12Page.locator('.ant-modal textarea').fill('Chấm phúc khảo bài kiểm tra TX1 lớp 12A1');
-      await t12Page.getByRole('button', { name: /Gửi yêu cầu|Xác nhận/i }).last().click();
-      await expect(t12Page.locator('.ant-modal')).toBeHidden();
+      await t11Page.locator('.ant-modal textarea').fill('Chấm phúc khảo bài kiểm tra TX1 lớp 11A1');
+      await t11Page.getByRole('button', { name: /Gửi yêu cầu|Xác nhận/i }).last().click();
+      await expect(t11Page.locator('.ant-modal')).toBeHidden();
     } finally {
-      await t12Ctx.close();
+      await t11Ctx.close();
     }
 
-    // 1e. Giáo vụ phê duyệt sửa điểm, công bố điểm 12A1 & kiểm tra môn nhận xét GDTC
+    // 1e. Giáo vụ phê duyệt sửa điểm, công bố điểm 11A1 (2025–2026) & kiểm tra môn nhận xét GDTC
     const gvuCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const gvuPage = await gvuCtx.newPage();
     try {
@@ -213,7 +230,8 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       await expect(gvuPage.locator('.ant-modal')).toBeHidden();
 
       await gvuPage.goto('/portal/so-diem?tab=book');
-      await selectAntOption(gvuPage, 'Lớp sổ điểm', '12A1');
+      await selectAntOption(gvuPage, 'Năm học sổ điểm', /2025–2026/);
+      await selectAntOption(gvuPage, 'Lớp sổ điểm', '11A1');
       await selectAntOption(gvuPage, 'Môn sổ điểm', 'Toán');
 
       const pubBtn = gvuPage.getByRole('button', { name: 'Công bố điểm' });
@@ -224,7 +242,8 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       }
       await evidence(gvuPage, 'COT-U1', 4, 'R-GVU', 'duyet-sua-diem-sau-khoa-va-cong-bo');
 
-      // Kiểm môn nhận xét Giáo dục thể chất (THE_DUC) ở lớp 10A1 -> chỉ có Đạt/Chưa đạt, 0 spinbutton
+      // Kiểm môn nhận xét Giáo dục thể chất (THE_DUC) ở năm hiện hành lớp 10A1 -> chỉ có Đạt/Chưa đạt, 0 spinbutton
+      await selectAntOption(gvuPage, 'Năm học sổ điểm', /2026–2027/);
       await selectAntOption(gvuPage, 'Lớp sổ điểm', '10A1');
       await selectAntOption(gvuPage, 'Môn sổ điểm', /Giáo dục thể chất/i);
       await expect(gvuPage.getByText(/Đánh giá nhận xét/i).first()).toBeVisible();
@@ -270,7 +289,28 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
       await gvcnCtx.close();
     }
 
-    // 2b. Giáo viên dạy Toán 11A1 (năm 2025–2026 đã SIGNED) gửi sửa điểm cho DS-HS-0337 (id=1842) -> Giáo vụ duyệt -> kích hoạt NEEDS_RESIGN
+    // 2b. Đảm bảo Học bạ năm 2025–2026 của DS-HS-0337 (id=1842) đang ở trạng thái SIGNED trước khi sửa điểm sau khóa
+    const preSignCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const preSignPage = await preSignCtx.newPage();
+    try {
+      await loginViaUi(preSignPage, 'principal', 'Principal@123');
+      await preSignPage.goto('/portal/hoc-ba/1842');
+      await preSignPage.getByRole('tab', { name: /Lớp 11A1/i }).click();
+      const signBtn = preSignPage
+        .getByRole('button', { name: /Hiệu trưởng ký (duyệt|lại) Học bạ/i })
+        .first();
+      if (await signBtn.isVisible()) {
+        await signBtn.click();
+        await preSignPage.getByRole('button', { name: /OK|Xác nhận|Đồng ý/i }).first().click();
+        await expect(
+          preSignPage.getByRole('button', { name: /Hiệu trưởng ký (duyệt|lại) Học bạ/i })
+        ).toHaveCount(0);
+      }
+    } finally {
+      await preSignCtx.close();
+    }
+
+    // Giáo viên dạy Toán 11A1 (năm 2025–2026 đã SIGNED) gửi sửa điểm cho DS-HS-0337 (id=1842) -> Giáo vụ duyệt -> kích hoạt NEEDS_RESIGN
     const t57Ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const t57Page = await t57Ctx.newPage();
     try {
@@ -435,6 +475,8 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
 
       await hsPage.setViewportSize({ width: 1440, height: 900 });
       await hsPage.goto('/portal/so-diem');
+      await expect(hsPage.locator('tr', { hasText: /Chuyên đề học tập/i })).toHaveCount(0);
+      await selectAntOption(hsPage, 'Năm học sổ điểm', /2025–2026/);
       const toanRow = hsPage.locator('tr', { hasText: 'Toán' }).first();
       await expect(toanRow).toBeVisible();
       await expect(toanRow).not.toContainText('Chưa công bố');
@@ -452,6 +494,7 @@ test.describe('AGY-M4 Phần A — Kiểm thử E2E Sổ điểm TT22, Rèn luy�
     try {
       await loginViaUi(phPage, 'demo_school_guardian_0337', 'Demo@2026');
       await phPage.goto('/portal/so-diem');
+      await selectAntOption(phPage, 'Năm học sổ điểm', /2025–2026/);
       await expect(phPage.locator('tr', { hasText: 'Toán' }).first()).not.toContainText('Chưa công bố');
       await evidence(phPage, 'DT-09', 5, 'R-PH', 'phu-huynh-xem-diem-con-da-xac-minh');
 
