@@ -282,7 +282,19 @@ class DigitalLibraryIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.error").value("Nguồn EPUB GDL đang gián đoạn."));
 
-        // 6) Catalog, Search, Status, Chat, Digital Loans & Reading Progress
+        // 6) Catalog, Search, Book Detail parity (licenseEvidence omitted when empty), News, Status, Chat, Digital Loans & Reading Progress
+        mvc.perform(get("/api/v1/library/library/books/43445"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.licenseEvidence").isNotEmpty());
+        mvc.perform(get("/api/v1/library/library/books/17727"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.licenseEvidence").doesNotExist());
+        mvc.perform(get("/api/v1/library/news"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items").isArray())
+                .andExpect(jsonPath("$.homeItems").isArray())
+                .andExpect(jsonPath("$.failures").isArray());
+
         mvc.perform(get("/api/v1/library/status"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.catalog_records").value(190))

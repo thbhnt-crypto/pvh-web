@@ -195,7 +195,10 @@ public class DigitalLibraryService {
         out.put("pages", rewrittenPages);
         out.put("credits", credits);
         out.put("publisher", row.get("reader_publisher"));
-        out.put("licenseEvidence", row.get("license_evidence"));
+        String licenseEvidence = Objects.toString(row.get("license_evidence"), "");
+        if (!licenseEvidence.isBlank()) {
+            out.put("licenseEvidence", licenseEvidence);
+        }
         return out;
     }
 
@@ -477,16 +480,16 @@ public class DigitalLibraryService {
         long checkedAt = 0L;
 
         List<Map<String, Object>> sourceRows = jdbc.queryForList("""
-                SELECT key, name, status, last_checked_at
+                SELECT key, name, last_status, extract(epoch FROM last_checked_at)::bigint AS checked_epoch
                 FROM news_sources
                 WHERE key IN ('libMinistry', 'libSchool', 'libTruongChinh')
                 """);
         for (Map<String, Object> sr : sourceRows) {
             String key = (String) sr.get("key");
-            Timestamp ts = (Timestamp) sr.get("last_checked_at");
-            if (ts != null) {
-                checkedAt = Math.max(checkedAt, ts.toInstant().getEpochSecond());
-                if ("FAILED".equals(sr.get("status"))) {
+            Number epochNum = (Number) sr.get("checked_epoch");
+            if (epochNum != null) {
+                checkedAt = Math.max(checkedAt, epochNum.longValue());
+                if ("FAILED".equals(sr.get("last_status"))) {
                     failures.add(String.valueOf(sr.get("name")));
                 }
             }
