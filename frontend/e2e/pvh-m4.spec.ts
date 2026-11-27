@@ -257,42 +257,56 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
   }) => {
     test.setTimeout(180000);
 
-    // Dùng HS demo_school_student_0337 (hoặc student) đã có thẻ thư viện ACTIVE
-    let readerUsername = 'demo_school_student_0337';
+    // Dùng HS có thẻ ACTIVE (vd demo_school_student_0001) cho luồng mượn thành công,
+    // và giữ nguyên thẻ LOCKED của demo_school_student_0337 để thử chặn mượn theo đúng dữ liệu V34!
+    let readerUsername = 'demo_school_student_0001';
     let readerPass = 'Demo@2026';
     let readerCardNo = '';
+    let lockedCardNo = '';
     let availableBarcode = '';
 
-    // Chuẩn bị qua Thủ thư: kiểm tra thẻ của HS 0337 & lấy 1 bản sách AVAILABLE để giao tại quầy
+    // Chuẩn bị qua Thủ thư: lấy 1 HS có thẻ ACTIVE (còn hạn mức) + mã thẻ LOCKED của 0337 + 1 bản sách AVAILABLE
     const prepCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const prepPage = await prepCtx.newPage();
     try {
       await loginViaUi(prepPage, 'thu_thu', 'Staff@123');
-      const cardsRes = await fetchJsonWithSession(prepPage, '/api/v1/library/cards?q=0337&size=10');
-      const cards: Array<{ id: number; cardNo: string; status: string }> =
-        cardsRes.body?.data?.items ?? cardsRes.body?.data ?? cardsRes.body?.items ?? [];
-      const currentCard = cards.find((c) => c.status !== 'REPLACED') ?? cards[0];
-      if (currentCard) {
-        readerCardNo = currentCard.cardNo;
-        if (currentCard.status === 'LOCKED') {
-          await prepPage.goto('/portal/thu-vien?tab=cards');
-          const searchCardInput = prepPage.getByLabel('Tra cứu thẻ thư viện theo mã, họ tên hoặc lớp');
-          await searchCardInput.fill(readerCardNo);
-          await searchCardInput.press('Enter');
-          const unlockBtn = prepPage
-            .locator('tr', { hasText: readerCardNo })
-            .first()
-            .getByRole('button', { name: 'Mở khóa' });
-          await expect(unlockBtn).toBeVisible();
-          await unlockBtn.click();
-          await expect(prepPage.locator('tr', { hasText: readerCardNo }).first()).toContainText(
-            /Đang hoạt động/i
-          );
-        }
+      const activeCardsRes = await fetchJsonWithSession(
+        prepPage,
+        '/api/v1/library/cards?status=ACTIVE&cardType=STUDENT&size=30'
+      );
+      const activeCards: Array<{
+        id: number;
+        cardNo: string;
+        status: string;
+        userCode?: string | null;
+        activeLoansCount?: number;
+        maxLoans?: number;
+      }> =
+        activeCardsRes.body?.data?.items ??
+        activeCardsRes.body?.data ??
+        activeCardsRes.body?.items ??
+        [];
+
+      const candidate = activeCards.find((c) => {
+        const cardMatch = /DS-TV-HS-(\d{4})/i.exec(c.cardNo ?? '');
+        const hasQuota = (c.activeLoansCount ?? 0) < (c.maxLoans ?? 3);
+        return Boolean(cardMatch && cardMatch[1] !== '0337' && hasQuota);
+      });
+      if (candidate) {
+        const digits = /DS-TV-HS-(\d{4})/i.exec(candidate.cardNo)![1];
+        readerUsername = `demo_school_student_${digits}`;
+        readerPass = 'Demo@2026';
+        readerCardNo = candidate.cardNo;
       } else {
         readerUsername = 'student';
         readerPass = 'Student@123';
       }
+
+      const lockedRes = await fetchJsonWithSession(prepPage, '/api/v1/library/cards?q=0337&size=10');
+      const lockedItems: Array<{ cardNo: string; status: string }> =
+        lockedRes.body?.data?.items ?? lockedRes.body?.data ?? lockedRes.body?.items ?? [];
+      lockedCardNo =
+        lockedItems.find((c) => c.status === 'LOCKED')?.cardNo ?? '';
 
       const titlesRes = await fetchJsonWithSession(
         prepPage,
@@ -401,7 +415,8 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
       await expect(libPage.getByText(/Số ngày trả trễ \(late_days\):\s*[1-9]\d*\s*ngày/i)).toBeVisible();
       await evidence(libPage, 'NV-05', 5, 'R-THU', 'nhan-tra-sach-tre-han-late-days');
 
-      // Chuyển sang Quản lý Thẻ: khóa thẻ -> quay lại quầy thử mượn bị chặn lỗi nghiệp vụ -> mở khóa trả sạch dữ liệu
+      // Chuyển sang Quản lý Thẻ: kiểm thao tác Khóa -> Mở khóa trên readerCardNo (trả lại Đang hoạt động),
+      // đồng thời quét thẻ LOCKED gốc của 0337 tại quầy để xác minh bị chặn mượn mà không làm bẩn trạng thái LOCKED của 0337!
       await libPage.getByRole('tab', { name: /Quản lý Thẻ & Lịch sử/i }).click();
       const searchCard = libPage.getByLabel('Tra cứu thẻ thư viện theo mã, họ tên hoặc lớp');
       await searchCard.fill(readerCardNo);
@@ -409,21 +424,23 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
 
       const cardRow = libPage.locator('tr', { hasText: readerCardNo }).first();
       await cardRow.getByRole('button', { name: 'Khóa' }).click();
-      await libPage.getByLabel('Lý do khóa hoặc cấp lại thẻ').fill('Kiểm thử chặn thẻ đang khóa');
+      await libPage.getByLabel('Lý do khóa hoặc cấp lại thẻ').fill('Kiểm thử thao tác khóa và mở khóa thẻ');
       await libPage.getByRole('button', { name: 'Xác nhận khóa thẻ' }).click();
       await expect(libPage.locator('.ant-modal')).toBeHidden();
       await expect(cardRow).toContainText(/Đang bị khóa/i);
       await evidence(libPage, 'THE-U1', 6, 'R-THU', 'quan-ly-the-thu-vien-khoa-the');
 
+      const targetLockedCard = lockedCardNo || readerCardNo;
+
       // Quét thẻ đang khóa tại quầy -> báo lỗi rõ ràng
       await libPage.getByRole('tab', { name: /Quầy Mượn \/ Trả/i }).click();
-      await libPage.getByLabel('Quét mã thẻ bạn đọc').fill(readerCardNo);
+      await libPage.getByLabel('Quét mã thẻ bạn đọc').fill(targetLockedCard);
       await libPage.getByLabel('Quét mã vạch bản sách mượn').fill(availableBarcode);
       await libPage.getByLabel('Quét mã vạch bản sách mượn').press('Enter');
       await expect(libPage.getByText(/Thẻ thư viện đang bị khóa/i)).toBeVisible();
       await evidence(libPage, 'TV-04', 7, 'R-THU', 'chan-muon-sach-khi-the-bi-khoa');
 
-      // Mở khóa lại thẻ để không làm bẩn dữ liệu dùng chung (KH4 §2)
+      // Mở khóa lại readerCardNo để không làm bẩn dữ liệu dùng chung (KH4 §2)
       await libPage.getByRole('tab', { name: /Quản lý Thẻ & Lịch sử/i }).click();
       const searchCardUnlock = libPage.getByLabel('Tra cứu thẻ thư viện theo mã, họ tên hoặc lớp');
       await searchCardUnlock.fill(readerCardNo);
