@@ -14,7 +14,8 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 |---|---|---|---|---|
 | [CODEX-M1](tasks/CODEX-M1.md) ✅ | Codex | Chuyển **toàn bộ backend trang chính** sang Java: bộ đọc 14 nguồn, lưu DB + tác vụ định kỳ, 9 endpoint `/api/v1/portal/*` + tin thư viện, đối chiếu tự động 34/34 với bản Node, test. Gồm luôn CODEX-T01 | V24 + SecurityConfig (Claude) | ĐÃ GỘP (35/35 khớp) |
 | [AGY-M1](tasks/AGY-M1.md) ✅ | AGY | **Toàn bộ giao diện thư viện số bằng React** ở `/thu-vien-moi/*`: mọi trang của bản cũ (trừ quản trị), đọc sách/SGK bọc JS cũ, tài khoản trường, so ảnh từng trang, 0 yêu cầu dlib. Gồm luôn AGY-T01 | — | ĐÃ GỘP (24 trang, 0 dlib) |
-| [CODEX-M2](tasks/CODEX-M2.md) | Codex | Giai đoạn 1 backend (V25, 403/404) + hồ sơ HS/cán bộ (V26, V27, API theo `contracts/PROFILE-API.md`) + script dữ liệu người 500 HS | CODEX-M1 | **ĐÃ GIAO** |
+| [CODEX-M2](tasks/CODEX-M2.md) ✅ | Codex | Giai đoạn 1 backend (V25, 403/404) + hồ sơ HS/cán bộ (V26, V27, API theo `contracts/PROFILE-API.md`) + script dữ liệu người 500 HS | CODEX-M1 | ĐÃ GỘP (291/291 test) |
+| [CODEX-M3](tasks/CODEX-M3.md) | Codex | Hợp đồng điểm/TKB (gửi AGY trước) + V28–V30 + bộ tính TT22, thi bù, học bạ, ký duyệt + thuật toán xếp TKB + dữ liệu điểm/chuyên cần/TKB 3 năm + mật khẩu demo | CODEX-M2 | **ĐÃ GIAO** |
 | [AGY-M2](tasks/AGY-M2.md) | AGY | Giao diện hồ sơ (dữ liệu mẫu → API thật), menu/tab theo vai trò, `?redirect=`, trang chính hiện "Xin chào", ổn định test, Playwright xuyên suốt | AGY-M1 | **ĐÃ GIAO** |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
@@ -33,7 +34,7 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 | 3 | 3, 4 | **CLAUDE-M3**: V28–V30 (điểm TT22, môn CT 2018 + tổ hợp, TKB) | **CODEX-M3**: bộ tính TT22 + thi bù + kết quả HK/năm + học bạ/ký duyệt; thuật toán xếp TKB; sinh điểm 3 năm, chuyên cần, TKB | **AGY-M3**: sổ điểm TX/GK/CK có thi bù, học bạ (PDF), GVCN chốt rèn luyện, giao diện TKB kéo thả + bảng vi phạm |
 | 4 | 5, 6 | **CLAUDE-M4**: V31–V34 (khen thưởng/kỷ luật, tổ chuyên môn, thư viện số, sách giấy/thẻ/mượn) | **CODEX-M4**: backend tổ chuyên môn, khen thưởng/kỷ luật; backend thư viện số (thay Python, dịch vụ nội dung sách nội bộ) + sách giấy/thẻ/mượn trả/quá hạn; sinh dữ liệu tương ứng | **AGY-M4**: UI tổ chuyên môn, khen thưởng/kỷ luật; nối thư viện React vào Java, "Sách của tôi", thẻ, quầy mượn/trả và quản trị thư viện trong cổng nội bộ |
 | 5 | 6 xong, 7 | **CLAUDE-M5**: thay `/thu-vien-so/` bằng thư viện React, tắt giao diện Python; V35 (ngân hàng đề) | **CODEX-M5**: backend ngân hàng đề, nhập VNHSGE, chấm tự động, thống kê; sinh đề/lượt làm bài | **AGY-M5**: UI ngân hàng đề (GV tạo/chia sẻ, tổ trưởng duyệt, HS làm bài, thống kê); test Playwright xuyên suốt toàn hệ thống |
-| 6 | Nghiệm thu | **CLAUDE-M6**: chạy toàn bộ Kế hoạch 3 (TH, PQ, HS, DT, TKB, TCM, TV, NHD, DL), `verify-demo-school.sql`, biên bản nghiệm thu, báo cáo kỹ thuật, kịch bản demo | Sửa lỗi theo biên bản | Sửa lỗi theo biên bản, chụp ảnh/video demo |
+| 6 | Nghiệm thu (theo [Kế hoạch 4](../../implementation/KE-HOACH-4-KIEM-THU-TONG-THE.md)) | **CLAUDE-M6**: chạy toàn bộ Kế hoạch 3 (TH, PQ, HS, DT, TKB, TCM, TV, NHD, DL), `verify-demo-school.sql`, biên bản nghiệm thu, báo cáo kỹ thuật, kịch bản demo | Sửa lỗi theo biên bản | Sửa lỗi theo biên bản, chụp ảnh/video demo |
 
 ## Nhật ký
 - 27/11 — Tạo worktree `agents/codex` (nhánh `codex/work`) và `agents/agy` (nhánh `agy/work`); DB `thptphanvanhon_codex`, `thptphanvanhon_codex_test`; giao CODEX-T01, AGY-T01.
@@ -44,3 +45,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 27/11 — V24 + SecurityConfig gộp vào master; đã báo Codex. Claude chuyển chế độ điều phối tiết kiệm (chờ hồi quota).
 - 28/11 — Gộp AGY-M1 và CODEX-M1. Giao CODEX-M2 (được ủy quyền viết V25–V27) và AGY-M2 (mốc lớn, quyền sửa giới hạn một số file dùng chung). Chưa chuyển trang chính sang Java (CLAUDE-M2) — chờ review.
 - 28/11 — CLAUDE-M2 (phần API): trang chính gọi Java qua 5173, đối chiếu 35/35; sửa lỗi chia đường dẫn /gioi-thieu/c/...; test master 283/283. Node còn phục vụ file tĩnh + cầu nối thư viện cũ tới CLAUDE-M5.
+- 28/11 — Gộp CODEX-M2 (master 291/291 test). Giao CODEX-M3 (ủy quyền V28–V30 + hợp đồng GRADING/TIMETABLE). Viết Kế hoạch 4 (kiểm thử tổng thể, kiểm tra chéo Claude↔AGY).

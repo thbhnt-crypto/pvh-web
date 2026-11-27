@@ -1,6 +1,7 @@
 # Kế hoạch 3 — Đầu ra và nghiệm thu "trường thật"
 
 Cập nhật 27/11/2026. Mô tả **khi hoàn thiện, dự án phải có gì** và **kiểm tra bằng cách nào** để duyệt và báo cáo giảng viên.
+Cách chạy kiểm thử và gom ảnh minh chứng cho các tiêu chí dưới đây: [Kế hoạch 4 — Kiểm thử tổng thể](KE-HOACH-4-KIEM-THU-TONG-THE.md).
 Đi kèm [Kế hoạch 1 — Thiết kế hệ thống](KE-HOACH-1-THIET-KE-HE-THONG.md) và [Kế hoạch 2 — Thiết kế CSDL](KE-HOACH-2-THIET-KE-CSDL.md).
 
 > Mọi mục bên dưới hiện ở trạng thái **CHƯA LÀM**. Một mục chỉ được đánh **ĐẠT** khi có bằng chứng thật (log, ảnh chụp, kết quả truy vấn, video). Không dựng số liệu hoặc màn hình giả.

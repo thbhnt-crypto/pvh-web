@@ -3,6 +3,7 @@
 Cập nhật 27/11/2026. Bản xem trước để duyệt, **chưa sửa code**.
 Phần database (bảng, cột, nguồn dữ liệu, dữ liệu mô phỏng) nằm ở **[Kế hoạch 2 — Thiết kế CSDL](KE-HOACH-2-THIET-KE-CSDL.md)**.
 Đầu ra cuối cùng và cách nghiệm thu nằm ở **[Kế hoạch 3 — Nghiệm thu](KE-HOACH-3-NGHIEM-THU.md)**.
+Kiểm thử tổng thể (thêm/sửa/xóa thủ công, giao diện, ảnh minh chứng) sau khi xong 3 kế hoạch: **[Kế hoạch 4 — Kiểm thử tổng thể](KE-HOACH-4-KIEM-THU-TONG-THE.md)**.
 
 ## 0. Quyết định đã chốt
 
