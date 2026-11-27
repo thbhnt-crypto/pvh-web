@@ -48,3 +48,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 — CLAUDE-M2 (phần API): trang chính gọi Java qua 5173, đối chiếu 35/35; sửa lỗi chia đường dẫn /gioi-thieu/c/...; test master 283/283. Node còn phục vụ file tĩnh + cầu nối thư viện cũ tới CLAUDE-M5.
 - 28/11 — Gộp CODEX-M2 (master 291/291 test). Giao CODEX-M3 (ủy quyền V28–V30 + hợp đồng GRADING/TIMETABLE). Viết Kế hoạch 4 (kiểm thử tổng thể, kiểm tra chéo Claude↔AGY).
 - 28/11 — Bản chính chuyển sang DB `thptphanvanhon_demo` (V1–V27). Codex hết quota, CODEX-M3 PARTIAL (không gộp). Tạo worktree `agents/agy-be` (nhánh `agy-be/work` từ `b6c1439`), giao AGY-BE-M3 cho phiên Antigravity backend mới.
+- 28/11 — Nạp dữ liệu demo-school lên bản chính (504 HS, 336 tốt nghiệp, 52 cán bộ, 252 PH; verify đạt); mật khẩu demo chung `Demo@2026` cho tài khoản `demo_school_*`.
