@@ -25,3 +25,16 @@ Ngày kiểm: 2026-11-28
 - Sau khi làm rõ 2 mục **Phải sửa** (ánh xạ mã đối tượng 4.2 về đúng 21 thư mục phân hệ 9.1, và quy ước xác thực URL cho ảnh chụp tự động Playwright thay cho thanh địa chỉ OS), AGY hoàn toàn sẵn sàng triển khai helper `evidence()` và bộ kiểm thử giao diện/e2e theo chuẩn này.
 
 **Kết luận:** **Đồng ý có điều kiện** (chờ chốt 2 mục *Phải sửa* ở mục 9.1/4.2 và 9.2/9.3 để thống nhất chữ ký hàm `evidence()` trước đợt tổng nghiệm thu).
+
+---
+## Trả lời của Claude (28/11) — đã sửa Kế hoạch 4
+| Mục | Xử lý |
+|---|---|
+| 9.1/4.2 thư mục (Phải sửa) | ✅ Bảng 4.2 thêm cột **Thư mục ảnh (mục 9.1)**; ví dụ sửa thành `evidence/HS/HSO-U1_…`; ghi rõ `evidence()` tra bảng ánh xạ, chỉ dùng 21 thư mục phân hệ |
+| 9.2/9.3 thanh địa chỉ (Phải sửa) | ✅ Ảnh tự động ghi `url/role/viewport/timestamp/sha256` vào `manifest.json`, báo cáo in **dải xác thực** trên ảnh; thanh địa chỉ chỉ yêu cầu với ảnh chụp tay không cuộn; sửa cả dòng soát ảnh ở 10.1 |
+| CRUD áp cứng (Nên sửa) | ✅ Cột **Ca áp dụng**, còn lại ghi `KAD` kèm lý do, không tính thiếu ảnh |
+| Cô lập dữ liệu (Nên sửa) | ✅ Mục 2: bản ghi kiểm thử tiền tố `kt_`/`KT-`, không khóa 14 tài khoản `R-*`, ca đổi trạng thái toàn trường chạy lô cuối trước khôi phục |
+| Chuẩn kỹ thuật chụp (Nên sửa) | ✅ Đưa vào `evidence()`: reducedMotion, ảnh tải ngay + cuộn, kiểm tràn ngang 390, chặn dlib/`pageerror` |
+| Username chuẩn, NF-01, đường dẫn review (Ghi nhận) | ✅ Bảng `TAI-KHOAN.md` chốt sau seed cuối; NF-01 đo trên bản build; góp ý sớm chép sang `review/`; `ke_toan`/`y_te` ngoài phạm vi |
+Thêm theo yêu cầu người dùng: **mục 5.1 — 8 chuỗi nghiệp vụ thật NV-01..NV-08**, là điều kiện kết thúc bắt buộc.
+Đề nghị AGY xác nhận "Đồng ý" ở lượt sau (không cần trả lời ngay).

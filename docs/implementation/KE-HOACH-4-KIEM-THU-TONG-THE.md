@@ -1,6 +1,6 @@
 # Kế hoạch 4 — Kiểm thử tổng thể & tổng nghiệm thu (có ảnh minh chứng)
 
-Cập nhật 28/11/2026. Thực hiện **sau khi hoàn thiện Kế hoạch 1–3** (hết đợt 5 trong `BOARD.md`). Kết quả của kế hoạch này là **bộ hồ sơ tổng nghiệm thu** để báo cáo người dùng và giảng viên: biên bản ĐẠT/CHƯA ĐẠT từng ca kiểm thử, ảnh minh chứng cho từng bước, danh sách lỗi và kết luận.
+Cập nhật 28/11/2026. Thực hiện **sau khi hoàn thiện Kế hoạch 1–3** (hết đợt 5 trong `BOARD.md`). Đã chỉnh theo góp ý chéo của AGY 28/11 (`contracts/KE-HOACH-4-GOP-Y-AGY.md`) và yêu cầu "kiểm kỹ nghiệp vụ thật" (mục 5.1). Kết quả của kế hoạch này là **bộ hồ sơ tổng nghiệm thu** để báo cáo người dùng và giảng viên: biên bản ĐẠT/CHƯA ĐẠT từng ca kiểm thử, ảnh minh chứng cho từng bước, danh sách lỗi và kết luận.
 
 Liên quan: [Kế hoạch 1](KE-HOACH-1-THIET-KE-HE-THONG.md) (chức năng, phân quyền) · [Kế hoạch 2](KE-HOACH-2-THIET-KE-CSDL.md) (dữ liệu) · [Kế hoạch 3](KE-HOACH-3-NGHIEM-THU.md) (tiêu chí nghiệm thu — Kế hoạch 4 là **cách chạy và lưu bằng chứng** cho các tiêu chí đó, và mở rộng thêm thao tác thêm/sửa/xóa thủ công).
 
@@ -17,7 +17,7 @@ Liên quan: [Kế hoạch 1](KE-HOACH-1-THIET-KE-HE-THONG.md) (chức năng, ph�
 | Bảo mật, hiệu năng, sao lưu, cài đặt | Kiểm thử phi chức năng (mục 8) |
 | **Có ảnh minh chứng** cho từng bước quan trọng | Quy ước minh chứng (mục 9) + công cụ tự chụp |
 
-**Ngoài phạm vi:** chất lượng câu trả lời AI (chưa có bộ dữ liệu được duyệt); các mục P3 nếu không làm (kỳ thi tập trung, y tế, khoản thu, cơ sở vật chất) — ghi "không áp dụng".
+**Ngoài phạm vi:** vai trò `ke_toan`, `y_te` (P3); chất lượng câu trả lời AI (chưa có bộ dữ liệu được duyệt); các mục P3 nếu không làm (kỳ thi tập trung, y tế, khoản thu, cơ sở vật chất) — ghi "không áp dụng".
 
 ---
 
@@ -25,8 +25,9 @@ Liên quan: [Kế hoạch 1](KE-HOACH-1-THIET-KE-HE-THONG.md) (chức năng, ph�
 
 - **Môi trường:** máy sạch cài theo hướng dẫn (TH-01, mục 8.5), `native-demo.ps1 -Action Start`, địa chỉ duy nhất `http://127.0.0.1:5173`. Ghi lại phiên bản Java/Node/Python/PostgreSQL, commit `master` đang kiểm.
 - **Dữ liệu:** chạy script sinh dữ liệu "trường thật" (hạt giống cố định) → chạy `verify-demo-school.sql` trước khi kiểm thử. **Trước mỗi đợt kiểm thử có thêm/sửa/xóa:** sao lưu bằng `infra/scripts/backup.ps1` để khôi phục về trạng thái chuẩn.
+- **Cô lập dữ liệu:** mọi ca tạo/sửa/vô hiệu hóa/khóa thao tác trên **bản ghi kiểm thử tạo mới có tiền tố `kt_` / `KT-`** (ví dụ `kt_user_01`, sách `KT-SAC-01`); **không** khóa/đổi mật khẩu/thu hồi quyền 14 tài khoản chuẩn `R-*`. Ca đổi trạng thái toàn trường (đổi học kỳ hiện hành, công bố TKB mới, NF-03) xếp **lô cuối**, ngay trước khi khôi phục bản sao lưu.
 - **Trình duyệt:** Microsoft Edge (chính), Chrome (phụ); cỡ màn hình 1440×900 và 390×844.
-- **Tài khoản kiểm thử** (mật khẩu demo trong hướng dẫn cài đặt, không ghi vào báo cáo):
+- **Tài khoản kiểm thử** (mật khẩu demo trong hướng dẫn cài đặt, không ghi vào báo cáo). Username chuẩn cho từng mã `R-*` (kể cả HT, PHT, tổ trưởng trong bộ demo-school) được chốt thành bảng `docs/acceptance/<ngày>/TAI-KHOAN.md` ngay sau lần seed cuối ở đợt 6, dùng chung cho mọi script:
 
 | Mã | Vai trò | Dùng cho |
 |---|---|---|
@@ -63,7 +64,7 @@ Liên quan: [Kế hoạch 1](KE-HOACH-1-THIET-KE-HE-THONG.md) (chức năng, ph�
 
 ## 4. Bộ ca CRUD chuẩn (áp cho từng đối tượng dữ liệu)
 
-Mỗi đối tượng ở mục 4.2 chạy đủ các ca sau (thay `<ĐT>` bằng mã đối tượng, ví dụ `HSO` = hồ sơ HS):
+Mỗi đối tượng ở mục 4.2 chạy các ca sau **trong cột "Ca áp dụng"**; ca không áp dụng theo thiết kế ghi `KAD` (kèm lý do) trong biên bản và không bị tính là thiếu ảnh (thay `<ĐT>` bằng mã đối tượng, ví dụ `HSO` = hồ sơ HS):
 
 | Mã ca | Thao tác | Kết quả mong đợi | Ảnh |
 |---|---|---|---|
@@ -81,40 +82,40 @@ Mỗi đối tượng ở mục 4.2 chạy đủ các ca sau (thay `<ĐT>` bằn
 
 ### 4.2 Danh sách đối tượng cần chạy bộ CRUD
 
-| Mã | Đối tượng | Vai trò được thêm/sửa | Kiểu xóa |
-|---|---|---|---|
-| USR | Tài khoản người dùng | R-AD | Vô hiệu hóa |
-| ROL | Gán vai trò + phạm vi | R-AD | Thu hồi |
-| DEP | Phòng ban / tổ chuyên môn | R-AD, R-HT | Không xóa khi còn thành viên |
-| HSO | Hồ sơ học sinh (+ gia đình, lịch sử) | R-GVU, R-GVCN (một phần) | Chuyển trạng thái, không xóa |
-| CBO | Hồ sơ cán bộ (+ quá trình công tác) | R-GVU, R-HT | Không xóa |
-| NAM | Năm học, học kỳ | R-GVU | Chặn khi có dữ liệu |
-| LOP | Lớp, sĩ số, nhập CSV | R-GVU | Chặn khi có HS |
-| MON | Môn học, tổ hợp môn | R-GVU | Chặn khi đang dùng |
-| PCG | Phân công giảng dạy | R-GVU | Xóa |
-| TKB | Phiên bản TKB, tiết học (chỉnh tay) | R-GVU, duyệt R-PHT | Lưu trữ phiên bản |
-| DDA | Buổi điểm danh, sửa điểm danh có lý do | R-GVCN, R-GT | Không xóa, có lịch sử |
-| DPP | Đơn xin phép | R-PH, R-HS; duyệt R-GVCN | Hủy |
-| COT | Cột điểm (TX/GK/CK), điểm, thi bù | R-GVBM | Yêu cầu sửa điểm khi đã khóa |
-| RLU | Rèn luyện, nhận xét GVCN | R-GVCN | Sửa trước khi khóa sổ |
-| HBA | Ký học bạ | R-HT | Ký lại tăng revision |
-| KTH | Khen thưởng / kỷ luật | R-GVU, R-HT | Thu hồi kỷ luật |
-| KHT | Kế hoạch tổ | R-TT, duyệt R-PHT | Từ chối → nháp |
-| HOP | Sinh hoạt tổ, biên bản | R-TT | Hủy buổi |
-| SAC | Đầu sách, bản sách | R-THU | Thanh lý (xóa mềm) |
-| THE | Thẻ thư viện | R-THU | Khóa / cấp lại |
-| MUO | Yêu cầu mượn, lượt mượn/trả | R-HS (yêu cầu), R-THU | Hủy yêu cầu |
-| CAU | Câu hỏi ngân hàng đề | R-GVBM, duyệt R-TT | Xóa mềm |
-| DEO | Đề ôn tập, giao đề cho lớp | R-GVBM | Xóa mềm |
-| BTA | Bài tập, bài nộp, chấm | R-GVBM, R-HS | Thu hồi bài tập |
-| QUZ | Quiz trực tiếp | R-GVBM | Kết thúc phòng |
-| DOA | Hoạt động Đoàn, điểm thi đua | R-DOAN | Có lịch sử điều chỉnh |
-| BAI | Bài viết, ảnh (CMS) | R-VP soạn, R-HT duyệt | Thu hồi |
-| TLS | Tài liệu số (thư viện nội bộ) | R-THU | Thu hồi |
-| HSC | Hồ sơ hành chính (dịch vụ công) | R-KH nộp; R-VP xử lý | Không xóa |
-| HDA | Hỏi đáp trang Liên hệ | R-KH gửi; R-VP trả lời | Đánh dấu spam |
-| TIN | Tin lấy tự động | Hệ thống; R-VP ẩn tin | Ẩn |
-| TBA | Thông báo nội bộ | R-HT, R-GVU | Thu hồi |
+| Mã | Đối tượng | Vai trò được thêm/sửa | Kiểu xóa | Thư mục ảnh (mục 9.1) | Ca áp dụng (còn lại = KAD) |
+|---|---|---|---|---|---|
+| USR | Tài khoản người dùng | R-AD | Vô hiệu hóa | QT | đủ |
+| ROL | Gán vai trò + phạm vi | R-AD | Thu hồi | QT | C1,C2,R1,U1,D1,P1,P2 |
+| DEP | Phòng ban / tổ chuyên môn | R-AD, R-HT | Không xóa khi còn thành viên | QT | đủ |
+| HSO | Hồ sơ học sinh (+ gia đình, lịch sử) | R-GVU, R-GVCN (một phần) | Chuyển trạng thái, không xóa | HS | C1,C2,C3,R1,R2,U1,U2,P1,P2 (không xóa: đổi trạng thái) |
+| CBO | Hồ sơ cán bộ (+ quá trình công tác) | R-GVU, R-HT | Không xóa | HS | C1,C2,C3,R1,R2,U1,U2,P1,P2 |
+| NAM | Năm học, học kỳ | R-GVU | Chặn khi có dữ liệu | HV | đủ |
+| LOP | Lớp, sĩ số, nhập CSV | R-GVU | Chặn khi có HS | HV | đủ |
+| MON | Môn học, tổ hợp môn | R-GVU | Chặn khi đang dùng | HV | đủ |
+| PCG | Phân công giảng dạy | R-GVU | Xóa | HV | đủ |
+| TKB | Phiên bản TKB, tiết học (chỉnh tay) | R-GVU, duyệt R-PHT | Lưu trữ phiên bản | TB | C1,R1,R2,U1,U2,D1,P1,P2 |
+| DDA | Buổi điểm danh, sửa điểm danh có lý do | R-GVCN, R-GT | Không xóa, có lịch sử | DD | C1,R1,U1,U2,P1,P2 |
+| DPP | Đơn xin phép | R-PH, R-HS; duyệt R-GVCN | Hủy | DD | C1,C2,R1,R2,D1,P1,P2 |
+| COT | Cột điểm (TX/GK/CK), điểm, thi bù | R-GVBM | Yêu cầu sửa điểm khi đã khóa | DT | C1,C2,R1,U1,U2,P1,P2 |
+| RLU | Rèn luyện, nhận xét GVCN | R-GVCN | Sửa trước khi khóa sổ | DT | C1,R1,U1,U2,P1,P2 |
+| HBA | Ký học bạ | R-HT | Ký lại tăng revision | DT | R1,R2,U1,P1,P2 (ký / ký lại) |
+| KTH | Khen thưởng / kỷ luật | R-GVU, R-HT | Thu hồi kỷ luật | KT | đủ |
+| KHT | Kế hoạch tổ | R-TT, duyệt R-PHT | Từ chối → nháp | TC | đủ |
+| HOP | Sinh hoạt tổ, biên bản | R-TT | Hủy buổi | TC | đủ |
+| SAC | Đầu sách, bản sách | R-THU | Thanh lý (xóa mềm) | TV | đủ |
+| THE | Thẻ thư viện | R-THU | Khóa / cấp lại | TV | C1,C2,C3,R1,R2,U1,D1,P1,P2 |
+| MUO | Yêu cầu mượn, lượt mượn/trả | R-HS (yêu cầu), R-THU | Hủy yêu cầu | TV | C1,C2,R1,R2,U1,D1,P1,P2 |
+| CAU | Câu hỏi ngân hàng đề | R-GVBM, duyệt R-TT | Xóa mềm | NH | đủ |
+| DEO | Đề ôn tập, giao đề cho lớp | R-GVBM | Xóa mềm | NH | đủ |
+| BTA | Bài tập, bài nộp, chấm | R-GVBM, R-HS | Thu hồi bài tập | HT | đủ |
+| QUZ | Quiz trực tiếp | R-GVBM | Kết thúc phòng | HT | C1,R1,D1,P1,P2 |
+| DOA | Hoạt động Đoàn, điểm thi đua | R-DOAN | Có lịch sử điều chỉnh | DN | đủ |
+| BAI | Bài viết, ảnh (CMS) | R-VP soạn, R-HT duyệt | Thu hồi | ND | đủ |
+| TLS | Tài liệu số (thư viện nội bộ) | R-THU | Thu hồi | TV | đủ |
+| HSC | Hồ sơ hành chính (dịch vụ công) | R-KH nộp; R-VP xử lý | Không xóa | HC | C1,C2,R1,R2,P1,P2 (khách không sửa) |
+| HDA | Hỏi đáp trang Liên hệ | R-KH gửi; R-VP trả lời | Đánh dấu spam | CT | C1,C2,R1,P1,P2 |
+| TIN | Tin lấy tự động | Hệ thống; R-VP ẩn tin | Ẩn | CT | R1,R2,D1 (ẩn),P1,P2 (hệ thống tự lấy) |
+| TBA | Thông báo nội bộ | R-HT, R-GVU | Thu hồi | TBA | đủ |
 
 ---
 
@@ -145,6 +146,20 @@ Mã ca `<PHÂN HỆ>-<số>`. Mỗi ca: vai trò · bước · dữ liệu · k�
 
 ---
 
+## 5.1 Kịch bản nghiệp vụ thật (bắt buộc — chạy như trường đang vận hành)
+Theo yêu cầu **kiểm kỹ nghiệp vụ thật**: ngoài ca từng màn hình, chạy trọn các chuỗi dưới đây trên dữ liệu "trường thật" (500 HS). Mỗi bước do **đúng vai trò** thực hiện bằng tài khoản riêng; kết quả bước trước là đầu vào bước sau; cuối chuỗi đối chiếu số liệu với DB và tính tay. Mỗi chuỗi có video + ảnh từng bước.
+
+| Mã | Chuỗi nghiệp vụ | Vai trò (theo thứ tự) | Điểm kiểm cuối chuỗi |
+|---|---|---|---|
+| NV-01 | **Đầu năm học**: tạo năm/HK → nhập danh sách HS lớp 10 (CSV) → xếp lớp, tổ hợp → phân công GV → xếp TKB tự động → chỉnh tay → PHT duyệt → công bố → HS/PH/GV xem TKB | GVU → PHT → HS, PH, GVBM | Mỗi lớp đủ tiết/tuần, 0 trùng; HS thấy đúng TKB lớp |
+| NV-02 | **Một tuần học**: GVCN điểm danh 5 ngày → PH gửi đơn phép → GVCN duyệt → giám thị ghi vi phạm → Đoàn chấm thi đua tuần | GVCN, PH, GT, DOAN | Vắng có/không phép khớp; bảng thi đua đúng |
+| NV-03 | **Một học kỳ điểm**: GVBM nhập TX → GK (1 HS vắng có phép → thi bù) → CK → công bố → GVCN chốt rèn luyện → khóa sổ → GV xin sửa 1 điểm sau khóa → giáo vụ duyệt | GVBM, GVCN, GVU | ĐTB môn/HK, xếp loại khớp **tính tay**; điểm sửa có minh chứng + audit |
+| NV-04 | **Tổng kết năm + học bạ**: tính cả năm → danh hiệu → lên lớp / rèn luyện hè → HT ký học bạ → sửa sau ký (revision) → in PDF → PH xem | GVU, GVCN, HT, PH | Học bạ 3 năm đúng mẫu; revision + audit; PH chỉ thấy con |
+| NV-05 | **Thư viện một tháng**: thủ thư nhập sách + cấp thẻ lớp 10 → HS đăng ký mượn → duyệt → giao → 1 HS trả đúng hạn, 1 HS quá hạn → khóa thẻ HS làm mất sách → cấp lại thẻ | THU, HS | Số bản còn, số ngày trễ, trạng thái thẻ đúng |
+| NV-06 | **Tổ chuyên môn một tháng**: tổ trưởng lập kế hoạch → PHT trả lại → sửa → duyệt → họp tổ có biên bản → GV chia sẻ đề → tổ trưởng duyệt → HS làm đề → GV chấm tự luận → thống kê | TT, PHT, GVBM, HS | Trạng thái duyệt đúng; điểm ôn tập **không** vào sổ điểm |
+| NV-07 | **Cổng thông tin**: văn phòng soạn bài → HT duyệt → công bố lên trang chính → thu hồi; khách gửi câu hỏi → văn phòng trả lời; khách nộp hồ sơ một cửa → tra cứu → xử lý → hẹn ngày | VP, HT, KH | Trang chính cập nhật đúng; mã tra cứu chỉ mở đúng hồ sơ |
+| NV-08 | **Phụ huynh**: đăng ký tài khoản → giáo vụ xác minh liên kết con → PH xem điểm, chuyên cần, TKB, thư viện của con → không xem được HS khác | PH, GVU | Đúng phạm vi |
+
 ## 6. Kiểm thử giao diện (mọi trang, 2 cỡ màn hình)
 
 Checklist cho **mỗi trang** (ghi ĐẠT/CHƯA từng dòng, chụp ảnh toàn trang 1440 và 390):
@@ -167,7 +182,7 @@ Checklist cho **mỗi trang** (ghi ĐẠT/CHƯA từng dòng, chụp ảnh toàn
 ## 8. Kiểm thử phi chức năng
 | Mã | Nội dung | Mong đợi |
 |---|---|---|
-| NF-01 Hiệu năng | Học bạ, sổ điểm lớp, báo cáo BGH, tra cứu sách với dữ liệu 500 HS | < 2 giây/trang (đo 5 lần, lấy trung vị) |
+| NF-01 Hiệu năng | Học bạ, sổ điểm lớp, báo cáo BGH, tra cứu sách với dữ liệu 500 HS — đo trên **bản build** (`native-demo`, không đo `vite dev`), từ lúc mở trang tới khi bảng dữ liệu hiện xong; tách thời gian tải tài nguyên Internet bên ngoài | < 2 giây/trang (đo 5 lần, lấy trung vị) |
 | NF-02 Bảo mật | Dò ID, gọi API sai quyền, CSRF, chèn script vào ô nhập, tải tệp sai loại/quá lớn, mã hồ sơ đoán được | Bị chặn hết, ghi log |
 | NF-03 Phiên | Đổi mật khẩu/quyền → phiên cũ hết hiệu lực | Đúng |
 | NF-04 Sao lưu/khôi phục | `backup.ps1` → khôi phục vào DB khác → đăng nhập, xem học bạ, tải tệp | Khớp số dòng, tệp, SHA |
@@ -191,15 +206,16 @@ docs/acceptance/<YYYY-MM-DD>/
 │   └── video/<MÃ-CA>.webm     # ca dài (luồng nghiệp vụ)
 └── logs/                      # log test, kết quả truy vấn, JSON API
 ```
-Ví dụ: `evidence/TV/TV-01_03_R-THU_1440_giao-sach-ghi-han-tra.png`, `evidence/HSO/HSO-U1_02_R-GVCN_390_sau-khi-sua.png`.
+Ví dụ: `evidence/TV/TV-01_03_R-THU_1440_giao-sach-ghi-han-tra.png`, `evidence/HS/HSO-U1_02_R-GVCN_390_sau-khi-sua.png`. **Thư mục luôn là 1 trong 21 phân hệ ở trên**; ca CRUD của đối tượng 3 chữ cái (mục 4.2) lưu vào thư mục ở cột "Thư mục ảnh" — hàm `evidence()` tra bảng ánh xạ này.
 
 ### 9.2 Chụp tự động (Playwright)
-- Mỗi test e2e gọi hàm chung `evidence(page, 'TV-01', 3, 'R-THU', 'giao-sach-ghi-han-tra')` → tự lưu đúng tên/thư mục, kèm thời điểm và URL vào `evidence/manifest.json`.
+- Mỗi test e2e gọi hàm chung `evidence(page, 'TV-01', 3, 'R-THU', 'giao-sach-ghi-han-tra')` → tự lưu đúng tên/thư mục, ghi vào `evidence/manifest.json`: `url`, `role`, `viewport`, `timestamp`, `sha256` của ảnh. **Ảnh tự động không có thanh địa chỉ** (Playwright chỉ chụp trang); `build-acceptance-report.mjs` in **dải xác thực** (URL, vai trò, cỡ, thời điểm) ngay trên mỗi ảnh trong `index.html`/PDF.
+- Trong `evidence()`: bật `reducedMotion: 'reduce'`, chuyển ảnh tải chậm (`loading=lazy`) sang tải ngay và cuộn hết trang trước khi chụp toàn trang; ở cỡ 390 tự kiểm `scrollWidth <= innerWidth` (bắt tràn ngang); lắng nghe mạng toàn cục — **đánh trượt** nếu có yêu cầu tới `dlib.vn` hoặc `/thu-vien-so/assets/`, hoặc có `pageerror` chưa bắt.
 - Bật quay video cho các luồng dài; lưu trace khi ca thất bại.
 
 ### 9.3 Chụp thủ công
 - Chụp **trước** và **sau** mỗi thao tác thêm/sửa/xóa; chụp **thông báo** (thành công/lỗi).
-- Chụp cả cửa sổ trình duyệt có **thanh địa chỉ** (chứng minh đúng trang). Che mật khẩu/mã một lần nếu lộ.
+- Ảnh **chụp tay không cuộn**: chụp cả cửa sổ có **thanh địa chỉ**. Ảnh chụp tay toàn trang (cuộn dài): ghi URL vào ghi chú. Che mật khẩu/mã một lần nếu lộ.
 - Đặt tên theo 9.1 rồi thả vào đúng thư mục; chạy script gom để cập nhật `manifest.json` và `index.html`.
 
 ### 9.4 Thư viện ảnh & báo cáo
@@ -237,10 +253,10 @@ Hai bên kiểm tra **phần việc của nhau** và góp ý bằng văn bản, 
 |---|---|---|
 | **Trước khi chạy** | Góp ý Kế hoạch 4: thiếu ca, ca khó tự động hóa, quy ước ảnh có dùng được không | Góp ý bộ test e2e + hàm chụp `evidence()` AGY viết: phủ đủ ca P1 chưa, tên ảnh đúng quy ước chưa |
 | **Trong khi chạy** | Mở ngẫu nhiên ≥ 20% ca Claude đánh ĐẠT (dữ liệu, phân quyền, phi chức năng) → làm lại trên trình duyệt, xác nhận hoặc phản bác | Mở ngẫu nhiên ≥ 20% ca AGY đánh ĐẠT (giao diện, e2e, CRUD thủ công) → xem ảnh + làm lại, xác nhận hoặc phản bác |
-| **Ảnh minh chứng** | Soát ảnh trong ca của Claude: đúng trang, đúng vai trò, có thanh địa chỉ, không lộ mật khẩu | Soát ảnh trong ca của AGY: đủ ảnh trước/sau, đúng tên, ảnh khớp kết quả ghi trong biên bản |
+| **Ảnh minh chứng** | Soát ảnh trong ca của Claude: đúng trang, đúng vai trò, có dải xác thực URL (ảnh tự động) hoặc thanh địa chỉ (ảnh tay không cuộn), không lộ mật khẩu | Soát ảnh trong ca của AGY: đủ ảnh trước/sau, đúng tên, ảnh khớp kết quả ghi trong biên bản |
 | **Biên bản + báo cáo** | Đọc `BIEN-BAN.md`, `index.html`/PDF do Claude lập: số liệu khớp log, không ghi ĐẠT khi thiếu ảnh | Đọc phần giao diện/so ảnh AGY viết: chỗ "khác có chủ đích" có lý do hợp lệ |
 
-**Cách góp ý:** mỗi lượt một file `docs/acceptance/<ngày>/review/<người-kiểm>--<người-bị-kiểm>--<chủ-đề>.md`:
+**Cách góp ý:** mỗi lượt một file `docs/acceptance/<ngày>/review/<người-kiểm>--<người-bị-kiểm>--<chủ-đề>.md` (góp ý sớm trước đợt 6 nằm ở `docs/coordination/.../contracts/*GOP-Y*.md` — chép sang `review/` khi mở hồ sơ nghiệm thu):
 ```markdown
 Người kiểm: agy | claude
 Phạm vi: <ca / tài liệu đã kiểm>
@@ -251,7 +267,7 @@ Kết luận: Đồng ý | Đồng ý có điều kiện | Không đồng ý
 
 ## 11. Điều kiện kết thúc (tổng nghiệm thu)
 - Mọi file góp ý chéo (mục 10.1) đã đóng hết mục "Phải sửa"; cả Claude và AGY ký "Đồng ý" ở biên bản cuối.
-- 100% ca **P1** (KH3 mục 6 + CT, TK, QT, HS, HV, DD, DT, TB, UI, DL) ĐẠT; ca P2 chưa đạt ghi rõ lý do và hướng xử lý.
+- 100% ca **P1** (KH3 mục 6 + CT, TK, QT, HS, HV, DD, DT, TB, UI, DL) và **toàn bộ chuỗi nghiệp vụ thật NV-01..NV-08** (mục 5.1) ĐẠT; ca P2 chưa đạt ghi rõ lý do và hướng xử lý.
 - **0 lỗi mức Nghiêm trọng/Cao** còn mở.
 - Mỗi ca ĐẠT có **ít nhất 1 ảnh minh chứng** (ca CRUD: ảnh trước + sau); không có ảnh = chưa nghiệm thu.
 - Test tự động: toàn bộ qua trên commit đóng băng (ghi số liệu thật, không cộng gộp unit với e2e).
