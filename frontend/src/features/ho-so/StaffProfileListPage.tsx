@@ -5,6 +5,7 @@ import { Alert, Avatar, Button, Card, Input, Select, Space, Table, Tag, Typograp
 import type { ColumnsType } from 'antd/es/table';
 import { Briefcase, Eye } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { apiClient } from '@/api/client';
 import { profileApi } from './api';
 import { FIXTURE_DEPARTMENT_OPTIONS } from './fixtures';
 import { STAFF_POSITION_LABELS, getStaffPositionLabel } from './labels';
@@ -18,6 +19,18 @@ export const StaffProfileListPage: React.FC = () => {
   const [page, setPage] = useState(1);
 
   const canFilterDirectory = hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu', 'to_truong', 'to_pho']);
+
+  const departmentsQuery = useQuery({
+    queryKey: ['profiles', 'department-options', user?.id],
+    queryFn: () => apiClient.get<Array<{ id: string; name: string }>>('/departments'),
+    enabled: canFilterDirectory,
+    retry: false,
+  });
+
+  const departmentOptions =
+    departmentsQuery.data && departmentsQuery.data.length > 0
+      ? departmentsQuery.data.map((d) => ({ value: d.id, label: d.name }))
+      : FIXTURE_DEPARTMENT_OPTIONS.map((d) => ({ value: d.id, label: d.name }));
 
   const query = useQuery({
     queryKey: ['profiles', 'staff', user?.id, departmentId, position, q, page],
@@ -148,7 +161,7 @@ export const StaffProfileListPage: React.FC = () => {
                 setDepartmentId(val);
                 setPage(1);
               }}
-              options={FIXTURE_DEPARTMENT_OPTIONS.map((d) => ({ value: d.id, label: d.name }))}
+              options={departmentOptions}
             />
             <Select
               aria-label="Lọc theo chức vụ"

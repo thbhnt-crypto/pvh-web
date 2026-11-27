@@ -5,6 +5,7 @@ import { Alert, Avatar, Button, Card, Input, Select, Space, Table, Tag, Typograp
 import type { ColumnsType } from 'antd/es/table';
 import { Eye, IdCard, UserCheck } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { academicApi } from '@/api/academic';
 import { profileApi } from './api';
 import { FIXTURE_CLASS_OPTIONS } from './fixtures';
 import {
@@ -27,6 +28,23 @@ export const StudentProfileListPage: React.FC = () => {
   const isPersonalScope =
     (hasRole('student') || hasRole('guardian')) &&
     !hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu', 'gv_chunhiem', 'gv_bomon', 'teacher']);
+
+  const classesQuery = useQuery({
+    queryKey: ['profiles', 'class-options', user?.id],
+    queryFn: () => academicApi.classes({ size: 100 }),
+    enabled: !isPersonalScope,
+    retry: false,
+  });
+
+  const classOptions =
+    classesQuery.data?.items && classesQuery.data.items.length > 0
+      ? classesQuery.data.items
+          .filter((c) => !grade || c.gradeLevel === grade)
+          .map((c) => ({ value: c.id, label: c.name }))
+      : FIXTURE_CLASS_OPTIONS.filter((c) => !grade || c.grade === grade).map((c) => ({
+          value: c.id,
+          label: c.name,
+        }));
 
   const query = useQuery({
     queryKey: ['profiles', 'students', user?.id, classId, grade, status, q, page],
@@ -216,10 +234,7 @@ export const StudentProfileListPage: React.FC = () => {
                 setClassId(val);
                 setPage(1);
               }}
-              options={FIXTURE_CLASS_OPTIONS.filter((c) => !grade || c.grade === grade).map((c) => ({
-                value: c.id,
-                label: c.name,
-              }))}
+              options={classOptions}
             />
             <Select
               aria-label="Lọc theo trạng thái học tập"

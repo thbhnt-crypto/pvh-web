@@ -67,18 +67,23 @@ export const profileApi = {
     viewer: Principal | null = null
   ): Promise<ProfileListResult<StudentProfileSummary>> {
     try {
+      const apiPage = Math.max(0, (params.page ?? 1) - 1);
       const res = await apiClient.getPaginated<StudentProfileSummary>('/profiles/students', {
         params: {
           classId: params.classId,
           grade: params.grade,
           q: params.q?.trim() || undefined,
           status: params.status || undefined,
-          page: params.page ?? 1,
+          page: apiPage,
           size: params.size ?? 20,
         },
       });
       liveApiDetected = true;
-      return { ...res, fromFixture: false };
+      return {
+        ...res,
+        meta: { ...res.meta, page: params.page ?? 1 },
+        fromFixture: false,
+      };
     } catch (err) {
       if (isProfileApiUnavailable(err)) {
         const fallback = listFixtureStudents(params, viewer);
@@ -201,17 +206,22 @@ export const profileApi = {
     viewer: Principal | null = null
   ): Promise<ProfileListResult<StaffProfileSummary>> {
     try {
+      const apiPage = Math.max(0, (params.page ?? 1) - 1);
       const res = await apiClient.getPaginated<StaffProfileSummary>('/profiles/staff', {
         params: {
           departmentId: params.departmentId || undefined,
           position: params.position || undefined,
           q: params.q?.trim() || undefined,
-          page: params.page ?? 1,
+          page: apiPage,
           size: params.size ?? 20,
         },
       });
       liveApiDetected = true;
-      return { ...res, fromFixture: false };
+      return {
+        ...res,
+        meta: { ...res.meta, page: params.page ?? 1 },
+        fromFixture: false,
+      };
     } catch (err) {
       if (isProfileApiUnavailable(err)) {
         const fallback = listFixtureStaff(params, viewer);
@@ -248,13 +258,8 @@ export const profileApi = {
       if (isProfileApiUnavailable(err)) {
         return { data: getFixtureMyProfile(viewer), fromFixture: true };
       }
-      // Tài khoản quản trị kỹ thuật (admin) có thể nhận 404 khi không gắn hồ sơ học vụ/sư phạm
-      if (
-        err instanceof ApiError &&
-        (err.status === 404 || err.status === 403) &&
-        viewer?.grants?.some((g) => g.roleId === 'admin') &&
-        viewer.grants.length === 1
-      ) {
+      // Tài khoản quản trị kỹ thuật hoặc tài khoản chưa gắn bản ghi hồ sơ nhận 403/404 → trả null gọn gàng
+      if (err instanceof ApiError && (err.status === 404 || err.status === 403)) {
         return { data: null, fromFixture: false };
       }
       throw err;
