@@ -43,3 +43,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 27/11 — Người dùng giao Claude điều phối liên tục tới khi xong toàn bộ kế hoạch; ghi lộ trình 6 đợt.
 - 27/11 — V24 + SecurityConfig gộp vào master; đã báo Codex. Claude chuyển chế độ điều phối tiết kiệm (chờ hồi quota).
 - 28/11 — Gộp AGY-M1 và CODEX-M1. Giao CODEX-M2 (được ủy quyền viết V25–V27) và AGY-M2 (mốc lớn, quyền sửa giới hạn một số file dùng chung). Chưa chuyển trang chính sang Java (CLAUDE-M2) — chờ review.
+- 28/11 — CLAUDE-M2 (phần API): trang chính gọi Java qua 5173, đối chiếu 35/35; sửa lỗi chia đường dẫn /gioi-thieu/c/...; test master 283/283. Node còn phục vụ file tĩnh + cầu nối thư viện cũ tới CLAUDE-M5.

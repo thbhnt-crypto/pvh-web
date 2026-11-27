@@ -2,7 +2,7 @@
 
 Cập nhật 28/11/2026. Vai trò hiện tại của Claude: **điều phối + kiểm tra chất lượng** (duyệt, gộp, giữ migration/file dùng chung). Các việc dưới đây tạm hoãn để tiết kiệm quota; làm theo thứ tự ưu tiên.
 
-## Ưu tiên 1 — CLAUDE-M2: chuyển trang chính sang backend Java, tắt Node
+## Ưu tiên 1 — CLAUDE-M2: chuyển trang chính sang backend Java, tắt Node — ✅ PHẦN API XONG 28/11
 - **Tình trạng:** backend Java đã có (`/api/v1/portal/*`, CODEX-M1 gộp ở `2c256c2`, khớp 35/35). Trang chính HTML vẫn gọi `/api/*` → Node 8800.
 - **Cần làm:**
   1. `frontend/vite.config.ts`: chuyển tiếp `/api/home|category|article|search|service|document|source-photo|questions…` → Java `/api/v1/portal/...` (rewrite đường dẫn, `changeOrigin` cho backend). `/thu-vien-so/api/news` → `/api/v1/portal/library-news` khi thư viện còn dùng.
@@ -11,13 +11,14 @@ Cập nhật 28/11/2026. Vai trò hiện tại của Claude: **điều phối + 
   4. Tin tự động chạy từ Java: kiểm `news_sync_runs` có lượt OK cho 17 nguồn.
   5. Còn lại cho Node: chỉ phục vụ file tĩnh trang chính + cầu nối `/thu-vien-so/`. Tắt hẳn Node khi file tĩnh trang chính được Vite/nginx phục vụ trực tiếp và thư viện React thay `/thu-vien-so/`.
   6. Ghi `nginx.conf` cùng quy tắc để đóng gói.
+- **28/11 đã làm:** `vite.config.ts` chuyển 8 API trang chính sang `/api/v1/portal/*` (đặt `PORTAL_API=node` để quay về Node); sửa lỗi chia đường dẫn `/gioi-thieu/c/...` (trước bị React chiếm, đã chụp lại 2 ảnh bản chuẩn); `nginx.conf` cùng quy tắc; DB chính lên V24; đối chiếu qua 5173: **35/35 + 1/1 + 8/8 khớp**. **Còn lại:** Node vẫn phục vụ file tĩnh trang chính + cầu nối `/thu-vien-so/` → tắt ở CLAUDE-M5 khi thư viện React thay `/thu-vien-so/`. Nguồn `youth` (doanthanhnien.vn) Java lỗi trong khi Node lấy được → đã giao Codex.
 - **Có thể giao cho AGY** nếu Claude thiếu quota (AGY đã quen proxy Vite) — chỉ cần mở quyền sửa `vite.config.ts`.
 
-## Ưu tiên 2 — Khởi động lại frontend bản chính
+## Ưu tiên 2 — Khởi động lại frontend bản chính — ✅ XONG 28/11 (build lại toàn bộ, `/thu-vien-moi/` chạy ở 5173)
 - Bản chính 5173 đang chạy `vite preview` từ trước khi thêm `/thu-vien-moi` → `/thu-vien-moi/*` ở 5173 chưa đi vào React. Cần `native-demo.ps1 -Action Stop` rồi `Start -SkipBuild` (sau khi `npm run build` trên master). Lưu ý: AGY đang dùng chung backend 8080 — báo hộp thư trước khi khởi động lại.
 
 ## Ưu tiên 3 — Kiểm tra chất lượng còn nợ
-- Chạy lại **toàn bộ test backend trên master** sau khi gộp CODEX-M1 (Codex báo 283 test, 0 lỗi trên nhánh của họ; chưa chạy lại trên master).
+- ✅ 28/11: test backend trên master **283/283 qua** (có liveIntegration). ~~Chạy lại **toàn bộ test backend trên master** sau khi gộp CODEX-M1 (Codex báo 283 test, 0 lỗi trên nhánh của họ; chưa chạy lại trên master).~~
 - `src/test/newsSection.test.tsx` chập chờn khi chạy cả bộ → đã giao AGY sửa trong AGY-M2 Phần E.
 - `LoginForm` chưa đọc `?redirect=` → đã giao AGY-M2 Phần C.
 - 1 test `JdbcSessionLiveIntegrationTest` hỏng khi bản chính chiếm cổng 8080 (môi trường) → chạy khi bản chính tắt, hoặc đề xuất dùng cổng ngẫu nhiên.
