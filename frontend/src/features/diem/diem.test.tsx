@@ -1,12 +1,14 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '@/api/client';
 import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
-import { resetGradingApiDetection } from './api';
+import { diemApi } from './api';
 import {
   createFixtureScoreChangeRequest,
   getFixtureGradebook,
   getFixtureStudentResults,
   getFixtureStudentTranscript,
+  resetGradingFixtures,
   resolveFixtureScoreChangeRequest,
   saveFixtureGradebookScores,
   signFixtureTranscript,
@@ -65,7 +67,8 @@ const studentViewer: Principal = {
 
 describe('TT22 Gradebook, Make-up Exam, Comment Subject & 3-Year Transcript (AGY-M3 Parts A–B)', () => {
   beforeEach(() => {
-    resetGradingApiDetection();
+    resetGradingFixtures();
+    vi.restoreAllMocks();
   });
 
   it('replaces L1 with make-up L2 when L1 is EXCUSED, blocks L2 when L1 present, and counts UNEXCUSED without L2 as 0 (DT-02)', () => {
@@ -253,5 +256,23 @@ describe('TT22 Gradebook, Make-up Exam, Comment Subject & 3-Year Transcript (AGY
     expect(html).toContain('@page');
     expect(html).toContain('HỌC BẠ TRUNG HỌC PHỔ THÔNG');
     expect(html).toContain(transcriptAfter.student.fullName);
+  });
+
+  it('propagates 404 NOT_FOUND and network errors directly from diemApi without falling back to fake data (AGY-M4 Part A)', async () => {
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(404, 'Không tìm thấy học sinh #999999')
+    );
+    await expect(diemApi.getStudentTranscript(999999, principalViewer)).rejects.toMatchObject({
+      status: 404,
+      message: 'Không tìm thấy học sinh #999999',
+    });
+
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(0, 'Không thể kết nối máy chủ')
+    );
+    await expect(diemApi.getGradebook(1, 'TOAN', 5, gvbmViewer)).rejects.toMatchObject({
+      status: 0,
+      message: 'Không thể kết nối máy chủ',
+    });
   });
 });

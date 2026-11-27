@@ -27,12 +27,6 @@ import { ApiError } from '../../types/api';
 import type { SchoolSchedule, ScheduleInput } from '../../types/grading';
 import type { SchoolClass, Subject } from '../../types/academic';
 import { ScheduleWeek } from './ScheduleWeek';
-import {
-  FIXTURE_GRADING_CLASSES,
-  FIXTURE_GRADING_SUBJECTS,
-  FIXTURE_GRADING_TERMS,
-  FIXTURE_GRADING_YEARS,
-} from '../../features/diem/fixtures';
 import { Tt22GradebookPanel } from '../../features/diem/Tt22GradebookPanel';
 import { ClassConductSummaryPanel } from '../../features/diem/ClassConductSummaryPanel';
 import { ScoreChangeApprovalsPanel } from '../../features/diem/ScoreChangeApprovalsPanel';
@@ -336,10 +330,11 @@ export function GradesPage() {
       : undefined;
 
   const years = useQuery({ queryKey: ['academic', 'years'], queryFn: academicApi.years, retry: false });
-  const yearOptions =
-    years.data && years.data.length > 0
-      ? years.data.map((y) => ({ value: y.id, label: y.name, isCurrent: y.isCurrent }))
-      : FIXTURE_GRADING_YEARS.map((y) => ({ value: y.id, label: y.name, isCurrent: y.isCurrent }));
+  const yearOptions = (years.data ?? []).map((y) => ({
+    value: y.id,
+    label: y.name,
+    isCurrent: y.isCurrent,
+  }));
 
   const [selectedYear, setYear] = useState<number>();
   const year =
@@ -353,19 +348,17 @@ export function GradesPage() {
     enabled: !!year,
     retry: false,
   });
-  const termOptions =
-    terms.data && terms.data.length > 0
-      ? terms.data.map((t) => ({ value: t.id, label: t.name, isCurrent: t.isCurrent }))
-      : FIXTURE_GRADING_TERMS.filter((t) => !year || t.academicYearId === year).map((t) => ({
-          value: t.id,
-          label: t.name,
-          isCurrent: t.isCurrent,
-        }));
+  const termOptions = (terms.data ?? []).map((t) => ({
+    value: t.id,
+    label: t.name,
+    isCurrent: t.isCurrent,
+  }));
 
   const [selectedTerm, setTerm] = useState<number>();
-  const termId = termOptions.some((t) => t.value === selectedTerm)
-    ? selectedTerm
-    : (termOptions.find((t) => t.isCurrent)?.value ?? termOptions[0]?.value ?? 5);
+  const termId =
+    selectedTerm && termOptions.some((t) => t.value === selectedTerm)
+      ? selectedTerm
+      : (termOptions.find((t) => t.isCurrent)?.value ?? termOptions[0]?.value);
 
   const classes = useQuery({
     queryKey: ['academic', 'classes', year],
@@ -373,10 +366,7 @@ export function GradesPage() {
     enabled: !!year && (staff || proctor),
     retry: false,
   });
-  const classOptions =
-    classes.data?.items && classes.data.items.length > 0
-      ? classes.data.items.map((c) => ({ value: c.id, label: c.name }))
-      : FIXTURE_GRADING_CLASSES.map((c) => ({ value: c.id, label: c.name }));
+  const classOptions = (classes.data?.items ?? []).map((c) => ({ value: c.id, label: c.name }));
 
   const [selectedClassId, setClass] = useState<number>();
   const classId =
@@ -391,25 +381,18 @@ export function GradesPage() {
     retry: false,
   });
 
-  // Đảm bảo có đủ môn điểm (TOAN...) lẫn môn nhận xét (GDTC, HDTN) để kiểm thử TT22
-  const mergedSubjectOptions = (() => {
-    const map = new Map<string, string>();
-    for (const s of subjects.data ?? []) {
-      map.set(s.id, s.name);
-    }
-    for (const fs of FIXTURE_GRADING_SUBJECTS) {
-      if (!map.has(fs.id)) {
-        map.set(fs.id, fs.name);
-      }
-    }
-    return Array.from(map.entries()).map(([value, label]) => ({ value, label }));
-  })();
+  const subjectOptions = (subjects.data ?? []).map((s) => ({
+    value: s.id,
+    label: s.name,
+  }));
 
   const [selectedSubjectId, setSubject] = useState<string>();
   const subjectId =
-    selectedSubjectId && mergedSubjectOptions.some((s) => s.value === selectedSubjectId)
+    selectedSubjectId && subjectOptions.some((s) => s.value === selectedSubjectId)
       ? selectedSubjectId
-      : (mergedSubjectOptions.find((s) => s.value === 'TOAN')?.value ?? mergedSubjectOptions[0]?.value);
+      : (subjectOptions.find((s) => s.value === 'TOAN')?.value ?? subjectOptions[0]?.value);
+
+  const filterLoadError = (years.error ?? terms.error ?? classes.error ?? subjects.error) as Error | null;
 
   return (
     <Space direction="vertical" style={{ width: '100%', minWidth: 0 }} size="large">
@@ -471,12 +454,34 @@ export function GradesPage() {
                 optionFilterProp="label"
                 value={subjectId}
                 onChange={setSubject}
-                options={mergedSubjectOptions}
+                options={subjectOptions}
               />
             )}
           </>
         )}
       </Space>
+
+      {filterLoadError && (
+        <Alert
+          type="error"
+          showIcon
+          message="Không thể tải danh mục năm học / lớp / môn học"
+          description={filterLoadError.message}
+          action={
+            <Button
+              size="small"
+              onClick={() => {
+                void years.refetch();
+                void terms.refetch();
+                void classes.refetch();
+                void subjects.refetch();
+              }}
+            >
+              Thử lại
+            </Button>
+          }
+        />
+      )}
 
       <Tabs
         activeKey={activeTab}

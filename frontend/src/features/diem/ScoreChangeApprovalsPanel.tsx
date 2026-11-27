@@ -94,7 +94,6 @@ export const ScoreChangeApprovalsPanel: React.FC<ScoreChangeApprovalsPanelProps>
               { value: 'REJECTED', label: 'Đã từ chối' },
             ]}
           />
-          {query.data?.fromFixture && <Tag color="gold">Dữ liệu mẫu</Tag>}
         </Space>
       }
     >
@@ -104,6 +103,11 @@ export const ScoreChangeApprovalsPanel: React.FC<ScoreChangeApprovalsPanelProps>
           showIcon
           style={{ marginBottom: 12 }}
           message={query.error instanceof Error ? query.error.message : 'Lỗi tải danh sách'}
+          action={
+            <Button size="small" onClick={() => void query.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
       )}
 

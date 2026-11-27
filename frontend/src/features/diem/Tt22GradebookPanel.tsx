@@ -616,6 +616,11 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
         showIcon
         message="Không thể tải sổ điểm lớp – môn"
         description={query.error instanceof Error ? query.error.message : 'Lỗi truy cập sổ điểm'}
+        action={
+          <Button size="small" onClick={() => void query.refetch()}>
+            Thử lại
+          </Button>
+        }
       />
     );
   }
@@ -651,9 +656,6 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
             <Tag color={GRADEBOOK_STATUS_COLORS[book.status]}>
               {GRADEBOOK_STATUS_LABELS[book.status]} (v{book.version})
             </Tag>
-            {query.data?.fromFixture && (
-              <Tag color="gold">Dữ liệu mẫu TT22 · Tự chuyển API thật khi gộp</Tag>
-            )}
           </Space>
 
           <Space wrap>

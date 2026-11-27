@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '@/api/client';
 import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
-import { resetTimetableApiDetection } from './api';
+import { timetableApi } from './api';
 import {
   approveFixtureVersion,
   DEFAULT_TIMETABLE_TERM_ID,
@@ -10,6 +11,7 @@ import {
   getFixtureVersionDetail,
   moveFixtureEntry,
   publishFixtureVersion,
+  resetTimetableFixtures,
   submitFixtureVersion,
 } from './fixtures';
 
@@ -48,7 +50,8 @@ const studentViewer: Principal = {
 
 describe('Timetable Auto-Solver, Manual Lock & Approval Workflow (AGY-M3 Part C)', () => {
   beforeEach(() => {
-    resetTimetableApiDetection();
+    resetTimetableFixtures();
+    vi.restoreAllMocks();
   });
 
   it('auto-generates 12-class timetable with 0 HARD violations and preserves locked slots on re-run (TKB-01..04)', () => {
@@ -143,5 +146,23 @@ describe('Timetable Auto-Solver, Manual Lock & Approval Workflow (AGY-M3 Part C)
     const studentView = getFixtureMyTimetable(studentViewer, DEFAULT_TIMETABLE_TERM_ID);
     expect(studentView.version?.id).toBe(draft.versionId);
     expect(studentView.entries.length).toBeGreaterThan(20);
+  });
+
+  it('propagates 404 NOT_FOUND and network errors directly from timetableApi without falling back to fake data (AGY-M4 Part A)', async () => {
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(404, 'Không tìm thấy phiên bản TKB #999999')
+    );
+    await expect(timetableApi.getVersionDetail(999999, {}, giaoVuViewer)).rejects.toMatchObject({
+      status: 404,
+      message: 'Không tìm thấy phiên bản TKB #999999',
+    });
+
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(0, 'Mất kết nối máy chủ')
+    );
+    await expect(timetableApi.getMyTimetable({ termId: 1 }, studentViewer)).rejects.toMatchObject({
+      status: 0,
+      message: 'Mất kết nối máy chủ',
+    });
   });
 });

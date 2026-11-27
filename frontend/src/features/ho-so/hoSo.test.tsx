@@ -7,7 +7,14 @@ import { apiClient } from '@/api/client';
 import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
 import { useAuth } from '@/context/useAuth';
-import { profileApi, resetProfileApiDetection } from './api';
+import { profileApi } from './api';
+import {
+  getFixtureMyProfile,
+  getFixtureStaffDetail,
+  getFixtureStudentDetail,
+  resetProfileFixtures,
+  updateFixtureStudentContact,
+} from './fixtures';
 import { StudentProfileDetailPage } from './StudentProfileDetailPage';
 import { StaffProfileDetailPage } from './StaffProfileDetailPage';
 import { MyProfileBlock } from './MyProfileBlock';
@@ -72,67 +79,41 @@ function renderWithProviders(initialPath: string) {
   );
 }
 
-describe('Profile UI & Contract API / Fixture Fallback (AGY-M2 Part A)', () => {
+describe('Profile UI & Honest Live API Handling (AGY-M4 Part A)', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
-    resetProfileApiDetection();
+    resetProfileFixtures();
   });
 
   afterEach(() => {
     cleanup();
   });
 
-  it('falls back to contract fixtures on 404 before CODEX-M2 and switches seamlessly to live API on 200', async () => {
+  it('never substitutes fake fixture data when backend returns 404 or network error (AGY-M4 Part A)', async () => {
     const principal = buildViewer(2, 'principal', [{ roleId: 'principal', scopeType: 'GLOBAL', scopeId: '*' }]);
 
-    // 1. Pre-merge 404 → uses fixtures
-    vi.spyOn(apiClient, 'getPaginated').mockRejectedValueOnce(new ApiError(404, 'Not Found'));
-    const fallbackRes = await profileApi.listStudents({}, principal);
-    expect(fallbackRes.fromFixture).toBe(true);
-    expect(fallbackRes.items.length).toBeGreaterThanOrEqual(6);
+    vi.spyOn(apiClient, 'getPaginated').mockRejectedValueOnce(
+      new ApiError(0, 'Không thể kết nối đến máy chủ.')
+    );
+    await expect(profileApi.listStudents({}, principal)).rejects.toThrow(/Không thể kết nối/);
 
-    // 2. Live API returns 200 → uses real API data and locks live mode
-    vi.spyOn(apiClient, 'getPaginated').mockResolvedValueOnce({
-      data: [
-        {
-          id: 501,
-          studentCode: 'HS-LIVE-501',
-          moetStudentId: '7900000501',
-          fullName: 'Phạm Quốc Bảo',
-          gender: 'MALE',
-          dateOfBirth: '2009-08-20',
-          className: '12A3',
-          classId: 9,
-          status: 'STUDYING',
-          photoUrl: null,
-        },
-      ],
-      items: [
-        {
-          id: 501,
-          studentCode: 'HS-LIVE-501',
-          moetStudentId: '7900000501',
-          fullName: 'Phạm Quốc Bảo',
-          gender: 'MALE',
-          dateOfBirth: '2009-08-20',
-          className: '12A3',
-          classId: 9,
-          status: 'STUDYING',
-          photoUrl: null,
-        },
-      ],
-      meta: { page: 1, size: 20, totalElements: 1, totalPages: 1 },
-    });
-
-    const liveRes = await profileApi.listStudents({}, principal);
-    expect(liveRes.fromFixture).toBe(false);
-    expect(liveRes.items[0].studentCode).toBe('HS-LIVE-501');
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(404, 'Không tìm thấy hồ sơ học sinh.')
+    );
+    await expect(profileApi.getStudentDetail(999999, principal)).rejects.toThrow(
+      /Không tìm thấy hồ sơ học sinh/
+    );
   });
 
   it('student views own profile without sensitive card or edit controls', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new ApiError(404, 'Not Found'));
     const student = buildViewer(13, 'student', [{ roleId: 'student', scopeType: 'GLOBAL', scopeId: '*' }]);
     mockAuthUser(student);
+    vi.spyOn(apiClient, 'get').mockImplementation(async (path: string) => {
+      if (path === '/profiles/students/13') {
+        return getFixtureStudentDetail(13, student);
+      }
+      return [];
+    });
 
     renderWithProviders('/portal/ho-so-hoc-sinh/13');
 
@@ -146,9 +127,11 @@ describe('Profile UI & Contract API / Fixture Fallback (AGY-M2 Part A)', () => {
   }, 15000);
 
   it('student receives 403 error alert when attempting to open another student profile', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new ApiError(404, 'Not Found'));
     const student = buildViewer(13, 'student', [{ roleId: 'student', scopeType: 'GLOBAL', scopeId: '*' }]);
     mockAuthUser(student);
+    vi.spyOn(apiClient, 'get').mockRejectedValue(
+      new ApiError(403, 'Bạn chỉ được phép xem hồ sơ học sinh của chính mình.')
+    );
 
     renderWithProviders('/portal/ho-so-hoc-sinh/16');
     expect(
@@ -157,13 +140,22 @@ describe('Profile UI & Contract API / Fixture Fallback (AGY-M2 Part A)', () => {
   });
 
   it('gv_chunhiem views homeroom student sensitive info and updates contact with optimistic version lock', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new ApiError(404, 'Not Found'));
-    const putSpy = vi.spyOn(apiClient, 'put').mockRejectedValue(new ApiError(404, 'Not Found'));
     const gvcn = buildViewer(8, 'gv_chunhiem', [
       { roleId: 'teacher', scopeType: 'GLOBAL', scopeId: '*' },
       { roleId: 'gv_chunhiem', scopeType: 'CLASS', scopeId: '1' },
     ]);
     mockAuthUser(gvcn);
+    vi.spyOn(apiClient, 'get').mockImplementation(async (path: string) => {
+      if (path === '/profiles/students/13') {
+        return getFixtureStudentDetail(13, gvcn);
+      }
+      return [];
+    });
+    const putSpy = vi
+      .spyOn(apiClient, 'put')
+      .mockImplementation(async (_path, body) =>
+        updateFixtureStudentContact(13, body as Parameters<typeof updateFixtureStudentContact>[1], gvcn)
+      );
 
     renderWithProviders('/portal/ho-so-hoc-sinh/13');
 
@@ -195,11 +187,11 @@ describe('Profile UI & Contract API / Fixture Fallback (AGY-M2 Part A)', () => {
   }, 15000);
 
   it('gv_bomon viewing taught student receives null contact, empty family, and null sensitive', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new ApiError(404, 'Not Found'));
     const gvbm = buildViewer(9, 'gv_bomon', [
       { roleId: 'teacher', scopeType: 'GLOBAL', scopeId: '*' },
       { roleId: 'gv_bomon', scopeType: 'SUBJECT', scopeId: 'TOAN' },
     ]);
+    vi.spyOn(apiClient, 'get').mockResolvedValueOnce(getFixtureStudentDetail(13, gvbm));
 
     const res = await profileApi.getStudentDetail(13, gvbm);
     expect(res.data.contact).toBeNull();
@@ -210,9 +202,9 @@ describe('Profile UI & Contract API / Fixture Fallback (AGY-M2 Part A)', () => {
   });
 
   it('renders staff profile detail with all 6 tabs and Vietnamese contract labels', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new ApiError(404, 'Not Found'));
     const principal = buildViewer(2, 'principal', [{ roleId: 'principal', scopeType: 'GLOBAL', scopeId: '*' }]);
     mockAuthUser(principal);
+    vi.spyOn(apiClient, 'get').mockResolvedValueOnce(getFixtureStaffDetail(8, principal));
 
     renderWithProviders('/portal/ho-so-can-bo/8');
 
@@ -229,9 +221,9 @@ describe('Profile UI & Contract API / Fixture Fallback (AGY-M2 Part A)', () => {
   });
 
   it('renders MyProfileBlock on /ho-so for guardian with verified children link', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new ApiError(404, 'Not Found'));
     const guardian = buildViewer(20, 'guardian', [{ roleId: 'guardian', scopeType: 'GLOBAL', scopeId: '*' }]);
     mockAuthUser(guardian);
+    vi.spyOn(apiClient, 'get').mockResolvedValueOnce(getFixtureMyProfile(guardian));
 
     renderWithProviders('/ho-so');
 

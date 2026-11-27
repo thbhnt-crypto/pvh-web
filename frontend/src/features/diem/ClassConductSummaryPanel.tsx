@@ -41,7 +41,7 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
   classId,
   termId,
 }) => {
-  const { user, hasAnyRole } = useAuth();
+  const { user } = useAuth();
   const queryClient = useQueryClient();
 
   const [editingStudent, setEditingStudent] = useState<ClassStudentTermResultRow | null>(null);
@@ -54,6 +54,7 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
   const query = useQuery({
     queryKey: ['diem', 'class-results', classId, termId, user?.id],
     queryFn: () => diemApi.getClassResults(classId, termId, user),
+    retry: false,
   });
 
   const conductMutation = useMutation({
@@ -81,9 +82,7 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
   });
 
   const view = query.data?.data;
-  const canEditConduct =
-    view?.permissions.canEditConduct ||
-    hasAnyRole(['gv_chunhiem', 'giao_vu', 'principal', 'hieu_truong']);
+  const canEditConduct = Boolean(view?.permissions.canEditConduct);
 
   const subjectColumns: ColumnsType<ClassStudentTermResultRow> = (view?.subjects ?? [])
     .slice(0, 6)
@@ -213,7 +212,6 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
     <Card
       title={`Bảng tổng kết học tập & rèn luyện lớp ${view?.className ?? ''}`}
       style={{ borderRadius: 8, border: '1px solid #D9E1EA' }}
-      extra={query.data?.fromFixture && <Tag color="gold">Dữ liệu mẫu TT22</Tag>}
     >
       {query.error && (
         <Alert
@@ -221,6 +219,11 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
           showIcon
           style={{ marginBottom: 12 }}
           message={query.error instanceof Error ? query.error.message : 'Lỗi tải bảng tổng kết lớp'}
+          action={
+            <Button size="small" onClick={() => void query.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
       )}
 

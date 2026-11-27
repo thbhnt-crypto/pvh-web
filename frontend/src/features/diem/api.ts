@@ -1,26 +1,6 @@
 import { apiClient } from '@/api/client';
 import { ApiError, type ProblemDetails } from '@/types/api';
 import type { Principal } from '@/types/auth';
-import {
-  createFixtureScoreChangeRequest,
-  exportFixtureTranscriptHtml,
-  FIXTURE_GRADING_CLASSES,
-  FIXTURE_GRADING_SUBJECTS,
-  getFixtureClassResults,
-  getFixtureGradebook,
-  getFixtureStudentResults,
-  getFixtureStudentTranscript,
-  initializeFixtureGradebook,
-  isFixtureScoreChangeId,
-  isFixtureScoreId,
-  listFixtureScoreChangeRequests,
-  resetGradingFixtures,
-  resolveFixtureScoreChangeRequest,
-  saveFixtureGradebookScores,
-  signFixtureTranscript,
-  updateFixtureConduct,
-  updateFixtureGradebookStatus,
-} from './fixtures';
 import type {
   ClassResultsView,
   ClassStudentTermResultRow,
@@ -44,74 +24,52 @@ import type {
   UpdateGradebookStatusPayload,
 } from './types';
 
-let liveGradingApiDetected = false;
-let fixtureGradingModeActive = false;
-
-export function isLiveGradingApiDetected(): boolean {
-  return liveGradingApiDetected;
-}
-
-export function isFixtureGradingModeActive(): boolean {
-  return fixtureGradingModeActive;
-}
-
-export function resetGradingApiDetection(): void {
-  liveGradingApiDetected = false;
-  fixtureGradingModeActive = false;
-  resetGradingFixtures();
-}
-
-/**
- * Chỉ fallback sang dữ liệu mẫu khi endpoint `/api/v1/grading/*` chưa được triển khai trên backend
- * (`404`, lỗi kết nối `status === 0`, hoặc lỗi proxy dev `502/503/504` trước khi `liveGradingApiDetected === true`).
- * Tuyệt đối KHÔNG nuốt lỗi `400`, `401`, `403`, `409`!
- */
-export function isGradingApiUnavailable(err: unknown): boolean {
-  if (!(err instanceof ApiError)) {
-    return false;
-  }
-  if (
-    err.status === 400 ||
-    err.status === 401 ||
-    err.status === 403 ||
-    err.status === 409
-  ) {
-    return false;
-  }
-  if (err.status === 0) {
-    return !liveGradingApiDetected;
-  }
-  if (
-    !liveGradingApiDetected &&
-    (err.status === 404 ||
-      err.status === 502 ||
-      err.status === 503 ||
-      err.status === 504 ||
-      (err.status === 500 && !err.detail))
-  ) {
-    return true;
-  }
-  return false;
-}
-
 function isRecord(val: unknown): val is Record<string, unknown> {
   return typeof val === 'object' && val !== null;
 }
 
+const KNOWN_SUBJECT_META: Record<string, { name: string; mode: EvaluationMode }> = {
+  TOAN: { name: 'Toán', mode: 'SCORE' },
+  VAN: { name: 'Ngữ văn', mode: 'SCORE' },
+  NGU_VAN: { name: 'Ngữ văn', mode: 'SCORE' },
+  ANH: { name: 'Ngoại ngữ 1', mode: 'SCORE' },
+  TIENG_ANH: { name: 'Tiếng Anh', mode: 'SCORE' },
+  SU: { name: 'Lịch sử', mode: 'SCORE' },
+  LICH_SU: { name: 'Lịch sử', mode: 'SCORE' },
+  LY: { name: 'Vật lí', mode: 'SCORE' },
+  VAT_LI: { name: 'Vật lí', mode: 'SCORE' },
+  HOA: { name: 'Hoá học', mode: 'SCORE' },
+  SINH: { name: 'Sinh học', mode: 'SCORE' },
+  DIA: { name: 'Địa lí', mode: 'SCORE' },
+  GDCD: { name: 'GDKT & Pháp luật', mode: 'SCORE' },
+  TIN_HOC: { name: 'Tin học', mode: 'SCORE' },
+  CONG_NGHE: { name: 'Công nghệ', mode: 'SCORE' },
+  QPAN: { name: 'GDQP và An ninh', mode: 'SCORE' },
+  GDQP_AN: { name: 'GDQP và An ninh', mode: 'SCORE' },
+  CHUYEN_DE: { name: 'Chuyên đề học tập', mode: 'SCORE' },
+  THE_DUC: { name: 'Giáo dục thể chất', mode: 'COMMENT' },
+  GDTC: { name: 'Giáo dục thể chất', mode: 'COMMENT' },
+  HDTN_HN: { name: 'HĐTN, hướng nghiệp', mode: 'COMMENT' },
+  HDTN: { name: 'HĐTN, hướng nghiệp', mode: 'COMMENT' },
+  GD_DIA_PHUONG: { name: 'GD địa phương', mode: 'COMMENT' },
+  AM_NHAC: { name: 'Âm nhạc', mode: 'COMMENT' },
+  MI_THUAT: { name: 'Mĩ thuật', mode: 'COMMENT' },
+};
+
 function lookupSubjectMeta(subjectId: string): ClassSubjectMeta {
   const upper = subjectId.toUpperCase();
-  const known = FIXTURE_GRADING_SUBJECTS.find((s) => s.id === upper);
+  const known = KNOWN_SUBJECT_META[upper];
   if (known) {
     return {
       subjectId,
       subjectName: known.name,
-      evaluationMode: known.evaluationMode,
+      evaluationMode: known.mode,
     };
   }
   return {
     subjectId,
     subjectName: subjectId,
-    evaluationMode: upper === 'GDTC' || upper === 'HDTN' ? 'COMMENT' : 'SCORE',
+    evaluationMode: 'SCORE',
   };
 }
 
@@ -234,23 +192,19 @@ export function normalizeClassStudentResultRow(
   };
 }
 
-/**
- * Chuẩn hóa kết quả từ `GET /grading/classes/{classId}/results?termId=…`
- * dù backend trả mảng trực tiếp `[...]` hay `{ classId, termId, students: [...] }` hay các dòng dạng `Year`.
- */
 export function normalizeClassResults(
   raw: unknown,
   classId: number,
   termId: number,
-  viewer?: Principal | null
+  _viewer?: Principal | null
 ): ClassResultsView {
   let rawRows: unknown[] = [];
-  let className = FIXTURE_GRADING_CLASSES.find((c) => c.id === classId)?.name ?? `Lớp ${classId}`;
+  let className = `Lớp ${classId}`;
   let termNumber: number | undefined;
   let academicYearId: number | undefined;
   let academicYearName: string | undefined;
   let explicitSubjects: ClassSubjectMeta[] | undefined;
-  let explicitCanEditConduct: boolean | undefined;
+  let explicitCanEditConduct = false;
 
   if (Array.isArray(raw)) {
     rawRows = raw;
@@ -267,7 +221,9 @@ export function normalizeClassResults(
     if (typeof raw.academicYearName === 'string') {
       academicYearName = raw.academicYearName;
     }
-    if (isRecord(raw.permissions) && typeof raw.permissions.canEditConduct === 'boolean') {
+    if (typeof raw.canEditConduct === 'boolean') {
+      explicitCanEditConduct = raw.canEditConduct;
+    } else if (isRecord(raw.permissions) && typeof raw.permissions.canEditConduct === 'boolean') {
       explicitCanEditConduct = raw.permissions.canEditConduct;
     }
     if (Array.isArray(raw.subjects)) {
@@ -324,10 +280,6 @@ export function normalizeClassResults(
     subjects = Array.from(discovered.values());
   }
 
-  const defaultCanEdit = viewer
-    ? viewer.grants.some((g) => g.roleId === 'gv_chunhiem' || g.roleId === 'admin')
-    : true;
-
   return {
     classId,
     className,
@@ -338,7 +290,7 @@ export function normalizeClassResults(
     subjects,
     students,
     permissions: {
-      canEditConduct: explicitCanEditConduct ?? defaultCanEdit,
+      canEditConduct: explicitCanEditConduct,
     },
   };
 }
@@ -419,63 +371,43 @@ async function fetchTranscriptExportHtml(
   }
 
   const html = await response.text();
-  // Chống nhận nhầm trang SPA index.html khi reverse proxy fallback trên 200
   if (html.includes('<div id="root"')) {
     throw new ApiError(404, 'Endpoint xuất học bạ chưa được triển khai trên máy chủ.');
   }
   return html;
 }
 
+/**
+ * Lớp gọi API Điểm & Học bạ thật (`/api/v1/grading/*`, `/api/v1/score-change-requests*`).
+ * Tuyệt đối KHÔNG tự chuyển sang dữ liệu mẫu khi API trả 404, 403 hay mất mạng.
+ */
 export const diemApi = {
   async getGradebook(
     classId: number,
     subjectId: string,
     termId: number,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<Tt22Gradebook>> {
-    try {
-      const data = await apiClient.get<Tt22Gradebook>(
-        `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}`,
-        { params: { termId } }
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return { data, fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return { data: getFixtureGradebook(classId, subjectId, termId, viewer), fromFixture: true };
-      }
-      throw err;
-    }
+    const data = await apiClient.get<Tt22Gradebook>(
+      `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}`,
+      { params: { termId } }
+    );
+    return { data, fromFixture: false };
   },
 
   async initializeGradebook(
     classId: number,
     subjectId: string,
     payload: InitializeGradebookPayload | number,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<Tt22Gradebook>> {
     const body: InitializeGradebookPayload =
       typeof payload === 'number' ? { termId: payload } : payload;
-    try {
-      const data = await apiClient.post<Tt22Gradebook, InitializeGradebookPayload>(
-        `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/initialize`,
-        body
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return { data, fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: initializeFixtureGradebook(classId, subjectId, body.termId, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const data = await apiClient.post<Tt22Gradebook, InitializeGradebookPayload>(
+      `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/initialize`,
+      body
+    );
+    return { data, fromFixture: false };
   },
 
   async initialize(
@@ -491,26 +423,13 @@ export const diemApi = {
     classId: number,
     subjectId: string,
     payload: SaveGradebookScoresPayload,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<Tt22Gradebook>> {
-    try {
-      const data = await apiClient.put<Tt22Gradebook, SaveGradebookScoresPayload>(
-        `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/scores`,
-        payload
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return { data, fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: saveFixtureGradebookScores(classId, subjectId, payload, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const data = await apiClient.put<Tt22Gradebook, SaveGradebookScoresPayload>(
+      `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/scores`,
+      payload
+    );
+    return { data, fromFixture: false };
   },
 
   async saveScores(
@@ -526,26 +445,13 @@ export const diemApi = {
     classId: number,
     subjectId: string,
     payload: UpdateGradebookStatusPayload,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<Tt22Gradebook>> {
-    try {
-      const data = await apiClient.put<Tt22Gradebook, UpdateGradebookStatusPayload>(
-        `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/status`,
-        payload
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return { data, fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: updateFixtureGradebookStatus(classId, subjectId, payload, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const data = await apiClient.put<Tt22Gradebook, UpdateGradebookStatusPayload>(
+      `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/status`,
+      payload
+    );
+    return { data, fromFixture: false };
   },
 
   async updateStatus(
@@ -559,99 +465,45 @@ export const diemApi = {
 
   async createScoreChangeRequest(
     payload: CreateScoreChangePayload,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<ScoreChangeItem>> {
-    // Khi `/grading/*` chưa được gộp nhưng `/score-change-requests` cũ đã có trên 8080,
-    // các ô thuộc sổ TT22 mẫu (`scoreId >= 9000` hoặc chế độ fixture đang bật) phải đi qua fixture!
-    if (!liveGradingApiDetected && (isFixtureScoreId(payload.scoreId) || fixtureGradingModeActive)) {
-      fixtureGradingModeActive = true;
-      return {
-        data: createFixtureScoreChangeRequest(payload, viewer),
-        fromFixture: true,
-      };
-    }
-
-    try {
-      const data = await apiClient.post<ScoreChangeItem, CreateScoreChangePayload>(
-        '/score-change-requests',
-        payload
-      );
-      return { data: normalizeScoreChangeItem(data), fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: createFixtureScoreChangeRequest(payload, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const data = await apiClient.post<ScoreChangeItem, CreateScoreChangePayload>(
+      '/score-change-requests',
+      payload
+    );
+    return { data: normalizeScoreChangeItem(data), fromFixture: false };
   },
 
   async listScoreChangeRequests(
     params: ScoreChangeListParams = {},
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingPaginatedResult<ScoreChangeItem>> {
-    if (!liveGradingApiDetected && fixtureGradingModeActive) {
-      const fallback = listFixtureScoreChangeRequests(params, viewer);
-      return { ...fallback, fromFixture: true };
-    }
-
-    try {
-      const res = await apiClient.getPaginated<ScoreChangeItem>('/score-change-requests', {
-        params: {
-          status: params.status || undefined,
-          page: params.page ?? 1,
-          size: params.size ?? 20,
-        },
-      });
-      const items = res.items.map((item) => normalizeScoreChangeItem(item));
-      return {
-        data: items,
-        items,
-        meta: { ...res.meta, page: params.page ?? 1 },
-        fromFixture: false,
-      };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        const fallback = listFixtureScoreChangeRequests(params, viewer);
-        return { ...fallback, fromFixture: true };
-      }
-      throw err;
-    }
+    const res = await apiClient.getPaginated<ScoreChangeItem>('/score-change-requests', {
+      params: {
+        status: params.status || undefined,
+        page: params.page ?? 1,
+        size: params.size ?? 20,
+      },
+    });
+    const items = res.items.map((item) => normalizeScoreChangeItem(item));
+    return {
+      data: items,
+      items,
+      meta: { ...res.meta, page: params.page ?? 1 },
+      fromFixture: false,
+    };
   },
 
   async resolveScoreChangeRequest(
     id: number,
     payload: ResolveScoreChangePayload,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<ScoreChangeItem>> {
-    if (!liveGradingApiDetected && (isFixtureScoreChangeId(id) || fixtureGradingModeActive)) {
-      fixtureGradingModeActive = true;
-      return {
-        data: resolveFixtureScoreChangeRequest(id, payload, viewer),
-        fromFixture: true,
-      };
-    }
-
-    try {
-      const data = await apiClient.put<ScoreChangeItem, ResolveScoreChangePayload>(
-        `/score-change-requests/${id}/resolve`,
-        payload
-      );
-      return { data: normalizeScoreChangeItem(data), fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: resolveFixtureScoreChangeRequest(id, payload, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const data = await apiClient.put<ScoreChangeItem, ResolveScoreChangePayload>(
+      `/score-change-requests/${id}/resolve`,
+      payload
+    );
+    return { data: normalizeScoreChangeItem(data), fromFixture: false };
   },
 
   async getClassResults(
@@ -659,161 +511,83 @@ export const diemApi = {
     termId: number,
     viewer: Principal | null = null
   ): Promise<GradingDataResult<ClassResultsView>> {
-    try {
-      const raw = await apiClient.get<unknown>(`/grading/classes/${classId}/results`, {
-        params: { termId },
-      });
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return {
-        data: normalizeClassResults(raw, classId, termId, viewer),
-        fromFixture: false,
-      };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: getFixtureClassResults(classId, termId, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const raw = await apiClient.get<unknown>(`/grading/classes/${classId}/results`, {
+      params: { termId },
+    });
+    return {
+      data: normalizeClassResults(raw, classId, termId, viewer),
+      fromFixture: false,
+    };
   },
 
   async updateConduct(
     classId: number,
     studentId: number,
     payload: UpdateConductPayload,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<ClassStudentTermResultRow>> {
-    try {
-      const raw = await apiClient.put<unknown, UpdateConductPayload>(
-        `/grading/classes/${classId}/conduct/${studentId}`,
-        payload
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return {
-        data: normalizeClassStudentResultRow(raw, payload.termId),
-        fromFixture: false,
-      };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: updateFixtureConduct(classId, studentId, payload, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const raw = await apiClient.put<unknown, UpdateConductPayload>(
+      `/grading/classes/${classId}/conduct/${studentId}`,
+      payload
+    );
+    return {
+      data: normalizeClassStudentResultRow(raw, payload.termId),
+      fromFixture: false,
+    };
   },
 
   async getStudentResults(
     studentId: number,
     academicYearId?: number,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<TranscriptYear>> {
-    try {
-      const raw = await apiClient.get<unknown>(`/grading/students/${studentId}/results`, {
-        params: { academicYearId },
-      });
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return {
-        data: normalizeTranscriptYear(raw),
-        fromFixture: false,
-      };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: getFixtureStudentResults(studentId, academicYearId, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const raw = await apiClient.get<unknown>(`/grading/students/${studentId}/results`, {
+      params: { academicYearId },
+    });
+    return {
+      data: normalizeTranscriptYear(raw),
+      fromFixture: false,
+    };
   },
 
   async getStudentTranscript(
     studentId: number,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<StudentTranscriptResponse>> {
-    try {
-      const raw = await apiClient.get<StudentTranscriptResponse>(
-        `/grading/students/${studentId}/transcript`
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return {
-        data: normalizeStudentTranscript(raw),
-        fromFixture: false,
-      };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: getFixtureStudentTranscript(studentId, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const raw = await apiClient.get<StudentTranscriptResponse>(
+      `/grading/students/${studentId}/transcript`
+    );
+    return {
+      data: normalizeStudentTranscript(raw),
+      fromFixture: false,
+    };
   },
 
   async signTranscript(
     studentId: number,
     academicYearId: number,
     payload: SignTranscriptPayload | number,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<TranscriptYear>> {
     const body: SignTranscriptPayload =
       typeof payload === 'number' ? { revision: payload } : payload;
-    try {
-      const raw = await apiClient.post<unknown, SignTranscriptPayload>(
-        `/grading/students/${studentId}/transcript/${academicYearId}/sign`,
-        body
-      );
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return {
-        data: normalizeTranscriptYear(raw),
-        fromFixture: false,
-      };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: signFixtureTranscript(studentId, academicYearId, body.revision, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const raw = await apiClient.post<unknown, SignTranscriptPayload>(
+      `/grading/students/${studentId}/transcript/${academicYearId}/sign`,
+      body
+    );
+    return {
+      data: normalizeTranscriptYear(raw),
+      fromFixture: false,
+    };
   },
 
   async exportTranscriptHtml(
     studentId: number,
     academicYearId?: number,
-    viewer: Principal | null = null
+    _viewer: Principal | null = null
   ): Promise<GradingDataResult<string>> {
-    try {
-      const html = await fetchTranscriptExportHtml(studentId, academicYearId);
-      liveGradingApiDetected = true;
-      fixtureGradingModeActive = false;
-      return { data: html, fromFixture: false };
-    } catch (err) {
-      if (isGradingApiUnavailable(err)) {
-        fixtureGradingModeActive = true;
-        return {
-          data: exportFixtureTranscriptHtml(studentId, academicYearId, viewer),
-          fromFixture: true,
-        };
-      }
-      throw err;
-    }
+    const html = await fetchTranscriptExportHtml(studentId, academicYearId);
+    return { data: html, fromFixture: false };
   },
 };
 

@@ -22,7 +22,6 @@ import { Award, CheckCircle2, FileCheck2, FileSpreadsheet, Printer } from 'lucid
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { diemApi } from './api';
-import { FIXTURE_GRADING_STUDENTS } from './fixtures';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -365,28 +364,19 @@ export const StudentTranscriptPage: React.FC = () => {
   const studentsQuery = useQuery({
     queryKey: ['academic', 'transcript-student-options', user?.id],
     queryFn: () => academicApi.students({ size: 100 }),
-    enabled: !isStudent,
     retry: false,
   });
 
-  const studentOptions =
-    studentsQuery.data?.items && studentsQuery.data.items.length > 0
-      ? studentsQuery.data.items.map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName} (${s.className ?? 'THPT'})`,
-        }))
-      : FIXTURE_GRADING_STUDENTS.map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName} (${s.className})`,
-        }));
+  const studentOptions = (studentsQuery.data?.items ?? []).map((s) => ({
+    value: s.id,
+    label: `${s.studentCode} — ${s.fullName} (${s.className ?? 'THPT'})`,
+  }));
 
   const parsedRouteId = routeStudentId ? Number(routeStudentId) : undefined;
   const effectiveStudentId =
-    parsedRouteId && Number.isFinite(parsedRouteId)
+    parsedRouteId && Number.isFinite(parsedRouteId) && parsedRouteId > 0
       ? parsedRouteId
-      : isStudent
-        ? (user?.id ?? 14)
-        : (studentOptions[0]?.value ?? 1);
+      : studentOptions[0]?.value;
 
   const [componentTerm, setComponentTerm] = useState<1 | 2>(1);
   const [activeYearTab, setActiveYearTab] = useState<string>('ALL_3_YEARS');
@@ -395,14 +385,15 @@ export const StudentTranscriptPage: React.FC = () => {
 
   const transcriptQuery = useQuery({
     queryKey: ['diem', 'transcript', effectiveStudentId, user?.id],
-    queryFn: () => diemApi.getStudentTranscript(effectiveStudentId, user),
+    queryFn: () => diemApi.getStudentTranscript(effectiveStudentId!, user),
     enabled: !!effectiveStudentId,
+    retry: false,
   });
 
   const signMutation = useMutation({
     mutationFn: (yearItem: TranscriptYear) =>
       diemApi.signTranscript(
-        effectiveStudentId,
+        effectiveStudentId!,
         yearItem.academicYearId,
         { revision: yearItem.signoff.revision },
         user
@@ -421,7 +412,7 @@ export const StudentTranscriptPage: React.FC = () => {
 
   const exportMutation = useMutation({
     mutationFn: (academicYearId?: number) =>
-      diemApi.exportTranscriptHtml(effectiveStudentId, academicYearId, user),
+      diemApi.exportTranscriptHtml(effectiveStudentId!, academicYearId, user),
     onSuccess: (res) => {
       setActionError(null);
       setExportPreviewHtml(res.data);
@@ -497,13 +488,11 @@ export const StudentTranscriptPage: React.FC = () => {
             type="primary"
             icon={<Printer size={16} />}
             loading={exportMutation.isPending}
+            disabled={!effectiveStudentId || !transcript}
             onClick={() => exportMutation.mutate(undefined)}
           >
             In A4 / Lưu PDF (3 năm)
           </Button>
-          {transcriptQuery.data?.fromFixture && (
-            <Tag color="gold">Dữ liệu mẫu 3 năm · Tự chuyển API thật khi gộp</Tag>
-          )}
         </Space>
       </div>
 
@@ -517,6 +506,32 @@ export const StudentTranscriptPage: React.FC = () => {
         />
       )}
 
+      {studentsQuery.error && !parsedRouteId && (
+        <Alert
+          type="error"
+          showIcon
+          message="Không thể tải danh sách học sinh"
+          description={
+            studentsQuery.error instanceof Error
+              ? studentsQuery.error.message
+              : 'Lỗi tải danh sách học sinh'
+          }
+          action={
+            <Button size="small" onClick={() => void studentsQuery.refetch()}>
+              Thử lại
+            </Button>
+          }
+        />
+      )}
+
+      {studentsQuery.isSuccess && !effectiveStudentId && (
+        <Alert
+          type="warning"
+          showIcon
+          message="Chưa có học sinh phù hợp trong phạm vi truy cập Học bạ của tài khoản hiện tại."
+        />
+      )}
+
       {transcriptQuery.error && (
         <Alert
           type="error"
@@ -526,6 +541,11 @@ export const StudentTranscriptPage: React.FC = () => {
             transcriptQuery.error instanceof Error
               ? transcriptQuery.error.message
               : 'Lỗi truy cập Học bạ'
+          }
+          action={
+            <Button size="small" onClick={() => void transcriptQuery.refetch()}>
+              Thử lại
+            </Button>
           }
         />
       )}

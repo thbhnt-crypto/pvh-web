@@ -7,7 +7,6 @@ import { Eye, IdCard, UserCheck } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { profileApi } from './api';
-import { FIXTURE_CLASS_OPTIONS } from './fixtures';
 import {
   STUDENT_STATUS_LABELS,
   formatProfileDate,
@@ -36,15 +35,9 @@ export const StudentProfileListPage: React.FC = () => {
     retry: false,
   });
 
-  const classOptions =
-    classesQuery.data?.items && classesQuery.data.items.length > 0
-      ? classesQuery.data.items
-          .filter((c) => !grade || c.gradeLevel === grade)
-          .map((c) => ({ value: c.id, label: c.name }))
-      : FIXTURE_CLASS_OPTIONS.filter((c) => !grade || c.grade === grade).map((c) => ({
-          value: c.id,
-          label: c.name,
-        }));
+  const classOptions = (classesQuery.data?.items ?? [])
+    .filter((c) => !grade || c.gradeLevel === grade)
+    .map((c) => ({ value: c.id, label: c.name }));
 
   const query = useQuery({
     queryKey: ['profiles', 'students', user?.id, classId, grade, status, q, page],
@@ -165,6 +158,11 @@ export const StudentProfileListPage: React.FC = () => {
           showIcon
           message="Không thể tải danh sách hồ sơ học sinh"
           description={query.error instanceof Error ? query.error.message : 'Đã xảy ra lỗi truy cập.'}
+          action={
+            <Button size="small" onClick={() => void query.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
       )}
 

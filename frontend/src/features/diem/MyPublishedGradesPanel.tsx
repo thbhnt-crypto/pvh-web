@@ -7,7 +7,6 @@ import { FileSpreadsheet } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { diemApi } from './api';
-import { FIXTURE_GRADING_STUDENTS } from './fixtures';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -79,26 +78,21 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
     retry: false,
   });
 
-  const studentOptions =
-    studentsQuery.data?.items && studentsQuery.data.items.length > 0
-      ? studentsQuery.data.items.map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName}`,
-        }))
-      : FIXTURE_GRADING_STUDENTS.slice(0, 3).map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName}`,
-        }));
+  const studentOptions = (studentsQuery.data?.items ?? []).map((s) => ({
+    value: s.id,
+    label: `${s.studentCode} — ${s.fullName}`,
+  }));
 
   const [selectedStudentId, setSelectedStudentId] = useState<number | undefined>(undefined);
-  const effectiveStudentId = selectedStudentId ?? studentOptions[0]?.value ?? user?.id ?? 14;
+  const effectiveStudentId = selectedStudentId ?? studentOptions[0]?.value;
 
   const [selectedTermNum, setSelectedTermNum] = useState<1 | 2>(1);
 
   const resultsQuery = useQuery({
     queryKey: ['diem', 'student-results', effectiveStudentId, academicYearId, user?.id],
-    queryFn: () => diemApi.getStudentResults(effectiveStudentId, academicYearId, user),
+    queryFn: () => diemApi.getStudentResults(effectiveStudentId!, academicYearId, user),
     enabled: !!effectiveStudentId,
+    retry: false,
   });
 
   const yearData = resultsQuery.data?.data;
@@ -232,16 +226,15 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
                 { value: 2, label: 'Điểm thành phần Học kỳ II' },
               ]}
             />
-            {resultsQuery.data?.fromFixture && (
-              <Tag color="gold">Dữ liệu mẫu TT22 · Chỉ hiển thị điểm đã công bố</Tag>
-            )}
           </Space>
 
-          <Link to={`/portal/hoc-ba/${effectiveStudentId}`}>
-            <Button type="primary" ghost icon={<FileSpreadsheet size={15} />}>
-              Mở Học bạ 3 năm & In PDF
-            </Button>
-          </Link>
+          {effectiveStudentId && (
+            <Link to={`/portal/hoc-ba/${effectiveStudentId}`}>
+              <Button type="primary" ghost icon={<FileSpreadsheet size={15} />}>
+                Mở Học bạ 3 năm & In PDF
+              </Button>
+            </Link>
+          )}
         </div>
 
         <Alert
@@ -252,6 +245,33 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
           description="Hệ thống chỉ hiển thị các cột điểm và kết quả môn học đã được nhà trường công bố chính thức. Với kỳ kiểm tra có thi bù (Lần 2), cột GK/CK tự động hiển thị điểm hợp lệ theo Thông tư 22."
         />
 
+        {studentsQuery.error && (
+          <Alert
+            type="error"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message={
+              studentsQuery.error instanceof Error
+                ? studentsQuery.error.message
+                : 'Không thể tải danh sách học sinh liên kết.'
+            }
+            action={
+              <Button size="small" onClick={() => void studentsQuery.refetch()}>
+                Thử lại
+              </Button>
+            }
+          />
+        )}
+
+        {studentsQuery.isSuccess && !effectiveStudentId && (
+          <Alert
+            type="warning"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message="Chưa có hồ sơ học sinh được xác minh liên kết với tài khoản hiện tại."
+          />
+        )}
+
         {resultsQuery.error && (
           <Alert
             type="error"
@@ -261,6 +281,11 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
               resultsQuery.error instanceof Error
                 ? resultsQuery.error.message
                 : 'Không thể tải kết quả học tập.'
+            }
+            action={
+              <Button size="small" onClick={() => void resultsQuery.refetch()}>
+                Thử lại
+              </Button>
             }
           />
         )}

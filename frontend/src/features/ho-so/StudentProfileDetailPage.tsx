@@ -149,6 +149,11 @@ export const StudentProfileDetailPage: React.FC = () => {
               ? detailQuery.error.message
               : 'Hồ sơ học sinh nằm ngoài phạm vi phân quyền của tài khoản hiện tại.'
           }
+          action={
+            <Button size="small" onClick={() => void detailQuery.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
         <Link to="/portal/ho-so-hoc-sinh">
           <Button icon={<ArrowLeft size={16} />}>Quay lại danh sách học sinh</Button>
@@ -166,9 +171,6 @@ export const StudentProfileDetailPage: React.FC = () => {
         <Link to="/portal/ho-so-hoc-sinh">
           <Button icon={<ArrowLeft size={16} />}>Danh sách học sinh</Button>
         </Link>
-        {detailQuery.data.fromFixture && (
-          <Tag color="gold">Dữ liệu mẫu hợp đồng · Tự chuyển API thật khi sẵn sàng</Tag>
-        )}
       </div>
 
       {/* Header Summary Card */}
