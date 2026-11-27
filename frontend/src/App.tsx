@@ -29,6 +29,8 @@ const ForcedChangePasswordPage = React.lazy(() => import('./pages/auth/ForcedCha
 // Portal & Admin Pages
 const PortalDashboardPage = React.lazy(() => import('./pages/portal/PortalDashboardPage').then(m => ({ default: m.PortalDashboardPage })));
 const ProfilePage = React.lazy(() => import('./pages/portal/ProfilePage').then(m => ({ default: m.ProfilePage })));
+const StudentProfileRoutes = React.lazy(() => import('./features/ho-so/ProfileRoutes').then(m => ({ default: m.StudentProfileRoutes })));
+const StaffProfileRoutes = React.lazy(() => import('./features/ho-so/ProfileRoutes').then(m => ({ default: m.StaffProfileRoutes })));
 const AiPage = React.lazy(() => import('./pages/portal/AiPage').then(m => ({ default: m.AiPage })));
 const AcademicPage = React.lazy(() => import('./pages/portal/AcademicPage').then(m => ({ default: m.AcademicPage })));
 const AttendancePage = React.lazy(() => import('./pages/portal/AttendancePage').then(m => ({ default: m.AttendancePage })));
@@ -120,6 +122,8 @@ export const App: React.FC = () => {
                 />
 
                 {/* Implemented business workspaces */}
+                <Route path="/portal/ho-so-hoc-sinh/*" element={<StudentProfileRoutes />} />
+                <Route path="/portal/ho-so-can-bo/*" element={<StaffProfileRoutes />} />
                 <Route path="/portal/hoc-vu" element={<AcademicPage />} />
                 <Route path="/portal/thu-vien" element={<LibraryPage />} />
                 <Route path="/portal/ho-so-hanh-chinh" element={<PrivateRoute requiredRoles={['principal', 'giao_vu', 'van_phong']}><RequestsPage /></PrivateRoute>} />

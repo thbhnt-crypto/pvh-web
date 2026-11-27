@@ -210,12 +210,13 @@ function Guardians({ manage }: Pick<Context, 'manage'>) {
 }
 
 export function AcademicPage() {
-  const { user, hasRole } = useAuth();
-  const manage = !!user?.grants.some(g => ['principal', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
+  const { user, hasRole, hasAnyRole } = useAuth();
+  const manage = !!user?.grants.some(g => ['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
+  const academicStaff = manage || hasAnyRole(['teacher', 'gv_bomon', 'gv_chunhiem', 'to_truong', 'to_pho']);
   const years = useQuery({ queryKey: ['academic', 'years'], queryFn: api.years });
   const [selectedYear, setYear] = useState<number>();
   const year = selectedYear ?? years.data?.find(y => y.isCurrent)?.id ?? years.data?.[0]?.id;
-  const classes = useQuery({ queryKey: ['academic', 'classes', year], queryFn: () => api.classes({ academicYearId: year, size: 100 }), enabled: !!year });
+  const classes = useQuery({ queryKey: ['academic', 'classes', year], queryFn: () => api.classes({ academicYearId: year, size: 100 }), enabled: !!year && academicStaff });
   const context = { year, manage, classes: classes.data?.items ?? [] };
   return <Space direction="vertical" size="large" style={{ width: '100%' }}>
     <div><Typography.Title level={2}>Học vụ & Lớp học</Typography.Title><Typography.Text type="secondary">Năm học, hồ sơ và liên kết phụ huynh theo phạm vi được giao.</Typography.Text></div>
@@ -223,10 +224,12 @@ export function AcademicPage() {
     <Space><Typography.Text>Năm học</Typography.Text><Select style={{ width: 190 }} loading={years.isPending} value={year} onChange={setYear} options={years.data?.map(y => ({ value: y.id, label: y.name }))} /></Space>
     <Tabs destroyOnHidden items={[
       { key: 'students', label: 'Học sinh', children: <Students key={year} {...context} /> },
-      { key: 'classes', label: 'Lớp học', children: <Classes {...context} /> },
-      { key: 'years', label: 'Năm học & học kỳ', children: <Years {...context} /> },
-      { key: 'subjects', label: 'Môn học', children: <Subjects {...context} /> },
-      { key: 'assignments', label: 'Phân công', children: <Assignments {...context} /> },
+      ...(academicStaff ? [
+        { key: 'classes', label: 'Lớp học', children: <Classes {...context} /> },
+        { key: 'years', label: 'Năm học & học kỳ', children: <Years {...context} /> },
+        { key: 'subjects', label: 'Môn học', children: <Subjects {...context} /> },
+        { key: 'assignments', label: 'Phân công', children: <Assignments {...context} /> },
+      ] : []),
       ...(manage || hasRole('guardian') ? [{ key: 'guardians', label: 'Phụ huynh', children: <Guardians {...context} /> }] : []),
     ]} />
   </Space>;

@@ -1,0 +1,115 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { LoginForm } from '../components/auth/LoginForm';
+import { resolveSafeRedirect } from '../features/ho-so/loginRedirectUtils';
+import { useAuth } from '../context/useAuth';
+import type { Principal } from '../types/auth';
+
+vi.mock('../context/useAuth', () => ({
+  useAuth: vi.fn(),
+}));
+
+const mockStudent: Principal = {
+  id: 13,
+  username: 'student',
+  email: 'student@demo.example.test',
+  fullName: 'DEMO — student',
+  status: 'ACTIVE',
+  mustChangePassword: false,
+  grants: [{ roleId: 'student', scopeType: 'GLOBAL', scopeId: '*' }],
+  permissions: [],
+};
+
+function LocationProbe() {
+  const loc = useLocation();
+  return <div data-testid="location-probe">{`${loc.pathname}${loc.search}`}</div>;
+}
+
+describe('LoginForm ?redirect= & Open Redirect prevention (Part C)', () => {
+  const mockLogin = vi.fn();
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockLogin.mockResolvedValue(mockStudent);
+    vi.mocked(useAuth).mockReturnValue({
+      user: null,
+      status: 'unauthenticated',
+      isLoading: false,
+      isAuthenticated: false,
+      mustChangePassword: false,
+      error: null,
+      login: mockLogin,
+      logout: vi.fn(),
+      refreshSession: vi.fn(),
+      hasRole: () => false,
+      hasAnyRole: () => false,
+      hasPermission: () => false,
+      isAdmin: false,
+      isStaff: false,
+    });
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('accepts valid internal paths and query strings in resolveSafeRedirect', () => {
+    expect(resolveSafeRedirect('?redirect=%2Fthu-vien-moi%2Ftra-cuu-truc-tuyen%3Fq%3Dtoan')).toBe(
+      '/thu-vien-moi/tra-cuu-truc-tuyen?q=toan'
+    );
+    expect(resolveSafeRedirect('?redirect=%2Fportal%2Fso-diem%3Ftab%3Dmine')).toBe('/portal/so-diem?tab=mine');
+    expect(resolveSafeRedirect('?redirect=%2F')).toBe('/');
+    expect(resolveSafeRedirect('', { pathname: '/thu-vien-moi/sgk', search: '?grade=12' })).toBe(
+      '/thu-vien-moi/sgk?grade=12'
+    );
+  });
+
+  it('rejects external URLs, protocol-relative URLs, schemes, backslashes, and /login loops', () => {
+    expect(resolveSafeRedirect('?redirect=https%3A%2F%2Fevil.example%2Fphish')).toBe('/portal');
+    expect(resolveSafeRedirect('?redirect=http%3A%2F%2F127.0.0.1%3A9999%2F')).toBe('/portal');
+    expect(resolveSafeRedirect('?redirect=%2F%2Fevil.example')).toBe('/portal');
+    expect(resolveSafeRedirect('?redirect=%2F%5Cevil.example')).toBe('/portal');
+    expect(resolveSafeRedirect('?redirect=javascript%3Aalert(1)')).toBe('/portal');
+    expect(resolveSafeRedirect('?redirect=evil.example%2Fportal')).toBe('/portal');
+    expect(resolveSafeRedirect('?redirect=%2Flogin%3Fredirect%3D%2Fportal')).toBe('/portal');
+  });
+
+  it('navigates back to internal library page after login when ?redirect= is valid', async () => {
+    render(
+      <MemoryRouter initialEntries={['/login?redirect=%2Fthu-vien-moi%2Fsgk']}>
+        <Routes>
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="*" element={<LocationProbe />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    fireEvent.change(screen.getByPlaceholderText(/gv_toan/i), { target: { value: 'student' } });
+    fireEvent.change(screen.getByPlaceholderText(/Nhập mật khẩu/i), { target: { value: 'Student@123' } });
+    fireEvent.click(screen.getByRole('button', { name: /Đăng nhập/i }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('location-probe')).toHaveTextContent('/thu-vien-moi/sgk');
+    });
+  });
+
+  it('falls back safely to /portal when ?redirect= points to external site', async () => {
+    render(
+      <MemoryRouter initialEntries={['/login?redirect=https%3A%2F%2Fevil.example']}>
+        <Routes>
+          <Route path="/login" element={<LoginForm />} />
+          <Route path="*" element={<LocationProbe />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    fireEvent.change(screen.getByPlaceholderText(/gv_toan/i), { target: { value: 'student' } });
+    fireEvent.change(screen.getByPlaceholderText(/Nhập mật khẩu/i), { target: { value: 'Student@123' } });
+    fireEvent.click(screen.getByRole('button', { name: /Đăng nhập/i }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('location-probe')).toHaveTextContent('/portal');
+    });
+  });
+});

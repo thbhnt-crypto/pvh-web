@@ -1908,6 +1908,28 @@ updateTime();
 setInterval(updateTime, 30_000);
 setLanguage("vi");
 readRoute();
+
+async function refreshAuthHeader() {
+  const loginLink = document.querySelector(".top-login");
+  if (!loginLink) return;
+  try {
+    const response = await fetch("/api/v1/auth/me", {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return;
+    const payload = await response.json();
+    const user = payload && payload.success !== false ? payload.data || payload : null;
+    const displayName = String(user?.fullName || user?.username || "").trim();
+    if (!displayName) return;
+    loginLink.textContent = `Xin chào, ${displayName} · Cổng nội bộ`;
+    loginLink.setAttribute("href", "/portal");
+    loginLink.setAttribute("title", `${displayName} — Mở Cổng nội bộ`);
+  } catch {
+    // Giữ nguyên nút Đăng nhập · Cổng nội bộ khi chưa xác thực hoặc lỗi mạng.
+  }
+}
+refreshAuthHeader();
 function refreshActive() {
   if (document.visibilityState !== "visible") return;
   refreshNews();
