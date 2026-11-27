@@ -8,6 +8,7 @@ import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
 import vn.edu.thptphanvanhon.backend.core.error.AppException;
 import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
+import vn.edu.thptphanvanhon.backend.modules.library.PhysicalLibraryService;
 
 import java.util.HashSet;
 import java.util.List;
@@ -25,12 +26,15 @@ class ProfileService {
     private final ProfileAccess access;
     private final ProfileStore store;
     private final AuditService audit;
+    private final PhysicalLibraryService physicalLibrary;
 
-    ProfileService(AcademicAccess academic, ProfileAccess access, ProfileStore store, AuditService audit) {
+    ProfileService(AcademicAccess academic, ProfileAccess access, ProfileStore store,
+                   AuditService audit, PhysicalLibraryService physicalLibrary) {
         this.academic = academic;
         this.access = access;
         this.store = store;
         this.audit = audit;
+        this.physicalLibrary = physicalLibrary;
     }
 
     @Transactional(readOnly = true)
@@ -93,6 +97,12 @@ class ProfileService {
     public List<Object> studentTab(UserPrincipal viewer, long id) {
         authorizedStudent(viewer, id);
         return List.of();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Map<String, Object>> studentLibraryTab(UserPrincipal viewer, long id) {
+        authorizedStudent(viewer, id);
+        return physicalLibrary.listStudentProfileLibraryItems(id);
     }
 
     @Transactional(readOnly = true)

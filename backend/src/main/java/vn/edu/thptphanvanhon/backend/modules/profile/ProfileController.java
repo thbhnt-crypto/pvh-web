@@ -61,9 +61,14 @@ class ProfileController {
         return ApiResponse.ok(profiles.updateFamily(academic.principal(auth), id, request));
     }
 
-    @GetMapping({"/students/{id}/attendance-summary", "/students/{id}/rewards", "/students/{id}/library"})
+    @GetMapping("/students/{id}/attendance-summary")
     ApiResponse<List<Object>> studentTab(Authentication auth, @PathVariable @Positive long id) {
         return ApiResponse.ok(profiles.studentTab(academic.principal(auth), id));
+    }
+
+    @GetMapping("/students/{id}/library")
+    ApiResponse<List<Map<String, Object>>> studentLibraryTab(Authentication auth, @PathVariable @Positive long id) {
+        return ApiResponse.ok(profiles.studentLibraryTab(academic.principal(auth), id));
     }
 
     @GetMapping("/staff")

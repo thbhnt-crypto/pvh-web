@@ -23,6 +23,30 @@ BEGIN
 END
 $reset_guard$;
 
+-- M4 cleanup (library, student affairs, department plans & meetings)
+DELETE FROM loans WHERE card_id IN (SELECT id FROM library_cards WHERE user_id IN (SELECT id FROM ds_old_users))
+    OR copy_id IN (SELECT id FROM book_copies WHERE barcode LIKE 'DS-BC-%');
+DELETE FROM loan_requests WHERE card_id IN (SELECT id FROM library_cards WHERE user_id IN (SELECT id FROM ds_old_users))
+    OR title_id IN (SELECT id FROM book_titles WHERE external_id LIKE 'DS-BT-%');
+DELETE FROM library_cards WHERE user_id IN (SELECT id FROM ds_old_users) OR card_no LIKE 'DS-%';
+DELETE FROM book_copies WHERE barcode LIKE 'DS-BC-%'
+    OR title_id IN (SELECT id FROM book_titles WHERE external_id LIKE 'DS-BT-%');
+DELETE FROM book_titles WHERE external_id LIKE 'DS-BT-%';
+
+DELETE FROM lib_digital_loans WHERE user_id IN (SELECT id FROM ds_old_users);
+DELETE FROM lib_reading_progress WHERE user_id IN (SELECT id FROM ds_old_users);
+DELETE FROM lib_media_cache;
+
+DELETE FROM student_rewards WHERE student_id IN (SELECT id FROM ds_old_users);
+DELETE FROM student_disciplines WHERE student_id IN (SELECT id FROM ds_old_users);
+
+DELETE FROM dept_meeting_attendees WHERE meeting_id IN (
+    SELECT id FROM dept_meetings WHERE created_by IN (SELECT id FROM ds_old_users) OR secretary_id IN (SELECT id FROM ds_old_users)
+);
+DELETE FROM dept_meetings WHERE created_by IN (SELECT id FROM ds_old_users) OR secretary_id IN (SELECT id FROM ds_old_users);
+DELETE FROM dept_plans WHERE author_id IN (SELECT id FROM ds_old_users);
+
+-- M3 & M2 cleanup
 DELETE FROM score_change_requests WHERE score_id IN (
     SELECT s.id FROM scores s JOIN assessments a ON a.id=s.assessment_id
     WHERE a.class_id IN (SELECT id FROM ds_old_classes)

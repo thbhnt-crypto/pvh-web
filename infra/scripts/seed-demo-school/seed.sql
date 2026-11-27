@@ -533,9 +533,501 @@ SELECT nv.version_id, v.constraint_key, v.severity, v.detail_json::jsonb
 FROM ds_stage_tkb_violations v
 JOIN ds_new_tkb_versions nv ON nv.term_no = v.term_no;
 
+-- 4. Ensure TT22 study-topic term rule in grading_rules (Part H)
+INSERT INTO grading_rules(rule_key, effective_from, value_json)
+VALUES ('chuyen_de_tx_terms', DATE '2021-09-05', '[1, 2]'::jsonb)
+ON CONFLICT (rule_key, effective_from) DO NOTHING;
+
+-- 5. Persist M4 V33 Digital Library Catalogue (190 GDL books, 219 SGK, 8 OpenStax resources)
+INSERT INTO lib_categories (id, name, ordinal)
+SELECT x.id, x.name, x.ordinal
+FROM ds_input, jsonb_to_recordset(data->'m4'->'v33'->'categories') AS x(id text, name text, ordinal int)
+ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, ordinal = EXCLUDED.ordinal;
+
+INSERT INTO lib_books (
+    source, external_id, post_id, h5p_id, book_code, ordinal, title, authors, illustrators,
+    language, level, categories, summary, publisher, reader_publisher, reader_type,
+    license, license_url, license_slug, license_source, license_evidence, updated_text,
+    source_url, cover_url, epub_url, has_epub, has_audio, page_count, credits_json, pages_json, published
+)
+SELECT
+    'GDL', x.external_id, x.post_id, x.h5p_id, x.book_code, x.ordinal, x.title, x.authors, x.illustrators,
+    x.language, x.level, x.categories, x.summary, x.publisher, x.reader_publisher, x.reader_type,
+    x.license, x.license_url, x.license_slug, x.license_source, x.license_evidence, x.updated_text,
+    x.source_url, x.cover_url, x.epub_url, x.has_epub, x.has_audio, x.page_count, x.credits, x.pages, TRUE
+FROM ds_input, jsonb_to_recordset(data->'m4'->'v33'->'books') AS x(
+    ordinal int, external_id text, post_id int, h5p_id int, book_code text, title text,
+    authors text, illustrators text, language text, level text, categories text, summary text,
+    publisher text, reader_publisher text, reader_type text, license text, license_url text,
+    license_slug text, license_source text, license_evidence text, updated_text text,
+    source_url text, cover_url text, epub_url text, has_epub boolean, has_audio boolean,
+    page_count int, credits jsonb, pages jsonb
+)
+ON CONFLICT (source, external_id) DO UPDATE SET
+    post_id = EXCLUDED.post_id,
+    h5p_id = EXCLUDED.h5p_id,
+    book_code = EXCLUDED.book_code,
+    ordinal = EXCLUDED.ordinal,
+    title = EXCLUDED.title,
+    authors = EXCLUDED.authors,
+    illustrators = EXCLUDED.illustrators,
+    language = EXCLUDED.language,
+    level = EXCLUDED.level,
+    categories = EXCLUDED.categories,
+    summary = EXCLUDED.summary,
+    publisher = EXCLUDED.publisher,
+    reader_publisher = EXCLUDED.reader_publisher,
+    reader_type = EXCLUDED.reader_type,
+    license = EXCLUDED.license,
+    license_url = EXCLUDED.license_url,
+    license_slug = EXCLUDED.license_slug,
+    license_source = EXCLUDED.license_source,
+    license_evidence = EXCLUDED.license_evidence,
+    updated_text = EXCLUDED.updated_text,
+    source_url = EXCLUDED.source_url,
+    cover_url = EXCLUDED.cover_url,
+    epub_url = EXCLUDED.epub_url,
+    has_epub = EXCLUDED.has_epub,
+    has_audio = EXCLUDED.has_audio,
+    page_count = EXCLUDED.page_count,
+    credits_json = EXCLUDED.credits_json,
+    pages_json = EXCLUDED.pages_json,
+    published = TRUE,
+    deleted_at = NULL;
+
+INSERT INTO lib_textbooks (
+    id, grade, subject_id, subject_label, series, collection_name, ordinal,
+    publisher, language, title, external_ref, cover_url, cover_source,
+    page_count, source_url, pages_json, reader_source_url
+)
+SELECT
+    x.id, x.grade::smallint,
+    CASE WHEN EXISTS (SELECT 1 FROM subjects s WHERE s.id = x.subject_id) THEN x.subject_id ELSE NULL END,
+    x.subject_label, x.series, x.collection_name, x.ordinal,
+    x.publisher, x.language, x.title, x.external_ref, x.cover_url, x.cover_source,
+    x.page_count, x.source_url, x.pages, x.reader_source_url
+FROM ds_input, jsonb_to_recordset(data->'m4'->'v33'->'textbooks') AS x(
+    id text, grade int, subject_id text, subject_label text, series text, collection_name text,
+    ordinal int, publisher text, language text, title text, external_ref text,
+    cover_url text, cover_source text, page_count int, source_url text,
+    pages jsonb, reader_source_url text
+)
+ON CONFLICT (id) DO UPDATE SET
+    grade = EXCLUDED.grade,
+    subject_id = EXCLUDED.subject_id,
+    subject_label = EXCLUDED.subject_label,
+    series = EXCLUDED.series,
+    collection_name = EXCLUDED.collection_name,
+    ordinal = EXCLUDED.ordinal,
+    publisher = EXCLUDED.publisher,
+    language = EXCLUDED.language,
+    title = EXCLUDED.title,
+    external_ref = EXCLUDED.external_ref,
+    cover_url = EXCLUDED.cover_url,
+    cover_source = EXCLUDED.cover_source,
+    page_count = COALESCE(EXCLUDED.page_count, lib_textbooks.page_count),
+    source_url = EXCLUDED.source_url,
+    pages_json = COALESCE(EXCLUDED.pages_json, lib_textbooks.pages_json),
+    reader_source_url = COALESCE(EXCLUDED.reader_source_url, lib_textbooks.reader_source_url);
+
+INSERT INTO lib_resources (
+    slug, ordinal, title, original_title, subject, language, provider, publisher,
+    source_url, license, license_url, cover_url, pdf_url, online_reader,
+    updated_text, authors_json, metadata_checked_at, page_count, summary
+)
+SELECT
+    x.slug, x.ordinal, x.title, x.original_title, x.subject, x.language, x.provider, x.publisher,
+    x.source_url, x.license, x.license_url, x.cover_url, x.pdf_url, x.online_reader,
+    x.updated_text, x.authors, x.metadata_checked_at, x.page_count, x.summary
+FROM ds_input, jsonb_to_recordset(data->'m4'->'v33'->'resources') AS x(
+    slug text, ordinal int, title text, original_title text, subject text, language text,
+    provider text, publisher text, source_url text, license text, license_url text,
+    cover_url text, pdf_url text, online_reader text, updated_text text,
+    authors jsonb, metadata_checked_at double precision, page_count int, summary text
+)
+ON CONFLICT (slug) DO UPDATE SET
+    ordinal = EXCLUDED.ordinal,
+    title = EXCLUDED.title,
+    original_title = EXCLUDED.original_title,
+    subject = EXCLUDED.subject,
+    language = EXCLUDED.language,
+    provider = EXCLUDED.provider,
+    publisher = EXCLUDED.publisher,
+    source_url = EXCLUDED.source_url,
+    license = EXCLUDED.license,
+    license_url = EXCLUDED.license_url,
+    cover_url = EXCLUDED.cover_url,
+    pdf_url = EXCLUDED.pdf_url,
+    online_reader = EXCLUDED.online_reader,
+    updated_text = EXCLUDED.updated_text,
+    authors_json = EXCLUDED.authors_json,
+    metadata_checked_at = EXCLUDED.metadata_checked_at,
+    page_count = EXCLUDED.page_count,
+    summary = EXCLUDED.summary;
+
+INSERT INTO lib_settings (key, value_json, updated_at)
+SELECT 'catalog_meta', jsonb_build_object(
+    'fetchedAt', data->'m4'->'v33'->>'fetchedAt',
+    'cached', false,
+    'capturedRoutes', (data->'m4'->'v33'->>'capturedRoutes')::int
+), TIMESTAMPTZ '2026-11-28 00:00:00+07'
+FROM ds_input
+ON CONFLICT (key) DO UPDATE SET value_json = EXCLUDED.value_json, updated_at = EXCLUDED.updated_at;
+
+-- 6. Persist M4 V32 Department Plans (64), Meetings (24) & Attendees (126)
+INSERT INTO dept_plans (
+    department_id, academic_year_id, plan_type, period, period_value, title, content,
+    status, author_id, head_reviewer_id, head_reviewed_at, reviewer_id, reviewed_at,
+    review_notes, progress_percent, created_at, updated_at, version
+)
+SELECT
+    x.department_id, ym.id, x.plan_type, x.period, x.period_value, x.title, x.content,
+    x.status, au.id, hu.id,
+    CASE WHEN hu.id IS NOT NULL THEN x.created_at::timestamptz + interval '1 day' END,
+    ru.id, x.reviewed_at::timestamptz, x.review_notes, x.progress_percent::smallint,
+    x.created_at::timestamptz, COALESCE(x.reviewed_at::timestamptz, x.created_at::timestamptz), x.version
+FROM ds_input,
+     jsonb_to_recordset(data->'m4'->'dept_plans') AS x(
+         department_id text, plan_no int, plan_type text, period text, period_value text,
+         title text, content text, status text, author text, head_reviewer text, reviewer text,
+         review_notes text, progress_percent int, version bigint, created_at text, reviewed_at text
+     )
+JOIN ds_year_map ym ON ym.y = 2026
+JOIN ds_user_map au ON au.username = x.author
+LEFT JOIN ds_user_map hu ON hu.username = x.head_reviewer
+LEFT JOIN ds_user_map ru ON ru.username = x.reviewer
+WHERE NOT EXISTS (
+    SELECT 1 FROM dept_plans ex
+    WHERE ex.department_id = x.department_id AND ex.academic_year_id = ym.id AND ex.title = x.title
+)
+ORDER BY x.department_id, x.plan_no;
+
+INSERT INTO dept_meetings (
+    department_id, title, scheduled_at, location, agenda, minutes, status,
+    secretary_id, created_by, created_at, updated_at
+)
+SELECT
+    x.department_id, x.title, x.scheduled_at::timestamptz, x.location, x.agenda, x.minutes, x.status,
+    sec.id, cr.id, x.scheduled_at::timestamptz - interval '3 days', x.scheduled_at::timestamptz
+FROM ds_input,
+     jsonb_to_recordset(data->'m4'->'dept_meetings') AS x(
+         department_id text, meeting_no int, scheduled_at text, location text,
+         title text, agenda text, minutes text, status text, secretary text, created_by text
+     )
+JOIN ds_user_map sec ON sec.username = x.secretary
+JOIN ds_user_map cr ON cr.username = x.created_by
+WHERE NOT EXISTS (
+    SELECT 1 FROM dept_meetings ex
+    WHERE ex.department_id = x.department_id AND ex.title = x.title AND ex.scheduled_at = x.scheduled_at::timestamptz
+)
+ORDER BY x.department_id, x.meeting_no;
+
+INSERT INTO dept_meeting_attendees (meeting_id, user_id, attendance, note)
+SELECT dm.id, u.id, x.attendance, x.note
+FROM ds_input,
+     jsonb_to_recordset(data->'m4'->'dept_attendees') AS x(
+         department_id text, meeting_no int, username text, attendance text, note text
+     )
+JOIN LATERAL (
+    SELECT m_spec.title, m_spec.scheduled_at
+    FROM ds_input i2, jsonb_to_recordset(i2.data->'m4'->'dept_meetings') AS m_spec(
+        department_id text, meeting_no int, scheduled_at text, title text
+    )
+    WHERE m_spec.department_id = x.department_id AND m_spec.meeting_no = x.meeting_no
+    LIMIT 1
+) ms ON TRUE
+JOIN dept_meetings dm ON dm.department_id = x.department_id
+                     AND dm.title = ms.title
+                     AND dm.scheduled_at = ms.scheduled_at::timestamptz
+JOIN ds_user_map u ON u.username = x.username
+ON CONFLICT (meeting_id, user_id) DO NOTHING;
+
+-- 7. Persist M4 V31 Student Rewards (from past honors + current HK1 movement awards) & Disciplines (incl. REVOKED)
+INSERT INTO student_rewards (
+    student_id, academic_year_id, level, title, content, decision_no, decided_at,
+    status, proposed_by, decided_by, created_at, updated_at
+)
+SELECT
+    r.student_id, r.academic_year_id, 'TRUONG',
+    CASE WHEN r.title = 'HS_XUAT_SAC'
+         THEN 'Danh hiệu Học sinh Xuất sắc năm học '||cm.year||'–'||(cm.year+1)
+         ELSE 'Danh hiệu Học sinh Giỏi năm học '||cm.year||'–'||(cm.year+1) END,
+    'Đạt kết quả học tập và rèn luyện mức Tốt theo Thông tư 22/2021/TT-BGDĐT.',
+    'DS-KT-'||cm.year||'-'||st.student_code,
+    make_date(cm.year + 1, 5, 29),
+    'APPROVED',
+    cls.homeroom_teacher_id,
+    (SELECT u.id FROM ds_staff p JOIN ds_user_map u USING(username) WHERE p.role = 'hieu_truong'),
+    (make_date(cm.year + 1, 5, 29)::timestamp AT TIME ZONE 'Asia/Ho_Chi_Minh'),
+    (make_date(cm.year + 1, 5, 29)::timestamp AT TIME ZONE 'Asia/Ho_Chi_Minh')
+FROM student_year_results r
+JOIN ds_class_map cm ON cm.id = r.class_id
+JOIN classes cls ON cls.id = r.class_id
+JOIN students st ON st.id = r.student_id
+WHERE r.title IN ('HS_XUAT_SAC', 'HS_GIOI')
+  AND NOT EXISTS (
+      SELECT 1 FROM student_rewards ex
+      WHERE ex.student_id = r.student_id AND ex.decision_no = 'DS-KT-'||cm.year||'-'||st.student_code
+  )
+ORDER BY cm.year, st.student_code;
+
+WITH current_candidates AS (
+    SELECT row_number() OVER (ORDER BY st.student_code) AS rn,
+           e.student_id, e.academic_year_id, st.student_code, cls.homeroom_teacher_id
+    FROM enrollments e
+    JOIN ds_class_map cm ON cm.id = e.class_id AND cm.year = 2026
+    JOIN classes cls ON cls.id = e.class_id
+    JOIN students st ON st.id = e.student_id
+    WHERE e.status = 'STUDYING'
+)
+INSERT INTO student_rewards (
+    student_id, academic_year_id, level, title, content, decision_no, decided_at,
+    status, proposed_by, decided_by, created_at, updated_at
+)
+SELECT
+    cc.student_id,
+    cc.academic_year_id,
+    CASE WHEN cc.rn <= 6 THEN 'THANH_PHO' WHEN cc.rn <= 16 THEN 'TRUONG' ELSE 'LOP' END,
+    CASE WHEN cc.rn <= 6 THEN 'Giải phong trào Học sinh giỏi cụm chuyên đề cấp Thành phố'
+         WHEN cc.rn <= 16 THEN 'Khen thưởng Hội thi Chào mừng Ngày Nhà giáo Việt Nam 20/11'
+         ELSE 'Biểu dương Gương người tốt việc tốt tháng 10/2026' END,
+    'Tích cực tham gia phong trào thi đua đợt 1 học kỳ I năm học 2026–2027.',
+    CASE WHEN cc.rn <= 18 THEN 'DS-KT-2026-'||lpad(cc.rn::text, 3, '0') END,
+    CASE WHEN cc.rn <= 18 THEN DATE '2026-11-20' END,
+    CASE WHEN cc.rn <= 18 THEN 'APPROVED' ELSE 'PROPOSED' END,
+    cc.homeroom_teacher_id,
+    CASE WHEN cc.rn <= 18 THEN (SELECT u.id FROM ds_staff p JOIN ds_user_map u USING(username) WHERE p.role = 'hieu_truong') END,
+    TIMESTAMPTZ '2026-11-18 09:00:00+07',
+    TIMESTAMPTZ '2026-11-20 15:00:00+07'
+FROM current_candidates cc
+WHERE cc.rn <= 24
+  AND NOT EXISTS (
+      SELECT 1 FROM student_rewards ex
+      WHERE ex.student_id = cc.student_id AND ex.academic_year_id = cc.academic_year_id
+  )
+ORDER BY cc.rn;
+
+WITH disc_candidates AS (
+    SELECT row_number() OVER (ORDER BY st.student_code DESC) AS rn,
+           e.student_id, e.academic_year_id, st.student_code, cls.homeroom_teacher_id
+    FROM enrollments e
+    JOIN ds_class_map cm ON cm.id = e.class_id AND cm.year = 2026
+    JOIN classes cls ON cls.id = e.class_id
+    JOIN students st ON st.id = e.student_id
+    WHERE e.status = 'STUDYING'
+      AND NOT EXISTS (SELECT 1 FROM student_rewards sr WHERE sr.student_id = e.student_id)
+)
+INSERT INTO student_disciplines (
+    student_id, academic_year_id, form, reason, decision_no, decided_at,
+    status, revoked_at, revoked_by, revoke_reason, proposed_by, decided_by, created_at, updated_at
+)
+SELECT
+    dc.student_id,
+    dc.academic_year_id,
+    CASE WHEN dc.rn IN (3, 9) THEN 'CANH_CAO' ELSE 'KHIEN_TRACH' END,
+    CASE WHEN dc.rn % 2 = 0
+         THEN 'Đi học trễ nhiều lần trong tháng và chưa hoàn thành bài tập đúng hạn.'
+         ELSE 'Vi phạm nội quy nề nếp trực nhật lớp và quy định đồng phục.' END,
+    CASE WHEN dc.rn <= 16 THEN 'DS-KL-2026-'||lpad(dc.rn::text, 3, '0') END,
+    CASE WHEN dc.rn <= 16 THEN DATE '2026-10-15' END,
+    CASE WHEN dc.rn <= 10 THEN 'ACTIVE' WHEN dc.rn <= 16 THEN 'REVOKED' ELSE 'PROPOSED' END,
+    CASE WHEN dc.rn BETWEEN 11 AND 16 THEN DATE '2026-11-22' END,
+    CASE WHEN dc.rn BETWEEN 11 AND 16 THEN (SELECT u.id FROM ds_staff p JOIN ds_user_map u USING(username) WHERE p.role = 'hieu_truong') END,
+    CASE WHEN dc.rn BETWEEN 11 AND 16 THEN 'Học sinh đã khắc phục tốt khuyết điểm, tích cực rèn luyện trong tháng 11/2026.' END,
+    dc.homeroom_teacher_id,
+    CASE WHEN dc.rn <= 16 THEN (SELECT u.id FROM ds_staff p JOIN ds_user_map u USING(username) WHERE p.role = 'pho_hieu_truong' AND p.number % 2 = 1 LIMIT 1) END,
+    TIMESTAMPTZ '2026-10-14 08:30:00+07',
+    TIMESTAMPTZ '2026-11-22 16:00:00+07'
+FROM disc_candidates dc
+WHERE dc.rn <= 18
+  AND NOT EXISTS (
+      SELECT 1 FROM student_disciplines ex
+      WHERE ex.student_id = dc.student_id AND ex.academic_year_id = dc.academic_year_id
+  )
+ORDER BY dc.rn;
+
+-- 8. Persist M4 V34 Physical Library (300 titles, 1,000 copies, 562 cards, 48 requests, 420 loans)
+INSERT INTO book_titles (
+    external_id, isbn, title, authors, publisher, publish_year, category,
+    subject_id, grade, shelf_location, cover_url, description
+)
+SELECT
+    x.external_id, x.isbn, x.title, x.authors, x.publisher, x.publish_year::smallint, x.category,
+    CASE WHEN EXISTS (SELECT 1 FROM subjects s WHERE s.id = x.subject_id) THEN x.subject_id ELSE NULL END,
+    x.grade::smallint, x.shelf_location, x.cover_url, x.description
+FROM ds_input, jsonb_to_recordset(data->'m4'->'book_titles') AS x(
+    external_id text, isbn text, title text, authors text, publisher text,
+    publish_year int, category text, subject_id text, grade int,
+    shelf_location text, cover_url text, description text
+)
+ORDER BY x.external_id
+ON CONFLICT (external_id) DO UPDATE SET
+    isbn = EXCLUDED.isbn,
+    title = EXCLUDED.title,
+    authors = EXCLUDED.authors,
+    publisher = EXCLUDED.publisher,
+    publish_year = EXCLUDED.publish_year,
+    category = EXCLUDED.category,
+    subject_id = EXCLUDED.subject_id,
+    grade = EXCLUDED.grade,
+    shelf_location = EXCLUDED.shelf_location,
+    cover_url = EXCLUDED.cover_url,
+    description = EXCLUDED.description,
+    deleted_at = NULL;
+
+CREATE TEMP TABLE ds_title_map ON COMMIT DROP AS
+SELECT external_id, id FROM book_titles WHERE external_id LIKE 'DS-BT-%';
+CREATE UNIQUE INDEX ON ds_title_map(external_id);
+
+INSERT INTO book_copies (
+    title_id, barcode, acquired_at, source, condition, status, retired_at
+)
+SELECT
+    tm.id, x.barcode, x.acquired_at::date, x.source, x.condition, x.status, x.retired_at::timestamptz
+FROM ds_input, jsonb_to_recordset(data->'m4'->'book_copies') AS x(
+    barcode text, title_ext_id text, acquired_at text, source text,
+    condition text, status text, retired_at text
+)
+JOIN ds_title_map tm ON tm.external_id = x.title_ext_id
+ORDER BY x.barcode
+ON CONFLICT (barcode) DO UPDATE SET
+    condition = EXCLUDED.condition,
+    status = EXCLUDED.status,
+    retired_at = EXCLUDED.retired_at;
+
+CREATE TEMP TABLE ds_copy_map ON COMMIT DROP AS
+SELECT barcode, id FROM book_copies WHERE barcode LIKE 'DS-BC-%';
+CREATE UNIQUE INDEX ON ds_copy_map(barcode);
+
+INSERT INTO library_cards (
+    card_no, user_id, card_type, status, issued_at, expires_at, locked_at, locked_reason, issued_by
+)
+SELECT
+    x.card_no, u.id, x.card_type, x.status,
+    x.issued_at::timestamptz, x.expires_at::timestamptz,
+    x.locked_at::timestamptz, x.locked_reason, ib.id
+FROM ds_input, jsonb_to_recordset(data->'m4'->'old_cards') AS x(
+    card_no text, username text, card_type text, status text,
+    issued_at text, expires_at text, locked_at text, locked_reason text, issued_by text
+)
+JOIN ds_user_map u ON u.username = x.username
+JOIN ds_user_map ib ON ib.username = x.issued_by
+ORDER BY x.card_no
+ON CONFLICT (card_no) DO NOTHING;
+
+INSERT INTO library_cards (
+    card_no, user_id, card_type, status, issued_at, expires_at,
+    locked_at, locked_reason, replaced_card_id, issued_by
+)
+SELECT
+    x.card_no, u.id, x.card_type, x.status,
+    x.issued_at::timestamptz, x.expires_at::timestamptz,
+    x.locked_at::timestamptz, x.locked_reason, old_c.id, ib.id
+FROM ds_input, jsonb_to_recordset(data->'m4'->'current_cards') AS x(
+    card_no text, username text, card_type text, status text,
+    issued_at text, expires_at text, locked_at text, locked_reason text,
+    replaced_old_card_no text, issued_by text
+)
+JOIN ds_user_map u ON u.username = x.username
+JOIN ds_user_map ib ON ib.username = x.issued_by
+LEFT JOIN library_cards old_c ON old_c.card_no = x.replaced_old_card_no
+ORDER BY x.card_no
+ON CONFLICT (card_no) DO NOTHING;
+
+CREATE TEMP TABLE ds_card_map ON COMMIT DROP AS
+SELECT card_no, id FROM library_cards WHERE card_no LIKE 'DS-TV-%';
+CREATE UNIQUE INDEX ON ds_card_map(card_no);
+
+CREATE TEMP TABLE ds_req_map (req_no int PRIMARY KEY, id bigint) ON COMMIT DROP;
+
+WITH ins_reqs AS (
+    INSERT INTO loan_requests (
+        card_id, title_id, requested_at, status, reviewer_id, reviewed_at, notes
+    )
+    SELECT
+        cm.id, tm.id, x.requested_at::timestamptz, x.status, rv.id, x.reviewed_at::timestamptz, x.notes
+    FROM ds_input, jsonb_to_recordset(data->'m4'->'loan_requests') AS x(
+        req_no int, card_no text, title_ext_id text, requested_at text,
+        status text, reviewer text, reviewed_at text, notes text
+    )
+    JOIN ds_card_map cm ON cm.card_no = x.card_no
+    JOIN ds_title_map tm ON tm.external_id = x.title_ext_id
+    LEFT JOIN ds_user_map rv ON rv.username = x.reviewer
+    WHERE NOT EXISTS (
+        SELECT 1 FROM loan_requests ex
+        WHERE ex.card_id = cm.id AND ex.title_id = tm.id AND ex.requested_at = x.requested_at::timestamptz
+    )
+    ORDER BY x.req_no
+    RETURNING id, card_id, title_id, requested_at
+)
+INSERT INTO ds_req_map(req_no, id)
+SELECT x.req_no, lr.id
+FROM ds_input, jsonb_to_recordset(data->'m4'->'loan_requests') AS x(
+    req_no int, card_no text, title_ext_id text, requested_at text
+)
+JOIN ds_card_map cm ON cm.card_no = x.card_no
+JOIN ds_title_map tm ON tm.external_id = x.title_ext_id
+JOIN loan_requests lr ON lr.card_id = cm.id AND lr.title_id = tm.id AND lr.requested_at = x.requested_at::timestamptz;
+
+INSERT INTO loans (
+    card_id, copy_id, request_id, borrowed_at, due_at, returned_at,
+    renew_count, return_condition, late_days, status, handled_by, notes, created_at, updated_at
+)
+SELECT
+    cm.id, cpm.id, rm.id, x.borrowed_at::timestamptz, x.due_at::timestamptz, x.returned_at::timestamptz,
+    x.renew_count::smallint, x.return_condition, x.late_days, x.status, hb.id, x.notes,
+    x.borrowed_at::timestamptz, COALESCE(x.returned_at::timestamptz, x.borrowed_at::timestamptz)
+FROM ds_input, jsonb_to_recordset(data->'m4'->'loans') AS x(
+    loan_no int, card_no text, barcode text, req_no int,
+    borrowed_at text, due_at text, returned_at text,
+    renew_count int, return_condition text, late_days int,
+    status text, handled_by text, notes text
+)
+JOIN ds_card_map cm ON cm.card_no = x.card_no
+JOIN ds_copy_map cpm ON cpm.barcode = x.barcode
+LEFT JOIN ds_req_map rm ON rm.req_no = x.req_no
+JOIN ds_user_map hb ON hb.username = x.handled_by
+WHERE NOT EXISTS (
+    SELECT 1 FROM loans ex
+    WHERE ex.card_id = cm.id AND ex.copy_id = cpm.id AND ex.borrowed_at = x.borrowed_at::timestamptz
+)
+ORDER BY x.loan_no;
+
+-- 9. Persist M4 V33 Digital Loans (600) & Reading Progress (480)
+INSERT INTO lib_digital_loans (user_id, book_id, borrowed_at, due_at, returned_at, status)
+SELECT u.id, lb.id, x.borrowed_at::timestamptz, x.due_at::timestamptz, x.returned_at::timestamptz, x.status
+FROM ds_input, jsonb_to_recordset(data->'m4'->'digital_loans') AS x(
+    loan_ord int, username text, post_id int, borrowed_at text, due_at text, returned_at text, status text
+)
+JOIN ds_user_map u ON u.username = x.username
+JOIN lib_books lb ON lb.post_id = x.post_id
+WHERE NOT EXISTS (
+    SELECT 1 FROM lib_digital_loans ex
+    WHERE ex.user_id = u.id AND ex.book_id = lb.id AND ex.borrowed_at = x.borrowed_at::timestamptz
+)
+ORDER BY x.loan_ord;
+
+INSERT INTO lib_reading_progress (user_id, book_id, page_index, location, percent, updated_at)
+SELECT u.id, lb.id, x.page_index, x.location, x.percent, x.updated_at::timestamptz
+FROM ds_input, jsonb_to_recordset(data->'m4'->'reading_progress') AS x(
+    username text, post_id int, page_index int, location text, percent numeric(5,2), updated_at text
+)
+JOIN ds_user_map u ON u.username = x.username
+JOIN lib_books lb ON lb.post_id = x.post_id
+ON CONFLICT (user_id, book_id) DO UPDATE SET
+    page_index = EXCLUDED.page_index,
+    location = EXCLUDED.location,
+    percent = EXCLUDED.percent,
+    updated_at = EXCLUDED.updated_at;
+
 SELECT 'demo-school: '||(SELECT count(*) FROM ds_students WHERE status='STUDYING')||' học sinh đang học, '
     ||(SELECT count(*) FROM ds_students WHERE status='GRADUATED')||' đã tốt nghiệp, '
     ||(SELECT count(*) FROM ds_staff)||' cán bộ, '
     ||(SELECT count(*) FROM ds_guardians)||' tài khoản phụ huynh, '
     ||(SELECT count(*) FROM scores s JOIN assessments a ON a.id=s.assessment_id JOIN ds_class_map c ON c.id=a.class_id)||' dòng điểm, '
-    ||(SELECT count(*) FROM timetable_entries te JOIN timetable_versions tv ON tv.id=te.version_id WHERE tv.name LIKE 'DS-TKB-%')||' tiết TKB';
+    ||(SELECT count(*) FROM timetable_entries te JOIN timetable_versions tv ON tv.id=te.version_id WHERE tv.name LIKE 'DS-TKB-%')||' tiết TKB, '
+    ||(SELECT count(*) FROM book_titles WHERE external_id LIKE 'DS-BT-%')||' đầu sách giấy ('
+    ||(SELECT count(*) FROM book_copies WHERE barcode LIKE 'DS-BC-%')||' bản), '
+    ||(SELECT count(*) FROM library_cards WHERE card_no LIKE 'DS-TV-%')||' thẻ thư viện, '
+    ||(SELECT count(*) FROM loans l JOIN ds_card_map cm ON cm.id=l.card_id)||' lượt mượn sách giấy, '
+    ||(SELECT count(*) FROM lib_digital_loans dl JOIN ds_user_map u ON u.id=dl.user_id)||' lượt mượn sách số';

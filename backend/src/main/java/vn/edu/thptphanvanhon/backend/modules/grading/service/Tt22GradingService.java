@@ -61,7 +61,22 @@ public class Tt22GradingService implements GradeChangeCallbacks {
 
     private record StudentRow(Long id, String studentCode, String fullName) {}
 
-    private record SubjectMeta(String id, String name, Mode mode, int periodsPerYear, int txCount, boolean compulsory) {}
+    private record SubjectMeta(
+            String id,
+            String name,
+            Mode mode,
+            int periodsPerYear,
+            int baseTxCount,
+            boolean hasStudyTopic,
+            boolean compulsory) {
+        int txCount() {
+            return baseTxCount + (hasStudyTopic ? 1 : 0);
+        }
+
+        int txCountForTerm(int termNumber, List<Integer> chuyenDeTxTerms) {
+            return baseTxCount + (hasStudyTopic && chuyenDeTxTerms.contains(termNumber) ? 1 : 0);
+        }
+    }
 
     private record StoredSubjectResult(BigDecimal average, String commentValue, boolean complete, Instant lockedAt) {
         Result toCalcResult() {
@@ -113,10 +128,36 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 ? s.getPeriodsPerYear() : Math.max(35, s.getWeeklyPeriods() * 35);
     }
 
-    private SubjectMeta toMeta(Subject s) {
+    private Set<String> loadStudyTopicSubjectsForClass(Long classId) {
+        List<String> ids = jdbc.queryForList("""
+                SELECT sci.subject_id
+                FROM classes c
+                JOIN subject_combination_items sci ON sci.combination_id = c.combination_id
+                JOIN subjects s ON s.id = sci.subject_id
+                WHERE c.id = ? AND c.combination_id IS NOT NULL AND s.evaluation_mode = 'SCORE'
+                ORDER BY sci.subject_id ASC
+                LIMIT 3
+                """, String.class, classId);
+        return new LinkedHashSet<>(ids);
+    }
+
+    private SubjectMeta toMeta(Subject s, ClassEntity schoolClass, Term term) {
         Mode mode = modeOf(s);
         int ppy = periodsPerYearOf(s);
-        return new SubjectMeta(s.getId(), s.getName(), mode, ppy, Tt22Calculator.regularCount(mode, ppy), s.isCompulsory());
+        int baseTx = Tt22Calculator.regularCount(mode, ppy);
+        boolean studyTopic = false;
+        if (mode == Mode.SCORE && schoolClass != null) {
+            Set<String> cdSubjects = loadStudyTopicSubjectsForClass(schoolClass.getId());
+            if (cdSubjects.contains(s.getId())) {
+                if (term == null) {
+                    studyTopic = true;
+                } else {
+                    List<Integer> cdTerms = rulesFor(schoolClass.getAcademicYear().getEndDate()).chuyenDeTxTerms();
+                    studyTopic = cdTerms.contains(term.getTermNumber());
+                }
+            }
+        }
+        return new SubjectMeta(s.getId(), s.getName(), mode, ppy, baseTx, studyTopic, s.isCompulsory());
     }
 
     private GradebookPermissionsDto permissionsFor(UserPrincipal p, Long classId, String subjectId, Long termId, String status) {
@@ -139,6 +180,9 @@ public class Tt22GradingService implements GradeChangeCallbacks {
     }
 
     private ClassEntity validateGradebookContext(Long classId, String subjectId, Long termId, Subject[] outSubject, Term[] outTerm) {
+        if ("CHUYEN_DE".equalsIgnoreCase(subjectId)) {
+            throw invalid("Chuyên đề học tập không có sổ điểm riêng; điểm cụm chuyên đề được tính là 01 cột ĐĐGtx (CĐ) của môn học tương ứng theo Điều 6 khoản 3 Thông tư 22/2021/TT-BGDĐT");
+        }
         var c = required(classes.findById(classId));
         var t = required(terms.findById(termId));
         var s = required(subjects.findById(subjectId));
@@ -167,17 +211,23 @@ public class Tt22GradingService implements GradeChangeCallbacks {
             byKindOrdinal.put(a.getAssessmentType() + ":" + a.getOrdinal(), a);
         }
         List<ColumnDto> cols = new ArrayList<>(meta.txCount() + 2);
-        for (int i = 1; i <= meta.txCount(); i++) {
+        for (int i = 1; i <= meta.baseTxCount(); i++) {
             Assessment a = byKindOrdinal.get("TX:" + i);
             cols.add(new ColumnDto(a == null ? null : a.getId(), "TX" + i, "TX", i,
-                    a == null ? "TX" + i : a.getTitle(), a == null ? null : a.getScheduledDate(), 1));
+                    a == null ? "TX" + i : a.getTitle(), a == null ? null : a.getScheduledDate(), 1, false));
+        }
+        if (meta.hasStudyTopic()) {
+            int cdOrd = meta.baseTxCount() + 1;
+            Assessment cd = byKindOrdinal.get("TX:" + cdOrd);
+            cols.add(new ColumnDto(cd == null ? null : cd.getId(), "CD", "TX", cdOrd,
+                    cd == null ? "CĐ" : cd.getTitle(), cd == null ? null : cd.getScheduledDate(), 1, true));
         }
         Assessment gk = byKindOrdinal.get("MIDTERM:1");
         cols.add(new ColumnDto(gk == null ? null : gk.getId(), "GK", "MIDTERM", 1,
-                gk == null ? "Giữa kỳ" : gk.getTitle(), gk == null ? null : gk.getScheduledDate(), 2));
+                gk == null ? "Giữa kỳ" : gk.getTitle(), gk == null ? null : gk.getScheduledDate(), 2, false));
         Assessment ck = byKindOrdinal.get("FINAL:1");
         cols.add(new ColumnDto(ck == null ? null : ck.getId(), "CK", "FINAL", 1,
-                ck == null ? "Cuối kỳ" : ck.getTitle(), ck == null ? null : ck.getScheduledDate(), 2));
+                ck == null ? "Cuối kỳ" : ck.getTitle(), ck == null ? null : ck.getScheduledDate(), 2, false));
         return cols;
     }
 
@@ -239,7 +289,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         Subject[] subjHolder = new Subject[1];
         Term[] termHolder = new Term[1];
         var schoolClass = validateGradebookContext(classId, subjectId, termId, subjHolder, termHolder);
-        SubjectMeta meta = toMeta(subjHolder[0]);
+        SubjectMeta meta = toMeta(subjHolder[0], schoolClass, termHolder[0]);
 
         GradebookRow gbRow = loadGradebookRow(classId, termId, subjectId, false);
         String status = gbRow == null ? "UNINITIALIZED" : gbRow.status();
@@ -313,7 +363,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         var schoolClass = validateGradebookContext(classId, subjectId, termId, subjHolder, termHolder);
         Subject subject = subjHolder[0];
         Term term = termHolder[0];
-        SubjectMeta meta = toMeta(subject);
+        SubjectMeta meta = toMeta(subject, schoolClass, term);
 
         jdbc.update("""
                 INSERT INTO gradebooks (class_id, term_id, subject_id, status, version)
@@ -328,11 +378,20 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 .collect(Collectors.toSet());
 
         boolean createdAny = false;
-        for (int i = 1; i <= meta.txCount(); i++) {
+        for (int i = 1; i <= meta.baseTxCount(); i++) {
             if (!presentSlots.contains("TX:" + i)) {
                 assessments.save(Assessment.builder()
                         .schoolClass(schoolClass).term(term).subject(subject)
                         .title("TX" + i).assessmentType("TX").ordinal((short) i).build());
+                createdAny = true;
+            }
+        }
+        if (meta.hasStudyTopic()) {
+            int cdOrd = meta.baseTxCount() + 1;
+            if (!presentSlots.contains("TX:" + cdOrd)) {
+                assessments.save(Assessment.builder()
+                        .schoolClass(schoolClass).term(term).subject(subject)
+                        .title("CĐ").assessmentType("TX").ordinal((short) cdOrd).build());
                 createdAny = true;
             }
         }
@@ -364,7 +423,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         Subject[] subjHolder = new Subject[1];
         Term[] termHolder = new Term[1];
         var schoolClass = validateGradebookContext(classId, subjectId, termId, subjHolder, termHolder);
-        SubjectMeta meta = toMeta(subjHolder[0]);
+        SubjectMeta meta = toMeta(subjHolder[0], schoolClass, termHolder[0]);
 
         GradebookRow gb = loadGradebookRow(classId, termId, subjectId, true);
         if (gb == null) {
@@ -603,7 +662,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
 
     private Map<Long, Result> recomputeSubjectTermOnly(
             ClassEntity schoolClass, Term term, Subject subject, Set<Long> studentIds, Instant lockedAt) {
-        SubjectMeta meta = toMeta(subject);
+        SubjectMeta meta = toMeta(subject, schoolClass, term);
         var existingAssessments = assessments.findBySchoolClassIdAndTermIdAndSubjectIdOrderByAssessmentTypeAscOrdinalAscIdAsc(
                 schoolClass.getId(), term.getId(), subject.getId());
         List<ColumnDto> columns = buildColumns(meta, existingAssessments);
@@ -636,11 +695,14 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         return results;
     }
 
-    private List<SubjectMeta> loadClassSubjectsForTerm(Long classId, Long termId) {
+    private List<SubjectMeta> loadClassSubjectsForTerm(ClassEntity schoolClass, Term term) {
+        Long classId = schoolClass.getId();
+        Long termId = term.getId();
         List<Subject> list = jdbc.query("""
                 SELECT s.id
                 FROM subjects s
-                WHERE s.id IN (
+                WHERE s.id <> 'CHUYEN_DE'
+                  AND s.id IN (
                     SELECT subject_id FROM teaching_assignments WHERE class_id = ? AND (term_id = ? OR term_id IS NULL)
                     UNION
                     SELECT subject_id FROM gradebooks WHERE class_id = ? AND term_id = ?
@@ -650,14 +712,35 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 ORDER BY s.is_compulsory DESC, s.id ASC
                 """, (rs, i) -> required(subjects.findById(rs.getString(1))),
                 classId, termId, classId, termId, classId, termId);
-        return list.stream().map(this::toMeta).toList();
+        return list.stream().map(s -> toMeta(s, schoolClass, term)).toList();
     }
 
-    private List<SubjectMeta> loadClassSubjectsForYear(Long classId, List<Term> yearTerms) {
+    private List<SubjectMeta> loadClassSubjectsForYear(ClassEntity schoolClass, List<Term> yearTerms) {
+        Long classId = schoolClass.getId();
+        Set<String> cdSubjects = loadStudyTopicSubjectsForClass(classId);
         Map<String, SubjectMeta> merged = new LinkedHashMap<>();
         for (Term t : yearTerms) {
-            for (SubjectMeta m : loadClassSubjectsForTerm(classId, t.getId())) {
-                merged.putIfAbsent(m.id(), m);
+            Long termId = t.getId();
+            List<Subject> list = jdbc.query("""
+                    SELECT s.id
+                    FROM subjects s
+                    WHERE s.id <> 'CHUYEN_DE'
+                      AND s.id IN (
+                        SELECT subject_id FROM teaching_assignments WHERE class_id = ? AND (term_id = ? OR term_id IS NULL)
+                        UNION
+                        SELECT subject_id FROM gradebooks WHERE class_id = ? AND term_id = ?
+                        UNION
+                        SELECT subject_id FROM assessments WHERE class_id = ? AND term_id = ?
+                    )
+                    ORDER BY s.is_compulsory DESC, s.id ASC
+                    """, (rs, i) -> required(subjects.findById(rs.getString(1))),
+                    classId, termId, classId, termId, classId, termId);
+            for (Subject s : list) {
+                Mode mode = modeOf(s);
+                int ppy = periodsPerYearOf(s);
+                int baseTx = Tt22Calculator.regularCount(mode, ppy);
+                boolean hasCd = mode == Mode.SCORE && cdSubjects.contains(s.getId());
+                merged.putIfAbsent(s.getId(), new SubjectMeta(s.getId(), s.getName(), mode, ppy, baseTx, hasCd, s.isCompulsory()));
             }
         }
         return List.copyOf(merged.values());
@@ -671,8 +754,8 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         Term hk2 = yearTerms.stream().filter(t -> t.getTermNumber() == 2).findFirst().orElse(null);
         GradingRules.RuleSet rules = rulesFor(year.getEndDate());
 
-        List<SubjectMeta> termSubjects = loadClassSubjectsForTerm(schoolClass.getId(), changedTerm.getId());
-        List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass.getId(), yearTerms);
+        List<SubjectMeta> termSubjects = loadClassSubjectsForTerm(schoolClass, changedTerm);
+        List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass, yearTerms);
 
         Map<Long, int[]> termAbsences = loadAbsencesByStudent(schoolClass.getId(), changedTerm.getStartDate(), changedTerm.getEndDate(), studentIds);
 
@@ -802,7 +885,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         }
 
         List<StudentRow> roster = loadClassRoster(classId);
-        List<SubjectMeta> classSubjects = loadClassSubjectsForTerm(classId, termId);
+        List<SubjectMeta> classSubjects = loadClassSubjectsForTerm(schoolClass, term);
         Set<Long> studentIds = roster.stream().map(StudentRow::id).collect(Collectors.toSet());
 
         Map<Long, StoredTermSummary> summaries = loadClassTermSummaries(classId, termId);
@@ -897,7 +980,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         recordAudit(p, "CONDUCT_SAVED", classId + ":" + term.getId() + ":" + studentId);
 
         StoredTermSummary fresh = loadStudentTermSummary(studentId, term.getId());
-        List<SubjectMeta> classSubjects = loadClassSubjectsForTerm(classId, term.getId());
+        List<SubjectMeta> classSubjects = loadClassSubjectsForTerm(schoolClass, term);
         Map<String, StoredSubjectResult> sMap = loadStudentSubjectTermResults(studentId, term.getId());
         List<ClassSubjectSummaryDto> subjDtos = classSubjects.stream().map(m -> {
             StoredSubjectResult sr = sMap.get(m.id());
@@ -1102,7 +1185,8 @@ public class Tt22GradingService implements GradeChangeCallbacks {
             boolean publishedOnly, Set<String> teacherSubjectFilter) {
         ClassEntity schoolClass = enrollment.getClassEntity();
         List<Term> yearTerms = terms.findByAcademicYearIdOrderByTermNumberAsc(year.getId());
-        List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass.getId(), yearTerms);
+        List<Integer> chuyenDeTxTerms = rulesFor(year.getEndDate()).chuyenDeTxTerms();
+        List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass, yearTerms);
         if (teacherSubjectFilter != null) {
             yearSubjects = yearSubjects.stream().filter(m -> teacherSubjectFilter.contains(m.id())).toList();
         }
@@ -1129,10 +1213,28 @@ public class Tt22GradingService implements GradeChangeCallbacks {
 
         // Load component scores for this student across all terms of this year in 1 indexed query
         record CompKey(long termId, String subjectId, String type, int ordinal, int attempt) {}
+        record SlotKey(long termId, String subjectId, String type, int ordinal) {}
         Map<CompKey, Score> compScores = new HashMap<>();
+        Set<SlotKey> publishedSlots = new HashSet<>();
+        Set<String> termsWithAssessments = new HashSet<>();
         Set<String> publishedLegacySubjectTerms = new HashSet<>();
         if (!yearTerms.isEmpty()) {
             List<Long> termIds = yearTerms.stream().map(Term::getId).toList();
+            namedJdbc.query("""
+                    SELECT a.term_id, a.subject_id, a.assessment_type, a.ordinal, a.is_published
+                    FROM assessments a
+                    WHERE a.class_id = :classId AND a.term_id IN (:termIds)
+                    """, new MapSqlParameterSource()
+                            .addValue("classId", schoolClass.getId())
+                            .addValue("termIds", termIds),
+                    (rs) -> {
+                        long tId = rs.getLong(1);
+                        String subId = rs.getString(2);
+                        termsWithAssessments.add(tId + ":" + subId);
+                        if (rs.getBoolean(5)) {
+                            publishedSlots.add(new SlotKey(tId, subId, rs.getString(3), rs.getInt(4)));
+                        }
+                    });
             namedJdbc.query("""
                     SELECT a.term_id, a.subject_id, a.assessment_type, a.ordinal, a.is_published,
                            s.id, s.attempt, s.value, s.absence_type, s.comment_value
@@ -1182,6 +1284,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
             boolean thisSubjectAllTermsPublished = yearTerms.size() >= 2;
             for (Term t : yearTerms) {
                 String gbKey = t.getId() + ":" + m.id();
+                int termTxCount = m.txCountForTerm(t.getTermNumber(), chuyenDeTxTerms);
                 boolean isPub = "PUBLISHED".equals(gradebookStatuses.get(gbKey))
                         || (!gradebookStatuses.containsKey(gbKey) && publishedLegacySubjectTerms.contains(gbKey));
                 if (!isPub) {
@@ -1190,17 +1293,44 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                     allTermSubjectsPublished.put(t.getId(), false);
                 }
 
+                boolean hasPartialPublishedCells = publishedLegacySubjectTerms.contains(gbKey);
                 StoredSubjectResult sr = termResults.get(gbKey);
-                if (publishedOnly && !isPub) {
+                if (publishedOnly && !isPub && !hasPartialPublishedCells) {
                     termEntries.add(new SubjectTermEntryDto(
                             t.getId(), t.getTermNumber(), null, null, false, false, List.of(), null, null));
-                } else {
+                } else if (publishedOnly && !isPub) {
+                    // Đang học giữa kỳ (sổ OPEN nhưng GV đã công bố một phần cột TX/GK): chỉ trả các ô đã công bố, chưa có ĐTBmhk
                     List<BigDecimal> txScores = List.of();
                     BigDecimal gkScore = null;
                     BigDecimal ckScore = null;
                     if (m.mode() == Mode.SCORE) {
-                        List<BigDecimal> txList = new ArrayList<>(m.txCount());
-                        for (int ord = 1; ord <= m.txCount(); ord++) {
+                        List<BigDecimal> txList = new ArrayList<>(termTxCount);
+                        for (int ord = 1; ord <= termTxCount; ord++) {
+                            boolean slotPub = publishedSlots.contains(new SlotKey(t.getId(), m.id(), "TX", ord));
+                            Score tx1 = slotPub ? compScores.get(new CompKey(t.getId(), m.id(), "TX", ord, 1)) : null;
+                            txList.add(slotPub ? effectiveNumericCell(tx1, null) : null);
+                        }
+                        txScores = Collections.unmodifiableList(txList);
+                        if (publishedSlots.contains(new SlotKey(t.getId(), m.id(), "MIDTERM", 1))) {
+                            gkScore = effectiveNumericCell(
+                                    compScores.get(new CompKey(t.getId(), m.id(), "MIDTERM", 1, 1)),
+                                    compScores.get(new CompKey(t.getId(), m.id(), "MIDTERM", 1, 2)));
+                        }
+                        if (publishedSlots.contains(new SlotKey(t.getId(), m.id(), "FINAL", 1))) {
+                            ckScore = effectiveNumericCell(
+                                    compScores.get(new CompKey(t.getId(), m.id(), "FINAL", 1, 1)),
+                                    compScores.get(new CompKey(t.getId(), m.id(), "FINAL", 1, 2)));
+                        }
+                    }
+                    termEntries.add(new SubjectTermEntryDto(
+                            t.getId(), t.getTermNumber(), null, null, false, false, txScores, gkScore, ckScore));
+                } else {
+                    List<BigDecimal> txScores = List.of();
+                    BigDecimal gkScore = null;
+                    BigDecimal ckScore = null;
+                    if (m.mode() == Mode.SCORE && termsWithAssessments.contains(gbKey)) {
+                        List<BigDecimal> txList = new ArrayList<>(termTxCount);
+                        for (int ord = 1; ord <= termTxCount; ord++) {
                             Score tx1 = compScores.get(new CompKey(t.getId(), m.id(), "TX", ord, 1));
                             txList.add(effectiveNumericCell(tx1, null));
                         }

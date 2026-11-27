@@ -15,11 +15,20 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * Deterministic M3 dataset generator invoked by seed_demo_school.py.
+ * Deterministic M3+M4(H) dataset generator invoked by seed_demo_school.py.
  * Uses the exact production Tt22Calculator and TimetableSolver classes and emits
  * PostgreSQL COPY blocks for fast, atomic, reproducible ingestion.
+ *
+ * Respects fixed seed anchor date 2026-11-28:
+ * - Past years (2024–2025, 2025–2026): complete HK1 + HK2 + annual results + SIGNED transcripts.
+ * - Current year (2026–2027): in-progress HK1 (OPEN gradebooks, 1–2 TX + GK entered, partial published,
+ *   empty CK HK1, no HK2, no semester/annual summaries, unsigned).
+ * - Study topics (Điều 6 khoản 3 TT22): no standalone CHUYEN_DE gradebook/result; 3 combination subjects
+ *   receive +1 TX column ("CĐ") in configured terms [1, 2]; TKB keeps 3 CHUYEN_DE periods/week.
  */
 public class SeedM3Engine {
+    private static final LocalDate SEED_DATE = LocalDate.of(2026, 11, 28);
+
     private static final LearningRules LEARNING_RULES = new LearningRules(
             6, new BigDecimal("6.5"), new BigDecimal("8.0"),
             new BigDecimal("5.0"), new BigDecimal("6.5"),
@@ -41,12 +50,34 @@ public class SeedM3Engine {
     };
 
     record ClassSpec(int year, String name, int grade, String session, String roomCode,
-                     String homeroomTeacher, String comboCode, List<SubjAssign> subjects) {}
+                     String homeroomTeacher, String comboCode, List<SubjAssign> subjects) {
+        List<SubjAssign> gradedSubjects() {
+            return subjects.stream().filter(s -> !"CHUYEN_DE".equals(s.subjectId())).toList();
+        }
+
+        Set<String> studyTopicSubjects() {
+            List<String> cd = subjects.stream()
+                    .filter(s -> !s.compulsory() && !"CHUYEN_DE".equals(s.subjectId()) && s.mode() == Mode.SCORE)
+                    .map(SubjAssign::subjectId)
+                    .sorted()
+                    .limit(3)
+                    .toList();
+            return new LinkedHashSet<>(cd);
+        }
+    }
 
     record SubjAssign(String subjectId, String teacher, Mode mode, int periodsPerYear,
-                      int periodsPerWeek, boolean preferDouble) {}
+                      int periodsPerWeek, boolean preferDouble, boolean compulsory) {}
 
     record EnrollmentSpec(String student, int year, String className, String status, String guardian) {}
+
+    private static LocalDate termStart(int year, int termNo) {
+        return termNo == 1 ? LocalDate.of(year, 9, 5) : LocalDate.of(year + 1, 1, 16);
+    }
+
+    private static LocalDate termEnd(int year, int termNo) {
+        return termNo == 1 ? LocalDate.of(year + 1, 1, 15) : LocalDate.of(year + 1, 5, 31);
+    }
 
     public static void main(String[] args) throws Exception {
         if (args.length > 0 && "--bcrypt-only".equals(args[0])) {
@@ -85,9 +116,11 @@ public class SeedM3Engine {
                 case "ASSIGN" -> {
                     String key = parts[1] + ":" + parts[2];
                     ClassSpec cs = classMap.get(key);
+                    boolean compulsory = parts.length > 9 && Boolean.parseBoolean(parts[9]);
                     cs.subjects().add(new SubjAssign(
                             parts[3], parts[4], Mode.valueOf(parts[5]),
-                            Integer.parseInt(parts[6]), Integer.parseInt(parts[7]), Boolean.parseBoolean(parts[8])));
+                            Integer.parseInt(parts[6]), Integer.parseInt(parts[7]),
+                            Boolean.parseBoolean(parts[8]), compulsory));
                 }
                 case "ENROLL" -> {
                     allStudents.add(parts[1]);
@@ -116,7 +149,7 @@ public class SeedM3Engine {
 
         BufferedWriter out = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8), 1 << 16);
 
-        // 1. Generate Attendance Sessions, Records, and Leave Requests
+        // 1. Generate Attendance Sessions, Records, and Leave Requests up to SEED_DATE (2026-11-28)
         record AttKey(String student, int year, int term) {}
         Map<AttKey, int[]> absenceCounts = new HashMap<>();
 
@@ -129,12 +162,21 @@ public class SeedM3Engine {
         for (ClassSpec cs : classMap.values()) {
             List<EnrollmentSpec> roster = classRoster.getOrDefault(cs.year() + ":" + cs.name(), List.of());
             for (int termNo = 1; termNo <= 2; termNo++) {
+                if (termStart(cs.year(), termNo).isAfter(SEED_DATE)) {
+                    continue; // HK2 of 2026-2027 has not started yet on 2026-11-28
+                }
                 LocalDate baseDate = termNo == 1 ? LocalDate.of(cs.year(), 9, 14) : LocalDate.of(cs.year() + 1, 2, 1);
+                boolean inProgressTerm = termEnd(cs.year(), termNo).isAfter(SEED_DATE);
                 for (int wk = 0; wk < 6; wk++) {
                     LocalDate sDate = baseDate.plusDays(wk * 14L);
-                    boolean locked = !(cs.year() == 2026 && termNo == 2 && wk == 5);
+                    if (sDate.isAfter(SEED_DATE)) {
+                        continue;
+                    }
+                    boolean locked = !(inProgressTerm && wk == 5);
                     sessionSeq++;
-                    String ts = (termNo == 1 ? (cs.year() + "-12-20") : ((cs.year() + 1) + "-05-20")) + " 17:00:00+07";
+                    String ts = inProgressTerm
+                            ? sDate + " 17:00:00+07"
+                            : (termNo == 1 ? (cs.year() + "-12-20") : ((cs.year() + 1) + "-05-20")) + " 17:00:00+07";
                     attSessionsBuf.append(sessionSeq).append('\t')
                             .append(cs.year()).append('\t')
                             .append(cs.name()).append('\t')
@@ -186,7 +228,7 @@ public class SeedM3Engine {
                     }
                 }
             }
-            // Add deterministic PENDING and REJECTED leave requests in current year
+            // Add deterministic PENDING and REJECTED leave requests in current HK1 (Nov 2026 <= SEED_DATE)
             if (cs.year() == 2026 && !roster.isEmpty()) {
                 EnrollmentSpec sPending = roster.get(0);
                 leaveSeq++;
@@ -195,7 +237,7 @@ public class SeedM3Engine {
                         .append(2026).append('\t')
                         .append(cs.name()).append('\t')
                         .append(sPending.guardian() != null ? sPending.guardian() : sPending.student()).append('\t')
-                        .append("ABSENCE\t2027-05-10\t2027-05-10\t").append(cs.session()).append('\t')
+                        .append("ABSENCE\t2026-11-27\t2026-11-27\t").append(cs.session()).append('\t')
                         .append("Xin nghỉ khám sức khỏe định kỳ\tPENDING\t\\N\t\\N\t\\N\n");
 
                 EnrollmentSpec sRejected = roster.get(1);
@@ -205,9 +247,9 @@ public class SeedM3Engine {
                         .append(2026).append('\t')
                         .append(cs.name()).append('\t')
                         .append(sRejected.guardian() != null ? sRejected.guardian() : sRejected.student()).append('\t')
-                        .append("LATE\t2027-03-15\t2027-03-15\t").append(cs.session()).append('\t')
+                        .append("LATE\t2026-11-18\t2026-11-18\t").append(cs.session()).append('\t')
                         .append("Xin đến muộn việc riêng\tREJECTED\tCần bổ sung xác nhận của phụ huynh\t")
-                        .append(cs.homeroomTeacher()).append("\t2027-03-15 07:15:00+07\n");
+                        .append(cs.homeroomTeacher()).append("\t2026-11-18 07:15:00+07\n");
             }
         }
 
@@ -229,80 +271,128 @@ public class SeedM3Engine {
         int assSeq = 0;
         for (ClassSpec cs : classMap.values()) {
             List<EnrollmentSpec> roster = classRoster.getOrDefault(cs.year() + ":" + cs.name(), List.of());
-            // Map student -> term -> subjectId -> Result
+            List<SubjAssign> gradedSubjects = cs.gradedSubjects();
+            Set<String> cdSubjects = cs.studyTopicSubjects();
+
             Map<String, Map<String, Result>> hk1Results = new HashMap<>();
             Map<String, Map<String, Result>> hk2Results = new HashMap<>();
 
+            boolean yearCompleted = !termEnd(cs.year(), 2).isAfter(SEED_DATE);
+
             for (int termNo = 1; termNo <= 2; termNo++) {
-                boolean isOpen = (cs.year() == 2026 && termNo == 2 && cs.grade() == 10);
-                String gbStatus = isOpen ? "OPEN" : "PUBLISHED";
+                LocalDate tStart = termStart(cs.year(), termNo);
+                LocalDate tEnd = termEnd(cs.year(), termNo);
+                if (tStart.isAfter(SEED_DATE)) {
+                    continue; // Do not create HK2 gradebooks/assessments/scores in 2026-2027
+                }
+                boolean termInProgress = tEnd.isAfter(SEED_DATE);
+                String gbStatus = termInProgress ? "OPEN" : "PUBLISHED";
                 String lockTs = termNo == 1 ? (cs.year() + 1) + "-01-14 16:00:00+07" : (cs.year() + 1) + "-05-28 16:00:00+07";
                 String pubTs = termNo == 1 ? (cs.year() + 1) + "-01-15 08:00:00+07" : (cs.year() + 1) + "-05-29 08:00:00+07";
-                String enterTs = termNo == 1 ? (cs.year() + 1) + "-01-10 15:00:00+07" : (cs.year() + 1) + "-05-24 15:00:00+07";
+                String fullEnterTs = termNo == 1 ? (cs.year() + 1) + "-01-10 15:00:00+07" : (cs.year() + 1) + "-05-24 15:00:00+07";
                 LocalDate gkDate = termNo == 1 ? LocalDate.of(cs.year(), 11, 4) : LocalDate.of(cs.year() + 1, 3, 18);
                 LocalDate ckDate = termNo == 1 ? LocalDate.of(cs.year(), 12, 26) : LocalDate.of(cs.year() + 1, 5, 14);
 
-                for (SubjAssign sa : cs.subjects()) {
-                    int txCount = Tt22Calculator.regularCount(sa.mode(), sa.periodsPerYear());
+                for (SubjAssign sa : gradedSubjects) {
+                    int baseTx = Tt22Calculator.regularCount(sa.mode(), sa.periodsPerYear());
+                    boolean hasCd = cdSubjects.contains(sa.subjectId()); // default chuyen_de_tx_terms = [1, 2]
+                    int txCount = baseTx + (hasCd ? 1 : 0);
+
                     gbBuf.append(cs.year()).append('\t')
                             .append(cs.name()).append('\t')
                             .append(termNo).append('\t')
                             .append(sa.subjectId()).append('\t')
                             .append(gbStatus).append('\t')
-                            .append(isOpen ? "\\N" : lockTs).append('\t')
-                            .append(isOpen ? "\\N" : pubTs).append('\n');
+                            .append(termInProgress ? "\\N" : lockTs).append('\t')
+                            .append(termInProgress ? "\\N" : pubTs).append('\n');
+
+                    // In-progress HK1 (Nov 28, 2026): 1 TX entered for 2-TX subjects, 2 TX entered for 3/4-TX subjects;
+                    // TX1 published on all subjects, TX2 & GK published on compulsory subjects (partial publish); CK empty.
+                    int enteredTxCount = termInProgress ? (baseTx >= 3 ? 2 : 1) : txCount;
 
                     int[] txAssSeqs = new int[txCount];
                     for (int ord = 1; ord <= txCount; ord++) {
                         assSeq++;
                         txAssSeqs[ord - 1] = assSeq;
+                        boolean isCdCol = hasCd && ord == txCount;
+                        String colTitle = isCdCol ? "CĐ" : ("TX" + ord);
+                        boolean colPublished;
+                        String colUpdatedAt;
+                        if (!termInProgress) {
+                            colPublished = true;
+                            colUpdatedAt = fullEnterTs;
+                        } else if (ord == 1) {
+                            colPublished = true;
+                            colUpdatedAt = cs.year() + "-10-10 15:00:00+07";
+                        } else if (ord <= enteredTxCount) {
+                            colPublished = sa.compulsory();
+                            colUpdatedAt = cs.year() + "-10-28 15:00:00+07";
+                        } else {
+                            colPublished = false;
+                            colUpdatedAt = cs.year() + "-09-06 08:00:00+07";
+                        }
                         assBuf.append(assSeq).append('\t')
                                 .append(cs.year()).append('\t')
                                 .append(cs.name()).append('\t')
                                 .append(termNo).append('\t')
                                 .append(sa.subjectId()).append('\t')
-                                .append("TX").append(ord).append('\t')
+                                .append(colTitle).append('\t')
                                 .append("TX\t").append(ord).append("\t\\N\t")
-                                .append(isOpen ? "f" : "t").append('\t')
-                                .append(enterTs).append('\n');
+                                .append(colPublished ? "t" : "f").append('\t')
+                                .append(colUpdatedAt).append('\n');
                     }
+
                     assSeq++;
                     int gkSeq = assSeq;
+                    boolean gkPublished = !termInProgress || sa.compulsory();
+                    String gkUpdatedAt = termInProgress ? (cs.year() + "-11-12 15:00:00+07") : fullEnterTs;
                     assBuf.append(gkSeq).append('\t')
                             .append(cs.year()).append('\t')
                             .append(cs.name()).append('\t')
                             .append(termNo).append('\t')
                             .append(sa.subjectId()).append('\t')
                             .append("Giữa kỳ\tMIDTERM\t1\t").append(gkDate).append('\t')
-                            .append(isOpen ? "f" : "t").append('\t')
-                            .append(enterTs).append('\n');
+                            .append(gkPublished ? "t" : "f").append('\t')
+                            .append(gkUpdatedAt).append('\n');
 
                     assSeq++;
                     int ckSeq = assSeq;
+                    String ckUpdatedAt = termInProgress ? (cs.year() + "-09-06 08:00:00+07") : fullEnterTs;
                     assBuf.append(ckSeq).append('\t')
                             .append(cs.year()).append('\t')
                             .append(cs.name()).append('\t')
                             .append(termNo).append('\t')
                             .append(sa.subjectId()).append('\t')
                             .append("Cuối kỳ\tFINAL\t1\t").append(ckDate).append('\t')
-                            .append(isOpen ? "f" : "t").append('\t')
-                            .append(enterTs).append('\n');
+                            .append(termInProgress ? "f" : "t").append('\t')
+                            .append(ckUpdatedAt).append('\n');
 
                     for (int sIdx = 0; sIdx < roster.size(); sIdx++) {
                         EnrollmentSpec enr = roster.get(sIdx);
                         double base = studentAbility.get(enr.student())
                                 + (((enr.student().hashCode() ^ sa.subjectId().hashCode()) & 0xFF) / 255.0 - 0.5) * 0.9;
 
+                        if (termInProgress) {
+                            String txTs = cs.year() + "-10-25 15:00:00+07";
+                            for (int ord = 0; ord < enteredTxCount; ord++) {
+                                Attempt att = genRegularAttempt(rng, sa.mode(), base);
+                                writeScoreRow(out, txAssSeqs[ord], enr.student(), 1, att, null, sa.teacher(), txTs);
+                            }
+                            boolean leavePendingMakeup = !sa.compulsory() && sIdx == 0;
+                            genPeriodic(out, rng, gkSeq, enr.student(), sa, base, gkUpdatedAt, leavePendingMakeup);
+                            // No CK scores and no subject_term_results rows for in-progress HK1!
+                            continue;
+                        }
+
                         List<Attempt> txAttempts = new ArrayList<>(txCount);
                         for (int ord = 0; ord < txCount; ord++) {
                             Attempt att = genRegularAttempt(rng, sa.mode(), base);
                             txAttempts.add(att);
-                            writeScoreRow(out, txAssSeqs[ord], enr.student(), 1, att, null, sa.teacher(), enterTs);
+                            writeScoreRow(out, txAssSeqs[ord], enr.student(), 1, att, null, sa.teacher(), fullEnterTs);
                         }
 
-                        boolean leavePendingMakeup = isOpen && sIdx == 0 && "TOAN".equals(sa.subjectId());
-                        Periodic gk = genPeriodic(out, rng, gkSeq, enr.student(), sa, base, enterTs, leavePendingMakeup);
-                        Periodic ck = genPeriodic(out, rng, ckSeq, enr.student(), sa, base, enterTs, false);
+                        Periodic gk = genPeriodic(out, rng, gkSeq, enr.student(), sa, base, fullEnterTs, false);
+                        Periodic ck = genPeriodic(out, rng, ckSeq, enr.student(), sa, base, fullEnterTs, false);
 
                         Result semRes = Tt22Calculator.semester(sa.mode(), txCount, txAttempts, gk, ck);
                         (termNo == 1 ? hk1Results : hk2Results)
@@ -316,14 +406,17 @@ public class SeedM3Engine {
                                 .append(semRes.average() == null ? "\\N" : semRes.average().toPlainString()).append('\t')
                                 .append(semRes.comment() == null ? "\\N" : semRes.comment().name()).append('\t')
                                 .append(semRes.complete() ? "t" : "f").append('\t')
-                                .append(isOpen ? "\\N" : lockTs).append('\n');
+                                .append(lockTs).append('\n');
                     }
                 }
             }
 
-            // Compute student term & annual aggregates via Tt22Calculator
-            boolean yearSigned = cs.year() < 2026;
-            boolean yearCompleteClass = cs.year() < 2026 || cs.grade() >= 11;
+            if (!yearCompleted) {
+                continue; // Current year 2026-2027 is mid-HK1: no term summaries, no annual results, no signoffs yet
+            }
+
+            // Compute student term & annual aggregates via Tt22Calculator for completed years (2024, 2025)
+            String t1Lock = (cs.year() + 1) + "-01-15 16:00:00+07";
             String yLockTs = (cs.year() + 1) + "-05-30 16:00:00+07";
             String signTs = (cs.year() + 1) + "-05-31 16:00:00+07";
 
@@ -331,8 +424,8 @@ public class SeedM3Engine {
                 Map<String, Result> r1Map = hk1Results.getOrDefault(enr.student(), Map.of());
                 Map<String, Result> r2Map = hk2Results.getOrDefault(enr.student(), Map.of());
 
-                List<Result> r1List = cs.subjects().stream().map(s -> r1Map.get(s.subjectId())).toList();
-                List<Result> r2List = cs.subjects().stream().map(s -> r2Map.get(s.subjectId())).toList();
+                List<Result> r1List = gradedSubjects.stream().map(s -> r1Map.get(s.subjectId())).toList();
+                List<Result> r2List = gradedSubjects.stream().map(s -> r2Map.get(s.subjectId())).toList();
 
                 int[] abs1 = absenceCounts.getOrDefault(new AttKey(enr.student(), cs.year(), 1), new int[]{0, 0});
                 int[] abs2 = absenceCounts.getOrDefault(new AttKey(enr.student(), cs.year(), 2), new int[]{0, 0});
@@ -344,7 +437,6 @@ public class SeedM3Engine {
 
                 Level learn1 = Tt22Calculator.learning(r1List, LEARNING_RULES);
                 Award award1 = Tt22Calculator.award(learn1, cond1, r1List, AWARD_RULES);
-                String t1Lock = (cs.year() + 1) + "-01-15 16:00:00+07";
                 stuTermBuf.append(enr.student()).append('\t')
                         .append(cs.year()).append("\t1\t")
                         .append(cs.name()).append('\t')
@@ -353,7 +445,7 @@ public class SeedM3Engine {
                         .append(abs1[0]).append('\t').append(abs1[1]).append('\t')
                         .append(cmt1).append('\t')
                         .append(award1 == null ? "\\N" : award1.name()).append('\t')
-                        .append(yearSigned ? t1Lock : "\\N").append('\n');
+                        .append(t1Lock).append('\n');
 
                 Level learn2 = Tt22Calculator.learning(r2List, LEARNING_RULES);
                 Award award2 = Tt22Calculator.award(learn2, cond2, r2List, AWARD_RULES);
@@ -365,10 +457,10 @@ public class SeedM3Engine {
                         .append(abs2[0]).append('\t').append(abs2[1]).append('\t')
                         .append(cmt2).append('\t')
                         .append(award2 == null ? "\\N" : award2.name()).append('\t')
-                        .append(yearSigned ? yLockTs : "\\N").append('\n');
+                        .append(yLockTs).append('\n');
 
-                List<Result> annualSubjList = new ArrayList<>(cs.subjects().size());
-                for (SubjAssign sa : cs.subjects()) {
+                List<Result> annualSubjList = new ArrayList<>(gradedSubjects.size());
+                for (SubjAssign sa : gradedSubjects) {
                     Result yr = Tt22Calculator.year(sa.mode(), r1Map.get(sa.subjectId()), r2Map.get(sa.subjectId()));
                     annualSubjList.add(yr);
                     subjYearBuf.append(enr.student()).append('\t')
@@ -395,15 +487,10 @@ public class SeedM3Engine {
                         .append(cmt2).append('\t')
                         .append(annualAward == null ? "\\N" : annualAward.name()).append('\t')
                         .append(promo == null ? "\\N" : promo.name()).append('\t')
-                        .append(yearSigned ? yLockTs : "\\N").append('\n');
+                        .append(yLockTs).append('\n');
 
-                if (yearSigned) {
-                    signoffBuf.append(enr.student()).append('\t')
-                            .append(cs.year()).append("\t1\tSIGNED\t").append(signTs).append('\n');
-                } else if (yearCompleteClass) {
-                    signoffBuf.append(enr.student()).append('\t')
-                            .append(cs.year()).append("\t1\tUNSIGNED\t\\N\n");
-                }
+                signoffBuf.append(enr.student()).append('\t')
+                        .append(cs.year()).append("\t1\tSIGNED\t").append(signTs).append('\n');
             }
         }
 
@@ -416,7 +503,7 @@ public class SeedM3Engine {
         writeCopyBlock(out, "ds_stage_stu_year(student, year, class_name, learning_result, conduct_result, excused, unexcused, homeroom_comment, title, promotion_status, locked_at)", stuYearBuf);
         writeCopyBlock(out, "ds_stage_signoffs(student, year, revision, state, signed_at)", signoffBuf);
 
-        // 3. Generate Timetables for 2026-2027 HK1 & HK2 using TimetableSolver
+        // 3. Generate Timetables for 2026-2027 HK1 & HK2 using TimetableSolver (keeps CHUYEN_DE 3 periods/week)
         Map<Integer, String> revTeacher = new HashMap<>();
         teacherIndex.forEach((k, v) -> revTeacher.put(v, k));
         Map<Integer, String> revRoom = new HashMap<>();
@@ -447,7 +534,6 @@ public class SeedM3Engine {
             }
         }
 
-        // Deterministic teacher unavailability (avoiding Monday P1 and Saturday P5)
         String sampleTeacher1 = currentClasses.get(0).subjects().get(0).teacher();
         String sampleTeacher2 = currentClasses.get(1).subjects().get(1).teacher();
         Set<Unavailable> unavailable = Set.of(
@@ -476,10 +562,10 @@ public class SeedM3Engine {
                         + ": entries=" + sol.entries().size() + ", hardViolations=" + hardCount);
             }
 
-            String genTs = termNo == 1 ? "2026-09-01 08:00:00+07" : "2027-01-12 08:00:00+07";
-            String subTs = termNo == 1 ? "2026-09-01 09:00:00+07" : "2027-01-12 09:00:00+07";
-            String appTs = termNo == 1 ? "2026-09-01 14:00:00+07" : "2027-01-12 14:00:00+07";
-            String pubTs = termNo == 1 ? "2026-09-02 08:00:00+07" : "2027-01-13 08:00:00+07";
+            String genTs = termNo == 1 ? "2026-09-01 08:00:00+07" : "2026-11-20 08:00:00+07";
+            String subTs = termNo == 1 ? "2026-09-01 09:00:00+07" : "2026-11-20 09:00:00+07";
+            String appTs = termNo == 1 ? "2026-09-01 14:00:00+07" : "2026-11-21 14:00:00+07";
+            String pubTs = termNo == 1 ? "2026-09-02 08:00:00+07" : "2026-11-22 08:00:00+07";
 
             tkbVerBuf.append(termNo).append('\t')
                     .append("DS-TKB-HK").append(termNo).append("-2026\t")

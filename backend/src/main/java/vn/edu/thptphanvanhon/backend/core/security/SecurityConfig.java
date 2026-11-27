@@ -85,7 +85,7 @@ public class SecurityConfig {
                 // một lần + giới hạn tần suất (CODEX-M1), không dùng CSRF token.
                 // Quy ước: /api/v1/portal/** CHỈ chứa API đọc công khai + POST /questions; các method khác phải
                 // tới MVC để trả 405 giống bản Node, nên miễn CSRF cho cả nhánh này (không có handler ghi nào khác).
-                .ignoringRequestMatchers("/api/v1/portal/**")
+                .ignoringRequestMatchers("/api/v1/portal/**", "/api/v1/library/chat")
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
@@ -96,6 +96,43 @@ public class SecurityConfig {
                 // API công khai của trang chính (thay backend Node của phan-van-hon-local), giai đoạn 0b.
                 // Mọi method đều tới MVC: GET/HEAD đọc, POST /questions ghi, method khác → 405 như bản Node.
                 .requestMatchers("/api/v1/portal/**").permitAll()
+                // API đọc công khai của thư viện số & tra cứu đầu sách giấy (AGY-BE-M4, giai đoạn 6).
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.GET,
+                    "/api/v1/library/catalog",
+                    "/api/v1/library/library/catalog",
+                    "/api/v1/library/search",
+                    "/api/v1/library/library/search",
+                    "/api/v1/library/books/**",
+                    "/api/v1/library/library/books/**",
+                    "/api/v1/library/library/session",
+                    "/api/v1/library/library/loans",
+                    "/api/v1/library/textbooks/**",
+                    "/api/v1/library/resources/**",
+                    "/api/v1/library/news",
+                    "/api/v1/library/news/**",
+                    "/api/v1/library/status",
+                    "/api/v1/library/history",
+                    "/api/v1/library/settings",
+                    "/api/v1/library/physical/titles",
+                    "/api/v1/library/physical/titles/*"
+                ).permitAll()
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.HEAD,
+                    "/api/v1/library/catalog",
+                    "/api/v1/library/library/catalog",
+                    "/api/v1/library/search",
+                    "/api/v1/library/library/search",
+                    "/api/v1/library/books/**",
+                    "/api/v1/library/library/books/**",
+                    "/api/v1/library/textbooks/**",
+                    "/api/v1/library/resources/**",
+                    "/api/v1/library/news",
+                    "/api/v1/library/news/**",
+                    "/api/v1/library/status",
+                    "/api/v1/library/history"
+                ).permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/library/chat").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/public/admin-requests","/api/v1/public/admin-request-files","/api/v1/public/site-stats/hit","/api/v1/public/ai/ask","/api/v1/public/ai/search","/api/v1/public/ai/route").permitAll()
                 .requestMatchers(
                     "/api/v1/auth/csrf",
