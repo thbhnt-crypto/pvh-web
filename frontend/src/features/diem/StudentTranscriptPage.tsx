@@ -63,13 +63,18 @@ const TranscriptYearSection: React.FC<{
 }> = ({ yearItem, componentTerm, onSign, signing, onExportYear }) => {
   const hk1Summary = yearItem.terms.find((t) => t.termNumber === 1);
   const hk2Summary = yearItem.terms.find((t) => t.termNumber === 2);
+  const visibleSubjects = yearItem.subjects.filter((r) => r.subjectId !== 'CHUYEN_DE');
   const maxTxCols = Math.max(
     4,
-    ...yearItem.subjects.map((r) => {
+    ...visibleSubjects.map((r) => {
       const term = r.terms.find((t) => t.termNumber === componentTerm);
       return term?.txScores?.length ?? 0;
     })
   );
+  const hasSeparateCdCol = visibleSubjects.some((r) => {
+    const term = r.terms.find((t) => t.termNumber === componentTerm);
+    return term?.chuyenDeScore !== undefined;
+  });
 
   const columns: ColumnsType<TranscriptSubjectRow> = [
     {
@@ -92,7 +97,7 @@ const TranscriptYearSection: React.FC<{
       ),
     },
     ...Array.from({ length: maxTxCols }, (_, idx) => ({
-      title: `TX${idx + 1}`,
+      title: idx >= 4 ? 'CĐ' : `TX${idx + 1}`,
       key: `tx-${idx}`,
       width: 64,
       align: 'center' as const,
@@ -101,6 +106,20 @@ const TranscriptYearSection: React.FC<{
         return renderScoreOrComment(term?.txScores?.[idx], r.evaluationMode === 'COMMENT');
       },
     })),
+    ...(hasSeparateCdCol
+      ? [
+          {
+            title: 'CĐ',
+            key: 'tx-cd',
+            width: 64,
+            align: 'center' as const,
+            render: (_: unknown, r: TranscriptSubjectRow) => {
+              const term = r.terms.find((t) => t.termNumber === componentTerm);
+              return renderScoreOrComment(term?.chuyenDeScore, r.evaluationMode === 'COMMENT');
+            },
+          },
+        ]
+      : []),
     {
       title: `GK (HK${componentTerm})`,
       key: 'gk',
@@ -285,7 +304,7 @@ const TranscriptYearSection: React.FC<{
         pagination={false}
         scroll={{ x: 980 }}
         columns={columns}
-        dataSource={yearItem.subjects}
+        dataSource={visibleSubjects}
         style={{ marginBottom: 16 }}
       />
 

@@ -18,7 +18,7 @@ export type SignoffStatus = 'UNSIGNED' | 'SIGNED' | 'NEEDS_RESIGN';
 
 export type GradebookAction = 'LOCK' | 'REOPEN' | 'PUBLISH';
 
-export type GradebookColumnKind = 'TX' | 'MIDTERM' | 'FINAL';
+export type GradebookColumnKind = 'TX' | 'CHUYEN_DE' | 'CD' | 'MIDTERM' | 'FINAL' | (string & {});
 
 export type ScoreChangeStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
@@ -28,6 +28,10 @@ export interface GradebookColumn {
   kind: GradebookColumnKind;
   ordinal: number;
   title: string;
+  label?: string | null;
+  specializedTopic?: boolean;
+  chuyenDe?: boolean;
+  isChuyenDe?: boolean;
   scheduledDate: string | null;
   maxAttempts: number;
 }
@@ -217,6 +221,8 @@ export interface TranscriptSubjectTerm {
   complete: boolean;
   published: boolean;
   txScores?: Array<number | CommentGrade | null>;
+  txLabels?: string[];
+  chuyenDeScore?: number | CommentGrade | null;
   gkScore?: number | CommentGrade | null;
   ckScore?: number | CommentGrade | null;
 }

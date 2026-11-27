@@ -85,6 +85,7 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
   const canEditConduct = Boolean(view?.permissions.canEditConduct);
 
   const subjectColumns: ColumnsType<ClassStudentTermResultRow> = (view?.subjects ?? [])
+    .filter((subj) => subj.subjectId !== 'CHUYEN_DE')
     .slice(0, 6)
     .map((subj) => ({
       title: subj.subjectName,

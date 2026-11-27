@@ -261,8 +261,43 @@ export function canEnterMakeupAttempt(
 }
 
 /**
+ * Nhận diện cột "ĐĐGtx chuyên đề" (Điều 6 khoản 3 TT22) để hiển thị nhãn "CĐ" trên sổ điểm
+ * và tính hệ số 1 cùng các cột ĐĐGtx thường xuyên của môn học có cụm chuyên đề.
+ */
+export function isChuyenDeColumn(
+  col: Pick<
+    GradebookColumn,
+    'key' | 'kind' | 'title' | 'label' | 'specializedTopic' | 'chuyenDe' | 'isChuyenDe'
+  >
+): boolean {
+  if (col.specializedTopic || col.chuyenDe || col.isChuyenDe) {
+    return true;
+  }
+  const kind = (col.kind || '').toUpperCase();
+  const key = (col.key || '').toUpperCase();
+  const label = (col.label || '').trim().toUpperCase();
+  if (
+    kind === 'CHUYEN_DE' ||
+    kind === 'CD' ||
+    kind === 'TX_CD' ||
+    key === 'CD' ||
+    key === 'CHUYEN_DE' ||
+    key === 'TX_CD' ||
+    label === 'CĐ' ||
+    label === 'CD'
+  ) {
+    return true;
+  }
+  return /chuyên\s*đề|^cđ$/i.test(col.title || '');
+}
+
+export function isRegularGradebookColumn(col: GradebookColumn): boolean {
+  return col.kind === 'TX' || isChuyenDeColumn(col);
+}
+
+/**
  * Tính ĐTB môn học kỳ hoặc mức nhận xét học kỳ theo TT22 Điều 6, Điều 7, Điều 9:
- * - SCORE: `(sum(TX) + 2 * GK + 3 * CK) / (txCount + 5)` làm tròn 1 chữ số thập phân.
+ * - SCORE: `(sum(TX + CĐ) + 2 * GK + 3 * CK) / (regularCount + 5)` làm tròn 1 chữ số thập phân.
  * - COMMENT: tất cả TX + GK + CK đạt `'DAT'` -> `'DAT'`, ngược lại có ít nhất một `'CHUA_DAT'` -> `'CHUA_DAT'`.
  */
 export function computeSubjectTermResult(
@@ -277,7 +312,7 @@ export function computeSubjectTermResult(
   };
 
   const txColumns = columns
-    .filter((col) => col.kind === 'TX')
+    .filter((col) => isRegularGradebookColumn(col))
     .slice()
     .sort((a, b) => a.ordinal - b.ordinal);
   const gkColumn = columns.find((col) => col.kind === 'MIDTERM');
@@ -617,19 +652,24 @@ export function renderTranscriptPrintHtml(
       const hk1Summary = findSummaryTerm(year, 1);
       const hk2Summary = findSummaryTerm(year, 2);
 
-      const subjectRowsHtml = year.subjects
+      const visibleSubjects = year.subjects.filter((subject) => subject.subjectId !== 'CHUYEN_DE');
+      const subjectRowsHtml = visibleSubjects
         .map((subject, sIdx) => {
           const hk1 = findSubjectTerm(subject, 1);
           const hk2 = findSubjectTerm(subject, 2);
 
+          const hk1Items = [
+            ...(hk1?.txScores ?? []),
+            ...(hk1?.chuyenDeScore != null ? [hk1.chuyenDeScore] : []),
+          ];
+          const hk2Items = [
+            ...(hk2?.txScores ?? []),
+            ...(hk2?.chuyenDeScore != null ? [hk2.chuyenDeScore] : []),
+          ];
           const hk1Tx =
-            hk1?.txScores && hk1.txScores.length > 0
-              ? hk1.txScores.map((item) => formatComponentItem(item)).join('; ')
-              : '—';
+            hk1Items.length > 0 ? hk1Items.map((item) => formatComponentItem(item)).join('; ') : '—';
           const hk2Tx =
-            hk2?.txScores && hk2.txScores.length > 0
-              ? hk2.txScores.map((item) => formatComponentItem(item)).join('; ')
-              : '—';
+            hk2Items.length > 0 ? hk2Items.map((item) => formatComponentItem(item)).join('; ') : '—';
 
           return `
             <tr>
@@ -651,9 +691,9 @@ export function renderTranscriptPrintHtml(
               <td class="center bold highlight">${escapeHtml(
                 formatSubjectCellResult(
                   subject.evaluationMode,
-                  year.subjects[sIdx].year.average,
-                  year.subjects[sIdx].year.commentValue,
-                  year.subjects[sIdx].year.complete
+                  subject.year.average,
+                  subject.year.commentValue,
+                  subject.year.complete
                 )
               )}</td>
             </tr>

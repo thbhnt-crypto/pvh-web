@@ -96,14 +96,19 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
   });
 
   const yearData = resultsQuery.data?.data;
+  const visibleSubjects = (yearData?.subjects ?? []).filter((row) => row.subjectId !== 'CHUYEN_DE');
   const activeTermSummary = yearData?.terms.find((t) => t.termNumber === selectedTermNum);
   const maxTxCols = Math.max(
     4,
-    ...(yearData?.subjects ?? []).map((row) => {
+    ...visibleSubjects.map((row) => {
       const term = row.terms.find((t) => t.termNumber === selectedTermNum);
       return term?.txScores?.length ?? 0;
     })
   );
+  const hasSeparateCdCol = visibleSubjects.some((row) => {
+    const term = row.terms.find((t) => t.termNumber === selectedTermNum);
+    return term?.chuyenDeScore !== undefined;
+  });
 
   const columns: ColumnsType<TranscriptSubjectRow> = [
     {
@@ -119,7 +124,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
       ),
     },
     ...Array.from({ length: maxTxCols }, (_, txIdx) => ({
-      title: `TX${txIdx + 1}`,
+      title: txIdx >= 4 ? 'CĐ' : `TX${txIdx + 1}`,
       key: `tx-${txIdx}`,
       width: 72,
       align: 'center' as const,
@@ -129,6 +134,21 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
         return renderComponentValue(term.txScores?.[txIdx], row.evaluationMode === 'COMMENT');
       },
     })),
+    ...(hasSeparateCdCol
+      ? [
+          {
+            title: 'CĐ',
+            key: 'tx-cd',
+            width: 72,
+            align: 'center' as const,
+            render: (_: unknown, row: TranscriptSubjectRow) => {
+              const term = row.terms.find((t) => t.termNumber === selectedTermNum);
+              if (!term || (!term.published && term.chuyenDeScore == null)) return '—';
+              return renderComponentValue(term.chuyenDeScore, row.evaluationMode === 'COMMENT');
+            },
+          },
+        ]
+      : []),
     {
       title: 'GK',
       key: 'gk',
@@ -136,7 +156,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
       align: 'center',
       render: (_, row) => {
         const term = row.terms.find((t) => t.termNumber === selectedTermNum);
-        if (!term || !term.published) return '—';
+        if (!term || (!term.published && term.gkScore == null)) return '—';
         return renderComponentValue(term.gkScore, row.evaluationMode === 'COMMENT');
       },
     },
@@ -147,7 +167,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
       align: 'center',
       render: (_, row) => {
         const term = row.terms.find((t) => t.termNumber === selectedTermNum);
-        if (!term || !term.published) return '—';
+        if (!term || (!term.published && term.ckScore == null)) return '—';
         return renderComponentValue(term.ckScore, row.evaluationMode === 'COMMENT');
       },
     },
@@ -305,7 +325,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
           pagination={false}
           scroll={{ x: 860 }}
           columns={columns}
-          dataSource={yearData?.subjects ?? []}
+          dataSource={visibleSubjects}
         />
       </Card>
 

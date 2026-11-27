@@ -419,10 +419,11 @@ export function GradesPage() {
       .map((a) => a.subjectId)
   );
   const rawSubjects = subjects.data ?? [];
+  const gradebookSubjects = rawSubjects.filter((s) => s.id !== 'CHUYEN_DE');
   const scopedSubjects =
     !manager && taughtSubjectsInSelectedClass.size > 0
-      ? rawSubjects.filter((s) => taughtSubjectsInSelectedClass.has(s.id))
-      : rawSubjects;
+      ? gradebookSubjects.filter((s) => taughtSubjectsInSelectedClass.has(s.id))
+      : gradebookSubjects;
   const subjectOptions = scopedSubjects.map((s) => ({
     value: s.id,
     label: s.name,
