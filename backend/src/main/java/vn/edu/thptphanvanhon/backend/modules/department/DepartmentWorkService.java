@@ -681,7 +681,24 @@ public class DepartmentWorkService {
         int presentAtt = ((Number) attCounts.get("present_att")).intValue();
         double attRate = totalAtt == 0 ? 100.0 : round1((presentAtt * 100.0) / totalAtt);
 
-        List<SubjectAverageDto> subjectAverages = yearId == null ? List.of() : jdbc.query("""
+        Long scoreYearId = yearId;
+        if (scoreYearId != null && academicYearId == null) {
+            Integer completedInCurrent = jdbc.queryForObject(
+                    "SELECT count(*) FROM subject_year_results WHERE academic_year_id = ? AND is_complete = TRUE",
+                    Integer.class, scoreYearId);
+            if (completedInCurrent == null || completedInCurrent == 0) {
+                List<Long> fallbackYears = jdbc.queryForList("""
+                        SELECT ay.id FROM academic_years ay
+                        WHERE EXISTS (SELECT 1 FROM subject_year_results r WHERE r.academic_year_id = ay.id AND r.is_complete = TRUE)
+                        ORDER BY ay.start_date DESC LIMIT 1
+                        """, Long.class);
+                if (!fallbackYears.isEmpty()) {
+                    scoreYearId = fallbackYears.getFirst();
+                }
+            }
+        }
+
+        List<SubjectAverageDto> subjectAverages = scoreYearId == null ? List.of() : jdbc.query("""
                 SELECT s.id AS subject_id, s.name AS subject_name, s.evaluation_mode,
                        count(r.student_id) FILTER (WHERE r.is_complete = TRUE) AS student_cnt,
                        avg(r.avg_score) FILTER (WHERE r.is_complete = TRUE AND r.avg_score IS NOT NULL) AS avg_score,
@@ -708,7 +725,7 @@ public class DepartmentWorkService {
                     avg == null ? null : round1(avg.doubleValue()),
                     cnt == 0 ? null : round1((passCnt * 100.0) / cnt)
             );
-        }, yearId, deptId);
+        }, scoreYearId, deptId);
 
         return new DeptReportDto(
                 new DeptSummaryRef(dept.id(), dept.code(), dept.name(), memberCount),

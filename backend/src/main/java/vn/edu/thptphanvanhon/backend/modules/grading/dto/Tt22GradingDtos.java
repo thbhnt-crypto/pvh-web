@@ -49,7 +49,19 @@ public final class Tt22GradingDtos {
             int ordinal,
             String title,
             LocalDate scheduledDate,
-            int maxAttempts) {}
+            int maxAttempts,
+            boolean studyTopic) {
+        public ColumnDto(
+                Long assessmentId,
+                String key,
+                String kind,
+                int ordinal,
+                String title,
+                LocalDate scheduledDate,
+                int maxAttempts) {
+            this(assessmentId, key, kind, ordinal, title, scheduledDate, maxAttempts, false);
+        }
+    }
 
     public record StudentCellDto(
             Long scoreId,
