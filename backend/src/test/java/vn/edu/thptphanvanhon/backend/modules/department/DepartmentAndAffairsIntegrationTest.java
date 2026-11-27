@@ -156,6 +156,29 @@ class DepartmentAndAffairsIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.data.meetingsSummary.doneCount").value(1))
                 .andExpect(jsonPath("$.data.subjectAverages[0].subjectId").value("TOAN"))
                 .andExpect(jsonPath("$.data.subjectAverages[0].averageScore").value(8.4));
+
+        // Góp ý Claude: Tổ trưởng tự soạn kế hoạch -> khi gửi đi thẳng sang APPROVED_BY_HEAD, không được tự APPROVE_HEAD
+        String headPlanRes = mvc.perform(with(post("/api/v1/departments/TO_TOAN/plans").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"academicYearId":%d,"planType":"MEETING","period":"MONTH","periodValue":"2026-11",
+                                 "title":"Kế hoạch sinh hoạt do Tổ trưởng soạn","content":"Nội dung sinh hoạt"}
+                                """.formatted(yearId)), pHeadToan))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("DRAFT"))
+                .andReturn().getResponse().getContentAsString();
+        long headPlanId = json.readTree(headPlanRes).get("data").get("id").asLong();
+
+        mvc.perform(with(post("/api/v1/departments/TO_TOAN/plans/" + headPlanId + "/review").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":0,\"action\":\"APPROVE_HEAD\"}"), pHeadToan))
+                .andExpect(status().isForbidden());
+
+        mvc.perform(with(post("/api/v1/departments/TO_TOAN/plans/" + headPlanId + "/review").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":0,\"action\":\"SUBMIT\"}"), pHeadToan))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("APPROVED_BY_HEAD"));
     }
 
     @Test

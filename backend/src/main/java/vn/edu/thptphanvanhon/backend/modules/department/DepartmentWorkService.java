@@ -361,7 +361,10 @@ public class DepartmentWorkService {
             throw badRequest("ACADEMIC_YEAR_REQUIRED", "Không xác định được năm học cho kế hoạch.");
         }
         int progress = req.progressPercent() == null ? 0 : req.progressPercent();
-        String initialStatus = Boolean.TRUE.equals(req.submitImmediately()) ? "SUBMITTED" : "DRAFT";
+        boolean authorIsHead = isUserHeadOf(viewer.getId(), deptId);
+        String initialStatus = Boolean.TRUE.equals(req.submitImmediately())
+                ? (authorIsHead ? "APPROVED_BY_HEAD" : "SUBMITTED")
+                : "DRAFT";
 
         Long id = jdbc.queryForObject("""
                 INSERT INTO dept_plans (department_id, academic_year_id, plan_type, period, period_value, title, content,
@@ -446,14 +449,21 @@ public class DepartmentWorkService {
                 if (!Set.of("DRAFT", "REJECTED").contains(current.status())) {
                     throw stateConflict("Chỉ kế hoạch ở trạng thái DRAFT hoặc REJECTED mới được gửi duyệt.");
                 }
-                nextStatus = "SUBMITTED";
+                // Kế hoạch do chính Tổ trưởng (HEAD) soạn khi gửi đi thẳng sang APPROVED_BY_HEAD để chờ PHT duyệt
+                nextStatus = isUserHeadOf(current.authorId(), deptId) ? "APPROVED_BY_HEAD" : "SUBMITTED";
             }
             case "APPROVE_HEAD" -> {
-                if (!isHeadOf(viewer, deptId)) {
-                    throw forbidden("Chỉ Tổ trưởng của chính tổ chuyên môn này mới được duyệt cấp tổ.");
+                if (Objects.equals(current.authorId(), viewer.getId())) {
+                    throw forbidden("Người soạn kế hoạch (kể cả Tổ trưởng) không được tự duyệt cấp tổ kế hoạch của chính mình.");
+                }
+                if (!isHeadOrDeputyOf(viewer, deptId)) {
+                    throw forbidden("Chỉ Tổ trưởng hoặc Tổ phó của chính tổ chuyên môn này mới được duyệt cấp tổ.");
+                }
+                if (!isHeadOf(viewer, deptId) && !isUserHeadOf(current.authorId(), deptId)) {
+                    throw forbidden("Kế hoạch của giáo viên do Tổ trưởng trực tiếp duyệt cấp tổ.");
                 }
                 if (!"SUBMITTED".equals(current.status())) {
-                    throw stateConflict("Chỉ kế hoạch đang chờ duyệt cấp tổ (SUBMITTED) mới được Tổ trưởng duyệt.");
+                    throw stateConflict("Chỉ kế hoạch đang chờ duyệt cấp tổ (SUBMITTED) mới được duyệt cấp tổ.");
                 }
                 nextStatus = "APPROVED_BY_HEAD";
                 headRevId = viewer.getId();
@@ -936,6 +946,19 @@ public class DepartmentWorkService {
         Integer cnt = jdbc.queryForObject("SELECT count(*) FROM department_members WHERE department_id=? AND user_id=?",
                 Integer.class, deptId, userId);
         return cnt != null && cnt > 0;
+    }
+
+    private boolean isUserHeadOf(long userId, String deptId) {
+        Integer cnt = jdbc.queryForObject("""
+                SELECT count(*) FROM department_members
+                WHERE department_id = ? AND user_id = ? AND role_in_dept = 'HEAD'
+                """, Integer.class, deptId, userId);
+        if (cnt != null && cnt > 0) return true;
+        Integer scopeCnt = jdbc.queryForObject("""
+                SELECT count(*) FROM user_role_scopes
+                WHERE user_id = ? AND role_id = 'to_truong' AND scope_type = 'DEPARTMENT' AND scope_id = ?
+                """, Integer.class, userId, deptId);
+        return scopeCnt != null && scopeCnt > 0;
     }
 
     private static boolean hasPermission(UserPrincipal viewer, String perm) {
