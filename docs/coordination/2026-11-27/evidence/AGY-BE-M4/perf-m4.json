@@ -1,0 +1,51 @@
+{
+  "measuredAt": "2026-11-28T05:42:05+0700",
+  "physicalBookSearch": {
+    "samplesMs": [
+      66.92,
+      15.89,
+      17.21,
+      15.09,
+      29.53
+    ],
+    "medianMs": 17.21,
+    "maxMs": 66.92,
+    "underTwoSeconds": true,
+    "totalMatchingTitles": 24
+  },
+  "circulationDeskCheckout": {
+    "samplesMs": [
+      25.67,
+      27.24,
+      22.9
+    ],
+    "medianMs": 25.67,
+    "maxMs": 27.24,
+    "underTwoSeconds": true
+  },
+  "circulationDeskReturn": {
+    "samplesMs": [
+      17.34,
+      28.52,
+      15.75
+    ],
+    "medianMs": 17.34,
+    "maxMs": 28.52,
+    "underTwoSeconds": true
+  },
+  "departmentReportToToan": {
+    "samplesMs": [
+      47.82,
+      16.71,
+      27.37,
+      24.23,
+      31.51
+    ],
+    "medianMs": 27.37,
+    "maxMs": 47.82,
+    "underTwoSeconds": true,
+    "plansTotal": 8,
+    "meetingsTotal": 3,
+    "subjectAverageScore": 7.1
+  }
+}

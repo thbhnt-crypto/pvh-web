@@ -348,6 +348,126 @@ class Tt22GradingIntegrationTest extends AbstractIntegrationTest {
         assertThat(html).contains("HỌC BẠ TRUNG HỌC PHỔ THÔNG", "HS1-" + tag, "ĐĐGtx", "Phiên bản 2");
     }
 
+    @Test
+    void studyTopicColumnConfigurableTermsNoStandaloneChuyenDeAndInProgressPartialPublish() throws Exception {
+        String tag = UUID.randomUUID().toString().replace("-", "").substring(0, 6);
+        Long y = jdbc.queryForObject("INSERT INTO academic_years(name,start_date,end_date,is_current) VALUES (?,'2026-09-05','2027-05-31',false) RETURNING id", Long.class, "YCD-" + tag);
+        Long t1 = jdbc.queryForObject("INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date) VALUES (?,'HK1',1,'2026-09-05','2027-01-15') RETURNING id", Long.class, y);
+        Long t2 = jdbc.queryForObject("INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date) VALUES (?,'HK2',2,'2027-01-16','2027-05-31') RETURNING id", Long.class, y);
+
+        Long comboId = jdbc.queryForObject("INSERT INTO subject_combinations(code,name,academic_year_id) VALUES (?,'KHTN',?) RETURNING id", Long.class, "CB-" + tag, y);
+        // 4 elective SCORE subjects -> sorted ASC: HOA, LY, SINH get study-topic column CĐ; TIN_HOC does not
+        for (String sub : List.of("LY", "HOA", "SINH", "TIN_HOC")) {
+            jdbc.update("INSERT INTO subject_combination_items(combination_id,subject_id) VALUES (?,?)", comboId, sub);
+        }
+
+        Long giaoVuId = createUserWithGrant("gvu_cd", "giao_vu", "GLOBAL", "*");
+        Long gvLyId = createUserWithGrant("gv_ly_cd", "gv_bomon", "SUBJECT", "LY");
+        Long gvTinId = createUserWithGrant("gv_tin_cd", "gv_bomon", "SUBJECT", "TIN_HOC");
+        Long gvHdtnId = createUserWithGrant("gv_hdtn_cd", "gv_bomon", "SUBJECT", "HDTN_HN");
+        Long stuId = createUserWithGrant("hs_cd", "student", "SELF", "self");
+        jdbc.update("INSERT INTO students(id,student_code,moet_student_id,date_of_birth,gender,enrollment_year) VALUES (?,?,?,'2010-03-12','NAM',2025)",
+                stuId, "HSCD-" + tag, "MOETCD-" + tag);
+
+        Long clsId = jdbc.queryForObject("INSERT INTO classes(academic_year_id,name,grade_level,homeroom_teacher_id,combination_id) VALUES (?,'11A1',11,?,?) RETURNING id",
+                Long.class, y, gvLyId, comboId);
+        jdbc.update("INSERT INTO enrollments(student_id,class_id,academic_year_id,status) VALUES (?,?,?,'STUDYING')", stuId, clsId, y);
+
+        // Assign LY, TIN_HOC, HDTN_HN and CHUYEN_DE (for TKB)
+        jdbc.update("INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id) VALUES (?,?,?,?,?),(?,?,?,?,?)",
+                y, t1, clsId, "LY", gvLyId, y, t2, clsId, "LY", gvLyId);
+        jdbc.update("INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id) VALUES (?,?,?,?,?)",
+                y, t1, clsId, "TIN_HOC", gvTinId);
+        jdbc.update("INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id) VALUES (?,?,?,?,?)",
+                y, t1, clsId, "HDTN_HN", gvHdtnId);
+        jdbc.update("INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id) VALUES (?,?,?,?,?)",
+                y, t1, clsId, "CHUYEN_DE", gvLyId);
+
+        UserPrincipal pGiaoVu = principalOf(giaoVuId);
+        UserPrincipal pGvLy = principalOf(gvLyId);
+        UserPrincipal pStu = principalOf(stuId);
+
+        // 1. Standalone CHUYEN_DE gradebook is rejected (400)
+        mvc.perform(get("/api/v1/grading/gradebooks/{c}/CHUYEN_DE", clsId).param("termId", t1.toString()).with(user(pGiaoVu)))
+                .andExpect(status().isBadRequest());
+
+        // 2. COMMENT subject HDTN_HN (105 tiết) keeps 2 TX columns per Điều 6 khoản 2 điểm a TT22
+        JsonNode hdtnGb = JSON.readTree(mvc.perform(get("/api/v1/grading/gradebooks/{c}/HDTN_HN", clsId)
+                        .param("termId", t1.toString()).with(user(pGiaoVu)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(2, hdtnGb.get("txCount").asInt());
+
+        // 3. Default chuyen_de_tx_terms = [1, 2]: LY gets 3 + 1 = 4 TX columns (4th is key=CD, title=CĐ, studyTopic=true); TIN_HOC keeps 3
+        jdbc.update("INSERT INTO grading_rules(rule_key,effective_from,value_json) VALUES ('chuyen_de_tx_terms','2021-09-05','[1, 2]'::jsonb) ON CONFLICT (rule_key,effective_from) DO UPDATE SET value_json='[1, 2]'::jsonb");
+        JsonNode lyInitT1 = JSON.readTree(mvc.perform(post("/api/v1/grading/gradebooks/{c}/LY/initialize", clsId)
+                        .with(user(pGvLy)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + "}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(4, lyInitT1.get("txCount").asInt());
+        JsonNode cdCol = lyInitT1.get("columns").get(3);
+        assertEquals("CD", cdCol.get("key").asText());
+        assertEquals("CĐ", cdCol.get("title").asText());
+        assertThat(cdCol.get("studyTopic").asBoolean()).isTrue();
+
+        JsonNode tinGb = JSON.readTree(mvc.perform(get("/api/v1/grading/gradebooks/{c}/TIN_HOC", clsId)
+                        .param("termId", t1.toString()).with(user(pGiaoVu)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(3, tinGb.get("txCount").asInt());
+
+        // 4. Mid-semester partial publish on OPEN gradebook: enter TX1=8.5 (published), TX2=9.0 (unpublished), GK=8.0 (published), CK empty
+        long tx1Id = lyInitT1.get("columns").get(0).get("assessmentId").asLong();
+        long tx2Id = lyInitT1.get("columns").get(1).get("assessmentId").asLong();
+        long gkId = lyInitT1.get("columns").get(4).get("assessmentId").asLong();
+
+        String partialPayload = """
+                {
+                  "termId": %d,
+                  "version": 0,
+                  "scores": [
+                    {"studentId": %d, "assessmentId": %d, "attempt": 1, "value": 8.5},
+                    {"studentId": %d, "assessmentId": %d, "attempt": 1, "value": 9.0},
+                    {"studentId": %d, "assessmentId": %d, "attempt": 1, "value": 8.0}
+                  ]
+                }
+                """.formatted(t1, stuId, tx1Id, stuId, tx2Id, stuId, gkId);
+        mvc.perform(put("/api/v1/grading/gradebooks/{c}/LY/scores", clsId)
+                        .with(user(pGvLy)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(partialPayload))
+                .andExpect(status().isOk());
+
+        jdbc.update("UPDATE assessments SET is_published = true WHERE id IN (?, ?)", tx1Id, gkId);
+
+        JsonNode stuMidTerm = JSON.readTree(mvc.perform(get("/api/v1/grading/students/{s}/results", stuId)
+                        .param("academicYearId", y.toString()).with(user(pStu)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        // CHUYEN_DE must NOT appear in subjects[]
+        for (JsonNode subNode : stuMidTerm.get("subjects")) {
+            assertThat(subNode.get("subjectId").asText()).isNotEqualTo("CHUYEN_DE");
+        }
+        JsonNode lyTerm1 = findSubject(stuMidTerm.get("subjects"), "LY").get("terms").get(0);
+        assertThat(lyTerm1.get("complete").asBoolean()).isFalse();
+        assertThat(lyTerm1.get("average").isNull()).isTrue();
+        assertEquals(new BigDecimal("8.5"), lyTerm1.get("txScores").get(0).decimalValue());
+        assertThat(lyTerm1.get("txScores").get(1).isNull()).isTrue(); // TX2 unpublished -> hidden from student
+        assertEquals(new BigDecimal("8.0"), lyTerm1.get("gkScore").decimalValue());
+        assertThat(lyTerm1.get("ckScore").isNull()).isTrue(); // CK empty
+
+        // 5. Switch config chuyen_de_tx_terms = [2] (Option A): HK1 has 3 TX columns, HK2 has 4 TX columns (with CĐ)
+        jdbc.update("UPDATE grading_rules SET value_json = '[2]'::jsonb WHERE rule_key = 'chuyen_de_tx_terms'");
+        JsonNode lyHk1OptA = JSON.readTree(mvc.perform(get("/api/v1/grading/gradebooks/{c}/LY", clsId)
+                        .param("termId", t1.toString()).with(user(pGiaoVu)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(3, lyHk1OptA.get("txCount").asInt());
+
+        JsonNode lyHk2OptA = JSON.readTree(mvc.perform(get("/api/v1/grading/gradebooks/{c}/LY", clsId)
+                        .param("termId", t2.toString()).with(user(pGiaoVu)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(4, lyHk2OptA.get("txCount").asInt());
+        assertEquals("CD", lyHk2OptA.get("columns").get(3).get("key").asText());
+    }
+
     private void fillAndPublishRemainingSubjects(
             Long classId, Long t1, Long t2, Long stu1Id, Long stu2Id,
             Map<String, Long> subjectTeachers, UserPrincipal pGiaoVu) throws Exception {

@@ -1,6 +1,6 @@
 # Tiến độ theo tiêu chí Kế hoạch 3 (Claude cập nhật sau mỗi lần gộp mốc)
 
-Cập nhật: 2026-11-28 04:45 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
+Cập nhật: 2026-11-28 06:30 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
 
 Ký hiệu: ✅ đạt (đã kiểm trên master) · 🟡 một phần / đạt sơ bộ, còn phải kiểm khi nghiệm thu · 🔧 đang làm · ⬜ chưa bắt đầu.
 Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cuối (Kế hoạch 4), có ảnh minh chứng.
@@ -10,11 +10,11 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 |---|---|---|---|
 | TH-01 | ✅ | 5173 hiện trang chính và `/thu-vien-so/` của bạn; chạy bằng một lệnh `native-demo.ps1` | CLAUDE-0a |
 | TH-02 | ✅ | `docs/baseline/2026-11-27`: JSON API + ảnh | CLAUDE-0a |
-| TH-03 | 🟡 | **Trang chính:** 9 API đã sang Java, khớp 35/35. **Thư viện:** API vẫn chạy Python `/thu-vien-so/api/*`, **chưa chuyển** | CODEX-M1/M2 · đợt 4–5 |
+| TH-03 | 🟡 | **Trang chính:** 9 API sang Java, khớp 35/35. **Thư viện:** API Java `/api/v1/library/*` đã gộp (AGY-BE-M4), đối chiếu Python ↔ Java 38/38; Claude thử đọc EPUB/SGK/PDF/bìa qua Java đạt. Giao diện React chưa chuyển sang API Java (AGY-M4) | AGY-BE-M4 · AGY-M4 |
 | TH-04 | 🟡 | Ảnh trang chính sau khi chuyển khớp bản chuẩn; thư viện chưa chuyển nên chưa so | đợt 5 |
 | TH-05 | 🟡 | Tin tự động đã chạy trong Java (CODEX-M2, đã sửa TLS báo Tuổi Trẻ); còn kiểm "10 chuyên mục có tin trong 10 phút" khi nghiệm thu | CODEX-M2 · đợt 6 |
-| TH-06 | ⬜ | Một tài khoản dùng cho cả thư viện, mượn/đọc sách số: cần backend thư viện Java (V33) | đợt 4–5 |
-| TH-07 | ⬜ | Vai trò `thu_thu` quản trị thư viện, bỏ tài khoản admin riêng của thư viện cũ | đợt 4–5 |
+| TH-06 | 🟡 | Một tài khoản dùng cho cả thư viện, mượn/đọc sách số: cần backend thư viện Java (V33) | đợt 4–5 |
+| TH-07 | 🟡 | Vai trò `thu_thu` quản trị thư viện, bỏ tài khoản admin riêng của thư viện cũ | đợt 4–5 |
 | TH-08 | 🟡 | Hỏi đáp Liên hệ + mã chống spam đã sang Java (V24); còn kiểm tay khi nghiệm thu | CODEX-M1/M2 |
 | TH-09 | 🟡 | **Giao diện React đủ 24 trang tại `/thu-vien-moi/` (AGY-M1, đã gộp).** Còn: dữ liệu vẫn lấy từ Python; trang chính vẫn trỏ `/thu-vien-so/` cũ; chưa chuyển hẳn | AGY-M1 · đợt 5 |
 | TH-10 | ⬜ | Kiểm gói source không chứa sqlite/.env/admin-access | đợt 6 |
@@ -52,19 +52,19 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 ## Tổ chuyên môn (TCM), Thư viện + thẻ (TV), Ngân hàng đề (NHD)
 | Nhóm | Trạng thái | Ghi chú | Mốc |
 |---|---|---|---|
-| TCM-01..04 | ⬜ | V31–V32 + giao diện | đợt 4 |
-| TV-01..06 | ⬜ | V33–V34: sách số chuyển từ Python sang Java, sách giấy, bản sách, thẻ, mượn/trả, quá hạn + giao diện | đợt 4–5 |
-| NHD-01..06 | ⬜ | V35 + nhập VNHSGE + làm bài/chấm | đợt 5 |
+| TCM-01..04 | 🟡 | Backend đã gộp: 8 tổ đủ tổ trưởng/tổ phó, 0 GV 2 tổ, luồng duyệt + từ chối/gửi lại, tổ trưởng chỉ tổ mình (Claude kiểm 403). Giao diện: AGY-M4 | AGY-M4 |
+| TV-01..06 | 🟡 | Backend đã gộp: 190/219/8, 300 đầu sách/1.000 bản, 562 thẻ, mượn/trả/quá hạn/late_days; HS không xuất sách tại quầy (403). Giao diện: AGY-M4 | AGY-M4 |
+| NHD-01..06 | 🔧 | AGY-BE-M5 đang làm; nguồn VNHSGE đã kiểm: 17.054 câu, 9 môn, giấy phép nghiên cứu/học thuật kèm trích dẫn | AGY-BE-M5 |
 
 ## Dữ liệu (DL)
 | Mã | Trạng thái | Ghi chú |
 |---|---|---|
 | DL-01..06, DL-12, DL-13 | ✅ | Đã kiểm trên `thptphanvanhon_demo` (504 HS, 12 lớp, 52 cán bộ, 252 PH) |
 | DL-07..09 | ✅ | Đã nạp vào bản chính, verify đạt; Claude kiểm độc lập TX/kết quả/TKB khớp |
-| DL-10..11 | ⬜ | Chờ mượn sách (đợt 4–5) |
+| DL-10..11 | ✅ | Bản chính: verify đạt; Claude kiểm độc lập 0 bản trùng lượt, 0 người 2 thẻ, late_days 311/311 khớp |
 
 ## Tóm tắt
-- Trên 61 tiêu chí KH3: ✅ 14 · 🟡 24 (TH-03/04/05/08/09, PQ-01..06, HS-01..03, DT-01/02/04/05/06, TKB-01..05) · 🔧 12 đợt 4 đang làm (TCM-01..04, TV-01..06, TH-06/07) · ⬜ 11 (NHD-01..06, TH-10/11, DT-03, DL-10/11).
+- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 36 (đã làm, còn giao diện AGY-M4 / e2e trên API thật / kiểm khi nghiệm thu) · 🔧 6 (NHD-01..06, AGY-BE-M5) · ⬜ 3 (TH-10, TH-11, DT-03).
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
 
 ## Lỗi phát hiện và đã sửa

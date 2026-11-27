@@ -1,4 +1,4 @@
-"""Create the synthetic M2+M3 school dataset on an explicitly guarded local demo database."""
+"""Create the synthetic M2+M3+M4 school dataset on an explicitly guarded local demo database."""
 import argparse
 import json
 import os
@@ -11,6 +11,8 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from seed_m4_generator import build_m4_data  # noqa: E402
 REPO_ROOT = HERE.parent.parent.parent
 SEED = 27112026
 YEARS = (2024, 2025, 2026)
@@ -292,9 +294,11 @@ def run_m3_engine(classpath, payload):
         )
     for assign in payload["assignments"]:
         mode, ppy, ppw, pref_double = CURRICULUM_META[assign["subject"]]
+        is_compulsory = assign["subject"] in COMPULSORY_SUBJECTS
         lines.append(
             f"ASSIGN\t{assign['year']}\t{assign['class_name']}\t{assign['subject']}\t"
-            f"{assign['teacher']}\t{mode}\t{ppy}\t{ppw}\t{'true' if pref_double else 'false'}"
+            f"{assign['teacher']}\t{mode}\t{ppy}\t{ppw}\t{'true' if pref_double else 'false'}\t"
+            f"{'true' if is_compulsory else 'false'}"
         )
     g_map = payload["_guardian_by_student"]
     for enr in payload["enrollments"]:
@@ -357,6 +361,7 @@ def main():
             payload = school_data()
             m3_copy = run_m3_engine(classpath, payload)
             public_payload = {k: v for k, v in payload.items() if not k.startswith("_")}
+            public_payload["m4"] = build_m4_data(payload, REPO_ROOT, SEED)
             seed = (HERE / "seed.sql").read_text(encoding="utf-8")
             supplied = sql_literal(bcrypt)
             data = sql_literal(json.dumps(public_payload, ensure_ascii=False, separators=(",", ":")))

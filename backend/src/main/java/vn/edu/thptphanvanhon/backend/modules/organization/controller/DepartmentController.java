@@ -2,6 +2,7 @@ package vn.edu.thptphanvanhon.backend.modules.organization.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -9,10 +10,12 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
 import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
+import vn.edu.thptphanvanhon.backend.modules.department.DepartmentWorkService;
 import vn.edu.thptphanvanhon.backend.modules.organization.dto.*;
 import vn.edu.thptphanvanhon.backend.modules.organization.service.DepartmentService;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/departments")
@@ -21,13 +24,28 @@ public class DepartmentController {
 
     private final DepartmentService departmentService;
 
+    @Autowired(required = false)
+    private DepartmentWorkService departmentWorkService;
+
     @GetMapping
-    public ResponseEntity<ApiResponse<List<DepartmentDto>>> listDepartments() {
+    public ResponseEntity<ApiResponse<List<DepartmentDto>>> listDepartments(
+            @RequestParam(required = false) String type,
+            Authentication authentication) {
+        UserPrincipal actor = getPrincipal(authentication);
+        if (departmentWorkService != null && actor != null) {
+            return ResponseEntity.ok(ApiResponse.ok(departmentWorkService.listDepartments(actor, type)));
+        }
         return ResponseEntity.ok(ApiResponse.ok(departmentService.listDepartments()));
     }
 
     @GetMapping("/{id}/members")
-    public ResponseEntity<ApiResponse<List<DepartmentMemberDto>>> listDepartmentMembers(@PathVariable String id) {
+    public ResponseEntity<ApiResponse<List<DepartmentMemberDto>>> listDepartmentMembers(
+            @PathVariable String id,
+            Authentication authentication) {
+        UserPrincipal actor = getPrincipal(authentication);
+        if (departmentWorkService != null && actor != null) {
+            return ResponseEntity.ok(ApiResponse.ok(departmentWorkService.listDepartmentMembersScoped(actor, id)));
+        }
         return ResponseEntity.ok(ApiResponse.ok(departmentService.listDepartmentMembers(id)));
     }
 
@@ -42,23 +60,38 @@ public class DepartmentController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('DEPT_WRITE') or hasRole('ADMIN') or hasRole('PRINCIPAL')")
     public ResponseEntity<ApiResponse<DepartmentDto>> updateDepartment(
             @PathVariable String id,
-            @Valid @RequestBody UpdateDepartmentRequest request,
+            @RequestBody Map<String, Object> request,
             Authentication authentication) {
         UserPrincipal actor = getPrincipal(authentication);
-        DepartmentDto updated = departmentService.updateDepartment(id, request, actor);
+        if (departmentWorkService != null) {
+            DepartmentDto updated = departmentWorkService.updateDepartmentFlexible(id, request, actor);
+            return ResponseEntity.ok(ApiResponse.ok(updated));
+        }
+        UpdateDepartmentRequest legacy = UpdateDepartmentRequest.builder()
+                .code(request.get("code") == null ? "" : String.valueOf(request.get("code")))
+                .name(request.get("name") == null ? "" : String.valueOf(request.get("name")))
+                .type(request.get("type") == null ? "" : String.valueOf(request.get("type")))
+                .leaderId(request.get("leaderId") == null ? null : ((Number) request.get("leaderId")).longValue())
+                .description((String) request.get("description"))
+                .contactEmail((String) request.get("contactEmail"))
+                .contactPhone((String) request.get("contactPhone"))
+                .build();
+        DepartmentDto updated = departmentService.updateDepartment(id, legacy, actor);
         return ResponseEntity.ok(ApiResponse.ok(updated));
     }
 
     @PutMapping("/{id}/members")
-    @PreAuthorize("hasAuthority('DEPT_WRITE') or hasRole('ADMIN') or hasRole('PRINCIPAL')")
     public ResponseEntity<Void> updateDepartmentMembers(
             @PathVariable String id,
             @Valid @RequestBody UpdateDepartmentMembersRequest request,
             Authentication authentication) {
         UserPrincipal actor = getPrincipal(authentication);
+        if (departmentWorkService != null && actor != null) {
+            departmentWorkService.updateDepartmentMembersM4(id, request, actor);
+            return ResponseEntity.noContent().build();
+        }
         departmentService.updateDepartmentMembers(id, request, actor);
         return ResponseEntity.noContent().build();
     }

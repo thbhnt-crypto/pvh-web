@@ -73,6 +73,13 @@ app:
     news-sync:
       # Tác vụ định kỳ lấy tin từ 14 + 3 nguồn ngoài (V24, CODEX-M1). Tắt trong profile test.
       enabled: ${PORTAL_NEWS_SYNC_ENABLED:true}
+  library:
+    data-dir: ${LIBRARY_DATA_DIR:../phan-van-hon-local/thu-vien-so/data}
+    auto-import-on-startup: ${LIBRARY_AUTO_IMPORT_ON_STARTUP:true}
+    remote-search-enabled: ${LIBRARY_REMOTE_SEARCH_ENABLED:true}
+    daily-job:
+      enabled: ${LIBRARY_DAILY_JOB_ENABLED:true}
+      cron: ${LIBRARY_DAILY_JOB_CRON:0 5 0 * * *}
   ai:
     endpoint: ${AI_SERVICE_URL:http://localhost:8000}
     ingestion-enabled: ${AI_INGESTION_ENABLED:false}

@@ -45,6 +45,12 @@ app:
   portal:
     news-sync:
       enabled: false
+  library:
+    data-dir: ../phan-van-hon-local/thu-vien-so/data
+    auto-import-on-startup: false
+    remote-search-enabled: false
+    daily-job:
+      enabled: false
   storage:
     minio:
       endpoint: http://localhost:9000

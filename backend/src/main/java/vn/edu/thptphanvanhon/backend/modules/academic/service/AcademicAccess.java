@@ -56,7 +56,23 @@ public class AcademicAccess {
                     .filter(c -> Integer.toString(c.getGradeLevel()).equals(g.getScopeId())).isPresent())
             || ("SUBJECT".equals(g.getScopeType()) && Objects.equals(subjectId, g.getScopeId()))
             || ("DEPARTMENT".equals(g.getScopeType()) && subjectId != null && subjects.findById(subjectId)
-                .filter(s -> s.getDepartment()!=null && g.getScopeId().equals(s.getDepartment().getId())).isPresent());
+                .filter(s -> s.getDepartment() != null && matchesDepartmentScope(g.getScopeId(), s.getDepartment().getId())).isPresent());
+    }
+
+    private static boolean matchesDepartmentScope(String grantedScope, String subjectDeptId) {
+        if (Objects.equals(grantedScope, subjectDeptId)) {
+            return true;
+        }
+        if ("TO_TOAN_TIN".equals(grantedScope)) {
+            return "TO_TOAN".equals(subjectDeptId) || "TO_TIN_HOC".equals(subjectDeptId);
+        }
+        if ("TO_LY_HOA_SINH".equals(grantedScope)) {
+            return "TO_LY_CONG_NGHE".equals(subjectDeptId) || "TO_HOA_SINH".equals(subjectDeptId);
+        }
+        if ("TO_SU_DIA_CD".equals(grantedScope)) {
+            return "TO_SU_DIA_KTPL".equals(subjectDeptId);
+        }
+        return false;
     }
 
     public Set<Long> readableClasses(UserPrincipal p, Long yearId) {
