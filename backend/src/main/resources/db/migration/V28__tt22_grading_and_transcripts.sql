@@ -1,4 +1,4 @@
-ALTER TABLE assessments DROP CONSTRAINT assessments_assessment_type_check;
+ALTER TABLE assessments DROP CONSTRAINT IF EXISTS assessments_assessment_type_check;
 ALTER TABLE assessments ADD COLUMN legacy_assessment_type VARCHAR(16),
     ADD COLUMN ordinal SMALLINT,
     ADD COLUMN scheduled_date DATE;
@@ -18,7 +18,7 @@ ALTER TABLE assessments ALTER COLUMN ordinal SET NOT NULL,
     ADD CONSTRAINT ck_assessments_ordinal CHECK (ordinal>0),
     ADD CONSTRAINT uq_assessment_gradebook_slot UNIQUE (class_id,term_id,subject_id,assessment_type,ordinal);
 
-ALTER TABLE scores DROP CONSTRAINT scores_assessment_id_student_id_key,
+ALTER TABLE scores DROP CONSTRAINT IF EXISTS scores_assessment_id_student_id_key,
     ALTER COLUMN value DROP NOT NULL,
     ADD COLUMN attempt SMALLINT NOT NULL DEFAULT 1 CHECK (attempt IN (1,2)),
     ADD COLUMN absence_type VARCHAR(16) NOT NULL DEFAULT 'NONE' CHECK (absence_type IN ('NONE','EXCUSED','UNEXCUSED')),
@@ -48,6 +48,15 @@ CREATE TABLE gradebooks (
     PRIMARY KEY (class_id,term_id,subject_id)
 );
 CREATE INDEX idx_gradebooks_term_class ON gradebooks(term_id,class_id,status);
+
+INSERT INTO gradebooks (class_id,term_id,subject_id,status,locked_at,published_at)
+SELECT class_id,term_id,subject_id,
+    CASE WHEN bool_and(is_published) THEN 'PUBLISHED' ELSE 'OPEN' END,
+    CASE WHEN bool_and(is_published) THEN max(updated_at) END,
+    CASE WHEN bool_and(is_published) THEN max(updated_at) END
+FROM assessments
+GROUP BY class_id,term_id,subject_id
+ON CONFLICT (class_id,term_id,subject_id) DO NOTHING;
 
 CREATE TABLE subject_term_results (
     student_id BIGINT NOT NULL REFERENCES students(id) ON DELETE CASCADE,

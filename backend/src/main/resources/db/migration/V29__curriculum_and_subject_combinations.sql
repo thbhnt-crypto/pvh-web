@@ -32,7 +32,7 @@ WITH curriculum(id,name,mode,year_periods,week_periods,required,category) AS (
 )
 INSERT INTO subjects(id,name,weekly_periods,evaluation_mode,periods_per_year,periods_per_week,is_compulsory,subject_group)
 SELECT id,name,week_periods,mode,year_periods,week_periods,required,category FROM curriculum
-ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,evaluation_mode=EXCLUDED.evaluation_mode,
+ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,weekly_periods=EXCLUDED.weekly_periods,evaluation_mode=EXCLUDED.evaluation_mode,
     periods_per_year=EXCLUDED.periods_per_year,periods_per_week=EXCLUDED.periods_per_week,
     is_compulsory=EXCLUDED.is_compulsory,subject_group=EXCLUDED.subject_group;
 
