@@ -78,7 +78,9 @@ export async function serveLibrary(incoming, outgoing, body, previewOrigin, libr
   const requestUrl = new URL(incoming.url,previewOrigin);
   if (!libraryOrigin || !(requestUrl.pathname === libraryMount || requestUrl.pathname.startsWith(libraryMount + "/"))) return false;
   if (!["GET","HEAD","POST"].includes(incoming.method)) { outgoing.writeHead(405).end("Thao tác không hợp lệ"); return true; }
-  if (incoming.method === "POST" && incoming.headers.origin !== requestUrl.origin) { outgoing.writeHead(403).end("Yêu cầu cần gửi từ trang thư viện"); return true; }
+  // PORTAL_ORIGIN: địa chỉ người dùng mở (pvh-web đặt http://127.0.0.1:5173 qua PUBLIC_ORIGIN) — vẫn là cùng một trang.
+  const allowedOrigins = new Set([requestUrl.origin, process.env.PORTAL_ORIGIN].filter(Boolean).map(o => { try { return new URL(o).origin; } catch { return ""; } }));
+  if (incoming.method === "POST" && !allowedOrigins.has(incoming.headers.origin)) { outgoing.writeHead(403).end("Yêu cầu cần gửi từ trang thư viện"); return true; }
   if (incoming.method === "GET" || incoming.method === "HEAD") {
     const redirect = libraryRedirect(requestUrl);
     if (redirect) {
