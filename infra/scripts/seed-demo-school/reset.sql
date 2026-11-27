@@ -89,4 +89,6 @@ DELETE FROM student_subject_choices WHERE student_id IN (SELECT id FROM ds_old_u
 DELETE FROM classes WHERE id IN (SELECT id FROM ds_old_classes);
 DELETE FROM subject_combinations WHERE code LIKE 'DS-%';
 DELETE FROM rooms WHERE code LIKE 'DS-%';
+-- Thông báo sinh ra khi dùng giao diện/e2e trên bản demo (FK không cascade) — dọn để reset chạy lại được.
+DELETE FROM notifications WHERE recipient_id IN (SELECT id FROM ds_old_users);
 DELETE FROM users WHERE id IN (SELECT id FROM ds_old_users);
