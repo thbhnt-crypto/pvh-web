@@ -366,13 +366,45 @@ export function GradesPage() {
     enabled: !!year && (staff || proctor),
     retry: false,
   });
-  const classOptions = (classes.data?.items ?? []).map((c) => ({ value: c.id, label: c.name }));
+
+  const myAssignments = useQuery({
+    queryKey: ['academic', 'my-teaching-assignments', year, user?.id],
+    queryFn: () => academicApi.assignments({ academicYearId: year, teacherId: user?.id }),
+    enabled: !!year && !manager && (teacher || homeroom),
+    retry: false,
+  });
+
+  const rawClasses = classes.data?.items ?? [];
+  const homeroomGrantClassIds = new Set<number>(
+    (user?.grants ?? [])
+      .filter((g) => g.scopeType === 'CLASS' && /^\d+$/.test(g.scopeId))
+      .map((g) => Number(g.scopeId))
+  );
+  const taughtClassIds = new Set<number>((myAssignments.data ?? []).map((a) => a.classId));
+
+  const scopedClasses = manager
+    ? rawClasses
+    : rawClasses.filter(
+        (c) =>
+          c.homeroomTeacherId === user?.id ||
+          homeroomGrantClassIds.has(c.id) ||
+          taughtClassIds.has(c.id)
+      );
+  const effectiveClasses = scopedClasses.length > 0 ? scopedClasses : rawClasses;
+  const classOptions = effectiveClasses.map((c) => ({ value: c.id, label: c.name }));
 
   const [selectedClassId, setClass] = useState<number>();
+  const preferredDefaultClassId =
+    effectiveClasses.find(
+      (c) => c.homeroomTeacherId === user?.id || homeroomGrantClassIds.has(c.id)
+    )?.id ??
+    effectiveClasses.find((c) => taughtClassIds.has(c.id))?.id ??
+    classOptions[0]?.value;
+
   const classId =
     selectedClassId && classOptions.some((c) => c.value === selectedClassId)
       ? selectedClassId
-      : classOptions[0]?.value;
+      : preferredDefaultClassId;
 
   const subjects = useQuery({
     queryKey: ['academic', 'subjects'],
@@ -381,7 +413,17 @@ export function GradesPage() {
     retry: false,
   });
 
-  const subjectOptions = (subjects.data ?? []).map((s) => ({
+  const taughtSubjectsInSelectedClass = new Set<string>(
+    (myAssignments.data ?? [])
+      .filter((a) => !classId || a.classId === classId)
+      .map((a) => a.subjectId)
+  );
+  const rawSubjects = subjects.data ?? [];
+  const scopedSubjects =
+    !manager && taughtSubjectsInSelectedClass.size > 0
+      ? rawSubjects.filter((s) => taughtSubjectsInSelectedClass.has(s.id))
+      : rawSubjects;
+  const subjectOptions = scopedSubjects.map((s) => ({
     value: s.id,
     label: s.name,
   }));
@@ -393,6 +435,7 @@ export function GradesPage() {
       : (subjectOptions.find((s) => s.value === 'TOAN')?.value ?? subjectOptions[0]?.value);
 
   const filterLoadError = (years.error ?? terms.error ?? classes.error ?? subjects.error) as Error | null;
+  const staffScopeReady = manager || proctor || !staff || myAssignments.isSuccess || myAssignments.isError;
 
   return (
     <Space direction="vertical" style={{ width: '100%', minWidth: 0 }} size="large">
@@ -418,7 +461,9 @@ export function GradesPage() {
       <Space wrap>
         <Select
           aria-label="Năm học sổ điểm"
-          style={{ width: 175 }}
+          showSearch
+          optionFilterProp="label"
+          style={{ width: 195 }}
           placeholder="Năm học"
           value={year}
           onChange={(v) => {
@@ -429,6 +474,8 @@ export function GradesPage() {
         />
         <Select
           aria-label="Học kỳ sổ điểm"
+          showSearch
+          optionFilterProp="label"
           style={{ width: 175 }}
           placeholder="Học kỳ"
           value={termId}
@@ -439,7 +486,9 @@ export function GradesPage() {
           <>
             <Select
               aria-label="Lớp sổ điểm"
-              style={{ width: 145 }}
+              showSearch
+              optionFilterProp="label"
+              style={{ width: 155 }}
               placeholder="Lớp"
               value={classId}
               onChange={setClass}
@@ -499,7 +548,7 @@ export function GradesPage() {
                   key: 'book',
                   label: 'Bảng điểm lớp (TT22)',
                   children:
-                    classId && termId && subjectId ? (
+                    staffScopeReady && classId && termId && subjectId ? (
                       <Tt22GradebookPanel
                         key={`${classId}-${termId}-${subjectId}`}
                         classId={classId}
@@ -515,7 +564,7 @@ export function GradesPage() {
                   key: 'conduct',
                   label: 'Tổng kết lớp & Rèn luyện',
                   children:
-                    classId && termId ? (
+                    staffScopeReady && classId && termId ? (
                       <ClassConductSummaryPanel
                         key={`conduct-${classId}-${termId}`}
                         classId={classId}

@@ -63,6 +63,13 @@ const TranscriptYearSection: React.FC<{
 }> = ({ yearItem, componentTerm, onSign, signing, onExportYear }) => {
   const hk1Summary = yearItem.terms.find((t) => t.termNumber === 1);
   const hk2Summary = yearItem.terms.find((t) => t.termNumber === 2);
+  const maxTxCols = Math.max(
+    4,
+    ...yearItem.subjects.map((r) => {
+      const term = r.terms.find((t) => t.termNumber === componentTerm);
+      return term?.txScores?.length ?? 0;
+    })
+  );
 
   const columns: ColumnsType<TranscriptSubjectRow> = [
     {
@@ -84,7 +91,7 @@ const TranscriptYearSection: React.FC<{
         </Space>
       ),
     },
-    ...[0, 1, 2, 3].map((idx) => ({
+    ...Array.from({ length: maxTxCols }, (_, idx) => ({
       title: `TX${idx + 1}`,
       key: `tx-${idx}`,
       width: 64,
@@ -440,7 +447,34 @@ export const StudentTranscriptPage: React.FC = () => {
   };
 
   return (
-    <Space direction="vertical" size="large" style={{ width: '100%', minWidth: 0 }}>
+    <Space
+      className="pvh-transcript-page"
+      direction="vertical"
+      size="large"
+      style={{ width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden' }}
+    >
+      <style>{`
+        .pvh-transcript-page .ant-card-head-wrapper {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .pvh-transcript-page .ant-card-head-title,
+        .pvh-transcript-page .ant-card-extra {
+          white-space: normal;
+          min-width: 0;
+          max-width: 100%;
+        }
+        .pvh-transcript-page .ant-descriptions-view {
+          overflow-x: auto;
+        }
+        .pvh-transcript-page code {
+          word-break: break-all;
+        }
+        .pvh-transcript-page .ant-segmented {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+      `}</style>
       <div
         style={{
           display: 'flex',

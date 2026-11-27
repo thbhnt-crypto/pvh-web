@@ -97,6 +97,13 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
 
   const yearData = resultsQuery.data?.data;
   const activeTermSummary = yearData?.terms.find((t) => t.termNumber === selectedTermNum);
+  const maxTxCols = Math.max(
+    4,
+    ...(yearData?.subjects ?? []).map((row) => {
+      const term = row.terms.find((t) => t.termNumber === selectedTermNum);
+      return term?.txScores?.length ?? 0;
+    })
+  );
 
   const columns: ColumnsType<TranscriptSubjectRow> = [
     {
@@ -111,14 +118,14 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
         </Space>
       ),
     },
-    ...[0, 1, 2, 3].map((txIdx) => ({
+    ...Array.from({ length: maxTxCols }, (_, txIdx) => ({
       title: `TX${txIdx + 1}`,
       key: `tx-${txIdx}`,
       width: 72,
       align: 'center' as const,
       render: (_: unknown, row: TranscriptSubjectRow) => {
         const term = row.terms.find((t) => t.termNumber === selectedTermNum);
-        if (!term || !term.published) return '—';
+        if (!term || (!term.published && !(term.txScores && term.txScores.length > 0))) return '—';
         return renderComponentValue(term.txScores?.[txIdx], row.evaluationMode === 'COMMENT');
       },
     })),

@@ -181,6 +181,8 @@ export const SubjectDepartmentPage: React.FC = () => {
         <Space wrap>
           <Select
             aria-label="Chọn tổ chuyên môn"
+            showSearch
+            optionFilterProp="label"
             style={{ width: 250 }}
             placeholder="Chọn Tổ chuyên môn"
             value={effectiveDeptId}

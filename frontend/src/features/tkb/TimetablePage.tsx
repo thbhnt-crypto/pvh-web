@@ -365,6 +365,8 @@ export const TimetablePage: React.FC = () => {
                             <Typography.Text strong>Phiên bản:</Typography.Text>
                             <Select
                               aria-label="Chọn phiên bản thời khóa biểu"
+                              showSearch
+                              optionFilterProp="label"
                               style={{ width: 280, maxWidth: '100%' }}
                               placeholder="Chọn phiên bản TKB"
                               value={activeVersionId}
