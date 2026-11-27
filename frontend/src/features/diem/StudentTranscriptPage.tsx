@@ -1,0 +1,666 @@
+import React, { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  Alert,
+  Button,
+  Card,
+  Descriptions,
+  Modal,
+  Popconfirm,
+  Segmented,
+  Select,
+  Space,
+  Table,
+  Tabs,
+  Tag,
+  Typography,
+  message,
+} from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import { Award, CheckCircle2, FileCheck2, FileSpreadsheet, Printer } from 'lucide-react';
+import { useAuth } from '@/context/useAuth';
+import { academicApi } from '@/api/academic';
+import { diemApi } from './api';
+import { FIXTURE_GRADING_STUDENTS } from './fixtures';
+import {
+  COMMENT_GRADE_COLORS,
+  COMMENT_GRADE_LABELS,
+  PROMOTION_STATUS_COLORS,
+  SIGNOFF_STATUS_COLORS,
+  STUDENT_TITLE_COLORS,
+  TT22_LEVEL_COLORS,
+  formatCommentGrade,
+  formatPromotionStatus,
+  formatScoreNumber,
+  formatSignoffStatus,
+  formatStudentTitle,
+  formatTt22Level,
+  getScoreColor,
+} from './tt22Utils';
+import type { CommentGrade, TranscriptSubjectRow, TranscriptYear } from './types';
+
+function renderScoreOrComment(
+  val: number | CommentGrade | null | undefined,
+  isComment: boolean
+): React.ReactNode {
+  if (val == null) return '—';
+  if (isComment || val === 'DAT' || val === 'CHUA_DAT') {
+    return (
+      <Tag color={COMMENT_GRADE_COLORS[val as CommentGrade]} style={{ margin: 0 }}>
+        {formatCommentGrade(val as CommentGrade)}
+      </Tag>
+    );
+  }
+  return formatScoreNumber(val as number);
+}
+
+const TranscriptYearSection: React.FC<{
+  yearItem: TranscriptYear;
+  componentTerm: 1 | 2;
+  onSign: (yearItem: TranscriptYear) => void;
+  signing: boolean;
+  onExportYear: (academicYearId: number) => void;
+}> = ({ yearItem, componentTerm, onSign, signing, onExportYear }) => {
+  const hk1Summary = yearItem.terms.find((t) => t.termNumber === 1);
+  const hk2Summary = yearItem.terms.find((t) => t.termNumber === 2);
+
+  const columns: ColumnsType<TranscriptSubjectRow> = [
+    {
+      title: 'STT',
+      key: 'stt',
+      width: 52,
+      align: 'center',
+      render: (_, __, idx) => idx + 1,
+    },
+    {
+      title: 'Môn học / Hoạt động giáo dục',
+      dataIndex: 'subjectName',
+      key: 'subjectName',
+      width: 200,
+      render: (name: string, r) => (
+        <Space size={6}>
+          <strong>{name}</strong>
+          {r.evaluationMode === 'COMMENT' && <Tag style={{ fontSize: 11 }}>Nhận xét</Tag>}
+        </Space>
+      ),
+    },
+    ...[0, 1, 2, 3].map((idx) => ({
+      title: `TX${idx + 1}`,
+      key: `tx-${idx}`,
+      width: 64,
+      align: 'center' as const,
+      render: (_: unknown, r: TranscriptSubjectRow) => {
+        const term = r.terms.find((t) => t.termNumber === componentTerm);
+        return renderScoreOrComment(term?.txScores?.[idx], r.evaluationMode === 'COMMENT');
+      },
+    })),
+    {
+      title: `GK (HK${componentTerm})`,
+      key: 'gk',
+      width: 82,
+      align: 'center',
+      render: (_, r) => {
+        const term = r.terms.find((t) => t.termNumber === componentTerm);
+        return renderScoreOrComment(term?.gkScore, r.evaluationMode === 'COMMENT');
+      },
+    },
+    {
+      title: `CK (HK${componentTerm})`,
+      key: 'ck',
+      width: 82,
+      align: 'center',
+      render: (_, r) => {
+        const term = r.terms.find((t) => t.termNumber === componentTerm);
+        return renderScoreOrComment(term?.ckScore, r.evaluationMode === 'COMMENT');
+      },
+    },
+    {
+      title: 'ĐTBm HK I',
+      key: 'avgHk1',
+      width: 96,
+      align: 'center',
+      render: (_, r) => {
+        const t1 = r.terms.find((t) => t.termNumber === 1);
+        if (!t1 || (!t1.complete && t1.average == null && !t1.commentValue)) return '—';
+        if (r.evaluationMode === 'COMMENT') {
+          return t1.commentValue ? (
+            <Tag color={COMMENT_GRADE_COLORS[t1.commentValue]} style={{ margin: 0 }}>
+              {COMMENT_GRADE_LABELS[t1.commentValue]}
+            </Tag>
+          ) : (
+            '—'
+          );
+        }
+        return typeof t1.average === 'number' ? (
+          <strong>{formatScoreNumber(t1.average)}</strong>
+        ) : (
+          '—'
+        );
+      },
+    },
+    {
+      title: 'ĐTBm HK II',
+      key: 'avgHk2',
+      width: 96,
+      align: 'center',
+      render: (_, r) => {
+        const t2 = r.terms.find((t) => t.termNumber === 2);
+        if (!t2 || (!t2.complete && t2.average == null && !t2.commentValue)) return '—';
+        if (r.evaluationMode === 'COMMENT') {
+          return t2.commentValue ? (
+            <Tag color={COMMENT_GRADE_COLORS[t2.commentValue]} style={{ margin: 0 }}>
+              {COMMENT_GRADE_LABELS[t2.commentValue]}
+            </Tag>
+          ) : (
+            '—'
+          );
+        }
+        return typeof t2.average === 'number' ? (
+          <strong>{formatScoreNumber(t2.average)}</strong>
+        ) : (
+          '—'
+        );
+      },
+    },
+    {
+      title: 'ĐTBm Cả năm',
+      key: 'avgYear',
+      width: 110,
+      align: 'center',
+      render: (_, r) => {
+        if (!r.year.complete && r.year.average == null && !r.year.commentValue) return '—';
+        if (r.evaluationMode === 'COMMENT') {
+          return r.year.commentValue ? (
+            <Tag color={COMMENT_GRADE_COLORS[r.year.commentValue]} style={{ margin: 0, fontWeight: 700 }}>
+              {COMMENT_GRADE_LABELS[r.year.commentValue]}
+            </Tag>
+          ) : (
+            '—'
+          );
+        }
+        return typeof r.year.average === 'number' ? (
+          <Tag color={getScoreColor(r.year.average)} style={{ margin: 0, fontWeight: 700 }}>
+            {formatScoreNumber(r.year.average)}
+          </Tag>
+        ) : (
+          '—'
+        );
+      },
+    },
+  ];
+
+  const summaryRows = [
+    {
+      key: 'hk1',
+      period: 'Học kỳ I',
+      learning: hk1Summary?.learningResult ?? null,
+      conduct: hk1Summary?.conductResult ?? null,
+      absences: `${hk1Summary?.excusedAbsences ?? 0} CP / ${hk1Summary?.unexcusedAbsences ?? 0} KP`,
+      title: hk1Summary?.title ?? null,
+      promotion: null,
+      comment: hk1Summary?.homeroomComment ?? '—',
+    },
+    {
+      key: 'hk2',
+      period: 'Học kỳ II',
+      learning: hk2Summary?.learningResult ?? null,
+      conduct: hk2Summary?.conductResult ?? null,
+      absences: `${hk2Summary?.excusedAbsences ?? 0} CP / ${hk2Summary?.unexcusedAbsences ?? 0} KP`,
+      title: hk2Summary?.title ?? null,
+      promotion: null,
+      comment: hk2Summary?.homeroomComment ?? '—',
+    },
+    {
+      key: 'annual',
+      period: 'Cả năm học',
+      learning: yearItem.annual.learningResult,
+      conduct: yearItem.annual.conductResult,
+      absences: `${yearItem.annual.excusedAbsences ?? 0} CP / ${yearItem.annual.unexcusedAbsences ?? 0} KP`,
+      title: yearItem.annual.title,
+      promotion: yearItem.annual.promotionStatus,
+      comment: yearItem.annual.homeroomComment ?? hk2Summary?.homeroomComment ?? '—',
+    },
+  ];
+
+  return (
+    <Card
+      style={{ borderRadius: 8, border: '1px solid #CBD5E1', marginBottom: 16 }}
+      title={
+        <Space wrap>
+          <span style={{ fontWeight: 700, color: '#173B5B' }}>
+            Năm học {yearItem.academicYearName} — Lớp {yearItem.className} (Khối {yearItem.grade})
+          </span>
+          <Tag color={SIGNOFF_STATUS_COLORS[yearItem.signoff.status]}>
+            {formatSignoffStatus(yearItem.signoff.status)} · Rev {yearItem.signoff.revision}
+          </Tag>
+          {yearItem.signoff.signedByName && (
+            <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+              Người ký: {yearItem.signoff.signedByName}
+            </Typography.Text>
+          )}
+        </Space>
+      }
+      extra={
+        <Space wrap>
+          {yearItem.permissions.canSign && yearItem.signoff.status !== 'SIGNED' && (
+            <Popconfirm
+              title={`Xác nhận ký duyệt Học bạ năm học ${yearItem.academicYearName} (Revision ${yearItem.signoff.revision})?`}
+              onConfirm={() => onSign(yearItem)}
+            >
+              <Button
+                type="primary"
+                size="small"
+                icon={<FileCheck2 size={14} />}
+                loading={signing}
+              >
+                {yearItem.signoff.status === 'NEEDS_RESIGN'
+                  ? 'Hiệu trưởng ký lại Học bạ'
+                  : 'Hiệu trưởng ký duyệt Học bạ'}
+              </Button>
+            </Popconfirm>
+          )}
+          {yearItem.permissions.canExport && (
+            <Button
+              size="small"
+              icon={<Printer size={14} />}
+              onClick={() => onExportYear(yearItem.academicYearId)}
+            >
+              In A4 năm này
+            </Button>
+          )}
+        </Space>
+      }
+    >
+      <Table<TranscriptSubjectRow>
+        rowKey="subjectId"
+        size="small"
+        bordered
+        pagination={false}
+        scroll={{ x: 980 }}
+        columns={columns}
+        dataSource={yearItem.subjects}
+        style={{ marginBottom: 16 }}
+      />
+
+      <Typography.Title level={5} style={{ marginTop: 8, marginBottom: 8, color: '#173B5B' }}>
+        Tổng hợp kết quả rèn luyện, học tập và danh hiệu thi đua (Thông tư 22/2021/TT-BGDĐT)
+      </Typography.Title>
+
+      <Table
+        rowKey="key"
+        size="small"
+        bordered
+        pagination={false}
+        scroll={{ x: 820 }}
+        dataSource={summaryRows}
+        columns={[
+          {
+            title: 'Giai đoạn',
+            dataIndex: 'period',
+            width: 120,
+            render: (t: string) => <strong>{t}</strong>,
+          },
+          {
+            title: 'Kết quả học tập',
+            dataIndex: 'learning',
+            width: 130,
+            render: (lvl: TranscriptYear['annual']['learningResult']) =>
+              lvl ? <Tag color={TT22_LEVEL_COLORS[lvl]}>{formatTt22Level(lvl)}</Tag> : '—',
+          },
+          {
+            title: 'Kết quả rèn luyện',
+            dataIndex: 'conduct',
+            width: 130,
+            render: (lvl: TranscriptYear['annual']['conductResult']) =>
+              lvl ? <Tag color={TT22_LEVEL_COLORS[lvl]}>{formatTt22Level(lvl)}</Tag> : '—',
+          },
+          {
+            title: 'Nghỉ học (CP / KP)',
+            dataIndex: 'absences',
+            width: 135,
+            align: 'center',
+          },
+          {
+            title: 'Danh hiệu khen thưởng',
+            dataIndex: 'title',
+            width: 165,
+            render: (title: TranscriptYear['annual']['title']) =>
+              title ? (
+                <Tag color={STUDENT_TITLE_COLORS[title]} icon={<Award size={12} />}>
+                  {' '}
+                  {formatStudentTitle(title)}
+                </Tag>
+              ) : (
+                '—'
+              ),
+          },
+          {
+            title: 'Quyết định cuối năm',
+            dataIndex: 'promotion',
+            width: 155,
+            render: (p: TranscriptYear['annual']['promotionStatus']) =>
+              p ? <Tag color={PROMOTION_STATUS_COLORS[p]}>{formatPromotionStatus(p)}</Tag> : '—',
+          },
+          {
+            title: 'Nhận xét của Giáo viên chủ nhiệm',
+            dataIndex: 'comment',
+          },
+        ]}
+      />
+    </Card>
+  );
+};
+
+export const StudentTranscriptPage: React.FC = () => {
+  const { studentId: routeStudentId } = useParams<{ studentId?: string }>();
+  const navigate = useNavigate();
+  const { user, hasRole, hasAnyRole } = useAuth();
+  const queryClient = useQueryClient();
+
+  const isStudent =
+    hasRole('student') &&
+    !hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu', 'gv_chunhiem']);
+
+  const studentsQuery = useQuery({
+    queryKey: ['academic', 'transcript-student-options', user?.id],
+    queryFn: () => academicApi.students({ size: 100 }),
+    enabled: !isStudent,
+    retry: false,
+  });
+
+  const studentOptions =
+    studentsQuery.data?.items && studentsQuery.data.items.length > 0
+      ? studentsQuery.data.items.map((s) => ({
+          value: s.id,
+          label: `${s.studentCode} — ${s.fullName} (${s.className ?? 'THPT'})`,
+        }))
+      : FIXTURE_GRADING_STUDENTS.map((s) => ({
+          value: s.id,
+          label: `${s.studentCode} — ${s.fullName} (${s.className})`,
+        }));
+
+  const parsedRouteId = routeStudentId ? Number(routeStudentId) : undefined;
+  const effectiveStudentId =
+    parsedRouteId && Number.isFinite(parsedRouteId)
+      ? parsedRouteId
+      : isStudent
+        ? (user?.id ?? 14)
+        : (studentOptions[0]?.value ?? 1);
+
+  const [componentTerm, setComponentTerm] = useState<1 | 2>(1);
+  const [activeYearTab, setActiveYearTab] = useState<string>('ALL_3_YEARS');
+  const [exportPreviewHtml, setExportPreviewHtml] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const transcriptQuery = useQuery({
+    queryKey: ['diem', 'transcript', effectiveStudentId, user?.id],
+    queryFn: () => diemApi.getStudentTranscript(effectiveStudentId, user),
+    enabled: !!effectiveStudentId,
+  });
+
+  const signMutation = useMutation({
+    mutationFn: (yearItem: TranscriptYear) =>
+      diemApi.signTranscript(
+        effectiveStudentId,
+        yearItem.academicYearId,
+        { revision: yearItem.signoff.revision },
+        user
+      ),
+    onSuccess: (res) => {
+      setActionError(null);
+      void queryClient.invalidateQueries({ queryKey: ['diem', 'transcript', effectiveStudentId] });
+      void message.success(
+        `Đã ký duyệt Học bạ năm học ${res.data.academicYearName} (Revision ${res.data.signoff.revision})`
+      );
+    },
+    onError: (err) => {
+      setActionError(err instanceof Error ? err.message : 'Không thể ký duyệt Học bạ.');
+    },
+  });
+
+  const exportMutation = useMutation({
+    mutationFn: (academicYearId?: number) =>
+      diemApi.exportTranscriptHtml(effectiveStudentId, academicYearId, user),
+    onSuccess: (res) => {
+      setActionError(null);
+      setExportPreviewHtml(res.data);
+    },
+    onError: (err) => {
+      setActionError(err instanceof Error ? err.message : 'Không thể xuất bản in Học bạ.');
+    },
+  });
+
+  const transcript = transcriptQuery.data?.data;
+  const years = transcript?.years ?? [];
+
+  const handlePrintFromModal = () => {
+    if (!exportPreviewHtml) return;
+    const printWin = window.open('', '_blank', 'width=960,height=800');
+    if (printWin) {
+      printWin.document.open();
+      printWin.document.write(exportPreviewHtml);
+      printWin.document.close();
+      printWin.focus();
+      printWin.print();
+    } else {
+      void message.info('Trình duyệt chặn cửa sổ bật lên — bạn có thể dùng Ctrl+P ngay trên bản xem trước A4.');
+    }
+  };
+
+  return (
+    <Space direction="vertical" size="large" style={{ width: '100%', minWidth: 0 }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          flexWrap: 'wrap',
+          gap: 12,
+        }}
+      >
+        <div>
+          <Typography.Title
+            level={2}
+            style={{ margin: 0, color: '#173B5B', display: 'flex', alignItems: 'center', gap: 10 }}
+          >
+            <FileSpreadsheet size={24} />
+            Học bạ Trung học phổ thông (Thông tư 22)
+          </Typography.Title>
+          <Typography.Text type="secondary">
+            Theo dõi kết quả học tập, rèn luyện xuyên suốt 3 năm THPT (Lớp 10, 11, 12), phê duyệt của Hiệu trưởng và xuất bản in A4 / PDF.
+          </Typography.Text>
+        </div>
+
+        <Space wrap>
+          {!isStudent && (
+            <Select
+              aria-label="Chọn học sinh xem học bạ"
+              showSearch
+              optionFilterProp="label"
+              style={{ width: 290, maxWidth: '100%' }}
+              value={effectiveStudentId}
+              onChange={(nextId) => navigate(`/portal/hoc-ba/${nextId}`)}
+              options={studentOptions}
+            />
+          )}
+          <Segmented
+            aria-label="Chọn kỳ hiển thị điểm thành phần"
+            value={componentTerm}
+            onChange={(val) => setComponentTerm(val as 1 | 2)}
+            options={[
+              { value: 1, label: 'TX/GK/CK Học kỳ I' },
+              { value: 2, label: 'TX/GK/CK Học kỳ II' },
+            ]}
+          />
+          <Button
+            type="primary"
+            icon={<Printer size={16} />}
+            loading={exportMutation.isPending}
+            onClick={() => exportMutation.mutate(undefined)}
+          >
+            In A4 / Lưu PDF (3 năm)
+          </Button>
+          {transcriptQuery.data?.fromFixture && (
+            <Tag color="gold">Dữ liệu mẫu 3 năm · Tự chuyển API thật khi gộp</Tag>
+          )}
+        </Space>
+      </div>
+
+      {actionError && (
+        <Alert
+          type="error"
+          showIcon
+          closable
+          onClose={() => setActionError(null)}
+          message={actionError}
+        />
+      )}
+
+      {transcriptQuery.error && (
+        <Alert
+          type="error"
+          showIcon
+          message="Không thể tải Học bạ học sinh"
+          description={
+            transcriptQuery.error instanceof Error
+              ? transcriptQuery.error.message
+              : 'Lỗi truy cập Học bạ'
+          }
+        />
+      )}
+
+      {transcript && (
+        <Card
+          style={{
+            borderRadius: 8,
+            border: '1px solid #BFDBFE',
+            background: 'linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%)',
+          }}
+        >
+          <div style={{ textAlign: 'center', marginBottom: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: '#475569', textTransform: 'uppercase' }}>
+              Sở Giáo dục và Đào tạo TP. Hồ Chí Minh · Trường THPT Phan Văn Hớn
+            </div>
+            <div style={{ fontSize: 20, fontWeight: 800, color: '#173B5B', letterSpacing: 0.4 }}>
+              HỌC BẠ TRUNG HỌC PHỔ THÔNG
+            </div>
+          </div>
+
+          <Descriptions
+            bordered
+            size="small"
+            column={{ xs: 1, sm: 2, md: 4 }}
+            items={[
+              {
+                key: 'fullName',
+                label: 'Họ và tên học sinh',
+                children: <strong>{transcript.student.fullName}</strong>,
+              },
+              {
+                key: 'studentCode',
+                label: 'Mã số học sinh',
+                children: <code>{transcript.student.studentCode}</code>,
+              },
+              {
+                key: 'moetId',
+                label: 'Mã định danh Bộ GD&ĐT',
+                children: transcript.student.moetStudentId || '—',
+              },
+              {
+                key: 'dob',
+                label: 'Ngày sinh',
+                children: transcript.student.dateOfBirth || '—',
+              },
+            ]}
+          />
+
+          <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {years.map((y) => (
+              <Tag
+                key={y.academicYearId}
+                color={SIGNOFF_STATUS_COLORS[y.signoff.status]}
+                icon={y.signoff.status === 'SIGNED' ? <CheckCircle2 size={12} /> : undefined}
+              >
+                {' '}
+                Lớp {y.className} ({y.academicYearName}): {formatSignoffStatus(y.signoff.status)} (Rev{' '}
+                {y.signoff.revision})
+              </Tag>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {years.length > 0 && (
+        <Tabs
+          activeKey={activeYearTab}
+          onChange={setActiveYearTab}
+          items={[
+            {
+              key: 'ALL_3_YEARS',
+              label: `Trọn bộ ${years.length} năm học`,
+              children: (
+                <div>
+                  {years.map((y) => (
+                    <TranscriptYearSection
+                      key={y.academicYearId}
+                      yearItem={y}
+                      componentTerm={componentTerm}
+                      onSign={(item) => signMutation.mutate(item)}
+                      signing={signMutation.isPending}
+                      onExportYear={(yearId) => exportMutation.mutate(yearId)}
+                    />
+                  ))}
+                </div>
+              ),
+            },
+            ...years.map((y) => ({
+              key: String(y.academicYearId),
+              label: `Lớp ${y.className} (${y.academicYearName})`,
+              children: (
+                <TranscriptYearSection
+                  yearItem={y}
+                  componentTerm={componentTerm}
+                  onSign={(item) => signMutation.mutate(item)}
+                  signing={signMutation.isPending}
+                  onExportYear={(yearId) => exportMutation.mutate(yearId)}
+                />
+              ),
+            })),
+          ]}
+        />
+      )}
+
+      {/* Hộp thoại xem trước bản in chuẩn khổ A4 UTF-8 */}
+      <Modal
+        open={!!exportPreviewHtml}
+        title="Bản in Học bạ chuẩn khổ A4 (UTF-8) — Sẵn sàng In / Lưu PDF"
+        width={920}
+        onCancel={() => setExportPreviewHtml(null)}
+        footer={[
+          <Button key="close" onClick={() => setExportPreviewHtml(null)}>
+            Đóng xem trước
+          </Button>,
+          <Button key="print" type="primary" icon={<Printer size={15} />} onClick={handlePrintFromModal}>
+            Mở hộp thoại In / Lưu PDF của trình duyệt
+          </Button>,
+        ]}
+        destroyOnHidden
+      >
+        {exportPreviewHtml && (
+          <iframe
+            title="Xem trước bản in Học bạ A4"
+            srcDoc={exportPreviewHtml}
+            style={{
+              width: '100%',
+              height: 560,
+              border: '1px solid #CBD5E1',
+              borderRadius: 6,
+              background: '#FFFFFF',
+            }}
+          />
+        )}
+      </Modal>
+    </Space>
+  );
+};
