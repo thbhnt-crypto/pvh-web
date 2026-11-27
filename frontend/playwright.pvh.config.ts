@@ -4,8 +4,8 @@ const baseURL = process.env.PVH_BASE_URL || 'http://127.0.0.1:5373';
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: ['pvh-journey.spec.ts'],
-  timeout: 60000,
+  testMatch: ['pvh-journey.spec.ts', 'pvh-m3.spec.ts'],
+  timeout: 90000,
   expect: {
     timeout: 15000,
   },
@@ -18,6 +18,7 @@ export default defineConfig({
     baseURL,
     channel: 'msedge',
     trace: 'retain-on-failure',
+    video: process.env.PVH_RECORD_VIDEO === '1' ? 'on' : 'off',
     headless: true,
     launchOptions: { args: ['--disable-gpu'] },
   },
