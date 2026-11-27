@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchTextbookDetail } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 import '../styles/textbooks.css';
 
@@ -28,7 +29,7 @@ export const LibraryTextbookDetailPage: React.FC = () => {
     <div className="tv-opac-page">
       <div className="tv-container">
         <nav className="school-breadcrumb" aria-label="Đường dẫn sách giáo khoa">
-          <Link to="/thu-vien-moi/sach-giao-khoa">Sách giáo khoa THPT</Link>
+          <Link to={libraryPath('sach-giao-khoa')}>Sách giáo khoa THPT</Link>
           <span>›</span>
           <span>{book ? book.title : 'Thông tin sách'}</span>
         </nav>
@@ -36,7 +37,7 @@ export const LibraryTextbookDetailPage: React.FC = () => {
         {!isValidId && (
           <p className="tv-alert">
             Mã sách giáo khoa chưa hợp lệ.{' '}
-            <Link to="/thu-vien-moi/sach-giao-khoa">Quay lại danh mục SGK</Link>
+            <Link to={libraryPath('sach-giao-khoa')}>Quay lại danh mục SGK</Link>
           </p>
         )}
 
@@ -87,7 +88,7 @@ export const LibraryTextbookDetailPage: React.FC = () => {
 
               <div className="textbook-detail-actions">
                 <Link
-                  to={`/thu-vien-moi/sach-giao-khoa/${book.id}/doc`}
+                  to={libraryPath(`sach-giao-khoa/${book.id}/doc`)}
                   className="tv-btn-primary"
                 >
                   Đọc sách

@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { libraryPath } from '../constants';
 import { getPrimaryRoleLabel } from '../utils/roles';
 import '../styles/school-theme.css';
 import '../styles/open-library.css';
@@ -20,12 +21,12 @@ const SCHOOL_NAME = 'Trường THPT Phan Văn Hớn';
 const SCHOOL_ADDRESS = 'Khu tái định cư 38ha, phường Đông Hưng Thuận, Thành phố Hồ Chí Minh';
 
 const NAV_ITEMS = [
-  { label: 'Trang chủ', to: '/thu-vien-moi/', end: true },
-  { label: 'Tin tức', to: '/thu-vien-moi/danh-muc/tin-tuc-su-kien', end: false },
-  { label: 'Hoạt động thư viện', to: '/thu-vien-moi/hoat-dong-thu-vien', end: false },
-  { label: 'Hướng dẫn', to: '/thu-vien-moi/huong-dan', end: false },
-  { label: 'Giới thiệu', to: '/thu-vien-moi/gioi-thieu', end: false },
-  { label: 'Tra cứu trực tuyến', to: '/thu-vien-moi/tra-cuu-truc-tuyen', end: false },
+  { label: 'Trang chủ', to: libraryPath('/'), end: true },
+  { label: 'Tin tức', to: libraryPath('danh-muc/tin-tuc-su-kien'), end: false },
+  { label: 'Hoạt động thư viện', to: libraryPath('hoat-dong-thu-vien'), end: false },
+  { label: 'Hướng dẫn', to: libraryPath('huong-dan'), end: false },
+  { label: 'Giới thiệu', to: libraryPath('gioi-thieu'), end: false },
+  { label: 'Tra cứu trực tuyến', to: libraryPath('tra-cuu-truc-tuyen'), end: false },
 ] as const;
 
 export const LibraryLayout: React.FC = () => {
@@ -57,7 +58,7 @@ export const LibraryLayout: React.FC = () => {
         <div className="header-top">
           <div className="tv-container">
             <div className="tv-header-top-inner">
-              <Link to="/thu-vien-moi/" className="tv-brand-link">
+              <Link to={libraryPath('/')} className="tv-brand-link">
                 <img
                   src="/thu-vien/logo.jpg"
                   alt={`Logo ${SCHOOL_NAME}`}
@@ -71,14 +72,14 @@ export const LibraryLayout: React.FC = () => {
 
               <div className="tv-header-actions">
                 <Link
-                  to="/thu-vien-moi/danh-muc/tin-tuc-su-kien"
+                  to={libraryPath('danh-muc/tin-tuc-su-kien')}
                   className="socials__item-link"
                 >
                   <Newspaper size={22} aria-hidden="true" />
                   <span>Tin giáo dục</span>
                 </Link>
 
-                <Link to="/thu-vien-moi/app" className="socials__item-link">
+                <Link to={libraryPath('app')} className="socials__item-link">
                   <User size={22} aria-hidden="true" />
                   <span>{isAuthenticated && displayName ? displayName : 'Sách của tôi'}</span>
                 </Link>
@@ -113,7 +114,7 @@ export const LibraryLayout: React.FC = () => {
 
               {isAuthenticated && displayName ? (
                 <Link
-                  to="/thu-vien-moi/app"
+                  to={libraryPath('app')}
                   className="tv-nav-cta"
                   title={`Đang đăng nhập: ${displayName}${roleLabel ? ` · ${roleLabel}` : ''}`}
                 >
@@ -131,7 +132,7 @@ export const LibraryLayout: React.FC = () => {
             {/* Mobile header bar */}
             <div className="tv-mobile-bar">
               <Link
-                to="/thu-vien-moi/"
+                to={libraryPath('/')}
                 className="tv-mobile-brand"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -174,13 +175,13 @@ export const LibraryLayout: React.FC = () => {
                   </NavLink>
                 ))}
                 <NavLink
-                  to="/thu-vien-moi/sach-giao-khoa"
+                  to={libraryPath('sach-giao-khoa')}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Sách giáo khoa 10–12
                 </NavLink>
                 <NavLink
-                  to="/thu-vien-moi/tai-lieu-thpt"
+                  to={libraryPath('tai-lieu-thpt')}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Học liệu THPT
@@ -190,7 +191,7 @@ export const LibraryLayout: React.FC = () => {
               <div className="tv-mobile-drawer-actions">
                 {isAuthenticated && displayName ? (
                   <Link
-                    to="/thu-vien-moi/app"
+                    to={libraryPath('app')}
                     className="tv-mobile-btn-primary"
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -248,7 +249,7 @@ export const LibraryLayout: React.FC = () => {
             </div>
             <div className="tv-footer-right">
               <span>Thư viện số · </span>
-              <Link to="/thu-vien-moi/gioi-thieu">{SCHOOL_NAME}</Link>
+              <Link to={libraryPath('gioi-thieu')}>{SCHOOL_NAME}</Link>
             </div>
           </div>
         </div>
@@ -258,14 +259,14 @@ export const LibraryLayout: React.FC = () => {
         {helpOpen && (
           <div id="school-help-panel" className="school-help-panel">
             <h2>Hỗ trợ thư viện</h2>
-            <Link to="/thu-vien-moi/huong-dan/tra-cuu" onClick={() => setHelpOpen(false)}>
+            <Link to={libraryPath('huong-dan/tra-cuu')} onClick={() => setHelpOpen(false)}>
               Tìm sách
             </Link>
-            <Link to="/thu-vien-moi/huong-dan/muon-doc" onClick={() => setHelpOpen(false)}>
+            <Link to={libraryPath('huong-dan/muon-doc')} onClick={() => setHelpOpen(false)}>
               Mượn và đọc
             </Link>
             <Link
-              to="/thu-vien-moi/huong-dan/cau-hoi-thuong-gap"
+              to={libraryPath('huong-dan/cau-hoi-thuong-gap')}
               onClick={() => setHelpOpen(false)}
             >
               Câu hỏi thường gặp

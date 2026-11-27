@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchLibraryNews, getNewsImageUrl } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 
 export const LibraryNewsDetailPage: React.FC = () => {
@@ -26,9 +27,9 @@ export const LibraryNewsDetailPage: React.FC = () => {
     <div className="tv-opac-page">
       <div className="tv-container">
         <nav className="school-breadcrumb" aria-label="Đường dẫn bản tin">
-          <Link to="/thu-vien-moi/">Trang chủ</Link>
+          <Link to={libraryPath('/')}>Trang chủ</Link>
           <span>›</span>
-          <Link to="/thu-vien-moi/danh-muc/tin-tuc-su-kien">Tin tức THPT</Link>
+          <Link to={libraryPath('danh-muc/tin-tuc-su-kien')}>Tin tức THPT</Link>
         </nav>
 
         {newsQuery.isLoading && <div className="tv-skeleton" style={{ minHeight: 320 }} />}
@@ -36,7 +37,7 @@ export const LibraryNewsDetailPage: React.FC = () => {
         {!newsQuery.isLoading && !item && (
           <div className="tv-alert">
             Bản tin đã được làm mới hoặc không còn trong danh mục gần đây.{' '}
-            <Link to="/thu-vien-moi/danh-muc/tin-tuc-su-kien">Xem danh sách tin</Link>
+            <Link to={libraryPath('danh-muc/tin-tuc-su-kien')}>Xem danh sách tin</Link>
           </div>
         )}
 

@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Search } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { libraryPath } from '../constants';
 import {
   fetchLibraryCatalog,
   foldVietnamese,
@@ -230,11 +231,11 @@ export const LibraryCatalogPage: React.FC = () => {
         <h1 className="tv-page-heading">Tra cứu sách trực tuyến</h1>
 
         <nav className="school-resource-tabs" aria-label="Kho tài nguyên">
-          <Link to="/thu-vien-moi/sach-giao-khoa">Sách giáo khoa 10–12</Link>
-          <Link to="/thu-vien-moi/tra-cuu-truc-tuyen" aria-current="page">
+          <Link to={libraryPath('sach-giao-khoa')}>Sách giáo khoa 10–12</Link>
+          <Link to={libraryPath('tra-cuu-truc-tuyen')} aria-current="page">
             Sách tiếng Việt
           </Link>
-          <Link to="/thu-vien-moi/tai-lieu-thpt">Học liệu THPT</Link>
+          <Link to={libraryPath('tai-lieu-thpt')}>Học liệu THPT</Link>
         </nav>
 
         <div className="tv-search-panel">
@@ -360,7 +361,7 @@ export const LibraryCatalogPage: React.FC = () => {
                     {pageItems.map(book => (
                       <article key={book.postId} className="tv-book-card book-item">
                         <Link
-                          to={`/thu-vien-moi/sach/${book.postId}`}
+                          to={libraryPath(`sach/${book.postId}`)}
                           className="tv-book-cover-link"
                           tabIndex={-1}
                           aria-hidden="true"
@@ -376,7 +377,7 @@ export const LibraryCatalogPage: React.FC = () => {
 
                         <div>
                           <h3 className="tv-book-title">
-                            <Link to={`/thu-vien-moi/sach/${book.postId}`}>{book.title}</Link>
+                            <Link to={libraryPath(`sach/${book.postId}`)}>{book.title}</Link>
                           </h3>
                           <div className="tv-book-meta">
                             <div>
@@ -497,7 +498,7 @@ export const LibraryCatalogPage: React.FC = () => {
                   <h2 style={{ fontSize: 19, fontWeight: 700, color: '#163d61', margin: 0 }}>
                     Sách giấy tại Thư viện trường (Mượn trực tiếp bằng thẻ)
                   </h2>
-                  <Link to="/thu-vien-moi/app" className="tv-link-primary">
+                  <Link to={libraryPath('app')} className="tv-link-primary">
                     Thẻ &amp; sách của tôi →
                   </Link>
                 </div>

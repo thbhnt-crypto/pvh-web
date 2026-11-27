@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Button, Space, Tabs, Typography } from 'antd';
 import { BookOpen } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import { libraryPath } from '../features/thu-vien/constants';
 import { LibrarianBooksPanel } from '../features/thu-vien/portal/LibrarianBooksPanel';
 import { LibrarianCardsPanel } from '../features/thu-vien/portal/LibrarianCardsPanel';
 import { LibrarianCirculationPanel } from '../features/thu-vien/portal/LibrarianCirculationPanel';
@@ -53,7 +54,7 @@ export function LibraryPage() {
           </Typography.Text>
         </div>
 
-        <Link to="/thu-vien-moi/">
+        <Link to={libraryPath('/')}>
           <Button type="primary" ghost icon={<BookOpen size={16} />}>
             Cổng Thư viện số &amp; SGK 10–12
           </Button>

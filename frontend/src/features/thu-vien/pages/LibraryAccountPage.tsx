@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/useAuth';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 import {
   CARD_STATUS_LABELS,
@@ -101,8 +102,8 @@ export const LibraryAccountPage: React.FC = () => {
               ký riêng.
             </p>
             <Link
-              to={`/login?redirect=${encodeURIComponent('/thu-vien-moi/app')}`}
-              state={{ from: { pathname: '/thu-vien-moi/app' } }}
+              to={`/login?redirect=${encodeURIComponent(libraryPath('app'))}`}
+              state={{ from: { pathname: libraryPath('app') } }}
               className="tv-btn-primary"
             >
               Đăng nhập bằng tài khoản trường
@@ -125,7 +126,7 @@ export const LibraryAccountPage: React.FC = () => {
               </div>
 
               <div className="tv-detail-actions" style={{ marginTop: 0 }}>
-                <Link to="/thu-vien-moi/tra-cuu-truc-tuyen" className="tv-btn-outline">
+                <Link to={libraryPath('tra-cuu-truc-tuyen')} className="tv-btn-outline">
                   Tra cứu &amp; mượn thêm sách
                 </Link>
                 <Link to="/ho-so" className="tv-btn-outline">
@@ -353,7 +354,7 @@ export const LibraryAccountPage: React.FC = () => {
                           <td>
                             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                               <Link
-                                to={`/thu-vien-moi/doc-sach/${dl.postId}`}
+                                to={libraryPath(`doc-sach/${dl.postId}`)}
                                 className="tv-btn-primary"
                               >
                                 Đọc tiếp

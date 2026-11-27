@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { LIBRARY_BASE, libraryPath, libraryUrlRegex } from '../src/features/thu-vien/constants';
 import { attachEvidenceGuards, evidence } from './support/evidence';
 
 async function loginViaUi(page: Page, username: string, password: string, loginUrl = '/login') {
@@ -30,23 +31,23 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
     await evidence(page, 'CT-02', 2, 'R-KH', 'chuyen-muc-tin-tuc-su-kien');
   });
 
-  test('2. /thu-vien-moi/ → tra cứu → chi tiết sách → đọc sách (trang 2) → SGK đọc trang 2', async ({ page }) => {
+  test(`2. ${LIBRARY_BASE}/ → tra cứu → chi tiết sách → đọc sách (trang 2) → SGK đọc trang 2`, async ({ page }) => {
     attachEvidenceGuards(page);
-    await page.goto('/thu-vien-moi/');
+    await page.goto(libraryPath('/'));
     await expect(page.locator('.tv-library')).toBeVisible();
 
     await page.getByRole('link', { name: 'Tra cứu trực tuyến' }).first().click();
-    await expect(page).toHaveURL(/\/thu-vien-moi\/tra-cuu-truc-tuyen/);
+    await expect(page).toHaveURL(libraryUrlRegex('tra-cuu-truc-tuyen'));
 
     const firstBookLink = page.locator('.tv-book-title a').first();
     await expect(firstBookLink).toBeVisible({ timeout: 25000 });
     await firstBookLink.click();
 
-    await expect(page).toHaveURL(/\/thu-vien-moi\/sach\/\d+/);
+    await expect(page).toHaveURL(libraryUrlRegex('sach\\/\\d+'));
     await expect(page.locator('.tv-detail-title')).toBeVisible();
 
     await page.getByRole('link', { name: /Đọc trực tuyến/i }).click();
-    await expect(page).toHaveURL(/\/thu-vien-moi\/doc-sach\/\d+/);
+    await expect(page).toHaveURL(libraryUrlRegex('doc-sach\\/\\d+'));
 
     const readNext = page.locator('#read-next');
     await expect(readNext).toBeEnabled({ timeout: 30000 });
@@ -55,14 +56,14 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
     await expect(page.locator('#read-count')).toContainText(/2\s*\//);
     await evidence(page, 'TV-07', 1, 'R-KH', 'doc-sach-mo-trang-2');
 
-    await page.goto('/thu-vien-moi/sach-giao-khoa');
+    await page.goto(libraryPath('sach-giao-khoa'));
     const firstTextbook = page.locator('.textbook-card').first();
     await expect(firstTextbook).toBeVisible({ timeout: 25000 });
     await firstTextbook.click();
 
-    await expect(page).toHaveURL(/\/thu-vien-moi\/sach-giao-khoa\/\d+/);
+    await expect(page).toHaveURL(libraryUrlRegex('sach-giao-khoa\\/\\d+'));
     await page.getByRole('link', { name: 'Đọc sách', exact: true }).click();
-    await expect(page).toHaveURL(/\/thu-vien-moi\/sach-giao-khoa\/\d+\/doc/);
+    await expect(page).toHaveURL(libraryUrlRegex('sach-giao-khoa\\/\\d+\\/doc'));
 
     const textbookNext = page.locator('#textbook-next');
     await expect(textbookNext).toBeEnabled({ timeout: 30000 });
@@ -75,17 +76,20 @@ test.describe('PVH End-to-End Cross-Stack Journey (với hàm chụp evidence() 
     page,
   }) => {
     attachEvidenceGuards(page);
-    await page.goto('/thu-vien-moi/gioi-thieu');
+    const introPath = libraryPath('gioi-thieu');
+    await page.goto(introPath);
     const libraryLoginLink = page.locator('.tv-nav-cta');
     await expect(libraryLoginLink).toContainText('Đăng nhập');
     await libraryLoginLink.click();
 
-    await expect(page).toHaveURL(/\/login\?redirect=%2Fthu-vien-moi%2Fgioi-thieu/);
+    await expect(page).toHaveURL(
+      new RegExp(`\\/login\\?redirect=${encodeURIComponent(introPath).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
+    );
     await page.getByPlaceholder(/gv_toan/i).fill('student');
     await page.locator('input[type="password"]').fill('Student@123');
     await page.locator('button[type="submit"]').click();
 
-    await expect(page).toHaveURL(/\/thu-vien-moi\/gioi-thieu/);
+    await expect(page).toHaveURL(libraryUrlRegex('gioi-thieu'));
     await expect(page.locator('.tv-nav-cta')).toContainText(/student/i);
     await evidence(page, 'TK-06', 1, 'R-HS', 'quay-lai-thu-vien-sau-dang-nhap');
 
