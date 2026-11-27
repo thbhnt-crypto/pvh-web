@@ -508,15 +508,29 @@ public class DigitalLibraryService {
             if (dataDir != null && Files.isRegularFile(dataDir.resolve("thpt-news.json"))) {
                 try {
                     JsonNode fallback = json.readTree(Files.readString(dataDir.resolve("thpt-news.json"), StandardCharsets.UTF_8));
-                    Map<String, Object> map = json.convertValue(fallback, new TypeReference<>() {});
-                    return rewriteNewsImageUrls(map);
+                    Map<String, Object> map = rewriteNewsImageUrls(json.convertValue(fallback, new TypeReference<>() {}));
+                    // Tệp dự phòng (định dạng bản Python) có thể thiếu homeItems: lấy items rồi tính tiếp như dữ liệu DB.
+                    if (map.get("items") instanceof List<?> list) {
+                        for (Object o : list) {
+                            if (o instanceof Map<?, ?> m) {
+                                items.add(json.convertValue(m, new TypeReference<Map<String, Object>>() {}));
+                            }
+                        }
+                    }
+                    if (map.get("checkedAt") instanceof Number n) {
+                        checkedAt = Math.max(checkedAt, n.longValue());
+                    }
+                    if (map.get("failures") instanceof List<?> f) {
+                        for (Object o : f) {
+                            failures.add(String.valueOf(o));
+                        }
+                    }
                 } catch (Exception ignored) {
                 }
             }
         }
 
-        items.sort(Comparator.comparingDouble((Map<String, Object> m) ->
-                m.get("timestamp") instanceof Number n ? n.doubleValue() : 0.0).reversed());
+        items.sort(Comparator.comparingDouble((Map<String, Object> m) -> newsTimestamp(m)).reversed());
         if (items.size() > 80) {
             items = new ArrayList<>(items.subList(0, 80));
         }
@@ -542,8 +556,7 @@ public class DigitalLibraryService {
                 home.add(it);
             }
         }
-        home.sort(Comparator.comparingDouble((Map<String, Object> m) ->
-                m.get("timestamp") instanceof Number n ? n.doubleValue() : 0.0).reversed());
+        home.sort(Comparator.comparingDouble((Map<String, Object> m) -> newsTimestamp(m)).reversed());
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("items", items);
@@ -1010,6 +1023,16 @@ public class DigitalLibraryService {
         m.put("collection", row.get("series"));
         m.put("collectionName", row.get("collection_name"));
         return m;
+    }
+
+    /** timestamp có thể là số (dữ liệu DB) hoặc chuỗi "1794750220.0" (tệp dự phòng bản Python). */
+    private static double newsTimestamp(Map<String, Object> m) {
+        Object t = m.get("timestamp");
+        if (t instanceof Number n) return n.doubleValue();
+        if (t instanceof String str) {
+            try { return Double.parseDouble(str.trim()); } catch (NumberFormatException ignored) { return 0.0; }
+        }
+        return 0.0;
     }
 
     @SuppressWarnings("unchecked")
