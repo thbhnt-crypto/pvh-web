@@ -67,7 +67,8 @@ def main() -> int:
     portal_origin = f"http://127.0.0.1:{args.portal_port}"
     library_origin = f"http://127.0.0.1:{args.library_port}"
     env = dict(os.environ, PYTHONUTF8="1", PYTHONUNBUFFERED="1", LIBRARY_PREVIEW_ORIGIN=library_origin,
-               PORTAL_ORIGIN=portal_origin, PORTAL_DB_PATH=str(PORTAL / ".local/questions.sqlite"),
+               # PUBLIC_ORIGIN: địa chỉ người dùng mở (pvh-web đặt http://127.0.0.1:5173); mặc định là cổng trường.
+               PORTAL_ORIGIN=os.environ.get("PUBLIC_ORIGIN", portal_origin), PORTAL_DB_PATH=str(PORTAL / ".local/questions.sqlite"),
                LIBRARY_DB_PATH=str(LIBRARY / "data/library.sqlite"), LIBRARY_DATA_PATH=str(LIBRARY / "data/open-books.json"))
     children = []
     try:

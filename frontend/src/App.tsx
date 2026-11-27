@@ -9,14 +9,13 @@ import { PrivateRoute } from './components/auth/PrivateRoute';
 // Layouts
 import { AppShell } from './components/layout/AppShell';
 import { DashboardLayout } from './components/layout/DashboardLayout';
+import { SchoolSiteRedirect } from './components/layout/SchoolSiteRedirect';
 
-// Public Pages
-const HomePage = React.lazy(() => import('./pages/HomePage').then(m => ({ default: m.HomePage })));
-const AboutPage = React.lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
-const NewsPage = React.lazy(() => import('./pages/NewsPage').then(m => ({ default: m.NewsPage })));
-const AdmissionsPage = React.lazy(() => import('./pages/AdmissionsPage').then(m => ({ default: m.AdmissionsPage })));
+// Public Pages — trang chủ, giới thiệu, tin tức, tuyển sinh, liên hệ, thư viện công khai do trang chính
+// phan-van-hon-local phục vụ (xem vite.config.ts); React chỉ còn trang nộp hồ sơ một cửa.
 const ProceduresPage = React.lazy(() => import('./pages/ProceduresPage').then(m => ({ default: m.ProceduresPage })));
-const ContactPage = React.lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+// Thư viện số React mới (đang phát triển, thay /thu-vien-so/ khi đạt kiểm tra).
+const LibraryRoutes = React.lazy(() => import('./features/thu-vien/LibraryRoutes').then(m => ({ default: m.LibraryRoutes })));
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 // Auth Pages
@@ -63,15 +62,16 @@ export const App: React.FC = () => {
           <BrowserRouter>
             <React.Suspense fallback={<p role="status" style={{ padding: 24 }}>Đang tải trang…</p>}><Routes>
               {/* Public Portal Website */}
+              <Route index element={<SchoolSiteRedirect to="/" />} />
+              <Route path="/gioi-thieu" element={<SchoolSiteRedirect to="/gioi-thieu/c/99749" />} />
+              <Route path="/tin-tuc" element={<SchoolSiteRedirect to="/tin-tuc-su-kien/c/99750" />} />
+              <Route path="/thu-vien" element={<SchoolSiteRedirect to="/thu-vien-so/" />} />
+              <Route path="/tuyen-sinh" element={<SchoolSiteRedirect to="/tuyen-sinh-lop-10/c/99766" />} />
+              <Route path="/lien-he" element={<SchoolSiteRedirect to="/lienhe" />} />
               <Route path="/" element={<AppShell />}>
-                <Route index element={<HomePage />} />
-                <Route path="gioi-thieu" element={<AboutPage />} />
-                <Route path="tin-tuc" element={<NewsPage />} />
-                <Route path="thu-vien" element={<LibraryPage />} />
-                <Route path="tuyen-sinh" element={<AdmissionsPage />} />
                 <Route path="dich-vu-cong" element={<ProceduresPage />} />
-                <Route path="lien-he" element={<ContactPage />} />
               </Route>
+              <Route path="/thu-vien-moi/*" element={<LibraryRoutes />} />
 
               {/* Public Auth Routes */}
               <Route path="/login" element={<LoginPage />} />
