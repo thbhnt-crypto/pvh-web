@@ -229,7 +229,28 @@ Ví dụ: `evidence/TV/TV-01_03_R-THU_1440_giao-sach-ghi-han-tra.png`, `evidence
 
 ---
 
+## 10.1 Kiểm tra chéo Claude ↔ AGY (bắt buộc)
+
+Hai bên kiểm tra **phần việc của nhau** và góp ý bằng văn bản, để không bên nào tự chấm phần mình làm.
+
+| Giai đoạn | AGY kiểm phần của Claude | Claude kiểm phần của AGY |
+|---|---|---|
+| **Trước khi chạy** | Góp ý Kế hoạch 4: thiếu ca, ca khó tự động hóa, quy ước ảnh có dùng được không | Góp ý bộ test e2e + hàm chụp `evidence()` AGY viết: phủ đủ ca P1 chưa, tên ảnh đúng quy ước chưa |
+| **Trong khi chạy** | Mở ngẫu nhiên ≥ 20% ca Claude đánh ĐẠT (dữ liệu, phân quyền, phi chức năng) → làm lại trên trình duyệt, xác nhận hoặc phản bác | Mở ngẫu nhiên ≥ 20% ca AGY đánh ĐẠT (giao diện, e2e, CRUD thủ công) → xem ảnh + làm lại, xác nhận hoặc phản bác |
+| **Ảnh minh chứng** | Soát ảnh trong ca của Claude: đúng trang, đúng vai trò, có thanh địa chỉ, không lộ mật khẩu | Soát ảnh trong ca của AGY: đủ ảnh trước/sau, đúng tên, ảnh khớp kết quả ghi trong biên bản |
+| **Biên bản + báo cáo** | Đọc `BIEN-BAN.md`, `index.html`/PDF do Claude lập: số liệu khớp log, không ghi ĐẠT khi thiếu ảnh | Đọc phần giao diện/so ảnh AGY viết: chỗ "khác có chủ đích" có lý do hợp lệ |
+
+**Cách góp ý:** mỗi lượt một file `docs/acceptance/<ngày>/review/<người-kiểm>--<người-bị-kiểm>--<chủ-đề>.md`:
+```markdown
+Người kiểm: agy | claude
+Phạm vi: <ca / tài liệu đã kiểm>
+| Mã ca / mục | Nhận xét | Mức (Phải sửa / Nên sửa / Ghi nhận) | Bằng chứng (ảnh, log) |
+Kết luận: Đồng ý | Đồng ý có điều kiện | Không đồng ý
+```
+**Xử lý:** bên bị góp ý trả lời từng dòng (đã sửa — commit/ảnh mới, hoặc giải thích vì sao giữ nguyên). Mục "Phải sửa" chưa đóng → ca đó **chưa** được tính ĐẠT. Bất đồng không tự giải quyết được → ghi vào biên bản, người dùng quyết.
+
 ## 11. Điều kiện kết thúc (tổng nghiệm thu)
+- Mọi file góp ý chéo (mục 10.1) đã đóng hết mục "Phải sửa"; cả Claude và AGY ký "Đồng ý" ở biên bản cuối.
 - 100% ca **P1** (KH3 mục 6 + CT, TK, QT, HS, HV, DD, DT, TB, UI, DL) ĐẠT; ca P2 chưa đạt ghi rõ lý do và hướng xử lý.
 - **0 lỗi mức Nghiêm trọng/Cao** còn mở.
 - Mỗi ca ĐẠT có **ít nhất 1 ảnh minh chứng** (ca CRUD: ảnh trước + sau); không có ảnh = chưa nghiệm thu.
