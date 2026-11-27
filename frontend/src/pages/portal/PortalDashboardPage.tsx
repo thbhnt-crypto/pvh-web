@@ -7,6 +7,8 @@ import {
   Building2,
   GraduationCap,
   CalendarCheck,
+  BookOpen,
+  Flag,
   User,
   ShieldCheck,
   CheckCircle,
@@ -18,9 +20,11 @@ import { reportingApi } from '../../api/reporting';
 import { Metrics } from '../../components/common/Metrics';
 import { AsyncStateView } from '../../components/common/AsyncStateView';
 import { PrincipalOverview } from './PrincipalOverview';
+import { computePortalMenuAccess } from '../../features/ho-so/portalMenuAccess';
 
 export const PortalDashboardPage: React.FC = () => {
-  const { user, isAdmin, isStaff } = useAuth();
+  const { user } = useAuth();
+  const access = computePortalMenuAccess(user);
   const dashboard = useQuery({ queryKey: ['dashboard'], queryFn: () => reportingApi.dashboard() });
 
   const grantColumns: ColumnsType<Grant> = [
@@ -113,7 +117,7 @@ export const PortalDashboardPage: React.FC = () => {
           Lối tắt chức năng khả dụng
         </h3>
         <Row gutter={[16, 16]}>
-          {isAdmin && (
+          {access.canViewAdminUsers && (
             <Col xs={24} sm={12} lg={6}>
               <Card
                 hoverable
@@ -137,7 +141,7 @@ export const PortalDashboardPage: React.FC = () => {
             </Col>
           )}
 
-          {(isAdmin || isStaff) && (
+          {access.canViewAdminDepartments && (
             <Col xs={24} sm={12} lg={6}>
               <Card
                 hoverable
@@ -161,49 +165,101 @@ export const PortalDashboardPage: React.FC = () => {
             </Col>
           )}
 
-          <Col xs={24} sm={12} lg={6}>
-            <Card
-              hoverable
-              style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
-              styles={{ body: { padding: 20 } }}
-            >
-              <Link to="/portal/hoc-vu" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-                  <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#FEF3C7', color: '#B45309' }}>
-                    <GraduationCap size={22} />
+          {access.canViewAcademic && (
+            <Col xs={24} sm={12} lg={6}>
+              <Card
+                hoverable
+                style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
+                styles={{ body: { padding: 20 } }}
+              >
+                <Link to="/portal/hoc-vu" style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#FEF3C7', color: '#B45309' }}>
+                      <GraduationCap size={22} />
+                    </div>
+                    <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
+                      Học vụ & Lớp học
+                    </span>
                   </div>
-                  <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
-                    Học vụ & Lớp học
-                  </span>
-                </div>
-                <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
-                  Tra cứu danh sách lớp học, phân công giảng dạy (Phân hệ M03).
-                </p>
-              </Link>
-            </Card>
-          </Col>
+                  <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
+                    Tra cứu danh sách lớp học, phân công giảng dạy (Phân hệ M03).
+                  </p>
+                </Link>
+              </Card>
+            </Col>
+          )}
 
-          <Col xs={24} sm={12} lg={6}>
-            <Card
-              hoverable
-              style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
-              styles={{ body: { padding: 20 } }}
-            >
-              <Link to="/portal/diem-danh" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-                  <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#F0FDF4', color: '#15803D' }}>
-                    <CalendarCheck size={22} />
+          {access.canViewAttendance && (
+            <Col xs={24} sm={12} lg={6}>
+              <Card
+                hoverable
+                style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
+                styles={{ body: { padding: 20 } }}
+              >
+                <Link to="/portal/diem-danh" style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#F0FDF4', color: '#15803D' }}>
+                      <CalendarCheck size={22} />
+                    </div>
+                    <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
+                      Điểm danh học sinh
+                    </span>
                   </div>
-                  <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
-                    Điểm danh học sinh
-                  </span>
-                </div>
-                <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
-                  Ghi nhận chuyên cần, vắng học có phép/không phép (Phân hệ M05).
-                </p>
-              </Link>
-            </Card>
-          </Col>
+                  <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
+                    Ghi nhận chuyên cần, vắng học có phép/không phép (Phân hệ M05).
+                  </p>
+                </Link>
+              </Card>
+            </Col>
+          )}
+
+          {access.canViewLibrary && !access.canViewAcademic && (
+            <Col xs={24} sm={12} lg={6}>
+              <Card
+                hoverable
+                style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
+                styles={{ body: { padding: 20 } }}
+              >
+                <Link to="/portal/thu-vien" style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#EFF6FF', color: '#0B57D0' }}>
+                      <BookOpen size={22} />
+                    </div>
+                    <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
+                      Thư viện & Mượn sách
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
+                    Quản lý tài liệu, duyệt yêu cầu mượn trả sách của nhà trường.
+                  </p>
+                </Link>
+              </Card>
+            </Col>
+          )}
+
+          {access.canViewYouth && !access.canViewAcademic && (
+            <Col xs={24} sm={12} lg={6}>
+              <Card
+                hoverable
+                style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
+                styles={{ body: { padding: 20 } }}
+              >
+                <Link to="/portal/doan-truong" style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#FEF2F2', color: '#DC2626' }}>
+                      <Flag size={22} />
+                    </div>
+                    <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
+                      Đoàn trường & Thi đua
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
+                    Quản lý chi đoàn, hoạt động phong trào, thi đua nề nếp và bảng vàng.
+                  </p>
+                </Link>
+              </Card>
+            </Col>
+          )}
         </Row>
       </div>
 
