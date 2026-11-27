@@ -6,6 +6,7 @@ import { ChangePasswordForm } from '../../components/auth/ChangePasswordForm';
 import type { Grant } from '../../types/auth';
 import { apiClient } from '../../api/client';
 import { PublicProfileForm } from './PublicProfileForm';
+import { MyProfileBlock } from '../../features/ho-so/MyProfileBlock';
 
 export const ProfilePage: React.FC = () => {
   const { user, refreshSession } = useAuth();
@@ -22,6 +23,8 @@ export const ProfilePage: React.FC = () => {
           Quản lý thông tin định danh và bảo mật tài khoản người dùng
         </p>
       </div>
+
+      <MyProfileBlock />
 
       <Row gutter={[24, 24]}>
         {/* User Info & Grants */}
