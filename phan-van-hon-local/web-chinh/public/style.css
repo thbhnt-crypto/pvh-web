@@ -263,7 +263,7 @@ dialog::backdrop { background: #071f3da6; }
 .top-english { color:white; border:0; background:transparent; font-size:.875rem; font-weight:650; padding:.3rem .18rem; }
 .top-english:hover { text-decoration:underline; }
 /* Nút sang cổng nội bộ React của pvh-web (/login) — thêm 27/11/2026 khi gộp vào dự án chính */
-.top-login { color:#173b5b; background:#fff; border-radius:999px; padding:.28rem .8rem; font-weight:700; font-size:.8125rem; text-decoration:none; white-space:nowrap; }
+.top-login { display:inline-block; max-width:min(340px, 68vw); overflow:hidden; text-overflow:ellipsis; vertical-align:middle; color:#173b5b; background:#fff; border-radius:999px; padding:.28rem .8rem; font-weight:700; font-size:.8125rem; text-decoration:none; white-space:nowrap; }
 .top-login:hover, .top-login:focus-visible { background:#e8f1f8; }
 .school-group, .language { position:relative; z-index:3; }
 .school-group summary, .language summary { list-style:none; display:flex; align-items:center; justify-content:center; gap:.5rem; white-space:nowrap; }
