@@ -1,0 +1,427 @@
+[
+  {
+    "username": "admin",
+    "roleNote": "Quản trị kỹ thuật",
+    "menuCount": 8,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Quản lý Người dùng & Quyền",
+      "Phòng ban & Tổ chuyên môn",
+      "Biên tập & xuất bản",
+      "Thư viện & Mượn sách",
+      "Báo cáo & Thống kê BGH",
+      "Nghiên cứu & Phiên bản AI",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách",
+        "Biên tập / Duyệt"
+      ],
+      "/portal/bao-cao": [
+        "Hệ thống",
+        "Nhật ký"
+      ]
+    }
+  },
+  {
+    "username": "principal",
+    "roleNote": "Ban Giám hiệu",
+    "menuCount": 17,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Quản lý Người dùng & Quyền",
+      "Phòng ban & Tổ chuyên môn",
+      "Hồ sơ học sinh",
+      "Hồ sơ cán bộ",
+      "Biên tập & xuất bản",
+      "Thư viện & Mượn sách",
+      "Hồ sơ một cửa & Góp ý",
+      "Học vụ & Lớp học",
+      "Điểm danh & Chuyên cần",
+      "Sổ điểm & Kế hoạch",
+      "Học trực tuyến & Quiz",
+      "Đoàn trường & Thi đua",
+      "Báo cáo & Thống kê BGH",
+      "Trợ lý AI Nhà trường",
+      "Nghiên cứu & Phiên bản AI",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách",
+        "Biên tập / Duyệt"
+      ],
+      "/portal/hoc-vu": [
+        "Học sinh",
+        "Lớp học",
+        "Năm học & học kỳ",
+        "Môn học",
+        "Phân công",
+        "Phụ huynh"
+      ],
+      "/portal/diem-danh": [
+        "Sổ điểm danh",
+        "Đơn xin phép",
+        "Theo dõi chuyên cần"
+      ],
+      "/portal/so-diem": [
+        "Bảng điểm lớp",
+        "Phê duyệt sửa điểm",
+        "Báo giảng",
+        "Giáo án",
+        "Coi thi",
+        "Công tác"
+      ],
+      "/portal/bai-tap": [
+        "Bài tập & Bài nộp",
+        "Sổ nhận xét",
+        "Quiz trực tiếp & Ngân hàng",
+        "Chơi mà học",
+        "Vòng quay may mắn"
+      ],
+      "/portal/doan-truong": [
+        "Tổng quan & Báo cáo",
+        "Chi đoàn & Đoàn viên",
+        "Hoạt động & Điểm danh",
+        "Thi đua",
+        "Bảng vàng",
+        "Thành tích",
+        "Tin & Video Đoàn"
+      ],
+      "/portal/bao-cao": [
+        "Báo cáo học vụ",
+        "Nhật ký"
+      ]
+    }
+  },
+  {
+    "username": "giao_vu",
+    "roleNote": "Giáo vụ",
+    "menuCount": 12,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Hồ sơ học sinh",
+      "Hồ sơ cán bộ",
+      "Biên tập & xuất bản",
+      "Hồ sơ một cửa & Góp ý",
+      "Học vụ & Lớp học",
+      "Điểm danh & Chuyên cần",
+      "Sổ điểm & Kế hoạch",
+      "Học trực tuyến & Quiz",
+      "Báo cáo & Thống kê BGH",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/hoc-vu": [
+        "Học sinh",
+        "Lớp học",
+        "Năm học & học kỳ",
+        "Môn học",
+        "Phân công",
+        "Phụ huynh"
+      ],
+      "/portal/diem-danh": [
+        "Sổ điểm danh",
+        "Đơn xin phép",
+        "Theo dõi chuyên cần"
+      ],
+      "/portal/so-diem": [
+        "Bảng điểm lớp",
+        "Phê duyệt sửa điểm",
+        "Báo giảng",
+        "Giáo án",
+        "Coi thi",
+        "Công tác"
+      ],
+      "/portal/bai-tap": [
+        "Bài tập & Bài nộp",
+        "Sổ nhận xét",
+        "Quiz trực tiếp & Ngân hàng",
+        "Chơi mà học",
+        "Vòng quay may mắn"
+      ],
+      "/portal/bao-cao": [
+        "Báo cáo học vụ"
+      ]
+    }
+  },
+  {
+    "username": "van_phong",
+    "roleNote": "Văn phòng",
+    "menuCount": 5,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Biên tập & xuất bản",
+      "Hồ sơ một cửa & Góp ý",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {}
+  },
+  {
+    "username": "thu_thu",
+    "roleNote": "Thủ thư",
+    "menuCount": 4,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Thư viện & Mượn sách",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách",
+        "Biên tập / Duyệt"
+      ]
+    }
+  },
+  {
+    "username": "doan_truong",
+    "roleNote": "Bí thư Đoàn trường",
+    "menuCount": 5,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Biên tập & xuất bản",
+      "Đoàn trường & Thi đua",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/doan-truong": [
+        "Tổng quan & Báo cáo",
+        "Chi đoàn & Đoàn viên",
+        "Hoạt động & Điểm danh",
+        "Thi đua",
+        "Bảng vàng",
+        "Thành tích",
+        "Tin & Video Đoàn"
+      ]
+    }
+  },
+  {
+    "username": "giam_thi",
+    "roleNote": "Giám thị",
+    "menuCount": 7,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Điểm danh & Chuyên cần",
+      "Sổ điểm & Kế hoạch",
+      "Đoàn trường & Thi đua",
+      "Báo cáo & Thống kê BGH",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/diem-danh": [
+        "Sổ điểm danh",
+        "Đơn xin phép",
+        "Theo dõi chuyên cần"
+      ],
+      "/portal/so-diem": [
+        "Coi thi",
+        "Công tác"
+      ],
+      "/portal/doan-truong": [
+        "Thi đua",
+        "Bảng vàng",
+        "Thành tích"
+      ],
+      "/portal/bao-cao": [
+        "Báo cáo học vụ"
+      ]
+    }
+  },
+  {
+    "username": "gv_chunhiem",
+    "roleNote": "GV Chủ nhiệm (lớp 12A1)",
+    "menuCount": 11,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Hồ sơ học sinh",
+      "Hồ sơ cán bộ",
+      "Thư viện & Mượn sách",
+      "Học vụ & Lớp học",
+      "Điểm danh & Chuyên cần",
+      "Sổ điểm & Kế hoạch",
+      "Học trực tuyến & Quiz",
+      "Đoàn trường & Thi đua",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách"
+      ],
+      "/portal/hoc-vu": [
+        "Học sinh",
+        "Lớp học",
+        "Năm học & học kỳ",
+        "Môn học",
+        "Phân công"
+      ],
+      "/portal/diem-danh": [
+        "Sổ điểm danh",
+        "Đơn xin phép",
+        "Theo dõi chuyên cần"
+      ],
+      "/portal/so-diem": [
+        "Bảng điểm lớp",
+        "Phê duyệt sửa điểm",
+        "Báo giảng",
+        "Giáo án",
+        "Coi thi",
+        "Công tác"
+      ],
+      "/portal/bai-tap": [
+        "Bài tập & Bài nộp",
+        "Sổ nhận xét",
+        "Quiz trực tiếp & Ngân hàng",
+        "Chơi mà học",
+        "Vòng quay may mắn"
+      ],
+      "/portal/doan-truong": [
+        "Chi đoàn & Đoàn viên",
+        "Hoạt động & Điểm danh",
+        "Thi đua",
+        "Bảng vàng",
+        "Thành tích"
+      ]
+    }
+  },
+  {
+    "username": "gv_bomon",
+    "roleNote": "GV Bộ môn (Toán)",
+    "menuCount": 9,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Hồ sơ học sinh",
+      "Hồ sơ cán bộ",
+      "Thư viện & Mượn sách",
+      "Học vụ & Lớp học",
+      "Sổ điểm & Kế hoạch",
+      "Học trực tuyến & Quiz",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách"
+      ],
+      "/portal/hoc-vu": [
+        "Học sinh",
+        "Lớp học",
+        "Năm học & học kỳ",
+        "Môn học",
+        "Phân công"
+      ],
+      "/portal/so-diem": [
+        "Bảng điểm lớp",
+        "Phê duyệt sửa điểm",
+        "Báo giảng",
+        "Giáo án",
+        "Coi thi",
+        "Công tác"
+      ],
+      "/portal/bai-tap": [
+        "Bài tập & Bài nộp",
+        "Quiz trực tiếp & Ngân hàng",
+        "Chơi mà học",
+        "Vòng quay may mắn"
+      ]
+    }
+  },
+  {
+    "username": "student",
+    "roleNote": "Học sinh",
+    "menuCount": 10,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Hồ sơ học sinh",
+      "Thư viện & Mượn sách",
+      "Học vụ & Lớp học",
+      "Điểm danh & Chuyên cần",
+      "Sổ điểm & Kế hoạch",
+      "Học trực tuyến & Quiz",
+      "Đoàn trường & Thi đua",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách"
+      ],
+      "/portal/hoc-vu": [
+        "Học sinh"
+      ],
+      "/portal/diem-danh": [
+        "Đơn xin phép",
+        "Theo dõi chuyên cần"
+      ],
+      "/portal/so-diem": [
+        "Điểm của bạn / con"
+      ],
+      "/portal/bai-tap": [
+        "Bài tập & Bài nộp",
+        "Sổ nhận xét",
+        "Quiz trực tiếp & Ngân hàng",
+        "Chơi mà học"
+      ],
+      "/portal/doan-truong": [
+        "Thi đua",
+        "Bảng vàng",
+        "Thành tích"
+      ]
+    }
+  },
+  {
+    "username": "guardian",
+    "roleNote": "Phụ huynh",
+    "menuCount": 10,
+    "menuLabels": [
+      "Bàn làm việc tổng quan",
+      "Hồ sơ học sinh",
+      "Thư viện & Mượn sách",
+      "Học vụ & Lớp học",
+      "Điểm danh & Chuyên cần",
+      "Sổ điểm & Kế hoạch",
+      "Học trực tuyến & Quiz",
+      "Đoàn trường & Thi đua",
+      "Trợ lý AI Nhà trường",
+      "Hồ sơ cá nhân & Bảo mật"
+    ],
+    "moduleTabs": {
+      "/portal/thu-vien": [
+        "Danh mục tài liệu",
+        "Yêu cầu mượn sách"
+      ],
+      "/portal/hoc-vu": [
+        "Học sinh",
+        "Phụ huynh"
+      ],
+      "/portal/diem-danh": [
+        "Đơn xin phép",
+        "Theo dõi chuyên cần"
+      ],
+      "/portal/so-diem": [
+        "Điểm của bạn / con"
+      ],
+      "/portal/bai-tap": [
+        "Bài tập & Bài nộp",
+        "Sổ nhận xét"
+      ],
+      "/portal/doan-truong": [
+        "Thi đua",
+        "Bảng vàng",
+        "Thành tích"
+      ]
+    }
+  }
+]

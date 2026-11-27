@@ -28,6 +28,9 @@ Cập nhật 28/11/2026. Vai trò hiện tại của Claude: **điều phối + 
 - V28 điểm TT22 · V29 môn CT 2018 + tổ hợp · V30 TKB · V31 khen thưởng/kỷ luật · V32 tổ chuyên môn · V33 thư viện số · V34 sách giấy/thẻ/mượn · V35 ngân hàng đề (thiết kế ở KH2). Giữ đúng thứ tự số.
 - Hợp đồng API cho mốc 3 (điểm/học bạ/TKB) trước khi giao song song CODEX-M3 / AGY-M3.
 
+## Ghi nhớ cho báo cáo (Hạn chế)
+- Codex báo văn bản sửa đổi TT22 (89/2026/TT-BGDĐT, hiệu lực 01/12/2026 theo Cổng Chính phủ — **cần người dùng xác minh với thầy cô**): bổ sung học bạ số/ký số và quy trình đánh giá lại hè. Đồ án giữ ký duyệt nội bộ + ngưỡng cấu hình (`grading_rules.effective_from`); ghi vào mục Hạn chế. (CODEX-M3-Q1)
+
 ## Ưu tiên 5 — Nghiệm thu cuối (CLAUDE-M6)
 - Chạy toàn bộ tiêu chí KH3 (TH, PQ, HS, DT, TKB, TCM, TV, NHD, DL), `verify-demo-school.sql`, điền biên bản, cập nhật `docs/handover/BAO-CAO-KY-THUAT.md`, kịch bản demo, slide/video.
 
