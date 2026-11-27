@@ -96,6 +96,20 @@ export interface TextbooksCatalogResponse {
   delivery: string;
 }
 
+export interface TextbookDetailResponse {
+  book: TextbookItem;
+}
+
+export interface TextbookContentResponse {
+  book: TextbookItem;
+  pages: string[];
+  count: number;
+  source: string;
+  checkedAt: number;
+  usage: string;
+  cached: boolean;
+}
+
 export interface ThptResourceItem {
   id: string;
   title: string;
@@ -168,6 +182,10 @@ async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return payload as T;
 }
 
+export function getLibraryApiPrefix(): string {
+  return LIBRARY_API_PREFIX;
+}
+
 export function getBookCoverUrl(postId: number | string): string {
   return `${LIBRARY_API_PREFIX}/library/books/${postId}/cover`;
 }
@@ -178,6 +196,11 @@ export function getBookEpubUrl(postId: number | string): string {
 
 export function getResourceCoverUrl(resourceId: string): string {
   return `${LIBRARY_API_PREFIX}/resources/${encodeURIComponent(resourceId)}/cover`;
+}
+
+export function getResourcePdfUrl(resourceId: string, download = false): string {
+  const base = `${LIBRARY_API_PREFIX}/resources/${encodeURIComponent(resourceId)}/pdf`;
+  return download ? `${base}?download=1` : `${base}#page=1`;
 }
 
 export function getNewsImageUrl(newsId: string): string {
@@ -217,6 +240,26 @@ export function fetchTextbooksCatalog(
     collection,
   });
   return fetchJson<TextbooksCatalogResponse>(`/textbooks/catalog?${params.toString()}`, signal);
+}
+
+export function fetchTextbookDetail(
+  bookId: string,
+  signal?: AbortSignal,
+): Promise<TextbookDetailResponse> {
+  return fetchJson<TextbookDetailResponse>(
+    `/textbooks/books/${encodeURIComponent(bookId)}`,
+    signal,
+  );
+}
+
+export function fetchTextbookContent(
+  bookId: string,
+  signal?: AbortSignal,
+): Promise<TextbookContentResponse> {
+  return fetchJson<TextbookContentResponse>(
+    `/textbooks/books/${encodeURIComponent(bookId)}/content`,
+    signal,
+  );
 }
 
 export function fetchResourcesCatalog(signal?: AbortSignal): Promise<ResourcesCatalogResponse> {

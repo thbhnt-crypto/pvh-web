@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { BookOpen, Download } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
@@ -13,9 +13,11 @@ import {
 
 export const LibraryBookDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
   const { isAuthenticated, user } = useAuth();
   const [feedback, setFeedback] = useState('');
   const [downloadingEpub, setDownloadingEpub] = useState(false);
+  const currentUrl = `${location.pathname}${location.search}`;
 
   const isValidId = Boolean(id && /^\d{1,10}$/.test(id));
 
@@ -197,7 +199,12 @@ export const LibraryBookDetailPage: React.FC = () => {
                     {!isAuthenticated && feedback && (
                       <>
                         {' '}
-                        <Link to="/login">Đăng nhập ngay</Link>
+                        <Link
+                          to={`/login?redirect=${encodeURIComponent(currentUrl)}`}
+                          state={{ from: { pathname: currentUrl } }}
+                        >
+                          Đăng nhập ngay
+                        </Link>
                       </>
                     )}
                   </p>

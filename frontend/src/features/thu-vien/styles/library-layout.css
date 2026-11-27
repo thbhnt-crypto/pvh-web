@@ -106,7 +106,7 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  max-width: 220px;
+  max-width: 280px;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: background 0.18s, transform 0.18s;

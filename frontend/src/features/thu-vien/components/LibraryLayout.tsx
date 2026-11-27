@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BookOpen,
   ExternalLink,
@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { getPrimaryRoleLabel } from '../utils/roles';
 import '../styles/school-theme.css';
 import '../styles/open-library.css';
 import '../styles/library-layout.css';
@@ -29,10 +30,15 @@ const NAV_ITEMS = [
 
 export const LibraryLayout: React.FC = () => {
   const { user, isAuthenticated } = useAuth();
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
 
   const displayName = user?.fullName?.trim() || user?.username || '';
+  const roleLabel = getPrimaryRoleLabel(user?.grants);
+  const currentUrl = `${location.pathname}${location.search}`;
+  const loginTo = `/login?redirect=${encodeURIComponent(currentUrl)}`;
+  const loginState = { from: { pathname: currentUrl } };
 
   useEffect(() => {
     if (!helpOpen) return;
@@ -109,13 +115,13 @@ export const LibraryLayout: React.FC = () => {
                 <Link
                   to="/thu-vien-moi/app"
                   className="tv-nav-cta"
-                  title={`Đang đăng nhập: ${displayName} (${user?.username})`}
+                  title={`Đang đăng nhập: ${displayName}${roleLabel ? ` · ${roleLabel}` : ''}`}
                 >
                   <User size={16} aria-hidden="true" />
-                  <span>{displayName}</span>
+                  <span>{roleLabel ? `${displayName} (${roleLabel})` : displayName}</span>
                 </Link>
               ) : (
-                <Link to="/login" className="tv-nav-cta">
+                <Link to={loginTo} state={loginState} className="tv-nav-cta">
                   <LogIn size={16} aria-hidden="true" />
                   <span>Đăng nhập</span>
                 </Link>
@@ -189,11 +195,15 @@ export const LibraryLayout: React.FC = () => {
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <BookOpen size={16} aria-hidden="true" />
-                    <span>{displayName} · Sách của tôi</span>
+                    <span>
+                      {displayName}
+                      {roleLabel ? ` (${roleLabel})` : ''}
+                    </span>
                   </Link>
                 ) : (
                   <Link
-                    to="/login"
+                    to={loginTo}
+                    state={loginState}
                     className="tv-mobile-btn-primary"
                     onClick={() => setMobileMenuOpen(false)}
                   >
