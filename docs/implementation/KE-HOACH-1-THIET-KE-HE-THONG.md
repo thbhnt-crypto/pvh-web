@@ -16,6 +16,7 @@ Kiểm thử tổng thể (thêm/sửa/xóa thủ công, giao diện, ảnh minh
 | 5 | Ngân hàng đề tích hợp nguồn có sẵn **VNHSGE**, không soạn câu hỏi lại từ đầu. |
 | 6 | Tạm thời một người phát triển; bỏ qua bảng phân công. |
 | 7 | Tin tức tự động (14 nguồn) **phải chạy liên tục** trong suốt quá trình chuyển đổi. |
+| 8 | **Sách số không lưu nội dung**: hệ thống chỉ lưu thông tin sách (tên, tác giả, nguồn, giấy phép, ảnh bìa dạng liên kết). Khi đọc, **Java gọi trực tiếp bên thứ 3** (GDL, taphuan.nxbgd.vn, OpenStax) và chuyển luồng tới trình duyệt, **không ghi file nội dung xuống đĩa/DB**. Sau khi chuyển xong, **tắt hẳn Python và Node**. Chốt ngày 28/11. |
 
 ---
 
@@ -144,8 +145,8 @@ Kiểm tra ngày 27/11: chạy tại vị trí mới đạt 9/9 kiểm tra khở
   1. Trang chính: tin tự động (tác vụ định kỳ Java, ghi vào bảng `external_news_items`; bài trường tự đăng vẫn ở `content_posts`), `home`, `category`, `article`, `search`, `service`, `document`, `source-photo`, hỏi đáp có mã chống spam.
   2. Thư viện, phần đọc dữ liệu: danh mục sách, tìm kiếm, chi tiết sách, SGK, học liệu OpenStax, tin.
   3. Thư viện, phần nghiệp vụ: mượn sách mở, tiến độ đọc, quản trị → dùng **tài khoản trường**, thủ thư dùng vai trò `thu_thu`.
-  4. Lấy nội dung sách (EPUB, âm thanh, trang SGK, ảnh bìa, cache): giai đoạn đầu giữ Python làm **dịch vụ nội bộ phía sau Java** (giống `ai-service` hiện có), chỉ Java gọi được; chuyển sang Java sau nếu cần.
-- Khi mọi API đã chuyển: tắt Node; Python chỉ còn là dịch vụ nội bộ lấy nội dung sách.
+  4. Lấy nội dung sách (EPUB, âm thanh, trang SGK, ảnh bìa, PDF): **Java gọi thẳng bên thứ 3 và chuyển luồng, không lưu nội dung** (quyết định số 8, 28/11). Không dùng Python làm dịch vụ nội dung.
+- Khi mọi API đã chuyển: **tắt Node và Python** (quyết định số 8).
 
 **Bước 3 — Dựng lại thư viện bằng React (giai đoạn 6).**
 - Thư viện chuyển thành các trang React trong `frontend/` (ví dụ `/thu-vien-so/*`), **thay giao diện Python dựng trên khung dlib.vn**.

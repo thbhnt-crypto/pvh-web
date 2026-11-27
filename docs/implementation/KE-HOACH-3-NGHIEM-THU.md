@@ -43,7 +43,7 @@ Mỗi tiêu chí phải kiểm được, có câu trả lời ĐẠT hoặc CHƯ
 | TH-09 | Thư viện đã chạy bằng React: đủ các trang (trang chủ, danh mục, chi tiết, đọc sách, SGK, học liệu, hướng dẫn, tài khoản, quản trị); dùng CSS và trình đọc của bạn; **không còn tải file nào từ dlib.vn** (kiểm bằng nhật ký mạng của trình duyệt); danh sách "khác có chủ đích" đã được duyệt |
 | TH-12 | Trang chính HTML hiện đúng trạng thái đăng nhập ("Xin chào…"); menu trang chính và thư viện giống nhau; test Playwright đi xuyên suốt trang chính → thư viện → đăng nhập → mượn, đọc → quay lại trang chính vẫn đăng nhập → cổng nội bộ đều qua |
 | TH-10 | Gói source không chứa `library.sqlite`, `library-admin-access.txt`, cache, `.env` |
-| TH-11 | Khi đã chuyển xong: tắt Node mà trang chính vẫn chạy đủ; Python chỉ còn là dịch vụ nội bộ, không mở ra ngoài |
+| TH-11 | Khi đã chuyển xong: **tắt Node và Python** mà trang chính + thư viện vẫn chạy đủ (đọc EPUB, trang SGK, PDF OpenStax); hệ thống **không lưu file nội dung sách** (kiểm thư mục dữ liệu và DB: chỉ có thông tin sách) |
 
 ### 2.1 Phân quyền
 | Mã | Tiêu chí |
