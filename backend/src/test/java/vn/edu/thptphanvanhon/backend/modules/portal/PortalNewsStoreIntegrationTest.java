@@ -6,6 +6,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import vn.edu.thptphanvanhon.backend.AbstractIntegrationTest;
 import vn.edu.thptphanvanhon.backend.modules.portal.PortalNewsStore.StoredItem;
 import vn.edu.thptphanvanhon.backend.modules.portal.PortalSourceLoader.LoadedFeeds;
@@ -13,6 +14,8 @@ import vn.edu.thptphanvanhon.backend.modules.portal.PortalSourceLoader.LoadedFee
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -84,6 +87,18 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
         assertThat(listing.sources().getFirst().cached()).isTrue();
         assertThat(listing.sources().getFirst().checkedAt()).isEqualTo(checked.toString());
         assertThat(listing.articles()).anyMatch(item -> item.href().equals(LINK) && item.title().equals("Tin đã tải"));
+    }
+
+    @Test
+    void aSecondWorkerSkipsTheLockedSource() throws Exception {
+        String key = "cityDocuments";
+        makeDue(key);
+        assertThat(store.lockIfDue(key)).isTrue();
+        try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            var competingWorker = pool.submit(() -> new TransactionTemplate(transactions)
+                    .execute(status -> store.lockIfDue(key)));
+            assertThat(competingWorker.get(5, TimeUnit.SECONDS)).isFalse();
+        }
     }
 
     private void makeDue(String key) {

@@ -18,18 +18,20 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Flow;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 public final class NewsSourceHttpClient {
 
     static final int MAX_BYTES = 1_800_000;
-    private static final long TIMEOUT_NANOS = Duration.ofMillis(7500).toNanos();
+    private static final Duration SOURCE_TIMEOUT = Duration.ofMillis(7500);
     private static final Set<Integer> REDIRECTS = Set.of(301, 302, 303, 307, 308);
     private static final Pattern CHALLENGE = PortalMarkup.insensitive("Your support ID is:|<title>\\s*Just a moment");
     private final HttpClient http;
 
     public NewsSourceHttpClient() {
-        this(HttpClient.newBuilder().connectTimeout(Duration.ofMillis(7500))
+        this(HttpClient.newBuilder().connectTimeout(SOURCE_TIMEOUT)
                 .followRedirects(HttpClient.Redirect.NEVER).build());
     }
 
@@ -41,26 +43,54 @@ public final class NewsSourceHttpClient {
     }
 
     public boolean allows(URI url) {
-        return url != null && "https".equals(url.getScheme()) && url.getPort() == -1
-                && url.getRawUserInfo() == null && url.getRawFragment() == null
-                && url.getHost() != null && NewsSourceRegistry.sourceHosts().contains(url.getHost());
+        return https(url) && NewsSourceRegistry.sourceHosts().contains(url.getHost());
     }
 
     public String fetch(URI url) throws IOException, InterruptedException {
-        if (!allows(url)) {
+        return checkText(send(url, this::allows, true, SOURCE_TIMEOUT, "text/html, application/rss+xml, text/xml",
+                NewsSourceHttpClient::body).content());
+    }
+
+    String page(URI url, Predicate<URI> permitted, Duration timeout, String accept) throws IOException, InterruptedException {
+        return checkText(send(url, permitted, true, timeout, accept, NewsSourceHttpClient::body).content());
+    }
+
+    Transfer<byte[]> binary(URI url, Predicate<URI> permitted, Duration timeout, String accept, int limit)
+            throws IOException, InterruptedException {
+        return send(url, permitted, false, timeout, accept, response -> bounded(response, limit, data -> data));
+    }
+
+    record Transfer<T>(URI address, T content) {
+    }
+
+    static final class SourceStatusException extends IOException {
+        SourceStatusException(int status) {
+            super("Nguồn trả HTTP " + status);
+        }
+    }
+
+    private static boolean https(URI url) {
+        return url != null && "https".equals(url.getScheme()) && url.getPort() == -1
+                && url.getRawUserInfo() == null && url.getRawFragment() == null && url.getHost() != null;
+    }
+
+    private <T> Transfer<T> send(URI url, Predicate<URI> permitted, boolean sameHost, Duration timeout,
+                                 String accept, HttpResponse.BodyHandler<T> handler)
+            throws IOException, InterruptedException {
+        if (!https(url) || !permitted.test(url)) {
             throw new IOException("Nguồn nằm ngoài danh sách được phép");
         }
         String originalHost = url.getHost();
         long started = System.nanoTime();
         for (int attempt = 0; attempt < 3; attempt++) {
-            long remaining = remainingNanos(started);
+            long remaining = remainingNanos(started, timeout);
             HttpRequest request = HttpRequest.newBuilder(url).timeout(Duration.ofNanos(remaining))
-                    .header("Accept", "text/html, application/rss+xml, text/xml").GET().build();
-            CompletableFuture<HttpResponse<String>> pending = http.sendAsync(request, NewsSourceHttpClient::body);
-            HttpResponse<String> response;
+                    .header("Accept", accept).GET().build();
+            CompletableFuture<HttpResponse<T>> pending = http.sendAsync(request, handler);
+            HttpResponse<T> response;
             try {
-                response = pending.get(remainingNanos(started), TimeUnit.NANOSECONDS);
-            } catch (TimeoutException | HttpTimeoutException timeout) {
+                response = pending.get(remainingNanos(started, timeout), TimeUnit.NANOSECONDS);
+            } catch (TimeoutException | HttpTimeoutException exceeded) {
                 pending.cancel(true);
                 throw new HttpTimeoutException("Nguồn vượt thời gian đọc");
             } catch (InterruptedException interrupted) {
@@ -74,26 +104,29 @@ public final class NewsSourceHttpClient {
             }
             if (REDIRECTS.contains(response.statusCode())) {
                 String location = response.headers().firstValue("Location").orElse(null);
-                url = PortalMarkup.url(location, url, originalHost::equals);
-                if (!allows(url)) {
+                url = PortalMarkup.url(location, url, host -> !sameHost || originalHost.equals(host));
+                if (!https(url) || !permitted.test(url)) {
                     throw new IOException("Chuyển hướng ngoài nguồn đã xác minh");
                 }
                 continue;
             }
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw new IOException("Nguồn trả HTTP " + response.statusCode());
+                throw new SourceStatusException(response.statusCode());
             }
-            String text = response.body();
-            if (CHALLENGE.matcher(text).find()) {
-                throw new IOException("Nguồn yêu cầu xác minh");
-            }
-            return text.startsWith("\ufeff") ? text.substring(1) : text;
+            return new Transfer<>(url, response.body());
         }
         throw new IOException("Nguồn chuyển hướng nhiều lần");
     }
 
-    private static long remainingNanos(long started) throws HttpTimeoutException {
-        long remaining = TIMEOUT_NANOS - (System.nanoTime() - started);
+    private static String checkText(String text) throws IOException {
+        if (CHALLENGE.matcher(text).find()) {
+            throw new IOException("Nguồn yêu cầu xác minh");
+        }
+        return text.startsWith("\ufeff") ? text.substring(1) : text;
+    }
+
+    private static long remainingNanos(long started, Duration timeout) throws HttpTimeoutException {
+        long remaining = timeout.toNanos() - (System.nanoTime() - started);
         if (remaining <= 0) {
             throw new HttpTimeoutException("Nguồn vượt thời gian đọc");
         }
@@ -101,28 +134,41 @@ public final class NewsSourceHttpClient {
     }
 
     static HttpResponse.BodySubscriber<String> body(HttpResponse.ResponseInfo response) {
-        int status = response.statusCode();
-        if (status < 200 || status >= 300) {
-            return new LimitedBody(false, null);
-        }
-        boolean oversized = response.headers().firstValueAsLong("Content-Length").orElse(0) > MAX_BYTES;
-        return new LimitedBody(!oversized, oversized ? new IOException("Nguồn vượt dung lượng đọc") : null);
+        return bounded(response, MAX_BYTES, data -> new String(data, StandardCharsets.UTF_8));
     }
 
-    private static class LimitedBody implements HttpResponse.BodySubscriber<String> {
-        private final CompletableFuture<String> result = new CompletableFuture<>();
+    private static <T> HttpResponse.BodySubscriber<T> bounded(HttpResponse.ResponseInfo response, int maximum,
+                                                              Function<byte[], T> decoder) {
+        int status = response.statusCode();
+        if (status < 200 || status >= 300) {
+            return new LimitedBody<>(false, null, maximum, decoder);
+        }
+        boolean oversized = response.headers().firstValueAsLong("Content-Length").orElse(0) > maximum;
+        return new LimitedBody<>(!oversized, oversized ? tooLarge() : null, maximum, decoder);
+    }
+
+    private static IOException tooLarge() {
+        return new IOException("Nguồn vượt dung lượng đọc");
+    }
+
+    private static class LimitedBody<T> implements HttpResponse.BodySubscriber<T> {
+        private final CompletableFuture<T> result = new CompletableFuture<>();
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         private final boolean readBody;
         private final IOException reject;
+        private final int maximum;
+        private final Function<byte[], T> decoder;
         private Flow.Subscription subscription;
 
-        LimitedBody(boolean readBody, IOException reject) {
+        LimitedBody(boolean readBody, IOException reject, int maximum, Function<byte[], T> decoder) {
             this.readBody = readBody;
             this.reject = reject;
+            this.maximum = maximum;
+            this.decoder = decoder;
         }
 
         @Override
-        public CompletionStage<String> getBody() {
+        public CompletionStage<T> getBody() {
             return result;
         }
 
@@ -134,7 +180,7 @@ public final class NewsSourceHttpClient {
                 return;
             }
             if (reject == null) {
-                result.complete("");
+                result.complete(decoder.apply(new byte[0]));
             } else {
                 result.completeExceptionally(reject);
             }
@@ -144,8 +190,8 @@ public final class NewsSourceHttpClient {
         @Override
         public void onNext(List<ByteBuffer> buffers) {
             for (ByteBuffer buffer : buffers) {
-                if (buffer.remaining() > MAX_BYTES - bytes.size()) {
-                    result.completeExceptionally(new IOException("Nguồn vượt dung lượng đọc"));
+                if (buffer.remaining() > maximum - bytes.size()) {
+                    result.completeExceptionally(tooLarge());
                     subscription.cancel();
                     return;
                 }
@@ -163,7 +209,7 @@ public final class NewsSourceHttpClient {
 
         @Override
         public void onComplete() {
-            result.complete(bytes.toString(StandardCharsets.UTF_8));
+            result.complete(decoder.apply(bytes.toByteArray()));
         }
     }
 }

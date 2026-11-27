@@ -1,6 +1,7 @@
 package vn.edu.thptphanvanhon.backend.modules.portal;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import vn.edu.thptphanvanhon.backend.modules.portal.NewsSourceRegistry.Feed;
 import vn.edu.thptphanvanhon.backend.modules.portal.NewsSourceRegistry.Section;
@@ -37,7 +38,7 @@ class PortalNewsCatalog {
         this.seed = seed;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public SectionResult section(Section section, List<PortalNewsArticle> local) {
         Map<Feed, List<PortalNewsArticle>> feeds = new LinkedHashMap<>();
         List<SourceStatus> sources = new ArrayList<>();
@@ -67,7 +68,7 @@ class PortalNewsCatalog {
                 checkedAt, sources.stream().allMatch(SourceStatus::cached));
     }
 
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public LibraryResult libraryNews() {
         Map<String, SourceState> states = store.sourceStates();
         List<LibraryNewsReader.Item> articles = new ArrayList<>();
@@ -88,8 +89,16 @@ class PortalNewsCatalog {
         return new LibraryResult(sorted, LibraryNewsReader.homeItems(sorted), checkedAt, List.copyOf(failures));
     }
 
+    Set<String> hiddenUrls(List<String> hrefs) {
+        return store.hiddenUrls(hrefs);
+    }
+
+    boolean hidden(String href) {
+        return hiddenUrls(List.of(href)).contains(href);
+    }
+
     private List<PortalNewsArticle> visible(List<PortalNewsArticle> articles) {
-        Set<String> hidden = store.hiddenUrls(articles.stream().map(PortalNewsArticle::href).toList());
+        Set<String> hidden = hiddenUrls(articles.stream().map(PortalNewsArticle::href).toList());
         return hidden.isEmpty() ? articles : articles.stream().filter(article -> !hidden.contains(article.href())).toList();
     }
 }

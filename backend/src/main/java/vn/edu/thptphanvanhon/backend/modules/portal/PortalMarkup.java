@@ -28,6 +28,7 @@ final class PortalMarkup {
     static final Pattern DOCUMENT_PATH = Pattern.compile("/vbct(?:mb)?/", Pattern.CASE_INSENSITIVE);
     static final Pattern ANCHOR = insensitive("<a\\b([^>]*)>([\\s\\S]*?)</a>");
     static final Pattern IMG = insensitive("<img\\b([^>]*)>");
+    private static final Pattern META_TAG = insensitive("<meta\\b([^>]+)>");
     private static final Pattern ATTR = Pattern.compile("([\\w:-]+)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>]+))");
     private static final Pattern TAG = Pattern.compile("<[^>]*>");
     private static final Pattern SPACE = Pattern.compile("[\\s\\p{Z}\\uFEFF]+");
@@ -118,12 +119,21 @@ final class PortalMarkup {
         return ANCHOR.matcher(html).results().map(PortalMarkup::link).toList();
     }
 
-    static List<String> fragments(String html, String cssClass) {
+    static String meta(String html, String key) {
+        return META_TAG.matcher(html).results().map(match -> attrs(match.group(1)))
+                .filter(attributes -> key.equalsIgnoreCase(firstNonEmpty(attributes.get("property"), attributes.get("name"))))
+                .findFirst().map(attributes -> orEmpty(attributes.get("content"))).orElse("");
+    }
+
+    static List<String> fragments(String html, String selector) {
         List<String> found = new ArrayList<>();
         Matcher starts = FRAGMENT.matcher(html);
         while (starts.find()) {
-            String classes = attrs(starts.group(2)).getOrDefault("class", "");
-            if (!List.of(SPACE.split(classes)).contains(cssClass)) {
+            Map<String, String> attributes = attrs(starts.group(2));
+            boolean selected = selector.startsWith("#")
+                    ? selector.substring(1).equals(attributes.get("id"))
+                    : List.of(SPACE.split(attributes.getOrDefault("class", ""))).contains(selector);
+            if (!selected) {
                 continue;
             }
             Matcher tags = insensitive("</?" + starts.group(1) + "\\b[^>]*>").matcher(html);

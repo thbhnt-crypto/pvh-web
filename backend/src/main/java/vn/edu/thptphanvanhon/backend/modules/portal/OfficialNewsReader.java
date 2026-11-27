@@ -2,10 +2,15 @@ package vn.edu.thptphanvanhon.backend.modules.portal;
 
 import java.io.IOException;
 import java.net.URI;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public final class OfficialNewsReader {
+
+    // These verified department article pages supply covers for city:news only.
+    private static final Set<String> COVER_ENRICHMENT_HOSTS = Set.of("gdthuongxuyen.hcm.edu.vn", "gdphothong.hcm.edu.vn");
 
     private final NewsSourceHttpClient client;
     private final OfficialNewsParser parser;
@@ -32,11 +37,13 @@ public final class OfficialNewsReader {
         for (int index = 0; index < Math.min(6, articles.size()); index++) {
             PortalNewsArticle article = articles.get(index);
             URI address = URI.create(article.href());
-            if (!article.photo().isEmpty() || !client.allows(address)) {
+            if (!article.photo().isEmpty() || !allowsCoverPage(address)) {
                 continue;
             }
             try {
-                String cover = parser.publishedCover(client.fetch(address), address);
+                String html = client.page(address, uri -> address.getHost().equals(uri.getHost()) && allowsCoverPage(uri),
+                        Duration.ofMillis(7500), "text/html, application/rss+xml, text/xml");
+                String cover = parser.publishedCover(html, address);
                 if (cover != null) {
                     enriched.set(index, article.withCover(cover));
                 }
@@ -45,5 +52,10 @@ public final class OfficialNewsReader {
             }
         }
         return List.copyOf(enriched);
+    }
+
+    private boolean allowsCoverPage(URI address) {
+        return (COVER_ENRICHMENT_HOSTS.contains(address.getHost()) || client.allows(address))
+                && PortalMarkup.ARTICLE_PATH.matcher(address.getRawPath()).find();
     }
 }
