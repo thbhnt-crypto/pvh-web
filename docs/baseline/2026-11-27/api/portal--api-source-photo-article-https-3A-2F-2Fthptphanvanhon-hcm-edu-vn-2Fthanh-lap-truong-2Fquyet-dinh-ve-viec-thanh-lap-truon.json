@@ -1,0 +1,17 @@
+{
+  "group": "portal",
+  "note": "ảnh bài viết (nhị phân)",
+  "request": {
+    "method": "GET",
+    "path": "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 110084,
+    "ms": 10,
+    "cacheControl": "public, max-age=180"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.424Z",
+  "bodySha256": "c231f20a8e4d645b10a5549deadc50703e84225c41b54ad2a07885101dd96bb1"
+}

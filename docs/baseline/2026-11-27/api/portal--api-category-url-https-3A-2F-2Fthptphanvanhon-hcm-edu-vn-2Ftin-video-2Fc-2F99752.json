@@ -1,0 +1,280 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-video%2Fc%2F99752"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 13051,
+    "ms": 16,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.252Z",
+  "shape": {
+    "articles": {
+      "array": 23,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 2,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/khoi-cong-du-an-xay-dung-mo-rong-va-cai-tao-truong-thpt-nguyen-du/ct/62774/581416",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/khoi-cong-du-an-xay-dung-mo-rong-va-cai-tao-truong-thpt-nguyen-du/ct/62774/581416",
+        "title": "Khởi công dự án xây dựng mở rộng và cải tạo trường THPT Nguyễn Du",
+        "date": "24/10/2026 08:16",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnguyendu/3f91d44c1263923dcb72_24102026822.jpg?w=600",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/ngay-hoi-trung-thu-nam-hoc-2026-2027/ct/71884/576754",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/ngay-hoi-trung-thu-nam-hoc-2026-2027/ct/71884/576754",
+        "title": "NGÀY HỘI TRUNG THU Năm học 2026 - 2027",
+        "date": "25/09/2026 20:55",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_9/25/cat-hinh_2592026213.jpg?w=600",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/truong-tieu-hoc-thcs-thpt-nam-sai-gon/ct/71884/572809",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/truong-tieu-hoc-thcs-thpt-nam-sai-gon/ct/71884/572809",
+        "title": "Trường Tiểu học - THCS - THPT Nam Sài Gòn",
+        "date": "12/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_8/13/17866029744252016702150720072764743195848294633872eaf7240c3337ea9906156f6794f62_13820261336.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/chuong-trinh-dong-dien-chao-mung-ky-niem-51-nam-ngay-giai-phong-mien-nam-thong/ct/71884/563628",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/chuong-trinh-dong-dien-chao-mung-ky-niem-51-nam-ngay-giai-phong-mien-nam-thong/ct/71884/563628",
+        "title": "Chương trình đồng diễn Chào mừng Kỷ niệm 51 năm Ngày giải phóng miền Nam, thống nhất đất nước (30/4/1975 - 30/4/2026)",
+        "date": "30/04/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_4/30/screenshot-314_3042026931.png?w=480&format=jpg",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/video-chuong-trinh-le-gio-quoc-to-hung-vuong-mung-10-thang-3-nam-2026/ct/71884/562935",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/video-chuong-trinh-le-gio-quoc-to-hung-vuong-mung-10-thang-3-nam-2026/ct/71884/562935",
+        "title": "Video chương trình Lễ Giỗ Quốc Tổ Hùng Vương mùng 10 tháng 3 năm 2026",
+        "date": "25/04/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_4/25/z776152232371071c65973315401fbf308743f8e3ce4e3_2542026175.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/truong-thpt-nguyen-du-to-chuc-ngay-hoi-tu-van-tuyen-sinh-lop-10-nam-2026/ct/62774/562532",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/truong-thpt-nguyen-du-to-chuc-ngay-hoi-tu-van-tuyen-sinh-lop-10-nam-2026/ct/62774/562532",
+        "title": "Trường thpt nguyễn du tổ chức ngày hội tư vấn tuyển sinh lớp 10 năm 2026",
+        "date": "21/04/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnguyendu/2026_4/21/capture_21420262310.jpg?w=480",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/video-tong-ket-hoi-trai-truyen-thong-263-nam-2026/ct/71884/562936",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/video-tong-ket-hoi-trai-truyen-thong-263-nam-2026/ct/71884/562936",
+        "title": "Video tổng kết Hội trại truyền thống 26/3 năm 2026",
+        "date": "26/03/2026",
+        "photo": "https://thptnamsaigon.hcm.edu.vn/Images/anh-tin-tuc-md.png",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/day-manh-stem-trong-giao-duc-trung-hoc-pho-thong/ct/62774/545682",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/day-manh-stem-trong-giao-duc-trung-hoc-pho-thong/ct/62774/545682",
+        "title": "Đẩy mạnh stem trong giáo dục trung học phổ thông",
+        "date": "07/11/2025",
+        "photo": "",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/hoi-trai-truyen-thong-263-nam-2025/ct/71884/526869",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/hoi-trai-truyen-thong-263-nam-2025/ct/71884/526869",
+        "title": "Hội trại truyền thống 26/3 năm 2025",
+        "date": "17/04/2025",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2025/thptnamsaigon/dacvinh86/2025_4/17/slide1_1742025210.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/chuong-trinh-trao-tang-qua-tai-xa-dong-giang-huyen-ham-thuan-bac-tinh-binh-thua/ct/71884/506895",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/chuong-trinh-trao-tang-qua-tai-xa-dong-giang-huyen-ham-thuan-bac-tinh-binh-thua/ct/71884/506895",
+        "title": "Chương trình trao tặng quà tại xã Đông Giang, huyện Hàm Thuận Bắc, tỉnh Bình Thuận năm 2024",
+        "date": "16/08/2024",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2024/thptnamsaigon/dacvinh86/2024_8/16/slide1_16820242248.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/full-le-tri-an-va-truong-thanh-nien-khoa-2021-2024-truong-thpt-nguyen-du/ct/62774/505532",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/full-le-tri-an-va-truong-thanh-nien-khoa-2021-2024-truong-thpt-nguyen-du/ct/62774/505532",
+        "title": "[FULL] Lễ tri ân và trưởng thành niên khóa 2021-2024 Trường THPT Nguyễn Du",
+        "date": "22/06/2024",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2024/thptnguyendu/2024_7/16/artboard-5400x_16720241117.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/gioi-thieu-truong-thpt-nam-sai-gon-nam-2024/ct/71884/500601",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/gioi-thieu-truong-thpt-nam-sai-gon-nam-2024/ct/71884/500601",
+        "title": "Giới thiệu trường THPT Nam Sài Gòn năm 2024",
+        "date": "09/04/2024",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2024/thptnamsaigon/dacvinh86/2024_4/9/mau-shdc_942024193.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/tac-hai-cua-ma-tuy-hoc-duong-va-mot-so-bien-phap-phong-tranh-nam-hoc-2023-2024/ct/71884/498703",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/tac-hai-cua-ma-tuy-hoc-duong-va-mot-so-bien-phap-phong-tranh-nam-hoc-2023-2024/ct/71884/498703",
+        "title": "Tác hại của ma túy học đường và một số biện pháp phòng tránh, năm học 2023 - 2024",
+        "date": "19/03/2024",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2024/thptnamsaigon/dacvinh86/2024_3/19/tuyen-truyen-ma-tuy-file-in_1932024114.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/le-so-ket-phat-thuong-hoc-ki-i-va-hoi-thu-heo-dat-nam-hoc-2023-2024/ct/71884/495669",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/le-so-ket-phat-thuong-hoc-ki-i-va-hoi-thu-heo-dat-nam-hoc-2023-2024/ct/71884/495669",
+        "title": "Lễ sơ kết - phát thưởng học kì I và hội thu heo đất năm học 2023 - 2024",
+        "date": "31/01/2024",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2024/thptnamsaigon/dacvinh86/2024_1/31/mau-shdc-2_3112024151.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/tu-hao-tuoi-tre-nguyen-du-2023/ct/62774/475502",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/tu-hao-tuoi-tre-nguyen-du-2023/ct/62774/475502",
+        "title": "Tự hào tuổi trẻ Nguyễn Du 2023",
+        "date": "31/03/2023",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/2023/shcm/thptnguyendu/anhhaydung/th5_44202310.jpg?w=480",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/ung-dung-ban-do-gis-trong-quan-ly-giao-duc-tai-thanh-pho-ho-chi-minh/ct/71884/466511",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/ung-dung-ban-do-gis-trong-quan-ly-giao-duc-tai-thanh-pho-ho-chi-minh/ct/71884/466511",
+        "title": "Ứng dụng bản đồ GIS trong quản lý giáo dục tại Thành phố Hồ Chí Minh",
+        "date": "18/10/2022",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnamsaigon/2022_10/bandoso_18102022844.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/huong-dan-thu-tuc-chuyen-truong-va-tiep-nhan-hoc-sinh-nam-hoc-2022-2023/ct/71884/466508",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/huong-dan-thu-tuc-chuyen-truong-va-tiep-nhan-hoc-sinh-nam-hoc-2022-2023/ct/71884/466508",
+        "title": "Hướng dẫn thủ tục chuyển trường và tiếp nhận học sinh Năm học 2022-2023",
+        "date": "18/10/2022",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnamsaigon/2022_10/chuyen-truong_18102022831.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/le-khai-giang-nam-hoc-2022-2023/ct/71884/464060",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/le-khai-giang-nam-hoc-2022-2023/ct/71884/464060",
+        "title": "Lễ Khai giảng Năm học 2022-2023",
+        "date": "15/09/2022",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnamsaigon/2022_9/Khaigiang/1_159202210.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/tin-video/le-tong-ket-va-khen-thuong-nam-hoc-2021-2022-bac-tieu-hoc/ct/71884/459307",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/le-tong-ket-va-khen-thuong-nam-hoc-2021-2022-bac-tieu-hoc/ct/71884/459307",
+        "title": "Lễ Tổng kết và Khen thưởng Năm học 2021-2022 (Bậc Tiểu học)",
+        "date": "22/06/2022",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnamsaigon/2022_6/Tongket-TiH/2-tih_226202214.jpg?w=480",
+        "sourceName": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/tap-luyen-the-thao-nang-cao-suc-khoe-cung-chung-song-an-toan-trong-dai-dich-cov/ct/62774/431497",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/tap-luyen-the-thao-nang-cao-suc-khoe-cung-chung-song-an-toan-trong-dai-dich-cov/ct/62774/431497",
+        "title": "Tập luyện thể thao - Nâng cao sức khỏe cùng chung sống an toàn trong đại dịch Covid-19",
+        "date": "16/05/2021",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnguyendu/2021_5/mq2_16520212155.jpg?w=480",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/nhieu-hinh-thuc-cho-bai-kiem-tra-noi-lo-diem-ao/ct/62774/403583",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/nhieu-hinh-thuc-cho-bai-kiem-tra-noi-lo-diem-ao/ct/62774/403583",
+        "title": "Nhiều hình thức cho bài kiểm tra, nỗi lo \"điểm ảo\"",
+        "date": "19/10/2019",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnguyendu/2019-2020/scvnNewFolder/dcc850e8e7aa01f458bb_210201911.jpg?w=480",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/co-mot-nguoi-thay-hieu-truong-dac-biet-giua-sai-gon/ct/62774/344807",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/co-mot-nguoi-thay-hieu-truong-dac-biet-giua-sai-gon/ct/62774/344807",
+        "title": "Có một người thầy hiệu trưởng đặc biệt giữa Sài Gòn",
+        "date": "26/11/2018",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnguyendu/2018_2019/2_Halloween/nguyendu3.jpg?w=480",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      },
+      {
+        "id": "thptnguyendu.hcm.edu.vn/tin-video/tphcm-trien-khai-chuoi-hoat-dong-trang-bi-ky-nang-cho-hoc-sinh-dau-nam-hoc-moi/ct/62774/306283",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/tphcm-trien-khai-chuoi-hoat-dong-trang-bi-ky-nang-cho-hoc-sinh-dau-nam-hoc-moi/ct/62774/306283",
+        "title": "TPHCM triển khai chuỗi hoạt động trang bị kỹ năng cho học sinh đầu năm học mới",
+        "date": "11/09/2018",
+        "photo": "https://filethpt.hcm.shieldix.app/UploadImages/thptnguyendu/2018_2019/tphcm-trien-khai-chuoi-hoat-dong-trang-bi-ky-nang-cho-hoc-sinh-dau-nam-hoc-moi-thumbnail-613136.png?w=480",
+        "sourceName": "Trường THPT Nguyễn Du",
+        "external": true
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trường THPT Nguyễn Du",
+        "href": "https://thptnguyendu.hcm.edu.vn/tin-video/c/62774",
+        "checkedAt": "2026-11-27T16:05:13.085Z",
+        "cached": false
+      },
+      {
+        "name": "Trường TH, THCS và THPT Nam Sài Gòn",
+        "href": "https://thptnamsaigon.hcm.edu.vn/tin-video/c/71884/1",
+        "checkedAt": "2026-11-27T16:05:13.071Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.085Z",
+    "cached": false
+  }
+}

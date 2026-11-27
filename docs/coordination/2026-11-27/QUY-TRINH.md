@@ -25,8 +25,9 @@ Tất cả nằm trong thư mục này của **bản chính** (`D:\Đồ án chu
 | `questions/<MÃ>-Q<n>.md` | Codex/AGY | Câu hỏi cần Claude trả lời; Claude trả lời ngay trong file |
 | `contracts/*.md` | Bên được giao | Hợp đồng API, danh mục giao diện |
 | `evidence/<MÃ>/` | Bên làm việc đó | Ảnh chụp, log test, JSON so sánh |
+| `mailbox/` | Cả 3 bên | **Hộp thư chung**: mỗi tin nhắn một file `<thời gian>--<từ>--<đến>--<chủ đề>.md`. Cách dùng: [mailbox/README.md](mailbox/README.md). Đọc hộp thư lúc bắt đầu việc, sau mỗi commit, trước khi báo xong |
 
-Codex và AGY **chỉ ghi** vào `reports/`, `questions/`, `contracts/`, `evidence/` của bản chính (đúng mã việc của mình). Không sửa file nào khác trong bản chính.
+Codex và AGY **chỉ ghi** vào `reports/`, `questions/`, `contracts/`, `evidence/`, `mailbox/` của bản chính (đúng mã việc của mình). Không sửa file nào khác trong bản chính.
 
 ## 3. Git, thư mục làm việc, cổng
 

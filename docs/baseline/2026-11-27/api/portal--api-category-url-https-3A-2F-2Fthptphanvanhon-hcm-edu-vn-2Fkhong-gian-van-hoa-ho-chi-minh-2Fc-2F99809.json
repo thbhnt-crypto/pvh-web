@@ -1,0 +1,202 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fkhong-gian-van-hoa-ho-chi-minh%2Fc%2F99809"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 7171,
+    "ms": 8,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.350Z",
+  "shape": {
+    "articles": {
+      "array": 15,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 1,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/phat-huy-vai-tro-hat-nhan-chinh-tri-o-khu-dan-cu2.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/phat-huy-vai-tro-hat-nhan-chinh-tri-o-khu-dan-cu2.html",
+        "title": "Phát huy vai trò hạt nhân chính trị ở khu dân cư",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/hoc-bac-de-sang-y-duc-vung-chuyen-mon.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/hoc-bac-de-sang-y-duc-vung-chuyen-mon.html",
+        "title": "Học Bác để sáng y đức, vững chuyên môn",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/tu-pac-bo-doc-van-hoa-ho-chi-minh.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/tu-pac-bo-doc-van-hoa-ho-chi-minh.html",
+        "title": "Từ Pác Bó, đọc văn hóa Hồ Chí Minh",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/suc-song-khong-gian-van-hoa-ho-chi-minh-bai-cuoi-cong-dong-chung-tay-gin-giu.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/suc-song-khong-gian-van-hoa-ho-chi-minh-bai-cuoi-cong-dong-chung-tay-gin-giu.html",
+        "title": "Sức sống không gian văn hóa Hồ Chí Minh - Bài cuối: Cộng đồng chung tay gìn giữ",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/suc-song-khong-gian-van-hoa-ho-chi-minh-bai-2-mo-loi-tren-khong-gian-so.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/suc-song-khong-gian-van-hoa-ho-chi-minh-bai-2-mo-loi-tren-khong-gian-so.html",
+        "title": "Sức sống không gian văn hóa Hồ Chí Minh - Bài 2: Mở lối trên không gian số",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/suc-song-khong-gian-van-hoa-ho-chi-minh-bai-1-dua-van-hoa-ve-cong-dong.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/suc-song-khong-gian-van-hoa-ho-chi-minh-bai-1-dua-van-hoa-ve-cong-dong.html",
+        "title": "Sức sống không gian văn hóa Hồ Chí Minh - Bài 1: Đưa văn hóa về cộng đồng",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/dang-vien-tre-lan-toa-tinh-than-thuc-hanh.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/dang-vien-tre-lan-toa-tinh-than-thuc-hanh.html",
+        "title": "Đảng viên trẻ lan tỏa tinh thần thực hành",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/hoc-va-thuc-hanh-theo-bac-ho-khoi-day-khat-vong-cong-hien-trong-ky-nguyen-moi.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/hoc-va-thuc-hanh-theo-bac-ho-khoi-day-khat-vong-cong-hien-trong-ky-nguyen-moi.html",
+        "title": "Học và thực hành theo Bác Hồ, khơi dậy khát vọng cống hiến trong kỷ nguyên mới",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/muong-coi-dua-viec-hoc-va-thuc-hanh-theo-bac-vao-cuoc-song.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/muong-coi-dua-viec-hoc-va-thuc-hanh-theo-bac-vao-cuoc-song.html",
+        "title": "Mường Cơi đưa việc học và thực hành theo Bác vào cuộc sống",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/hoc-va-lam-theo-bac/lan-toa-nhung-tam-guong-sang-hoc-va-lam-theo-bac.html",
+        "href": "https://hochiminh.vn/hoc-va-lam-theo-bac/lan-toa-nhung-tam-guong-sang-hoc-va-lam-theo-bac.html",
+        "title": "Lan toả những tấm gương sáng học và làm theo Bác",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/co-quan-dang-trung-uong/huong-dan-xay-dung-bo-hoc-lieu-so-tuong-tac-cao-ve-tu-tuong-dao-duc-phong-cach-ho-chi-minh.html",
+        "href": "https://hochiminh.vn/co-quan-dang-trung-uong/huong-dan-xay-dung-bo-hoc-lieu-so-tuong-tac-cao-ve-tu-tuong-dao-duc-phong-cach-ho-chi-minh.html",
+        "title": "Hướng dẫn xây dựng Bộ học liệu số tương tác cao về tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh",
+        "date": "",
+        "photo": "https://hochiminh.vn/publish/thumbnail/2006988/480x320xdefault/upload/2006988/20261120/Bac_Ho_5-11-1961_a3316.jpg",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/tin-tuc/dua-nhung-tam-guong-hoc-va-lam-theo-bac-den-gan-hon-voi-cong-chung.html",
+        "href": "https://hochiminh.vn/tin-tuc/dua-nhung-tam-guong-hoc-va-lam-theo-bac-den-gan-hon-voi-cong-chung.html",
+        "title": "Đưa những tấm gương học và làm theo Bác đến gần hơn với công chúng",
+        "date": "",
+        "photo": "https://hochiminh.vn/publish/thumbnail/2006988/480x320xdefault/upload/2006988/20261113/potal-trien-lam-anh-e2809ctu-di-san-den-ngoai-giao-van-hoae2809d-thu-hut-du-khach-tham-quan-stand_bcf9f.jpg",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/tinh-thanh-uy/ha-noi-gan-thuc-hanh-theo-bac-voi-giai-quyet-nhung-van-de-dan-sinh.html",
+        "href": "https://hochiminh.vn/tinh-thanh-uy/ha-noi-gan-thuc-hanh-theo-bac-voi-giai-quyet-nhung-van-de-dan-sinh.html",
+        "title": "Hà Nội gắn thực hành theo Bác với giải quyết những vấn đề dân sinh",
+        "date": "",
+        "photo": "https://hochiminh.vn/publish/thumbnail/2006988/480x320xdefault/upload/2006988/20261110/Tin1011_19ec9.jpg",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/tin-tuc/lan-toa-nhung-dien-hinh-hoc-tap-va-thuc-hanh-theo-bac-khoi-day-khat-vong-but-pha.html",
+        "href": "https://hochiminh.vn/tin-tuc/lan-toa-nhung-dien-hinh-hoc-tap-va-thuc-hanh-theo-bac-khoi-day-khat-vong-but-pha.html",
+        "title": "Lan tỏa những điển hình học tập và thực hành theo Bác, khơi dậy khát vọng bứt phá",
+        "date": "",
+        "photo": "https://hochiminh.vn/publish/thumbnail/2006988/480x320xdefault/upload/2006988/20261106/1_2314c.jpg",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      },
+      {
+        "id": "hochiminh.vn/tin-tuc/hai-phong-ky-niem-80-nam-bac-ho-ve-tham-day-manh-hoc-tap-va-lam-theo-loi-bac.html",
+        "href": "https://hochiminh.vn/tin-tuc/hai-phong-ky-niem-80-nam-bac-ho-ve-tham-day-manh-hoc-tap-va-lam-theo-loi-bac.html",
+        "title": "Hải Phòng kỷ niệm 80 năm Bác Hồ về thăm, đẩy mạnh học tập và làm theo lời Bác",
+        "date": "",
+        "photo": "https://hochiminh.vn/publish/thumbnail/2006988/480x320xdefault/upload/2006988/20261022/img-2026-10-20_879d5.jpg",
+        "sourceName": "Trang thông tin điện tử Hồ Chí Minh",
+        "external": true
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trang thông tin điện tử Hồ Chí Minh",
+        "href": "https://hochiminh.vn/tin-tuc",
+        "checkedAt": "2026-11-27T16:06:42.965Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:06:42.965Z",
+    "cached": false
+  }
+}

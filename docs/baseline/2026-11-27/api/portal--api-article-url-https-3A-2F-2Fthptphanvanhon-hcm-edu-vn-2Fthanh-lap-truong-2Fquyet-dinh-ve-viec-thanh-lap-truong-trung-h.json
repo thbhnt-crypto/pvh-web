@@ -1,0 +1,78 @@
+{
+  "group": "portal",
+  "note": "bài viết",
+  "request": {
+    "method": "GET",
+    "path": "/api/article?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 4520,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.413Z",
+  "shape": {
+    "contentLinks": {
+      "array": 0
+    },
+    "date": "string",
+    "files": {
+      "array": 2,
+      "of": {
+        "href": "string",
+        "pdf": "boolean",
+        "preview": "string",
+        "title": "string"
+      }
+    },
+    "href": "string",
+    "images": {
+      "array": 1,
+      "of": {
+        "alt": "string",
+        "src": "string"
+      }
+    },
+    "photo": "string",
+    "qr": "string",
+    "related": {
+      "array": 0
+    },
+    "summary": "string",
+    "title": "string",
+    "views": "string"
+  },
+  "body": {
+    "title": "Quyết định về việc thành lập Trường Trung học phổ thông Phan Văn Hớn trực thuộc Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh",
+    "href": "https://thptphanvanhon.hcm.edu.vn/thanh-lap-truong/quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc/ct/99762/570122",
+    "date": "14/07/2026 15:54",
+    "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_7/14/anh_thong_bao/chatgpt-image-180825-20-thg-7-2026_2072026189.png?w=800&format=jpg",
+    "summary": "",
+    "views": "1.680 lượt xem",
+    "related": [],
+    "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjoAAAI6AQAAAAAGM99tAAAEfklEQVR4nO2da2rkMBCEDTnAHClXnyPlAAEFq7v64ZlkF3YhPfD5h2PHVg0UJanVD/lY/+e4HwDBETqiizCMMEIyizBBYkRgH2FDdvP48ONtrfXxttb9ttbx3lg63j+OY91vn0fe2rHfAwiORurIGp0Yfjpf2JDxCxv8vDKM/TTbAgRHM3WkZ676hnYct8/DTt7crxwXIDh6BR2dw/t9TwNLA/1x23/3g/PYMwBAcPRSOnLrRc198D/OludpN9q4AMHRK+hotWfWcneRnAZsyD9/Jgz7H+wjgOBogo5iKap+8henn9e0AMHRAB0VX8o55Of7uTy1B7vv7Amhu2AAgqOROpLgcwG67fL+wOz3c1Fqq9V8ABAcDdWRNbeWdu9eFTPO7SRTR6vVbcQDBEezdWQ3bo2nq7DOBWH+VJfixWAHCI5G6UjeEh/eFd7RevQMYSaaIprn/54sRQGCozk6av4VxX0shNkiQD5JmMGeDnSA4GiojmogvvvE3XSXmW6zgn66OssBgqOROrLhXTa4De+K2tvVdoyXBJRYmfZZBCA4GqWji5kuK0f5VS0zxW16t2gAgqPhOqp+E4tZyvGy+4kH53MucMhnswhAcDRDR+5fkb9Q1sueASpGLlQLBkBwNFZHsmhklqeVswd6G/JLMNNvS6kDQHA0VEc1n1tZVQ6pQE8v2DGr/bGLAARHg3QUS0yfAeQ+lKsw34/0QaEBBEdzdeQ3OZTbyO4lDKV6wTwtxbn4PEwPEBwN0lEGetx5ElVoNYOqHdlZAIKjmTrKFJPWMWoiobkKs7P4LUBwNFdHl1yqUvCe9k44WUodw16Z1sEfIDgapqOi+jhFbLOclA6r/hQmEUBwNFZH7jncc0EsQC8lDNeKs8cwPUBwNElH6eaO2mD3F3Y7poXpywEQHI3UUb7g+dwR8rEAp8KaOfgXewcgOBqro+giNY1qXcKV2s8ht516kskCEByN0lGrElZnyexYGfGZglXK0wCCo7E6iqp35VJFZKe4W/RKzb56NGsAgqNROmolZmWjtJIv6FeKaIZtAxAcjdVRlgpHRmCmcpctTCJM30JDAMHRUB3VmgWN8VmwU0f76xaZj1FRgOBojo5q86hPuF9aRhDf7XevcgAIjubqqIZy2uZp1ZeSYfp0ludmJgDB0UAd5VY7dfeSSPku5ry9F0b8NR0WIDgapaNSIxkFwhnoybBm27BHW9G3vgYQHM3SkbL/9O9W9V5mhdxkTWF6gOBoro4eQj7lwx9u4GSdfDv+FMwECI5+U0d55M4OPrzHL/hoHx+WfJoOCxAcjdLRRfCXVajCQAL3des38X6A4GiQjmI3y9wEU87ylh2bW2SGNxEgOJqso/LJVHkEVy9hiMRYJVn5A4Dg6EV0VNO7y4RQ4z5RqBZFPADB0XAdld6RjXLHKbnNv/ngDUBwNExHMmtaCUMG4vOzIOEsz74DEByN1VEaKdXJkhvL5xeuY7dXa/79t1cBgqPf19G/HwDBETqiizCMMEIyizBBYkRgH2FDrjCPvwDMo1RbQT6tHwAAAABJRU5ErkJggg==",
+    "files": [
+      {
+        "title": "Tải 20052026qdthanhlaptruongthptphanvanhonsigned.pdf",
+        "href": "https://thptphanvanhon.hcm.edu.vn/tai/0Y1UyRk5fNQoWcLkr5kOhc_rU4H2OSbD3JFdFEabvoaqgocwRx9u80155pKCLt06kIZvGVAP1JUNdHFQNdVJ4Fk3xWL8Zs23o_y0jIxWgSVOhYcZ6IzkYger84s6fn6iEXFSHq62dgVdo_gVf4nLs_lJmESZSagD-ROu2NwOzBRTL390nEfGGqDWzQWoMMFInxyiF76b/TgxZesSVAX4XMjT20_DaK0SjAIyh2N3DL2isM9qRn7F2QJtcuPlpI0EpDsvdIsYnQc2tzK3p43vWMFnyhPmOkOQaCT2kPFIDvEkJPipUj6TFSDk0/20052026qdthanhlaptruongthptphanvanhonsigned.pdf",
+        "preview": "https://thptphanvanhon.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/7cbed0e37d972100fc82f57c275c71b8.pdf/20052026qdthanhlaptruongthptphanvanhonsigned-147202615.pdf&urlgoc=%2Ftai%2Fjc63lm3Ehvw9s7jF2vw-tehUtGWKeDSIuVgO9qNIEYW8bI9nwH9K1BKtYyLw-QjVF4n0Ji2R1Hf4Xn7fMkjloRama0sdXbkij26eQLVgtFutkQ7XtoM8XOoTF_ATMb_gJraQEb2GmZOoAGHqizRRN8s-nWbksDTnNKBIR758MV2zq6fyE0rqJlbxR-R_SY6og4PL6Ave%2FMEGoMBTS6WxFcKfu4n5C_2eFfM6BneRf0eLn05iUXPDO-Q28tVLE0KsHm4RzU24AxIaRGDu6zQuzBg24ngELJBPAAcp6ScC9OTojV082s6GxlpPtThcibrm2KiYkSg%2F20052026qdthanhlaptruongthptphanvanhonsigned-147202615.pdf",
+        "pdf": true
+      },
+      {
+        "title": "Tải 1582quyet-dinh-cap-phep-h.pdf",
+        "href": "https://thptphanvanhon.hcm.edu.vn/tai/T9HuYJuRbM3Bs8GOXbc3_RQoVx4E0CSc8-oXYjidXL5w5o256UDNIFyH4qQ8POib0nXe9zR54RGlgNFvtJ5lRiYyBVwRtWcQSrFBj2n_Nj5qt_1jf7oClWke2AUuWKvtEL0OD1YsZyjRsMvVWy8USmmR7Gxqx3SaPNZ95t01goORrwamkPPc0_ULumCDgQK2BNu_dpQn/a9aR6ANOKmKax8fY1rb9SDhngZsHJjez67sPSkrLzj47akcjjKjYtO1YNRyl_ailbd69qkyjz3IZOSdE0VNnQe_w9D0hDCehVv9qR5lBnhn0wWpDlkWfMA/1582quyet-dinh-cap-phep-h.pdf",
+        "preview": "https://thptphanvanhon.hcm.edu.vn/ViewFilePdf?urlpdf=upload/tai-tep/4bf3282527cc0d35de0f1c483ceab507.pdf/1582quyet-dinh-ca-147202616.pdf&urlgoc=%2Ftai%2F1ZgLdBETIdw_g8XHHKo-g6iDZ_sXgRdrEc4xJnohT6ZoPKpn5zCi18_zAdFxO4nXdubMJKm8aDmKvHStXhR2O7vOtIQzPnnn-aLR2GisCYtCrwZ7lTCTlI2fORW214-vr2BaiGHB-AbyJ6zXeIezSuUNzBpFajPKIZDKpmm7L2k4p2ednxcVga1j8wdiZaCYqNOMZwcs%2FasHVE5NBaECa-oqDoI3pngNP6JG8BZUWd7jpg-SDD8w0pw_MYu6SAyL8OjxdEqxvNPQu9L87gzKdjgaPFxn1HLwBcRtGmEdfFcR63FmyaTVr5-XvMqDt-Nv_%2F1582quyet-dinh-ca-147202616.pdf",
+        "pdf": true
+      }
+    ],
+    "images": [
+      {
+        "src": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_7/14/anh_thong_bao/chatgpt-image-180825-20-thg-7-2026_2072026189.png?w=800&format=jpg",
+        "alt": "Ảnh đại diện"
+      }
+    ],
+    "contentLinks": []
+  }
+}

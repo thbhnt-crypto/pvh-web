@@ -1,0 +1,250 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fcong-tac-phap-che%2Fc%2F99812"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 11889,
+    "ms": 15,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.305Z",
+  "shape": {
+    "articles": {
+      "array": 17,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string",
+        "topic": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 3,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:15",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+        "title": "Nghị định số 232/2026/NĐ-CP của Chính phủ: Quy định về vị trí việc làm viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:08",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130",
+        "title": "Nghị định số 406/2026/NĐ-CP về quản lý, sử dụng số lượng người làm việc trong đơn vị sự nghiệp công lập - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 14:27",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123",
+        "title": "Quyết định số 3307/QĐ-BGDĐT về phê duyệt Tài liệu và Infographic hướng dẫn triển khai, tuyên truyền khai thác, sử dụng mạng an toàn cho học sinh - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 09:55",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-1611-den-22112026/ct/100060/584678",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-1611-den-22112026/ct/100060/584678",
+        "title": "Khẩu hiệu pháp luật tuần 16/11 đến 22/11/2026",
+        "date": "15/11/2026 20:43",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/18/16-22-11-2026_181120262144.jpg?w=600",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/phien-toa-gia-dinh-bai-hoc-tu-phap-luat/ct/100060/584229",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/phien-toa-gia-dinh-bai-hoc-tu-phap-luat/ct/100060/584229",
+        "title": "Phiên tòa giả định – bài học từ pháp luật",
+        "date": "14/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/16/hinh-dai-dien_16112026659.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0911-den-15112026/ct/100060/584679",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0911-den-15112026/ct/100060/584679",
+        "title": "Khẩu hiệu pháp luật tuần 09/11 đến 15/11/2026",
+        "date": "08/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/18/09-15-11-2026_181120262143.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0211-den-08112026/ct/100060/584680",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0211-den-08112026/ct/100060/584680",
+        "title": "Khẩu hiệu pháp luật tuần 02/11 đến 08/11/2026",
+        "date": "01/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/18/khau-hieu-tuan-02-08-11-2026_181120262156.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-danh-muc-18-thong-tu-cua-tong-thanh-tra-chinh-phu-bi-bai-bo/ct/100060/577090",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-danh-muc-18-thong-tu-cua-tong-thanh-tra-chinh-phu-bi-bai-bo/ct/100060/577090",
+        "title": "Phổ biến Danh mục 18 Thông tư của Tổng Thanh tra Chính phủ bị bãi bỏ",
+        "date": "28/09/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_9/28/truyen-thongdanh-muc-18-thong-tu-cua-tong-thanh-tra-chinh-phu-bi-bai-bo_28920261710.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-chi-thi-so-49ct-ubnd-ve-cong-tac-tuyen-chon-goi-cong-dan-n/ct/100060/573601",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-chi-thi-so-49ct-ubnd-ve-cong-tac-tuyen-chon-goi-cong-dan-n/ct/100060/573601",
+        "title": "Triển khai thực hiện Chỉ thị số 49/CT-UBND về công tác tuyển chọn, gọi công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân năm 2027",
+        "date": "20/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_8/21/hinh-trien-trai-ct49_2182026941.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-bo-quy-tac-ung-xu-van-hoa-tren-moi-truong-so/ct/100060/573597",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-bo-quy-tac-ung-xu-van-hoa-tren-moi-truong-so/ct/100060/573597",
+        "title": "Triển khai Bộ Quy tắc ứng xử văn hóa trên môi trường số",
+        "date": "20/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_8/21/hinh-trien-khai-quy-tac-ung-xu-van-hoa-tren-mt-so_2182026927.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/boi-duong-tap-huan-ly-luan-chinh-tri-he-nam-2026-cho-doi-ngu-can-bo-quan-ly-gia/ct/100060/573506",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/boi-duong-tap-huan-ly-luan-chinh-tri-he-nam-2026-cho-doi-ngu-can-bo-quan-ly-gia/ct/100060/573506",
+        "title": "Bồi dưỡng, tập huấn lý luận chính trị hè năm 2026 cho đội ngũ cán bộ quản lý, giáo viên",
+        "date": "16/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/1-hinh-hoc-ct-he-2026_2082026137.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-van-ban-ve-cong-tac-cai-cach-hanh-chinh-chuyen-doi-so-gan-voi-yeu-cau/ct/100060/574875",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-van-ban-ve-cong-tac-cai-cach-hanh-chinh-chuyen-doi-so-gan-voi-yeu-cau/ct/100060/574875",
+        "title": "Phổ biến văn bản về công tác cải cách hành chính, chuyển đổi số gắn với yêu cầu phòng, chống tham nhũng, lãng phí, tiêu cực Thành phố",
+        "date": "13/08/2026",
+        "photo": "",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-ke-hoach-truyen-thong-chinh-sach-ve-du-thao-nghi-quyet-quy-dinh-muc-ho/ct/100060/574874",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-ke-hoach-truyen-thong-chinh-sach-ve-du-thao-nghi-quyet-quy-dinh-muc-ho/ct/100060/574874",
+        "title": "Phổ biến Kế hoạch truyền thông chính sách về Dự thảo Nghị quyết quy định mức hỗ trợ chi phí học bơi và chi phí vận chuyển phục vụ tổ chức dạy bơi an toàn cho học sinh, học viên tại các cơ sở giáo dục phổ thông và cơ sở giáo dục thường xuyên trên địa bàn Thành phố Hồ Chí Minh",
+        "date": "13/08/2026",
+        "photo": "",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-luat-vien-chuc-so-1292025qh15-va-cac-nghi-dinh-cua-chinh-phu-thi-han/ct/100060/572449",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-luat-vien-chuc-so-1292025qh15-va-cac-nghi-dinh-cua-chinh-phu-thi-han/ct/100060/572449",
+        "title": "Triển khai Luật Viên chức số 129/2025/QH15 và các Nghị định của Chính phủ thi hành Luật Viên chức số 129/2025/QH15",
+        "date": "10/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_8/10/hinh-trien-khai-luat-vien-chuc-so-129-va-cac-vb-huong-dan-thi-hanh_10820261832.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-cam-nang-huong-dan-hoat-dong-the-luc-nang-cao-suc-khoe-cho-cong-dong-t/ct/100060/575501",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-cam-nang-huong-dan-hoat-dong-the-luc-nang-cao-suc-khoe-cho-cong-dong-t/ct/100060/575501",
+        "title": "Phổ biến \"Cẩm nang hướng dẫn hoạt động thể lực nâng cao sức khỏe cho cộng đồng\" trong các cơ sở giáo dục",
+        "date": "10/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_9/14/hinh-trien-khai-cam-nang_1492026917.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-nghi-dinh-so-2342026nd-cp-ngay-26-thang-6-nam-2026-cua-chi/ct/100060/575496",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-nghi-dinh-so-2342026nd-cp-ngay-26-thang-6-nam-2026-cua-chi/ct/100060/575496",
+        "title": "Triển khai thực hiện Nghị định số 234/2026/NĐ-CP ngày 26 tháng 6 năm 2026 của Chính phủ quy định về xử lý kỷ luật viên chức",
+        "date": "31/07/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_9/14/hinh-trien-khai-nd-234_1492026910.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trường THPT Trường Chinh",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/c/100060",
+        "checkedAt": "2026-11-27T16:05:13.009Z",
+        "cached": false
+      },
+      {
+        "name": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "href": "https://hssv.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:12.922Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:13.154Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.154Z",
+    "cached": false
+  }
+}

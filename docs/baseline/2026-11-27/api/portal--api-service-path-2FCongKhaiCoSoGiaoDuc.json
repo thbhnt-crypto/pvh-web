@@ -1,0 +1,55 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2FCongKhaiCoSoGiaoDuc"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 221,
+    "ms": 6,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.082Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "counts": {
+      "array": 0
+    },
+    "empty": "string",
+    "fields": {
+      "array": 3,
+      "of": {
+        "name": "string",
+        "options": {
+          "array": 0
+        }
+      }
+    }
+  },
+  "body": {
+    "fields": [
+      {
+        "name": "phong",
+        "options": []
+      },
+      {
+        "name": "loaitruong",
+        "options": []
+      },
+      {
+        "name": "loaihinh",
+        "options": []
+      }
+    ],
+    "counts": [],
+    "articles": [],
+    "empty": "Không tìm thấy kết quả nào",
+    "checkedAt": "2026-11-27T16:06:44.825Z"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftuyen-sinh-lop-10%2Fc%2F99766"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 1056,
+    "ms": 8,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.331Z",
+  "shape": {
+    "articles": {
+      "array": 1,
+      "of": {
+        "date": "string",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "section": "string",
+        "sourceName": "string",
+        "summary": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 3,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "571092",
+        "section": "99765",
+        "title": "Thông báo về việc thông tin danh sách lớp 10 và việc đăng ký nhu cầu mượn sách giáo khoa năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-ve-viec-thong-tin-danh-sach-lop-10-va-viec-dang-ky-nhu-cau-muon-sach/ct/99765/571092",
+        "photo": "",
+        "date": "26/07/2026 01:37",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trường THPT Phan Văn Hớn",
+        "href": "https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1",
+        "checkedAt": "2026-11-27T16:05:12.928Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:13.487Z",
+        "cached": false
+      },
+      {
+        "name": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "href": "https://vqa.moet.gov.vn/vi/news/rss/",
+        "checkedAt": "2026-11-27T16:05:12.965Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.487Z",
+    "cached": false
+  }
+}

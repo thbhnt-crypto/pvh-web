@@ -1,0 +1,210 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fphong-chong-ma-tuy-hiv-aids%2Fc%2F99813"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 8628,
+    "ms": 12,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.321Z",
+  "shape": {
+    "articles": {
+      "array": 13,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string",
+        "topic": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 3,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/tin-khan-thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem/ctfull/39808/90910",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/tin-khan-thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem/ctfull/39808/90910",
+        "title": "(Tin khẩn) : Thành phố hồ chí minh hưởng ứng lễ phát động học sinh, sinh viên nghiêm chỉnh chấp hành pháp luật về phòng, chống ma túy năm 2026",
+        "date": "21/10/2026 09:12",
+        "photo": "https://f1.hcm.edu.vn/UploadImages/hcmedu/news/2026/hssv/uyen/2026_10/21/add_21102026915.jpg?w=320",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910",
+        "title": "THÀNH PHỐ HỒ CHÍ MINH HƯỞNG ỨNG LỄ PHÁT ĐỘNG HỌC SINH, SINH VIÊN NGHIÊM CHỈNH CHẤP HÀNH PHÁP LUẬT VỀ PHÒNG, CHỐNG MA TÚY NĂM 2026 - Phòng Học sinh, sinh viên",
+        "date": "21/10/2026 09:12",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/tp-ho-chi-minh-chu-dong-tim-ca-hiv-huong-toi-chuyen-giao-ben-vung-ies2jY.html",
+        "href": "https://hcdc.vn/tp-ho-chi-minh-chu-dong-tim-ca-hiv-huong-toi-chuyen-giao-ben-vung-ies2jY.html",
+        "title": "TP. Hồ Chí Minh: Chủ động tìm ca HIV, hướng tới chuyển giao bền vững",
+        "date": "24/09/2026",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai2/images/tp-ho-chi-minh-chu-dong-tim-ca-hiv-huong-toi-chuyen-giao-ben-vung/images/news-17902328823cd769fc25.jpeg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/nuoi-con-bang-sua-me-o-san-phu-nhiem-hiv-nhung-dieu-can-biet-dN5mXG.html",
+        "href": "https://hcdc.vn/nuoi-con-bang-sua-me-o-san-phu-nhiem-hiv-nhung-dieu-can-biet-dN5mXG.html",
+        "title": "Nuôi con bằng sữa mẹ ở sản phụ nhiễm HIV: Những điều cần biết",
+        "date": "05/08/2026",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/nuoi-con-bang-sua-me-o-san-phu-nhiem-hiv-nhung-dieu-can-biet/images/f0235ccc8a5e0b00524f.jpg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/danh-sach-cac-don-vi-cung-cap-dich-vu-tu-van-xet-nghiem-hiv-tai-thanh-pho-ho-chi-minh-CaSc8Z.html",
+        "href": "https://hcdc.vn/danh-sach-cac-don-vi-cung-cap-dich-vu-tu-van-xet-nghiem-hiv-tai-thanh-pho-ho-chi-minh-CaSc8Z.html",
+        "title": "Danh sách các đơn vị cung cấp dịch vụ tư vấn xét nghiệm HIV tại Thành phố Hồ Chí Minh",
+        "date": "30/12/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/mod1/images/danh-sach-cac-don-vi-cung-cap-dich-vu-tu-van-xet-nghiem-hiv-tai-thanh-pho-ho-chi-minh/images/Thumnail%20(16).png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/xet-nghiem-hiv--biet-de-bao-ve-suc-khoe-cua-chinh-ban-akCql2.html",
+        "href": "https://hcdc.vn/xet-nghiem-hiv--biet-de-bao-ve-suc-khoe-cua-chinh-ban-akCql2.html",
+        "title": "Xét nghiệm HIV - Biết để bảo vệ sức khỏe của chính bạn",
+        "date": "30/12/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/mod1/images/xet-nghiem-hiv--biet-de-bao-ve-suc-khoe-cua-chinh-ban/images/Thumnail%20(14).png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/ttyt-khu-vuc-tan-binh-trien-khai-cac-hoat-dong-huong-ung-ngay-the-gioi-phong-chong-aids-lqA1Gs.html",
+        "href": "https://hcdc.vn/ttyt-khu-vuc-tan-binh-trien-khai-cac-hoat-dong-huong-ung-ngay-the-gioi-phong-chong-aids-lqA1Gs.html",
+        "title": "TTYT khu vực Tân Bình: Triển khai các hoạt động hưởng ứng Ngày Thế giới phòng, chống AIDS",
+        "date": "07/12/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai2/images/ttyt-khu-vuc-tan-binh-trien-khai-cac-hoat-dong-huong-ung-ngay-the-gioi-phong-chong-aids/images/news-1765079250775ef5eb33.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/6-lam-tuong-pho-bien-ve-hivaids-XQNxKv.html",
+        "href": "https://hcdc.vn/6-lam-tuong-pho-bien-ve-hivaids-XQNxKv.html",
+        "title": "6 lầm tưởng phổ biến về HIV/AIDS",
+        "date": "30/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/6-lam-tuong-pho-bien-ve-hivaids/images/Thumbnail%2030.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/thanh-pho-ho-chi-minh-to-chuc-le-mit-tinh-cap-quoc-gia-huong-ung-35-nam-viet-nam-ung-pho-voi-hivaids-elgsZG.html",
+        "href": "https://hcdc.vn/thanh-pho-ho-chi-minh-to-chuc-le-mit-tinh-cap-quoc-gia-huong-ung-35-nam-viet-nam-ung-pho-voi-hivaids-elgsZG.html",
+        "title": "Thành phố Hồ Chí Minh tổ chức Lễ mít tinh cấp quốc gia hưởng ứng 35 năm Việt Nam ứng phó với HIV/AIDS",
+        "date": "29/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/thanh-pho-ho-chi-minh-to-chuc-le-mit-tinh-cap-quoc-gia-huong-ung-35-nam-viet-nam-ung-pho-voi-hivaids/images/Screenshot_20251129_144200_Docs.jpg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/hieu-dung-ve-hivaids-fJSqGC.html",
+        "href": "https://hcdc.vn/hieu-dung-ve-hivaids-fJSqGC.html",
+        "title": "[Hiểu đúng về HIV/AIDS]",
+        "date": "29/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/hieu-dung-ve-hivaids/images/Thumnail%20(1).png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/song-tron-ven-2025-lan-toa-thong-diep-ve-su-binh-dang-va-khong-ky-thi-f7OIs1.html",
+        "href": "https://hcdc.vn/song-tron-ven-2025-lan-toa-thong-diep-ve-su-binh-dang-va-khong-ky-thi-f7OIs1.html",
+        "title": "“Sống trọn vẹn 2025”: Lan tỏa thông điệp về sự bình đẳng và không kỳ thị",
+        "date": "29/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/song-tron-ven-2025-lan-toa-thong-diep-ve-su-binh-dang-va-khong-ky-thi/images/Screenshot_20251129_065321_Docs.jpg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/35-nam-viet-nam-ung-pho-voi-hivaids-tu-an-tu-den-cuoc-song-co-y-nghia-wetJDU.html",
+        "href": "https://hcdc.vn/35-nam-viet-nam-ung-pho-voi-hivaids-tu-an-tu-den-cuoc-song-co-y-nghia-wetJDU.html",
+        "title": "35 năm Việt Nam ứng phó với HIV/AIDS: Từ “án tử” đến cuộc sống có ý nghĩa",
+        "date": "27/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/35-nam-viet-nam-ung-pho-voi-hivaids-tu-an-tu-den-cuoc-song-co-y-nghia/images/thumbnail%2027.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/hoi--dap-ve-xet-nghiem-hiv-kLJuhs.html",
+        "href": "https://hcdc.vn/hoi--dap-ve-xet-nghiem-hiv-kLJuhs.html",
+        "title": "[Hỏi – đáp về xét nghiệm HIV]",
+        "date": "26/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/hoi--dap-ve-xet-nghiem-hiv/images/Thumbnail%20h%E1%BB%8Fi%20%C4%91%C3%A1p%20XN%2026.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "href": "https://hcdc.vn/category/van-de-suc-khoe/hivaids/",
+        "checkedAt": "2026-11-27T16:05:13.062Z",
+        "cached": false
+      },
+      {
+        "name": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "href": "https://hssv.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:12.922Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:13.154Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.154Z",
+    "cached": false
+  }
+}

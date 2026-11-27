@@ -1,0 +1,57 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthongbao"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 611,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.378Z",
+  "shape": {
+    "articles": {
+      "array": 1,
+      "of": {
+        "date": "string",
+        "fileCount": "number",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "section": "string",
+        "summary": "string",
+        "title": "string"
+      }
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "view": {
+      "counts": {
+        "array": 0
+      }
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "570402",
+        "section": "99783",
+        "title": "16 Th7/2026 Công văn số 6944/SGDĐT-GDPT về việc triển khai tập huấn chuyên môn các bộ môn hè 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/tap-huan-chuyen-mon/cong-van-so-6944sgddt-gdpt-ve-viec-trien-khai-tap-huan-chuyen-mon-cac-bo-mon-he/ct/99783/570402",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_7/16/6944/16-thg-7-2026_16720261316.png?w=320&format=jpg",
+        "date": "16/07/2026 12:59",
+        "summary": "",
+        "fileCount": 0
+      }
+    ],
+    "view": {
+      "counts": []
+    },
+    "checkedAt": "2026-11-27T16:06:43.327Z"
+  }
+}

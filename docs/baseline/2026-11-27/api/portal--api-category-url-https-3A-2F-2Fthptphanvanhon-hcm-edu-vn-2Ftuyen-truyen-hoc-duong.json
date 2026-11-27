@@ -1,0 +1,510 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftuyen-truyen-hoc-duong"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 28200,
+    "ms": 12,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.287Z",
+  "shape": {
+    "articles": {
+      "array": 42,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string",
+        "topic": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 5,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:15",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+        "title": "Nghị định số 232/2026/NĐ-CP của Chính phủ: Quy định về vị trí việc làm viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:08",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130",
+        "title": "Nghị định số 406/2026/NĐ-CP về quản lý, sử dụng số lượng người làm việc trong đơn vị sự nghiệp công lập - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 14:27",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3308qd-bgddt-ve-phe-duyet-tai-lieu-tap-huan-cho-giao-vien-ve-ho-t/ct/41014/91124",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3308qd-bgddt-ve-phe-duyet-tai-lieu-tap-huan-cho-giao-vien-ve-ho-t/ct/41014/91124",
+        "title": "Quyết định số 3308/QĐ-BGDĐT về  phê duyệt Tài liệu tập huấn cho giáo viên về hỗ trợ học sinh tương tác an toàn trên không gian mạng và tổ chức tập huấn - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 10:07",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "An toàn mạng"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123",
+        "title": "Quyết định số 3307/QĐ-BGDĐT về phê duyệt Tài liệu và Infographic hướng dẫn triển khai, tuyên truyền khai thác, sử dụng mạng an toàn cho học sinh - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 09:55",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-1611-den-22112026/ct/100060/584678",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-1611-den-22112026/ct/100060/584678",
+        "title": "Khẩu hiệu pháp luật tuần 16/11 đến 22/11/2026",
+        "date": "15/11/2026 20:43",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/18/16-22-11-2026_181120262144.jpg?w=600",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/phien-toa-gia-dinh-bai-hoc-tu-phap-luat/ct/100060/584229",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/phien-toa-gia-dinh-bai-hoc-tu-phap-luat/ct/100060/584229",
+        "title": "Phiên tòa giả định – bài học từ pháp luật",
+        "date": "14/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/16/hinh-dai-dien_16112026659.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0911-den-15112026/ct/100060/584679",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0911-den-15112026/ct/100060/584679",
+        "title": "Khẩu hiệu pháp luật tuần 09/11 đến 15/11/2026",
+        "date": "08/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/18/09-15-11-2026_181120262143.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0211-den-08112026/ct/100060/584680",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/khau-hieu-phap-luat-tuan-0211-den-08112026/ct/100060/584680",
+        "title": "Khẩu hiệu pháp luật tuần 02/11 đến 08/11/2026",
+        "date": "01/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thpttruongchinh/tailen/anh/admin/11/18/khau-hieu-tuan-02-08-11-2026_181120262156.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/thong-bao/tin-khan-vv-de-nghi-co-bien-phap-giao-duc-hoc-sinh-sinh-vien-vi-pham-luat-an-to/ctfull/41024/90975",
+        "href": "https://hssv.hcm.edu.vn/thong-bao/tin-khan-vv-de-nghi-co-bien-phap-giao-duc-hoc-sinh-sinh-vien-vi-pham-luat-an-to/ctfull/41024/90975",
+        "title": "(Tin khẩn) : V/v đề nghị có biện pháp giáo dục học sinh, sinh viên vi phạm Luật an toàn giao thông từ ngày 15/8 đến 30/9 năm 2026",
+        "date": "28/10/2026",
+        "photo": "",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn giao thông"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/tin-khan-phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai/ctfull/39808/90913",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/tin-khan-phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai/ctfull/39808/90913",
+        "title": "(Tin khẩn) : Phát động chiến dịch “không một mình 2026 – kết nối không tổn thương” tại trường thpt mạc đĩnh chi",
+        "date": "21/10/2026 10:04",
+        "photo": "https://f1.hcm.edu.vn/UploadImages/hcmedu/news/2026/hssv/uyen/2026_10/21/21-mdc/addmdc_21102026108.jpg?w=320",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn mạng"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai-truong-th/ct/39808/90913",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai-truong-th/ct/39808/90913",
+        "title": "PHÁT ĐỘNG CHIẾN DỊCH “KHÔNG MỘT MÌNH 2026 – KẾT NỐI KHÔNG TỔN THƯƠNG” TẠI TRƯỜNG THPT MẠC ĐĨNH CHI - Phòng Học sinh, sinh viên",
+        "date": "21/10/2026 10:04",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "An toàn mạng"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/tin-khan-thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem/ctfull/39808/90910",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/tin-khan-thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem/ctfull/39808/90910",
+        "title": "(Tin khẩn) : Thành phố hồ chí minh hưởng ứng lễ phát động học sinh, sinh viên nghiêm chỉnh chấp hành pháp luật về phòng, chống ma túy năm 2026",
+        "date": "21/10/2026 09:12",
+        "photo": "https://f1.hcm.edu.vn/UploadImages/hcmedu/news/2026/hssv/uyen/2026_10/21/add_21102026915.jpg?w=320",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910",
+        "title": "THÀNH PHỐ HỒ CHÍ MINH HƯỞNG ỨNG LỄ PHÁT ĐỘNG HỌC SINH, SINH VIÊN NGHIÊM CHỈNH CHẤP HÀNH PHÁP LUẬT VỀ PHÒNG, CHỐNG MA TÚY NĂM 2026 - Phòng Học sinh, sinh viên",
+        "date": "21/10/2026 09:12",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-phong-chay-chua-chay-cuu-nan-cuu-ho-nam-2026/ct/100335/580709",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-phong-chay-chua-chay-cuu-nan-cuu-ho-nam-2026/ct/100335/580709",
+        "title": "Chuyên đề Phòng cháy chữa cháy, cứu nạn cứu hộ năm 2026",
+        "date": "19/10/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_10/19/NewFolder1910/phong-chuong-trinh-ky-nang-phong-chay-chua-chay-cuu-nan-cuu-ho_191020261437.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true,
+        "topic": "An toàn trường học"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/thong-bao/tin-khan-vv-to-chuc-mo-hinh-tu-quan-va-tuyen-truyen-truc-quan-phong-chong-bao-l/ctfull/41024/90802",
+        "href": "https://hssv.hcm.edu.vn/thong-bao/tin-khan-vv-to-chuc-mo-hinh-tu-quan-va-tuyen-truyen-truc-quan-phong-chong-bao-l/ctfull/41024/90802",
+        "title": "(Tin khẩn) : V/v tổ chức mô hình tự quản và tuyên truyền trực quan, phòng, chống bạo lực học đường, kỹ năng nhận diện nguy cơ trên không gian mạng, nhận diện vi phạm pháp luật cho học sinh trên  địa bàn Thành phố",
+        "date": "08/10/2026",
+        "photo": "",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn mạng"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-danh-muc-18-thong-tu-cua-tong-thanh-tra-chinh-phu-bi-bai-bo/ct/100060/577090",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-danh-muc-18-thong-tu-cua-tong-thanh-tra-chinh-phu-bi-bai-bo/ct/100060/577090",
+        "title": "Phổ biến Danh mục 18 Thông tư của Tổng Thanh tra Chính phủ bị bãi bỏ",
+        "date": "28/09/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_9/28/truyen-thongdanh-muc-18-thong-tu-cua-tong-thanh-tra-chinh-phu-bi-bai-bo_28920261710.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "hcdc.vn/tp-ho-chi-minh-chu-dong-tim-ca-hiv-huong-toi-chuyen-giao-ben-vung-ies2jY.html",
+        "href": "https://hcdc.vn/tp-ho-chi-minh-chu-dong-tim-ca-hiv-huong-toi-chuyen-giao-ben-vung-ies2jY.html",
+        "title": "TP. Hồ Chí Minh: Chủ động tìm ca HIV, hướng tới chuyển giao bền vững",
+        "date": "24/09/2026",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai2/images/tp-ho-chi-minh-chu-dong-tim-ca-hiv-huong-toi-chuyen-giao-ben-vung/images/news-17902328823cd769fc25.jpeg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/sinh-hoat-chuyen-de-tuyen-truyen-ve-an-toan-giao-thong-nam-2026/ct/100335/576369",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/sinh-hoat-chuyen-de-tuyen-truyen-ve-an-toan-giao-thong-nam-2026/ct/100335/576369",
+        "title": "Sinh hoạt chuyên đề “Tuyên truyền về an toàn giao thông năm 2026”",
+        "date": "21/09/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_9/22/doan-truong_22920262019.jpg?w=480",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true,
+        "topic": "An toàn giao thông"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-chi-thi-so-49ct-ubnd-ve-cong-tac-tuyen-chon-goi-cong-dan-n/ct/100060/573601",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-chi-thi-so-49ct-ubnd-ve-cong-tac-tuyen-chon-goi-cong-dan-n/ct/100060/573601",
+        "title": "Triển khai thực hiện Chỉ thị số 49/CT-UBND về công tác tuyển chọn, gọi công dân nhập ngũ và thực hiện nghĩa vụ tham gia Công an nhân dân năm 2027",
+        "date": "20/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_8/21/hinh-trien-trai-ct49_2182026941.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-bo-quy-tac-ung-xu-van-hoa-tren-moi-truong-so/ct/100060/573597",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-bo-quy-tac-ung-xu-van-hoa-tren-moi-truong-so/ct/100060/573597",
+        "title": "Triển khai Bộ Quy tắc ứng xử văn hóa trên môi trường số",
+        "date": "20/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_8/21/hinh-trien-khai-quy-tac-ung-xu-van-hoa-tren-mt-so_2182026927.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/boi-duong-tap-huan-ly-luan-chinh-tri-he-nam-2026-cho-doi-ngu-can-bo-quan-ly-gia/ct/100060/573506",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/boi-duong-tap-huan-ly-luan-chinh-tri-he-nam-2026-cho-doi-ngu-can-bo-quan-ly-gia/ct/100060/573506",
+        "title": "Bồi dưỡng, tập huấn lý luận chính trị hè năm 2026 cho đội ngũ cán bộ quản lý, giáo viên",
+        "date": "16/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/1-hinh-hoc-ct-he-2026_2082026137.jpg?w=480",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-van-ban-ve-cong-tac-cai-cach-hanh-chinh-chuyen-doi-so-gan-voi-yeu-cau/ct/100060/574875",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-van-ban-ve-cong-tac-cai-cach-hanh-chinh-chuyen-doi-so-gan-voi-yeu-cau/ct/100060/574875",
+        "title": "Phổ biến văn bản về công tác cải cách hành chính, chuyển đổi số gắn với yêu cầu phòng, chống tham nhũng, lãng phí, tiêu cực Thành phố",
+        "date": "13/08/2026",
+        "photo": "",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-ke-hoach-truyen-thong-chinh-sach-ve-du-thao-nghi-quyet-quy-dinh-muc-ho/ct/100060/574874",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-ke-hoach-truyen-thong-chinh-sach-ve-du-thao-nghi-quyet-quy-dinh-muc-ho/ct/100060/574874",
+        "title": "Phổ biến Kế hoạch truyền thông chính sách về Dự thảo Nghị quyết quy định mức hỗ trợ chi phí học bơi và chi phí vận chuyển phục vụ tổ chức dạy bơi an toàn cho học sinh, học viên tại các cơ sở giáo dục phổ thông và cơ sở giáo dục thường xuyên trên địa bàn Thành phố Hồ Chí Minh",
+        "date": "13/08/2026",
+        "photo": "",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-luat-vien-chuc-so-1292025qh15-va-cac-nghi-dinh-cua-chinh-phu-thi-han/ct/100060/572449",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-luat-vien-chuc-so-1292025qh15-va-cac-nghi-dinh-cua-chinh-phu-thi-han/ct/100060/572449",
+        "title": "Triển khai Luật Viên chức số 129/2025/QH15 và các Nghị định của Chính phủ thi hành Luật Viên chức số 129/2025/QH15",
+        "date": "10/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_8/10/hinh-trien-khai-luat-vien-chuc-so-129-va-cac-vb-huong-dan-thi-hanh_10820261832.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-cam-nang-huong-dan-hoat-dong-the-luc-nang-cao-suc-khoe-cho-cong-dong-t/ct/100060/575501",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/pho-bien-cam-nang-huong-dan-hoat-dong-the-luc-nang-cao-suc-khoe-cho-cong-dong-t/ct/100060/575501",
+        "title": "Phổ biến \"Cẩm nang hướng dẫn hoạt động thể lực nâng cao sức khỏe cho cộng đồng\" trong các cơ sở giáo dục",
+        "date": "10/08/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_9/14/hinh-trien-khai-cam-nang_1492026917.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "hcdc.vn/nuoi-con-bang-sua-me-o-san-phu-nhiem-hiv-nhung-dieu-can-biet-dN5mXG.html",
+        "href": "https://hcdc.vn/nuoi-con-bang-sua-me-o-san-phu-nhiem-hiv-nhung-dieu-can-biet-dN5mXG.html",
+        "title": "Nuôi con bằng sữa mẹ ở sản phụ nhiễm HIV: Những điều cần biết",
+        "date": "05/08/2026",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/nuoi-con-bang-sua-me-o-san-phu-nhiem-hiv-nhung-dieu-can-biet/images/f0235ccc8a5e0b00524f.jpg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-nghi-dinh-so-2342026nd-cp-ngay-26-thang-6-nam-2026-cua-chi/ct/100060/575496",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/trien-khai-thuc-hien-nghi-dinh-so-2342026nd-cp-ngay-26-thang-6-nam-2026-cua-chi/ct/100060/575496",
+        "title": "Triển khai thực hiện Nghị định số 234/2026/NĐ-CP ngày 26 tháng 6 năm 2026 của Chính phủ quy định về xử lý kỷ luật viên chức",
+        "date": "31/07/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thpttruongchinh/2026_9/14/hinh-trien-khai-nd-234_1492026910.png?w=480&format=jpg",
+        "sourceName": "Trường THPT Trường Chinh",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/thu-moi/tin-khan-khan-ve-viec-dieu-chinh-thoi-gian-to-chuc-tong-ket-va-trao-giai-hoi-th/ctfull/41025/88697",
+        "href": "https://hssv.hcm.edu.vn/thu-moi/tin-khan-khan-ve-viec-dieu-chinh-thoi-gian-to-chuc-tong-ket-va-trao-giai-hoi-th/ctfull/41025/88697",
+        "title": "(Tin khẩn) : KHẨN: Về việc điều chỉnh thời gian tổ chức Tổng kết và Trao giải Hội thi Sáng tạo xây dựng “Trường học hạnh phúc” cấp Thành phố. Chủ đề: “Sáng kiến bảo đảm trật tự trường học về phòng, chống bạo lực học đường” năm 2026",
+        "date": "26/05/2026",
+        "photo": "",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn trường học"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/thu-moi/tin-khan-giay-moi-du-hoi-nghi-tong-ket-va-trao-giai-hoi-thi-sang-tao-xay-dung-t/ctfull/41025/88680",
+        "href": "https://hssv.hcm.edu.vn/thu-moi/tin-khan-giay-moi-du-hoi-nghi-tong-ket-va-trao-giai-hoi-thi-sang-tao-xay-dung-t/ctfull/41025/88680",
+        "title": "(Tin khẩn) : Giấy mời: Dự Hội nghị Tổng kết và Trao giải Hội thi Sáng tạo xây dựng “Trường học hạnh phúc” cấp Thành phố. Chủ đề: “Sáng kiến bảo đảm trật tự trường học về phòng, chống bạo lực học đường” năm 2026",
+        "date": "25/05/2026",
+        "photo": "",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn trường học"
+      },
+      {
+        "id": "hcdc.vn/thanh-pho-ho-chi-minh-tang-cuong-ket-noi-mang-luoi-phong-chong-cac-benh-lay-truyen-qua-duong-tinh-duc-cPDg8K.html",
+        "href": "https://hcdc.vn/thanh-pho-ho-chi-minh-tang-cuong-ket-noi-mang-luoi-phong-chong-cac-benh-lay-truyen-qua-duong-tinh-duc-cPDg8K.html",
+        "title": "Thành phố Hồ Chí Minh: Tăng cường kết nối mạng lưới phòng, chống các bệnh lây truyền qua đường tình dục",
+        "date": "29/04/2026",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai2/images/thanh-pho-ho-chi-minh-tang-cuong-ket-noi-mang-luoi-phong-chong-cac-benh-lay-truyen-qua-duong-tinh-duc/images/news-1777460713b8f176f5d1.jpeg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "An toàn giao thông"
+      },
+      {
+        "id": "hcdc.vn/danh-sach-cac-don-vi-cung-cap-dich-vu-tu-van-xet-nghiem-hiv-tai-thanh-pho-ho-chi-minh-CaSc8Z.html",
+        "href": "https://hcdc.vn/danh-sach-cac-don-vi-cung-cap-dich-vu-tu-van-xet-nghiem-hiv-tai-thanh-pho-ho-chi-minh-CaSc8Z.html",
+        "title": "Danh sách các đơn vị cung cấp dịch vụ tư vấn xét nghiệm HIV tại Thành phố Hồ Chí Minh",
+        "date": "30/12/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/mod1/images/danh-sach-cac-don-vi-cung-cap-dich-vu-tu-van-xet-nghiem-hiv-tai-thanh-pho-ho-chi-minh/images/Thumnail%20(16).png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/xet-nghiem-hiv--biet-de-bao-ve-suc-khoe-cua-chinh-ban-akCql2.html",
+        "href": "https://hcdc.vn/xet-nghiem-hiv--biet-de-bao-ve-suc-khoe-cua-chinh-ban-akCql2.html",
+        "title": "Xét nghiệm HIV - Biết để bảo vệ sức khỏe của chính bạn",
+        "date": "30/12/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/mod1/images/xet-nghiem-hiv--biet-de-bao-ve-suc-khoe-cua-chinh-ban/images/Thumnail%20(14).png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/ttyt-khu-vuc-tan-binh-trien-khai-cac-hoat-dong-huong-ung-ngay-the-gioi-phong-chong-aids-lqA1Gs.html",
+        "href": "https://hcdc.vn/ttyt-khu-vuc-tan-binh-trien-khai-cac-hoat-dong-huong-ung-ngay-the-gioi-phong-chong-aids-lqA1Gs.html",
+        "title": "TTYT khu vực Tân Bình: Triển khai các hoạt động hưởng ứng Ngày Thế giới phòng, chống AIDS",
+        "date": "07/12/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai2/images/ttyt-khu-vuc-tan-binh-trien-khai-cac-hoat-dong-huong-ung-ngay-the-gioi-phong-chong-aids/images/news-1765079250775ef5eb33.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/6-lam-tuong-pho-bien-ve-hivaids-XQNxKv.html",
+        "href": "https://hcdc.vn/6-lam-tuong-pho-bien-ve-hivaids-XQNxKv.html",
+        "title": "6 lầm tưởng phổ biến về HIV/AIDS",
+        "date": "30/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/6-lam-tuong-pho-bien-ve-hivaids/images/Thumbnail%2030.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/thanh-pho-ho-chi-minh-to-chuc-le-mit-tinh-cap-quoc-gia-huong-ung-35-nam-viet-nam-ung-pho-voi-hivaids-elgsZG.html",
+        "href": "https://hcdc.vn/thanh-pho-ho-chi-minh-to-chuc-le-mit-tinh-cap-quoc-gia-huong-ung-35-nam-viet-nam-ung-pho-voi-hivaids-elgsZG.html",
+        "title": "Thành phố Hồ Chí Minh tổ chức Lễ mít tinh cấp quốc gia hưởng ứng 35 năm Việt Nam ứng phó với HIV/AIDS",
+        "date": "29/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/thanh-pho-ho-chi-minh-to-chuc-le-mit-tinh-cap-quoc-gia-huong-ung-35-nam-viet-nam-ung-pho-voi-hivaids/images/Screenshot_20251129_144200_Docs.jpg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/hieu-dung-ve-hivaids-fJSqGC.html",
+        "href": "https://hcdc.vn/hieu-dung-ve-hivaids-fJSqGC.html",
+        "title": "[Hiểu đúng về HIV/AIDS]",
+        "date": "29/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/hieu-dung-ve-hivaids/images/Thumnail%20(1).png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/song-tron-ven-2025-lan-toa-thong-diep-ve-su-binh-dang-va-khong-ky-thi-f7OIs1.html",
+        "href": "https://hcdc.vn/song-tron-ven-2025-lan-toa-thong-diep-ve-su-binh-dang-va-khong-ky-thi-f7OIs1.html",
+        "title": "“Sống trọn vẹn 2025”: Lan tỏa thông điệp về sự bình đẳng và không kỳ thị",
+        "date": "29/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/song-tron-ven-2025-lan-toa-thong-diep-ve-su-binh-dang-va-khong-ky-thi/images/Screenshot_20251129_065321_Docs.jpg",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/35-nam-viet-nam-ung-pho-voi-hivaids-tu-an-tu-den-cuoc-song-co-y-nghia-wetJDU.html",
+        "href": "https://hcdc.vn/35-nam-viet-nam-ung-pho-voi-hivaids-tu-an-tu-den-cuoc-song-co-y-nghia-wetJDU.html",
+        "title": "35 năm Việt Nam ứng phó với HIV/AIDS: Từ “án tử” đến cuộc sống có ý nghĩa",
+        "date": "27/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/35-nam-viet-nam-ung-pho-voi-hivaids-tu-an-tu-den-cuoc-song-co-y-nghia/images/thumbnail%2027.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hcdc.vn/hoi--dap-ve-xet-nghiem-hiv-kLJuhs.html",
+        "href": "https://hcdc.vn/hoi--dap-ve-xet-nghiem-hiv-kLJuhs.html",
+        "title": "[Hỏi – đáp về xét nghiệm HIV]",
+        "date": "26/11/2025",
+        "photo": "https://hcdc.vn/public/img/02bf8460bf0d6384849ca010eda38cf8e9dbc4c7/images/dangbai1/images/hoi--dap-ve-xet-nghiem-hiv/images/Thumbnail%20h%E1%BB%8Fi%20%C4%91%C3%A1p%20XN%2026.png",
+        "sourceName": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "external": true,
+        "topic": "Ma túy, HIV/AIDS"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/ky-nang-song/tin-khan-vv-trien-khai-cac-giai-phap-khac-phuc-un-tac-giao-thong-tai-khu-vuc-co/ctfull/41788/83083",
+        "href": "https://hssv.hcm.edu.vn/ky-nang-song/tin-khan-vv-trien-khai-cac-giai-phap-khac-phuc-un-tac-giao-thong-tai-khu-vuc-co/ctfull/41788/83083",
+        "title": "(Tin khẩn) : V/v triển khai các giải pháp khắc phục ùn tắc giao thông tại khu vực cổng trường trên địa bàn Thành phố Hồ Chí Minh",
+        "date": "28/10/2025 14:24",
+        "photo": "",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn giao thông"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/ky-nang-song/ve-viec-trien-khai-thi-hanh-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-tai-cac/ctfull/41788/80791",
+        "href": "https://hssv.hcm.edu.vn/ky-nang-song/ve-viec-trien-khai-thi-hanh-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-tai-cac/ctfull/41788/80791",
+        "title": "Về việc triển khai thi hành Luật Phòng cháy, chữa cháy và cứu nạn cứu hộ tại các cơ sở giáo dục trên địa bàn Thành phố",
+        "date": "22/04/2025 17:17",
+        "photo": "",
+        "sourceName": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "external": true,
+        "topic": "An toàn trường học"
+      }
+    ],
+    "view": {
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "href": "https://hssv.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:12.922Z",
+        "cached": false
+      },
+      {
+        "name": "Trường THPT Trường Chinh",
+        "href": "https://thpttruongchinh.hcm.edu.vn/nam-hoc-2026-2027/c/100060",
+        "checkedAt": "2026-11-27T16:05:13.009Z",
+        "cached": false
+      },
+      {
+        "name": "Trung tâm Kiểm soát bệnh tật TP.HCM",
+        "href": "https://hcdc.vn/category/van-de-suc-khoe/hivaids/",
+        "checkedAt": "2026-11-27T16:05:13.062Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:13.154Z",
+        "cached": false
+      },
+      {
+        "name": "Đoàn trường Nam Sài Gòn",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/c/100335",
+        "checkedAt": "2026-11-27T16:05:12.994Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.154Z",
+    "cached": false
+  }
+}

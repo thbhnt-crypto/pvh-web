@@ -1,0 +1,24 @@
+{
+  "group": "portal",
+  "note": "mã chống spam (token đổi mỗi lần)",
+  "request": {
+    "method": "GET",
+    "path": "/api/questions/challenge"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 69,
+    "ms": 9,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.149Z",
+  "shape": {
+    "prompt": "string",
+    "token": "string (thay đổi theo thời gian)"
+  },
+  "body": {
+    "token": "784bb379-f702-4433-bcd0-95a312e47f7e",
+    "prompt": "2 + 4 = ?"
+  }
+}

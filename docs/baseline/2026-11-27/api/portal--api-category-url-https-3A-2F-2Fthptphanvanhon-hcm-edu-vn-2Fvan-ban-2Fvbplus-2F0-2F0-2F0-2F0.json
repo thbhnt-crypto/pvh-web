@@ -1,0 +1,299 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fvan-ban%2Fvbplus%2F0%2F0%2F0%2F0"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 13472,
+    "ms": 12,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.233Z",
+  "shape": {
+    "articles": {
+      "array": 20,
+      "of": {
+        "date": "string",
+        "documentNumber": "string",
+        "documentType": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 3,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:15",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Nghị định",
+        "documentNumber": "233/2026/NĐ-CP"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+        "title": "Nghị định số 232/2026/NĐ-CP của Chính phủ: Quy định về vị trí việc làm viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:08",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Nghị định",
+        "documentNumber": "232/2026/NĐ-CP"
+      },
+      {
+        "id": "vanphongdanguy.hcm.edu.vn/van-ban/ke-hoach-to-chuc-kiem-diem-va-danh-gia-xep-loai-chat-luong-doi-voi-tap-the-ca-n/ct/41020/91154",
+        "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/ke-hoach-to-chuc-kiem-diem-va-danh-gia-xep-loai-chat-luong-doi-voi-tap-the-ca-n/ct/41020/91154",
+        "title": "Kế hoạch tổ chức kiểm điểm và đánh giá, xếp loại chất lượng đối với tập thể, cá nhân thuộc Đảng bộ Sở Giáo dục và Đào tạo năm 2026. - VP Đảng Ủy",
+        "date": "19/11/2026 14:45",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Kế hoạch",
+        "documentNumber": ""
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130",
+        "title": "Nghị định số 406/2026/NĐ-CP về quản lý, sử dụng số lượng người làm việc trong đơn vị sự nghiệp công lập - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 14:27",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Nghị định",
+        "documentNumber": "406/2026/NĐ-CP"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3308qd-bgddt-ve-phe-duyet-tai-lieu-tap-huan-cho-giao-vien-ve-ho-t/ct/41014/91124",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3308qd-bgddt-ve-phe-duyet-tai-lieu-tap-huan-cho-giao-vien-ve-ho-t/ct/41014/91124",
+        "title": "Quyết định số 3308/QĐ-BGDĐT về  phê duyệt Tài liệu tập huấn cho giáo viên về hỗ trợ học sinh tương tác an toàn trên không gian mạng và tổ chức tập huấn - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 10:07",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Quyết định",
+        "documentNumber": "3308/QĐ-BGDĐT"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123",
+        "title": "Quyết định số 3307/QĐ-BGDĐT về phê duyệt Tài liệu và Infographic hướng dẫn triển khai, tuyên truyền khai thác, sử dụng mạng an toàn cho học sinh - Phòng  Kiểm tra - Pháp chế",
+        "date": "18/11/2026 09:55",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Quyết định",
+        "documentNumber": "3307/QĐ-BGDĐT"
+      },
+      {
+        "id": "vanphongdanguy.hcm.edu.vn/van-ban/huong-dan-tuyen-truyen-ky-niem-950-nam-quoc-tu-giam-quoc-hoc-viet-nam-1076-2026/ct/41020/91121",
+        "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/huong-dan-tuyen-truyen-ky-niem-950-nam-quoc-tu-giam-quoc-hoc-viet-nam-1076-2026/ct/41020/91121",
+        "title": "Hướng dẫn tuyên truyền Kỷ niệm 950 năm Quốc Tử Giám - Quốc học Việt Nam (1076 - 2026) - VP Đảng Ủy",
+        "date": "17/11/2026 14:21",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Hướng dẫn",
+        "documentNumber": ""
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-932026nd-cp-ngay-31-thang-3-nam-2026-ve-quy-dinh-chi-tiet-va-huong/vbct/41014/87268",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-932026nd-cp-ngay-31-thang-3-nam-2026-ve-quy-dinh-chi-tiet-va-huong/vbct/41014/87268",
+        "title": "Nghị định số 93/2026/NĐ-CP ngày 31 tháng 3 năm 2026 về Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Nhà giáo",
+        "date": "02/04/2026 18:44",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Nghị định",
+        "documentNumber": "93/2026/NĐ-CP"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/van-ban/ke-hoach-to-chuc-truyen-thong-va-cuoc-thi-sang-tao-noi-dung-video-clip-lan-toa/vbct/41023/87258",
+        "href": "https://hssv.hcm.edu.vn/van-ban/ke-hoach-to-chuc-truyen-thong-va-cuoc-thi-sang-tao-noi-dung-video-clip-lan-toa/vbct/41023/87258",
+        "title": "Kế hoạch Tổ chức truyền thông và Cuộc thi Sáng tạo nội dung video clip “Lan tỏa tinh thần thể thao học đường Thành phố Hồ Chí Minh năm học 2025 - 2026”",
+        "date": "01/04/2026 13:55",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Kế hoạch",
+        "documentNumber": ""
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/ve-viec-huong-dan-mot-so-noi-dung-vuong-mac-trong-qua-trinh-trien-khai-xet-tang/vbct/41014/87256",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/ve-viec-huong-dan-mot-so-noi-dung-vuong-mac-trong-qua-trinh-trien-khai-xet-tang/vbct/41014/87256",
+        "title": "Về việc hướng dẫn một số nội dung vướng mắc trong quá trình triển khai xét tặng danh hiệu NGND, NGƯT lần thứ 17 - năm 2026",
+        "date": "01/04/2026 10:58",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "",
+        "documentNumber": ""
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-quyet-so-102026nq-cp-cua-chinh-phu-ve-viec-tiep-tuc-ap-dung-van-ban-quy-di/vbct/41014/87246",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-quyet-so-102026nq-cp-cua-chinh-phu-ve-viec-tiep-tuc-ap-dung-van-ban-quy-di/vbct/41014/87246",
+        "title": "Nghị quyết số 10/2026/NQ-CP của Chính phủ về việc tiếp tục áp dụng văn bản quy định chi tiết, quy định biện pháp cụ thể để tổ chức, hướng dẫn thi hành một số luật đã được sửa đổi, bổ sung hoặc thay thế",
+        "date": "31/03/2026 14:45",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Nghị quyết",
+        "documentNumber": "10/2026/NQ-CP"
+      },
+      {
+        "id": "vanphongdanguy.hcm.edu.vn/van-ban/ve-quan-triet-tuyen-truyen-trien-khai-thuc-hien-chuong-trinh-hanh-dong-cua-ban/vbct/41020/87243",
+        "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/ve-quan-triet-tuyen-truyen-trien-khai-thuc-hien-chuong-trinh-hanh-dong-cua-ban/vbct/41020/87243",
+        "title": "Về quán triệt, tuyên truyền, triển khai thực hiện Chương trình hành động của Ban Thường vụ Thành ủy thực hiện Nghị quyết số 70-NQ/TW của Bộ Chính trị.",
+        "date": "31/03/2026 14:40",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "",
+        "documentNumber": ""
+      },
+      {
+        "id": "vanphongdanguy.hcm.edu.vn/van-ban/ve-pho-bien-quy-dinh-so-01-qdtw-ngay-03022026-cua-ban-chap-hanh-trung-uong-ve-c/vbct/41020/87242",
+        "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/ve-pho-bien-quy-dinh-so-01-qdtw-ngay-03022026-cua-ban-chap-hanh-trung-uong-ve-c/vbct/41020/87242",
+        "title": "Về phổ biến Quy định số 01-QĐ/TW ngày 03/02/2026 của Ban Chấp hành Trung ương về chế độ đảng phí.",
+        "date": "31/03/2026 14:36",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "",
+        "documentNumber": ""
+      },
+      {
+        "id": "vanphongdanguy.hcm.edu.vn/van-ban/pho-bien-chuong-trinh-hanh-dong-so-08-ctrhdtu-cua-ban-thuong-vu-thanh-uy-va-ngh/vbct/41020/87241",
+        "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/pho-bien-chuong-trinh-hanh-dong-so-08-ctrhdtu-cua-ban-thuong-vu-thanh-uy-va-ngh/vbct/41020/87241",
+        "title": "Phổ biến chương trình hành động số 08-CTrHĐ/TU của Ban Thường vụ Thành ủy và Nghị quyết số 72-NQ/TW của Bộ Chính trị.",
+        "date": "31/03/2026 14:32",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "",
+        "documentNumber": ""
+      },
+      {
+        "id": "quanlychatluong.hcm.edu.vn/van-ban/quyet-dinh-va-ke-hoach-tuyen-sinh-cac-lop-dau-cap-nam-hoc-2026-2027/vbct/39856/87229",
+        "href": "https://quanlychatluong.hcm.edu.vn/van-ban/quyet-dinh-va-ke-hoach-tuyen-sinh-cac-lop-dau-cap-nam-hoc-2026-2027/vbct/39856/87229",
+        "title": "Quyết định và Kế hoạch tuyển sinh các lớp đầu cấp năm học 2026 - 2027.",
+        "date": "30/03/2026 11:20",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Quyết định",
+        "documentNumber": ""
+      },
+      {
+        "id": "gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-giao-vien-co-so-giao-duc-thuong-xuyen/vbct/42236/87228",
+        "href": "https://gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-giao-vien-co-so-giao-duc-thuong-xuyen/vbct/42236/87228",
+        "title": "Thông tư quy định chế độ làm việc đối với giáo viên cơ sở giáo dục thường xuyên",
+        "date": "30/03/2026 09:33",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Thông tư",
+        "documentNumber": ""
+      },
+      {
+        "id": "gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-nha-giao-giao-duc-nghe-nghiep/vbct/42236/87227",
+        "href": "https://gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-nha-giao-giao-duc-nghe-nghiep/vbct/42236/87227",
+        "title": "Thông tư Quy định chế độ làm việc đối với nhà giáo giáo dục nghề nghiệp",
+        "date": "30/03/2026 09:32",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Thông tư",
+        "documentNumber": ""
+      },
+      {
+        "id": "gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-ve-huong-nghiep-va-phan-luong-trong-giao-duc/vbct/42236/87226",
+        "href": "https://gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-ve-huong-nghiep-va-phan-luong-trong-giao-duc/vbct/42236/87226",
+        "title": "Thông tư quy định về hướng nghiệp và phân luồng trong giáo dục",
+        "date": "30/03/2026 09:31",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Thông tư",
+        "documentNumber": ""
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/chi-thi-ve-lanh-dao-chi-dao-thuc-hien-nghi-quyet-2052025qh15-ngay-24-thang-6-na/vbct/41014/87189",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/chi-thi-ve-lanh-dao-chi-dao-thuc-hien-nghi-quyet-2052025qh15-ngay-24-thang-6-na/vbct/41014/87189",
+        "title": "Chỉ thị về lãnh đạo, chỉ đạo thực hiện Nghị quyết 205/2025/QH15 ngày 24 tháng 6 năm 2025 của Quốc hội khóa 15 về thí điểm Viện kiểm soát nhân dân khởi kiện vụ án dân sự để bảo vệ quyền lợi dân sự của các chủ thể là nhóm dễ bị tổn thương hoặc bảo vệ lợi ích công trên địa bàn Thành phố Hồ Chí Minh",
+        "date": "25/03/2026 08:12",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Chỉ thị",
+        "documentNumber": "205/2025/QH"
+      },
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/thong-tu-ban-hanh-chuong-trinh-giao-duc-pho-thong-mon-tieng-raglai-cap-tieu-hoc/vbct/41014/87185",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/thong-tu-ban-hanh-chuong-trinh-giao-duc-pho-thong-mon-tieng-raglai-cap-tieu-hoc/vbct/41014/87185",
+        "title": "Thông tư Ban hành Chương trình giáo dục phổ thông môn Tiếng Raglai cấp Tiểu học",
+        "date": "24/03/2026 14:46",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "documentType": "Thông tư",
+        "documentNumber": ""
+      }
+    ],
+    "view": {
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trường THPT Phan Văn Hớn",
+        "href": "https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=2",
+        "checkedAt": "2026-11-27T16:05:12.936Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:13.019Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/tinsogd/rss/vb",
+        "checkedAt": "2026-11-27T16:05:12.981Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.019Z",
+    "cached": false
+  }
+}

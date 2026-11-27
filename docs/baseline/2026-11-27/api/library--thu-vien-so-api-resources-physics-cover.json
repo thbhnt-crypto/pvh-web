@@ -1,0 +1,16 @@
+{
+  "group": "library",
+  "note": "bìa học liệu (nhị phân)",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/resources/physics/cover"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 12688,
+    "ms": 12
+  },
+  "fetchedAt": "2026-11-27T16:07:28.342Z",
+  "bodySha256": "1c080aed3dd7123d180a0e89b462d7bceb2c688ccfae2c58e64ff2b110ae19c7"
+}

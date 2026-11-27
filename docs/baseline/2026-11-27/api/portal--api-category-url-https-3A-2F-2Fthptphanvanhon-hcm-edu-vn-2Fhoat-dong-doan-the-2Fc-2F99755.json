@@ -1,0 +1,187 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fhoat-dong-doan-the%2Fc%2F99755"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 7167,
+    "ms": 14,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.269Z",
+  "shape": {
+    "articles": {
+      "array": 12,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 3,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-huong-nghiep-chon-nganh-thoi-ai-canh-tranh-hay-dong-hanh/ct/100335/584008",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-huong-nghiep-chon-nganh-thoi-ai-canh-tranh-hay-dong-hanh/ct/100335/584008",
+        "title": "Chuyên đề hướng nghiệp: CHỌN NGÀNH THỜI AI, CẠNH TRANH HAY ĐỒNG HÀNH",
+        "date": "13/11/2026 09:26",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thptnamsaigon/codinh/anhhaydung/admin/career-sharing-nam-sai-gon-26-oct-2026_13112026927.png?w=600",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/so-ket-va-trao-co-thi-dua-thang-10-khoi-thcs-va-thpt/ct/100335/582824",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/so-ket-va-trao-co-thi-dua-thang-10-khoi-thcs-va-thpt/ct/100335/582824",
+        "title": "Sơ kết và trao cờ thi đua Tháng 10 (Khối THCS và THPT)",
+        "date": "04/11/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/dataqig/2026/thptnamsaigon/tailen/anh/admin/11/04/NewFolder/t10_41120261150.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-phong-chay-chua-chay-cuu-nan-cuu-ho-nam-2026/ct/100335/580709",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-phong-chay-chua-chay-cuu-nan-cuu-ho-nam-2026/ct/100335/580709",
+        "title": "Chuyên đề Phòng cháy chữa cháy, cứu nạn cứu hộ năm 2026",
+        "date": "19/10/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_10/19/NewFolder1910/phong-chuong-trinh-ky-nang-phong-chay-chua-chay-cuu-nan-cuu-ho_191020261437.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/so-ket-va-trao-co-thi-dua-thang-9-khoi-thcs-va-thpt/ct/100335/578342",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/so-ket-va-trao-co-thi-dua-thang-9-khoi-thcs-va-thpt/ct/100335/578342",
+        "title": "Sơ kết và trao cờ thi đua Tháng 9 (Khối THCS và THPT)",
+        "date": "06/10/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_10/6/market-phong-chinh_61020261532.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-hoc-tap-va-lam-theo-tam-guong-dao-duc-tu-tuong-phong-cach-ho-chi-minh/ct/100335/578338",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-hoc-tap-va-lam-theo-tam-guong-dao-duc-tu-tuong-phong-cach-ho-chi-minh/ct/100335/578338",
+        "title": "Chuyên đề học tập và làm theo tấm gương đạo đức, tư tưởng, phong cách Hồ Chí Minh (khối THCS và THPT) - Chủ đề tháng 10: Học tập suốt đời theo tấm gương Bác Hồ vĩ đại",
+        "date": "06/10/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_10/6/ban-chieu1_61020261516.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-ky-nang-quan-ly-thoi-gian-de-dat-hieu-qua-hoc-tap-cho-cac-em-hoc-sinh/ct/100335/576996",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/chuyen-de-ky-nang-quan-ly-thoi-gian-de-dat-hieu-qua-hoc-tap-cho-cac-em-hoc-sinh/ct/100335/576996",
+        "title": "Chuyên đề kỹ năng quản lý thời gian để đạt hiệu quả học tập cho các em học sinh khối 12",
+        "date": "28/09/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_9/28/uy-ban-nhan-dan-thanh-pho-ho-chi-minh-so-giao-duc-va-dao-tao-truong-tieu-hoc-tr_28920261010.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/sinh-hoat-chuyen-de-truyen-thong-y-te-hoc-duong-danh-cho-hoc-sinh-khoi-thcs/ct/100335/576994",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/sinh-hoat-chuyen-de-truyen-thong-y-te-hoc-duong-danh-cho-hoc-sinh-khoi-thcs/ct/100335/576994",
+        "title": "Sinh hoạt chuyên đề truyền thông y tế học đường dành cho học sinh khối THCS",
+        "date": "28/09/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_9/28/thumbnail_2892026953.png?w=480&format=jpg",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "thptnamsaigon.hcm.edu.vn/doan-truong/sinh-hoat-chuyen-de-tuyen-truyen-ve-an-toan-giao-thong-nam-2026/ct/100335/576369",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/sinh-hoat-chuyen-de-tuyen-truyen-ve-an-toan-giao-thong-nam-2026/ct/100335/576369",
+        "title": "Sinh hoạt chuyên đề “Tuyên truyền về an toàn giao thông năm 2026”",
+        "date": "21/09/2026",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptnamsaigon/2026_9/22/doan-truong_22920262019.jpg?w=480",
+        "sourceName": "Đoàn trường Nam Sài Gòn",
+        "external": true
+      },
+      {
+        "id": "dtn01.myportal.vn/tin-tuc/doan-thanh-nien-voi-cong-tac-bao-ve-moi-truong",
+        "href": "https://dtn01.myportal.vn/tin-tuc/doan-thanh-nien-voi-cong-tac-bao-ve-moi-truong",
+        "title": "Đoàn Thanh niên với công tác bảo vệ môi trường",
+        "date": "23/07/2025",
+        "photo": "https://government.cdn.myaloha.com.vn/tenant395/thumbnails/blogs/c20b57e7-43ce-455b-8ce9-6325ce44c351.png",
+        "sourceName": "Thành Đoàn TP.HCM",
+        "external": true
+      },
+      {
+        "id": "dtn01.myportal.vn/tin-tuc/thanh-nien-khoi-nghiep-sang-tao-hoi-nhap",
+        "href": "https://dtn01.myportal.vn/tin-tuc/thanh-nien-khoi-nghiep-sang-tao-hoi-nhap",
+        "title": "Thanh niên khởi nghiệp - Sáng tạo - Hội nhập",
+        "date": "23/07/2025",
+        "photo": "https://government.cdn.myaloha.com.vn/tenant395/thumbnails/blogs/a492a81a-2487-4f3a-8c21-35e19083448a.png",
+        "sourceName": "Thành Đoàn TP.HCM",
+        "external": true
+      },
+      {
+        "id": "dtn01.myportal.vn/tin-tuc/thanh-nien-voi-chuyen-doi-so",
+        "href": "https://dtn01.myportal.vn/tin-tuc/thanh-nien-voi-chuyen-doi-so",
+        "title": "Thanh niên với chuyển đổi số",
+        "date": "23/07/2025",
+        "photo": "https://government.cdn.myaloha.com.vn/tenant395/thumbnails/blogs/10eeea98-658c-4c8f-b49c-263abae297bb.png",
+        "sourceName": "Thành Đoàn TP.HCM",
+        "external": true
+      },
+      {
+        "id": "doanthanhnien.vn/chi-tiet/ua-tieng-anh-tro-thanh-ngon-ngu-thu-hai-trong-truong-hoc-55837",
+        "href": "https://doanthanhnien.vn/chi-tiet/ua-tieng-anh-tro-thanh-ngon-ngu-thu-hai-trong-truong-hoc-55837",
+        "title": "Đưa tiếng Anh trở thành ngôn ngữ thứ hai trong trường học",
+        "date": "",
+        "photo": "",
+        "sourceName": "Trung ương Đoàn TNCS Hồ Chí Minh",
+        "external": true
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Đoàn trường Nam Sài Gòn",
+        "href": "https://thptnamsaigon.hcm.edu.vn/doan-truong/c/100335",
+        "checkedAt": "2026-11-27T16:05:12.994Z",
+        "cached": false
+      },
+      {
+        "name": "Trung ương Đoàn TNCS Hồ Chí Minh",
+        "href": "https://doanthanhnien.vn/danh-muc/chuyen-muc-938",
+        "checkedAt": "2026-11-27T16:06:40.967Z",
+        "cached": false
+      },
+      {
+        "name": "Thành Đoàn TP.HCM",
+        "href": "https://dtn01.myportal.vn/tin-tuc/chuyen-muc/phong-trao-chuong-trinh-3963",
+        "checkedAt": "2026-11-27T16:06:41.799Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:06:41.799Z",
+    "cached": false
+  }
+}

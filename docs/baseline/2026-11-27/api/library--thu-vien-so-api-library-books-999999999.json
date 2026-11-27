@@ -1,0 +1,22 @@
+{
+  "group": "library",
+  "note": "lỗi: sách không tồn tại",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/library/books/999999999"
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 37,
+    "ms": 9,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.403Z",
+  "shape": {
+    "error": "string"
+  },
+  "body": {
+    "error": "Không tìm thấy sách."
+  }
+}

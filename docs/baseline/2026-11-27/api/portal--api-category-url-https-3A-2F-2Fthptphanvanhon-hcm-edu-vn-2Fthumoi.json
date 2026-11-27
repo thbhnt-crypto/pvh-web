@@ -1,0 +1,100 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthumoi"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 2209,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.340Z",
+  "shape": {
+    "articles": {
+      "array": 3,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 1,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "counts": {
+        "array": 2,
+        "of": "string"
+      },
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "pgdmamnon.hcm.edu.vn/thu-moi/tham-du-buoi-khao-sat-xay-dung-mo-hinh-ke-hoach-dao-tao-boi-duong-giao-vien-dap/ct/40998/90959",
+        "href": "https://pgdmamnon.hcm.edu.vn/thu-moi/tham-du-buoi-khao-sat-xay-dung-mo-hinh-ke-hoach-dao-tao-boi-duong-giao-vien-dap/ct/40998/90959",
+        "title": "Tham dự Buổi khảo sát xây dựng mô hình, kế hoạch đào tạo bồi dưỡng giáo viên đáp ứng nhu cầu triển khai tiếng Anh như ngôn ngữ thứ 2 đối với giáo dục mầm non - Phòng Mầm Non",
+        "date": "27/10/2026 08:22",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true
+      },
+      {
+        "id": "quanlychatluong.hcm.edu.vn/thu-moi/giay-moi-ve-cong-tac-bao-dam-chat-luong-giao-duc-tuyen-sinh-va-cong-nhan-truong/ct/39858/90939",
+        "href": "https://quanlychatluong.hcm.edu.vn/thu-moi/giay-moi-ve-cong-tac-bao-dam-chat-luong-giao-duc-tuyen-sinh-va-cong-nhan-truong/ct/39858/90939",
+        "title": "Giấy mời về công tác bảo đảm chất lượng giáo dục, tuyển sinh và công nhận trường đạt chuẩn quốc gia đối với cơ sở giáo dục phổ thông - Phòng Quản lý chất lượng",
+        "date": "23/10/2026 15:57",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true
+      },
+      {
+        "id": "hssv.hcm.edu.vn/thu-moi/du-hoi-thao-xay-dung-truong-hoc-hanh-phuc-trong-cac-co-so-giao-duc-tren-dia-ban/ct/41025/90696",
+        "href": "https://hssv.hcm.edu.vn/thu-moi/du-hoi-thao-xay-dung-truong-hoc-hanh-phuc-trong-cac-co-so-giao-duc-tren-dia-ban/ct/41025/90696",
+        "title": "Dự Hội thảo xây dựng “Trường học hạnh phúc” trong các cơ sở giáo dục trên địa bàn Thành phố Hồ Chí Minh, năm học 2026 – 2027 (điều chỉnh ngày) - Phòng Học sinh, sinh viên",
+        "date": "25/09/2026 14:13",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true
+      }
+    ],
+    "view": {
+      "counts": [
+        "1",
+        "0"
+      ],
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:06:42.082Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:06:42.082Z",
+    "cached": false
+  }
+}

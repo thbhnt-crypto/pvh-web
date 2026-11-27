@@ -1,0 +1,22 @@
+{
+  "group": "library",
+  "note": "phiếu mượn (chưa đăng nhập)",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/library/loans"
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 86,
+    "ms": 9,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.392Z",
+  "shape": {
+    "error": "string"
+  },
+  "body": {
+    "error": "Bạn cần đăng nhập để lưu lượt mượn và vị trí đọc."
+  }
+}

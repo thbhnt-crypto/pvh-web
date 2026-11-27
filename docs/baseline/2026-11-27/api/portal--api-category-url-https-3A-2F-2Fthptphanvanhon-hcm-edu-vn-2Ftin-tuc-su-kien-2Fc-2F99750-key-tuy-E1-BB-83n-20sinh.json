@@ -1,0 +1,480 @@
+{
+  "group": "portal",
+  "note": "chuyên mục có từ khóa",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-tuc-su-kien%2Fc%2F99750&key=tuy%E1%BB%83n%20sinh"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 23098,
+    "ms": 8,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.397Z",
+  "shape": {
+    "articles": {
+      "array": 42,
+      "of": {
+        "date": "string",
+        "external": "boolean",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "sourceName": "string",
+        "title": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "sources": {
+      "array": 3,
+      "of": {
+        "cached": "boolean (thay đổi theo thời gian)",
+        "checkedAt": "string (thay đổi theo thời gian)",
+        "href": "string",
+        "name": "string"
+      }
+    },
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "ttthongtin.hcm.edu.vn/thong-bao/ve-tuyen-sinh-lop-boi-duong-trien-khai-thuc-hien-12-tiet-giao-duc-tri-tue-nhan/ct/41155/91164",
+        "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-tuyen-sinh-lop-boi-duong-trien-khai-thuc-hien-12-tiet-giao-duc-tri-tue-nhan/ct/41155/91164",
+        "title": "Về tuyển sinh lớp bồi dưỡng “Triển khai thực hiện 12 tiết giáo dục trí tuệ nhân tạo cốt lõi” khóa tháng 12 năm 2026 - TTTT&CTGD",
+        "date": "23/11/2026 08:36",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true
+      },
+      {
+        "id": "gdthuongxuyen.hcm.edu.vn/tin-tuc-su-kien/hoi-nghi-tap-huan-boi-duong-chuyen-de-cho-nha-giao-giang-day-tieng-anh-tai-cac/ct/42237/91054",
+        "href": "https://gdthuongxuyen.hcm.edu.vn/tin-tuc-su-kien/hoi-nghi-tap-huan-boi-duong-chuyen-de-cho-nha-giao-giang-day-tieng-anh-tai-cac/ct/42237/91054",
+        "title": "Hội nghị tập huấn, bồi dưỡng chuyên đề cho nhà giáo giảng dạy Tiếng anh tại các trung tâm Giáo dục nghề nghiệp - Giáo dục thường xuyên và cơ sở giáo dục nghề nghiệp năm 2026 - Phòng GDTX",
+        "date": "06/11/2026 19:44",
+        "photo": "https://f1.hcm.edu.vn/dataqig/2026/gdthuongxuyen/noidung/anh/admin/11/07/dsc07589_71120261155.jpg?w=800",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "photoSource": "https://gdthuongxuyen.hcm.edu.vn/tin-tuc-su-kien/hoi-nghi-tap-huan-boi-duong-chuyen-de-cho-nha-giao-giang-day-tieng-anh-tai-cac/ct/42237/91054"
+      },
+      {
+        "id": "gdphothong.hcm.edu.vn/chuyen-mon/ung-dung-ai-vao-day-hoc-du-an-mon-tieng-viet-cap-tieu-hoc-phong-giao-duc-pho-th/ct/41325/91042",
+        "href": "https://gdphothong.hcm.edu.vn/chuyen-mon/ung-dung-ai-vao-day-hoc-du-an-mon-tieng-viet-cap-tieu-hoc-phong-giao-duc-pho-th/ct/41325/91042",
+        "title": "ỨNG DỤNG AI VÀO DẠY HỌC DỰ ÁN MÔN TIẾNG VIỆT CẤP TIỂU HỌC - Phòng Giáo dục Phổ thông",
+        "date": "05/11/2026 14:27",
+        "photo": "https://f1.hcm.edu.vn/dataqig/2026/gdphothong/tailen/anh/admin/11/05/img20261105143048_51120261431.jpg?w=800",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "photoSource": "https://gdphothong.hcm.edu.vn/chuyen-mon/ung-dung-ai-vao-day-hoc-du-an-mon-tieng-viet-cap-tieu-hoc-phong-giao-duc-pho-th/ct/41325/91042"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/ke-hoach-cong-tac/huong-dan-to-chuc-ngay-van-hoa-viet-nam-gan-voi-ngay-hoi-dai-doan-ket-toan-dan/ct/39807/90990",
+        "href": "https://hssv.hcm.edu.vn/ke-hoach-cong-tac/huong-dan-to-chuc-ngay-van-hoa-viet-nam-gan-voi-ngay-hoi-dai-doan-ket-toan-dan/ct/39807/90990",
+        "title": "Hướng dẫn tổ chức Ngày Văn hóa Việt Nam gắn với Ngày hội Đại đoàn kết toàn dân tộc năm 2026 trên địa bàn Thành phố Hồ Chí Minh - Phòng Học sinh, sinh viên",
+        "date": "29/10/2026 11:31",
+        "photo": "https://f1.hcm.edu.vn/uploadimages/hcmedu/config/2025/hssv/phonghssv_10720251622.png",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "photoSource": "https://hssv.hcm.edu.vn/ke-hoach-cong-tac/huong-dan-to-chuc-ngay-van-hoa-viet-nam-gan-voi-ngay-hoi-dai-doan-ket-toan-dan/ct/39807/90990"
+      },
+      {
+        "id": "581387",
+        "section": "99765",
+        "title": "Kế hoạch tổ chức đối thoại với học sinh lần 1, năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027/ct/99765/581387",
+        "photo": "",
+        "date": "23/10/2026 17:36",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "581385",
+        "section": "100673",
+        "title": "Kế hoạch phòng chống ngộ độc thực phẩm và đảm bảo vệ sinh an toàn thực phẩm, năm học 2026 - 2027.",
+        "href": "https://thptphanvanhon.hcm.edu.vn/y-te/ke-hoach-phong-chong-ngo-doc-thuc-pham-va-dam-bao-ve-sinh-an-toan-thuc-pham-nam/ct/100673/581385",
+        "photo": "",
+        "date": "23/10/2026 17:33",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "581379",
+        "section": "99765",
+        "title": "Kế hoạch xét tặng Giải thưởng Võ Trường Toản năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-xet-tang-giai-thuong-vo-truong-toan-nam-2026/ct/99765/581379",
+        "photo": "",
+        "date": "23/10/2026 16:49",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai-truong-th/ct/39808/90913",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai-truong-th/ct/39808/90913",
+        "title": "PHÁT ĐỘNG CHIẾN DỊCH “KHÔNG MỘT MÌNH 2026 – KẾT NỐI KHÔNG TỔN THƯƠNG” TẠI TRƯỜNG THPT MẠC ĐĨNH CHI - Phòng Học sinh, sinh viên",
+        "date": "21/10/2026 10:04",
+        "photo": "https://f1.hcm.edu.vn/UploadImages/hcmedu/news/2026/hssv/uyen/2026_10/21/21-mdc/1-mdc_21102026107.jpg?w=800",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "photoSource": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai-truong-th/ct/39808/90913"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910",
+        "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910",
+        "title": "THÀNH PHỐ HỒ CHÍ MINH HƯỞNG ỨNG LỄ PHÁT ĐỘNG HỌC SINH, SINH VIÊN NGHIÊM CHỈNH CHẤP HÀNH PHÁP LUẬT VỀ PHÒNG, CHỐNG MA TÚY NĂM 2026 - Phòng Học sinh, sinh viên",
+        "date": "21/10/2026 09:12",
+        "photo": "https://f1.hcm.edu.vn/UploadImages/hcmedu/news/2026/hssv/uyen/2026_10/21/add_21102026915.jpg?w=800",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "photoSource": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910"
+      },
+      {
+        "id": "hssv.hcm.edu.vn/ke-hoach-cong-tac/to-chuc-thi-sang-tac-anh-thoi-su-nghe-thuat-nam-2026-chu-de-thanh-pho-ho-chi-mi/ct/39807/90865",
+        "href": "https://hssv.hcm.edu.vn/ke-hoach-cong-tac/to-chuc-thi-sang-tac-anh-thoi-su-nghe-thuat-nam-2026-chu-de-thanh-pho-ho-chi-mi/ct/39807/90865",
+        "title": "Tổ chức thi sáng tác ảnh thời sự - nghệ thuật năm 2026 Chủ đề  Thành phố Hồ Chí Minh vững tin bước vào Kỷ nguyên mới  - Phòng Học sinh, sinh viên",
+        "date": "15/10/2026 15:00",
+        "photo": "https://f1.hcm.edu.vn/uploadimages/hcmedu/config/2025/hssv/phonghssv_10720251622.png",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "photoSource": "https://hssv.hcm.edu.vn/ke-hoach-cong-tac/to-chuc-thi-sang-tac-anh-thoi-su-nghe-thuat-nam-2026-chu-de-thanh-pho-ho-chi-mi/ct/39807/90865"
+      },
+      {
+        "id": "578130",
+        "section": "99765",
+        "title": "Thông báo: Các khoản thu năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-cac-khoan-thu-nam-hoc-2026-2027/ct/99765/578130",
+        "photo": "",
+        "date": "06/10/2026 01:51",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "578129",
+        "section": "99765",
+        "title": "Thông báo về việc điều chỉnh hình thức tổ chức kiểm tra Giữa học kỳ I, năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-ve-viec-dieu-chinh-hinh-thuc-to-chuc-kiem-tra-giua-hoc-ky-i-nam-hoc-2/ct/99765/578129",
+        "photo": "",
+        "date": "06/10/2026 01:36",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "578128",
+        "section": "99811",
+        "title": "📢 KÊNH THÔNG TIN CHÍNH THỨC – TRƯỜNG THPT PHAN VĂN HỚN",
+        "href": "https://thptphanvanhon.hcm.edu.vn/facebook-thpt-phan-van-hon/kenh-thong-tin-chinh-thuc-truong-thpt-phan-van-hon/ct/99811/578128",
+        "photo": "",
+        "date": "06/10/2026 00:34",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "578127",
+        "section": "99964",
+        "title": "Kế hoạch công tác Quý IV năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-quy-iv-nam-2026/ct/99964/578127",
+        "photo": "",
+        "date": "06/10/2026 00:14",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "578126",
+        "section": "100309",
+        "title": "Thông báo: Lịch tiếp công dân tháng 10 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-tiep-cong-dan/thong-bao-lich-tiep-cong-dan-thang-10-nam-2026/ct/100309/578126",
+        "photo": "",
+        "date": "06/10/2026 00:00",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "576682",
+        "section": "99808",
+        "title": "Thông báo về hướng dẫn hồ sơ, thủ tục chuyển trường, xin học lại, bảo lưu kết quả học tập học sinh phổ thông từ năm học 2026-2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thu-tuc-hanh-chinh/thong-bao-ve-huong-dan-ho-so-thu-tuc-chuyen-truong-xin-hoc-lai-bao-luu-ket-qua/ct/99808/576682",
+        "photo": "",
+        "date": "25/09/2026 10:51",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "575987",
+        "section": "99808",
+        "title": "Thông báo quy trình xin phép vắng học, trễ học năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thu-tuc-hanh-chinh/thong-bao-quy-trinh-xin-phep-vang-hoc-tre-hoc-nam-hoc-2026-2027/ct/99808/575987",
+        "photo": "",
+        "date": "18/09/2026 09:31",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "575527",
+        "section": "99964",
+        "title": "Kế hoạch công tác tháng 9 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-thang-9-nam-2026/ctfull/99964/575527",
+        "photo": "",
+        "date": "14/09/2026 11:05",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "575306",
+        "section": "100309",
+        "title": "Thông báo: Lịch tiếp công dân tháng 9 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-tiep-cong-dan/thong-bao-lich-tiep-cong-dan-thang-9-nam-2026/ct/100309/575306",
+        "photo": "",
+        "date": "12/09/2026 10:14",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "571936",
+        "section": "99807",
+        "title": "Tập thể sư phạm Nhà trường năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/ky-yeu-thpt-phan-van-hon/tap-the-su-pham-nha-truong-nam-hoc-2026-2027/ctfull/99807/571936",
+        "photo": "",
+        "date": "04/08/2026 16:32",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "571655",
+        "section": "99964",
+        "title": "Kế hoạch công tác tháng 8 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-thang-8-nam-2026/ct/99964/571655",
+        "photo": "",
+        "date": "02/08/2026 11:53",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "571092",
+        "section": "99765",
+        "title": "Thông báo về việc thông tin danh sách lớp 10 và việc đăng ký nhu cầu mượn sách giáo khoa năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-ve-viec-thong-tin-danh-sach-lop-10-va-viec-dang-ky-nhu-cau-muon-sach/ct/99765/571092",
+        "photo": "",
+        "date": "26/07/2026 01:37",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "570398",
+        "section": "99782",
+        "title": "6945_Công văn hướng dẫn tổ chức sinh hoạt chuyên môn trong cơ sở giáo dục phổ thông và sinh hoạt cụm chuyên môn.",
+        "href": "https://thptphanvanhon.hcm.edu.vn/van-ban-huong-dan/6945cong-van-huong-dan-to-chuc-sinh-hoat-chuyen-mon-trong-co-so-giao-duc-pho-th/ct/99782/570398",
+        "photo": "",
+        "date": "16/07/2026 11:58",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "570122",
+        "section": "99762",
+        "title": "Quyết định về việc thành lập Trường Trung học phổ thông Phan Văn Hớn trực thuộc Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thanh-lap-truong/quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc/ct/99762/570122",
+        "photo": "",
+        "date": "14/07/2026 15:54",
+        "summary": "",
+        "sourceName": "Trường THPT Phan Văn Hớn"
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/ban-hanh-tieu-chuan-tieu-chi-danh-gia-muc-do-trien-khai-de-an-dua-tieng-anh-thanh-ngon-ngu-thu-hai-trong-truong-hoc-304.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/ban-hanh-tieu-chuan-tieu-chi-danh-gia-muc-do-trien-khai-de-an-dua-tieng-anh-thanh-ngon-ngu-thu-hai-trong-truong-hoc-304.html",
+        "title": "Ban hành tiêu chuẩn, tiêu chí đánh giá mức độ triển khai Đề án “Đưa tiếng Anh thành ngôn ngữ thứ hai trong trường học”",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_11/2.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/hoi-nghi-tong-ket-cong-tac-to-chuc-ky-thi-tot-nghiep-thpt-nam-2026-303.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/hoi-nghi-tong-ket-cong-tac-to-chuc-ky-thi-tot-nghiep-thpt-nam-2026-303.html",
+        "title": "Hội nghị tổng kết công tác tổ chức Kỳ thi tốt nghiệp THPT năm 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_10/1_5.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/chi-thi-cua-thu-tuong-ve-tang-cuong-phong-chong-gian-lan-thi-cu-kiem-tra-danh-gia-trong-giao-duc-va-dao-tao-302.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/chi-thi-cua-thu-tuong-ve-tang-cuong-phong-chong-gian-lan-thi-cu-kiem-tra-danh-gia-trong-giao-duc-va-dao-tao-302.html",
+        "title": "Chỉ thị của Thủ tướng về tăng cường phòng, chống gian lận thi cử, kiểm tra, đánh giá trong giáo dục và đào tạo",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_10/1_4.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/ca-4-hoc-sinh-doat-huy-chuong-viet-nam-dung-thu-4-tai-olympic-vat-li-quoc-te-al-fergani-nam-2026-301.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/ca-4-hoc-sinh-doat-huy-chuong-viet-nam-dung-thu-4-tai-olympic-vat-li-quoc-te-al-fergani-nam-2026-301.html",
+        "title": "Cả 4 học sinh đoạt huy chương, Việt Nam đứng thứ 4 tại Olympic Vật lí quốc tế Al-Fergani năm 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_10/2_3.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/pisa-2025-hoc-sinh-viet-nam-cham-hoc-kien-tri-thich-ung-nhanh-voi-cong-nghe-296.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/pisa-2025-hoc-sinh-viet-nam-cham-hoc-kien-tri-thich-ung-nhanh-voi-cong-nghe-296.html",
+        "title": "PISA 2025: Học sinh Việt Nam chăm học, kiên trì, thích ứng nhanh với công nghệ",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_09/1.webp",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/de-xuat-mot-so-diem-moi-trong-ky-thi-chon-hoc-sinh-gioi-quoc-gia-295.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/de-xuat-mot-so-diem-moi-trong-ky-thi-chon-hoc-sinh-gioi-quoc-gia-295.html",
+        "title": "Đề xuất một số điểm mới trong Kỳ thi chọn học sinh giỏi quốc gia",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_08/hoc-sinh-gioi.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/doi-tuyen-viet-nam-ghi-dau-an-trong-top-8-tai-olympic-tin-hoc-quoc-te-2026-292.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/doi-tuyen-viet-nam-ghi-dau-an-trong-top-8-tai-olympic-tin-hoc-quoc-te-2026-292.html",
+        "title": "Đội tuyển Việt Nam ghi dấu ấn trong TOP 8 tại Olympic Tin học quốc tế 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_08/1_1.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/https-moet-gov-vn-tin-tuc-tin-tong-hop2-don-doi-tuyen-olympic-tri-tue-nhan-tao-quoc-te-tro-ve-sau-thanh-tich-xuat-sac-html-289.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/https-moet-gov-vn-tin-tuc-tin-tong-hop2-don-doi-tuyen-olympic-tri-tue-nhan-tao-quoc-te-tro-ve-sau-thanh-tich-xuat-sac-html-289.html",
+        "title": "Đón đội tuyển Olympic Trí tuệ nhân tạo quốc tế trở về sau thành tích xuất sắc",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_08/2.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/7-8-hoc-sinh-viet-nam-doat-huy-chuong-trong-lan-dau-tien-tham-du-olympic-tri-tue-nhan-tao-quoc-te-288.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/7-8-hoc-sinh-viet-nam-doat-huy-chuong-trong-lan-dau-tien-tham-du-olympic-tri-tue-nhan-tao-quoc-te-288.html",
+        "title": "7/8 học sinh Việt Nam đoạt huy chương trong lần đầu tiên tham dự Olympic Trí tuệ nhân tạo quốc tế",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_08/2.png",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/thanh-tich-cua-hoc-sinh-viet-nam-tai-cac-ky-olympic-quoc-te-tri-thuc-tre-dong-gop-cho-dat-nuoc-287.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/thanh-tich-cua-hoc-sinh-viet-nam-tai-cac-ky-olympic-quoc-te-tri-thuc-tre-dong-gop-cho-dat-nuoc-287.html",
+        "title": "Thành tích của học sinh Việt Nam tại các kỳ Olympic quốc tế: tri thức trẻ đóng góp cho đất nước",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/img_6185.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/bo-gddt-noi-gi-ve-de-an-to-chuc-thi-tot-nghiep-thpt-tren-may-tinh-286.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/bo-gddt-noi-gi-ve-de-an-to-chuc-thi-tot-nghiep-thpt-tren-may-tinh-286.html",
+        "title": "Bộ GDĐT nói gì về Đề án tổ chức thi tốt nghiệp THPT trên máy tính?",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/3_5.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/don-doi-tuyen-olympic-toan-hoc-quoc-te-tro-ve-viet-nam-tang-4-bac-xep-thu-5-tai-imo-2026-282.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/don-doi-tuyen-olympic-toan-hoc-quoc-te-tro-ve-viet-nam-tang-4-bac-xep-thu-5-tai-imo-2026-282.html",
+        "title": "Đón đội tuyển Olympic Toán học quốc tế trở về: Việt Nam tăng 4 bậc, xếp thứ 5 tại IMO 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/3_4.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/don-doi-tuyen-olympic-sinh-hoc-quoc-te-2026-tro-ve-sau-thanh-tich-4-huy-chuong-bac-281.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/don-doi-tuyen-olympic-sinh-hoc-quoc-te-2026-tro-ve-sau-thanh-tich-4-huy-chuong-bac-281.html",
+        "title": "Đón đội tuyển Olympic Sinh học quốc tế 2026 trở về sau thành tích 4 Huy chương Bạc",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/1_4.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/bo-gddt-don-doan-hoc-sinh-gianh-4-huy-chuong-vang-tai-olympic-hoa-hoc-quoc-te-2026-tro-ve-nuoc-280.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/bo-gddt-don-doan-hoc-sinh-gianh-4-huy-chuong-vang-tai-olympic-hoa-hoc-quoc-te-2026-tro-ve-nuoc-280.html",
+        "title": "Bộ GDĐT đón đoàn học sinh giành 4 Huy chương Vàng tại Olympic Hóa học quốc tế 2026 trở về nước",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/1_2.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/6-6-hoc-sinh-doi-tuyen-quoc-gia-viet-nam-doat-huy-chuong-tai-ky-thi-thi-olympic-toan-quoc-te-imo-nam-2026-279.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/6-6-hoc-sinh-doi-tuyen-quoc-gia-viet-nam-doat-huy-chuong-tai-ky-thi-thi-olympic-toan-quoc-te-imo-nam-2026-279.html",
+        "title": "6/6 học sinh Đội tuyển quốc gia Việt Nam đoạt huy chương tại kỳ thi Olympic Toán quốc tế (IMO) năm 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/4.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/04-4-hoc-sinh-doi-tuyen-quoc-gia-viet-nam-du-thi-olympic-sinh-hoc-quoc-te-ibo-nam-2026-deu-doat-huy-chuong-bac-277.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/04-4-hoc-sinh-doi-tuyen-quoc-gia-viet-nam-du-thi-olympic-sinh-hoc-quoc-te-ibo-nam-2026-deu-doat-huy-chuong-bac-277.html",
+        "title": "04/4 học sinh Đội tuyển quốc gia Việt Nam dự thi Olympic Sinh học Quốc tế (IBO) năm 2026 đều đoạt Huy chương Bạc",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/2-sinh.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/doi-tuyen-quoc-gia-viet-nam-dat-thanh-tich-xuat-sac-voi-04-huy-chuong-vang-tai-ky-thi-olympic-hoa-hoc-icho-2026-276.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/doi-tuyen-quoc-gia-viet-nam-dat-thanh-tich-xuat-sac-voi-04-huy-chuong-vang-tai-ky-thi-olympic-hoa-hoc-icho-2026-276.html",
+        "title": "Đội tuyển quốc gia Việt Nam đạt thành tích xuất sắc với 04 Huy chương Vàng tại Kỳ thi Olympic Hoá học IChO 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/1_1.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      },
+      {
+        "id": "vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/toan-bo-doi-tuyen-viet-nam-gianh-huy-chuong-tai-olympic-vat-li-quoc-te-2026-275.html",
+        "href": "https://vqa.moet.gov.vn/vi/news/tin-tuc-su-kien/toan-bo-doi-tuyen-viet-nam-gianh-huy-chuong-tai-olympic-vat-li-quoc-te-2026-275.html",
+        "title": "Toàn bộ Đội tuyển Việt Nam giành huy chương tại Olympic Vật lí quốc tế 2026",
+        "date": "",
+        "photo": "https://vqa.moet.gov.vn/assets/news/2026_07/1.jpg",
+        "sourceName": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "external": true
+      }
+    ],
+    "view": {
+      "featuredId": "",
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Trường THPT Phan Văn Hớn",
+        "href": "https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1",
+        "checkedAt": "2026-11-27T16:05:12.928Z",
+        "cached": false
+      },
+      {
+        "name": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "href": "https://thptphanvanhon.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:13.487Z",
+        "cached": false
+      },
+      {
+        "name": "Cục Quản lý chất lượng · Bộ GD&ĐT",
+        "href": "https://vqa.moet.gov.vn/vi/news/rss/",
+        "checkedAt": "2026-11-27T16:05:12.965Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.487Z",
+    "cached": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2FHoidap"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 281,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.090Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "counts": {
+      "array": 3,
+      "of": {
+        "label": "string",
+        "value": "string"
+      }
+    },
+    "empty": "string",
+    "fields": {
+      "array": 0
+    }
+  },
+  "body": {
+    "fields": [],
+    "counts": [
+      {
+        "label": "Câu hỏi",
+        "value": "0"
+      },
+      {
+        "label": "Câu trả lời",
+        "value": "0"
+      },
+      {
+        "label": "Đã trả lời",
+        "value": "0"
+      }
+    ],
+    "articles": [],
+    "empty": "Chưa có câu hỏi nào. Hãy là người đầu tiên đặt câu hỏi.",
+    "checkedAt": "2026-11-27T16:06:44.994Z"
+  }
+}

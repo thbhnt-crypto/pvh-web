@@ -1,0 +1,74 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2FThutuchanhchinh"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 313,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.075Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "counts": {
+      "array": 0
+    },
+    "empty": "string",
+    "fields": {
+      "array": 3,
+      "of": {
+        "name": "string",
+        "options": {
+          "array": 1,
+          "of": {
+            "array": 2,
+            "of": "string"
+          }
+        }
+      }
+    }
+  },
+  "body": {
+    "fields": [
+      {
+        "name": "capdo",
+        "options": [
+          [
+            "0",
+            "Tất cả cấp độ"
+          ]
+        ]
+      },
+      {
+        "name": "id",
+        "options": [
+          [
+            "0",
+            "Tất cả lĩnh vực"
+          ]
+        ]
+      },
+      {
+        "name": "thamquyen",
+        "options": [
+          [
+            "0",
+            "Tất cả thẩm quyền"
+          ]
+        ]
+      }
+    ],
+    "counts": [],
+    "articles": [],
+    "empty": "Không tìm thấy thủ tục phù hợp",
+    "checkedAt": "2026-11-27T16:06:44.548Z"
+  }
+}

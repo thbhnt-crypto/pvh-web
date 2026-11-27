@@ -1,0 +1,17 @@
+{
+  "group": "library",
+  "note": "ảnh bìa (nhị phân)",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/library/books/43445/cover"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 530060,
+    "ms": 16,
+    "cacheControl": "public, max-age=300"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.252Z",
+  "bodySha256": "ba1da865eb5dc5c9c544331cbfd33101496863439f57419f127292ec836d3702"
+}

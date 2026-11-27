@@ -1,0 +1,22 @@
+{
+  "group": "portal",
+  "note": "lỗi: dịch vụ không hợp lệ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2Fkhonghople"
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "bytes": 42,
+    "ms": 6,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.139Z",
+  "shape": {
+    "error": "string"
+  },
+  "body": {
+    "error": "Chức năng không hợp lệ"
+  }
+}

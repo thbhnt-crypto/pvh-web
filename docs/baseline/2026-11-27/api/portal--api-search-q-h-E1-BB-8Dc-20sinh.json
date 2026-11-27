@@ -1,0 +1,52 @@
+{
+  "group": "portal",
+  "note": "tìm kiếm",
+  "request": {
+    "method": "GET",
+    "path": "/api/search?q=h%E1%BB%8Dc%20sinh"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 1036,
+    "ms": 14,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.043Z",
+  "shape": {
+    "articles": {
+      "array": 2,
+      "of": {
+        "date": "string",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "section": "string",
+        "summary": "string",
+        "title": "string"
+      }
+    }
+  },
+  "body": {
+    "articles": [
+      {
+        "id": "581387",
+        "section": "99765",
+        "title": "Kế hoạch tổ chức đối thoại với học sinh lần 1, năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027/ct/99765/581387",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/23/doi_thoai_1/094630f8-0862-4401-a37a-b0508ee9469d_231020261740.png?w=320&format=jpg",
+        "date": "",
+        "summary": ""
+      },
+      {
+        "id": "576682",
+        "section": "99808",
+        "title": "Thông báo về hướng dẫn hồ sơ, thủ tục chuyển trường, xin học lại, bảo lưu kết quả học tập học sinh phổ thông từ năm học 2026-2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thu-tuc-hanh-chinh/thong-bao-ve-huong-dan-ho-so-thu-tuc-chuyen-truong-xin-hoc-lai-bao-luu-ket-qua/ct/99808/576682",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/25/Hd_chuyentruong_HS/25-thg-9-2026_2592026111.png?w=320&format=jpg",
+        "date": "",
+        "summary": ""
+      }
+    ]
+  }
+}

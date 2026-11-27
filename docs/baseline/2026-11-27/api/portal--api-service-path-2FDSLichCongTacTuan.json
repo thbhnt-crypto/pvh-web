@@ -1,0 +1,417 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2FDSLichCongTacTuan"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 3778,
+    "ms": 13,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.067Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "counts": {
+      "array": 0
+    },
+    "empty": "string",
+    "fields": {
+      "array": 4,
+      "of": {
+        "name": "string",
+        "options": {
+          "array": 0
+        }
+      }
+    },
+    "relatedArticles": {
+      "array": 5,
+      "of": {
+        "date": "string",
+        "fileCount": "number",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "section": "string",
+        "summary": "string",
+        "title": "string"
+      }
+    },
+    "relatedTitle": "string"
+  },
+  "body": {
+    "fields": [
+      {
+        "name": "nam",
+        "options": []
+      },
+      {
+        "name": "thang",
+        "options": [
+          [
+            "",
+            "-- Tất cả --"
+          ],
+          [
+            "1",
+            "Tháng 1"
+          ],
+          [
+            "2",
+            "Tháng 2"
+          ],
+          [
+            "3",
+            "Tháng 3"
+          ],
+          [
+            "4",
+            "Tháng 4"
+          ],
+          [
+            "5",
+            "Tháng 5"
+          ],
+          [
+            "6",
+            "Tháng 6"
+          ],
+          [
+            "7",
+            "Tháng 7"
+          ],
+          [
+            "8",
+            "Tháng 8"
+          ],
+          [
+            "9",
+            "Tháng 9"
+          ],
+          [
+            "10",
+            "Tháng 10"
+          ],
+          [
+            "11",
+            "Tháng 11"
+          ],
+          [
+            "12",
+            "Tháng 12"
+          ]
+        ]
+      },
+      {
+        "name": "tuanthang",
+        "options": [
+          [
+            "",
+            "-- Tất cả --"
+          ],
+          [
+            "1",
+            "Tuần 1"
+          ],
+          [
+            "2",
+            "Tuần 2"
+          ],
+          [
+            "3",
+            "Tuần 3"
+          ],
+          [
+            "4",
+            "Tuần 4"
+          ],
+          [
+            "5",
+            "Tuần 5"
+          ]
+        ]
+      },
+      {
+        "name": "tuannam",
+        "options": [
+          [
+            "",
+            "-- Tất cả --"
+          ],
+          [
+            "1",
+            "Tuần 1"
+          ],
+          [
+            "2",
+            "Tuần 2"
+          ],
+          [
+            "3",
+            "Tuần 3"
+          ],
+          [
+            "4",
+            "Tuần 4"
+          ],
+          [
+            "5",
+            "Tuần 5"
+          ],
+          [
+            "6",
+            "Tuần 6"
+          ],
+          [
+            "7",
+            "Tuần 7"
+          ],
+          [
+            "8",
+            "Tuần 8"
+          ],
+          [
+            "9",
+            "Tuần 9"
+          ],
+          [
+            "10",
+            "Tuần 10"
+          ],
+          [
+            "11",
+            "Tuần 11"
+          ],
+          [
+            "12",
+            "Tuần 12"
+          ],
+          [
+            "13",
+            "Tuần 13"
+          ],
+          [
+            "14",
+            "Tuần 14"
+          ],
+          [
+            "15",
+            "Tuần 15"
+          ],
+          [
+            "16",
+            "Tuần 16"
+          ],
+          [
+            "17",
+            "Tuần 17"
+          ],
+          [
+            "18",
+            "Tuần 18"
+          ],
+          [
+            "19",
+            "Tuần 19"
+          ],
+          [
+            "20",
+            "Tuần 20"
+          ],
+          [
+            "21",
+            "Tuần 21"
+          ],
+          [
+            "22",
+            "Tuần 22"
+          ],
+          [
+            "23",
+            "Tuần 23"
+          ],
+          [
+            "24",
+            "Tuần 24"
+          ],
+          [
+            "25",
+            "Tuần 25"
+          ],
+          [
+            "26",
+            "Tuần 26"
+          ],
+          [
+            "27",
+            "Tuần 27"
+          ],
+          [
+            "28",
+            "Tuần 28"
+          ],
+          [
+            "29",
+            "Tuần 29"
+          ],
+          [
+            "30",
+            "Tuần 30"
+          ],
+          [
+            "31",
+            "Tuần 31"
+          ],
+          [
+            "32",
+            "Tuần 32"
+          ],
+          [
+            "33",
+            "Tuần 33"
+          ],
+          [
+            "34",
+            "Tuần 34"
+          ],
+          [
+            "35",
+            "Tuần 35"
+          ],
+          [
+            "36",
+            "Tuần 36"
+          ],
+          [
+            "37",
+            "Tuần 37"
+          ],
+          [
+            "38",
+            "Tuần 38"
+          ],
+          [
+            "39",
+            "Tuần 39"
+          ],
+          [
+            "40",
+            "Tuần 40"
+          ],
+          [
+            "41",
+            "Tuần 41"
+          ],
+          [
+            "42",
+            "Tuần 42"
+          ],
+          [
+            "43",
+            "Tuần 43"
+          ],
+          [
+            "44",
+            "Tuần 44"
+          ],
+          [
+            "45",
+            "Tuần 45"
+          ],
+          [
+            "46",
+            "Tuần 46"
+          ],
+          [
+            "47",
+            "Tuần 47"
+          ],
+          [
+            "48",
+            "Tuần 48"
+          ],
+          [
+            "49",
+            "Tuần 49"
+          ],
+          [
+            "50",
+            "Tuần 50"
+          ],
+          [
+            "51",
+            "Tuần 51"
+          ],
+          [
+            "52",
+            "Tuần 52"
+          ]
+        ]
+      }
+    ],
+    "counts": [],
+    "articles": [],
+    "empty": "Đang cập nhật",
+    "checkedAt": "2026-11-27T16:05:13.111Z",
+    "relatedArticles": [
+      {
+        "id": "578127",
+        "section": "99964",
+        "title": "Kế hoạch công tác Quý IV năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-quy-iv-nam-2026/ct/99964/578127",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/KH_Quy_4_2026/ke-hoach-cong-tac-quy-4-nam-2026_6102026015.png?w=600&format=jpg",
+        "date": "06/10/2026 00:14",
+        "summary": "",
+        "fileCount": 1
+      },
+      {
+        "id": "578126",
+        "section": "100309",
+        "title": "Thông báo: Lịch tiếp công dân tháng 10 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-tiep-cong-dan/thong-bao-lich-tiep-cong-dan-thang-10-nam-2026/ct/100309/578126",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/Lich_tiep_cd_10_2026/tb-tiep-cong-dan_610202606.png?w=480&format=jpg",
+        "date": "06/10/2026",
+        "summary": "",
+        "fileCount": 1
+      },
+      {
+        "id": "575527",
+        "section": "99964",
+        "title": "Kế hoạch công tác tháng 9 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-thang-9-nam-2026/ct/99964/575527",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/14/Lich_ct_t9/14-thg-9-2026_1492026117.png?w=480&format=jpg",
+        "date": "14/09/2026",
+        "summary": "",
+        "fileCount": 1
+      },
+      {
+        "id": "575306",
+        "section": "100309",
+        "title": "Thông báo: Lịch tiếp công dân tháng 9 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-tiep-cong-dan/thong-bao-lich-tiep-cong-dan-thang-9-nam-2026/ct/100309/575306",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/12/lich_tiep_cd/tb-tiep-cong-dan_12920261016.png?w=480&format=jpg",
+        "date": "12/09/2026",
+        "summary": "",
+        "fileCount": 1
+      },
+      {
+        "id": "571655",
+        "section": "99964",
+        "title": "Kế hoạch công tác tháng 8 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-thang-8-nam-2026/ct/99964/571655",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_8/2/KH_8_2026/eb04f468-fc68-4ceb-88b5-30bb8462ae2a_2820261155.png?w=480&format=jpg",
+        "date": "02/08/2026",
+        "summary": "",
+        "fileCount": 1
+      }
+    ],
+    "relatedTitle": "Kế hoạch và lịch hoạt động nhà trường đã công bố"
+  }
+}

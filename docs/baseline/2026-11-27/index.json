@@ -1,0 +1,909 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "capturedAt": "2026-11-27T16:09:47.717Z",
+  "timeVaryingFields": [
+    "checkedAt",
+    "fetchedAt",
+    "cached",
+    "expires",
+    "token",
+    "now",
+    "generatedAt"
+  ],
+  "api": [
+    {
+      "file": "portal--api-home.json",
+      "group": "portal",
+      "path": "/api/home",
+      "status": 200,
+      "bytes": 24868,
+      "note": ""
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Ftin-tuc-su-kien-2Fc-2F99750.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-tuc-su-kien%2Fc%2F99750",
+      "status": 200,
+      "bytes": 23098,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fvan-ban-2Fvbplus-2F99751-2F0-2F0-2F0.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fvan-ban%2Fvbplus%2F99751%2F0%2F0%2F0",
+      "status": 200,
+      "bytes": 13472,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fvan-ban-2Fvbplus-2F0-2F0-2F0-2F0.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fvan-ban%2Fvbplus%2F0%2F0%2F0%2F0",
+      "status": 200,
+      "bytes": 13472,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Ftin-video-2Fc-2F99752.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-video%2Fc%2F99752",
+      "status": 200,
+      "bytes": 13051,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fhoat-dong-doan-the-2Fc-2F99755.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fhoat-dong-doan-the%2Fc%2F99755",
+      "status": 200,
+      "bytes": 7167,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Ftuyen-truyen-hoc-duong.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftuyen-truyen-hoc-duong",
+      "status": 200,
+      "bytes": 28200,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fcong-tac-phap-che-2Fc-2F99812.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fcong-tac-phap-che%2Fc%2F99812",
+      "status": 200,
+      "bytes": 11889,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fphong-chong-ma-tuy-hiv-aids-2Fc-2F99813.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fphong-chong-ma-tuy-hiv-aids%2Fc%2F99813",
+      "status": 200,
+      "bytes": 8628,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Ftuyen-sinh-lop-10-2Fc-2F99766.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftuyen-sinh-lop-10%2Fc%2F99766",
+      "status": 200,
+      "bytes": 1056,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fthumoi.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthumoi",
+      "status": 200,
+      "bytes": 2209,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fkhong-gian-van-hoa-ho-chi-minh-2Fc-2F99809.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fkhong-gian-van-hoa-ho-chi-minh%2Fc%2F99809",
+      "status": 200,
+      "bytes": 7171,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fgioi-thieu-2Fc-2F99749.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fgioi-thieu%2Fc%2F99749",
+      "status": 200,
+      "bytes": 1164,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Flienhe.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Flienhe",
+      "status": 200,
+      "bytes": 83,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fthongbao.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthongbao",
+      "status": 200,
+      "bytes": 611,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fbacongkhai.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fbacongkhai",
+      "status": 200,
+      "bytes": 92,
+      "note": "chuyên mục"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Ftin-tuc-su-kien-2Fc-2F99750-key-tuy-E1-BB-83n-20sinh.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-tuc-su-kien%2Fc%2F99750&key=tuy%E1%BB%83n%20sinh",
+      "status": 200,
+      "bytes": 23098,
+      "note": "chuyên mục có từ khóa"
+    },
+    {
+      "file": "portal--api-category-url-https-3A-2F-2Fexample-com-2Fx.json",
+      "group": "portal",
+      "path": "/api/category?url=https%3A%2F%2Fexample.com%2Fx",
+      "status": 400,
+      "bytes": 53,
+      "note": "lỗi: nguồn không hợp lệ"
+    },
+    {
+      "file": "portal--api-article-url-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fthanh-lap-truong-2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-h.json",
+      "group": "portal",
+      "path": "/api/article?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122",
+      "status": 200,
+      "bytes": 4520,
+      "note": "bài viết"
+    },
+    {
+      "file": "portal--api-source-photo-article-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fthanh-lap-truong-2Fquyet-dinh-ve-viec-thanh-lap-truon.json",
+      "group": "portal",
+      "path": "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0",
+      "status": 200,
+      "bytes": 110084,
+      "note": "ảnh bài viết (nhị phân)"
+    },
+    {
+      "file": "portal--api-document-article-https-3A-2F-2Fthptphanvanhon-hcm-edu-vn-2Fthanh-lap-truong-2Fquyet-dinh-ve-viec-thanh-lap-truong-tr.json",
+      "group": "portal",
+      "path": "/api/document?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0",
+      "status": 200,
+      "bytes": 1248803,
+      "note": "tệp văn bản"
+    },
+    {
+      "file": "portal--api-search-q-tuy-E1-BB-83n-20sinh.json",
+      "group": "portal",
+      "path": "/api/search?q=tuy%E1%BB%83n%20sinh",
+      "status": 200,
+      "bytes": 15,
+      "note": "tìm kiếm"
+    },
+    {
+      "file": "portal--api-search-q-h-E1-BB-8Dc-20sinh.json",
+      "group": "portal",
+      "path": "/api/search?q=h%E1%BB%8Dc%20sinh",
+      "status": 200,
+      "bytes": 1036,
+      "note": "tìm kiếm"
+    },
+    {
+      "file": "portal--api-search-q-zzzkhongcoketqua.json",
+      "group": "portal",
+      "path": "/api/search?q=zzzkhongcoketqua",
+      "status": 200,
+      "bytes": 15,
+      "note": "tìm kiếm"
+    },
+    {
+      "file": "portal--api-service-path-2FDSLichCongTacTuan.json",
+      "group": "portal",
+      "path": "/api/service?path=%2FDSLichCongTacTuan",
+      "status": 200,
+      "bytes": 3778,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2FThutuchanhchinh.json",
+      "group": "portal",
+      "path": "/api/service?path=%2FThutuchanhchinh",
+      "status": 200,
+      "bytes": 313,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2FCongKhaiCoSoGiaoDuc.json",
+      "group": "portal",
+      "path": "/api/service?path=%2FCongKhaiCoSoGiaoDuc",
+      "status": 200,
+      "bytes": 221,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2FHoidap.json",
+      "group": "portal",
+      "path": "/api/service?path=%2FHoidap",
+      "status": 200,
+      "bytes": 281,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2FThuvienanh.json",
+      "group": "portal",
+      "path": "/api/service?path=%2FThuvienanh",
+      "status": 200,
+      "bytes": 116,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2Fcocautochuc.json",
+      "group": "portal",
+      "path": "/api/service?path=%2Fcocautochuc",
+      "status": 200,
+      "bytes": 141,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2Fbando.json",
+      "group": "portal",
+      "path": "/api/service?path=%2Fbando",
+      "status": 200,
+      "bytes": 141,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2Flienhe.json",
+      "group": "portal",
+      "path": "/api/service?path=%2Flienhe",
+      "status": 200,
+      "bytes": 654,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2Fvideocate.json",
+      "group": "portal",
+      "path": "/api/service?path=%2Fvideocate",
+      "status": 200,
+      "bytes": 12968,
+      "note": "dịch vụ"
+    },
+    {
+      "file": "portal--api-service-path-2Fkhonghople.json",
+      "group": "portal",
+      "path": "/api/service?path=%2Fkhonghople",
+      "status": 400,
+      "bytes": 42,
+      "note": "lỗi: dịch vụ không hợp lệ"
+    },
+    {
+      "file": "portal--api-questions-challenge.json",
+      "group": "portal",
+      "path": "/api/questions/challenge",
+      "status": 200,
+      "bytes": 69,
+      "note": "mã chống spam (token đổi mỗi lần)"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-catalog.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/catalog",
+      "status": 200,
+      "bytes": 172980,
+      "note": ""
+    },
+    {
+      "file": "library--thu-vien-so-api-library-search-q-toan.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/search?q=toan",
+      "status": 200,
+      "bytes": 18904,
+      "note": "tìm sách"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-search-q-voi.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/search?q=voi",
+      "status": 200,
+      "bytes": 18904,
+      "note": "tìm sách"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-search-q.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/search?q=",
+      "status": 200,
+      "bytes": 18904,
+      "note": "tìm sách"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-books-43445.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/books/43445",
+      "status": 200,
+      "bytes": 5137,
+      "note": "chi tiết sách"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-books-43445-content.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/books/43445/content",
+      "status": 200,
+      "bytes": 5137,
+      "note": "nội dung đọc"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-books-43445-cover.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/books/43445/cover",
+      "status": 200,
+      "bytes": 530060,
+      "note": "ảnh bìa (nhị phân)"
+    },
+    {
+      "file": "library--thu-vien-so-api-textbooks-catalog-grade-10.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/textbooks/catalog?grade=10",
+      "status": 200,
+      "bytes": 29943,
+      "note": "SGK"
+    },
+    {
+      "file": "library--thu-vien-so-api-textbooks-catalog-grade-11.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/textbooks/catalog?grade=11",
+      "status": 200,
+      "bytes": 29586,
+      "note": "SGK"
+    },
+    {
+      "file": "library--thu-vien-so-api-textbooks-catalog-grade-12.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/textbooks/catalog?grade=12",
+      "status": 200,
+      "bytes": 29607,
+      "note": "SGK"
+    },
+    {
+      "file": "library--thu-vien-so-api-textbooks-books-940034391-content.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/textbooks/books/940034391/content",
+      "status": 200,
+      "bytes": 13007,
+      "note": "nội dung SGK"
+    },
+    {
+      "file": "library--thu-vien-so-api-resources-catalog.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/resources/catalog",
+      "status": 200,
+      "bytes": 7055,
+      "note": "học liệu OpenStax"
+    },
+    {
+      "file": "library--thu-vien-so-api-resources-physics-cover.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/resources/physics/cover",
+      "status": 200,
+      "bytes": 12688,
+      "note": "bìa học liệu (nhị phân)"
+    },
+    {
+      "file": "library--thu-vien-so-api-news.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/news",
+      "status": 200,
+      "bytes": 30026,
+      "note": "tin thư viện"
+    },
+    {
+      "file": "library--thu-vien-so-api-status.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/status",
+      "status": 200,
+      "bytes": 96,
+      "note": ""
+    },
+    {
+      "file": "library--thu-vien-so-api-library-session.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/session",
+      "status": 200,
+      "bytes": 13,
+      "note": "phiên (chưa đăng nhập)"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-loans.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/loans",
+      "status": 401,
+      "bytes": 86,
+      "note": "phiếu mượn (chưa đăng nhập)"
+    },
+    {
+      "file": "library--thu-vien-so-api-library-books-999999999.json",
+      "group": "library",
+      "path": "/thu-vien-so/api/library/books/999999999",
+      "status": 404,
+      "bytes": 37,
+      "note": "lỗi: sách không tồn tại"
+    }
+  ],
+  "screens": [
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/",
+      "file": "desktop--portal--root.png",
+      "status": 200,
+      "title": "Trường THPT Phan Văn Hớn · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/lienhe",
+      "file": "desktop--portal--lienhe.png",
+      "status": 200,
+      "title": "Liên hệ · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/tin-tuc-su-kien/c/99750",
+      "file": "desktop--portal--tin-tuc-su-kien-c-99750.png",
+      "status": 200,
+      "title": "Tin tức sự kiện · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/van-ban/vbplus/99751/0/0/0",
+      "file": "desktop--portal--van-ban-vbplus-99751-0-0-0.png",
+      "status": 200,
+      "title": "Văn bản · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/tin-video/c/99752",
+      "file": "desktop--portal--tin-video-c-99752.png",
+      "status": 200,
+      "title": "Tin video · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/tuyen-sinh-lop-10/c/99766",
+      "file": "desktop--portal--tuyen-sinh-lop-10-c-99766.png",
+      "status": 200,
+      "title": "Tuyển sinh lớp 10 · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/gioi-thieu/c/99749",
+      "file": "desktop--portal--gioi-thieu-c-99749.png",
+      "status": 200,
+      "title": "TRƯỜNG THPT PHAN VĂN HỚN - Sở Giáo Dục và Đào Tạo TP. Hồ Chí Minh",
+      "externalHosts": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/tuyen-truyen-hoc-duong",
+      "file": "desktop--portal--tuyen-truyen-hoc-duong.png",
+      "status": 200,
+      "title": "Tuyên truyền học đường · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/",
+      "file": "desktop--library--thu-vien-so.png",
+      "status": 200,
+      "title": "Thư Viện Số Trường THPT Phan Văn Hớn",
+      "externalHosts": [
+        "taphuan.nxbgd.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/gioi-thieu",
+      "file": "desktop--library--thu-vien-so-gioi-thieu.png",
+      "status": 200,
+      "title": "Giới thiệu",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/huong-dan",
+      "file": "desktop--library--thu-vien-so-huong-dan.png",
+      "status": 200,
+      "title": "Hướng dẫn | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/tra-cuu-truc-tuyen",
+      "file": "desktop--library--thu-vien-so-tra-cuu-truc-tuyen.png",
+      "status": 200,
+      "title": "Tra cứu sách",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/sach-giao-khoa",
+      "file": "desktop--library--thu-vien-so-sach-giao-khoa.png",
+      "status": 200,
+      "title": "Sách giáo khoa THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": [
+        "cdn3.olm.vn",
+        "taphuan.nxbgd.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/tai-lieu-thpt",
+      "file": "desktop--library--thu-vien-so-tai-lieu-thpt.png",
+      "status": 200,
+      "title": "Học liệu tham khảo THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/app",
+      "file": "desktop--library--thu-vien-so-app.png",
+      "status": 200,
+      "title": "Sách của tôi | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/app/login",
+      "file": "desktop--library--thu-vien-so-app-login.png",
+      "status": 200,
+      "title": "Thư viện số Trường THPT Phan Văn Hớn",
+      "externalHosts": [
+        "fonts.gstatic.com"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/quan-tri",
+      "file": "desktop--library--thu-vien-so-quan-tri.png",
+      "status": 200,
+      "title": "Quản trị thư viện | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/danh-muc/tin-tuc-su-kien",
+      "file": "desktop--library--thu-vien-so-danh-muc-tin-tuc-su-kien.png",
+      "status": 200,
+      "title": "Tin tức & Sự kiện THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/hoat-dong-thu-vien",
+      "file": "desktop--library--thu-vien-so-hoat-dong-thu-vien.png",
+      "status": 200,
+      "title": "Hoạt động học tập & hướng nghiệp | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "desktop",
+      "group": "portal",
+      "path": "/thanh-lap-truong/quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc/ct/99762/570122",
+      "file": "desktop--portal--thanh-lap-truong-quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc-ct-99762-570122.png",
+      "status": 200,
+      "title": "Quyết định về việc thành lập Trường Trung học phổ thông Phan Văn Hớn trực thuộc Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/sach-giao-khoa/939855181",
+      "file": "desktop--library--thu-vien-so-sach-giao-khoa-939855181.png",
+      "status": 200,
+      "title": "Ngữ văn 10, tập một | Thư viện THPT Phan Văn Hớn",
+      "externalHosts": [
+        "cdn3.olm.vn"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "group": "library",
+      "path": "/thu-vien-so/huong-dan/cau-hoi-thuong-gap",
+      "file": "desktop--library--thu-vien-so-huong-dan-cau-hoi-thuong-gap.png",
+      "status": 200,
+      "title": "Câu hỏi thường gặp | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/",
+      "file": "mobile--portal--root.png",
+      "status": 200,
+      "title": "Trường THPT Phan Văn Hớn · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/lienhe",
+      "file": "mobile--portal--lienhe.png",
+      "status": 200,
+      "title": "Liên hệ · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/tin-tuc-su-kien/c/99750",
+      "file": "mobile--portal--tin-tuc-su-kien-c-99750.png",
+      "status": 200,
+      "title": "Tin tức sự kiện · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/van-ban/vbplus/99751/0/0/0",
+      "file": "mobile--portal--van-ban-vbplus-99751-0-0-0.png",
+      "status": 200,
+      "title": "Văn bản · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/tin-video/c/99752",
+      "file": "mobile--portal--tin-video-c-99752.png",
+      "status": 200,
+      "title": "Tin video · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/tuyen-sinh-lop-10/c/99766",
+      "file": "mobile--portal--tuyen-sinh-lop-10-c-99766.png",
+      "status": 200,
+      "title": "Tuyển sinh lớp 10 · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/gioi-thieu/c/99749",
+      "file": "mobile--portal--gioi-thieu-c-99749.png",
+      "status": 200,
+      "title": "TRƯỜNG THPT PHAN VĂN HỚN - Sở Giáo Dục và Đào Tạo TP. Hồ Chí Minh",
+      "externalHosts": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/tuyen-truyen-hoc-duong",
+      "file": "mobile--portal--tuyen-truyen-hoc-duong.png",
+      "status": 200,
+      "title": "Tuyên truyền học đường · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/",
+      "file": "mobile--library--thu-vien-so.png",
+      "status": 200,
+      "title": "Thư Viện Số Trường THPT Phan Văn Hớn",
+      "externalHosts": [
+        "taphuan.nxbgd.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/gioi-thieu",
+      "file": "mobile--library--thu-vien-so-gioi-thieu.png",
+      "status": 200,
+      "title": "Giới thiệu",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/huong-dan",
+      "file": "mobile--library--thu-vien-so-huong-dan.png",
+      "status": 200,
+      "title": "Hướng dẫn | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/tra-cuu-truc-tuyen",
+      "file": "mobile--library--thu-vien-so-tra-cuu-truc-tuyen.png",
+      "status": 200,
+      "title": "Tra cứu sách",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/sach-giao-khoa",
+      "file": "mobile--library--thu-vien-so-sach-giao-khoa.png",
+      "status": 200,
+      "title": "Sách giáo khoa THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": [
+        "cdn3.olm.vn",
+        "taphuan.nxbgd.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/tai-lieu-thpt",
+      "file": "mobile--library--thu-vien-so-tai-lieu-thpt.png",
+      "status": 200,
+      "title": "Học liệu tham khảo THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/app",
+      "file": "mobile--library--thu-vien-so-app.png",
+      "status": 200,
+      "title": "Sách của tôi | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/app/login",
+      "file": "mobile--library--thu-vien-so-app-login.png",
+      "status": 200,
+      "title": "Thư viện số Trường THPT Phan Văn Hớn",
+      "externalHosts": [
+        "fonts.gstatic.com"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/quan-tri",
+      "file": "mobile--library--thu-vien-so-quan-tri.png",
+      "status": 200,
+      "title": "Quản trị thư viện | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/danh-muc/tin-tuc-su-kien",
+      "file": "mobile--library--thu-vien-so-danh-muc-tin-tuc-su-kien.png",
+      "status": 200,
+      "title": "Tin tức & Sự kiện THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/hoat-dong-thu-vien",
+      "file": "mobile--library--thu-vien-so-hoat-dong-thu-vien.png",
+      "status": 200,
+      "title": "Hoạt động học tập & hướng nghiệp | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    },
+    {
+      "viewport": "mobile",
+      "group": "portal",
+      "path": "/thanh-lap-truong/quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc/ct/99762/570122",
+      "file": "mobile--portal--thanh-lap-truong-quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc-ct-99762-570122.png",
+      "status": 200,
+      "title": "Quyết định về việc thành lập Trường Trung học phổ thông Phan Văn Hớn trực thuộc Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh · Bản duyệt",
+      "externalHosts": [
+        "filethpt.hcm.shieldix.app",
+        "thptphanvanhon.hcm.edu.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/sach-giao-khoa/939855181",
+      "file": "mobile--library--thu-vien-so-sach-giao-khoa-939855181.png",
+      "status": 200,
+      "title": "Ngữ văn 10, tập một | Thư viện THPT Phan Văn Hớn",
+      "externalHosts": [
+        "cdn3.olm.vn"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "group": "library",
+      "path": "/thu-vien-so/huong-dan/cau-hoi-thuong-gap",
+      "file": "mobile--library--thu-vien-so-huong-dan-cau-hoi-thuong-gap.png",
+      "status": 200,
+      "title": "Câu hỏi thường gặp | Thư viện Trường THPT Phan Văn Hớn",
+      "externalHosts": []
+    }
+  ]
+}

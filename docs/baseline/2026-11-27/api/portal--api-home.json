@@ -1,0 +1,566 @@
+{
+  "group": "portal",
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/home"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 24868,
+    "ms": 113,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.181Z",
+  "shape": {
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "department": {
+      "Nhắc việc": {
+        "array": 0
+      },
+      "Thông báo": {
+        "array": 10,
+        "of": {
+          "date": "string",
+          "href": "string",
+          "title": "string"
+        }
+      },
+      "Thư mời": {
+        "array": 10,
+        "of": {
+          "date": "string",
+          "href": "string",
+          "title": "string"
+        }
+      },
+      "Tin tức": {
+        "array": 10,
+        "of": {
+          "date": "string",
+          "href": "string",
+          "title": "string"
+        }
+      },
+      "Văn bản": {
+        "array": 10,
+        "of": {
+          "date": "string",
+          "href": "string",
+          "title": "string"
+        }
+      }
+    },
+    "partial": "boolean",
+    "school": {
+      "array": 17,
+      "of": {
+        "date": "string",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "section": "string",
+        "summary": "string",
+        "title": "string"
+      }
+    },
+    "sources": {
+      "department": "string",
+      "school": "string"
+    },
+    "widgets": {
+      "focus": {
+        "array": 0
+      },
+      "mostRead": {
+        "array": 6,
+        "of": {
+          "date": "string",
+          "href": "string",
+          "id": "string",
+          "photo": "null",
+          "section": "string",
+          "summary": "string",
+          "title": "string"
+        }
+      },
+      "qr": "string",
+      "stats": {
+        "array": 8,
+        "of": {
+          "label": "string",
+          "value": "string"
+        }
+      }
+    }
+  },
+  "body": {
+    "checkedAt": "2026-11-27T16:05:14.047Z",
+    "school": [
+      {
+        "id": "581387",
+        "section": "99765",
+        "title": "Kế hoạch tổ chức đối thoại với học sinh lần 1, năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027/ct/99765/581387",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/23/doi_thoai_1/094630f8-0862-4401-a37a-b0508ee9469d_231020261740.png?w=800&format=jpg",
+        "date": "23/10/2026 17:36",
+        "summary": ""
+      },
+      {
+        "id": "581385",
+        "section": "100673",
+        "title": "Kế hoạch phòng chống ngộ độc thực phẩm và đảm bảo vệ sinh an toàn thực phẩm, năm học 2026 - 2027.",
+        "href": "https://thptphanvanhon.hcm.edu.vn/y-te/ke-hoach-phong-chong-ngo-doc-thuc-pham-va-dam-bao-ve-sinh-an-toan-thuc-pham-nam/ct/100673/581385",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/23/Y_te_26/32916e14-1eeb-4b6f-b635-3f5b914cd87a_231020261733.png?w=800&format=jpg",
+        "date": "23/10/2026 17:33",
+        "summary": ""
+      },
+      {
+        "id": "581379",
+        "section": "99765",
+        "title": "Kế hoạch xét tặng Giải thưởng Võ Trường Toản năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-xet-tang-giai-thuong-vo-truong-toan-nam-2026/ct/99765/581379",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/23/Vo_Truong_Toan_26/ke-hoach-giai-thuong-vo-truong-toan-2026_231020261650.png?w=800&format=jpg",
+        "date": "23/10/2026 16:49",
+        "summary": ""
+      },
+      {
+        "id": "578130",
+        "section": "99765",
+        "title": "Thông báo: Các khoản thu năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-cac-khoan-thu-nam-hoc-2026-2027/ct/99765/578130",
+        "photo": null,
+        "date": "06/10/2026 01:51",
+        "summary": ""
+      },
+      {
+        "id": "578129",
+        "section": "99765",
+        "title": "Thông báo về việc điều chỉnh hình thức tổ chức kiểm tra Giữa học kỳ I, năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-ve-viec-dieu-chinh-hinh-thuc-to-chuc-kiem-tra-giua-hoc-ky-i-nam-hoc-2/ct/99765/578129",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/KT_GHK1_2026/ke-hoach-kiem-tra-giua-hoc-ky-i_6102026144.png?w=800&format=jpg",
+        "date": "06/10/2026 01:36",
+        "summary": ""
+      },
+      {
+        "id": "578128",
+        "section": "99811",
+        "title": "📢 KÊNH THÔNG TIN CHÍNH THỨC – TRƯỜNG THPT PHAN VĂN HỚN",
+        "href": "https://thptphanvanhon.hcm.edu.vn/facebook-thpt-phan-van-hon/kenh-thong-tin-chinh-thuc-truong-thpt-phan-van-hon/ct/99811/578128",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/Face_page/trang-fanpage_6102026042.png?w=600&format=jpg",
+        "date": "06/10/2026 00:34",
+        "summary": ""
+      },
+      {
+        "id": "578127",
+        "section": "99964",
+        "title": "Kế hoạch công tác Quý IV năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-quy-iv-nam-2026/ct/99964/578127",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/KH_Quy_4_2026/ke-hoach-cong-tac-quy-4-nam-2026_6102026015.png?w=800&format=jpg",
+        "date": "06/10/2026 00:14",
+        "summary": ""
+      },
+      {
+        "id": "578126",
+        "section": "100309",
+        "title": "Thông báo: Lịch tiếp công dân tháng 10 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-tiep-cong-dan/thong-bao-lich-tiep-cong-dan-thang-10-nam-2026/ct/100309/578126",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/Lich_tiep_cd_10_2026/tb-tiep-cong-dan_610202606.png?w=800&format=jpg",
+        "date": "06/10/2026 00:00",
+        "summary": ""
+      },
+      {
+        "id": "576682",
+        "section": "99808",
+        "title": "Thông báo về hướng dẫn hồ sơ, thủ tục chuyển trường, xin học lại, bảo lưu kết quả học tập học sinh phổ thông từ năm học 2026-2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thu-tuc-hanh-chinh/thong-bao-ve-huong-dan-ho-so-thu-tuc-chuyen-truong-xin-hoc-lai-bao-luu-ket-qua/ct/99808/576682",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/25/Hd_chuyentruong_HS/25-thg-9-2026_2592026111.png?w=600&format=jpg",
+        "date": "25/09/2026 10:51",
+        "summary": ""
+      },
+      {
+        "id": "575987",
+        "section": "99808",
+        "title": "Thông báo quy trình xin phép vắng học, trễ học năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thu-tuc-hanh-chinh/thong-bao-quy-trinh-xin-phep-vang-hoc-tre-hoc-nam-hoc-2026-2027/ct/99808/575987",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/18/Xin_phep_HS/118-thg-9-2026_1892026957.png?w=600&format=jpg",
+        "date": "18/09/2026 09:31",
+        "summary": ""
+      },
+      {
+        "id": "575527",
+        "section": "99964",
+        "title": "Kế hoạch công tác tháng 9 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-thang-9-nam-2026/ctfull/99964/575527",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/14/Lich_ct_t9/14-thg-9-2026_1492026117.png?w=800&format=jpg",
+        "date": "14/09/2026 11:05",
+        "summary": ""
+      },
+      {
+        "id": "575306",
+        "section": "100309",
+        "title": "Thông báo: Lịch tiếp công dân tháng 9 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-tiep-cong-dan/thong-bao-lich-tiep-cong-dan-thang-9-nam-2026/ct/100309/575306",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_9/12/lich_tiep_cd/tb-tiep-cong-dan_12920261016.png?w=800&format=jpg",
+        "date": "12/09/2026 10:14",
+        "summary": ""
+      },
+      {
+        "id": "571936",
+        "section": "99807",
+        "title": "Tập thể sư phạm Nhà trường năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/ky-yeu-thpt-phan-van-hon/tap-the-su-pham-nha-truong-nam-hoc-2026-2027/ctfull/99807/571936",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_8/4/anh_HDSP/2aoboqmfa63youll3dljeheftboj9vcsmc3xaady_4820261632.jpg?w=600",
+        "date": "04/08/2026 16:32",
+        "summary": ""
+      },
+      {
+        "id": "571655",
+        "section": "99964",
+        "title": "Kế hoạch công tác tháng 8 năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-thang-8-nam-2026/ct/99964/571655",
+        "photo": null,
+        "date": "02/08/2026 11:53",
+        "summary": ""
+      },
+      {
+        "id": "571092",
+        "section": "99765",
+        "title": "Thông báo về việc thông tin danh sách lớp 10 và việc đăng ký nhu cầu mượn sách giáo khoa năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-ve-viec-thong-tin-danh-sach-lop-10-va-viec-dang-ky-nhu-cau-muon-sach/ct/99765/571092",
+        "photo": null,
+        "date": "26/07/2026 01:37",
+        "summary": ""
+      },
+      {
+        "id": "570398",
+        "section": "99782",
+        "title": "6945_Công văn hướng dẫn tổ chức sinh hoạt chuyên môn trong cơ sở giáo dục phổ thông và sinh hoạt cụm chuyên môn.",
+        "href": "https://thptphanvanhon.hcm.edu.vn/van-ban-huong-dan/6945cong-van-huong-dan-to-chuc-sinh-hoat-chuyen-mon-trong-co-so-giao-duc-pho-th/ct/99782/570398",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_7/16/6945/16-thg-7-2026_16720261224.png?w=500&format=jpg",
+        "date": "16/07/2026 11:58",
+        "summary": ""
+      },
+      {
+        "id": "570122",
+        "section": "99762",
+        "title": "Quyết định về việc thành lập Trường Trung học phổ thông Phan Văn Hớn trực thuộc Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thanh-lap-truong/quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc/ct/99762/570122",
+        "photo": null,
+        "date": "14/07/2026 15:54",
+        "summary": ""
+      }
+    ],
+    "department": {
+      "Thông báo": [
+        {
+          "title": "Về lịch bồi dưỡng lớp “Giáo dục kỹ năng công dân số” tháng 12/2026 - TTTT&CTGD",
+          "date": "27/11/2026 15:13",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-lich-boi-duong-lop-giao-duc-ky-nang-cong-dan-so-thang-122026-ttttctgd/ct/41155/91192"
+        },
+        {
+          "title": "Về lịch bồi dưỡng các lớp STEM tháng 12/2026 - TTTT&CTGD",
+          "date": "26/11/2026 15:03",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-lich-boi-duong-cac-lop-stem-thang-122026-ttttctgd/ct/41155/91185"
+        },
+        {
+          "title": "Về lớp bồi dưỡng CBQL, GV kỹ năng tổ chức kỳ thi, kiểm tra, đánh giá, khảo sát trên máy tính và thiết bị thông minh khóa tháng 12/2026 - TTTT&CTGD",
+          "date": "26/11/2026 14:48",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-lop-boi-duong-cbql-gv-ky-nang-to-chuc-ky-thi-kiem-tra-danh-gia-khao-sat-tren/ct/41155/91183"
+        },
+        {
+          "title": "Thông báo số 467/TB-TTNN-TH: Khai giảng các lớp luyện thi chứng chỉ tiếng Anh quốc tế - TTNN&TH",
+          "date": "25/11/2026 14:26",
+          "href": "https://ttngoaingutinhoc.hcm.edu.vn/thong-bao/thong-bao-so-467tb-ttnn-th-khai-giang-cac-lop-luyen-thi-chung-chi-tieng-anh-quo/ct/41169/91173"
+        },
+        {
+          "title": "Về tổ chức lớp bồi dưỡng “Lựa chọn và vận dụng tiếp cận Chương trình Montessori (Úc) trong thực hiện Chương trình giáo dục Mầm non Việt Nam” - TTTT&CTGD",
+          "date": "23/11/2026 08:29",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-to-chuc-lop-boi-duong-lua-chon-va-van-dung-tiep-can-chuong-trinh-montessori/ct/41155/91163"
+        },
+        {
+          "title": "Về bồi dưỡng năng lực ứng dụng công nghệ trí tuệ nhân tạo trong dạy học” tháng 12/2026 - TTTT&CTGD",
+          "date": "27/11/2026 15:11",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-boi-duong-nang-luc-ung-dung-cong-nghe-tri-tue-nhan-tao-trong-day-hoc-thang-1/ct/41155/91191"
+        },
+        {
+          "title": "Về lịch bồi dưỡng “Ứng dụng công nghệ số trong thiết kế dạy học” tháng 12/2026 - TTTT&CTGD",
+          "date": "26/11/2026 14:57",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-lich-boi-duong-ung-dung-cong-nghe-so-trong-thiet-ke-day-hoc-thang-122026-ttt/ct/41155/91184"
+        },
+        {
+          "title": "Thông báo số 470/TB-TTNN-TH: Về việc tuyển dụng và tiếp nhận Phiếu đăng ký dự tuyển viên chức của Trung tâm Ngoại ngữ - Tin học Thành phố Hồ Chí Minh năm học 2026 - 2027 - TTNN&TH",
+          "date": "25/11/2026 18:20",
+          "href": "https://ttngoaingutinhoc.hcm.edu.vn/thong-bao/thong-bao-so-470tb-ttnn-th-ve-viec-tuyen-dung-va-tiep-nhan-phieu-dang-ky-du-tuy/ct/41169/91178"
+        },
+        {
+          "title": "Về tuyển sinh lớp bồi dưỡng “Triển khai thực hiện 12 tiết giáo dục trí tuệ nhân tạo cốt lõi” khóa tháng 12 năm 2026 - TTTT&CTGD",
+          "date": "23/11/2026 08:36",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-tuyen-sinh-lop-boi-duong-trien-khai-thuc-hien-12-tiet-giao-duc-tri-tue-nhan/ct/41155/91164"
+        },
+        {
+          "title": "Về lớp bồi dưỡng CBQL, GV kỹ năng tổ chức kỳ thi, kiểm tra, đánh giá, khảo sát trên máy tính và thiết bị thông minh khóa tháng 12/2026 - Trung tâm Thông tin và Chương trình giáo dục",
+          "date": "23/11/2026 08:26",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-lop-boi-duong-cbql-gv-ky-nang-to-chuc-ky-thi-kiem-tra-danh-gia-khao-sat-tren/ct/41155/91162"
+        }
+      ],
+      "Thư mời": [
+        {
+          "title": "Họp về kết quả triển khai thực hiện chính sách theo Nghị quyết số 30/2025/NQ-HĐND năm 2025 - Sở giáo dục",
+          "date": "25/11/2026 14:46",
+          "href": "https://pgdmamnon.hcm.edu.vn/giay-moi/hop-ve-ket-qua-trien-khai-thuc-hien-chinh-sach-theo-nghi-quyet-so-302025nq-hdnd/ct/7954/91174"
+        },
+        {
+          "title": "Giấy mời tham dự về đánh giá hoạt động chuyên môn giáo dục mầm non Năm học 2026 – 2027 - Sở giáo dục",
+          "date": "10/11/2026 14:40",
+          "href": "https://pgdmamnon.hcm.edu.vn/giay-moi/giay-moi-tham-du-ve-danh-gia-hoat-dong-chuyen-mon-giao-duc-mam-non-nam-hoc-2026/ct/7954/91067"
+        },
+        {
+          "title": "Giấy mời về công tác bảo đảm chất lượng giáo dục, tuyển sinh và công nhận trường đạt chuẩn quốc gia đối với cơ sở giáo dục phổ thông - Phòng Quản lý chất lượng",
+          "date": "23/10/2026 15:57",
+          "href": "https://quanlychatluong.hcm.edu.vn/thu-moi/giay-moi-ve-cong-tac-bao-dam-chat-luong-giao-duc-tuyen-sinh-va-cong-nhan-truong/ct/39858/90939"
+        },
+        {
+          "title": "Họp về xét duyệt chủ trương và dự kiến chi phí thực hiện sửa chữa, cải tạo, nâng cấp, mở rộng, xây dựng mới các hạng mục công trình trong các dự án đã đầu tư xây dựng năm 2027 - Phòng KHTC",
+          "date": "28/9/2026 15:52",
+          "href": "https://kehoachtaichinh.hcm.edu.vn/thu-moi/hop-ve-xet-duyet-chu-truong-va-du-kien-chi-phi-thuc-hien-sua-chua-cai-tao-nang/ct/41866/90708"
+        },
+        {
+          "title": "Về tập huấn sử dụng Cổng thông tin điện tử tháng 09/2026 - TTTT&CTGD",
+          "date": "21/9/2026 07:55",
+          "href": "https://ttthongtin.hcm.edu.vn/thu-moi/ve-tap-huan-su-dung-cong-thong-tin-dien-tu-thang-092026-ttttctgd/ct/41156/90636"
+        },
+        {
+          "title": "Về tập huấn sử dụng Cổng thông tin điện tử tháng 11/2026 - TTTT&CTGD",
+          "date": "20/11/2026 10:42",
+          "href": "https://ttthongtin.hcm.edu.vn/thu-moi/ve-tap-huan-su-dung-cong-thong-tin-dien-tu-thang-112026-ttttctgd/ct/41156/91152"
+        },
+        {
+          "title": "Tham dự Buổi khảo sát xây dựng mô hình, kế hoạch đào tạo bồi dưỡng giáo viên đáp ứng nhu cầu triển khai tiếng Anh như ngôn ngữ thứ 2 đối với giáo dục mầm non - Phòng Mầm Non",
+          "date": "27/10/2026 08:22",
+          "href": "https://pgdmamnon.hcm.edu.vn/thu-moi/tham-du-buoi-khao-sat-xay-dung-mo-hinh-ke-hoach-dao-tao-boi-duong-giao-vien-dap/ct/40998/90959"
+        },
+        {
+          "title": "Giấy mời dự họp góp ý dự thảo Quyết định quy định tiêu chí, điều kiện bảo đảm chất lượng giáo dục và dịch vụ giáo dục đối với cơ sở giáo dục chất lượng cao, cơ sở thực hiện liên kết giáo dục và cơ sở giáo dục thực hiện mô hình trường tiên tiến, hiện đại trên địa bàn Thành phố Hồ Chí Minh - Phòng Quản lý chất lượng",
+          "date": "23/10/2026 15:55",
+          "href": "https://quanlychatluong.hcm.edu.vn/thu-moi/giay-moi-du-hop-gop-y-du-thao-quyet-dinh-quy-dinh-tieu-chi-dieu-kien-bao-dam-ch/ct/39858/90938"
+        },
+        {
+          "title": "Dự Hội thảo xây dựng “Trường học hạnh phúc” trong các cơ sở giáo dục trên địa bàn Thành phố Hồ Chí Minh, năm học 2026 – 2027 (điều chỉnh ngày) - Phòng Học sinh, sinh viên",
+          "date": "25/9/2026 14:13",
+          "href": "https://hssv.hcm.edu.vn/thu-moi/du-hoi-thao-xay-dung-truong-hoc-hanh-phuc-trong-cac-co-so-giao-duc-tren-dia-ban/ct/41025/90696"
+        },
+        {
+          "title": "Giấy mời tham dự tập huấn công tác cập nhật dữ liệu, quản lý ký số hồ sơ cơ sở giáo dục mầm non trên hệ thống dữ liệu giáo dục - Sở giáo dục",
+          "date": "11/9/2026 14:52",
+          "href": "https://pgdmamnon.hcm.edu.vn/giay-moi/giay-moi-tham-du-tap-huan-cong-tac-cap-nhat-du-lieu-quan-ly-ky-so-ho-so-co-so-g/ct/7954/90578"
+        }
+      ],
+      "Văn bản": [
+        {
+          "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+          "date": "25/11/2026 16:15",
+          "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176"
+        },
+        {
+          "title": "Hội nghị kiểm điểm và đánh giá, xếp loại chất lượng đối với tập thể, cấp ủy, lãnh đạo quản lý Sở Giáo dục và Đào tạo. - VP Đảng Ủy",
+          "date": "23/11/2026 15:19",
+          "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/hoi-nghi-kiem-diem-va-danh-gia-xep-loai-chat-luong-doi-voi-tap-the-cap-uy-lanh/ct/41020/91169"
+        },
+        {
+          "title": "Nghị định số 406/2026/NĐ-CP về quản lý, sử dụng số lượng người làm việc trong đơn vị sự nghiệp công lập - Phòng  Kiểm tra - Pháp chế",
+          "date": "18/11/2026 14:27",
+          "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-4062026nd-cp-ve-quan-ly-su-dung-so-luong-nguoi-lam-viec-trong-don/ct/41014/91130"
+        },
+        {
+          "title": "Quyết định số 3308/QĐ-BGDĐT về  phê duyệt Tài liệu tập huấn cho giáo viên về hỗ trợ học sinh tương tác an toàn trên không gian mạng và tổ chức tập huấn - Phòng  Kiểm tra - Pháp chế",
+          "date": "18/11/2026 10:07",
+          "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3308qd-bgddt-ve-phe-duyet-tai-lieu-tap-huan-cho-giao-vien-ve-ho-t/ct/41014/91124"
+        },
+        {
+          "title": "Hướng dẫn tuyên truyền Kỷ niệm 950 năm Quốc Tử Giám - Quốc học Việt Nam (1076 - 2026) - VP Đảng Ủy",
+          "date": "17/11/2026 14:21",
+          "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/huong-dan-tuyen-truyen-ky-niem-950-nam-quoc-tu-giam-quoc-hoc-viet-nam-1076-2026/ct/41020/91121"
+        },
+        {
+          "title": "Nghị định số 232/2026/NĐ-CP của Chính phủ: Quy định về vị trí việc làm viên chức - Phòng  Kiểm tra - Pháp chế",
+          "date": "25/11/2026 16:08",
+          "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175"
+        },
+        {
+          "title": "Kế hoạch tổ chức kiểm điểm và đánh giá, xếp loại chất lượng đối với tập thể, cá nhân thuộc Đảng bộ Sở Giáo dục và Đào tạo năm 2026. - VP Đảng Ủy",
+          "date": "19/11/2026 14:45",
+          "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/ke-hoach-to-chuc-kiem-diem-va-danh-gia-xep-loai-chat-luong-doi-voi-tap-the-ca-n/ct/41020/91154"
+        },
+        {
+          "title": "Hội thảo “Từ Nền tảng số đến Nhà trường sẵn sàng cho kỷ nguyên AI” - TTTT&CTGD",
+          "date": "18/11/2026 10:18",
+          "href": "https://ttthongtin.hcm.edu.vn/van-ban/hoi-thao-tu-nen-tang-so-den-nha-truong-san-sang-cho-ky-nguyen-ai-ttttctgd/ct/41576/91125"
+        },
+        {
+          "title": "Quyết định số 3307/QĐ-BGDĐT về phê duyệt Tài liệu và Infographic hướng dẫn triển khai, tuyên truyền khai thác, sử dụng mạng an toàn cho học sinh - Phòng  Kiểm tra - Pháp chế",
+          "date": "18/11/2026 09:55",
+          "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/quyet-dinh-so-3307qd-bgddt-ve-phe-duyet-tai-lieu-va-infographic-huong-dan-trien/ct/41014/91123"
+        },
+        {
+          "title": "Về  thực hiện công tác chăm lo Tết Đinh Mùi năm 2027. - VP Đảng Ủy",
+          "date": "17/11/2026 12:04",
+          "href": "https://vanphongdanguy.hcm.edu.vn/van-ban/ve-thuc-hien-cong-tac-cham-lo-tet-dinh-mui-nam-2027-vp-dang-uy/ct/41020/91117"
+        }
+      ],
+      "Tin tức": [
+        {
+          "title": "Hội nghị tập huấn, bồi dưỡng chuyên đề cho nhà giáo giảng dạy Tiếng anh tại các trung tâm Giáo dục nghề nghiệp - Giáo dục thường xuyên và cơ sở giáo dục nghề nghiệp năm 2026 - Phòng GDTX",
+          "date": "6/11/2026 19:44",
+          "href": "https://gdthuongxuyen.hcm.edu.vn/tin-tuc-su-kien/hoi-nghi-tap-huan-boi-duong-chuyen-de-cho-nha-giao-giang-day-tieng-anh-tai-cac/ct/42237/91054"
+        },
+        {
+          "title": "ỨNG DỤNG AI VÀO DẠY HỌC DỰ ÁN MÔN TIẾNG VIỆT CẤP TIỂU HỌC - Phòng Giáo dục Phổ thông",
+          "date": "5/11/2026 14:27",
+          "href": "https://gdphothong.hcm.edu.vn/chuyen-mon/ung-dung-ai-vao-day-hoc-du-an-mon-tieng-viet-cap-tieu-hoc-phong-giao-duc-pho-th/ct/41325/91042"
+        },
+        {
+          "title": "Hướng dẫn tổ chức Ngày Văn hóa Việt Nam gắn với Ngày hội Đại đoàn kết toàn dân tộc năm 2026 trên địa bàn Thành phố Hồ Chí Minh - Phòng Học sinh, sinh viên",
+          "date": "29/10/2026 11:31",
+          "href": "https://hssv.hcm.edu.vn/ke-hoach-cong-tac/huong-dan-to-chuc-ngay-van-hoa-viet-nam-gan-voi-ngay-hoi-dai-doan-ket-toan-dan/ct/39807/90990"
+        },
+        {
+          "title": "THÀNH PHỐ HỒ CHÍ MINH HƯỞNG ỨNG LỄ PHÁT ĐỘNG HỌC SINH, SINH VIÊN NGHIÊM CHỈNH CHẤP HÀNH PHÁP LUẬT VỀ PHÒNG, CHỐNG MA TÚY NĂM 2026 - Phòng Học sinh, sinh viên",
+          "date": "21/10/2026 09:12",
+          "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/thanh-pho-ho-chi-minh-huong-ung-le-phat-dong-hoc-sinh-sinh-vien-nghiem-chinh-ch/ct/39808/90910"
+        },
+        {
+          "title": "THÀNH PHỐ HỒ CHÍ MINH ĐÓN ĐOÀN TẬP HUẤN VÀ THAM QUAN THỰC TẾ MÔ HÌNH THÍ ĐIỂM ĐỔI MỚI, NÂNG CAO CHẤT LƯỢNG GIÁO DỤC MẦM NON - Phòng Mầm Non",
+          "date": "11/10/2026 19:30",
+          "href": "https://pgdmamnon.hcm.edu.vn/gioi-thieu/thanh-pho-ho-chi-minh-don-doan-tap-huan-va-tham-quan-thuc-te-mo-hinh-thi-diem-d/ct/39822/90833"
+        },
+        {
+          "title": "Danh sách tập thể và cá nhân thực hiện tốt nhiệm vụ trong công tác Quản lý chất lượng năm học 2025 - 2026 - Phòng Quản lý chất lượng",
+          "date": "5/11/2026 14:48",
+          "href": "https://quanlychatluong.hcm.edu.vn/tin-hoat-dong/danh-sach-tap-the-va-ca-nhan-thuc-hien-tot-nhiem-vu-trong-cong-tac-quan-ly-chat/ct/39804/91043"
+        },
+        {
+          "title": "Lễ trao Quyết định Bí thư Đảng ủy Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh - Trung tâm Thông tin và Chương trình giáo dục",
+          "date": "4/11/2026 20:24",
+          "href": "https://ttthongtin.hcm.edu.vn/tin-tuc/le-trao-quyet-dinh-bi-thu-dang-uy-so-giao-duc-va-dao-tao-thanh-pho-ho-chi-minh/ct/41153/91039"
+        },
+        {
+          "title": "PHÁT ĐỘNG CHIẾN DỊCH “KHÔNG MỘT MÌNH 2026 – KẾT NỐI KHÔNG TỔN THƯƠNG” TẠI TRƯỜNG THPT MẠC ĐĨNH CHI - Phòng Học sinh, sinh viên",
+          "date": "21/10/2026 10:04",
+          "href": "https://hssv.hcm.edu.vn/tin-tuc-su-kien/phat-dong-chien-dich-khong-mot-minh-2026-ket-noi-khong-ton-thuong-tai-truong-th/ct/39808/90913"
+        },
+        {
+          "title": "Tổ chức thi sáng tác ảnh thời sự - nghệ thuật năm 2026 Chủ đề  Thành phố Hồ Chí Minh vững tin bước vào Kỷ nguyên mới  - Phòng Học sinh, sinh viên",
+          "date": "15/10/2026 15:00",
+          "href": "https://hssv.hcm.edu.vn/ke-hoach-cong-tac/to-chuc-thi-sang-tac-anh-thoi-su-nghe-thuat-nam-2026-chu-de-thanh-pho-ho-chi-mi/ct/39807/90865"
+        },
+        {
+          "title": "Ngày hội Công dân số Thành phố Hồ Chí Minh và Lễ phát động Tuần lễ hưởng ứng học tập suốt đời năm 2026 - Phòng GDTX",
+          "date": "9/10/2026 16:46",
+          "href": "https://gdthuongxuyen.hcm.edu.vn/tin-tuc-su-kien/ngay-hoi-cong-dan-so-thanh-pho-ho-chi-minh-va-le-phat-dong-tuan-le-huong-ung-ho/ct/42237/90830"
+        }
+      ],
+      "Nhắc việc": []
+    },
+    "widgets": {
+      "stats": [
+        {
+          "label": "Tổng lượt truy cập",
+          "value": "58,914"
+        },
+        {
+          "label": "Đang online",
+          "value": "4"
+        },
+        {
+          "label": "Hôm nay",
+          "value": "127"
+        },
+        {
+          "label": "Hôm qua",
+          "value": "75"
+        },
+        {
+          "label": "Tuần này",
+          "value": "1,568"
+        },
+        {
+          "label": "Tuần trước",
+          "value": "383"
+        },
+        {
+          "label": "Tháng này",
+          "value": "7,254"
+        },
+        {
+          "label": "Tháng trước",
+          "value": "16,535"
+        }
+      ],
+      "mostRead": [
+        {
+          "id": "581385",
+          "section": "100673",
+          "title": "Kế hoạch phòng chống ngộ độc thực phẩm và đảm bảo vệ sinh an toàn thực phẩm, năm học 2026 - 2027.",
+          "href": "https://thptphanvanhon.hcm.edu.vn/y-te/ke-hoach-phong-chong-ngo-doc-thuc-pham-va-dam-bao-ve-sinh-an-toan-thuc-pham-nam/ct/100673/581385",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        },
+        {
+          "id": "575987",
+          "section": "99808",
+          "title": "Thông báo quy trình xin phép vắng học, trễ học năm học 2026 - 2027",
+          "href": "https://thptphanvanhon.hcm.edu.vn/thu-tuc-hanh-chinh/thong-bao-quy-trinh-xin-phep-vang-hoc-tre-hoc-nam-hoc-2026-2027/ct/99808/575987",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        },
+        {
+          "id": "581387",
+          "section": "99765",
+          "title": "Kế hoạch tổ chức đối thoại với học sinh lần 1, năm học 2026 - 2027",
+          "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027/ct/99765/581387",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        },
+        {
+          "id": "578129",
+          "section": "99765",
+          "title": "Thông báo về việc điều chỉnh hình thức tổ chức kiểm tra Giữa học kỳ I, năm học 2026 - 2027",
+          "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/thong-bao-ve-viec-dieu-chinh-hinh-thuc-to-chuc-kiem-tra-giua-hoc-ky-i-nam-hoc-2/ct/99765/578129",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        },
+        {
+          "id": "578127",
+          "section": "99964",
+          "title": "Kế hoạch công tác Quý IV năm 2026",
+          "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-quy-iv-nam-2026/ct/99964/578127",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        },
+        {
+          "id": "578128",
+          "section": "99811",
+          "title": "📢 kênh thông tin chính thức – trường thpt phan văn hớn",
+          "href": "https://thptphanvanhon.hcm.edu.vn/facebook-thpt-phan-van-hon/kenh-thong-tin-chinh-thuc-truong-thpt-phan-van-hon/ct/99811/578128",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        }
+      ],
+      "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQAAAAAzx8nEAAABvUlEQVR4nO2YMc7DIAyFX5SBkSNwk+RikYLExZKbcARGhij+9Uz+pKrU1QwtQ9XyMVj249kU8mlV/NDXZ6MAGCQJgCXI6Q8AWO3RKrLLAQxl4c8l6J45WuD2sgS3M9bJHwFDLyRHwFzGXNEVFaBOGHMdpBdivViqDaO4E++ltEJUb6tX+3gTthFqi+mRlDVHb2ZuhJJoXE4KAuBTdnsPFOFOHynhGOrkk1T4HijIhiXo/ZHTK7dHBXAnEDBhFT0k56MoMyQitBSA6aHVtkP2KNdZIjA37axS51vYhijlyst7qRcI7vQd0KHfs5panXwMuCM0RGXMrUrAwmmgnbRHKtcx66603T6oskqXWHzKz102RJJya3MDJTz5o10scyTZbZTNTsfnSIA7QkNUFpVr1p5T2fpqDyQHZC9rdhs4prIDoxM6/REqnU1ngBdLsUNsNzs78EY34XKvncgK6WJws06FtNrtVpQdai+pSMXEQPWGR72WSF9SOo7FQAHxJq326HpJXY7PgO92Y42YKA4CzVIen7dGSbTTsAPD/RusKbpeUo4Da4WPQbqg9p8DRxF9U428U6s5+rB+SL48G3/1IfMAGilqZwAAAABJRU5ErkJggg==",
+      "focus": []
+    },
+    "sources": {
+      "school": "https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1",
+      "department": "https://thptphanvanhon.hcm.edu.vn/"
+    },
+    "partial": false
+  }
+}

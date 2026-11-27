@@ -1,0 +1,36 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fbacongkhai"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 92,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.387Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "view": {
+      "counts": {
+        "array": 0
+      }
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [],
+    "view": {
+      "counts": []
+    },
+    "checkedAt": "2026-11-27T16:06:43.498Z"
+  }
+}

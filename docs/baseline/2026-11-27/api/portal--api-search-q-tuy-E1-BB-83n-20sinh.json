@@ -1,0 +1,24 @@
+{
+  "group": "portal",
+  "note": "tìm kiếm",
+  "request": {
+    "method": "GET",
+    "path": "/api/search?q=tuy%E1%BB%83n%20sinh"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 15,
+    "ms": 11,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.027Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    }
+  },
+  "body": {
+    "articles": []
+  }
+}

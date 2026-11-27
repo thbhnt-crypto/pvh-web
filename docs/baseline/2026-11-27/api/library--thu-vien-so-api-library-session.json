@@ -1,0 +1,22 @@
+{
+  "group": "library",
+  "note": "phiên (chưa đăng nhập)",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/library/session"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 13,
+    "ms": 9,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.381Z",
+  "shape": {
+    "user": "null"
+  },
+  "body": {
+    "user": null
+  }
+}

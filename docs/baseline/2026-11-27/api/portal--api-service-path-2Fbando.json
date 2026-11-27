@@ -1,0 +1,36 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2Fbando"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 141,
+    "ms": 8,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.116Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "counts": {
+      "array": 0
+    },
+    "empty": "string",
+    "fields": {
+      "array": 0
+    }
+  },
+  "body": {
+    "fields": [],
+    "counts": [],
+    "articles": [],
+    "empty": "Đơn vị chưa cập nhật bản đồ vị trí.",
+    "checkedAt": "2026-11-27T16:06:45.163Z"
+  }
+}

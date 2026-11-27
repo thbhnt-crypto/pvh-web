@@ -1,0 +1,352 @@
+{
+  "group": "library",
+  "note": "chi tiết sách",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/library/books/43445"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 5137,
+    "ms": 9,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.223Z",
+  "shape": {
+    "book": {
+      "bookId": "string",
+      "cover": "string",
+      "credits": {
+        "array": 0
+      },
+      "description": "string",
+      "epub": "string",
+      "h5pId": "number",
+      "language": "string",
+      "level": "string",
+      "licenseName": "string",
+      "licenseSlug": "string",
+      "licenseSource": "string",
+      "licenseUrl": "string",
+      "postId": "number",
+      "publisher": "string",
+      "readerType": "string",
+      "source": "string",
+      "title": "string",
+      "updated": "string"
+    },
+    "credits": {
+      "array": 0
+    },
+    "licenseEvidence": "string",
+    "pages": {
+      "array": 14,
+      "of": {
+        "blocks": {
+          "array": 2,
+          "of": {
+            "alt": "string",
+            "src": "string",
+            "type": "string"
+          }
+        },
+        "position": "number"
+      }
+    },
+    "publisher": "string"
+  },
+  "body": {
+    "book": {
+      "postId": 43445,
+      "h5pId": 17001,
+      "bookId": "gdl-43445",
+      "title": "Ong Mật và Voi Con",
+      "description": "",
+      "cover": "https://content.digitallibrary.io/wp-content/uploads/2025/01/Screenshot-2025-01-28-at-12.02.57.png",
+      "source": "https://content.digitallibrary.io/vi/book/ong-mat-va-voi-con/",
+      "level": "Family and Friends",
+      "publisher": "",
+      "language": "vi",
+      "readerType": "H5P.CuriousReader",
+      "licenseName": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licenseSlug": "cc-by-nc-4-0",
+      "licenseSource": "catalog",
+      "updated": "2025-01-28 12:03:21",
+      "credits": [],
+      "epub": ""
+    },
+    "pages": [
+      {
+        "position": 0,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/0/0",
+            "alt": ""
+          },
+          {
+            "type": "text",
+            "value": "Ong Mật và Voi Con"
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "blocks": [
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/1/0",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/1/1",
+            "alt": ""
+          },
+          {
+            "type": "text",
+            "value": "Ong Mật và Voi Con"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/2/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/2/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Voi Con gặp bạn Ong Mật đang khóc nhè trên đường."
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/3/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/3/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Cậu làm sao thế? Voi Con lo lắng hỏi."
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/4/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/4/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Tớ bị lạc rồi. Tớ không tìm thấy nhà của tớ! Ong Mật òa khóc."
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/5/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/5/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Cậu đừng lo, tớ sẽ giúp cậu về nhà! Voi Con trấn an bạn."
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/6/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/6/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Cái tổ này có phải nhà của cậu không, Ong Mật? Voi Con hỏi."
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/7/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/7/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Không, đây không phải là nhà của tớ! Ong Mật khóc. Đây là nhà của chim mà!"
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/8/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/8/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Cái hang này có phải nhà của cậu không, Ong Mật? Voi Con hỏi."
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/9/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/9/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Không, đây không phải là nhà của tớ! Ong Mật khóc. Đây là nhà của dơi mà!"
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/10/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/10/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Cái tổ này có phải nhà của cậu không, Ong Mật? Voi Con hỏi."
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/11/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/11/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Ôi đúng rồi! Đúng là nhà của tớ rồi! Ong Mật reo lên rạng rỡ."
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/12/0",
+            "alt": ""
+          },
+          {
+            "type": "audio",
+            "src": "/thu-vien-so/api/library/books/43445/media/12/1",
+            "mime": "audio/mpeg"
+          },
+          {
+            "type": "text",
+            "value": "Cảm ơn cậu thật nhiều vì đã giúp tớ, Voi Con tốt bụng ạ!"
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "blocks": [
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/13/0",
+            "alt": ""
+          },
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/13/1",
+            "alt": ""
+          },
+          {
+            "type": "image",
+            "src": "/thu-vien-so/api/library/books/43445/media/13/2",
+            "alt": ""
+          },
+          {
+            "type": "text",
+            "value": "\"The bee and the elephant\" credits\n\nThis work, \"The bee and the elephant\", is a derivative of \"The bee and the elephant\" translated by Celia Bolam used under CC BY.  It is based on the Original story: 'ឃ្មុំនិងដំរី', by Long Ravy © Room to Read, 2015. \n\nSome changes were made to this work. \"The bee and the elephant\" is licensed under CC BY 4.0 by Curious Learning.\n\nBook builder - Deborah Oduman"
+          }
+        ]
+      }
+    ],
+    "credits": [],
+    "publisher": "",
+    "licenseEvidence": "cc-by-4-0"
+  }
+}

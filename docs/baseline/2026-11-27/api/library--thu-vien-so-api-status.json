@@ -1,0 +1,28 @@
+{
+  "group": "library",
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/status"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 96,
+    "ms": 11,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.371Z",
+  "shape": {
+    "accounts": "boolean",
+    "captured_routes": "number",
+    "catalog_records": "number",
+    "source": "string"
+  },
+  "body": {
+    "catalog_records": 190,
+    "captured_routes": 2345,
+    "accounts": true,
+    "source": "Global Digital Library"
+  }
+}

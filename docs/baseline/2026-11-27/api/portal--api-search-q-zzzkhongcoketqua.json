@@ -1,0 +1,24 @@
+{
+  "group": "portal",
+  "note": "tìm kiếm",
+  "request": {
+    "method": "GET",
+    "path": "/api/search?q=zzzkhongcoketqua"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 15,
+    "ms": 8,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.053Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    }
+  },
+  "body": {
+    "articles": []
+  }
+}

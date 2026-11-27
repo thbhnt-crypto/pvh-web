@@ -9,10 +9,10 @@ Trạng thái: CHỜ (chưa giao) · **ĐÃ GIAO** · ĐANG LÀM · CHỜ REVIEW
 
 | Mã | Bên | Việc | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
-| CLAUDE-T01 | Claude | Ghi bản chuẩn: JSON mọi API trang chính + thư viện, ảnh chụp mọi trang (máy tính + điện thoại) → `docs/baseline/` | 0a | CHỜ |
-| CLAUDE-T02 | Claude | Migration V24 (tin tự động, hỏi đáp) theo Kế hoạch 2 | — | CHỜ |
-| [CODEX-T01](tasks/CODEX-T01.md) | Codex | Hợp đồng 9 API trang chính + chuyển phần lấy tin (14 nguồn, 10 chuyên mục) sang Java, chưa cần DB, có test bằng dữ liệu mẫu | — | **ĐÃ GIAO** |
-| [AGY-T01](tasks/AGY-T01.md) | AGY | Danh mục giao diện thư viện cũ + bộ khung thư viện React ở `/thu-vien-moi/*` (layout, trang chủ, danh mục, chi tiết sách) dùng API thư viện hiện có | — | **ĐÃ GIAO** |
+| CLAUDE-T01 | Claude | Ghi bản chuẩn: JSON mọi API trang chính + thư viện, ảnh chụp mọi trang (máy tính + điện thoại) → `docs/baseline/2026-11-27/` (53 API, 44 ảnh) | 0a | ĐÃ GỘP |
+| CLAUDE-T02 | Claude | Migration V24 (tin tự động, hỏi đáp) theo Kế hoạch 2 | — | ĐANG LÀM |
+| [CODEX-T01](tasks/CODEX-T01.md) | Codex | Hợp đồng 9 API trang chính + chuyển phần lấy tin (14 nguồn, 10 chuyên mục) sang Java, chưa cần DB, có test bằng dữ liệu mẫu | — | ĐANG LÀM |
+| [AGY-T01](tasks/AGY-T01.md) | AGY | Danh mục giao diện thư viện cũ + bộ khung thư viện React ở `/thu-vien-moi/*` (layout, trang chủ, danh mục, chi tiết sách) dùng API thư viện hiện có | — | ĐANG LÀM |
 
 ## Đợt 2 — dự kiến (chưa giao)
 
@@ -25,3 +25,5 @@ Trạng thái: CHỜ (chưa giao) · **ĐÃ GIAO** · ĐANG LÀM · CHỜ REVIEW
 
 ## Nhật ký
 - 27/11 — Tạo worktree `agents/codex` (nhánh `codex/work`) và `agents/agy` (nhánh `agy/work`); DB `thptphanvanhon_codex`, `thptphanvanhon_codex_test`; giao CODEX-T01, AGY-T01.
+- 27/11 — Người dùng đã khởi động Codex và AGY; Claude bắt đầu CLAUDE-T01, CLAUDE-T02.
+- 27/11 — Mở hộp thư chung `mailbox/`. CLAUDE-T01 xong: bản chuẩn ở `docs/baseline/2026-11-27/`.

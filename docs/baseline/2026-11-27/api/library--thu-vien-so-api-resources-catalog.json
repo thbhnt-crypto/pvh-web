@@ -1,0 +1,220 @@
+{
+  "group": "library",
+  "note": "học liệu OpenStax",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/resources/catalog"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 7055,
+    "ms": 12,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.327Z",
+  "shape": {
+    "books": {
+      "array": 8,
+      "of": {
+        "authors": {
+          "array": 2,
+          "of": "string"
+        },
+        "cover": "string",
+        "description": "string",
+        "id": "string",
+        "language": "string",
+        "licenseName": "string",
+        "licenseUrl": "string",
+        "metadataCheckedAt": "number",
+        "onlineReader": "string",
+        "originalTitle": "string",
+        "pdf": "string",
+        "publisher": "string",
+        "source": "string",
+        "subject": "string",
+        "title": "string",
+        "updated": "string"
+      }
+    },
+    "delivery": "string"
+  },
+  "body": {
+    "books": [
+      {
+        "id": "physics",
+        "title": "Vật lý THPT",
+        "originalTitle": "Physics",
+        "subject": "Vật lý",
+        "description": "Nội dung về chuyển động, lực, năng lượng, sóng và ánh sáng.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/physics",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Physics_-_WEB.pdf",
+        "updated": "2026-10-26T13:52:00-05:00",
+        "authors": [
+          "Paul Peter Urone",
+          "Roger Hinrichs"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/high_school_physics_web_card.svg",
+        "onlineReader": "https://openstax.org/books/physics/pages/1-introduction",
+        "metadataCheckedAt": 1795790302.611803
+      },
+      {
+        "id": "statistics",
+        "title": "Thống kê THPT",
+        "originalTitle": "Statistics",
+        "subject": "Toán",
+        "description": "Tài liệu về dữ liệu, xác suất và các phương pháp thống kê.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/statistics",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/high-school-statistics_-_WEB.pdf",
+        "updated": "2025-12-02T10:01:00-06:00",
+        "authors": [
+          "Barbara Illowsky",
+          "Susan Dean"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/high_school_statistics_web_card.svg",
+        "onlineReader": "https://openstax.org/books/statistics/pages/1-introduction",
+        "metadataCheckedAt": 1795790304.017972
+      },
+      {
+        "id": "algebra-and-trigonometry-2e",
+        "title": "Đại số và lượng giác",
+        "originalTitle": "Algebra and Trigonometry 2e",
+        "subject": "Toán",
+        "description": "Tài liệu tham khảo về hàm số, phương trình và lượng giác.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/algebra-and-trigonometry-2e_-_WEB.pdf",
+        "updated": "2026-11-13T09:31:00-06:00",
+        "authors": [
+          "Jay Abramson"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/algebra_trigonometry_2e.svg",
+        "onlineReader": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/1-introduction-to-prerequisites",
+        "metadataCheckedAt": 1795790304.7714477
+      },
+      {
+        "id": "precalculus-2e",
+        "title": "Tiền giải tích",
+        "originalTitle": "Precalculus 2e",
+        "subject": "Toán",
+        "description": "Hệ thống kiến thức về hàm số, lượng giác và nền tảng giải tích.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/precalculus-2e",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/precalculus-2e_-_WEB.pdf",
+        "updated": "2026-11-13T09:37:00-06:00",
+        "authors": [
+          "Jay Abramson"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/precalculus_2e.svg",
+        "onlineReader": "https://openstax.org/books/precalculus-2e/pages/1-introduction-to-functions",
+        "metadataCheckedAt": 1795790306.0943758
+      },
+      {
+        "id": "chemistry-2e",
+        "title": "Hóa học cơ sở",
+        "originalTitle": "Chemistry 2e",
+        "subject": "Hóa học",
+        "description": "Tài liệu về cấu tạo chất, phản ứng hóa học và các nguyên lý hóa học.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/chemistry-2e",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/chemistry-2e_-_WEB.pdf",
+        "updated": "2026-11-23T13:37:17.104193-06:00",
+        "authors": [
+          "Paul Flowers",
+          "Klaus Theopold",
+          "Richard Langley",
+          "William R. Robinson, PhD"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/chemistry_2e_book_card.svg",
+        "onlineReader": "https://openstax.org/books/chemistry-2e/pages/1-introduction",
+        "metadataCheckedAt": 1795790307.3024027
+      },
+      {
+        "id": "concepts-biology",
+        "title": "Các khái niệm sinh học",
+        "originalTitle": "Concepts of Biology",
+        "subject": "Sinh học",
+        "description": "Tài liệu về tế bào, di truyền, tiến hóa và sinh thái học.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/concepts-biology",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Concepts-Biology_-_WEB.pdf",
+        "updated": "2026-09-29T10:05:00-05:00",
+        "authors": [
+          "Samantha Fowler",
+          "Rebecca Roush",
+          "James Wise"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/concpets_biology_eZrc8yQ.svg",
+        "onlineReader": "https://openstax.org/books/concepts-biology/pages/1-introduction",
+        "metadataCheckedAt": 1795790308.6456912
+      },
+      {
+        "id": "biology-2e",
+        "title": "Sinh học mở rộng",
+        "originalTitle": "Biology 2e",
+        "subject": "Sinh học",
+        "description": "Tài liệu tham khảo nâng cao các khái niệm và hệ thống sinh học.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/biology-2e",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Biology-2e_-_WEB.pdf",
+        "updated": "2026-11-23T13:46:59.800438-06:00",
+        "authors": [
+          "Mary Ann Clark",
+          "Matthew Douglas",
+          "Jung Choi"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/biology_book_card_2e.svg",
+        "onlineReader": "https://openstax.org/books/biology-2e/pages/1-introduction",
+        "metadataCheckedAt": 1795790310.0067232
+      },
+      {
+        "id": "introduction-python-programming",
+        "title": "Nhập môn lập trình Python",
+        "originalTitle": "Introduction to Python Programming",
+        "subject": "Tin học",
+        "description": "Tài liệu thực hành các khái niệm lập trình với ngôn ngữ Python.",
+        "language": "Tiếng Anh",
+        "source": "https://openstax.org/details/books/introduction-python-programming",
+        "publisher": "OpenStax",
+        "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike License 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "pdf": "https://assets.openstax.org/oscms-prodcms/media/documents/Introduction_to_Python_Programming-WEB.pdf",
+        "updated": "2026-08-03T09:34:58.838166-05:00",
+        "authors": [
+          "Udayan Das",
+          "Aubrey Lawson",
+          "Chris Mayfield",
+          "Narges Norouzi"
+        ],
+        "cover": "https://assets.openstax.org/oscms-prodcms/media/documents/introduction_to_python_programming_web_card.svg",
+        "onlineReader": "https://openstax.org/books/introduction-python-programming/pages/1-introduction",
+        "metadataCheckedAt": 1795790311.2191842
+      }
+    ],
+    "delivery": "on-demand-streaming"
+  }
+}

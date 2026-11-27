@@ -1,0 +1,46 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2Flienhe"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 654,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.124Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "contact": {
+      "address": "string",
+      "addressSource": "string",
+      "addressSourceName": "string",
+      "checkedAt": "string (thay đổi theo thời gian)",
+      "contactPage": "string",
+      "name": "string",
+      "schoolChannel": "string",
+      "website": "string"
+    }
+  },
+  "body": {
+    "contact": {
+      "name": "Trường THPT Phan Văn Hớn",
+      "address": "Khu tái định cư 38ha, phường Đông Hưng Thuận, Thành phố Hồ Chí Minh",
+      "addressSource": "https://ttbc-hcm.gov.vn/tp-hcm-chinh-thuc-thanh-lap-5-truong-thpt-cong-lap-moi-1021399.html",
+      "addressSourceName": "Trung tâm Báo chí TP.HCM",
+      "website": "https://thptphanvanhon.hcm.edu.vn/",
+      "contactPage": "https://thptphanvanhon.hcm.edu.vn/lienhe",
+      "schoolChannel": "https://thptphanvanhon.hcm.edu.vn/facebook-thpt-phan-van-hon/kenh-thong-tin-chinh-thuc-truong-thpt-phan-van-hon/ct/99811/578128",
+      "checkedAt": "2026-11-27T16:05:13.088Z"
+    },
+    "checkedAt": "2026-11-27T16:05:13.088Z",
+    "articles": []
+  }
+}

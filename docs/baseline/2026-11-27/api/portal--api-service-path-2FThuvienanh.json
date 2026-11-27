@@ -1,0 +1,36 @@
+{
+  "group": "portal",
+  "note": "dịch vụ",
+  "request": {
+    "method": "GET",
+    "path": "/api/service?path=%2FThuvienanh"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 116,
+    "ms": 8,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.099Z",
+  "shape": {
+    "articles": {
+      "array": 0
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "counts": {
+      "array": 0
+    },
+    "empty": "string",
+    "fields": {
+      "array": 0
+    }
+  },
+  "body": {
+    "fields": [],
+    "counts": [],
+    "articles": [],
+    "empty": "Chưa có tập ảnh nào.",
+    "checkedAt": "2026-11-27T16:05:13.049Z"
+  }
+}

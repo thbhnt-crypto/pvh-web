@@ -1,0 +1,22 @@
+{
+  "group": "portal",
+  "note": "lỗi: nguồn không hợp lệ",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fexample.com%2Fx"
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "bytes": 53,
+    "ms": 5,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.405Z",
+  "shape": {
+    "error": "string"
+  },
+  "body": {
+    "error": "Đường dẫn nguồn không hợp lệ"
+  }
+}

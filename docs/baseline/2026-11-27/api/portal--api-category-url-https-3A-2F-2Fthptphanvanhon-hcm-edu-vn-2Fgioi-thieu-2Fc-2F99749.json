@@ -1,0 +1,69 @@
+{
+  "group": "portal",
+  "note": "chuyên mục",
+  "request": {
+    "method": "GET",
+    "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fgioi-thieu%2Fc%2F99749"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "bytes": 1164,
+    "ms": 7,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:27.359Z",
+  "shape": {
+    "articles": {
+      "array": 2,
+      "of": {
+        "date": "string",
+        "fileCount": "number",
+        "href": "string",
+        "id": "string",
+        "photo": "string",
+        "section": "string",
+        "summary": "string",
+        "title": "string"
+      }
+    },
+    "checkedAt": "string (thay đổi theo thời gian)",
+    "kind": "string",
+    "view": {
+      "featuredId": "string",
+      "search": "boolean",
+      "sort": "boolean"
+    }
+  },
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "571936",
+        "section": "99807",
+        "title": "Tập thể sư phạm Nhà trường năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/ky-yeu-thpt-phan-van-hon/tap-the-su-pham-nha-truong-nam-hoc-2026-2027/ct/99807/571936",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_8/4/anh_HDSP/2aoboqmfa63youll3dljeheftboj9vcsmc3xaady_4820261632.jpg?w=600",
+        "date": "04/08/2026 16:32",
+        "summary": "",
+        "fileCount": 0
+      },
+      {
+        "id": "570122",
+        "section": "99762",
+        "title": "Quyết định về việc thành lập Trường Trung học phổ thông Phan Văn Hớn trực thuộc Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thanh-lap-truong/quyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc/ct/99762/570122",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_7/14/anh_thong_bao/chatgpt-image-180825-20-thg-7-2026_2072026189.png?w=480&format=jpg",
+        "date": "14/07/2026",
+        "summary": "",
+        "fileCount": 2
+      }
+    ],
+    "view": {
+      "featuredId": "571936",
+      "search": true,
+      "sort": true
+    },
+    "checkedAt": "2026-11-27T16:06:43.069Z"
+  }
+}

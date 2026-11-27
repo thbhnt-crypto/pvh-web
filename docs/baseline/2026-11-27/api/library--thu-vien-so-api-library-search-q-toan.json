@@ -1,0 +1,538 @@
+{
+  "group": "library",
+  "note": "tìm sách",
+  "request": {
+    "method": "GET",
+    "path": "/thu-vien-so/api/library/search?q=toan"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "bytes": 18904,
+    "ms": 11,
+    "cacheControl": "no-store"
+  },
+  "fetchedAt": "2026-11-27T16:07:28.189Z",
+  "shape": {
+    "books": {
+      "array": 20,
+      "of": {
+        "bookId": "string",
+        "cover": "string",
+        "credits": {
+          "array": 0
+        },
+        "description": "string",
+        "epub": "string",
+        "h5pId": "number",
+        "language": "string",
+        "level": "string",
+        "licenseName": "string",
+        "licenseSlug": "string",
+        "licenseSource": "string",
+        "licenseUrl": "string",
+        "postId": "number",
+        "publisher": "string",
+        "readerType": "string",
+        "source": "string",
+        "title": "string",
+        "updated": "string"
+      }
+    },
+    "cached": "boolean (thay đổi theo thời gian)",
+    "meta": {
+      "count": "number",
+      "limit": "number",
+      "skip": "number"
+    }
+  },
+  "body": {
+    "books": [
+      {
+        "postId": 43445,
+        "h5pId": 17001,
+        "bookId": "gdl-43445",
+        "title": "Ong Mật và Voi Con",
+        "description": "",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2025/01/Screenshot-2025-01-28-at-12.02.57.png",
+        "source": "https://content.digitallibrary.io/vi/book/ong-mat-va-voi-con/",
+        "level": "Family and Friends",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.CuriousReader",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2025-01-28 12:03:21",
+        "credits": [],
+        "epub": ""
+      },
+      {
+        "postId": 43443,
+        "h5pId": 16998,
+        "bookId": "gdl-43443",
+        "title": "Cùng bay nào!",
+        "description": "",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2025/01/Screenshot-2025-01-28-at-12.01.47.png",
+        "source": "https://content.digitallibrary.io/vi/book/cung-bay-nao-2/",
+        "level": "Family and Friends",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.CuriousReader",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "content",
+        "updated": "2025-01-28 12:02:05",
+        "credits": [],
+        "epub": ""
+      },
+      {
+        "postId": 43444,
+        "h5pId": 17121,
+        "bookId": "gdl-43444",
+        "title": "Sắc màu",
+        "description": "",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2025/01/Screenshot-2025-01-28-at-11.52.40-1.png",
+        "source": "https://content.digitallibrary.io/vi/book/sac-mau/",
+        "level": "Family and Friends",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.CuriousReader",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2025-01-28 12:01:11",
+        "credits": [],
+        "epub": ""
+      },
+      {
+        "postId": 43446,
+        "h5pId": 16999,
+        "bookId": "gdl-43446",
+        "title": "Búp bê đâu mất rồi?",
+        "description": "",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2025/01/Screenshot-2025-01-28-at-11.56.25.png",
+        "source": "https://content.digitallibrary.io/vi/book/bup-be-dau-mat-roi/",
+        "level": "Family and Friends",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.CuriousReader",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2025-01-28 11:56:50",
+        "credits": [],
+        "epub": ""
+      },
+      {
+        "postId": 43447,
+        "h5pId": 16994,
+        "bookId": "gdl-43447",
+        "title": "Chơi trốn tìm",
+        "description": "",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2025/01/Screenshot-2025-01-28-at-11.53.55.png",
+        "source": "https://content.digitallibrary.io/vi/book/choi-tron-tim-2/",
+        "level": "Family and Friends",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.CuriousReader",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2025-01-28 11:54:14",
+        "credits": [],
+        "epub": ""
+      },
+      {
+        "postId": 17727,
+        "h5pId": 8024,
+        "bookId": "gdl-3933",
+        "title": "Hãy coi chừng !! Hổ đang ở đây !!",
+        "description": "Bất kì khi nào hổ di chuyển qua khu rừng, tất cả các loài động vật và chim chóc đều biết! Những tiếng kêu thất thanh khác nhau là tiếng chuông cảnh báo cho các loài vật về sự xuất hiện của hổ. Bất kì khi nào hổ di chuyển qua khu rừng, tất cả các loài động vật và chim chóc đều biết! Những tiếng kêu thất thanh khác nhau là tiếng chuông cảnh báo cho các loài vật về sự xuất hiện của hổ.",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202202cover_image_96861645783047.jpg",
+        "source": "https://content.digitallibrary.io/vi/book/hay-coi-chung-ho-dang-o-day/",
+        "level": "",
+        "publisher": "StoryWeaver",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2024-07-02 09:35:01",
+        "credits": [
+          {
+            "name": "Sejal Mehta",
+            "role": "Author"
+          },
+          {
+            "name": "Rohan Chakravarty",
+            "role": "Illustrator"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8024"
+      },
+      {
+        "postId": 17683,
+        "h5pId": 8002,
+        "bookId": "gdl-7820",
+        "title": "Chiếc váy lễ hội",
+        "description": "Mai thất vọng vì mẹ không chịu mua váy mới cho mình nên quyết định viết một câu chuyện trong đó nhân vật nữ chính có váy mới để mặc mỗi ngày. Nhưng nhân vật đã nhảy ra khỏi câu chuyện. Mai sẽ phải làm gì đây?",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244393-d05e2c60b94c428e076fbad0f2cc2778-coverImage.png",
+        "source": "https://content.digitallibrary.io/vi/book/chiec-vay-le-hoi/",
+        "level": "Cấp độ 5",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "licenseSlug": "cc-by-nc-sa-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:56:39",
+        "credits": [
+          {
+            "name": "Lamis Al-asaly",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8002"
+      },
+      {
+        "postId": 17689,
+        "h5pId": 8005,
+        "bookId": "gdl-7820",
+        "title": "Chuyến du hành mừng sinh nhật",
+        "description": "Bạn sẽ làm gì vào ngày sinh nhật của mình? Thực hiện chuyến du hành vào vũ trụ thì sao nhỉ? Bạn sẽ bước đi ra sao trong không gian? Liệu mọi thứ có giống như ở Trái Đất? Hãy lên tàu vũ trụ và du hành cùng Gon nhé!",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244390-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/chuyen-du-hanh-mung-sinh-nhat/",
+        "level": "Cấp độ 5",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:56:39",
+        "credits": [
+          {
+            "name": "Richa Jha",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8005"
+      },
+      {
+        "postId": 17763,
+        "h5pId": 8042,
+        "bookId": "gdl-7820",
+        "title": "LẶN BIỂN!",
+        "description": "Mời bạn bước vào một chuyến lặn biển, khám phá thế giới kì thú dưới đáy đại dương với những rạn san hô đông đúc, các sinh vật biển tấp nập qua lại.",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244391-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/lan-bien/",
+        "level": "Cấp độ 5",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:56:39",
+        "credits": [
+          {
+            "name": "Rajiv Eipe",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8042"
+      },
+      {
+        "postId": 17691,
+        "h5pId": 8006,
+        "bookId": "gdl-7820",
+        "title": "Chuyến du hành thời gian",
+        "description": "Một đêm nọ, Henry trằn trọc không ngủ được vì tiếng đồng hồ tích tắc không ngừng. Cậu quyết định tháo phắt kim giây ra. Không ngờ, chiếc kim giây lại kéo cậu vào chuyến du hành thời gian...",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244392-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/chuyen-du-hanh-thoi-gian/",
+        "level": "Cấp độ 5",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "licenseSlug": "cc-by-nc-sa-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:56:39",
+        "credits": [
+          {
+            "name": "Asmaa Emara",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8006"
+      },
+      {
+        "postId": 17929,
+        "h5pId": 8125,
+        "bookId": "gdl-7820",
+        "title": "Đi tìm Sao Diêm Vương",
+        "description": "Khi một hành tinh mất tích, mặt trời kêu lên \"ÔI không! Sao Diêm Vương đi đâu rồi?\" Chúng ta cùng đọc cuốn sách này để tìm hiểu chuyện gì đã xảy ra với Sao Diêm Vương và liệu mặt trời có thể tìm thấy cậu bé không.",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244389-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/di-tim-sao-diem-vuong/",
+        "level": "Cấp độ 5",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "licenseSlug": "cc-by-nc-sa-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:56:39",
+        "credits": [
+          {
+            "name": "Mervat Al-Beltagi",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8125"
+      },
+      {
+        "postId": 17625,
+        "h5pId": 7973,
+        "bookId": "gdl-7818",
+        "title": "Bora và những người bạn cá heo",
+        "description": "Cậu bé Bora vô cùng yêu quý con sông của làng. Thế rồi một ngày nọ, những bạn cá heo đã chỉ cho cậu một quang cảnh mà Bora chưa từng nhìn thấy ở con sông quê hương. Bora nên làm gì để giúp đỡ dòng sông đây?",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244377-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/bora-va-nhung-nguoi-ban-ca-heo/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:18",
+        "credits": [
+          {
+            "name": "Ban Monineath",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/7973"
+      },
+      {
+        "postId": 17627,
+        "h5pId": 7974,
+        "bookId": "gdl-7818",
+        "title": "Buổi hòa nhạc Mùa Hè",
+        "description": "Mùa hè sắp đến rồi, nhạc trưởng ve sầu Pi muốn tổ chức một buổi hòa nhạc ngoài trời thật hoàn hảo và hoành tráng. Cậu kiểm tra thời tiết mỗi ngày. Liệu buổi hòa nhạc có diễn ra thành công không nhỉ?",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244378-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/buoi-hoa-nhac-mua-he/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:18",
+        "credits": [
+          {
+            "name": "Lia Loeferns",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/7974"
+      },
+      {
+        "postId": 17601,
+        "h5pId": 7961,
+        "bookId": "gdl-7819",
+        "title": "​Thida và Những con Quái vật Gầy gò",
+        "description": "Khi Thida quay về ngôi làng nơi cô đã lớn lên, cô thấy dân làng bị ốm và họ nói về những con quái vật gầy gò, đáng sợ với gương mặt xanh lét là nguyên nhân gây ra bệnh. Liệu các con quái vật đó có gây ra bệnh thật không hay có nguyên nhân nào khác? Hãy cùng tìm hiểu xem liệu Thida có giải quyết được bí ẩn này không nhé?",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244386-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/thida-va-nhung-con-quai-vat-gay-go/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:18",
+        "credits": [
+          {
+            "name": "Pao Makara",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/7961"
+      },
+      {
+        "postId": 17747,
+        "h5pId": 8034,
+        "bookId": "gdl-7818",
+        "title": "Khỉ Con “chôm” chôm chôm",
+        "description": "Vườn chôm chôm đầy rẫy nguy hiểm, nhưng Khỉ Con thèm ăn chôm chôm quá! Phải làm sao bây giờ?",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244376-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/khi-con-chom-chom-chom/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:17",
+        "credits": [
+          {
+            "name": "Laksmi Manohara",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8034"
+      },
+      {
+        "postId": 17753,
+        "h5pId": 8037,
+        "bookId": "gdl-7818",
+        "title": "Khu vườn trên sân thượng",
+        "description": "Tita muốn có một sân thượng phủ đầy cây hoa đẹp đẽ, nhưng cô bé phải làm những gì nhỉ? Các bạn cùng đọc truyện để xem Tina làm vườn như thế nào nhé?",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244374-d05e2c60b94c428e076fbad0f2cc2778-coverImage.png",
+        "source": "https://content.digitallibrary.io/vi/book/khu-vuon-tren-san-thuong/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "licenseSlug": "cc-by-nc-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:17",
+        "credits": [
+          {
+            "name": "Kim Ann Arun",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8037"
+      },
+      {
+        "postId": 17655,
+        "h5pId": 7988,
+        "bookId": "gdl-7325",
+        "title": "Cậu bé không tên",
+        "description": "Đây là một câu chuyện về một cậu bé đi tìm tên cho mình và cách cậu từ bỏ một giấc mơ cũ để tìm một giấc mơ mới và tuyệt vời hơn.",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202203cover_image_99831648538155.jpeg",
+        "source": "https://content.digitallibrary.io/vi/book/cau-be-khong-ten/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:17",
+        "credits": [
+          {
+            "name": "Idries Shah",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/7988"
+      },
+      {
+        "postId": 17761,
+        "h5pId": 8041,
+        "bookId": "gdl-7326",
+        "title": "Lạc vào thế giới mạng",
+        "description": "Kunal bị lạc vào thế giới in-tơ-nét và cậu bé không biết làm cách nào để thoát khỏi thế giới đó. Hãy cùng cậu bé tham gia hành trình khoa học viễn tưởng vào thế giới In-tơ-nét và tìm hiểu cách mà cậu tìm đường trở về nhà.",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202203cover_image_99791648538181.jpg",
+        "source": "https://content.digitallibrary.io/vi/book/lac-vao-the-gioi-mang/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:17",
+        "credits": [
+          {
+            "name": "Kris Stokes, Madhurima Chakraborty",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8041"
+      },
+      {
+        "postId": 17725,
+        "h5pId": 8023,
+        "bookId": "gdl-7326",
+        "title": "Hãy chia đều!",
+        "description": "Đây là một câu chuyện toán học về tầm quan trọng của sự chia sẻ công bằng dù cho rất khó để chia một cách công bằng.",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202203cover_image_99761648538187.jpg",
+        "source": "https://content.digitallibrary.io/vi/book/hay-chia-deu/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:17",
+        "credits": [
+          {
+            "name": "Hamsa Venkatakrishnan, Penelope Smith",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8023"
+      },
+      {
+        "postId": 17693,
+        "h5pId": 8007,
+        "bookId": "gdl-7323",
+        "title": "Chuyện về rùa vích biển",
+        "description": "Trong màn đêm tĩnh lặng, những con rùa vích biển non nở ra ở bãi biển xa xôi. Trong số ấy, có một cô rùa vích đã vô cùng vui sướng khi vượt qua bãi biển, tìm đến đại dương mà không bị lạc đường hay bị những kẻ săn mồi tóm lấy. Chính cô ấy sẽ kể lại cho chúng ta nghe câu chuyện này. Nhưng liệu rằng cô bé có thể sống sót trước những nguy hiểm của đại dương đang rình rập hay không? Liệu cô có vượt qua được những con cá mập ghê gớm và những chiếc lưới đánh cá khủng khiếp để lớn lên không? Và liệu rằng cô ấy cô có được niềm vui khi đẻ ra những quả trứng của chính mình không? Hãy cùng tìm hiểu câu chuyện ly kỳ về cuộc sống của cô rùa vích, và cùng gặp gỡ những sinh vật thú vị khác trên hành trình của cô nhé!",
+        "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202203cover_image_99981648538106.jpg",
+        "source": "https://content.digitallibrary.io/vi/book/chuyen-ve-rua-vich-bien/",
+        "level": "Cấp độ 4",
+        "publisher": "",
+        "language": "vi",
+        "readerType": "H5P.InteractiveBookSimple",
+        "licenseName": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseSlug": "cc-by-4-0",
+        "licenseSource": "catalog",
+        "updated": "2022-06-30 15:55:17",
+        "credits": [
+          {
+            "name": "Kartik Shanker",
+            "role": "Author"
+          }
+        ],
+        "epub": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/8007"
+      }
+    ],
+    "meta": {
+      "count": 190,
+      "skip": 0,
+      "limit": 20
+    },
+    "cached": false
+  }
+}
