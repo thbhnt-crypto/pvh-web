@@ -1,7 +1,6 @@
 package vn.edu.thptphanvanhon.backend.modules.library;
 
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -22,6 +21,7 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
 import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
+import vn.edu.thptphanvanhon.backend.modules.library.DigitalLibraryContentProxy.UpstreamKind;
 
 import java.time.Duration;
 import java.util.List;
@@ -36,7 +36,7 @@ public class DigitalLibraryController {
     private final DigitalLibraryContentProxy proxy;
     private final AcademicAccess academic;
 
-    // --- 1. Python-compatible Digital Library Read & Chat Endpoints (Raw JSON) ---
+    // --- 1. Python-compatible Digital Library Read, Direct Content Streaming & Chat Endpoints ---
 
     @GetMapping({"/library/catalog", "/catalog"})
     public ResponseEntity<Map<String, Object>> catalog() {
@@ -65,8 +65,8 @@ public class DigitalLibraryController {
             @PathVariable String postId,
             @RequestHeader(name = "Range", required = false) String range,
             HttpServletRequest request) {
-        service.verifyBookExistsForCover(postId);
-        return proxy.proxyBinary("/api/library/books/" + postId + "/cover", request.getMethod(), range, Duration.ofSeconds(20));
+        String coverUrl = service.resolveBookCoverUrl(postId);
+        return proxy.streamMediaUrl(coverUrl, UpstreamKind.GDL_MEDIA, request.getMethod(), range, Duration.ofSeconds(20));
     }
 
     @GetMapping("/library/books/{postId}/media/{page}/{block}")
@@ -76,9 +76,8 @@ public class DigitalLibraryController {
             @PathVariable int block,
             @RequestHeader(name = "Range", required = false) String range,
             HttpServletRequest request) {
-        service.verifyBookMediaExists(postId, page, block);
-        return proxy.proxyBinary("/api/library/books/" + postId + "/media/" + page + "/" + block,
-                request.getMethod(), range, Duration.ofSeconds(30));
+        String mediaUrl = service.resolveBookMediaUrl(postId, page, block);
+        return proxy.streamMediaUrl(mediaUrl, UpstreamKind.GDL_MEDIA, request.getMethod(), range, Duration.ofSeconds(25));
     }
 
     @GetMapping({"/library/books/{postId}/epub", "/books/{postId}/epub"})
@@ -86,8 +85,8 @@ public class DigitalLibraryController {
             @PathVariable String postId,
             @RequestHeader(name = "Range", required = false) String range,
             HttpServletRequest request) {
-        int id = service.verifyBookForEpub(postId);
-        return proxy.proxyEpubWithRange(id, request.getMethod(), range);
+        var epubSpec = service.resolveBookForEpub(postId);
+        return proxy.streamGdlEpub(epubSpec, request.getMethod(), range);
     }
 
     @GetMapping("/textbooks/catalog")
@@ -107,6 +106,25 @@ public class DigitalLibraryController {
         return rawJson(200, service.textbookContent(id));
     }
 
+    @GetMapping("/textbooks/books/{id}/cover")
+    public ResponseEntity<byte[]> textbookCover(
+            @PathVariable String id,
+            @RequestHeader(name = "Range", required = false) String range,
+            HttpServletRequest request) {
+        String coverUrl = service.resolveTextbookCoverUrl(id);
+        return proxy.streamMediaUrl(coverUrl, UpstreamKind.TEXTBOOK_IMAGE, request.getMethod(), range, Duration.ofSeconds(20));
+    }
+
+    @GetMapping("/textbooks/books/{id}/pages/{pageIndex}")
+    public ResponseEntity<byte[]> textbookPageImage(
+            @PathVariable String id,
+            @PathVariable int pageIndex,
+            @RequestHeader(name = "Range", required = false) String range,
+            HttpServletRequest request) {
+        String pageUrl = service.resolveTextbookPageUrl(id, pageIndex);
+        return proxy.streamMediaUrl(pageUrl, UpstreamKind.TEXTBOOK_IMAGE, request.getMethod(), range, Duration.ofSeconds(20));
+    }
+
     @GetMapping("/resources/catalog")
     public ResponseEntity<Map<String, Object>> resourcesCatalog() {
         return rawJson(200, service.resourcesCatalog());
@@ -115,9 +133,10 @@ public class DigitalLibraryController {
     @GetMapping("/resources/{slug}/cover")
     public ResponseEntity<byte[]> resourceCover(
             @PathVariable String slug,
+            @RequestHeader(name = "Range", required = false) String range,
             HttpServletRequest request) {
-        service.verifyResourceExists(slug);
-        return proxy.proxyBinary("/api/resources/" + slug + "/cover", request.getMethod(), null, Duration.ofSeconds(20));
+        String coverUrl = service.resolveResourceCoverUrl(slug);
+        return proxy.streamOpenStaxCover(coverUrl, request.getMethod(), range);
     }
 
     @GetMapping("/resources/{slug}/pdf")
@@ -125,10 +144,9 @@ public class DigitalLibraryController {
             @PathVariable String slug,
             @RequestParam(name = "download", required = false) String download,
             @RequestHeader(name = "Range", required = false) String range,
-            HttpServletRequest request,
-            HttpServletResponse response) {
-        service.verifyResourceExists(slug);
-        return proxy.streamResourcePdf(slug, request.getMethod(), range, "1".equals(download), response);
+            HttpServletRequest request) {
+        String pdfUrl = service.resolveResourcePdfUrl(slug);
+        return proxy.streamOpenStaxPdf(slug, pdfUrl, request.getMethod(), range, "1".equals(download));
     }
 
     @GetMapping("/news")
@@ -141,10 +159,8 @@ public class DigitalLibraryController {
             @PathVariable String newsId,
             @RequestHeader(name = "Range", required = false) String range,
             HttpServletRequest request) {
-        if (!newsId.matches("^[a-f0-9]{16}$")) {
-            throw new DigitalLibraryException(404, "Không tìm thấy ảnh bài viết.");
-        }
-        return proxy.proxyBinary("/api/news/" + newsId + "/image", request.getMethod(), range, Duration.ofSeconds(20));
+        String photoUrl = service.resolveNewsPhotoUrl(newsId);
+        return proxy.streamMediaUrl(photoUrl, UpstreamKind.NEWS_IMAGE, request.getMethod(), range, Duration.ofSeconds(20));
     }
 
     @GetMapping("/status")

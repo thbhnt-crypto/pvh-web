@@ -46,7 +46,6 @@ app:
     news-sync:
       enabled: false
   library:
-    content-service-url: ${LIBRARY_CONTENT_SERVICE_URL:http://127.0.0.1:5180}
     data-dir: ../phan-van-hon-local/thu-vien-so/data
     auto-import-on-startup: false
     remote-search-enabled: false

@@ -59,8 +59,12 @@ public class DigitalLibraryService {
     private boolean remoteSearchEnabled;
 
     private final Map<String, CachedSearch> searchCache = new ConcurrentHashMap<>();
+    private final Map<String, CachedTextbookReader> textbookReaderCache = new ConcurrentHashMap<>();
 
     private record CachedSearch(List<Integer> ids, boolean live, Instant expiresAt) {
+    }
+
+    private record CachedTextbookReader(List<String> pages, String readerSourceUrl, long checkedAt, Instant expiresAt) {
     }
 
     @Transactional(readOnly = true)
@@ -196,17 +200,23 @@ public class DigitalLibraryService {
     }
 
     @Transactional(readOnly = true)
-    public void verifyBookExistsForCover(String postIdRaw) {
+    public String resolveBookCoverUrl(String postIdRaw) {
         int postId = parsePostIdOr404Book(postIdRaw);
-        Integer cnt = jdbc.queryForObject("SELECT count(*) FROM lib_books WHERE post_id=? AND published=TRUE AND deleted_at IS NULL",
-                Integer.class, postId);
-        if (cnt == null || cnt == 0) {
+        List<String> covers = jdbc.queryForList("""
+                SELECT cover_url FROM lib_books WHERE post_id=? AND published=TRUE AND deleted_at IS NULL
+                """, String.class, postId);
+        if (covers.isEmpty()) {
             throw new DigitalLibraryException(404, "Không tìm thấy sách.");
         }
+        String cover = covers.getFirst();
+        if (cover == null || cover.isBlank()) {
+            throw new DigitalLibraryException(404, "Nguồn chưa cung cấp ảnh bìa cho cuốn sách này.");
+        }
+        return cover;
     }
 
     @Transactional(readOnly = true)
-    public void verifyBookMediaExists(String postIdRaw, int pageIdx, int blockIdx) {
+    public String resolveBookMediaUrl(String postIdRaw, int pageIdx, int blockIdx) {
         int postId = parsePostIdOr404Book(postIdRaw);
         List<String> pagesJsons = jdbc.queryForList("""
                 SELECT pages_json::text FROM lib_books WHERE post_id=? AND published=TRUE AND deleted_at IS NULL
@@ -223,26 +233,46 @@ public class DigitalLibraryService {
         if (blockIdx < 0 || blockIdx >= blocks.size()) {
             throw new DigitalLibraryException(404, "Không tìm thấy tài nguyên của sách.");
         }
-        String type = String.valueOf(blocks.get(blockIdx).getOrDefault("type", ""));
+        Map<String, Object> blk = blocks.get(blockIdx);
+        String type = String.valueOf(blk.getOrDefault("type", ""));
         if (!"image".equals(type) && !"audio".equals(type)) {
             throw new DigitalLibraryException(404, "Tài nguyên không phải ảnh hoặc âm thanh.");
         }
+        String src = String.valueOf(blk.getOrDefault("src", ""));
+        if (src.isBlank()) {
+            throw new DigitalLibraryException(404, "Không tìm thấy tài nguyên của sách.");
+        }
+        return src;
     }
 
     @Transactional(readOnly = true)
-    public int verifyBookForEpub(String postIdRaw) {
+    public DigitalLibraryContentProxy.GdlBookEpubSpec resolveBookForEpub(String postIdRaw) {
         int postId = parsePostIdOr404Book(postIdRaw);
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT license_slug FROM lib_books WHERE post_id=? AND published=TRUE AND deleted_at IS NULL
+                SELECT post_id, h5p_id, title, source_url, epub_url, license, license_url, license_slug,
+                       credits_json::text AS credits_str, pages_json::text AS pages_str
+                FROM lib_books WHERE post_id=? AND published=TRUE AND deleted_at IS NULL
                 """, postId);
         if (rows.isEmpty()) {
             throw new DigitalLibraryException(404, "Không tìm thấy sách.");
         }
-        String slug = (String) rows.getFirst().get("license_slug");
+        Map<String, Object> row = rows.getFirst();
+        String slug = (String) row.get("license_slug");
         if (slug == null || slug.isBlank()) {
             throw new DigitalLibraryException(409, "Nguồn chưa xác định giấy phép để xuất tài liệu.");
         }
-        return postId;
+        return new DigitalLibraryContentProxy.GdlBookEpubSpec(
+                ((Number) row.get("post_id")).intValue(),
+                ((Number) row.get("h5p_id")).intValue(),
+                Objects.toString(row.get("title"), ""),
+                Objects.toString(row.get("source_url"), ""),
+                Objects.toString(row.get("epub_url"), ""),
+                Objects.toString(row.get("license"), ""),
+                Objects.toString(row.get("license_url"), ""),
+                slug,
+                parseJsonList(Objects.toString(row.get("credits_str"), "[]")),
+                parseJsonList(Objects.toString(row.get("pages_str"), "[]"))
+        );
     }
 
     @Transactional(readOnly = true)
@@ -282,7 +312,7 @@ public class DigitalLibraryService {
         return out;
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public Map<String, Object> textbookContent(String bookId) {
         if (bookId == null || !DIGITS_1_14.matcher(bookId).matches()) {
             throw new DigitalLibraryException(400, "Mã sách chưa hợp lệ.");
@@ -310,29 +340,59 @@ public class DigitalLibraryService {
             }
         }
 
-        JsonNode upstream = proxy.fetchTextbookReaderJson(bookId);
-        List<String> pages = new ArrayList<>();
-        for (JsonNode p : upstream.path("pages")) {
-            pages.add(p.asText());
+        Instant now = Instant.now();
+        CachedTextbookReader mem = textbookReaderCache.get(bookId);
+        if (mem != null && mem.expiresAt().isAfter(now)) {
+            Map<String, Object> out = new LinkedHashMap<>();
+            out.put("book", bookMap);
+            out.put("pages", mem.pages());
+            out.put("count", mem.pages().size());
+            out.put("source", mem.readerSourceUrl());
+            out.put("checkedAt", mem.checkedAt());
+            out.put("usage", "Sử dụng miễn phí cho giảng dạy, học tập; không sử dụng cho mục đích kinh doanh.");
+            out.put("cached", false);
+            return out;
         }
-        String readerSrc = upstream.has("source") ? upstream.get("source").asText() : String.valueOf(row.get("source_url"));
-        try {
-            jdbc.update("UPDATE lib_textbooks SET pages_json = ?::jsonb, page_count = ?, reader_source_url = ? WHERE id = ?",
-                    json.writeValueAsString(pages), pages.size(), readerSrc, bookId);
-        } catch (Exception ignored) {
+
+        String sourcePath = Objects.toString(row.get("external_ref"), "");
+        DigitalLibraryContentProxy.TextbookReaderPayload live = proxy.fetchTextbookPagesFromNxb(sourcePath);
+        long checkedAt = now.getEpochSecond();
+        if (textbookReaderCache.size() >= 64) {
+            textbookReaderCache.clear();
         }
+        textbookReaderCache.put(bookId, new CachedTextbookReader(
+                live.pages(), live.readerSourceUrl(), checkedAt, now.plusSeconds(1800)));
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("book", bookMap);
-        out.put("pages", pages);
-        out.put("count", pages.size());
-        out.put("source", readerSrc);
-        out.put("checkedAt", upstream.has("checkedAt") ? upstream.get("checkedAt").asLong() : Instant.now().getEpochSecond());
-        out.put("usage", upstream.has("usage")
-                ? upstream.get("usage").asText()
-                : "Sử dụng miễn phí cho giảng dạy, học tập; không sử dụng cho mục đích kinh doanh.");
-        out.put("cached", upstream.path("cached").asBoolean(false));
+        out.put("pages", live.pages());
+        out.put("count", live.pages().size());
+        out.put("source", live.readerSourceUrl());
+        out.put("checkedAt", checkedAt);
+        out.put("usage", "Sử dụng miễn phí cho giảng dạy, học tập; không sử dụng cho mục đích kinh doanh.");
+        out.put("cached", false);
         return out;
+    }
+
+    @Transactional(readOnly = true)
+    public String resolveTextbookCoverUrl(String bookId) {
+        Map<String, Object> tb = findTextbookMap(bookId);
+        String cover = Objects.toString(tb.get("cover"), "");
+        if (cover.isBlank()) {
+            throw new DigitalLibraryException(404, "Không tìm thấy ảnh bìa sách giáo khoa.");
+        }
+        return cover;
+    }
+
+    @Transactional(readOnly = true)
+    public String resolveTextbookPageUrl(String bookId, int pageIndex) {
+        Map<String, Object> content = textbookContent(bookId);
+        @SuppressWarnings("unchecked")
+        List<String> pages = (List<String>) content.getOrDefault("pages", List.of());
+        if (pageIndex < 0 || pageIndex >= pages.size()) {
+            throw new DigitalLibraryException(404, "Không tìm thấy trang sách giáo khoa.");
+        }
+        return pages.get(pageIndex);
     }
 
     @Transactional(readOnly = true)
@@ -368,14 +428,46 @@ public class DigitalLibraryService {
     }
 
     @Transactional(readOnly = true)
-    public void verifyResourceExists(String slug) {
+    public String resolveResourceCoverUrl(String slug) {
         if (slug == null || !SLUG_PATTERN.matcher(slug).matches()) {
             throw new DigitalLibraryException(404, "Không tìm thấy học liệu.");
         }
-        Integer cnt = jdbc.queryForObject("SELECT count(*) FROM lib_resources WHERE slug=?", Integer.class, slug);
-        if (cnt == null || cnt == 0) {
+        List<String> rows = jdbc.queryForList("SELECT cover_url FROM lib_resources WHERE slug=?", String.class, slug);
+        if (rows.isEmpty() || rows.getFirst() == null || rows.getFirst().isBlank()) {
             throw new DigitalLibraryException(404, "Không tìm thấy học liệu.");
         }
+        return rows.getFirst();
+    }
+
+    @Transactional(readOnly = true)
+    public String resolveResourcePdfUrl(String slug) {
+        if (slug == null || !SLUG_PATTERN.matcher(slug).matches()) {
+            throw new DigitalLibraryException(404, "Không tìm thấy học liệu.");
+        }
+        List<String> rows = jdbc.queryForList("SELECT pdf_url FROM lib_resources WHERE slug=?", String.class, slug);
+        if (rows.isEmpty() || rows.getFirst() == null || rows.getFirst().isBlank()) {
+            throw new DigitalLibraryException(404, "Không tìm thấy học liệu.");
+        }
+        return rows.getFirst();
+    }
+
+    @Transactional(readOnly = true)
+    public String resolveNewsPhotoUrl(String newsId) {
+        if (newsId == null || !newsId.matches("^[a-f0-9]{16}$")) {
+            throw new DigitalLibraryException(404, "Không tìm thấy ảnh bài viết.");
+        }
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> items = (List<Map<String, Object>>) libraryNews().getOrDefault("items", List.of());
+        for (Map<String, Object> item : items) {
+            if (newsId.equals(item.get("id"))) {
+                String photo = Objects.toString(item.get("photo"), "");
+                if (!photo.isBlank()) {
+                    return photo;
+                }
+                break;
+            }
+        }
+        throw new DigitalLibraryException(404, "Nguồn bài viết chưa cung cấp ảnh.");
     }
 
     @Transactional(readOnly = true)

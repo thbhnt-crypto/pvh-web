@@ -74,7 +74,6 @@ app:
       # Tác vụ định kỳ lấy tin từ 14 + 3 nguồn ngoài (V24, CODEX-M1). Tắt trong profile test.
       enabled: ${PORTAL_NEWS_SYNC_ENABLED:true}
   library:
-    content-service-url: ${LIBRARY_CONTENT_SERVICE_URL:http://127.0.0.1:5180}
     data-dir: ${LIBRARY_DATA_DIR:../phan-van-hon-local/thu-vien-so/data}
     auto-import-on-startup: ${LIBRARY_AUTO_IMPORT_ON_STARTUP:true}
     remote-search-enabled: ${LIBRARY_REMOTE_SEARCH_ENABLED:true}
