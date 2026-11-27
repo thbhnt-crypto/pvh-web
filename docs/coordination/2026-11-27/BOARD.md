@@ -15,7 +15,8 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | [CODEX-M1](tasks/CODEX-M1.md) ✅ | Codex | Chuyển **toàn bộ backend trang chính** sang Java: bộ đọc 14 nguồn, lưu DB + tác vụ định kỳ, 9 endpoint `/api/v1/portal/*` + tin thư viện, đối chiếu tự động 34/34 với bản Node, test. Gồm luôn CODEX-T01 | V24 + SecurityConfig (Claude) | ĐÃ GỘP (35/35 khớp) |
 | [AGY-M1](tasks/AGY-M1.md) ✅ | AGY | **Toàn bộ giao diện thư viện số bằng React** ở `/thu-vien-moi/*`: mọi trang của bản cũ (trừ quản trị), đọc sách/SGK bọc JS cũ, tài khoản trường, so ảnh từng trang, 0 yêu cầu dlib. Gồm luôn AGY-T01 | — | ĐÃ GỘP (24 trang, 0 dlib) |
 | [CODEX-M2](tasks/CODEX-M2.md) ✅ | Codex | Giai đoạn 1 backend (V25, 403/404) + hồ sơ HS/cán bộ (V26, V27, API theo `contracts/PROFILE-API.md`) + script dữ liệu người 500 HS | CODEX-M1 | ĐÃ GỘP (291/291 test) |
-| [CODEX-M3](tasks/CODEX-M3.md) | Codex | Hợp đồng điểm/TKB (gửi AGY trước) + V28–V30 + bộ tính TT22, thi bù, học bạ, ký duyệt + thuật toán xếp TKB + dữ liệu điểm/chuyên cần/TKB 3 năm + mật khẩu demo | CODEX-M2 | **ĐÃ GIAO** |
+| [CODEX-M3](tasks/CODEX-M3.md) | Codex | Hợp đồng điểm/TKB (gửi AGY trước) + V28–V30 + bộ tính TT22, thi bù, học bạ, ký duyệt + thuật toán xếp TKB + dữ liệu điểm/chuyên cần/TKB 3 năm + mật khẩu demo | CODEX-M2 | PARTIAL — Codex hết quota, dừng ở `b6c1439` (hợp đồng + V28–V30 nháp + bộ tính + solver) |
+| [AGY-BE-M3](tasks/AGY-BE-M3.md) | AGY-BE (phiên Antigravity backend mới) | **Tiếp quản CODEX-M3** phần B–F: migration an toàn với điểm cũ, nối bộ tính + API điểm/học bạ, nối TKB + API, seed 3 năm + mật khẩu demo, test/verify | CODEX-M3 (partial) | **ĐÃ GIAO** |
 | [AGY-M2](tasks/AGY-M2.md) | AGY | Giao diện hồ sơ (dữ liệu mẫu → API thật), menu/tab theo vai trò, `?redirect=`, trang chính hiện "Xin chào", ổn định test, Playwright xuyên suốt | AGY-M1 | **ĐÃ GIAO** |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
@@ -46,3 +47,5 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 — Gộp AGY-M1 và CODEX-M1. Giao CODEX-M2 (được ủy quyền viết V25–V27) và AGY-M2 (mốc lớn, quyền sửa giới hạn một số file dùng chung). Chưa chuyển trang chính sang Java (CLAUDE-M2) — chờ review.
 - 28/11 — CLAUDE-M2 (phần API): trang chính gọi Java qua 5173, đối chiếu 35/35; sửa lỗi chia đường dẫn /gioi-thieu/c/...; test master 283/283. Node còn phục vụ file tĩnh + cầu nối thư viện cũ tới CLAUDE-M5.
 - 28/11 — Gộp CODEX-M2 (master 291/291 test). Giao CODEX-M3 (ủy quyền V28–V30 + hợp đồng GRADING/TIMETABLE). Viết Kế hoạch 4 (kiểm thử tổng thể, kiểm tra chéo Claude↔AGY).
+- 28/11 — Bản chính chuyển sang DB `thptphanvanhon_demo` (V1–V27). Codex hết quota, CODEX-M3 PARTIAL (không gộp). Tạo worktree `agents/agy-be` (nhánh `agy-be/work` từ `b6c1439`), giao AGY-BE-M3 cho phiên Antigravity backend mới.
+- 28/11 — Nạp dữ liệu demo-school lên bản chính (504 HS, 336 tốt nghiệp, 52 cán bộ, 252 PH; verify đạt); mật khẩu demo chung `Demo@2026` cho tài khoản `demo_school_*`.
