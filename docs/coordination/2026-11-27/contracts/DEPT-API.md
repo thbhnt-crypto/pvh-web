@@ -88,7 +88,8 @@ Danh mục 8 tổ chuyên môn (`type = "SUBJECT"`):
 
 Luồng trạng thái:
 `DRAFT` → (`SUBMIT`) → `SUBMITTED` → (`APPROVE_HEAD`) → `APPROVED_BY_HEAD` → (`APPROVE_VP`) → `APPROVED_BY_VP`.
-Từ `SUBMITTED` hoặc `APPROVED_BY_HEAD` có thể chuyển sang `REJECTED` (`action = "REJECT"`, bắt buộc có `reviewNotes`); người soạn sửa và gửi lại (`REJECTED` → `SUBMITTED`).
+- **Quy tắc chống tự duyệt (góp ý Claude 28/11):** Tổ trưởng (`HEAD`) **không được tự `APPROVE_HEAD` kế hoạch do chính mình soạn**. Khi chính `HEAD` soạn kế hoạch và bấm gửi (`SUBMIT` hoặc `submitImmediately=true`), kế hoạch chuyển thẳng sang `APPROVED_BY_HEAD` để trình Phó Hiệu trưởng / Hiệu trưởng duyệt (`APPROVE_VP`) (hoặc nếu đang ở `SUBMITTED` thì do Tổ phó `DEPUTY` duyệt thay, bản thân người soạn gọi `APPROVE_HEAD` sẽ bị chặn `403`).
+- Từ `SUBMITTED` hoặc `APPROVED_BY_HEAD` có thể chuyển sang `REJECTED` (`action = "REJECT"`, bắt buộc có `reviewNotes`); người soạn sửa và gửi lại (`REJECTED` → `SUBMITTED`, hoặc `APPROVED_BY_HEAD` nếu người soạn là `HEAD`).
 
 | Method & Path | Quyền | Ý nghĩa |
 |---|---|---|

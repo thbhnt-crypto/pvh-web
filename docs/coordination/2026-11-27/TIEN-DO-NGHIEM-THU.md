@@ -64,7 +64,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | DL-10..11 | ⬜ | Chờ mượn sách (đợt 4–5) |
 
 ## Tóm tắt
-- ✅ 11 mục · 🟡 14 mục · 🔧 đợt 3 (DT, TKB, DL-07..09) · ⬜ TCM, TV, NHD, TH-06/07/10/11, DT-03, DL-10/11.
+- ✅ 14 mục (thêm DL-07..09) · 🟡 16 mục (thêm DT-01..06, TKB-01..05 đã gộp, còn sửa/e2e) · 🔧 đợt 4 đang làm: TCM, TV, TH-06/07 · ⬜ NHD, TH-10/11, DT-03, DL-10/11.
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
 
 ## Lỗi phát hiện và đã sửa
