@@ -52,6 +52,94 @@ teaching AS (
     FROM teaching_assignments a JOIN school_classes c ON c.id=a.class_id
     JOIN terms t ON t.id=a.term_id JOIN school_staff teacher ON teacher.user_id=a.teacher_id
 ),
+expected_class_subjects AS (
+    SELECT c.id AS class_id, s.id AS subject_id
+    FROM school_classes c
+    JOIN subjects s ON s.is_compulsory OR s.id = 'CHUYEN_DE'
+        OR EXISTS (SELECT 1 FROM subject_combination_items sci WHERE sci.combination_id = c.combination_id AND sci.subject_id = s.id)
+),
+tx_checks AS (
+    SELECT c.id AS class_id, t.id AS term_id, ta.subject_id,
+           CASE WHEN s.evaluation_mode = 'COMMENT' OR s.periods_per_year <= 35 THEN 2
+                WHEN s.periods_per_year <= 70 THEN 3 ELSE 4 END AS expected_tx,
+           count(a.id) FILTER (WHERE a.assessment_type = 'TX') AS actual_tx,
+           count(a.id) FILTER (WHERE a.assessment_type = 'MIDTERM') AS actual_gk,
+           count(a.id) FILTER (WHERE a.assessment_type = 'FINAL') AS actual_ck
+    FROM teaching ta
+    JOIN school_classes c ON c.id = ta.class_id
+    JOIN terms t ON t.id = ta.term_id
+    JOIN subjects s ON s.id = ta.subject_id
+    LEFT JOIN assessments a ON a.class_id = c.id AND a.term_id = t.id AND a.subject_id = ta.subject_id
+    GROUP BY c.id, t.id, ta.subject_id, s.evaluation_mode, s.periods_per_year
+),
+effective_cell AS (
+    SELECT a.term_id, a.class_id, a.subject_id, s.evaluation_mode,
+           CASE WHEN s.evaluation_mode = 'COMMENT' OR s.periods_per_year <= 35 THEN 2
+                WHEN s.periods_per_year <= 70 THEN 3 ELSE 4 END AS tx_count,
+           a.assessment_type, a.ordinal, sc1.student_id,
+           CASE
+               WHEN sc2.id IS NOT NULL AND sc2.absence_type = 'NONE' AND (sc2.value IS NOT NULL OR sc2.comment_value IS NOT NULL)
+                   THEN sc2.value
+               WHEN sc1.absence_type = 'EXCUSED' THEN NULL
+               WHEN sc1.absence_type = 'UNEXCUSED' AND s.evaluation_mode = 'SCORE' THEN 0.0
+               ELSE sc1.value
+           END AS eff_score,
+           CASE
+               WHEN sc2.id IS NOT NULL AND sc2.absence_type = 'NONE' AND (sc2.value IS NOT NULL OR sc2.comment_value IS NOT NULL)
+                   THEN sc2.comment_value
+               WHEN sc1.absence_type = 'EXCUSED' THEN NULL
+               WHEN sc1.absence_type = 'UNEXCUSED' AND s.evaluation_mode = 'COMMENT' THEN 'CHUA_DAT'
+               ELSE sc1.comment_value
+           END AS eff_comment,
+           CASE
+               WHEN sc2.id IS NOT NULL AND sc2.absence_type = 'NONE' AND (sc2.value IS NOT NULL OR sc2.comment_value IS NOT NULL)
+                   THEN true
+               WHEN sc1.absence_type = 'EXCUSED' THEN false
+               WHEN sc1.absence_type = 'UNEXCUSED' THEN true
+               ELSE (sc1.value IS NOT NULL OR sc1.comment_value IS NOT NULL)
+           END AS cell_complete
+    FROM assessments a
+    JOIN school_classes c ON c.id = a.class_id
+    JOIN subjects s ON s.id = a.subject_id
+    JOIN scores sc1 ON sc1.assessment_id = a.id AND sc1.attempt = 1
+    LEFT JOIN scores sc2 ON sc2.assessment_id = a.id AND sc2.student_id = sc1.student_id AND sc2.attempt = 2
+),
+recomputed_subj_term AS (
+    SELECT student_id, subject_id, term_id, evaluation_mode, tx_count,
+           bool_and(cell_complete) AND count(*) = tx_count + 2 AS calc_complete,
+           CASE WHEN bool_and(cell_complete) AND count(*) = tx_count + 2 AND evaluation_mode = 'SCORE' THEN
+               round((sum(eff_score) FILTER (WHERE assessment_type = 'TX')
+                    + 2 * max(eff_score) FILTER (WHERE assessment_type = 'MIDTERM')
+                    + 3 * max(eff_score) FILTER (WHERE assessment_type = 'FINAL')) / (tx_count + 5), 1)
+           END AS calc_avg,
+           CASE WHEN bool_and(cell_complete) AND count(*) = tx_count + 2 AND evaluation_mode = 'COMMENT' THEN
+               CASE WHEN bool_and(eff_comment = 'DAT') THEN 'DAT' ELSE 'CHUA_DAT' END
+           END AS calc_comment
+    FROM effective_cell
+    GROUP BY student_id, subject_id, term_id, evaluation_mode, tx_count
+),
+recomputed_subj_year AS (
+    SELECT e.student_id, r2.subject_id, e.academic_year_id, s.evaluation_mode,
+           CASE WHEN s.evaluation_mode = 'COMMENT' THEN r2.is_complete
+                ELSE COALESCE(r1.is_complete, false) AND r2.is_complete END AS calc_complete,
+           CASE WHEN s.evaluation_mode = 'SCORE' AND COALESCE(r1.is_complete, false) AND r2.is_complete
+                THEN round((r1.avg_score + 2 * r2.avg_score) / 3.0, 1) END AS calc_avg,
+           CASE WHEN s.evaluation_mode = 'COMMENT' AND r2.is_complete
+                THEN r2.comment_value END AS calc_comment
+    FROM school_enrollments e
+    JOIN terms t1 ON t1.academic_year_id = e.academic_year_id AND t1.term_number = 1
+    JOIN terms t2 ON t2.academic_year_id = e.academic_year_id AND t2.term_number = 2
+    JOIN subject_term_results r2 ON r2.student_id = e.student_id AND r2.term_id = t2.id
+    LEFT JOIN subject_term_results r1 ON r1.student_id = e.student_id AND r1.term_id = t1.id AND r1.subject_id = r2.subject_id
+    JOIN subjects s ON s.id = r2.subject_id
+),
+demo_tkb_versions AS (
+    SELECT tv.*, t.term_number
+    FROM timetable_versions tv
+    JOIN terms t ON t.id = tv.term_id
+    JOIN academic_years ay ON ay.id = t.academic_year_id
+    WHERE tv.name LIKE 'DS-TKB-%' AND tv.status = 'PUBLISHED' AND ay.is_current
+),
 canonical AS (
     SELECT 'users' AS name, jsonb_build_array(username,email,full_name,phone,code)::text AS value FROM people
     UNION ALL SELECT 'students', (to_jsonb(s) - ARRAY['id','photo_file_id','created_at','updated_at'])::text FROM school_students s
@@ -61,8 +149,10 @@ canonical AS (
         FROM school_enrollments e
     UNION ALL SELECT 'student_status_history', (to_jsonb(h) - ARRAY['id','student_id','from_class_id','to_class_id','actor_id'])::text
         FROM school_history h
-    UNION ALL SELECT 'classes', jsonb_build_array(c.year,c.name,c.grade_level,c.room_number,c.student_count,p.username)::text
+    UNION ALL SELECT 'classes', jsonb_build_array(c.year,c.name,c.grade_level,c.room_number,c.student_count,c.session,sc.code,rm.code,p.username)::text
         FROM school_classes c JOIN people p ON p.id=c.homeroom_teacher_id
+        LEFT JOIN subject_combinations sc ON sc.id=c.combination_id
+        LEFT JOIN rooms rm ON rm.id=c.room_id
     UNION ALL SELECT 'academic_years', jsonb_build_array(start_date,end_date,is_current)::text FROM academic_years
         WHERE id IN (SELECT academic_year_id FROM school_classes)
     UNION ALL SELECT 'terms', jsonb_build_array(ay.start_date,t.term_number,t.start_date,t.end_date)::text
@@ -82,6 +172,36 @@ canonical AS (
         FROM user_role_scopes g JOIN people p ON p.id=g.user_id
         LEFT JOIN school_classes c ON g.scope_type='CLASS' AND g.scope_id=c.id::text
     UNION ALL SELECT 'teaching_assignments', jsonb_build_array(year,class_name,term_number,subject_id,username)::text FROM teaching
+    UNION ALL SELECT 'rooms', jsonb_build_array(code,name,type,capacity)::text FROM rooms WHERE code LIKE 'DS-%'
+    UNION ALL SELECT 'subject_combinations', jsonb_build_array(extract(year FROM ay.start_date)::int,sc.code,sc.name,sci.subject_id)::text
+        FROM subject_combinations sc JOIN academic_years ay ON ay.id=sc.academic_year_id
+        JOIN subject_combination_items sci ON sci.combination_id=sc.id WHERE sc.code LIKE 'DS-%'
+    UNION ALL SELECT 'student_subject_choices', jsonb_build_array(s.username,extract(year FROM ay.start_date)::int,sc.code)::text
+        FROM student_subject_choices ch JOIN school_students s ON s.id=ch.student_id
+        JOIN academic_years ay ON ay.id=ch.academic_year_id JOIN subject_combinations sc ON sc.id=ch.combination_id
+    UNION ALL SELECT 'gradebooks', jsonb_build_array(c.year,c.name,t.term_number,g.subject_id,g.status)::text
+        FROM gradebooks g JOIN school_classes c ON c.id=g.class_id JOIN terms t ON t.id=g.term_id
+    UNION ALL SELECT 'assessments', jsonb_build_array(c.year,c.name,t.term_number,a.subject_id,a.assessment_type,a.ordinal,a.is_published)::text
+        FROM assessments a JOIN school_classes c ON c.id=a.class_id JOIN terms t ON t.id=a.term_id
+    UNION ALL SELECT 'scores', jsonb_build_array(c.year,c.name,t.term_number,a.subject_id,a.assessment_type,a.ordinal,st.username,sc.attempt,sc.value,sc.absence_type,sc.comment_value)::text
+        FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id
+        JOIN terms t ON t.id=a.term_id JOIN school_students st ON st.id=sc.student_id
+    UNION ALL SELECT 'subject_term_results', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,t.term_number,r.subject_id,r.avg_score,r.comment_value,r.is_complete)::text
+        FROM subject_term_results r JOIN school_students st ON st.id=r.student_id
+        JOIN terms t ON t.id=r.term_id JOIN academic_years ay ON ay.id=t.academic_year_id
+    UNION ALL SELECT 'subject_year_results', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,r.subject_id,r.avg_score,r.comment_value,r.is_complete)::text
+        FROM subject_year_results r JOIN school_students st ON st.id=r.student_id JOIN academic_years ay ON ay.id=r.academic_year_id
+    UNION ALL SELECT 'student_term_results', jsonb_build_array(st.username,c.year,t.term_number,c.name,r.learning_result,r.conduct_result,r.excused_absences,r.unexcused_absences,r.title)::text
+        FROM student_term_results r JOIN school_students st ON st.id=r.student_id JOIN school_classes c ON c.id=r.class_id JOIN terms t ON t.id=r.term_id
+    UNION ALL SELECT 'student_year_results', jsonb_build_array(st.username,c.year,c.name,r.learning_result,r.conduct_result,r.excused_absences,r.unexcused_absences,r.title,r.promotion_status)::text
+        FROM student_year_results r JOIN school_students st ON st.id=r.student_id JOIN school_classes c ON c.id=r.class_id
+    UNION ALL SELECT 'transcript_signoffs', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,sg.revision,sg.signed_by IS NOT NULL)::text
+        FROM transcript_signoffs sg JOIN school_students st ON st.id=sg.student_id JOIN academic_years ay ON ay.id=sg.academic_year_id
+    UNION ALL SELECT 'attendance_records', jsonb_build_array(c.year,c.name,s.session_date,s.session_type,st.username,r.status)::text
+        FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id JOIN school_classes c ON c.id=s.class_id JOIN school_students st ON st.id=r.student_id
+    UNION ALL SELECT 'timetable_entries', jsonb_build_array(tv.term_number,c.name,te.day_of_week,te.session,te.period_no,te.subject_id,p.username,rm.code,te.kind)::text
+        FROM timetable_entries te JOIN demo_tkb_versions tv ON tv.id=te.version_id
+        JOIN school_classes c ON c.id=te.class_id LEFT JOIN people p ON p.id=te.teacher_id LEFT JOIN rooms rm ON rm.id=te.room_id
 ),
 checks AS (
     SELECT 'DL-01' AS code,
@@ -115,12 +235,54 @@ checks AS (
         AND NOT EXISTS (SELECT FROM school_staff s WHERE s.main_subject_id IS NOT NULL
             AND (SELECT count(*) FROM department_members d WHERE d.user_id=s.user_id)<>1)
     UNION ALL SELECT 'DL-06', (SELECT count(*) FROM teaching)=36*13*2
+        AND NOT EXISTS (SELECT FROM school_classes WHERE combination_id IS NULL OR room_id IS NULL)
+        AND (SELECT count(DISTINCT code) FROM subject_combinations WHERE code LIKE 'DS-%')=4
         AND NOT EXISTS (
-            SELECT FROM school_classes c CROSS JOIN generate_series(1,2) term
-            CROSS JOIN (VALUES ('TOAN'),('VAN'),('ANH'),('LY'),('HOA'),('SINH'),('SU'),('DIA'),
-                ('GDCD'),('TIN_HOC'),('CONG_NGHE'),('THE_DUC'),('QPAN')) s(id)
-            WHERE NOT EXISTS (SELECT FROM teaching t JOIN school_staff teacher ON teacher.user_id=t.teacher_id
-                WHERE t.class_id=c.id AND t.term_number=term AND t.subject_id=s.id AND teacher.main_subject_id=s.id)
+            SELECT FROM expected_class_subjects ecs CROSS JOIN generate_series(1,2) term_no
+            WHERE NOT EXISTS (
+                SELECT FROM teaching t WHERE t.class_id=ecs.class_id AND t.term_number=term_no AND t.subject_id=ecs.subject_id
+            )
+        )
+    UNION ALL SELECT 'DL-07', (SELECT count(*) FROM tx_checks)=36*13*2
+        AND NOT EXISTS (
+            SELECT FROM tx_checks WHERE actual_tx<>expected_tx OR actual_gk<>1 OR actual_ck<>1
+        )
+        AND (SELECT count(*) FROM scores sc JOIN assessments a ON a.id=sc.assessment_id JOIN school_classes c ON c.id=a.class_id) > 190000
+    UNION ALL SELECT 'DL-08', (SELECT count(*) FROM recomputed_subj_term)=36*13*2*42
+        AND NOT EXISTS (
+            SELECT FROM recomputed_subj_term rc
+            LEFT JOIN subject_term_results st ON st.student_id=rc.student_id AND st.subject_id=rc.subject_id AND st.term_id=rc.term_id
+            WHERE st.student_id IS NULL
+               OR st.is_complete IS DISTINCT FROM rc.calc_complete
+               OR st.avg_score IS DISTINCT FROM rc.calc_avg
+               OR st.comment_value IS DISTINCT FROM rc.calc_comment
+        )
+        AND NOT EXISTS (
+            SELECT FROM recomputed_subj_year rc
+            LEFT JOIN subject_year_results sy ON sy.student_id=rc.student_id AND sy.subject_id=rc.subject_id AND sy.academic_year_id=rc.academic_year_id
+            WHERE sy.student_id IS NULL
+               OR sy.is_complete IS DISTINCT FROM rc.calc_complete
+               OR sy.avg_score IS DISTINCT FROM rc.calc_avg
+               OR sy.comment_value IS DISTINCT FROM rc.calc_comment
+        )
+        AND (SELECT count(*) FROM transcript_signoffs sg JOIN school_students s ON s.id=sg.student_id
+             JOIN academic_years ay ON ay.id=sg.academic_year_id
+             WHERE NOT ay.is_current AND sg.signed_by IS NOT NULL)=24*42
+    UNION ALL SELECT 'DL-09', (SELECT count(*) FROM demo_tkb_versions)=2
+        AND NOT EXISTS (
+            SELECT FROM demo_tkb_versions tv
+            WHERE (SELECT count(*) FROM timetable_entries te WHERE te.version_id=tv.id)<>12*29
+               OR EXISTS (SELECT FROM timetable_violations v WHERE v.version_id=tv.id AND v.severity='HARD')
+        )
+        AND NOT EXISTS (
+            SELECT version_id, class_id, day_of_week, session, period_no
+            FROM timetable_entries WHERE version_id IN (SELECT id FROM demo_tkb_versions)
+            GROUP BY version_id, class_id, day_of_week, session, period_no HAVING count(*)>1
+        )
+        AND NOT EXISTS (
+            SELECT version_id, teacher_id, day_of_week, session, period_no
+            FROM timetable_entries WHERE version_id IN (SELECT id FROM demo_tkb_versions) AND teacher_id IS NOT NULL
+            GROUP BY version_id, teacher_id, day_of_week, session, period_no HAVING count(*)>1
         )
     UNION ALL SELECT 'DL-12', NOT EXISTS (
         SELECT FROM people WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[1-3][0-9]{6}$'
@@ -131,7 +293,7 @@ checks AS (
     ) AND NOT EXISTS (
         SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[34][0-9]{6}$'
     ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=252
-    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=16
+    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=29
 )
 SELECT jsonb_build_object(
     'checks', (SELECT jsonb_object_agg(code,passed ORDER BY code) FROM checks),

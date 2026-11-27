@@ -23,5 +23,46 @@ BEGIN
 END
 $reset_guard$;
 
+DELETE FROM score_change_requests WHERE score_id IN (
+    SELECT s.id FROM scores s JOIN assessments a ON a.id=s.assessment_id
+    WHERE a.class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM scores WHERE assessment_id IN (
+    SELECT id FROM assessments WHERE class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM assessments WHERE class_id IN (SELECT id FROM ds_old_classes);
+DELETE FROM gradebooks WHERE class_id IN (SELECT id FROM ds_old_classes);
+DELETE FROM subject_term_results WHERE student_id IN (SELECT id FROM ds_old_users);
+DELETE FROM subject_year_results WHERE student_id IN (SELECT id FROM ds_old_users);
+DELETE FROM student_term_results WHERE class_id IN (SELECT id FROM ds_old_classes) OR student_id IN (SELECT id FROM ds_old_users);
+DELETE FROM student_year_results WHERE class_id IN (SELECT id FROM ds_old_classes) OR student_id IN (SELECT id FROM ds_old_users);
+DELETE FROM transcript_signoffs WHERE student_id IN (SELECT id FROM ds_old_users);
+
+DELETE FROM attendance_changes WHERE record_id IN (
+    SELECT r.id FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id
+    WHERE s.class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM attendance_records WHERE session_id IN (
+    SELECT id FROM attendance_sessions WHERE class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM attendance_sessions WHERE class_id IN (SELECT id FROM ds_old_classes);
+
+DELETE FROM leave_reviews WHERE leave_request_id IN (
+    SELECT id FROM leave_requests WHERE class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM leave_request_attachments WHERE leave_request_id IN (
+    SELECT id FROM leave_requests WHERE class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM leave_requests WHERE class_id IN (SELECT id FROM ds_old_classes);
+
+DELETE FROM timetable_versions WHERE name LIKE 'DS-TKB-%' OR id IN (
+    SELECT DISTINCT version_id FROM timetable_entries WHERE class_id IN (SELECT id FROM ds_old_classes)
+);
+DELETE FROM timetable_requirements WHERE class_id IN (SELECT id FROM ds_old_classes);
+DELETE FROM teacher_unavailability WHERE teacher_id IN (SELECT id FROM ds_old_users);
+
+DELETE FROM student_subject_choices WHERE student_id IN (SELECT id FROM ds_old_users);
 DELETE FROM classes WHERE id IN (SELECT id FROM ds_old_classes);
+DELETE FROM subject_combinations WHERE code LIKE 'DS-%';
+DELETE FROM rooms WHERE code LIKE 'DS-%';
 DELETE FROM users WHERE id IN (SELECT id FROM ds_old_users);
