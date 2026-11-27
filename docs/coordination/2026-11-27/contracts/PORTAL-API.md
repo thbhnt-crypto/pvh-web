@@ -26,7 +26,7 @@ Nguồn quy định là `phan-van-hon-local/web-chinh/worker/index.js` và `offi
 - `categoryPattern` là `/^\/(?:[a-z0-9-]+\/c\/\d+|van-ban\/vbplus\/\d+\/0\/0\/0|tuyen-truyen-hoc-duong|lienhe|thongbao|thumoi|bacongkhai)\/?$/i`.
 - `memo` giữ tối đa 100 khóa danh nghĩa trong RAM, 180 giây tính từ lúc ghi lần lấy thành công. Khóa gồm loại nghiệp vụ và URL đầy đủ hoặc từ khóa. Khi tải lỗi, route quyết định dùng giá trị hết hạn, snapshot, hoặc lỗi theo bảng bên dưới.
 - Cache nguồn chính thức theo từng khóa feed, gồm cả chế độ `city:*`, 180 giây từ lúc tạo promise. Tải mới thành công có `cached:false`. Một lần tải lỗi hoặc tập tin rỗng (trừ `schoolDocuments`) dùng promise trước, rồi dữ liệu đóng gói nếu chưa có lần trước. Khi không có cả hai thì mảng rỗng và `checkedAt:null`. Các trường hợp fallback đều có `cached:true`.
-- `checkedAt` ở cấp response, từng `sources[]` và trong `contact`, `token` và `prompt` của thử thách, cùng số lượt đọc/truy cập (`views`, `widgets.stats`) biến động theo thời gian. `cached`, `partial` và `checkedAt:null` phản ánh trạng thái nguồn. Khi kiểm thử cache cần so đúng ngữ nghĩa. Với đối chiếu trực tiếp, bài, ảnh, ngày đăng, phần tóm tắt, thứ tự và chỉ số nổi bật có thể đổi giữa hai lần kéo nguồn. Dùng cùng fixture để so chính xác thứ tự và giá trị.
+- `checkedAt` ở cấp response, từng `sources[]` và trong `contact`, `token` và `prompt` của thử thách, cùng số lượt đọc/truy cập (`views`, `widgets.stats`) biến động theo thời gian. `cached`, `partial` và `checkedAt:null` phản ánh trạng thái nguồn. Khi kiểm thử cache cần so đúng ngữ nghĩa. Với đối chiếu trực tiếp, bài, ảnh, ngày đăng, phần tóm tắt, thứ tự và chỉ số nổi bật có thể đổi giữa hai lần kéo nguồn. Đoạn ký trong URL /tai/ và urlgoc bên trong preview PDF được làm mới theo từng lượt đọc trang nguồn. Dùng cùng fixture để so chính xác thứ tự và giá trị.
 
 ## Chín API
 
@@ -113,7 +113,7 @@ Tham số chưa được đọc. `200 {token: string, prompt: string}`. Token l�
 
 ## 14 nguồn tin
 
-Lượt tải HTML/RSS của Worker dùng Accept HTML/XML, tối đa 7,5 giây và 1.800.000 byte, đọc UTF-8. Tối đa ba yêu cầu HTTP qua redirect thủ công cùng host. Lọc trang yêu cầu xác minh. Ảnh dẫn nguồn giữ URL gốc hợp lệ. Bộ đọc Java chỉ gửi yêu cầu tải tới host có trong danh mục nguồn. Với `city:news`, Node còn thử tải trang chi tiết của tối đa sáu tin đầu để gắn ảnh dù bài thuộc subdomain giáo dục khác. Java chỉ tải chi tiết nếu host đó nằm trong danh mục nguồn.
+Lượt tải HTML/RSS của Worker dùng Accept HTML/XML, tối đa 7,5 giây và 1.800.000 byte, đọc UTF-8. Tối đa ba yêu cầu HTTP qua redirect thủ công cùng host. Lọc trang yêu cầu xác minh. Ảnh dẫn nguồn giữ URL gốc hợp lệ. Bộ đọc Java chỉ gửi yêu cầu tải tới host có trong danh mục nguồn. Với `city:news`, Node còn thử tải trang chi tiết của tối đa sáu tin đầu để gắn ảnh dù bài thuộc subdomain giáo dục khác. Java tải chi tiết nếu host nằm trong danh mục nguồn hoặc là gdthuongxuyen.hcm.edu.vn hay gdphothong.hcm.edu.vn. Hai host bổ sung do Claude chốt tại [CODEX-M1-Q3](../questions/CODEX-M1-Q3.md), chỉ áp dụng cho link đã đọc từ city:news, phải đúng linkPattern và redirect cùng host.
 
 | Khóa | Tên và URL | Loại, cách đọc và bộ lọc |
 |---|---|---|

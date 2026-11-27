@@ -1,0 +1,394 @@
+{
+  "checkedAt": "2026-11-27T16:33:47.467Z",
+  "baseUrl": "http://127.0.0.1:5373",
+  "forbiddenMatches": [],
+  "totalPages": 24,
+  "pages": [
+    {
+      "slug": "01-home",
+      "path": "/thu-vien-moi/",
+      "title": "Thư Viện Số Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "cdn3.olm.vn",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "taphuan.nxbgd.vn"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "02-gioi-thieu",
+      "path": "/thu-vien-moi/gioi-thieu",
+      "title": "Giới thiệu | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "03-huong-dan",
+      "path": "/thu-vien-moi/huong-dan",
+      "title": "Hướng dẫn | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "04-huong-dan-tra-cuu",
+      "path": "/thu-vien-moi/huong-dan/tra-cuu",
+      "title": "Tìm sách theo cách của bạn | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "05-huong-dan-muon-doc",
+      "path": "/thu-vien-moi/huong-dan/muon-doc",
+      "title": "Mượn sách và đọc trực tuyến | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "06-huong-dan-tai-tai-lieu",
+      "path": "/thu-vien-moi/huong-dan/tai-tai-lieu",
+      "title": "Tải EPUB và đọc tài liệu PDF | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "07-huong-dan-tai-khoan",
+      "path": "/thu-vien-moi/huong-dan/tai-khoan",
+      "title": "Tài khoản và mật khẩu | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "08-huong-dan-nguon-trich-dan",
+      "path": "/thu-vien-moi/huong-dan/nguon-trich-dan",
+      "title": "Đọc có chọn lọc, sử dụng có trích dẫn | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "09-huong-dan-noi-quy",
+      "path": "/thu-vien-moi/huong-dan/noi-quy",
+      "title": "Nội quy sử dụng thư viện số | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "10-huong-dan-faq",
+      "path": "/thu-vien-moi/huong-dan/cau-hoi-thuong-gap",
+      "title": "Câu hỏi thường gặp | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "11-tra-cuu-truc-tuyen",
+      "path": "/thu-vien-moi/tra-cuu-truc-tuyen",
+      "title": "Tra cứu sách | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "12-sach-chi-tiet",
+      "path": "/thu-vien-moi/sach/17727",
+      "title": "Hãy coi chừng !! Hổ đang ở đây !! | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "13-doc-sach",
+      "path": "/thu-vien-moi/doc-sach/17727",
+      "title": "Đọc Hãy coi chừng !! Hổ đang ở đây !! | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "14-sach-giao-khoa",
+      "path": "/thu-vien-moi/sach-giao-khoa",
+      "title": "Sách giáo khoa THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "cdn3.olm.vn",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "taphuan.nxbgd.vn"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "15-sach-giao-khoa-chi-tiet",
+      "path": "/thu-vien-moi/sach-giao-khoa/939855181",
+      "title": "Ngữ văn 10, tập một | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "cdn3.olm.vn",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "16-sach-giao-khoa-doc",
+      "path": "/thu-vien-moi/sach-giao-khoa/939855181/doc",
+      "title": "Đọc Ngữ văn 10, tập một | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "taphuan.nxbgd.vn"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "17-tai-lieu-thpt",
+      "path": "/thu-vien-moi/tai-lieu-thpt",
+      "title": "Học liệu tham khảo THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "18-tai-lieu-thpt-chi-tiet",
+      "path": "/thu-vien-moi/tai-lieu-thpt/physics",
+      "title": "Vật lý THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "19-tai-lieu-thpt-doc",
+      "path": "/thu-vien-moi/tai-lieu-thpt/physics/doc",
+      "title": "Vật lý THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "20-tin-tuc-su-kien",
+      "path": "/thu-vien-moi/danh-muc/tin-tuc-su-kien",
+      "title": "Tin tức & Sự kiện THPT | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "21-hoat-dong-thu-vien",
+      "path": "/thu-vien-moi/hoat-dong-thu-vien",
+      "title": "Hoạt động học tập & hướng nghiệp | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "22-tin-thpt-chi-tiet",
+      "path": "/thu-vien-moi/tin-thpt/c5d84b589d672a17",
+      "title": "Khẩu hiệu pháp luật tuần 16/11 đến 22/11/2026 | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "23-tai-khoan",
+      "path": "/thu-vien-moi/app",
+      "title": "Sách của tôi | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    },
+    {
+      "slug": "24-404",
+      "path": "/thu-vien-moi/khong-ton-tai-404",
+      "title": "Không tìm thấy trang | Thư viện Trường THPT Phan Văn Hớn",
+      "hosts": [
+        "127.0.0.1:5373",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
+      "forbiddenCount": 0,
+      "failedRequests": [],
+      "pageErrors": [],
+      "brokenImages": []
+    }
+  ],
+  "interactions": {
+    "homeDesktop": {
+      "dot2Pressed": "true",
+      "pauseLabel": "Tiếp tục",
+      "helpVisible": true,
+      "helpHiddenAfterEsc": true
+    },
+    "homeMobile": {
+      "drawerVisible": true
+    },
+    "catalogSearch": {
+      "searchApiCalled": true,
+      "countText": "30 sách"
+    },
+    "openBookReader": {
+      "page2Count": "2 / 11",
+      "storedPage": "1",
+      "restoredCount": "2 / 11"
+    },
+    "textbookReader": {
+      "zoomText": "115%",
+      "pageInputValue": "2",
+      "storedTbPage": "1"
+    }
+  },
+  "e2eFlow": {
+    "schoolTitle": "Trường THPT Phan Văn Hớn · Bản duyệt",
+    "hasLibraryButtonOnSchool": true,
+    "loginHrefBefore": "/login?redirect=%2Fthu-vien-moi%2F",
+    "loginUrl": "/login?redirect=%2Fthu-vien-moi%2F",
+    "afterLoginPath": "/thu-vien-moi/",
+    "navCtaAfterLogin": "DEMO — student (Học sinh)",
+    "accountHeadingText": "Tài khoản · DEMO — studentHọc sinhTên đăng nhập: student · student@demo.example.testHồ sơ & bảo mậtCổng nội bộĐăng xuất",
+    "returnedPath": "/",
+    "hosts": [
+      "127.0.0.1:5373",
+      "cdn3.olm.vn",
+      "filethpt.hcm.shieldix.app",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com",
+      "taphuan.nxbgd.vn",
+      "thptphanvanhon.hcm.edu.vn"
+    ]
+  }
+}

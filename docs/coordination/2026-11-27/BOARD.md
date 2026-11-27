@@ -12,8 +12,10 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 
 | Mã | Bên | Mốc | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
-| [CODEX-M1](tasks/CODEX-M1.md) | Codex | Chuyển **toàn bộ backend trang chính** sang Java: bộ đọc 14 nguồn, lưu DB + tác vụ định kỳ, 9 endpoint `/api/v1/portal/*` + tin thư viện, đối chiếu tự động 34/34 với bản Node, test. Gồm luôn CODEX-T01 | V24 + SecurityConfig (Claude) | **ĐÃ GIAO** |
-| [AGY-M1](tasks/AGY-M1.md) | AGY | **Toàn bộ giao diện thư viện số bằng React** ở `/thu-vien-moi/*`: mọi trang của bản cũ (trừ quản trị), đọc sách/SGK bọc JS cũ, tài khoản trường, so ảnh từng trang, 0 yêu cầu dlib. Gồm luôn AGY-T01 | — | **ĐÃ GIAO** |
+| [CODEX-M1](tasks/CODEX-M1.md) ✅ | Codex | Chuyển **toàn bộ backend trang chính** sang Java: bộ đọc 14 nguồn, lưu DB + tác vụ định kỳ, 9 endpoint `/api/v1/portal/*` + tin thư viện, đối chiếu tự động 34/34 với bản Node, test. Gồm luôn CODEX-T01 | V24 + SecurityConfig (Claude) | ĐÃ GỘP (35/35 khớp) |
+| [AGY-M1](tasks/AGY-M1.md) ✅ | AGY | **Toàn bộ giao diện thư viện số bằng React** ở `/thu-vien-moi/*`: mọi trang của bản cũ (trừ quản trị), đọc sách/SGK bọc JS cũ, tài khoản trường, so ảnh từng trang, 0 yêu cầu dlib. Gồm luôn AGY-T01 | — | ĐÃ GỘP (24 trang, 0 dlib) |
+| [CODEX-M2](tasks/CODEX-M2.md) | Codex | Giai đoạn 1 backend (V25, 403/404) + hồ sơ HS/cán bộ (V26, V27, API theo `contracts/PROFILE-API.md`) + script dữ liệu người 500 HS | CODEX-M1 | **ĐÃ GIAO** |
+| [AGY-M2](tasks/AGY-M2.md) | AGY | Giao diện hồ sơ (dữ liệu mẫu → API thật), menu/tab theo vai trò, `?redirect=`, trang chính hiện "Xin chào", ổn định test, Playwright xuyên suốt | AGY-M1 | **ĐÃ GIAO** |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
 ## Đã xong
@@ -40,3 +42,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 27/11 — Chuyển sang giao theo mốc lớn: CODEX-M1 (gồm CODEX-T01), AGY-M1 (gồm AGY-T01).
 - 27/11 — Người dùng giao Claude điều phối liên tục tới khi xong toàn bộ kế hoạch; ghi lộ trình 6 đợt.
 - 27/11 — V24 + SecurityConfig gộp vào master; đã báo Codex. Claude chuyển chế độ điều phối tiết kiệm (chờ hồi quota).
+- 28/11 — Gộp AGY-M1 và CODEX-M1. Giao CODEX-M2 (được ủy quyền viết V25–V27) và AGY-M2 (mốc lớn, quyền sửa giới hạn một số file dùng chung). Chưa chuyển trang chính sang Java (CLAUDE-M2) — chờ review.

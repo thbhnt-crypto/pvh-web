@@ -1,0 +1,765 @@
+{
+  "startedAt": "2026-11-27T16:56:19.651Z",
+  "completedAt": "2026-11-27T16:56:24.846Z",
+  "nodeBase": "http://127.0.0.1:8800",
+  "javaBase": "http://127.0.0.1:8180",
+  "baseline": "docs/baseline/2026-11-27/index.json",
+  "portalCount": 35,
+  "portalPassed": 35,
+  "libraryPassed": 1,
+  "probesPassed": 8,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/api/home",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 24869,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 24875,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-tuc-su-kien%2Fc%2F99750",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 23098,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 23110,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fvan-ban%2Fvbplus%2F99751%2F0%2F0%2F0",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 13472,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 13484,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fvan-ban%2Fvbplus%2F0%2F0%2F0%2F0",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 13472,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 13484,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-video%2Fc%2F99752",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 13051,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 13060,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fhoat-dong-doan-the%2Fc%2F99755",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 7167,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 7175,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftuyen-truyen-hoc-duong",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 28200,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 28218,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fcong-tac-phap-che%2Fc%2F99812",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 11889,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 11901,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fphong-chong-ma-tuy-hiv-aids%2Fc%2F99813",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 8628,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 8640,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftuyen-sinh-lop-10%2Fc%2F99766",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 1056,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 1068,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthumoi",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 2209,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 2215,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fkhong-gian-van-hoa-ho-chi-minh%2Fc%2F99809",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 7171,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 7177,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fgioi-thieu%2Fc%2F99749",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 1164,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 1167,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Flienhe",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 83,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 89,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthongbao",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 611,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 614,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fbacongkhai",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 92,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 98,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ftin-tuc-su-kien%2Fc%2F99750&key=tuy%E1%BB%83n%20sinh",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 23098,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 23110,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/category?url=https%3A%2F%2Fexample.com%2Fx",
+      "differences": [],
+      "node": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 53,
+        "sha256": null
+      },
+      "java": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 53,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/article?url=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 4520,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 4520,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "bytes": 110084,
+        "sha256": "c231f20a8e4d645b10a5549deadc50703e84225c41b54ad2a07885101dd96bb1"
+      },
+      "java": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "bytes": 110084,
+        "sha256": "c231f20a8e4d645b10a5549deadc50703e84225c41b54ad2a07885101dd96bb1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/document?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/pdf",
+        "bytes": 1248803,
+        "sha256": "72d37016bd2bc4fa92b6c3a4c04974a6e583af2eaa7f8e7a721055637c0ced5d"
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/pdf",
+        "bytes": 1248803,
+        "sha256": "72d37016bd2bc4fa92b6c3a4c04974a6e583af2eaa7f8e7a721055637c0ced5d"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/search?q=tuy%E1%BB%83n%20sinh",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 15,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 15,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/search?q=h%E1%BB%8Dc%20sinh",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 1036,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 1036,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/search?q=zzzkhongcoketqua",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 15,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 15,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2FDSLichCongTacTuan",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 3778,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 3784,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2FThutuchanhchinh",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 313,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 319,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2FCongKhaiCoSoGiaoDuc",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 221,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 227,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2FHoidap",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 281,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 287,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2FThuvienanh",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 116,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 122,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2Fcocautochuc",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 141,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 147,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2Fbando",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 141,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 147,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2Flienhe",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 654,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 666,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2Fvideocate",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 12968,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 12977,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/service?path=%2Fkhonghople",
+      "differences": [],
+      "node": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 42,
+        "sha256": null
+      },
+      "java": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 42,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/questions/challenge",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 69,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 69,
+        "sha256": null
+      }
+    }
+  ],
+  "library": [
+    {
+      "method": "GET",
+      "path": "/thu-vien-so/api/news",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 30026,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 30126,
+        "sha256": null
+      }
+    }
+  ],
+  "probes": [
+    {
+      "method": "HEAD",
+      "path": "/api/search",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 0,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 0,
+        "sha256": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/source-photo",
+      "differences": [],
+      "node": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 0,
+        "sha256": null
+      },
+      "java": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 0,
+        "sha256": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "bytes": 0,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "bytes": 0,
+        "sha256": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/document?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122&index=0",
+      "differences": [],
+      "node": {
+        "status": 200,
+        "mime": "application/pdf",
+        "bytes": 0,
+        "sha256": null
+      },
+      "java": {
+        "status": 200,
+        "mime": "application/pdf",
+        "bytes": 0,
+        "sha256": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/questions",
+      "differences": [],
+      "node": {
+        "status": 405,
+        "mime": "application/json",
+        "bytes": 39,
+        "sha256": null
+      },
+      "java": {
+        "status": 405,
+        "mime": "application/json",
+        "bytes": 39,
+        "sha256": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions",
+      "differences": [],
+      "node": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 61,
+        "sha256": null
+      },
+      "java": {
+        "status": 400,
+        "mime": "application/json",
+        "bytes": 61,
+        "sha256": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/questions/challenge",
+      "differences": [],
+      "node": {
+        "status": 405,
+        "mime": "application/json",
+        "bytes": 0,
+        "sha256": null
+      },
+      "java": {
+        "status": 405,
+        "mime": "application/json",
+        "bytes": 0,
+        "sha256": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/home",
+      "differences": [],
+      "node": {
+        "status": 405,
+        "mime": "text/plain",
+        "bytes": 18,
+        "sha256": "371b26886bee5e559d5016b17b1479cb7a9154865da5a0f11563580ea99ff033"
+      },
+      "java": {
+        "status": 405,
+        "mime": "text/plain",
+        "bytes": 18,
+        "sha256": "371b26886bee5e559d5016b17b1479cb7a9154865da5a0f11563580ea99ff033"
+      }
+    }
+  ]
+}
