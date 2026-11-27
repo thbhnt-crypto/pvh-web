@@ -6,6 +6,7 @@ import { Lock, User, LogIn, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import type { LoginRequest } from '../../types/auth';
 import { ApiError } from '../../types/api';
+import { isReactInternalDestination, resolveSafeRedirect } from '../../features/ho-so/loginRedirectUtils';
 
 export const LoginForm: React.FC = () => {
   const { login } = useAuth();
@@ -13,7 +14,8 @@ export const LoginForm: React.FC = () => {
   const location = useLocation();
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/portal';
+  const stateFrom = (location.state as { from?: { pathname?: string; search?: string } } | null)?.from;
+  const destination = resolveSafeRedirect(location.search, stateFrom);
 
   const {
     control,
@@ -32,8 +34,10 @@ export const LoginForm: React.FC = () => {
       const user = await login(data);
       if (user.mustChangePassword) {
         navigate('/doi-mat-khau-bat-buoc', { replace: true });
+      } else if (isReactInternalDestination(destination)) {
+        navigate(destination, { replace: true });
       } else {
-        navigate(from, { replace: true });
+        window.location.replace(destination);
       }
     } catch (err: unknown) {
       if (err instanceof ApiError) {

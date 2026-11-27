@@ -85,3 +85,7 @@ Học bạ trả `{student:{id,studentCode,moetStudentId,fullName,dateOfBirth}, 
 
 - `learningResult/conductResult` dùng `TOT/KHA/DAT/CHUA_DAT`. `title` dùng `HS_XUAT_SAC/HS_GIOI` hoặc null. `promotionStatus` dùng `LEN_LOP/REN_LUYEN_HE/KIEM_TRA_LAI/O_LAI` hoặc null. `signoff.status` dùng `UNSIGNED/SIGNED/NEEDS_RESIGN`. `rankInClass` nếu được trả là null trong mốc này.
 - Mức học tập, danh hiệu, quyết định tổng hợp dựa trên `grading_rules`, chọn phiên bản hiệu lực theo kỳ/năm. Ngưỡng demo cần thầy cô đối chiếu trước nghiệm thu nghiệp vụ. Chức năng ký trong mốc này là phê duyệt nội bộ có phiên bản và audit. [Thông tư 22/2021/TT-BGDĐT](https://vanban.chinhphu.vn/?docid=203926&pageid=27160) · [Thông tư 89/2026/TT-BGDĐT](https://vanban.chinhphu.vn/?docid=220070&orggroupid=4&pageid=27160).
+
+### Bổ sung 2026-11-28 (Claude duyệt, tương thích ngược)
+- Trong `subjects[].terms[]` của `/grading/students/{studentId}/results` và `/transcript`, backend **trả thêm** điểm thành phần **đã công bố**: `txScores: (number|null)[]`, `gkScore: number|null`, `ckScore: number|null` (lấy lần thi hợp lệ: L2 nếu L1 vắng có thi bù, ngược lại L1). Môn nhận xét: `txScores` là mảng rỗng, ba trường điểm là null, kết quả ở `result` `DAT/CHUA_DAT`. Điểm chưa công bố → không trả (null) với HS/PH.
+- Lý do: bố cục học bạ người dùng gửi có đủ cột TX/GK/CK/TBmHK/TBmCN (KH3 DT-04). Trang in `/transcript/export` cũng hiện các cột này.

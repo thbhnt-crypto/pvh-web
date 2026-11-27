@@ -146,21 +146,24 @@ function PracticeRound({ subject }: { subject: typeof sgkQuizSubjects[number] })
 function Practice() { const [subject, setSubject] = useState(sgkQuizSubjects[0].id); return <Space direction="vertical" style={{ width: '100%' }}><Alert type="info" message="Tự luyện từ bộ câu hỏi SGK của prototype. Kết quả chỉ ở lượt luyện này, không ghi vào sổ điểm." /><Radio.Group value={subject} onChange={e => setSubject(e.target.value)} options={sgkQuizSubjects.map(s => ({ value: s.id, label: s.name }))} optionType="button" /><PracticeRound key={subject} subject={sgkQuizSubjects.find(s => s.id === subject)!} /></Space>; }
 
 export function LearningPage() {
-  const { user, hasAnyRole, hasRole } = useAuth(); const manager = hasAnyRole(['principal', 'giao_vu']); const canTeach = manager || hasAnyRole(['teacher', 'gv_bomon']); const commentWriter = manager || hasRole('gv_chunhiem'); const staff = canTeach || commentWriter;
+  const { user, hasAnyRole, hasRole } = useAuth(); const manager = hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu']); const canTeach = manager || hasAnyRole(['teacher', 'gv_bomon', 'to_truong', 'to_pho']); const commentWriter = manager || hasRole('gv_chunhiem'); const staff = canTeach || commentWriter;
+  const canViewComments = commentWriter || hasAnyRole(['student', 'guardian']);
+  const canPractice = staff || hasRole('student');
   const years = useQuery({ queryKey: ['academic', 'years'], queryFn: academicApi.years }); const [selectedYear, setYear] = useState<number>(); const year = selectedYear ?? years.data?.find(y => y.isCurrent)?.id ?? years.data?.[0]?.id;
   const terms = useQuery({ queryKey: ['academic', 'terms', year], queryFn: () => academicApi.terms(year!), enabled: !!year }); const [selectedTerm, setTerm] = useState<number>(); const termId = terms.data?.some(t => t.id === selectedTerm) ? selectedTerm : terms.data?.find(t => t.isCurrent)?.id ?? terms.data?.[0]?.id;
-  const classes = useQuery({ queryKey: ['academic', 'classes', year], queryFn: () => academicApi.classes({ academicYearId: year, size: 100 }), enabled: !!year }); const [classId, setClass] = useState<number>();
-  const subjects = useQuery({ queryKey: ['academic', 'subjects'], queryFn: academicApi.subjects }); const [subjectId, setSubject] = useState<string>(); const scope = classId && termId && subjectId ? { classId, termId, subjectId } : undefined;
+  const classes = useQuery({ queryKey: ['academic', 'classes', year], queryFn: () => academicApi.classes({ academicYearId: year, size: 100 }), enabled: !!year && staff }); const [classId, setClass] = useState<number>();
+  const subjects = useQuery({ queryKey: ['academic', 'subjects'], queryFn: academicApi.subjects, enabled: staff }); const [subjectId, setSubject] = useState<string>(); const scope = classId && termId && subjectId ? { classId, termId, subjectId } : undefined;
   return <Space direction="vertical" size="large" style={{ width: '100%' }}><h1>Học trực tuyến & Quiz</h1>{[years.error, terms.error, classes.error, subjects.error].filter(Boolean).map((e, i) => <Alert key={i} type="error" message={e!.message} />)}
     <Space wrap><Select aria-label="Năm học" style={{ width: 170 }} value={year} options={years.data?.map(y => ({ value: y.id, label: y.name }))} onChange={v => { setYear(v); setClass(undefined); }} /><Select aria-label="Học kỳ" style={{ width: 180 }} value={termId} options={terms.data?.map(t => ({ value: t.id, label: t.name }))} onChange={setTerm} />
-      {staff && <><Select aria-label="Lớp" placeholder="Lớp" style={{ width: 150 }} value={classId} options={classes.data?.data.map(c => ({ value: c.id, label: c.name }))} onChange={setClass} /><Select aria-label="Môn học" placeholder="Môn" style={{ width: 180 }} value={subjectId} options={subjects.data?.map(s => ({ value: s.id, label: s.name }))} onChange={setSubject} /></>}
+      {staff && <><Select aria-label="Lớp" placeholder="Lớp" style={{ width: 150 }} value={classId} options={classes.data?.data.map(c => ({ value: sId(c), label: c.name }))} onChange={setClass} /><Select aria-label="Môn học" placeholder="Môn" style={{ width: 180 }} value={subjectId} options={subjects.data?.map(s => ({ value: s.id, label: s.name }))} onChange={setSubject} /></>}
     </Space>
     <Tabs key={user?.id} destroyOnHidden items={[
       { key: 'assignments', label: 'Bài tập & Bài nộp', children: <Assignments scope={scope} canTeach={canTeach} student={hasRole('student')} /> },
-      { key: 'comments', label: 'Sổ nhận xét', children: <Comments key={`${classId}-${termId}`} classId={classId} termId={termId} year={year} writable={commentWriter} /> },
+      ...(canViewComments ? [{ key: 'comments', label: 'Sổ nhận xét', children: <Comments key={`${classId}-${termId}`} classId={classId} termId={termId} year={year} writable={commentWriter} /> }] : []),
       ...(canTeach || hasRole('student') ? [{ key: 'quiz', label: 'Quiz trực tiếp & Ngân hàng', children: <LiveQuiz scope={scope} canTeach={canTeach} student={hasRole('student')} /> }] : []),
-      { key: 'practice', label: 'Chơi mà học', children: <Practice /> },
+      ...(canPractice ? [{ key: 'practice', label: 'Chơi mà học', children: <Practice /> }] : []),
       ...(canTeach ? [{ key: 'wheel', label: 'Vòng quay may mắn', children: scope ? <LuckyWheel key={`${classId}-${termId}-${subjectId}`} scope={scope} /> : <Alert type="info" message="Chọn lớp, học kỳ và môn học." /> }] : []),
     ]} />
   </Space>;
 }
+function sId(c: { id: number }) { return c.id; }

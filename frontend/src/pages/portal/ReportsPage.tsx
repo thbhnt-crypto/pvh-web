@@ -49,7 +49,7 @@ function SchoolReports({ school }: { school: boolean }) {
 }
 export function ReportsPage() {
   const { user } = useAuth(); const global = (...roles: string[]) => user?.grants.some(g => g.scopeType === 'GLOBAL' && g.scopeId === '*' && roles.includes(g.roleId));
-  const school = !!global('principal', 'giao_vu'); const technical = !!global('admin'); const audit = !!global('admin', 'principal');
+  const school = !!global('principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu'); const technical = !!global('admin'); const audit = !!global('admin', 'principal', 'hieu_truong', 'pho_hieu_truong');
   const academic = school || !!user?.grants.some(g => ['teacher', 'gv_bomon', 'gv_chunhiem', 'giam_thi'].includes(g.roleId));
   const items = [...(academic ? [{ key: 'school', label: 'Báo cáo học vụ', children: <SchoolReports school={school} /> }] : []), ...(technical ? [{ key: 'technical', label: 'Hệ thống', children: <TechnicalStats /> }] : []), ...(audit ? [{ key: 'audit', label: 'Nhật ký', children: <AuditTrail /> }] : [])];
   return <><h1>Báo cáo & Giám sát</h1>{items.length ? <Tabs items={items} /> : <Alert type="info" message="Tài khoản này xem kết quả cá nhân tại sổ điểm, điểm danh và bàn làm việc." />}</>;

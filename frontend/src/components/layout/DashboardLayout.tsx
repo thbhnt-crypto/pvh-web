@@ -18,15 +18,18 @@ import {
   Flag,
   BarChart3,
   Bot,
+  IdCard,
+  Briefcase,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
+import { computePortalMenuAccess } from '../../features/ho-so/portalMenuAccess';
 const NotificationBell = React.lazy(() => import('../../pages/portal/NotificationsPage').then(m => ({ default: m.NotificationBell })));
 
 const { Header, Sider, Content } = Layout;
 
 export const DashboardLayout: React.FC = () => {
-  const { user, logout, isAdmin, isStaff, hasPermission } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,90 +44,100 @@ export const DashboardLayout: React.FC = () => {
     }
   };
 
-  // Build navigation items based on user roles
+  const access = computePortalMenuAccess(user);
+
+  const adminChildren: NonNullable<MenuProps['items']> = [
+    ...(access.canViewAdminUsers
+      ? [
+          {
+            key: '/admin/nguoi-dung',
+            icon: <Users size={18} />,
+            label: 'Quản lý Người dùng & Quyền',
+          },
+        ]
+      : []),
+    ...(access.canViewAdminDepartments
+      ? [
+          {
+            key: '/admin/phong-ban',
+            icon: <Building2 size={18} />,
+            label: 'Phòng ban & Tổ chuyên môn',
+          },
+        ]
+      : []),
+  ];
+
+  const moduleChildren: NonNullable<MenuProps['items']> = [
+    ...(access.canViewStudentProfiles
+      ? [{ key: '/portal/ho-so-hoc-sinh', icon: <IdCard size={18} />, label: 'Hồ sơ học sinh' }]
+      : []),
+    ...(access.canViewStaffProfiles
+      ? [{ key: '/portal/ho-so-can-bo', icon: <Briefcase size={18} />, label: 'Hồ sơ cán bộ' }]
+      : []),
+    ...(access.canViewContent
+      ? [{ key: '/portal/noi-dung', icon: <BookOpen size={18} />, label: 'Biên tập & xuất bản' }]
+      : []),
+    ...(access.canViewLibrary
+      ? [{ key: '/portal/thu-vien', icon: <BookOpen size={18} />, label: 'Thư viện & Mượn sách' }]
+      : []),
+    ...(access.canViewAdminRequests
+      ? [{ key: '/portal/ho-so-hanh-chinh', icon: <Users size={18} />, label: 'Hồ sơ một cửa & Góp ý' }]
+      : []),
+    ...(access.canViewAcademic
+      ? [{ key: '/portal/hoc-vu', icon: <GraduationCap size={18} />, label: 'Học vụ & Lớp học' }]
+      : []),
+    ...(access.canViewAttendance
+      ? [{ key: '/portal/diem-danh', icon: <CalendarCheck size={18} />, label: 'Điểm danh & Chuyên cần' }]
+      : []),
+    ...(access.canViewGrades
+      ? [{ key: '/portal/so-diem', icon: <BookOpen size={18} />, label: 'Sổ điểm & Kế hoạch' }]
+      : []),
+    ...(access.canViewLearning
+      ? [{ key: '/portal/bai-tap', icon: <HelpCircle size={18} />, label: 'Học trực tuyến & Quiz' }]
+      : []),
+    ...(access.canViewYouth
+      ? [{ key: '/portal/doan-truong', icon: <Flag size={18} />, label: 'Đoàn trường & Thi đua' }]
+      : []),
+    ...(access.canViewReports
+      ? [{ key: '/portal/bao-cao', icon: <BarChart3 size={18} />, label: 'Báo cáo & Thống kê BGH' }]
+      : []),
+    ...(access.canViewAiAssistant
+      ? [{ key: '/portal/tro-ly-ai', icon: <Bot size={18} />, label: 'Trợ lý AI Nhà trường' }]
+      : []),
+    ...(access.canViewAiResearch
+      ? [{ key: '/portal/nghien-cuu-ai', icon: <Bot size={18} />, label: 'Nghiên cứu & Phiên bản AI' }]
+      : []),
+  ];
+
+  // Build navigation items based on user roles & permissions (KH1 §2.3)
   const menuItems: MenuProps['items'] = [
     {
       key: '/portal',
       icon: <LayoutDashboard size={18} />,
       label: 'Bàn làm việc tổng quan',
     },
-    ...(isAdmin || isStaff
+    ...(adminChildren.length > 0
       ? [
-          {
-            type: 'divider' as const,
-          },
+          { type: 'divider' as const },
           {
             key: 'admin-group',
             label: 'QUẢN TRỊ & HỆ THỐNG',
             type: 'group' as const,
-            children: [
-              ...(hasPermission('USER_READ')
-                ? [
-                    {
-                      key: '/admin/nguoi-dung',
-                      icon: <Users size={18} />,
-                      label: 'Quản lý Người dùng & Quyền',
-                    },
-                    {
-                      key: '/admin/phong-ban',
-                      icon: <Building2 size={18} />,
-                      label: 'Phòng ban & Tổ chuyên môn',
-                    },
-                  ]
-                : []),
-            ],
+            children: adminChildren,
           },
         ]
       : []),
-    {
-      type: 'divider' as const,
-    },
-    {
-      key: 'modules-group',
-      label: 'PHÂN HỆ NGHIỆP VỤ',
-      type: 'group' as const,
-      children: [
-        ...(user?.grants.some(g => ['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong'].includes(g.roleId) && g.scopeType === 'GLOBAL') ? [{ key: '/portal/noi-dung', icon: <BookOpen size={18} />, label: 'Biên tập & xuất bản' }] : []),
-        { key: '/portal/thu-vien', icon: <BookOpen size={18} />, label: 'Thư viện & Mượn sách' },
-        ...(user?.grants.some(g => ['principal', 'giao_vu', 'van_phong'].includes(g.roleId) && g.scopeType === 'GLOBAL') ? [{ key: '/portal/ho-so-hanh-chinh', icon: <Users size={18} />, label: 'Hồ sơ một cửa & Góp ý' }] : []),
-        {
-          key: '/portal/hoc-vu',
-          icon: <GraduationCap size={18} />,
-          label: 'Học vụ & Lớp học',
-        },
-        {
-          key: '/portal/diem-danh',
-          icon: <CalendarCheck size={18} />,
-          label: 'Điểm danh & Chuyên cần',
-        },
-        {
-          key: '/portal/so-diem',
-          icon: <BookOpen size={18} />,
-          label: 'Sổ điểm & Kế hoạch',
-        },
-        {
-          key: '/portal/bai-tap',
-          icon: <HelpCircle size={18} />,
-          label: 'Học trực tuyến & Quiz',
-        },
-        {
-          key: '/portal/doan-truong',
-          icon: <Flag size={18} />,
-          label: 'Đoàn trường & Thi đua',
-        },
-        {
-          key: '/portal/bao-cao',
-          icon: <BarChart3 size={18} />,
-          label: 'Báo cáo & Thống kê BGH',
-        },
-        {
-          key: '/portal/tro-ly-ai',
-          icon: <Bot size={18} />,
-          label: 'Trợ lý AI Nhà trường',
-        },
-        ...(user?.grants.some(g => ['admin', 'principal'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*') ? [{ key: '/portal/nghien-cuu-ai', icon: <Bot size={18} />, label: 'Nghiên cứu & Phiên bản AI' }] : []),
-      ],
-    },
+    ...(moduleChildren.length > 0
+      ? [
+          { type: 'divider' as const },
+          {
+            key: 'modules-group',
+            label: 'PHÂN HỆ NGHIỆP VỤ',
+            type: 'group' as const,
+            children: moduleChildren,
+          },
+        ]
+      : []),
     {
       type: 'divider' as const,
     },
@@ -134,6 +147,11 @@ export const DashboardLayout: React.FC = () => {
       label: 'Hồ sơ cá nhân & Bảo mật',
     },
   ];
+
+  const selectedMenuKey =
+    access.visibleMenuKeys.find(
+      key => key !== '/portal' && (location.pathname === key || location.pathname.startsWith(`${key}/`))
+    ) ?? location.pathname;
 
   const userDropdownItems: MenuProps['items'] = [
     {
@@ -169,6 +187,10 @@ export const DashboardLayout: React.FC = () => {
   const roleLabels: Record<string, string> = {
     admin: 'Quản trị viên',
     principal: 'Ban Giám Hiệu',
+    hieu_truong: 'Hiệu trưởng',
+    pho_hieu_truong: 'Phó Hiệu trưởng',
+    to_truong: 'Tổ trưởng chuyên môn',
+    to_pho: 'Tổ phó chuyên môn',
     giao_vu: 'Giáo vụ',
     giam_thi: 'Giám thị',
     gv_chunhiem: 'GV Chủ nhiệm',
@@ -177,6 +199,8 @@ export const DashboardLayout: React.FC = () => {
     doan_truong: 'Bí thư Đoàn',
     thu_thu: 'Thủ thư',
     van_phong: 'Cán bộ Văn phòng',
+    ke_toan: 'Kế toán',
+    y_te: 'Nhân viên Y tế',
     student: 'Học sinh',
     guardian: 'Phụ huynh',
     guest: 'Khách',
@@ -208,7 +232,7 @@ export const DashboardLayout: React.FC = () => {
         </div>
         <Menu
           mode="inline"
-          selectedKeys={[location.pathname]}
+          selectedKeys={[selectedMenuKey]}
           items={menuItems}
           onClick={({ key }) => navigate(key)}
           style={{ borderRight: 0, marginTop: 8 }}
@@ -226,7 +250,7 @@ export const DashboardLayout: React.FC = () => {
       >
         <Menu
           mode="inline"
-          selectedKeys={[location.pathname]}
+          selectedKeys={[selectedMenuKey]}
           items={menuItems}
           onClick={({ key }) => {
             navigate(key);

@@ -155,10 +155,15 @@ function Schedules({ kind, classes, subjects, manager, teacher, initialDate }: {
 }
 
 export function GradesPage() {
-  const { user, hasAnyRole } = useAuth(); const manager = !!user?.grants.some(g => ['principal', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
-  const teacher = hasAnyRole(['teacher', 'gv_bomon']); const staff = manager || teacher || hasAnyRole(['gv_chunhiem']); const personal = hasAnyRole(['student', 'guardian']);
+  const { user, hasAnyRole, hasRole } = useAuth(); const manager = !!user?.grants.some(g => ['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
+  const teacher = hasAnyRole(['teacher', 'gv_bomon', 'to_truong', 'to_pho']); const staff = manager || teacher || hasAnyRole(['gv_chunhiem']);
+  const proctor = hasRole('giam_thi'); const personal = hasAnyRole(['student', 'guardian']);
+  const scheduleTabs = [
+    ...(staff ? [{ key: 'teaching', label: 'Báo giảng' }, { key: 'lesson-plans', label: 'Giáo án' }] : []),
+    ...(staff || proctor ? [{ key: 'proctoring', label: 'Coi thi' }, { key: 'executive', label: 'Công tác' }] : []),
+  ];
   const [searchParams, setSearchParams] = useSearchParams();
-  const requestedTab = searchParams.get('tab'); const tabKeys = [...(staff ? ['book', 'changes'] : []), ...(personal ? ['mine'] : []), 'teaching', 'lesson-plans', 'proctoring', 'executive'];
+  const requestedTab = searchParams.get('tab'); const tabKeys = [...(staff ? ['book', 'changes'] : []), ...(personal ? ['mine'] : []), ...scheduleTabs.map(t => t.key)];
   const activeTab = requestedTab && tabKeys.includes(requestedTab) ? requestedTab : tabKeys[0];
   const day = searchParams.get('date'); const parsedDay = day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(`${day}T12:00:00Z`) : NaN;
   const scheduleDate = day && Number.isFinite(parsedDay) && new Date(parsedDay).toISOString().slice(0, 10) === day ? day : undefined;
@@ -166,8 +171,8 @@ export function GradesPage() {
   const year = selectedYear ?? years.data?.find(y => y.isCurrent)?.id ?? years.data?.[0]?.id;
   const terms = useQuery({ queryKey: ['academic', 'terms', year], queryFn: () => academicApi.terms(year!), enabled: !!year }); const [selectedTerm, setTerm] = useState<number>();
   const termId = terms.data?.some(t => t.id === selectedTerm) ? selectedTerm : terms.data?.find(t => t.isCurrent)?.id ?? terms.data?.[0]?.id;
-  const classes = useQuery({ queryKey: ['academic', 'classes', year], queryFn: () => academicApi.classes({ academicYearId: year, size: 100 }), enabled: !!year }); const [classId, setClass] = useState<number>();
-  const subjects = useQuery({ queryKey: ['academic', 'subjects'], queryFn: academicApi.subjects }); const [subjectId, setSubject] = useState<string>();
+  const classes = useQuery({ queryKey: ['academic', 'classes', year], queryFn: () => academicApi.classes({ academicYearId: year, size: 100 }), enabled: !!year && (staff || proctor) }); const [classId, setClass] = useState<number>();
+  const subjects = useQuery({ queryKey: ['academic', 'subjects'], queryFn: academicApi.subjects, enabled: staff || proctor }); const [subjectId, setSubject] = useState<string>();
   return <Space direction="vertical" style={{ width: '100%' }} size="large">
     <Typography.Title level={2}>Sổ điểm & Kế hoạch</Typography.Title><ErrorView error={years.error} /><ErrorView error={terms.error} /><ErrorView error={classes.error} /><ErrorView error={subjects.error} />
     <Space wrap><Select aria-label="Năm học sổ điểm" style={{ width: 170 }} placeholder="Năm học" value={year} onChange={v => { setYear(v); setClass(undefined); }} options={years.data?.map(y => ({ value: y.id, label: y.name }))} />
@@ -177,7 +182,7 @@ export function GradesPage() {
     <Tabs activeKey={activeTab} onChange={key => { const next = new URLSearchParams(searchParams); next.set('tab', key); next.delete('date'); setSearchParams(next, { replace: true }); }} destroyOnHidden items={[
       ...(staff ? [{ key: 'book', label: 'Bảng điểm lớp', children: classId && termId && subjectId && year ? <Gradebook key={`${classId}-${termId}-${subjectId}`} classId={classId} termId={termId} year={year} subjectId={subjectId} writable={manager || teacher} /> : <Alert type="info" message="Chọn lớp, học kỳ và môn học để mở bảng điểm." /> }, { key: 'changes', label: 'Phê duyệt sửa điểm', children: <Changes manager={manager} /> }] : []),
       ...(personal ? [{ key: 'mine', label: 'Điểm của bạn / con', children: <PersonalGrades termId={termId} /> }] : []),
-      ...[{ key: 'teaching', label: 'Báo giảng' }, { key: 'lesson-plans', label: 'Giáo án' }, { key: 'proctoring', label: 'Coi thi' }, { key: 'executive', label: 'Công tác' }].map(tab => ({ ...tab, children: <Schedules key={`${tab.key}-${scheduleDate || ''}`} kind={tab.key} classes={classes.data?.items ?? []} subjects={subjects.data ?? []} manager={manager} teacher={teacher} initialDate={scheduleDate} /> })),
+      ...scheduleTabs.map(tab => ({ ...tab, children: <Schedules key={`${tab.key}-${scheduleDate || ''}`} kind={tab.key} classes={classes.data?.items ?? []} subjects={subjects.data ?? []} manager={manager} teacher={teacher} initialDate={scheduleDate} /> })),
     ]} />
   </Space>;
 }

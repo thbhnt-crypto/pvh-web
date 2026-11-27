@@ -147,8 +147,8 @@ function Leaves({ staff, reviewer, personal }: { staff: boolean; reviewer: boole
 }
 
 export function AttendancePage() {
-  const { hasAnyRole } = useAuth(); const staff = hasAnyRole(['principal', 'giao_vu', 'giam_thi', 'gv_chunhiem']);
-  const reviewer = hasAnyRole(['principal', 'giam_thi', 'gv_chunhiem']); const personal = hasAnyRole(['student', 'guardian']);
+  const { hasAnyRole } = useAuth(); const staff = hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu', 'giam_thi', 'gv_chunhiem']);
+  const reviewer = hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giam_thi', 'gv_chunhiem']); const personal = hasAnyRole(['student', 'guardian']);
   const classes = useQuery({ queryKey: ['academic', 'classes-attendance'], queryFn: () => academicApi.classes({ size: 100 }), enabled: staff });
   const [classId, setClass] = useState<number>(); const [date, setDate] = useState(today()); const [type, setType] = useState('MORNING');
   return <Space direction="vertical" style={{ width: '100%' }} size="large">
