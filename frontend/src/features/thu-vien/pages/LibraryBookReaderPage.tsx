@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useAuth } from '@/context/useAuth';
 import {
   getBookAuthor,
   getLibraryApiPrefix,
@@ -10,6 +11,7 @@ import { mountOpenBookReader } from '../legacy/openBookReader';
 
 export const LibraryBookReaderPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { isAuthenticated } = useAuth();
   const readerRef = useRef<HTMLDivElement | null>(null);
   const [loadedBook, setLoadedBook] = useState<OpenBook | null>(null);
 
@@ -27,10 +29,11 @@ export const LibraryBookReaderPage: React.FC = () => {
     const cleanup = mountOpenBookReader(readerRef.current, {
       bookId,
       apiPrefix: getLibraryApiPrefix(),
+      syncServerProgress: isAuthenticated,
       onLoaded: data => setLoadedBook(data.book),
     });
     return cleanup;
-  }, [isValidId, bookId]);
+  }, [isValidId, bookId, isAuthenticated]);
 
   if (!isValidId) {
     return (

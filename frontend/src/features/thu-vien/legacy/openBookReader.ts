@@ -11,10 +11,12 @@
  *    âm thanh `<audio class="reading-audio" controls preload="none">` có fallback lỗi, phím mũi tên trái/phải.
  */
 import type { LibraryBookDetailResponse } from '../api';
+import { schoolLibraryApi } from '../physicalApi';
 
 export interface OpenBookReaderOptions {
   bookId: number;
   apiPrefix: string;
+  syncServerProgress?: boolean;
   onLoaded?: (data: LibraryBookDetailResponse) => void;
 }
 
@@ -33,7 +35,7 @@ export function mountOpenBookReader(
   target: HTMLElement,
   options: OpenBookReaderOptions,
 ): () => void {
-  const { bookId, apiPrefix, onLoaded } = options;
+  const { bookId, apiPrefix, syncServerProgress = false, onLoaded } = options;
   const status = target.querySelector<HTMLElement>('#read-status');
   const next = target.querySelector<HTMLButtonElement>('#read-next');
   const previous = target.querySelector<HTMLButtonElement>('#read-prev');
@@ -88,6 +90,26 @@ export function mountOpenBookReader(
       } catch {
         // Ignore storage errors in restricted environments
       }
+
+      if (syncServerProgress) {
+        try {
+          const remoteProgress = await schoolLibraryApi.getReadingProgress(String(bookId));
+          if (!disposed && remoteProgress && Number.isFinite(remoteProgress.pageIndex)) {
+            position = Math.max(
+              0,
+              Math.min(Math.floor(remoteProgress.pageIndex), pages.length - 1),
+            );
+            try {
+              localStorage.setItem(storageKey, String(position));
+            } catch {
+              // Ignore local cache write error
+            }
+          }
+        } catch {
+          // Keep local position if unauthenticated or offline
+        }
+      }
+      if (disposed) return;
 
       select.replaceChildren();
       pages.forEach((_, index) => {
@@ -159,9 +181,29 @@ export function mountOpenBookReader(
         paint();
         try {
           localStorage.setItem(storageKey, String(position));
-          status.textContent = `Đã lưu tạm trang ${position + 1} trên trình duyệt này.`;
         } catch {
-          status.textContent = `Trang ${position + 1} / ${pages.length}.`;
+          // Ignore local storage errors
+        }
+        if (syncServerProgress) {
+          status.textContent = `Đang đồng bộ vị trí trang ${position + 1} vào tài khoản trường…`;
+          void schoolLibraryApi
+            .saveReadingProgress(String(bookId), {
+              pageIndex: position,
+              totalPages: pages.length,
+              location: `page:${position + 1}`,
+            })
+            .then(() => {
+              if (!disposed) {
+                status.textContent = `Đã lưu trang ${position + 1} / ${pages.length} theo tài khoản trường.`;
+              }
+            })
+            .catch(() => {
+              if (!disposed) {
+                status.textContent = `Đã lưu tạm trang ${position + 1} trên trình duyệt này.`;
+              }
+            });
+        } else {
+          status.textContent = `Đã lưu tạm trang ${position + 1} trên trình duyệt này.`;
         }
       };
 
@@ -182,7 +224,9 @@ export function mountOpenBookReader(
 
       status.textContent =
         (data.cached ? 'Đang đọc bản đã lưu. ' : '') +
-        'Vị trí đọc được lưu tạm trên trình duyệt này (đồng bộ tài khoản sẽ nối ở mốc sau).';
+        (syncServerProgress
+          ? `Đang mở tại trang ${position + 1} / ${pages.length} (đồng bộ tài khoản trường).`
+          : 'Vị trí đọc được lưu tạm trên trình duyệt này.');
       paint();
     } catch (error) {
       if (disposed || (error instanceof Error && error.name === 'AbortError')) return;

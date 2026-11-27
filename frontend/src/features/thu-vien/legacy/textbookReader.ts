@@ -9,10 +9,12 @@
  *    nút tải lại khi lỗi trang, lưu vị trí trong `localStorage` (`pvh-textbook-page:<bookId>`).
  */
 import type { TextbookContentResponse } from '../api';
+import { schoolLibraryApi } from '../physicalApi';
 
 export interface TextbookReaderOptions {
   bookId: string;
   apiPrefix: string;
+  syncServerProgress?: boolean;
   onLoaded?: (data: TextbookContentResponse) => void;
 }
 
@@ -20,7 +22,7 @@ export function mountTextbookReader(
   root: HTMLElement,
   options: TextbookReaderOptions,
 ): () => void {
-  const { bookId, apiPrefix, onLoaded } = options;
+  const { bookId, apiPrefix, syncServerProgress = false, onLoaded } = options;
 
   const titleEl = root.querySelector<HTMLElement>('#textbook-reader-title');
   const status = root.querySelector<HTMLElement>('#textbook-reader-status');
@@ -109,6 +111,15 @@ export function mountTextbookReader(
     if (!Number.isFinite(position) || !pages.length) return;
     current = Math.max(0, Math.min(pages.length - 1, Math.floor(position)));
     paint();
+    if (syncServerProgress) {
+      void schoolLibraryApi
+        .saveReadingProgress(`sgk:${bookId}`, {
+          pageIndex: current,
+          totalPages: pages.length,
+          location: `page:${current + 1}`,
+        })
+        .catch(() => {});
+    }
   };
 
   const setZoom = (value: number) => {
@@ -176,6 +187,20 @@ export function mountTextbookReader(
       } catch {
         // Ignore storage errors
       }
+      if (syncServerProgress) {
+        try {
+          const remoteProgress = await schoolLibraryApi.getReadingProgress(`sgk:${bookId}`);
+          if (!disposed && remoteProgress && Number.isFinite(remoteProgress.pageIndex)) {
+            current = Math.max(
+              0,
+              Math.min(pages.length - 1, Math.floor(remoteProgress.pageIndex)),
+            );
+          }
+        } catch {
+          // Ignore server progress lookup errors
+        }
+      }
+      if (disposed) return;
       paint();
     } catch (error) {
       if (disposed || (error instanceof Error && error.name === 'AbortError')) return;
