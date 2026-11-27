@@ -24,3 +24,5 @@ thu-vien-so/public/assets/
 thu-vien-so/vendor/
 # Công cụ kiểm thử trình duyệt cũ
 web-chinh/.local/
+# Cache tin do máy chủ thư viện ghi lại mỗi 10 phút
+thu-vien-so/data/thpt-news.json
