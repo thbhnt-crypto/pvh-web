@@ -28,7 +28,10 @@ public final class NewsSourceHttpClient {
     private static final Duration SOURCE_TIMEOUT = Duration.ofMillis(7500);
     private static final Set<Integer> REDIRECTS = Set.of(301, 302, 303, 307, 308);
     private static final Pattern CHALLENGE = PortalMarkup.insensitive("Your support ID is:|<title>\\s*Just a moment");
+    private static final String YOUTH_HOST = "doanthanhnien.vn";
     private final HttpClient http;
+    private final PortalMemo.Loader<HttpClient> youthClientFactory;
+    private HttpClient youthFallback;
 
     public NewsSourceHttpClient() {
         this(HttpClient.newBuilder().connectTimeout(SOURCE_TIMEOUT)
@@ -36,10 +39,15 @@ public final class NewsSourceHttpClient {
     }
 
     NewsSourceHttpClient(HttpClient http) {
+        this(http, YouthSourceTls::client);
+    }
+
+    NewsSourceHttpClient(HttpClient http, PortalMemo.Loader<HttpClient> youthClientFactory) {
         if (http.followRedirects() != HttpClient.Redirect.NEVER) {
             throw new IllegalArgumentException("Automatic redirects must be disabled");
         }
         this.http = http;
+        this.youthClientFactory = youthClientFactory;
     }
 
     public boolean allows(URI url) {
@@ -64,8 +72,15 @@ public final class NewsSourceHttpClient {
     }
 
     static final class SourceStatusException extends IOException {
+        private final int status;
+
         SourceStatusException(int status) {
             super("Nguồn trả HTTP " + status);
+            this.status = status;
+        }
+
+        int status() {
+            return status;
         }
     }
 
@@ -83,24 +98,14 @@ public final class NewsSourceHttpClient {
         String originalHost = url.getHost();
         long started = System.nanoTime();
         for (int attempt = 0; attempt < 3; attempt++) {
-            long remaining = remainingNanos(started, timeout);
-            HttpRequest request = HttpRequest.newBuilder(url).timeout(Duration.ofNanos(remaining))
-                    .header("Accept", accept).GET().build();
-            CompletableFuture<HttpResponse<T>> pending = http.sendAsync(request, handler);
             HttpResponse<T> response;
             try {
-                response = pending.get(remainingNanos(started, timeout), TimeUnit.NANOSECONDS);
-            } catch (TimeoutException | HttpTimeoutException exceeded) {
-                pending.cancel(true);
-                throw new HttpTimeoutException("Nguồn vượt thời gian đọc");
-            } catch (InterruptedException interrupted) {
-                pending.cancel(true);
-                throw interrupted;
-            } catch (ExecutionException failed) {
-                if (failed.getCause() instanceof IOException io) {
-                    throw io;
+                response = request(http, url, started, timeout, accept, handler);
+            } catch (IOException failure) {
+                if (!YOUTH_HOST.equals(url.getHost()) || !NewsSyncFailure.isPkix(failure)) {
+                    throw failure;
                 }
-                throw new IOException("Không đọc được nội dung nguồn", failed.getCause());
+                response = request(youthFallback(), url, started, timeout, accept, handler);
             }
             if (REDIRECTS.contains(response.statusCode())) {
                 String location = response.headers().firstValue("Location").orElse(null);
@@ -116,6 +121,40 @@ public final class NewsSourceHttpClient {
             return new Transfer<>(url, response.body());
         }
         throw new IOException("Nguồn chuyển hướng nhiều lần");
+    }
+
+    private synchronized HttpClient youthFallback() throws IOException, InterruptedException {
+        if (youthFallback == null) {
+            HttpClient candidate = youthClientFactory.load();
+            if (candidate.followRedirects() != HttpClient.Redirect.NEVER) {
+                throw new IOException("Yêu cầu TLS dự phòng không được tự chuyển hướng");
+            }
+            youthFallback = candidate;
+        }
+        return youthFallback;
+    }
+
+    private static <T> HttpResponse<T> request(HttpClient client, URI url, long started, Duration timeout,
+                                               String accept, HttpResponse.BodyHandler<T> handler)
+            throws IOException, InterruptedException {
+        long remaining = remainingNanos(started, timeout);
+        HttpRequest request = HttpRequest.newBuilder(url).timeout(Duration.ofNanos(remaining))
+                .header("Accept", accept).GET().build();
+        CompletableFuture<HttpResponse<T>> pending = client.sendAsync(request, handler);
+        try {
+            return pending.get(remainingNanos(started, timeout), TimeUnit.NANOSECONDS);
+        } catch (TimeoutException | HttpTimeoutException exceeded) {
+            pending.cancel(true);
+            throw new HttpTimeoutException("Nguồn vượt thời gian đọc");
+        } catch (InterruptedException interrupted) {
+            pending.cancel(true);
+            throw interrupted;
+        } catch (ExecutionException failed) {
+            if (failed.getCause() instanceof IOException io) {
+                throw io;
+            }
+            throw new IOException("Không đọc được nội dung nguồn", failed.getCause());
+        }
     }
 
     private static String checkText(String text) throws IOException {

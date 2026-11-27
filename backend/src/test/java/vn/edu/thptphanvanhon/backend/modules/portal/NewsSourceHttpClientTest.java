@@ -4,7 +4,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
+import javax.net.ssl.SSLHandshakeException;
 import java.io.IOException;
+import java.net.http.HttpTimeoutException;
+import java.security.cert.CertPathBuilderException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpHeaders;
@@ -122,6 +125,30 @@ class NewsSourceHttpClientTest {
         redirect.onSubscribe(subscription);
         verify(subscription).cancel();
         assertThat(redirect.getBody().toCompletableFuture().join()).isEmpty();
+    }
+
+    @Test
+    void retriesOnlyVerifiedYouthHostWithStandardChainSupplement() throws Exception {
+        var missingChain = new SSLHandshakeException("TLS certificate could not be validated");
+        missingChain.initCause(new CertPathBuilderException("Missing issuer"));
+        var failed = CompletableFuture.<HttpResponse<String>>failedFuture(missingChain);
+        when(http.<String>sendAsync(any(HttpRequest.class), any())).thenReturn(failed);
+
+        HttpClient fallback = mock(HttpClient.class);
+        when(fallback.followRedirects()).thenReturn(HttpClient.Redirect.NEVER);
+        var youth = NewsSourceRegistry.Source.YOUTH.url();
+        var reply = response(200, Map.of(), "<html>source</html>");
+        when(fallback.<String>sendAsync(any(HttpRequest.class), any())).thenReturn(reply);
+
+        var policy = new NewsSourceHttpClient(http, () -> fallback);
+        assertThat(policy.fetch(youth)).isEqualTo("<html>source</html>");
+        assertThatThrownBy(() -> policy.fetch(SCHOOL)).isInstanceOf(SSLHandshakeException.class);
+        ArgumentCaptor<HttpRequest> requests = ArgumentCaptor.forClass(HttpRequest.class);
+        verify(fallback).sendAsync(requests.capture(), any());
+        assertThat(requests.getValue().uri()).isEqualTo(youth);
+        assertThat(NewsSyncFailure.label(missingChain)).startsWith("TLS:").contains("PKIX");
+        assertThat(NewsSyncFailure.label(new HttpTimeoutException("test"))).contains("Timeout");
+        assertThat(NewsSyncFailure.label(new NewsSourceHttpClient.SourceStatusException(403))).isEqualTo("HTTP 403");
     }
 
     @SuppressWarnings("unchecked")

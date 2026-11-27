@@ -11,7 +11,7 @@ import vn.edu.thptphanvanhon.backend.AbstractIntegrationTest;
 import vn.edu.thptphanvanhon.backend.modules.portal.PortalNewsStore.StoredItem;
 import vn.edu.thptphanvanhon.backend.modules.portal.PortalSourceLoader.LoadedFeeds;
 
-import java.io.IOException;
+
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executors;
@@ -69,7 +69,7 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
         String school = "schoolNews";
         var loader = mock(PortalSourceLoader.class);
         var sync = new PortalNewsSync(store, loader, transactions);
-        when(loader.load(school)).thenReturn(loaded("Tin đã tải")).thenThrow(new IOException("Nguồn lỗi giả lập"));
+        when(loader.load(school)).thenReturn(loaded("Tin đã tải")).thenThrow(new NewsSourceHttpClient.SourceStatusException(403));
 
         makeDue(school);
         sync.refreshIfDue(school);
@@ -83,6 +83,8 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
                 .isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT status FROM news_sync_runs WHERE source_key = ? ORDER BY id DESC LIMIT 1",
                 String.class, school)).isEqualTo("FAILED");
+        assertThat(jdbc.queryForObject("SELECT error FROM news_sync_runs WHERE source_key = ? ORDER BY id DESC LIMIT 1",
+                String.class, school)).isEqualTo("HTTP 403");
         var listing = catalog.section(NewsSourceRegistry.Section.NEWS, List.of());
         assertThat(listing.sources().getFirst().cached()).isTrue();
         assertThat(listing.sources().getFirst().checkedAt()).isEqualTo(checked.toString());
