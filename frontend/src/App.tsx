@@ -35,6 +35,8 @@ const AiPage = React.lazy(() => import('./pages/portal/AiPage').then(m => ({ def
 const AcademicPage = React.lazy(() => import('./pages/portal/AcademicPage').then(m => ({ default: m.AcademicPage })));
 const AttendancePage = React.lazy(() => import('./pages/portal/AttendancePage').then(m => ({ default: m.AttendancePage })));
 const GradesPage = React.lazy(() => import('./pages/portal/GradesPage').then(m => ({ default: m.GradesPage })));
+const StudentTranscriptPage = React.lazy(() => import('./features/diem/StudentTranscriptPage').then(m => ({ default: m.StudentTranscriptPage })));
+const TimetablePage = React.lazy(() => import('./features/tkb/TimetablePage').then(m => ({ default: m.TimetablePage })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
 const LibraryPage = React.lazy(() => import('./pages/LibraryPage').then(m => ({ default: m.LibraryPage })));
 const RequestsPage = React.lazy(() => import('./pages/portal/RequestsPage').then(m => ({ default: m.RequestsPage })));
@@ -125,10 +127,13 @@ export const App: React.FC = () => {
                 <Route path="/portal/ho-so-hoc-sinh/*" element={<StudentProfileRoutes />} />
                 <Route path="/portal/ho-so-can-bo/*" element={<StaffProfileRoutes />} />
                 <Route path="/portal/hoc-vu" element={<AcademicPage />} />
+                <Route path="/portal/thoi-khoa-bieu" element={<TimetablePage />} />
                 <Route path="/portal/thu-vien" element={<LibraryPage />} />
                 <Route path="/portal/ho-so-hanh-chinh" element={<PrivateRoute requiredRoles={['principal', 'giao_vu', 'van_phong']}><RequestsPage /></PrivateRoute>} />
                 <Route path="/portal/diem-danh" element={<AttendancePage />} />
                 <Route path="/portal/so-diem" element={<GradesPage />} />
+                <Route path="/portal/hoc-ba" element={<StudentTranscriptPage />} />
+                <Route path="/portal/hoc-ba/:studentId" element={<StudentTranscriptPage />} />
                 <Route path="/portal/noi-dung" element={<PrivateRoute requiredRoles={['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong']}><ContentPage /></PrivateRoute>} />
                 <Route path="/portal/bai-tap" element={<LearningPage />} />
                 <Route path="/portal/doan-truong" element={<YouthPage />} />

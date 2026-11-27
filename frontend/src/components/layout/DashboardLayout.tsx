@@ -20,6 +20,8 @@ import {
   Bot,
   IdCard,
   Briefcase,
+  CalendarRange,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
@@ -45,6 +47,31 @@ export const DashboardLayout: React.FC = () => {
   };
 
   const access = computePortalMenuAccess(user);
+  const grants = user?.grants ?? [];
+  const permissions = user?.permissions ?? [];
+  const hasRoleId = (...roles: string[]) => grants.some(g => roles.includes(g.roleId));
+  const hasPermissionCode = (...perms: string[]) => perms.some(p => permissions.includes(p));
+
+  // KH1 §2.3: Thời khóa biểu — BGH, Tổ trưởng/phó, GVCN, GVBM/GV, Giáo vụ, Học sinh, Phụ huynh
+  const canViewTimetable =
+    hasRoleId(
+      'principal',
+      'hieu_truong',
+      'pho_hieu_truong',
+      'to_truong',
+      'to_pho',
+      'gv_chunhiem',
+      'gv_bomon',
+      'teacher',
+      'giao_vu',
+      'student',
+      'guardian'
+    ) || hasPermissionCode('TIMETABLE_GENERATE', 'TIMETABLE_PUBLISH');
+
+  // KH1 §2.3: Học bạ — BGH (xem/ký), GVCN (nhận xét/rèn luyện), Giáo vụ (in/xuất), Học sinh, Phụ huynh
+  const canViewTranscript =
+    hasRoleId('principal', 'hieu_truong', 'pho_hieu_truong', 'gv_chunhiem', 'giao_vu', 'student', 'guardian') ||
+    hasPermissionCode('TRANSCRIPT_READ', 'TRANSCRIPT_SIGN', 'CONDUCT_WRITE');
 
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
@@ -86,11 +113,17 @@ export const DashboardLayout: React.FC = () => {
     ...(access.canViewAcademic
       ? [{ key: '/portal/hoc-vu', icon: <GraduationCap size={18} />, label: 'Học vụ & Lớp học' }]
       : []),
+    ...(canViewTimetable
+      ? [{ key: '/portal/thoi-khoa-bieu', icon: <CalendarRange size={18} />, label: 'Thời khóa biểu' }]
+      : []),
     ...(access.canViewAttendance
       ? [{ key: '/portal/diem-danh', icon: <CalendarCheck size={18} />, label: 'Điểm danh & Chuyên cần' }]
       : []),
     ...(access.canViewGrades
       ? [{ key: '/portal/so-diem', icon: <BookOpen size={18} />, label: 'Sổ điểm & Kế hoạch' }]
+      : []),
+    ...(canViewTranscript
+      ? [{ key: '/portal/hoc-ba', icon: <FileSpreadsheet size={18} />, label: 'Học bạ & Tổng kết' }]
       : []),
     ...(access.canViewLearning
       ? [{ key: '/portal/bai-tap', icon: <HelpCircle size={18} />, label: 'Học trực tuyến & Quiz' }]
@@ -148,8 +181,14 @@ export const DashboardLayout: React.FC = () => {
     },
   ];
 
+  const activeModuleKeys = [
+    ...access.visibleMenuKeys,
+    ...(canViewTimetable ? ['/portal/thoi-khoa-bieu'] : []),
+    ...(canViewTranscript ? ['/portal/hoc-ba'] : []),
+  ];
+
   const selectedMenuKey =
-    access.visibleMenuKeys.find(
+    activeModuleKeys.find(
       key => key !== '/portal' && (location.pathname === key || location.pathname.startsWith(`${key}/`))
     ) ?? location.pathname;
 
