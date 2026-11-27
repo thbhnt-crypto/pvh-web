@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/service?path=/Thuvienanh",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "fields": [],
+    "counts": [],
+    "articles": [],
+    "empty": "Chưa có tập ảnh nào.",
+    "checkedAt": "2026-11-27T16:05:13.049Z"
+  }
+}

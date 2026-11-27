@@ -81,6 +81,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf
                 .csrfTokenRepository(tokenRepository)
                 .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
+                // Hộp hỏi đáp của trang chính HTML (không dùng cookie phiên): bảo vệ bằng mã chống spam
+                // một lần + giới hạn tần suất (CODEX-M1), không dùng CSRF token.
+                .ignoringRequestMatchers("/api/v1/portal/questions")
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
@@ -88,6 +91,9 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
                 // Public auth endpoints
                 .requestMatchers(org.springframework.http.HttpMethod.GET,"/api/v1/public/**").permitAll()
+                // API công khai của trang chính (thay backend Node của phan-van-hon-local), giai đoạn 0b.
+                .requestMatchers(org.springframework.http.HttpMethod.GET,"/api/v1/portal/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/portal/questions").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/public/admin-requests","/api/v1/public/admin-request-files","/api/v1/public/site-stats/hit","/api/v1/public/ai/ask","/api/v1/public/ai/search","/api/v1/public/ai/route").permitAll()
                 .requestMatchers(
                     "/api/v1/auth/csrf",

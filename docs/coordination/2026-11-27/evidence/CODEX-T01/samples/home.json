@@ -1,0 +1,77 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/home",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "checkedAt": "2026-11-27T16:05:14.047Z",
+    "school": [
+      {
+        "id": "581387",
+        "section": "99765",
+        "title": "Kế hoạch tổ chức đối thoại với học sinh lần 1, năm học 2026 - 2027",
+        "href": "https://thptphanvanhon.hcm.edu.vn/thong-bao/ke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027/ct/99765/581387",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/23/doi_thoai_1/094630f8-0862-4401-a37a-b0508ee9469d_231020261740.png?w=800&format=jpg",
+        "date": "23/10/2026 17:36",
+        "summary": ""
+      }
+    ],
+    "department": {
+      "Thông báo": [
+        {
+          "title": "Về lịch bồi dưỡng lớp “Giáo dục kỹ năng công dân số” tháng 12/2026 - TTTT&CTGD",
+          "date": "27/11/2026 15:13",
+          "href": "https://ttthongtin.hcm.edu.vn/thong-bao/ve-lich-boi-duong-lop-giao-duc-ky-nang-cong-dan-so-thang-122026-ttttctgd/ct/41155/91192"
+        }
+      ],
+      "Thư mời": [
+        {
+          "title": "Họp về kết quả triển khai thực hiện chính sách theo Nghị quyết số 30/2025/NQ-HĐND năm 2025 - Sở giáo dục",
+          "date": "25/11/2026 14:46",
+          "href": "https://pgdmamnon.hcm.edu.vn/giay-moi/hop-ve-ket-qua-trien-khai-thuc-hien-chinh-sach-theo-nghi-quyet-so-302025nq-hdnd/ct/7954/91174"
+        }
+      ],
+      "Văn bản": [
+        {
+          "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+          "date": "25/11/2026 16:15",
+          "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176"
+        }
+      ],
+      "Tin tức": [
+        {
+          "title": "Hội nghị tập huấn, bồi dưỡng chuyên đề cho nhà giáo giảng dạy Tiếng anh tại các trung tâm Giáo dục nghề nghiệp - Giáo dục thường xuyên và cơ sở giáo dục nghề nghiệp năm 2026 - Phòng GDTX",
+          "date": "6/11/2026 19:44",
+          "href": "https://gdthuongxuyen.hcm.edu.vn/tin-tuc-su-kien/hoi-nghi-tap-huan-boi-duong-chuyen-de-cho-nha-giao-giang-day-tieng-anh-tai-cac/ct/42237/91054"
+        }
+      ],
+      "Nhắc việc": []
+    },
+    "widgets": {
+      "stats": [
+        {
+          "label": "Tổng lượt truy cập",
+          "value": "58,914"
+        }
+      ],
+      "mostRead": [
+        {
+          "id": "581385",
+          "section": "100673",
+          "title": "Kế hoạch phòng chống ngộ độc thực phẩm và đảm bảo vệ sinh an toàn thực phẩm, năm học 2026 - 2027.",
+          "href": "https://thptphanvanhon.hcm.edu.vn/y-te/ke-hoach-phong-chong-ngo-doc-thuc-pham-va-dam-bao-ve-sinh-an-toan-thuc-pham-nam/ct/100673/581385",
+          "photo": null,
+          "date": "",
+          "summary": ""
+        }
+      ],
+      "qr": "[data URI, 694 ký tự]",
+      "focus": []
+    },
+    "sources": {
+      "school": "https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1",
+      "department": "https://thptphanvanhon.hcm.edu.vn/"
+    },
+    "partial": false
+  }
+}

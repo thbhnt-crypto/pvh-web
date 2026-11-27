@@ -1,0 +1,10 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/questions/challenge",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "token": "[đã ẩn]",
+    "prompt": "7 + 1 = ?"
+  }
+}

@@ -54,7 +54,7 @@ Cần đổi file dùng chung → viết `questions/<MÃ>-Q<n>.md` mô tả chí
 1. Claude viết `tasks/<MÃ>.md` và đặt trạng thái **ĐÃ GIAO** trong `BOARD.md`.
 2. Bên nhận đọc phiếu, `git merge master`, làm trong thư mục của mình.
 3. Bị chặn → ghi `questions/` hoặc báo cáo trạng thái `BLOCKED`, rồi dừng.
-4. Xong → chạy đủ test ghi trong phiếu, commit, ghi `reports/<MÃ>-REPORT.md` (mẫu bên dưới), rồi **dừng** và báo người dùng một câu: "Xong <MÃ>, đã ghi báo cáo."
+4. Việc được giao theo **mốc lớn** (`tasks/<BÊN>-M<n>.md`): tự làm trọn các phần, commit từng phần, **không báo từng phần**. Xong cả mốc → chạy đủ test, ghi `reports/<MÃ>-REPORT.md` (mẫu bên dưới), nhắn hộp thư `--<bạn>--claude--xong-<mã>`, báo người dùng một câu: "Xong <MÃ>, đã ghi báo cáo." Sau đó **không tắt**: cứ khoảng 2–3 phút đọc `mailbox/` và `BOARD.md`; khi Claude giao mốc mới (tin `--claude--<bạn>--giao-...`) thì làm tiếp ngay.
 5. Claude review diff nhánh, chạy test, gộp vào `master`, cập nhật `BOARD.md` (**ĐÃ GỘP** hoặc **TRẢ LẠI** kèm lý do), giao việc tiếp.
 
 **Không tự nhận việc ngoài phiếu.** Không tự sửa lỗi ở phần của bên khác — ghi vào báo cáo.

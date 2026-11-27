@@ -38,7 +38,7 @@ Mục tiêu cuối (các việc sau): backend Java trả **đúng JSON** như b�
 ```powershell
 cd 'D:\Đồ án chuyên ngành\agents\codex'
 git merge master
-. .\infra\scripts\native-env.ps1; Import-NativeEnv .\.env
+. .\infra\scripts\native-env.ps1; Import-NativeEnv (Resolve-Path .\.env).Path
 $env:MAVEN_ARGS='-Dmaven.compiler.proc=full'
 cd backend; .\mvnw.cmd test
 ```

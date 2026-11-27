@@ -1,0 +1,19 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/search?q=THPT",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "articles": [
+      {
+        "id": "578128",
+        "section": "99811",
+        "title": "📢 kênh thông tin chính thức – trường thpt phan văn hớn",
+        "href": "https://thptphanvanhon.hcm.edu.vn/facebook-thpt-phan-van-hon/kenh-thong-tin-chinh-thuc-truong-thpt-phan-van-hon/ct/99811/578128",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/Face_page/trang-fanpage_6102026042.png?w=320&format=jpg",
+        "date": "",
+        "summary": ""
+      }
+    ]
+  }
+}

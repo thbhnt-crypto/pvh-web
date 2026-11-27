@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/category?url=/invalid",
+  "status": 400,
+  "contentType": "application/json",
+  "body": {
+    "error": "Đường dẫn nguồn không hợp lệ"
+  }
+}

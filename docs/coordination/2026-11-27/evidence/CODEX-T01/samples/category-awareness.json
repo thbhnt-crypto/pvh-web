@@ -1,0 +1,35 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/category?url=/tuyen-truyen-hoc-duong",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "kind": "listing",
+    "articles": [
+      {
+        "id": "kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "href": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+        "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+        "date": "25/11/2026 16:15",
+        "photo": "",
+        "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+        "external": true,
+        "topic": "Phổ biến pháp luật"
+      }
+    ],
+    "view": {
+      "search": true,
+      "sort": true
+    },
+    "sources": [
+      {
+        "name": "Phòng Học sinh, sinh viên · Sở GD&ĐT TP.HCM",
+        "href": "https://hssv.hcm.edu.vn/",
+        "checkedAt": "2026-11-27T16:05:12.922Z",
+        "cached": false
+      }
+    ],
+    "checkedAt": "2026-11-27T16:05:13.154Z",
+    "cached": false
+  }
+}

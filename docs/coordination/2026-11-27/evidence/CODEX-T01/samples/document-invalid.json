@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/document",
+  "status": 400,
+  "contentType": "application/json",
+  "body": {
+    "error": "Tài liệu không hợp lệ"
+  }
+}

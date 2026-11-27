@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fct%2F99750%2F0",
+  "status": 404,
+  "body": null
+}

@@ -1,0 +1,31 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/service?path=/DSLichCongTacTuan",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "fields": [
+      {
+        "name": "nam",
+        "options": []
+      }
+    ],
+    "counts": [],
+    "articles": [],
+    "empty": "Đang cập nhật",
+    "checkedAt": "2026-11-27T16:05:13.111Z",
+    "relatedArticles": [
+      {
+        "id": "578127",
+        "section": "99964",
+        "title": "Kế hoạch công tác Quý IV năm 2026",
+        "href": "https://thptphanvanhon.hcm.edu.vn/lich-hoat-dong-thang/ke-hoach-cong-tac-quy-iv-nam-2026/ct/99964/578127",
+        "photo": "https://filethpt.hcm.shieldix.app/uploadimages/news/2026/thptphanvanhon/2026_10/6/KH_Quy_4_2026/ke-hoach-cong-tac-quy-4-nam-2026_6102026015.png?w=600&format=jpg",
+        "date": "06/10/2026 00:14",
+        "summary": "",
+        "fileCount": 1
+      }
+    ],
+    "relatedTitle": "Kế hoạch và lịch hoạt động nhà trường đã công bố"
+  }
+}

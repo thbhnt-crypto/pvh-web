@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:8800/api/questions",
+  "status": 400,
+  "requestBody": {},
+  "contentType": "application/json",
+  "body": {
+    "error": "Điền đầy đủ các trường bắt buộc."
+  }
+}

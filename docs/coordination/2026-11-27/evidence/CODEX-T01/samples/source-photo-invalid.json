@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:8800/api/source-photo",
+  "status": 400,
+  "contentType": "application/json",
+  "body": {
+    "error": "Bài nguồn không hợp lệ"
+  }
+}
