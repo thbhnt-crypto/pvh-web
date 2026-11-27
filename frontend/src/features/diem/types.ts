@@ -29,6 +29,7 @@ export interface GradebookColumn {
   ordinal: number;
   title: string;
   label?: string | null;
+  studyTopic?: boolean;
   specializedTopic?: boolean;
   chuyenDe?: boolean;
   isChuyenDe?: boolean;

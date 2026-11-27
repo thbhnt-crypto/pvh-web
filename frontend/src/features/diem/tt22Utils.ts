@@ -267,10 +267,10 @@ export function canEnterMakeupAttempt(
 export function isChuyenDeColumn(
   col: Pick<
     GradebookColumn,
-    'key' | 'kind' | 'title' | 'label' | 'specializedTopic' | 'chuyenDe' | 'isChuyenDe'
+    'key' | 'kind' | 'title' | 'label' | 'studyTopic' | 'specializedTopic' | 'chuyenDe' | 'isChuyenDe'
   >
 ): boolean {
-  if (col.specializedTopic || col.chuyenDe || col.isChuyenDe) {
+  if (col.studyTopic || col.specializedTopic || col.chuyenDe || col.isChuyenDe) {
     return true;
   }
   const kind = (col.kind || '').toUpperCase();
