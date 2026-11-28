@@ -22,6 +22,7 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | [AGY-BE-M4](tasks/AGY-BE-M4.md) ✅ | AGY-BE | **Đợt 4 backend**: hợp đồng DEPT/LIBRARY trước; V31 khen thưởng/kỷ luật, V32 tổ CM; V33 thư viện số sang Java (190/219/8, đối chiếu Python 100%, chuyển tiếp nội dung); V34 sách giấy/thẻ/mượn trả/quá hạn + tác vụ hằng ngày; seed; DL-10/11 | AGY-BE-M3 | ĐÃ GỘP (310/310 live; Claude kiểm: 0 file nội dung, DL-01..16) |
 | [AGY-BE-M5](tasks/AGY-BE-M5.md) ✅ | AGY-BE | **Đợt 5 backend**: ngân hàng đề V35, nhập VNHSGE (17.054 câu, 9 môn), đề/chia sẻ tổ/giao lớp, làm bài có giờ, chấm tự động + tự luận, thống kê; sửa chọn môn chuyên đề | AGY-BE-M4 | ĐÃ GỘP (312/312 live; Claude kiểm: 17.054 câu khớp nguồn, chấm MCQ 24.864/24.864, tổng điểm 1.512/1.512, chuyên đề theo tổ hợp) |
 | [AGY-M4](tasks/AGY-M4.md) ✅ | AGY | **Đợt 4 giao diện**: nối API thật điểm/TKB/hồ sơ + bỏ fallback dữ liệu mẫu; tổ CM; khen thưởng/kỷ luật; thư viện nối Java, sách giấy, thẻ & sách của tôi, quầy thủ thư; e2e NV-05/06 | AGY-M3, hợp đồng AGY-BE-M4 A | ĐÃ GỘP (93/93, e2e 13/13 trên 8080 V34, 0 dữ liệu giả) |
+| [AGY-BE-M6](tasks/AGY-BE-M6.md) | AGY-BE | **Đợt 6 backend**: kiểm thử API & phân quyền tự động (14 vai trò × đối tượng KH4), kiểm tra dữ liệu, NF-01..06, sao lưu/khôi phục, cài máy mới, TH-10; sửa lỗi | AGY-BE-M5 | **ĐÃ GIAO** |
 | [AGY-M5](tasks/AGY-M5.md) | AGY | **Đợt 5 giao diện**: chuẩn bị chuyển hẳn thư viện (một hằng gốc, bảng ánh xạ route, bỏ file tĩnh Python); UI ngân hàng đề; e2e xuyên suốt NV-01..08 + 14 vai trò | AGY-M4, EXAMBANK-API | **ĐÃ GIAO** |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
@@ -58,4 +59,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 03:50 — Gộp AGY-BE-M3 (backend 304/304 live) và AGY-M3 (86/86). Sửa cầu thư viện chặn POST qua 5173 (`d3b2e89`). Lập `TIEN-DO-NGHIEM-THU.md`. Giao đợt 4: AGY-BE-M4 (ủy quyền V31–V34, thêm matcher SecurityConfig cho API thư viện công khai, khóa `app.library.*`) và AGY-M4.
 - 28/11 06:30 — Gộp AGY-BE-M4 (310/310). Claude sửa tin thư viện (homeItems) và reset seed (notifications). Bản chính lên V34, DL-01..16 đạt. Giao AGY-BE-M5. Quyết định số 8: sách số chỉ lưu thông tin, Java gọi thẳng bên thứ 3, tắt hẳn Python/Node ở đợt 5.
 - 28/11 06:50 — Gộp AGY-M4 (93/93; e2e 13/13 trên 8080). Giao AGY-M5. Sau AGY-M5 phần A: Claude làm CLAUDE-M5 (React tại /thu-vien-so/*, tắt Python + Node).
-- 28/11 07:20 — Gộp AGY-BE-M5 (312/312). Bản chính lên V35. AGY-BE chờ mốc đợt 6 (sửa lỗi theo nghiệm thu).
+- 28/11 07:20 — Gộp AGY-BE-M5 (312/312). Bản chính lên V35. Giao AGY-BE-M6 (kiểm thử API/phi chức năng/cài đặt).
