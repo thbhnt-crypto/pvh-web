@@ -56,6 +56,7 @@
 5. `BAO-CAO-CUOI.md` (báo cáo này — kèm Bảng Hướng dẫn Sử dụng nhanh & bảng mốc thời gian video 16 quyền bên dưới)
 6. `BIEN-BAN-NGHIEM-THU.md` & `BAO-CAO-KY-THUAT.md` (bản sao đầy đủ đã khóa số liệu V50/M13)
 7. **`DEMO-18-dang-nhap-16-vai-tro.webm`** (`27,6 MB`, `107,7 giây`, `1440×900`) & `DEMO-18-roles-menus.json` — video quay trọn màn hình `/login` và từng màn hình + menu sidebar của đủ **16 nhóm quyền** sau khi đăng nhập (cũng xem trực tuyến ngay tại `http://127.0.0.1:5173/nghiem-thu/` mục **DEMO-18**)
+8. **`DT-03-TINH-TAY-5-HS.xlsx`** — bảng tính tay 5 học sinh mẫu đối chiếu Thông tư 22/2021 sẵn gửi thầy cô ký xác nhận
 
 ---
 
@@ -89,8 +90,8 @@
 
 ### 4.1. Video quay tất cả màn hình đăng nhập theo từng quyền (`DEMO-18.webm` — `107,7 giây`, `1440×900`)
 
-- **Xem trực tiếp trong trình duyệt:** `http://127.0.0.1:5173/nghiem-thu/` (chọn bước **`DEMO-18`**) hoặc mở trực tiếp tệp video [`DEMO-18.webm`](../../acceptance/2026-11-28/video/DEMO-18.webm) (và bản sao trong thư mục bàn giao `D:\Đồ án chuyên ngành\BAN-GIAO-20261128\DEMO-18-dang-nhap-16-vai-tro.webm`, dung lượng `27,6 MB`).
-- **Dữ liệu đối chiếu menu tự trích xuất từ Playwright:** [`DEMO-18-roles-menus.json`](../../acceptance/2026-11-28/video/DEMO-18-roles-menus.json) (`0` thay đổi CSDL trong quá trình quay).
+- **Xem trực tiếp trong trình duyệt:** `http://127.0.0.1:5173/nghiem-thu/` (chọn bước **`DEMO-18`**) hoặc mở trực tiếp tệp video [`DEMO-18.webm`](../../../acceptance/2026-11-28/video/DEMO-18.webm) (và bản sao trong thư mục bàn giao `D:\Đồ án chuyên ngành\BAN-GIAO-20261128\DEMO-18-dang-nhap-16-vai-tro.webm`, dung lượng `27,6 MB`).
+- **Dữ liệu đối chiếu menu tự trích xuất từ Playwright:** [`DEMO-18-roles-menus.json`](../../../acceptance/2026-11-28/video/DEMO-18-roles-menus.json) (`0` thay đổi CSDL trong quá trình quay).
 - **Mở đầu (`00:00–00:05`):** Màn hình `/login` chưa đăng nhập với ô định danh thống nhất (*"Mã học sinh / Số điện thoại / Tên đăng nhập"*) cùng nút *Kích hoạt tài khoản lần đầu* và *Phụ huynh tự đăng ký OTP*.
 
 | STT | Mốc video | Vai trò đăng nhập | Tài khoản | Tên hiển thị | Số mục menu | Những mục menu nổi bật / Phân tách quyền thực tế hiện trên màn hình |
@@ -128,7 +129,7 @@
 
 ### 5.2. Việc tồn đọng / không làm (đã ghi nhận minh bạch, không chặn nghiệm thu)
 1. **Slide thuyết trình:** KHÔNG LÀM theo quyết định bỏ của người dùng (28/11).
-2. **`DT-03` (bảng tính tay 5 HS mẫu):** Hệ thống khớp 100% văn bản TT22/2021 nhưng cần thầy cô xác nhận bảng [`DT-03-TINH-TAY-5-HS.xlsx`](../../acceptance/2026-11-28/DT-03-TINH-TAY-5-HS.xlsx), học kỳ đặt cột `CĐ`, danh sách tổ/tổ hợp môn và khung giờ thực tế của trường.
+2. **`DT-03` (bảng tính tay 5 HS mẫu):** Hệ thống khớp 100% văn bản TT22/2021 nhưng cần thầy cô xác nhận bảng [`DT-03-TINH-TAY-5-HS.xlsx`](../../../acceptance/2026-11-28/DT-03-TINH-TAY-5-HS.xlsx), học kỳ đặt cột `CĐ`, danh sách tổ/tổ hợp môn và khung giờ thực tế của trường.
 3. **Dữ liệu mô phỏng 100% & Mô phỏng tốt nghiệp 2026 đạt 168/168:** Toàn bộ hồ sơ/SĐT `09000*`/email `@demo.example.test`/khoản thu dịch vụ đều là dữ liệu giả lập; ký học bạ là phê duyệt nội bộ có `revision` + `audit_logs` (chưa tích hợp USB Token CA); 2 lớp mẫu `DEMO-12A1/12A2` được giữ cho E2E cũ và đã tự loại khỏi Báo cáo Sở.
 4. **Nghiên cứu RAG / Học đa nhịp (M12/M13 nghiên cứu cũ):** Chờ duyệt tập 1.200 mẫu nên không tuyên bố số liệu F1 thực nghiệm.
 
