@@ -1,5 +1,7 @@
 # AGY-BE-M12 (GỘP M12 + M13, BẢN GỌN) — 8 phân hệ vận hành (backend)
 
+> **28/11 18:25: chia đôi — AGY-BE chỉ làm Phần A (2.1–2.4), hợp đồng `contracts/VAN-HANH-A-API.md`. Phần B (3.1–3.4) do Codex làm: `tasks/CODEX-M12B.md`.**
+
 The user approved this on 28/11 at 16:30: **M12 and M13 are merged into one compact milestone**. Each subsystem has **all its core functions, its own data and correct permissions, but few secondary screens**. Time budget: **~2.5 hours** (instead of 4). Basis: KH6 sections 1 (2.1–2.4, 3.1–3.4) and 6 (compact scope). Contract `contracts/VAN-HANH-API.md` within the first 15 minutes.
 
 ## Rules for the compact version (apply to all 8 subsystems)
