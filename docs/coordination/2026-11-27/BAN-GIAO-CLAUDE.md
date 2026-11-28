@@ -35,6 +35,8 @@ Rule: **every merge needs a "may merge" mailbox message from the reviewer (AGY o
 
 | 10 | **Data bundle zip** (DB dump + uploaded files + VNHSGE if the licence allows + `restore-bundle.ps1` + fingerprint), tested by restoring onto a fresh DB with a 100% match; **not committed** (GitHub Release or Drive) | AGY-BE | mailbox message `...goi-du-lieu-zip.md` |
 
+| 11 | **Final handover:** separate folder `D:\Đồ án chuyên ngành\BAN-GIAO-<date>\` (zip + installation guide + user guide by role + accounts + final report); GitHub Release `v1.0.0-nghiem-thu` with the zip **once the user agrees to push** | AGY-BE leads, AGY writes the user guide | mailbox message `...ban-giao-release-tai-lieu.md` |
+
 ## 4. Known non-blocking items (record in the acceptance record)
 - The 2026 graduation exam simulation passes 168/168 (100%). In reality the pass rate is about 98–99%, so consider 2–3 students failing (they must then be handled before year rollover).
 - The current year still has the original demo classes `DEMO-12A1/12A2` (41 students), so enrolment totals are 545/14 classes. They are excluded from the Sở reports. They are kept because old E2E tests and DemoDataSeeder use them.
