@@ -215,6 +215,7 @@ class AdmissionService {
         var c = store.campaign(id, true);
         editable(c);
         if (today().isAfter(c.enrollmentDeadline())) throw conflict("ENROLLMENT_EXPIRED", "Đã quá hạn xác nhận nhập học.");
+        trackDemoDeliveries(c);
         int queued = 0;
         for (var row : store.applications(id)) {
             var a = row.application();
@@ -284,6 +285,13 @@ class AdmissionService {
 
     static boolean validCode(String value, int length) {
         return value != null && value.length() <= length && value.matches("[A-Z0-9][A-Z0-9_-]*");
+    }
+
+    void trackDemoDeliveries(CampaignRow campaign) {
+        if ("M10-2027".equals(campaign.seedKey())) {
+            store.sql().queryForObject("SELECT set_config('app.admission_seed_campaign', ?, true)", String.class,
+                    Long.toString(campaign.id()));
+        }
     }
 
     static boolean deliverable(String email) { return email != null && !email.endsWith(".invalid"); }

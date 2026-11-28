@@ -55,7 +55,7 @@ class RolloverService {
     private record GraduateBefore(long studentId, long enrollmentId, long studentVersion, String studentStatus) {}
     private record GrantBefore(long userId, String scopeId, String roleId, boolean inserted) {}
     private record Snapshot(String targetFingerprint, Long currentTermId, List<GraduateBefore> graduates,
-                            List<GrantBefore> grants) {}
+                            List<GrantBefore> grants, Year targetYear) {}
 
     List<Run> runs(Long sourceId) { return store.runs(sourceId); }
 
@@ -124,7 +124,7 @@ class RolloverService {
                 .filter(a -> a.classId() == c.template.classId()).count()).sum();
         String sourceFingerprint = store.fingerprint(year.id(), true);
         String token = PublicRateLimiter.digest(serialize(List.of(input.sourceYearId(), input.targetYearName().strip(),
-                input.startDate(), input.endDate(), input.terms(), sourceFingerprint, pupils, blockers)));
+                input.startDate(), input.endDate(), input.terms(), year, sourceFingerprint, pupils, blockers)));
         return new Plan(year, new Preview(token, blockers.isEmpty(), blockers, targets.stream().map(TargetClass::preview).toList(),
                 counts, assignmentCount), targets, graduates, assignments);
     }
@@ -250,7 +250,7 @@ class RolloverService {
                     "Kết chuyển theo quyết định " + p.graduationReference(), actor);
         }
         store.sql().update("INSERT INTO year_rollover_closed_years(academic_year_id,run_id) VALUES (?,?)", sourceId, runId);
-        var snapshot = new Snapshot(store.fingerprint(targetId, false), formerTerm, graduateStates, grants);
+        var snapshot = new Snapshot(store.fingerprint(targetId, false), formerTerm, graduateStates, grants, store.year(targetId));
         store.sql().update("UPDATE year_rollover_runs SET snapshot=CAST(? AS jsonb) WHERE id=?", serialize(snapshot), runId);
         return run(runId);
     }
@@ -312,7 +312,10 @@ class RolloverService {
         long target = run.targetYearId();
         store.lockTargetParents(target);
         var snapshot = readSnapshot(id);
-        if (!Objects.equals(snapshot.targetFingerprint(), store.fingerprint(target, false))
+        boolean targetYearUnchanged = snapshot.targetYear() == null
+                ? store.legacyTargetUnchanged(target, run.targetYearName())
+                : Objects.equals(snapshot.targetYear(), store.year(target));
+        if (!targetYearUnchanged || !Objects.equals(snapshot.targetFingerprint(), store.fingerprint(target, false))
                 || Boolean.TRUE.equals(store.sql().queryForObject("""
                         SELECT year_rollover_has_target_dependencies(?,?)
                         """, Boolean.class, target, id)) || changedGraduates(id, snapshot) || changedGrants(target, snapshot)) {
@@ -377,6 +380,21 @@ class RolloverService {
             if (d == null || !ids.add(d.studentId()) || d.graduated() == null || d.decisionReference() == null
                     || d.decisionReference().isBlank() || d.decisionReference().strip().length() > 120) {
                 throw error(HttpStatus.BAD_REQUEST, "INVALID_DECISION", "Quyết định hoặc học sinh bị lặp hay không hợp lệ.");
+            }
+            var finalized = store.sql().query("""
+                    SELECT g.student_id,g.graduated,g.decision_reference FROM graduation_candidates c
+                    JOIN year_rollover_graduations g ON g.academic_year_id=c.academic_year_id
+                        AND g.student_id=c.student_id
+                    WHERE c.academic_year_id=? AND c.student_id=? AND c.status='DECIDED'
+                    """,(rs,n) -> new Graduation(rs.getLong("student_id"),rs.getBoolean("graduated"),
+                            rs.getString("decision_reference")),year,d.studentId());
+            if (!finalized.isEmpty()) {
+                var recorded = finalized.getFirst();
+                if (!recorded.graduated().equals(d.graduated())
+                        || !recorded.decisionReference().equals(d.decisionReference().strip())) {
+                    throw error(HttpStatus.CONFLICT,"GRADUATION_DECIDED","Hồ sơ đã có quyết định công nhận ở phân hệ tốt nghiệp.");
+                }
+                continue;
             }
             int applied = store.sql().update("""
                     INSERT INTO year_rollover_graduations(academic_year_id,student_id,graduated,decision_reference,recorded_by)

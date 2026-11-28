@@ -121,6 +121,9 @@ class RolloverIntegrationTest extends AbstractIntegrationTest {
         var run = data(confirm(f,preview(f).get("previewToken").asText(),f.leader()));
         long id = run.get("id").asLong();
         long target = run.get("targetYearId").asLong();
+        jdbc.update("UPDATE academic_years SET name=? WHERE id=?", f.request().targetYearName() + " đã sửa",target);
+        undo(f,id).andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("UNDO_TARGET_CHANGED"));
+        jdbc.update("UPDATE academic_years SET name=? WHERE id=?", f.request().targetYearName(),target);
         long term = jdbc.queryForObject("SELECT id FROM terms WHERE academic_year_id=? AND term_number=1",Long.class,target);
         jdbc.update("INSERT INTO timetable_constraints(term_id,constraint_key,is_hard) VALUES (?,'FIXTURE_AFTER_ROLLOVER',false)",term);
         undo(f,id).andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("UNDO_TARGET_CHANGED"));

@@ -24,6 +24,8 @@ import vn.edu.thptphanvanhon.backend.modules.user.repository.UserRepository;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -305,18 +307,65 @@ class AdmissionIntegrationTest extends AbstractIntegrationTest {
         assertThat(fingerprint(file)).isEqualTo(fingerprint(api));
     }
 
+    @Test
+    void completedSeededDemoResetRemovesOnlyOwnedAcademicDataAndMail() throws Exception {
+        var completed = complete(true);
+        em.flush();
+        long publishedClass = jdbc.queryForObject("""
+                SELECT published_class_id FROM admission_placement_classes WHERE campaign_id=?
+                """,Long.class,completed.campaign());
+        var ownedMail = jdbc.queryForList("""
+                SELECT delivery_id FROM admission_demo_deliveries WHERE campaign_id=?
+                """,UUID.class,completed.campaign());
+        assertThat(ownedMail).hasSize(2);
+        UUID unrelated = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO mail_deliveries(id,recipient,subject,encrypted_body,created_at,expires_at)
+                VALUES (?,?,'Một thư khác','fx',now(),now()+interval '1 day')
+                """,unrelated,completed.guardianEmail());
+
+        Path reset = Path.of("..","infra","scripts","seed-demo-school","reset_m10.sql");
+        jdbc.execute(Files.readString(reset));
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM admission_campaigns WHERE id=?",
+                Long.class,completed.campaign())).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM classes WHERE id=?",
+                Long.class,publishedClass)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE id=?",
+                Long.class,completed.student())).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE id=?",
+                Long.class,completed.teacherId())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM enrollments WHERE student_id=?",
+                Long.class,completed.student())).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM student_subject_choices WHERE student_id=?",
+                Long.class,completed.student())).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM password_reset_tokens WHERE user_id=?",
+                Long.class,completed.student())).isZero();
+        for (UUID delivery : ownedMail) {
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM mail_deliveries WHERE id=?",
+                    Long.class,delivery)).isZero();
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM mail_deliveries WHERE id=?",
+                Long.class,unrelated)).isEqualTo(1);
+    }
+
     private record Completed(long campaign, long version, long student, long teacherId, String guardianEmail,
                              UserPrincipal staff, ResultActions response) {}
 
     private Completed complete() throws Exception {
+        return complete(false);
+    }
+
+    private Completed complete(boolean seeded) throws Exception {
         var staff = role("giao_vu");
         var bg = role("hieu_truong");
         var teacher = role("teacher");
         long year = jdbc.queryForObject("""
                 INSERT INTO academic_years(name,start_date,end_date) VALUES (?,'2027-09-05','2028-05-31') RETURNING id
-                """,Long.class,"DEMO M10 TEST " + UUID.randomUUID().toString().substring(0,8));
+                """,Long.class,seeded ? "DEMO M10 2027–2028" : "DEMO M10 TEST " + UUID.randomUUID().toString().substring(0,8));
         jdbc.update("INSERT INTO subject_combinations(academic_year_id,code,name) VALUES (?,'A','Tổ hợp A')",year);
         long id = campaign(1,1,year,LocalDate.now().plusDays(10),Map.of("A",1));
+        if (seeded) jdbc.update("UPDATE admission_campaigns SET seed_key='M10-2027' WHERE id=?",id);
         long a = applicant(id,1,26,"DA_NHAP_HOC","A",null,null);
         String email = "ph-" + id + "@example.test";
         jdbc.update("UPDATE admission_applications SET guardian_email=?,identity_number='031212121212' WHERE id=?", email,a);

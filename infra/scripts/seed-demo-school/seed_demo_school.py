@@ -364,8 +364,20 @@ def main():
         args.psql = psql
         verify = (HERE / "verify-demo-school.sql").read_text(encoding="utf-8")
         guard = (HERE / "guard.sql").read_text(encoding="utf-8").replace("{{database}}", sql_literal(args.database))
+        guard += """
+DO $m11_schema_guard$
+BEGIN
+    IF to_regclass('public.admission_demo_deliveries') IS NULL
+        OR to_regclass('public.graduation_archive_years') IS NULL THEN
+        RAISE EXCEPTION 'Cần migrations CODEX-M11 trước khi nạp dữ liệu' USING ERRCODE='P2530';
+    END IF;
+END
+$m11_schema_guard$;
+"""
         if args.verify:
-            sql = "BEGIN READ ONLY;\n" + guard + "\n" + verify + "\nCOMMIT;\n"
+            verify_milestones = [(HERE / name).read_text(encoding="utf-8")
+                                 for name in ("verify_m10.sql", "verify_m11.sql")]
+            sql = "\n".join(["BEGIN READ ONLY;", guard, verify, *verify_milestones, "COMMIT;"])
         else:
             vnhsge_path = Path(args.vnhsge_dir)
             if not (vnhsge_path / "Dataset" / "VNHSGE-V" / "JSON format").is_dir():
@@ -403,15 +415,12 @@ def main():
                 .replace("{{m3_copy}}", m3_copy)
                 .replace("{{m5_copy}}", m5_copy)
             )
-            reset = (HERE / "reset.sql").read_text(encoding="utf-8") if args.reset else ""
-            sql = "BEGIN;\n" + guard + "\nSELECT pg_advisory_xact_lock(96125027);\n" + seed + "\nCOMMIT;\n"
-            sql = (
-                sql.replace("{{reset}}", (HERE / "reset_m10.sql").read_text(encoding="utf-8") + "\n" + reset if args.reset else "")
-                .removesuffix("\nCOMMIT;\n")
-                + "\n" + (HERE / "seed_m10.sql").read_text(encoding="utf-8")
-                + "\n" + (HERE / "seed_m9.sql").read_text(encoding="utf-8")
-                + "\nCOMMIT;\n"
-            )
+            reset = "\n".join((HERE / name).read_text(encoding="utf-8")
+                              for name in ("reset_m11.sql", "reset_m10.sql", "reset.sql")) if args.reset else ""
+            extensions = [(HERE / name).read_text(encoding="utf-8")
+                          for name in ("seed_m10.sql", "seed_m9.sql", "seed_m11.sql")]
+            sql = "\n".join(["BEGIN;", guard, "SELECT pg_advisory_xact_lock(96125027);",
+                             seed.replace("{{reset}}", reset), *extensions, "COMMIT;"])
     except ValueError as failure:
         print(str(failure), file=sys.stderr)
         return 2
@@ -437,9 +446,14 @@ def main():
         print("Dừng seed/verify. Kiểm tra điều kiện demo, migrations và kết nối." + suffix, file=sys.stderr)
         return result.returncode
     output = result.stdout.decode("utf-8").strip()
+    if args.verify:
+        original, m10, m11 = (json.loads(line) for line in output.splitlines() if line.strip())
+        original["checks"].update(m10["checks"])
+        original["checks"].update(m11["checks"])
+        original["milestones"] = {"M10": m10, "M11": m11}
+        print(json.dumps(original, ensure_ascii=False, sort_keys=True))
+        return 0 if all(original["checks"].values()) else 3
     print(output)
-    if args.verify and not all(json.loads(output)["checks"].values()):
-        return 3
     return 0
 
 
