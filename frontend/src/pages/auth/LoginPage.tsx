@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LoginForm } from '../../components/auth/LoginForm';
 import { SchoolLogo } from '../../components/common/SchoolLogo';
-import { ArrowLeft, UserPlus } from 'lucide-react';
+import { ArrowLeft, UserPlus, PlayCircle } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   return (
@@ -26,20 +26,42 @@ export const LoginPage: React.FC = () => {
         }}
       >
         <SchoolLogo />
-        <Link
-          to="/"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            color: '#173B5B',
-            textDecoration: 'none',
-            fontSize: '13px',
-            fontWeight: 500,
-          }}
-        >
-          <ArrowLeft size={16} /> Về trang chủ
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <a
+            href="/nghiem-thu/gallery.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '6px 12px',
+              borderRadius: 6,
+              backgroundColor: '#EFF6FF',
+              border: '1px solid #BFDBFE',
+              color: '#0F3D7A',
+              textDecoration: 'none',
+              fontSize: '13px',
+              fontWeight: 600,
+            }}
+          >
+            <PlayCircle size={15} /> Kiểm tra nghiệm thu (Video & Ảnh)
+          </a>
+          <Link
+            to="/"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              color: '#173B5B',
+              textDecoration: 'none',
+              fontSize: '13px',
+              fontWeight: 500,
+            }}
+          >
+            <ArrowLeft size={16} /> Về trang chủ
+          </Link>
+        </div>
       </header>
 
       {/* Main Content */}

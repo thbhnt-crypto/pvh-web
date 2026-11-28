@@ -152,6 +152,17 @@ export const AppFooter: React.FC = () => {
                   → Tiếp nhận Thủ tục Hành chính Trực tuyến
                 </Link>
               </li>
+              <li>
+                <a
+                  href="/nghiem-thu/gallery.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#93C5FD', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                >
+                  <ExternalLink size={14} color="#73CBE8" />
+                  Xem trực tiếp nghiệm thu video &amp; hình ảnh dự án
+                </a>
+              </li>
             </ul>
           </div>
         </div>
