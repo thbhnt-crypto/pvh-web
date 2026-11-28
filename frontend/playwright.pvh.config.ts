@@ -16,6 +16,10 @@ export default defineConfig({
     'pvh-vong2.spec.ts',
     'pvh-m7-excel.spec.ts',
     'pvh-mai-assistant.spec.ts',
+    'pvh-m8-sodaubai.spec.ts',
+    'pvh-m8-kythi.spec.ts',
+    'pvh-m10-tuyensinh.spec.ts',
+    'pvh-m10-ketchuyen.spec.ts',
   ],
   timeout: 180000,
   expect: {

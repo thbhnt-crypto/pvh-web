@@ -7,8 +7,165 @@ export interface SafeAiMarkdownProps {
 /**
  * Bộ hiển thị tập con Markdown an toàn tuyệt đối bằng React Elements (0 dangerouslySetInnerHTML, chống XSS 100%).
  * Hỗ trợ: **in đậm**, *in nghiêng*, `mã nội tuyến`, tiêu đề #..###, danh sách không thứ tự (- / * / •),
- * danh sách có thứ tự (1. / 2.), và đoạn văn xuống dòng.
+ * danh sách có thứ tự (1. / 2.), đoạn văn xuống dòng, và lưới an toàn làm sạch ký hiệu LaTeX ($...$, $$...$$).
  */
+const LATEX_SYMBOL_MAP: Array<[RegExp, string]> = [
+  [/\\Delta\b/g, 'Δ'],
+  [/\\delta\b/g, 'δ'],
+  [/\\alpha\b/g, 'α'],
+  [/\\beta\b/g, 'β'],
+  [/\\gamma\b/g, 'γ'],
+  [/\\pi\b/g, 'π'],
+  [/\\Omega\b/g, 'Ω'],
+  [/\\omega\b/g, 'ω'],
+  [/\\theta\b/g, 'θ'],
+  [/\\lambda\b/g, 'λ'],
+  [/\\mu\b/g, 'μ'],
+  [/\\sigma\b/g, 'σ'],
+  [/\\Sigma\b/g, '∑'],
+  [/\\pm\b/g, '±'],
+  [/\\mp\b/g, '∓'],
+  [/\\times\b/g, '×'],
+  [/\\cdot\b/g, '·'],
+  [/\\div\b/g, '÷'],
+  [/\\(?:geq|ge)\b/g, '≥'],
+  [/\\(?:leq|le)\b/g, '≤'],
+  [/\\(?:neq|ne)\b/g, '≠'],
+  [/\\approx\b/g, '≈'],
+  [/\\infty\b/g, '∞'],
+  [/\\notin\b/g, '∉'],
+  [/\\in\b/g, '∈'],
+  [/\\subset\b/g, '⊂'],
+  [/\\cup\b/g, '∪'],
+  [/\\cap\b/g, '∩'],
+  [/\\Leftrightarrow\b/g, '⇔'],
+  [/\\Rightarrow\b/g, '⇒'],
+  [/\\(?:rightarrow|to)\b/g, '→'],
+  [/\\leftarrow\b/g, '←'],
+  [/\\forall\b/g, '∀'],
+  [/\\exists\b/g, '∃'],
+  [/\\angle\b/g, '∠'],
+  [/\\perp\b/g, '⊥'],
+  [/\\parallel\b/g, '∥'],
+  [/\\circ\b/g, '°'],
+];
+
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+const SUBSCRIPT_DIGITS: Record<string, string> = {
+  '0': '₀',
+  '1': '₁',
+  '2': '₂',
+  '3': '₃',
+  '4': '₄',
+  '5': '₅',
+  '6': '₆',
+  '7': '₇',
+  '8': '₈',
+  '9': '₉',
+};
+
+function cleanLatexMathExpr(rawExpr: string): string {
+  let s = rawExpr.trim();
+  // Gỡ \left, \right
+  s = s.replace(/\\(?:left|right)\s*([()[\]{}|.])/g, (_, d: string) => (d === '.' ? '' : d));
+  // Gỡ \text{...}, \mathrm{...}, \mathbf{...}, \mathit{...}
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(/\\(?:text|mathrm|mathbf|mathit|textbf|textit)\{([^{}]*)\}/g, '$1');
+  }
+  // Phân số \frac{a}{b}, \dfrac{a}{b}
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, num: string, den: string) => {
+      const n = num.trim();
+      const d = den.trim();
+      const nWrap = /^[A-Za-z0-9À-ỹ]+$/.test(n) ? n : `(${n})`;
+      const dWrap = /^[A-Za-z0-9À-ỹ]+$/.test(d) ? d : `(${d})`;
+      return `${nWrap}/${dWrap}`;
+    });
+  }
+  // Căn bậc \sqrt[n]{x} và \sqrt{x}
+  s = s.replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, (_, deg: string, rad: string) => {
+    const sup = deg
+      .trim()
+      .split('')
+      .map((ch) => SUPERSCRIPT_DIGITS[ch] ?? ch)
+      .join('');
+    const r = rad.trim();
+    return /^[A-Za-z0-9À-ỹ]+$/.test(r) ? `${sup}√${r}` : `${sup}√(${r})`;
+  });
+  s = s.replace(/\\sqrt\{([^{}]+)\}/g, (_, rad: string) => {
+    const r = rad.trim();
+    return /^[A-Za-z0-9À-ỹ]+$/.test(r) ? `√${r}` : `√(${r})`;
+  });
+
+  for (const [pattern, unicode] of LATEX_SYMBOL_MAP) {
+    s = s.replace(pattern, unicode);
+  }
+
+  // Lũy thừa & chỉ số dưới đơn giản
+  s = s.replace(/\^\{([0-9]+)\}/g, (_, digits: string) =>
+    digits
+      .split('')
+      .map((ch) => SUPERSCRIPT_DIGITS[ch] ?? ch)
+      .join('')
+  );
+  s = s.replace(/\^([0-9])/g, (_, d: string) => SUPERSCRIPT_DIGITS[d] ?? `^${d}`);
+  s = s.replace(/\^\{([^{}]+)\}/g, '^($1)');
+
+  s = s.replace(/_\{([0-9]+)\}/g, (_, digits: string) =>
+    digits
+      .split('')
+      .map((ch) => SUBSCRIPT_DIGITS[ch] ?? ch)
+      .join('')
+  );
+  s = s.replace(/_([0-9])/g, (_, d: string) => SUBSCRIPT_DIGITS[d] ?? `_${d}`);
+  s = s.replace(/_\{([^{}]+)\}/g, '_$1');
+
+  // Khoảng trắng LaTeX và ngoặc nhọn thoát
+  s = s
+    .replace(/\\(?:quad|qquad|,|;|!)\b/g, ' ')
+    .replace(/\\([{}%&#_])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return s;
+}
+
+function sanitizeLatexInText(input: string): string {
+  if (!input || (!input.includes('$') && !input.includes('\\(') && !input.includes('\\['))) {
+    return input;
+  }
+
+  // Tách giữ nguyên các đoạn mã nội tuyến `...` để không đụng biến môi trường như `$HOME`
+  const segments = input.split(/(`[^`\n]+`)/g);
+  return segments
+    .map((seg) => {
+      if (seg.startsWith('`') && seg.endsWith('`')) {
+        return seg;
+      }
+      let out = seg;
+      // 1. Khối toán $$...$$ và \[...\]
+      out = out.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr: string) => cleanLatexMathExpr(expr));
+      out = out.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr: string) => cleanLatexMathExpr(expr));
+      // 2. Toán nội tuyến $...$ và \(...\)
+      out = out.replace(/\$([^$\n]+?)\$/g, (_, expr: string) => cleanLatexMathExpr(expr));
+      out = out.replace(/\\\(([^\n]+?)\\\)/g, (_, expr: string) => cleanLatexMathExpr(expr));
+      // 3. Nếu còn sót dấu $$ hoặc $ lẻ do biểu thức gãy dòng, bỏ ký hiệu $ để văn bản sạch
+      out = out.replace(/\$\$/g, '');
+      return out;
+    })
+    .join('');
+}
 function renderInlineTokens(line: string, keyPrefix: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   // Khớp lần lượt: `code`, **bold**, __bold__, *italic* (không ăn vào **)
@@ -60,7 +217,8 @@ function renderInlineTokens(line: string, keyPrefix: string): React.ReactNode[] 
 export const SafeAiMarkdown: React.FC<SafeAiMarkdownProps> = ({ text }) => {
   if (!text) return null;
 
-  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const cleanedText = sanitizeLatexInText(text);
+  const lines = cleanedText.replace(/\r\n/g, '\n').split('\n');
   const blocks: React.ReactNode[] = [];
   let idx = 0;
 

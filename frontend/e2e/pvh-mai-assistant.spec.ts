@@ -168,9 +168,35 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng (AI-01..A
       { width: 1440, height: 900 },
       async (page) => {
         await page.goto('/portal/tro-ly-ai', { waitUntil: 'domcontentloaded' });
+        const distSuggestionBtn = page
+          .locator('.pvh-school-ai-card')
+          .getByRole('button', { name: /Phổ kết quả học tập và danh hiệu năm học trước/i })
+          .first();
+        await expect(distSuggestionBtn).toBeVisible({ timeout: 15000 });
+
+        // BGH bấm trực tiếp câu gợi ý "Phổ kết quả học tập và danh hiệu năm học trước?" -> phải ra bảng số liệu
+        const scope = page.locator('.pvh-school-ai-card');
+        const beforeDist = await scope.locator('[data-testid="ai-chat-turn"]').count();
+        await distSuggestionBtn.click();
+        await expect(scope.locator('[data-testid="ai-chat-turn"]')).toHaveCount(beforeDist + 1, {
+          timeout: 25000,
+        });
+        const distTurn = scope.locator('[data-testid="ai-chat-turn"]').nth(beforeDist);
+        const distText = await distTurn.innerText();
+        expect(distText).not.toMatch(/chưa có dữ liệu|không tìm thấy/i);
+        expect(distText).not.toContain('**');
+        expect(distText).not.toContain('$');
         await expect(
-          page.getByRole('button', { name: /Tỉ lệ chuyên cần tuần này/i }).first()
-        ).toBeVisible({ timeout: 15000 });
+          distTurn.locator('[data-testid="ai-structured-table"], [data-testid="ai-structured-metrics"]')
+        ).toBeVisible();
+
+        await evidence(
+          page,
+          'AI-04',
+          1,
+          'R-BGH',
+          'bgh-bam-goi-y-pho-ket-qua-hoc-tap-ra-bang-so-lieu'
+        );
 
         const attTurn = await askAndWaitNewTurn(
           page,
@@ -190,14 +216,15 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng (AI-01..A
           await policyTurn.locator('[data-testid="ai-answer-body"]').innerText()
         ).trim();
         expect(answerBodyText).toMatch(/Xuất sắc|Thông tư 22|9[.,]0|Tốt/i);
-        // Không còn ký tự markdown ** thô và không bị cắt lửng câu giữa chừng
+        // Không còn ký tự markdown ** thô, không còn $ LaTeX và không bị cắt lửng câu giữa chừng
         expect(answerBodyText).not.toContain('**');
+        expect(answerBodyText).not.toContain('$');
         expect(answerBodyText).not.toMatch(/\(Nguồn:\s*[^)]*$/i);
 
         const citationLinks = policyTurn.locator('[data-testid="ai-citations"] a');
         expect(await citationLinks.count()).toBeGreaterThanOrEqual(1);
 
-        await evidence(page, 'AI-04', 1, 'R-BGH', 'bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon');
+        await evidence(page, 'AI-04', 2, 'R-BGH', 'bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon');
 
         const clearBtn = page
           .locator('.pvh-school-ai-card')

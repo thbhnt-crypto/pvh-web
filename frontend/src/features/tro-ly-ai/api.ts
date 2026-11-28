@@ -107,12 +107,12 @@ export function resolveClientRoleProfile(
   if (publicView || !user) {
     return {
       roleGroup: 'GUEST',
-      roleLabel: 'Khách công khai',
+      roleLabel: 'Khách tham quan',
       suggestions: [
-        'Thông tin tuyển sinh lớp 10 của trường như thế nào?',
-        'Địa chỉ và thông tin liên hệ Trường THPT Phan Văn Hớn?',
-        'Hướng dẫn tra cứu thư viện số và mượn sách của trường?',
-        'Thủ tục hành chính một cửa của nhà trường gồm những gì?',
+        'Thông tin tuyển sinh lớp 10 và các tổ hợp môn tự chọn?',
+        'Địa chỉ và thông tin liên hệ của Trường THPT Phan Văn Hớn?',
+        'Quy định mượn sách tại Thư viện nhà trường thế nào?',
+        'Điều kiện xét danh hiệu Học sinh Xuất sắc theo Thông tư 22?',
       ],
     };
   }
@@ -129,10 +129,11 @@ export function resolveClientRoleProfile(
       roleGroup: 'REGISTRAR_BGH',
       roleLabel: roles.has('giao_vu') ? 'Giáo vụ' : 'Ban Giám hiệu',
       suggestions: [
-        'Tỉ lệ chuyên cần tuần này',
-        'Tổng quan sĩ số và thời khóa biểu toàn trường?',
-        'Tình hình khóa và công bố sổ điểm hiện nay?',
-        'Điều kiện xét danh hiệu Học sinh Giỏi và Xuất sắc theo Thông tư 22?',
+        'Tỉ lệ chuyên cần toàn trường tuần này là bao nhiêu?',
+        'Tổng sĩ số học sinh đang học theo từng khối?',
+        'Phổ kết quả học tập và danh hiệu năm học trước?',
+        'Thời khóa biểu học kỳ hiện tại đã công bố chưa?',
+        'Có bao nhiêu sổ điểm đã khóa và chưa khóa?',
       ],
     };
   }
@@ -142,9 +143,9 @@ export function resolveClientRoleProfile(
       roleGroup: 'LIBRARIAN',
       roleLabel: 'Thủ thư',
       suggestions: [
-        'Hiện có bao nhiêu lượt mượn sách quá hạn?',
-        'Có bao nhiêu yêu cầu mượn sách đang chờ duyệt?',
-        'Quy định mượn trả sách thư viện nhà trường như thế nào?',
+        'Hiện có bao nhiêu sách mượn quá hạn và yêu cầu chờ duyệt?',
+        'Thống kê tổng quan kho sách giấy và thẻ thư viện?',
+        'Quy định thời hạn mượn và gia hạn sách giáo khoa?',
       ],
     };
   }
@@ -160,10 +161,11 @@ export function resolveClientRoleProfile(
       roleGroup: 'TEACHER',
       roleLabel: roles.has('gv_chunhiem') ? 'Giáo viên chủ nhiệm' : 'Giáo viên',
       suggestions: [
-        'Lịch dạy hôm nay',
-        'Lớp chủ nhiệm hôm nay ai vắng?',
-        'Sổ điểm nào của tôi chưa khóa hoặc chưa công bố?',
-        'Lịch dạy cả tuần của tôi thế nào?',
+        'Lịch dạy hôm nay và cả tuần của tôi thế nào?',
+        'Lớp chủ nhiệm hôm nay có ai vắng và học sinh nào cần lưu ý?',
+        'Các sổ điểm bộ môn của tôi đã nhập và công bố chưa?',
+        'Tổ chuyên môn của tôi có kế hoạch nào đang chờ duyệt?',
+        'Quy định nhập điểm thi bù lần 2 theo Thông tư 22?',
       ],
     };
   }
@@ -174,9 +176,10 @@ export function resolveClientRoleProfile(
       roleLabel: 'Phụ huynh',
       suggestions: [
         'Hôm nay con tôi học những môn gì?',
-        'Điểm các môn đã công bố của con tôi?',
-        'Con tôi nghỉ bao nhiêu buổi từ đầu năm?',
-        'Sách thư viện con đang mượn khi nào hết hạn?',
+        'Điểm các môn đã công bố của con tôi trong học kỳ này?',
+        'Kết quả học bạ năm học trước của con tôi?',
+        'Con tôi vắng bao nhiêu buổi từ đầu năm học?',
+        'Con tôi đang mượn sách thư viện nào, khi nào hết hạn?',
       ],
     };
   }
@@ -187,10 +190,11 @@ export function resolveClientRoleProfile(
       roleLabel: 'Học sinh',
       suggestions: [
         'Hôm nay em học gì?',
-        'Điểm Toán của em?',
+        'Điểm Toán và điểm trung bình các môn của em?',
         'Sách em mượn khi nào hết hạn?',
-        'Em nghỉ bao nhiêu buổi từ đầu năm?',
-        'Điều kiện đạt Học sinh Xuất sắc theo Thông tư 22 là gì?',
+        'Em nghỉ bao nhiêu buổi trong năm học này?',
+        'Lớp em đang có đề ôn tập trực tuyến nào được giao?',
+        'Kết quả học bạ năm trước của em thế nào?',
       ],
     };
   }
@@ -199,9 +203,9 @@ export function resolveClientRoleProfile(
     roleGroup: 'STAFF',
     roleLabel: 'Cán bộ nhân viên',
     suggestions: [
-      'Nội quy và quy chế làm việc của nhà trường?',
-      'Hướng dẫn quy trình tiếp nhận hồ sơ một cửa?',
-      'Thông tin liên hệ các bộ phận trong trường?',
+      'Nội quy giờ giấc học tập của trường thế nào?',
+      'Quy định đánh giá xếp loại học sinh theo Thông tư 22?',
+      'Hướng dẫn sử dụng cổng thông tin nhà trường?',
     ],
   };
 }
@@ -250,11 +254,8 @@ export const schoolAiApi = {
       const serverList = Array.isArray(data?.suggestions)
         ? data.suggestions.filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
         : [];
-      // Giữ các câu gợi ý từ server và bổ sung gợi ý chuẩn của vai trò (không trùng)
-      const mergedSuggestions = Array.from(new Set([...serverList, ...fallback.suggestions])).slice(
-        0,
-        7
-      );
+      // Ưu tiên danh sách câu gợi ý chuẩn đã kiểm chứng từ máy chủ theo đúng vai trò
+      const resolvedSuggestions = serverList.length > 0 ? serverList : fallback.suggestions;
       return {
         roleGroup: data?.roleGroup || fallback.roleGroup,
         roleLabel:
@@ -262,7 +263,7 @@ export const schoolAiApi = {
           (data?.roleGroup ? AI_ROLE_GROUP_LABELS[data.roleGroup] : undefined) ||
           fallback.roleLabel,
         disclaimer: data?.disclaimer || AI_PRIVACY_DISCLAIMER,
-        suggestions: mergedSuggestions.length > 0 ? mergedSuggestions : fallback.suggestions,
+        suggestions: resolvedSuggestions,
         capabilities: data?.capabilities,
         sessionTurns: Array.isArray(data?.sessionTurns) ? data.sessionTurns : [],
       };

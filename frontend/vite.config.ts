@@ -21,6 +21,7 @@ const schoolDir = resolve(
 const reactRoutes = [
   '/login', '/dang-ky-phu-huynh', '/quen-mat-khau', '/dat-lai-mat-khau', '/xac-thuc-email',
   '/doi-mat-khau-bat-buoc', '/portal', '/admin', '/ho-so', '/dich-vu-cong',
+  '/tuyen-sinh/xac-nhan-nhap-hoc',
   // Thư viện số React: /thu-vien-so/* là địa chỉ chính thức; /thu-vien-moi/* chỉ còn chuyển hướng.
   '/thu-vien-so', '/thu-vien-moi',
 ];

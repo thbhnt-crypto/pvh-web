@@ -101,15 +101,16 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     const hs = resolveClientRoleProfile(studentPrincipal, false);
     expect(hs.roleLabel).toBe('Học sinh');
     expect(hs.suggestions).toContain('Hôm nay em học gì?');
-    expect(hs.suggestions).toContain('Điểm Toán của em?');
+    expect(hs.suggestions).toContain('Điểm Toán và điểm trung bình các môn của em?');
     expect(hs.suggestions).toContain('Sách em mượn khi nào hết hạn?');
 
     const gv = resolveClientRoleProfile(teacherPrincipal, false);
-    expect(gv.suggestions).toContain('Lịch dạy hôm nay');
-    expect(gv.suggestions).toContain('Lớp chủ nhiệm hôm nay ai vắng?');
+    expect(gv.suggestions).toContain('Lịch dạy hôm nay và cả tuần của tôi thế nào?');
+    expect(gv.suggestions).toContain('Lớp chủ nhiệm hôm nay có ai vắng và học sinh nào cần lưu ý?');
 
     const bgh = resolveClientRoleProfile(bghPrincipal, false);
-    expect(bgh.suggestions).toContain('Tỉ lệ chuyên cần tuần này');
+    expect(bgh.suggestions).toContain('Tỉ lệ chuyên cần toàn trường tuần này là bao nhiêu?');
+    expect(bgh.suggestions).toContain('Phổ kết quả học tập và danh hiệu năm học trước?');
 
     const guest = resolveClientRoleProfile(null, true);
     expect(guest.roleGroup).toBe('GUEST');
@@ -301,13 +302,15 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     expect(screen.getByText(AI_PRIVACY_DISCLAIMER)).toBeInTheDocument();
   }, 20000);
 
-  it('renders Markdown subset (**bold**, *italic*, lists) cleanly without raw ** and blocks XSS HTML tags', () => {
+  it('renders Markdown subset (**bold**, *italic*, lists), strips LaTeX ($...$, $$...$$) cleanly, and blocks XSS HTML tags', () => {
     const { container } = render(
       <SafeAiMarkdown
         text={[
           'Điều kiện **Học sinh Xuất sắc** (*Điều 15 TT22*):',
           '- Mức rèn luyện và học tập đạt **Tốt**',
           '- Có ít nhất **06 (sáu)** môn đạt từ `9,0` trở lên',
+          'Công thức bậc hai $ax^2 + bx + c = 0$ có biệt thức $$\\Delta = b^2 - 4ac \\ge 0$$ và $\\frac{a+b}{2}$ hoặc $\\sqrt{x_1}$.',
+          'Giữ nguyên biến trong mã nội tuyến: `$HOME`.',
           'Thử chèn mã độc: <script>window.__xss = 1</script> <img src=x onerror=alert(1)>',
         ].join('\n')}
       />
@@ -315,9 +318,21 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
 
     expect(container.querySelectorAll('strong').length).toBe(3);
     expect(container.querySelector('em')?.textContent).toBe('Điều 15 TT22');
-    expect(container.querySelector('code')?.textContent).toBe('9,0');
+    expect(container.querySelectorAll('code')[0]?.textContent).toBe('9,0');
+    expect(container.querySelectorAll('code')[1]?.textContent).toBe('$HOME');
     expect(container.querySelectorAll('ul li').length).toBe(2);
     expect(container.textContent).not.toContain('**');
+
+    // Lưới an toàn LaTeX: không còn $...$ hay $$...$$ ngoài thẻ <code>, chuyển thành Unicode sạch
+    const textWithoutCode = Array.from(container.querySelectorAll('div, li'))
+      .map((el) => el.textContent ?? '')
+      .join(' ')
+      .replace('$HOME', '');
+    expect(textWithoutCode).not.toContain('$');
+    expect(container.textContent).toContain('ax² + bx + c = 0');
+    expect(container.textContent).toContain('Δ = b² - 4ac ≥ 0');
+    expect(container.textContent).toContain('(a+b)/2');
+    expect(container.textContent).toContain('√(x₁)');
 
     // Chống XSS 100%: không sinh thẻ <script> hay <img> thật trong DOM
     expect(container.querySelector('script')).toBeNull();
