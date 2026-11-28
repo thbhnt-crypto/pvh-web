@@ -64,7 +64,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | DL-10..11 | ✅ | Bản chính: verify đạt; Claude kiểm độc lập 0 bản trùng lượt, 0 người 2 thẻ, late_days 311/311 khớp |
 
 ## Tóm tắt
-- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 44 (đã làm xong phần lõi; còn ảnh minh chứng / kiểm khi nghiệm thu ở đợt 6) · ⬜ 1 (DT-03 cần thầy cô). TH-10 do AGY-BE-M6 kiểm.
+- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 43 (đã làm xong phần lõi; còn ảnh minh chứng / kiểm khi nghiệm thu ở đợt 6) · 🔧 1 (TH-10, AGY-BE-M6) · ⬜ 1 (DT-03 cần thầy cô).
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
 
 ## Dữ liệu bản chính (V35, 07:30)
