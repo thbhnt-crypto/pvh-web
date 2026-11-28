@@ -233,7 +233,53 @@ public class AcademicService {
             .subject(required(subjects.findById(r.subjectId()))).teacher(teacher(r.teacherId())).build());
         event(p,"TEACHING_ASSIGNED",a.getId()); return assignmentDto(a);
     }
-    @Transactional public void deleteAssignment(Long id,UserPrincipal p) { access.manage(p); assignments.delete(required(assignments.findById(id))); event(p,"TEACHING_UNASSIGNED",id); }
+    @Transactional public void deleteAssignment(Long id,UserPrincipal p) {
+        access.manage(p);
+        var a = required(assignments.findById(id));
+        Long classId = a.getClassEntity().getId();
+        String subjectId = a.getSubject().getId();
+        Long yearId = a.getAcademicYear().getId();
+        Long termId = a.getTerm() == null ? null : a.getTerm().getId();
+
+        Long timetableRefs = jdbc.queryForObject("""
+                SELECT count(*)
+                FROM timetable_entries te
+                JOIN timetable_versions tv ON tv.id = te.version_id
+                JOIN terms t ON t.id = tv.term_id
+                WHERE te.class_id = ?
+                  AND te.subject_id = ?
+                  AND t.academic_year_id = ?
+                  AND (?::bigint IS NULL OR tv.term_id = ?::bigint)
+                  AND tv.status <> 'ARCHIVED'
+                """, Long.class, classId, subjectId, yearId, termId, termId);
+        Long gradeRefs = jdbc.queryForObject("""
+                SELECT (SELECT count(*) FROM scores sc
+                        JOIN assessments asmt ON asmt.id = sc.assessment_id
+                        JOIN terms t ON t.id = asmt.term_id
+                        WHERE asmt.class_id = ? AND asmt.subject_id = ? AND t.academic_year_id = ?
+                          AND (?::bigint IS NULL OR asmt.term_id = ?::bigint))
+                     + (SELECT count(*) FROM gradebooks gb
+                        JOIN terms t ON t.id = gb.term_id
+                        WHERE gb.class_id = ? AND gb.subject_id = ? AND t.academic_year_id = ?
+                          AND (?::bigint IS NULL OR gb.term_id = ?::bigint)
+                          AND gb.status <> 'OPEN')
+                """, Long.class,
+                classId, subjectId, yearId, termId, termId,
+                classId, subjectId, yearId, termId, termId);
+        if ((timetableRefs != null && timetableRefs > 0) || (gradeRefs != null && gradeRefs > 0)) {
+            throw new AppException(HttpStatus.CONFLICT, "ASSIGNMENT_IN_USE",
+                    "Không thể xóa phân công giảng dạy đang có tiết trong thời khóa biểu hoặc dữ liệu điểm số.");
+        }
+
+        jdbc.update("""
+                DELETE FROM timetable_requirements
+                WHERE class_id = ? AND subject_id = ?
+                  AND term_id IN (SELECT id FROM terms WHERE academic_year_id = ? AND (?::bigint IS NULL OR id = ?::bigint))
+                """, classId, subjectId, yearId, termId, termId);
+        assignments.delete(a);
+        assignments.flush();
+        event(p,"TEACHING_UNASSIGNED",id);
+    }
 
     public Page<StudentDto> students(Long yearId,Long classId,Integer grade,String status,String q,int page,int size,UserPrincipal p) {
         if (page<1 || size<1 || size>100) throw invalid("Phân trang không hợp lệ");
