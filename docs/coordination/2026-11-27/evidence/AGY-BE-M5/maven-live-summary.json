@@ -1,0 +1,10 @@
+{
+  "command": ".\\mvnw.cmd test -DliveIntegration=true (SERVER_PORT=-1, DB=thptphanvanhon_codex_test)",
+  "suites": 68,
+  "tests": 312,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "totalTime": "04:01 min"
+}
