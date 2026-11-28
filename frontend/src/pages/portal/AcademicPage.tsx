@@ -56,10 +56,10 @@ function Years({ year, manage }: Pick<Context, 'year' | 'manage'>) {
           {!r.isCurrent && <Button size="small" loading={action.isPending} onClick={() => action.mutate(() => api.activateTerm(r.id))}>Kích hoạt</Button>}</Space> }] : []),
       ]} />
     </Card>
-    {editYear && <Editor<Omit<AcademicYear, 'id'>> title="Năm học" initial={editYear} close={() => setEditYear(null)} save={v => api.saveYear(v, editYear.id)}>
+    {editYear && <Editor<Omit<AcademicYear, 'id'>> title="Năm học" initial={editYear} close={() => setEditYear(null)} save={v => api.saveYear({ isCurrent: editYear.isCurrent ?? false, ...v }, editYear.id)}>
       {item('name', 'Tên năm học', <Input maxLength={64} placeholder="2026–2027" />)}{item('startDate', 'Ngày bắt đầu', <Input type="date" />)}{item('endDate', 'Ngày kết thúc', <Input type="date" />)}
     </Editor>}
-    {editTerm && year && <Editor<Omit<Term, 'id' | 'academicYearId'>> title="Học kỳ" initial={editTerm} close={() => setEditTerm(null)} save={v => api.saveTerm(year, v, editTerm.id)}>
+    {editTerm && year && <Editor<Omit<Term, 'id' | 'academicYearId'>> title="Học kỳ" initial={editTerm} close={() => setEditTerm(null)} save={v => api.saveTerm(year, { isCurrent: editTerm.isCurrent ?? false, ...v }, editTerm.id)}>
       {item('name', 'Tên học kỳ', <Input maxLength={64} />)}{item('termNumber', 'Số học kỳ', <InputNumber min={1} max={2} />)}
       {item('startDate', 'Ngày bắt đầu', <Input type="date" />)}{item('endDate', 'Ngày kết thúc', <Input type="date" />)}
     </Editor>}
