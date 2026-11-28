@@ -7,7 +7,7 @@ Kế hoạch đối chiếu: [KH1 — Thiết kế hệ thống](../implementati
 
 Trường cần một hệ thống thống nhất cho: cổng thông tin công khai (trang chính có tin tự động từ 14 nguồn), thư viện số và thư viện sách giấy, hồ sơ học sinh/cán bộ, sổ điểm và học bạ theo **Thông tư 22/2021/TT-BGDĐT**, thời khóa biểu tự xếp, tổ chuyên môn, khen thưởng/kỷ luật và ngân hàng đề ôn tập — với dữ liệu mô phỏng đủ quy mô một trường thật (~500 học sinh, 12 lớp, 3 năm học).
 
-**Tác nhân (15 vai trò):** khách, admin kỹ thuật, hiệu trưởng, phó hiệu trưởng, giáo vụ, tổ trưởng, tổ phó, GV chủ nhiệm, GV bộ môn, văn phòng, kế toán, y tế, giám thị, thủ thư, học sinh và phụ huynh đã xác minh. Admin kỹ thuật **không** mặc định đọc điểm/hồ sơ học tập.
+**Tác nhân:** khách (không đăng nhập) và các vai trò đăng nhập: admin kỹ thuật, hiệu trưởng, phó hiệu trưởng, giáo vụ, tổ trưởng, tổ phó, GV chủ nhiệm, GV bộ môn, văn phòng, kế toán, y tế, giám thị, thủ thư, bí thư Đoàn trường, học sinh và phụ huynh đã xác minh (kiểm thử phân quyền dùng 14 vai trò đại diện theo KH4). Admin kỹ thuật **không** mặc định đọc điểm/hồ sơ học tập.
 
 **Quyết định thiết kế đã chốt** (KH1 mục 1): (1) điểm và học bạ theo TT22; (2) mọi chức năng có dữ liệu như thật, toàn bộ là dữ liệu giả lập; (3) nguồn có sẵn dùng được ngay thì ưu tiên, không có thì hệ thống tự tạo (ví dụ TKB tự xếp); (4) trang chính giữ HTML của người dùng, thư viện dựng lại bằng React, backend cả hai chuyển về Java + PostgreSQL có thước đo không sai lệch; (5) ngân hàng đề dùng nguồn có sẵn VNHSGE; (7) tin tức tự động chạy liên tục suốt quá trình chuyển; (8) **sách số chỉ lưu thông tin, nội dung gọi thẳng bên thứ 3, không lưu; tắt hẳn Python và Node**.
 
@@ -126,10 +126,10 @@ flowchart LR
 2. **Tiết cố định:** chào cờ, sinh hoạt lớp (thuộc Hoạt động trải nghiệm) đặt trước.
 3. **Sắp thứ tự** đơn vị cần xếp: ít phòng hợp lệ nhất → GV tải nặng nhất → môn nhiều tiết nhất (ưu tiên chỗ khó, kiểu MRV).
 4. **Tìm kiếm quay lui có giới hạn** (tối đa 80.000 bước) đặt từng tiết vào ô không trùng GV/lớp/phòng/giờ bận, lưu lời giải tốt nhất; sau đó lấp phần còn thiếu bằng phương án hợp lệ đầu tiên.
-5. **Cải thiện cục bộ** (300 lượt đổi chỗ) giảm vi phạm **mềm**: tiết một môn bị tách lẻ, tiết đôi, giờ trống của GV, cân bằng các ngày.
+5. **Cải thiện cục bộ** (đổi chỗ có giới hạn) giảm vi phạm **mềm**: tiết một môn bị tách lẻ, tiết đôi, giờ trống của GV, cân bằng các ngày, **GV quá số tiết/ngày/buổi** (`TEACHER_MAX_PER_DAY`, mặc định 7/ngày, 5/buổi, cấu hình được).
 6. **Kết quả:** phiên bản + danh sách vi phạm (cứng/mềm). Chỉnh tay kéo thả có kiểm trùng tức thời (409), khóa tiết, xếp lại giữ tiết khóa; luồng nháp → gửi duyệt → PHT/HT duyệt → công bố.
 
-**Kết quả trên dữ liệu thật:** 12 lớp, 348 tiết/tuần, xếp trong **0,53 giây**, **0 vi phạm cứng**; Claude kiểm lại 2 bản đã công bố: 0 trùng GV / lớp / phòng, đủ số tiết từng lớp-môn.
+**Kết quả trên dữ liệu thật:** 12 lớp, 348 tiết/tuần, xếp dưới **1 giây**, **0 vi phạm cứng**; Claude kiểm lại 2 bản đã công bố: 0 trùng GV / lớp / phòng, đủ số tiết từng lớp-môn, GV dạy **tối đa 6 tiết/ngày**; chào cờ tiết 1 thứ Hai, sinh hoạt lớp tiết cuối thứ Bảy.
 
 ```mermaid
 flowchart LR
@@ -145,7 +145,7 @@ flowchart LR
 - **Trang chính** giữ HTML của người dùng; 9 API (tin, chuyên mục, bài viết, tìm kiếm, dịch vụ, văn bản, ảnh nguồn, hỏi đáp) chuyển sang Java, khớp 35/35; tin tự động 14 nguồn đồng bộ định kỳ trong Java, mất mạng vẫn hiện bản đã lưu.
 - **Thư viện số React** tại `/thu-vien-so/*` (24 trang, dùng lại CSS và trình đọc sách của người dùng, bỏ khung dlib.vn). API Java `/api/v1/library/*` giữ nguyên hình dạng JSON bản cũ (khớp 38/38). Một tài khoản trường dùng cho cả thư viện; tiến độ đọc lưu server.
 - **Không lưu nội dung sách (quyết định số 8):** CSDL chỉ chứa thông tin sách (~4 MB cho 190 + 219 + 8 mục). Khi đọc, Java gọi thẳng nguồn (GDL, taphuan.nxbgd.vn, OpenStax) và chuyển luồng, hỗ trợ `Range`; không ghi file nội dung xuống đĩa/CSDL (Claude đo: đọc EPUB, trang SGK, PDF → 0 file nội dung mới).
-- **Sách giấy:** tra cứu + số bản còn, đăng ký mượn → thủ thư duyệt → quầy quét mã thẻ + mã vạch → trả (tình trạng, số ngày trễ) → gia hạn; chặn vượt hạn mức / thẻ khóa / thẻ hết hạn; cấp/gia hạn/khóa/cấp lại thẻ (thẻ cũ vô hiệu). Tác vụ hằng ngày: chuyển quá hạn, thẻ hết hạn, gửi thư nhắc trước 2 ngày.
+- **Sách giấy:** tra cứu + số bản còn, đăng ký mượn → thủ thư duyệt → quầy quét mã thẻ + mã vạch → trả (tình trạng, số ngày trễ) → gia hạn; chặn vượt hạn mức / thẻ khóa / thẻ hết hạn; cấp/gia hạn/khóa/cấp lại thẻ (thẻ cũ vô hiệu). Tác vụ hằng ngày: chuyển quá hạn, thẻ hết hạn, gửi thư nhắc trước 2 ngày. Theo thông lệ thư viện trường, **SGK cho mượn đến cuối năm học** (hạn 31/05/2027, cấu hình `sgkDueMode`), sách tham khảo/văn học 14 ngày (HS tối đa 3 cuốn).
 
 ```mermaid
 flowchart LR
@@ -157,11 +157,11 @@ flowchart LR
   X["Thẻ khóa / hết hạn / vượt hạn mức"] -. "chặn" .-> Q
 ```
 
-**Kiểm chứng:** 0 bản sách có 2 lượt chưa trả; 0 người có 2 thẻ hiện hành; `late_days` đúng ở 311/311 lượt đã trả.
+**Kiểm chứng:** 420 lượt mượn (310 đã trả, 72 đang mượn, 30 quá hạn, 8 mất sách); 0 bản sách có 2 lượt chưa trả; 0 người có 2 thẻ hiện hành; `late_days` đúng 100%; quá hạn chỉ rơi vào sách tham khảo/văn học.
 
 ## Chương 8. Tổ chuyên môn và ngân hàng đề
 
-- **Tổ chuyên môn:** 8 tổ (Toán; Ngữ văn; Ngoại ngữ; Tin học; Vật lí – Công nghệ; Hóa – Sinh; Sử – Địa – GDKT&PL; GDTC – GDQP-AN) + Văn phòng, Giám thị, BGH; mỗi GV thuộc đúng 1 tổ. Kế hoạch: nháp → gửi → tổ trưởng duyệt → PHT duyệt; từ chối bắt buộc lý do, sửa và gửi lại; tổ trưởng không tự duyệt kế hoạch của mình. Họp tổ có biên bản và điểm danh. Báo cáo tổ: kế hoạch theo trạng thái, số buổi họp, tỉ lệ dự, điểm TB các môn, số đề đã chia sẻ.
+- **Tổ chuyên môn:** 8 tổ (Toán; Ngữ văn; Ngoại ngữ; Tin học; Vật lí – Công nghệ; Hóa – Sinh; Sử – Địa – GDKT&PL; GDTC – GDQP-AN) + Văn phòng, Giám thị, BGH; mỗi GV thuộc đúng 1 tổ. Kế hoạch: nháp → gửi → tổ trưởng duyệt → PHT duyệt; từ chối bắt buộc lý do, sửa và gửi lại; tổ trưởng không tự duyệt kế hoạch của mình. Họp tổ có biên bản và điểm danh; theo Điều lệ trường (TT32/2020 Điều 14 khoản 3: ít nhất 01 lần/02 tuần) dữ liệu có **6 buổi đã họp/tổ** từ khai giảng đến 28/11, buổi chưa diễn ra không có điểm danh. Báo cáo tổ: kế hoạch theo trạng thái, số buổi họp, tỉ lệ dự, điểm TB các môn, số đề đã chia sẻ.
 - **Ngân hàng đề:** nhập một lần **VNHSGE** (Dao và cộng sự, arXiv:2305.12199; dùng cho nghiên cứu/giáo dục, ghi nguồn trên từng câu) — **17.054 câu, 9 môn, khớp 100% số câu từng môn với nguồn**; 1.061 ảnh của bộ dữ liệu không chép vào hệ thống (chỉ lưu đường dẫn, phục vụ qua Java có kiểm quyền). GV nhập thêm Excel/CSV/GIFT/Moodle XML; tạo đề tay hoặc theo **ma trận** số câu × mức độ NB/TH/VD/VDC (tái lập theo seed); chia sẻ tổ → tổ trưởng đúng tổ duyệt; giao lớp (mở/đóng, số lần làm).
 - **Làm bài và chấm:** giờ tính phía server, hết giờ tự nộp, ẩn đáp án khi đang làm, không sửa sau nộp. Chấm tự động MCQ; đúng/sai 4 ý theo cách tính đề tốt nghiệp mới (đúng 1/2/3/4 ý → 10%/25%/50%/100% điểm câu); trả lời ngắn chuẩn hóa; tự luận GV chấm + nhận xét. Thống kê phổ điểm, tỉ lệ đúng từng câu, tiến độ ôn tập từng HS. **Điểm ôn tập không vào sổ điểm chính thức.**
 
@@ -205,16 +205,18 @@ Báo cáo số test theo từng loại, không cộng gộp (KH3 mục 5). Các 
 
 | Loại | Lệnh / cách chạy | Kết quả |
 |---|---|---|
-| Unit + integration backend | `mvnw test -DliveIntegration=true` trên DB `_test` mới | **312/312** đạt (68 bộ), gồm nâng cấp V28 trên dữ liệu điểm cũ, bộ tính TT22, TKB, thư viện (có test gọi nguồn thật kiểm 0 file ghi), ngân hàng đề |
+| Unit + integration backend | `mvnw test -DliveIntegration=true` trên DB `_test` mới | **314/314** đạt (69 bộ), gồm nâng cấp V28 trên dữ liệu điểm cũ, bộ tính TT22 (có điều chỉnh Điều 9.3, lên lớp Điều 12–13), TKB, thư viện (có test gọi nguồn thật kiểm 0 file ghi), ngân hàng đề |
 | Unit + component frontend | `npx vitest run` (2 lần liên tiếp) | **99/99** đạt (19 tệp) |
 | Build / lint frontend | `npm run build`, `npm run lint` | build đạt, **0 lỗi** lint |
-| E2E trình duyệt (bản chính) | Playwright Edge trên 5173 → 8080, dữ liệu V35 | **21/21** kịch bản: 8 chuỗi nghiệp vụ NV-01..08 + 14 vai trò ở 1440 và 390; 0 lỗi trang, 0 tràn ngang, 0 yêu cầu tới dlib.vn |
+| E2E trình duyệt (bản chính) | Playwright trên 5173 → 8080, dữ liệu V35 | **Edge 34/34, Chrome 13/13**: video demo 12 bước, CRUD giao diện 32 đối tượng, 63 trang × 1440/390, 8 chuỗi nghiệp vụ NV-01..08 có đối chiếu số liệu, 14 vai trò; 0 lỗi trang, 0 tràn ngang, 0 yêu cầu tới dlib.vn |
 | Đối chiếu khi chuyển backend | So JSON bản cũ ↔ Java | Trang chính **35/35**, thư viện **38/38** |
 | Kiểm tra dữ liệu | `seed_demo_school.py --verify` | **DL-01..18** đạt; seed 2 lần cùng SHA-256 (51 bảng) |
 | Kiểm nghiệp vụ độc lập (Claude) | Truy vấn SQL + gọi API thật | ĐTB khớp 100% (18.144 + 9.072); TKB 0 trùng; `late_days` 311/311; MCQ 24.864/24.864; tổng điểm 1.512/1.512; 0 file nội dung sách khi đọc; phân quyền 403/401 đúng |
 | Hiệu năng (dữ liệu đầy đủ) | Đo HTTP trên bản build | Sổ điểm lớp trung vị 86 ms; học bạ 3 năm 86 ms; bản in học bạ 102 ms; xếp TKB 531 ms; tra cứu sách 17 ms; quầy mượn 26 ms; báo cáo tổ 27 ms; thống kê đề 40 câu × 42 HS 25 ms — đều < 2 giây |
-| API & phân quyền tự động, tải ~50 người, bảo mật, sao lưu/khôi phục, cài máy mới, gói source | AGY-BE-M6 | Xem biên bản nghiệm thu (đợt 6) |
-| CRUD giao diện 32 đối tượng, mọi trang 1440/390, Edge + Chrome, video demo | AGY-M6 | Xem biên bản nghiệm thu (đợt 6) và `docs/acceptance/2026-11-28/` |
+| API & phân quyền tự động | 14 vai trò × 33 đối tượng | **260 đạt, 0 lỗi** (70 không áp dụng có lý do); dò 4.000 ID: 0 lộ dữ liệu; 10/10 hành động nhạy cảm có audit |
+| Phi chức năng | NF-01..06 | Tải 50 người × 2 phút: 18.457 yêu cầu, 0 lỗi 5xx, p95 ≈ 51 ms; CSRF/XSS/tệp sai loại/giới hạn tần suất đạt; đổi mật khẩu → phiên cũ 401; nguồn ngoài hỏng → bản lưu/502 rõ ràng; sao lưu–khôi phục khớp SHA-256; cài máy mới (tự initdb) đạt |
+| Gói mã nguồn | `check_source_package.py` | 2.254 tệp, 0 tệp nhạy cảm/cache |
+| Ảnh minh chứng | `docs/acceptance/2026-11-28/gallery.html` | 471 ảnh theo phân hệ/ca/vai trò + 12 video demo; biên bản `BIEN-BAN-NGHIEM-THU.md`: 60/61 đạt, 1 cần thầy cô |
 
 **Lỗi tìm thấy trong quá trình kiểm và đã sửa (có commit):** cầu thư viện cũ chặn mọi POST qua địa chỉ chung (chat, đăng nhập, mượn sách); giao diện tự hiện dữ liệu giả khi API trả 404/mất mạng (đã bỏ khỏi bản chạy thật); "chuyên đề học tập" bị làm thành môn riêng (sai TT22); dữ liệu năm hiện tại có điểm HK2 khi mới tháng 11; 3 môn chuyên đề chọn theo chữ cái; tin thư viện thiếu `homeItems` và sắp sai thứ tự khi dùng tệp dự phòng; script nạp lại dữ liệu lỗi khóa ngoại với thông báo do người dùng tạo. Mỗi lỗi có test hoặc kiểm tra chặn tái diễn.
 
