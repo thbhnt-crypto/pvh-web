@@ -526,6 +526,17 @@ public class FacilityService {
 
     public List<InventorySummaryDto> listInventories(Long academicYearId, UserPrincipal p) {
         requireFacilityManager(p);
+        if (academicYearId == null) {
+            return jdbc.query("""
+                    SELECT fi.*, ay.name AS year_name, u.full_name AS conducted_by_name,
+                           (SELECT count(*) FROM facility_inventory_items i WHERE i.inventory_id = fi.id) AS item_cnt,
+                           (SELECT count(*) FROM facility_inventory_items i WHERE i.inventory_id = fi.id AND (i.actual_qty <> i.expected_qty OR i.discrepancy_note IS NOT NULL)) AS disc_cnt
+                    FROM facility_inventories fi
+                    JOIN academic_years ay ON ay.id = fi.academic_year_id
+                    LEFT JOIN users u ON u.id = fi.conducted_by
+                    ORDER BY fi.inventory_date DESC, fi.id DESC
+                    """, (rs, i) -> mapInventorySummary(rs));
+        }
         return jdbc.query("""
                 SELECT fi.*, ay.name AS year_name, u.full_name AS conducted_by_name,
                        (SELECT count(*) FROM facility_inventory_items i WHERE i.inventory_id = fi.id) AS item_cnt,
@@ -533,9 +544,9 @@ public class FacilityService {
                 FROM facility_inventories fi
                 JOIN academic_years ay ON ay.id = fi.academic_year_id
                 LEFT JOIN users u ON u.id = fi.conducted_by
-                WHERE (? IS NULL OR fi.academic_year_id = ?)
+                WHERE fi.academic_year_id = ?
                 ORDER BY fi.inventory_date DESC, fi.id DESC
-                """, (rs, i) -> mapInventorySummary(rs), academicYearId, academicYearId);
+                """, (rs, i) -> mapInventorySummary(rs), academicYearId);
     }
 
     @Transactional

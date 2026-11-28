@@ -64,15 +64,25 @@ public class FeeService {
 
     public List<FeeCategoryDto> listCategories(Long academicYearId, UserPrincipal p) {
         Long yearId = academicYearId != null ? academicYearId : findCurrentAcademicYearId();
+        if (yearId == null) {
+            return jdbc.query("""
+                    SELECT fc.id, fc.code, fc.academic_year_id, ay.name AS year_name, fc.name,
+                           fc.fee_group, fc.amount_vnd, fc.due_date, fc.is_mandatory, fc.is_illustrative,
+                           fc.description, fc.status, fc.version, fc.created_at
+                    FROM fee_categories fc
+                    JOIN academic_years ay ON ay.id = fc.academic_year_id
+                    ORDER BY fc.academic_year_id DESC, fc.is_mandatory DESC, fc.id ASC
+                    """, (rs, i) -> mapCategory(rs));
+        }
         return jdbc.query("""
                 SELECT fc.id, fc.code, fc.academic_year_id, ay.name AS year_name, fc.name,
                        fc.fee_group, fc.amount_vnd, fc.due_date, fc.is_mandatory, fc.is_illustrative,
                        fc.description, fc.status, fc.version, fc.created_at
                 FROM fee_categories fc
                 JOIN academic_years ay ON ay.id = fc.academic_year_id
-                WHERE (? IS NULL OR fc.academic_year_id = ?)
+                WHERE fc.academic_year_id = ?
                 ORDER BY fc.academic_year_id DESC, fc.is_mandatory DESC, fc.id ASC
-                """, (rs, i) -> mapCategory(rs), yearId, yearId);
+                """, (rs, i) -> mapCategory(rs), yearId);
     }
 
     @Transactional
@@ -775,11 +785,17 @@ public class FeeService {
                 "SELECT st.student_code, u.full_name FROM students st JOIN users u ON u.id = st.id WHERE st.id = ?",
                 studentId);
 
-        List<Long> ids = jdbc.queryForList("""
-                SELECT id FROM fee_invoices
-                WHERE student_id = ? AND (? IS NULL OR academic_year_id = ?)
-                ORDER BY academic_year_id DESC, id DESC
-                """, Long.class, studentId, academicYearId, academicYearId);
+        List<Long> ids = academicYearId == null
+                ? jdbc.queryForList("""
+                        SELECT id FROM fee_invoices
+                        WHERE student_id = ?
+                        ORDER BY academic_year_id DESC, id DESC
+                        """, Long.class, studentId)
+                : jdbc.queryForList("""
+                        SELECT id FROM fee_invoices
+                        WHERE student_id = ? AND academic_year_id = ?
+                        ORDER BY academic_year_id DESC, id DESC
+                        """, Long.class, studentId, academicYearId);
         List<FeeInvoiceDto> invoices = ids.stream().map(this::loadInvoiceWithItems).toList();
         return new MyFeesResponse(
                 studentId, String.valueOf(stu.get("student_code")), String.valueOf(stu.get("full_name")),
