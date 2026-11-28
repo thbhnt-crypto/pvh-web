@@ -191,6 +191,10 @@ test.describe.serial(
 
         await evidence(page, 'TS-09', 1, 'R-GUEST', 'k1-thong-tin-tuyen-sinh-cong-khai');
 
+        await page.setViewportSize({ width: 390, height: 844 });
+        await evidence(page, 'TS-09', 2, 'R-GUEST', 'k1-thong-tin-tuyen-sinh-cong-khai-mobile-390');
+        await page.setViewportSize({ width: 1440, height: 900 });
+
         await page.route('**/api/v1/public/admission/news*', (route) => route.abort());
         await page.reload({ waitUntil: 'domcontentloaded' });
         await expect(page.locator('#pvh-k1-admissions-root')).toContainText(
@@ -554,6 +558,9 @@ test.describe.serial(
             page.getByText(/Chế độ xem dành cho Giáo viên chủ nhiệm/i)
           ).toBeVisible({ timeout: 20000 });
           await evidence(page, 'TS-08', 1, 'R-GVCN', 'gvcn-xem-lop-10-moi-da-cong-bo');
+
+          await page.setViewportSize({ width: 390, height: 844 });
+          await evidence(page, 'TS-08', 2, 'R-GVCN', 'gvcn-xem-lop-10-moi-mobile-390');
         }
       );
     });

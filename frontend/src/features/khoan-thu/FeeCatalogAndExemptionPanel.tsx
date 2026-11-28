@@ -84,7 +84,7 @@ export const FeeCatalogAndExemptionPanel: React.FC<FeeCatalogAndExemptionPanelPr
   const [dueDate, setDueDate] = useState('2026-10-31');
   const [allowExemption, setAllowExemption] = useState(true);
   const [legalBasis, setLegalBasis] = useState(
-    'Nghị định 81/2021/NĐ-CP & Nghị quyết HĐND TP.HCM (mức minh họa)'
+    'Nghị định 238/2025/NĐ-CP & Nghị quyết HĐND TP.HCM (mức minh họa)'
   );
   const [catalogSubmitting, setCatalogSubmitting] = useState(false);
   const [catalogFormError, setCatalogFormError] = useState<string | null>(null);

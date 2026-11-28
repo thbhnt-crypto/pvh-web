@@ -147,6 +147,9 @@ test.describe.serial('AGY-M12 Phần A — Thi đua · Văn thư · Nghỉ phép
           page.locator('.ant-tabs-tabpane-active .ant-table-tbody tr.ant-table-row').first()
         ).toBeVisible({ timeout: 15000 });
         await evidence(page, 'VT-02', 1, 'R-VP', 'van-phong-lich-cong-tac-tuan');
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        await evidence(page, 'VT-02', 2, 'R-VP', 'van-phong-van-thu-lich-tuan-mobile-390');
       }
     );
 
@@ -213,6 +216,9 @@ test.describe.serial('AGY-M12 Phần A — Thi đua · Văn thư · Nghỉ phép
         });
         expect(await page.getByRole('button', { name: /^Duyệt$/ }).count()).toBe(0);
         await evidence(page, 'NP-03', 1, 'R-TTCM', 'to-truong-chi-xem-don-nghi-phep-to');
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        await evidence(page, 'NP-03', 2, 'R-TTCM', 'to-truong-nghi-phep-to-mobile-390');
       }
     );
   });
