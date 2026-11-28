@@ -28,6 +28,7 @@ export default defineConfig({
     'pvh-m11-totnghiep.spec.ts',
     'pvh-m12-vanhanh-a.spec.ts',
     'pvh-m12-vanhanh-b.spec.ts',
+    'pvh-nt6-demo-videos.spec.ts',
   ],
   timeout: 180000,
   expect: {

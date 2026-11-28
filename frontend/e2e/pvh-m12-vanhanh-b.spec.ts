@@ -112,6 +112,9 @@ test.describe.serial('AGY-M12 Phần B — Đánh giá GV · Tư vấn tâm lý 
           timeout: 15000,
         });
         await evidence(page, 'DG-03', 1, 'R-GVCN', 'giao-vien-chi-xem-phieu-danh-gia-ban-than');
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        await evidence(page, 'DG-03', 2, 'R-GVCN', 'giao-vien-phieu-danh-gia-mobile-390');
       }
     );
 
@@ -321,6 +324,9 @@ test.describe.serial('AGY-M12 Phần B — Đánh giá GV · Tư vấn tâm lý 
         const wb = readXlsxWorkbook(buffer);
         expect(wb.sheets.length).toBe(4);
         await evidence(page, 'BC-03', 1, 'R-BGH', 'bgh-xuat-excel-4-bieu-gui-so');
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        await evidence(page, 'BC-03', 2, 'R-BGH', 'bgh-bao-cao-so-mobile-390');
       }
     );
 

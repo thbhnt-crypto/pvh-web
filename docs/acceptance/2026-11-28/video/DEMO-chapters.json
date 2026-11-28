@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-28T03:48:42.024Z",
+  "generatedAt": "2026-11-28T13:59:46.092Z",
   "baseUrl": "http://127.0.0.1:5173",
   "viewport": "1440x900",
-  "dataset": "demo_school_* (504 active students, 12 classes, 52 staff)",
-  "totalSteps": 12,
-  "totalDurationSeconds": 163.9,
+  "dataset": "demo_school_* (V1–V49 · KH1–KH6 hoàn chỉnh)",
+  "totalSteps": 17,
+  "totalDurationSeconds": 265.6,
   "chapters": [
     {
       "step": 1,
@@ -73,7 +73,7 @@
       "step": 8,
       "code": "DEMO-08",
       "role": "Tổ trưởng Tổ Toán (Đỗ Ngọc Anh)",
-      "title": "Quản lý Tổ Toán: Kế hoạch chuyên môn, 6 Biên bản họp định kỳ (TT32) & Duyệt đề GV chia sẻ",
+      "title": "Quản lý Tổ Toán: Kế hoạch chuyên môn, 6 Biên bản họp định kỳ (TT15/2026) & Duyệt đề GV chia sẻ",
       "file": "DEMO-08.webm",
       "durationSeconds": 13.3,
       "sizeBytes": 5190999
@@ -113,6 +113,51 @@
       "file": "DEMO-12.webm",
       "durationSeconds": 6.7,
       "sizeBytes": 1477985
+    },
+    {
+      "step": 13,
+      "code": "DEMO-13",
+      "role": "Học sinh 12A1 & Ban Giám hiệu",
+      "title": "Trợ lý AI nhà trường 3 tầng: Tra cứu TKB/điểm Tầng 1, Quy chế TT22 Tầng 2 & Chặn phạm vi/tư vấn bảo mật",
+      "file": "DEMO-13.webm",
+      "durationSeconds": 17.9,
+      "sizeBytes": 7555140
+    },
+    {
+      "step": 14,
+      "code": "DEMO-14",
+      "role": "Khách & Giáo vụ (Huỳnh Hữu Bảo)",
+      "title": "Tuyển sinh lớp 10 quy trình 6 bước: Cổng công khai K1, 168 HS trúng tuyển, Xếp lớp ≤45 HS (TT15/2026) & Bản in A4",
+      "file": "DEMO-14.webm",
+      "durationSeconds": 28.2,
+      "sizeBytes": 9823547
+    },
+    {
+      "step": 15,
+      "code": "DEMO-15",
+      "role": "Giáo vụ (Huỳnh Hữu Bảo)",
+      "title": "Kỳ thi tập trung: Phòng thi ≤24 thí sinh trộn lớp, Sơ đồ chỗ ngồi & SBD, Phân công coi thi và Đồng bộ sổ điểm TT22",
+      "file": "DEMO-15.webm",
+      "durationSeconds": 16.1,
+      "sizeBytes": 4236877
+    },
+    {
+      "step": 16,
+      "code": "DEMO-16",
+      "role": "GVBM Toán (Đỗ Ngọc Anh) & Giáo vụ",
+      "title": "Sổ đầu bài điện tử & Lịch báo giảng: Ghi sổ tiết theo PPCT, Sổ lớp dạng giấy, Bản in A4 (TT15/2026) & Duyệt tuần",
+      "file": "DEMO-16.webm",
+      "durationSeconds": 23.2,
+      "sizeBytes": 6791312
+    },
+    {
+      "step": 17,
+      "code": "DEMO-17",
+      "role": "Hiệu trưởng (Đỗ Khánh Chi)",
+      "title": "Kết chuyển năm học mới (Chỉ xem trước): Tiền kiểm điều kiện, Chạy thử dự kiến sĩ số & Lịch sử kết chuyển các năm",
+      "file": "DEMO-17.webm",
+      "durationSeconds": 16.3,
+      "sizeBytes": 5344421
     }
   ]
 }
