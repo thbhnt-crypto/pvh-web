@@ -373,7 +373,7 @@ public class AcademicService {
                     : (!Objects.equals(oldClassId, c.getId()) ? "Chuyển lớp giữa kỳ trong năm học" : "Cập nhật trạng thái học vụ");
             jdbc.update("""
                     INSERT INTO student_status_history (student_id, from_status, to_status, from_class_id, to_class_id, effective_date, reason, actor_id)
-                    VALUES (?, ?, ?, ?, ?, CURRENT_DATE, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, CURRENT_DATE, ?, (SELECT id FROM users WHERE id = ?))
                     """, s.getId(), histFrom, histTo, oldClassId, c.getId(), reason, actorId);
             jdbc.update("UPDATE students SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", histTo, s.getId());
         }
