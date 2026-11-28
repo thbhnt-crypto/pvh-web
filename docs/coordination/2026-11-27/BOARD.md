@@ -38,7 +38,7 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | 2 | MAI | **Trợ lý AI chạy được** (dữ liệu theo quyền + quy chế + Gemini `gemini-4-hydrogen` tùy chọn) | KH5 ★ | **Gộp 15:40; đang sửa MAI-R2 (10 lỗi Claude) hạn 16:40** |
 | 3 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | KH5 #1–2 | 18:15 (dự kiến 19:00–19:15) |
 | 4 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | KH5 #3–6 | dự kiến 21:15–21:30 |
-| 5 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2); kết chuyển năm học | KH6 mức 1 | +2,5 giờ |
+| 5 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2); kết chuyển năm học — **backend: [CODEX-M10](tasks/CODEX-M10.md) song song từ 16:35**; UI: AGY sau M9 | KH6 mức 1 | song song |
 | 6 | M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | KH6 mức 1 | +1,5 giờ |
 | 7 | [M12 gọn](tasks/AGY-BE-M12.md) | **Gộp M13, bản gọn** — 8 phân hệ: thi đua; văn thư + lịch công tác; nghỉ phép → dạy thay; họp PH; đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo Sở | KH6 mức 2 + 3 | +2,5 giờ |
 | 8 | ~~M13~~ | Đã gộp vào M12 gọn (28/11 16:30) | — | — |
@@ -86,3 +86,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 14:08 — Gộp M7 (BE 322/322, FE 111/111). Claude kiểm độc lập trên bản chính: xuất sổ điểm 11A1 Toán → nhập lại không đổi điểm (md5 trùng); sửa 1 ô → đúng 1 ô cập nhật; điểm 11 bị chặn; token sai 400 PREVIEW_MISMATCH; HS xuất 403; TKB toàn trường + quá hạn xuất được; nhập sách 2 bản → mã vạch TVB-xxxx-001/002, gửi lại 409 ALREADY_IMPORTED. Xóa sách KT-, nạp lại sạch DL-01..18 đạt. Chuyển MAI.
 - 28/11 15:45 — Gộp MAI (BE 324/324, FE 115/115, lint 0 lỗi). Claude kiểm 34 câu/7 vai trò trên bản chính: đúng phạm vi + quy chế nguyên văn; 10 lỗi (mã HS sang Gemini, đếm 429 gấp đôi, IP sau proxy, chuyên cần sai, gợi ý BGH không trả lời, 'hôm nay dạy tiết nào', thứ tự lịch, tầng 2 lạc đề, LaTeX/mã thô) → AGY-BE MAI-R2 hạn 16:40. Giao AGY-M8; M8 lùi 18:15.
 - 28/11 16:30 — Người dùng duyệt **gộp M12 + M13 thành bản gọn** (8 phân hệ, mỗi phân hệ 1 trang chính, đủ chức năng chính + dữ liệu, ~2,5 giờ). Phiếu AGY-BE-M12/AGY-M12 viết lại; AGY-BE-M13/AGY-M13 đánh dấu đã gộp. Hàng đợi: MAI-R2 → M8 → M9 → M10 → M11 → M12 gọn → NT-6.
+- 28/11 16:35 — Người dùng yêu cầu chia thêm cho Codex. Giao **CODEX-M10** (backend + seed tuyển sinh/kết chuyển) chạy song song; migration tên tạm V900/V901 (Claude đánh số lại khi gộp), seed tách `seed_m10.sql`, module mới. AGY-BE: MAI-R2 → M8 → M9 → M11 → M12 gọn.
