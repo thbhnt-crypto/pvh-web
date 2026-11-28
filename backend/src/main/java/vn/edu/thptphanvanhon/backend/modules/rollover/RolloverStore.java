@@ -142,10 +142,17 @@ class RolloverStore {
         return jdbc.query("SELECT id FROM terms WHERE is_current", (r,n) -> r.getLong(1)).stream().findFirst().orElse(null);
     }
 
+    boolean legacyTargetUnchanged(long target,String expectedName) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS(SELECT FROM academic_years WHERE id=? AND name=? AND is_current
+                    AND updated_at=created_at)
+                """,Boolean.class,target,expectedName));
+    }
+
     String fingerprint(long year, boolean gradebooks) {
         String base = jdbc.queryForObject("""
                 SELECT jsonb_build_object(
-                    'year',(SELECT to_jsonb(y) FROM academic_years y WHERE id=q.y),
+                    'year',q.y,
                     'terms',(SELECT jsonb_agg(t ORDER BY t.id) FROM terms t WHERE t.academic_year_id=q.y),
                     'classes',(SELECT jsonb_agg(c ORDER BY c.id) FROM classes c WHERE c.academic_year_id=q.y),
                     'enrollments',(SELECT jsonb_agg(e ORDER BY e.id) FROM enrollments e WHERE e.academic_year_id=q.y),

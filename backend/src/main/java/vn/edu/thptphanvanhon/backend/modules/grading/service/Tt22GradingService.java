@@ -797,6 +797,12 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         List<SubjectMeta> termSubjects = loadClassSubjectsForTerm(schoolClass, changedTerm);
         List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass, yearTerms);
 
+        // A finalized summer reassessment is the effective annual revision. Semester grades stay intact.
+        Set<Long> reviewedAnnual = Set.copyOf(jdbc.queryForList("""
+                SELECT student_id FROM retest_cases WHERE academic_year_id=? AND class_id=?
+                  AND status='FINALIZED' AND seed_key IS NULL
+                """, Long.class, year.getId(), schoolClass.getId()));
+
         Map<Long, int[]> termAbsences = loadAbsencesByStudent(year.getId(), changedTerm.getStartDate(), changedTerm.getEndDate(), studentIds);
         Map<Long, int[]> yearAbsences = (hk1 != null && hk2 != null)
                 ? loadAbsencesByStudent(year.getId(), year.getStartDate(), year.getEndDate(), studentIds)
@@ -833,7 +839,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                     existingTerm == null ? null : existingTerm.homeroomComment(),
                     termAward == null ? null : termAward.name());
 
-            if (hk1 != null && hk2 != null) {
+            if (hk1 != null && hk2 != null && !reviewedAnnual.contains(studentId)) {
                 Map<String, StoredSubjectResult> hk1Map = loadStudentSubjectTermResults(studentId, hk1.getId());
                 Map<String, StoredSubjectResult> hk2Map = loadStudentSubjectTermResults(studentId, hk2.getId());
                 List<Result> annualSubjResults = new ArrayList<>(yearSubjects.size());

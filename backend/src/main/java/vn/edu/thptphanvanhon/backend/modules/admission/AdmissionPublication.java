@@ -23,6 +23,7 @@ import static vn.edu.thptphanvanhon.backend.modules.admission.AdmissionStore.*;
 @Transactional(readOnly = true)
 class AdmissionPublication {
     private final AdmissionStore store;
+    private final AdmissionService admission;
     private final AdmissionPlacement placement;
     private final PasswordEncoder passwords;
     private final MailQueue mail;
@@ -66,6 +67,7 @@ class AdmissionPublication {
                 throw conflict("STUDENT_IDENTITY_EXISTS", "Có mã định danh học sinh đã được sử dụng. Cần rà soát hồ sơ.");
             }
         }
+        admission.trackDemoDeliveries(c);
         int invited = 0;
         for (var row : rows) {
             var a = row.application();
@@ -84,6 +86,7 @@ class AdmissionPublication {
         for (var cls : plan.classes()) {
             if (cls.teacherId() != null) {
                 String email = store.sql().queryForObject("SELECT email FROM users WHERE id=?", String.class, cls.teacherId());
+                if (c.demo() && (email == null || !email.toLowerCase(Locale.ROOT).endsWith(".test"))) continue;
                 mail.enqueue(email, "Danh sách lớp " + cls.className() + " đã công bố",
                         "Danh sách lớp mới đã có trong mục Tuyển sinh của cổng trường.", Duration.ofDays(7));
             }
