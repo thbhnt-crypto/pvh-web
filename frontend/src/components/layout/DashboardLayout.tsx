@@ -27,6 +27,9 @@ import {
   FileCheck2,
   UserPlus,
   RefreshCw,
+  HeartPulse,
+  Wallet,
+  Wrench,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
@@ -168,6 +171,44 @@ export const DashboardLayout: React.FC = () => {
     'giao_vu'
   );
 
+  // KH5 M9: Y tế học đường — Nhân viên Y tế, BGH, GVCN (chỉ cảnh báo), Phụ huynh, Học sinh
+  const canViewSchoolHealth = hasRoleId(
+    'y_te',
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'gv_chunhiem',
+    'guardian',
+    'parent',
+    'student'
+  );
+
+  // KH5 M9: Khoản thu mô phỏng — Kế toán, BGH, GVCN (lớp mình), Phụ huynh, Học sinh
+  const canViewSchoolFees = hasRoleId(
+    'ke_toan',
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'gv_chunhiem',
+    'guardian',
+    'parent',
+    'student'
+  );
+
+  // KH5 M9: Cơ sở vật chất & Thiết bị — Văn phòng, Giáo vụ, BGH, Tổ trưởng/phó, GVCN, GVBM/GV
+  const canViewFacilities = hasRoleId(
+    'van_phong',
+    'giao_vu',
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'to_truong',
+    'to_pho',
+    'gv_chunhiem',
+    'gv_bomon',
+    'teacher'
+  );
+
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
       ? [
@@ -244,6 +285,15 @@ export const DashboardLayout: React.FC = () => {
     ...(access.canViewYouth
       ? [{ key: '/portal/doan-truong', icon: <Flag size={18} />, label: 'Đoàn trường & Thi đua' }]
       : []),
+    ...(canViewSchoolHealth
+      ? [{ key: '/portal/y-te', icon: <HeartPulse size={18} />, label: 'Y tế học đường' }]
+      : []),
+    ...(canViewSchoolFees
+      ? [{ key: '/portal/khoan-thu', icon: <Wallet size={18} />, label: 'Khoản thu & Miễn giảm' }]
+      : []),
+    ...(canViewFacilities
+      ? [{ key: '/portal/co-so-vat-chat', icon: <Wrench size={18} />, label: 'Cơ sở vật chất & Thiết bị' }]
+      : []),
     ...(access.canViewReports
       ? [{ key: '/portal/bao-cao', icon: <BarChart3 size={18} />, label: 'Báo cáo & Thống kê BGH' }]
       : []),
@@ -304,6 +354,9 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewExamBank ? ['/portal/ngan-hang-de'] : []),
     ...(canViewAdmissions ? ['/portal/tuyen-sinh'] : []),
     ...(canViewYearRollover ? ['/portal/ket-chuyen'] : []),
+    ...(canViewSchoolHealth ? ['/portal/y-te'] : []),
+    ...(canViewSchoolFees ? ['/portal/khoan-thu'] : []),
+    ...(canViewFacilities ? ['/portal/co-so-vat-chat'] : []),
   ];
 
   const selectedMenuKey =
@@ -395,6 +448,9 @@ export const DashboardLayout: React.FC = () => {
     if (pathname.startsWith('/portal/ngan-hang-de')) return 'Ngân hàng đề & Ôn tập';
     if (pathname.startsWith('/portal/bai-tap')) return 'Học trực tuyến & Quiz';
     if (pathname.startsWith('/portal/doan-truong')) return 'Đoàn trường & Thi đua';
+    if (pathname.startsWith('/portal/y-te')) return 'Y tế học đường';
+    if (pathname.startsWith('/portal/khoan-thu')) return 'Khoản thu & Miễn giảm';
+    if (pathname.startsWith('/portal/co-so-vat-chat')) return 'Cơ sở vật chất & Thiết bị';
     if (pathname.startsWith('/portal/bao-cao')) return 'Báo cáo & Thống kê BGH';
     if (pathname.startsWith('/portal/thong-bao')) return 'Hộp thông báo';
     if (pathname.startsWith('/portal/tro-ly-ai')) return 'Trợ lý AI Nhà trường';

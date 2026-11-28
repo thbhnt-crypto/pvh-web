@@ -51,6 +51,9 @@ const ExamSessionRoutes = React.lazy(() => import('./features/ky-thi/ExamSession
 const AdmissionRoutes = React.lazy(() => import('./features/tuyen-sinh/AdmissionRoutes').then(m => ({ default: m.AdmissionRoutes })));
 const PublicAdmissionLookupPage = React.lazy(() => import('./features/tuyen-sinh/PublicAdmissionLookupPage').then(m => ({ default: m.PublicAdmissionLookupPage })));
 const YearRolloverRoutes = React.lazy(() => import('./features/ket-chuyen/YearRolloverRoutes').then(m => ({ default: m.YearRolloverRoutes })));
+const SchoolHealthRoutes = React.lazy(() => import('./features/y-te/SchoolHealthRoutes').then(m => ({ default: m.SchoolHealthRoutes })));
+const SchoolFeeRoutes = React.lazy(() => import('./features/khoan-thu/SchoolFeeRoutes').then(m => ({ default: m.SchoolFeeRoutes })));
+const FacilitiesRoutes = React.lazy(() => import('./features/csvc/FacilitiesRoutes').then(m => ({ default: m.FacilitiesRoutes })));
 const SubjectDepartmentPage = React.lazy(() => import('./features/to-chuyen-mon/SubjectDepartmentPage').then(m => ({ default: m.SubjectDepartmentPage })));
 const ExamBankRoutes = React.lazy(() => import('./features/ngan-hang-de/ExamBankRoutes').then(m => ({ default: m.ExamBankRoutes })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
@@ -176,6 +179,9 @@ export const App: React.FC = () => {
                 <Route path="/portal/bai-tap" element={<LearningPage />} />
                 <Route path="/portal/doan-truong" element={<YouthPage />} />
                 <Route path="/portal/bao-cao" element={<ReportsPage />} />
+                <Route path="/portal/y-te/*" element={<SchoolHealthRoutes />} />
+                <Route path="/portal/khoan-thu/*" element={<SchoolFeeRoutes />} />
+                <Route path="/portal/co-so-vat-chat/*" element={<FacilitiesRoutes />} />
                 <Route path="/portal/thong-bao" element={<NotificationsPage />} />
                 <Route path="/portal/tro-ly-ai" element={<AiPage />} />
                 <Route path="/portal/nghien-cuu-ai" element={<PrivateRoute requiredRoles={['admin', 'principal']}><ResearchPage /></PrivateRoute>} />
