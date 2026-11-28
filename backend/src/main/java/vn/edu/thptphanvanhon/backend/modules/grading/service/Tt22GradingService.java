@@ -271,11 +271,17 @@ public class Tt22GradingService implements GradeChangeCallbacks {
     }
 
     private static BigDecimal effectiveNumericCell(Score first, Score makeup) {
-        if (makeup != null && "NONE".equals(makeup.getAbsenceType()) && makeup.getValue() != null) {
-            return makeup.getValue();
-        }
-        if (first == null || "EXCUSED".equals(first.getAbsenceType())) {
+        if (first == null) {
             return null;
+        }
+        if ("EXCUSED".equals(first.getAbsenceType())) {
+            if (makeup == null || "EXCUSED".equals(makeup.getAbsenceType())) {
+                return null;
+            }
+            if ("UNEXCUSED".equals(makeup.getAbsenceType())) {
+                return BigDecimal.ZERO.setScale(1, RoundingMode.UNNECESSARY);
+            }
+            return makeup.getValue();
         }
         if ("UNEXCUSED".equals(first.getAbsenceType())) {
             return BigDecimal.ZERO.setScale(1, RoundingMode.UNNECESSARY);
@@ -462,9 +468,22 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 .collect(Collectors.toMap(e -> e.getStudent().getId(), Enrollment::getStudent));
 
         Map<String, Score> existingCells = new HashMap<>();
+        Map<String, String> effectiveFirstAbsence = new HashMap<>();
         if (!allowedAssessments.isEmpty()) {
             scores.findByAssessmentIdInOrderByAssessmentIdAscAttemptAsc(allowedAssessments.keySet())
-                    .forEach(sc -> existingCells.put(sc.getAssessment().getId() + ":" + sc.getStudent().getId() + ":" + sc.getAttempt(), sc));
+                    .forEach(sc -> {
+                        existingCells.put(sc.getAssessment().getId() + ":" + sc.getStudent().getId() + ":" + sc.getAttempt(), sc);
+                        if (sc.getAttempt() == 1) {
+                            effectiveFirstAbsence.put(sc.getAssessment().getId() + ":" + sc.getStudent().getId(),
+                                    sc.getAbsenceType() == null ? "NONE" : sc.getAbsenceType());
+                        }
+                    });
+        }
+        for (CellScoreInput cell : input.scores()) {
+            if (cell.attempt() != null && cell.attempt() == 1) {
+                effectiveFirstAbsence.put(cell.assessmentId() + ":" + cell.studentId(),
+                        cell.absenceType() == null ? "NONE" : cell.absenceType());
+            }
         }
 
         Set<String> seenInBatch = new HashSet<>();
@@ -479,8 +498,17 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 throw invalid("Cột điểm không thuộc sổ điểm lớp–môn–kỳ này");
             }
             int attempt = cell.attempt();
+            if (attempt < 1 || attempt > 2) {
+                throw invalid("Lần kiểm tra chỉ nhận giá trị 1 hoặc 2");
+            }
             if ("TX".equals(a.getAssessmentType()) && attempt > 1) {
                 throw invalid("Cột điểm thường xuyên không có lần thi bù");
+            }
+            if (attempt == 2) {
+                String l1Absence = effectiveFirstAbsence.get(cell.assessmentId() + ":" + cell.studentId());
+                if (!"EXCUSED".equals(l1Absence)) {
+                    throw invalid("Chỉ được nhập điểm kiểm tra bù (lần 2) khi học sinh vắng có phép (EXCUSED) ở lần 1 theo khoản 4 Điều 7 Thông tư 22/2021/TT-BGDĐT");
+                }
             }
             String slotKey = cell.assessmentId() + ":" + cell.studentId() + ":" + attempt;
             if (!seenInBatch.add(slotKey)) {
@@ -1124,14 +1152,15 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                     "Kết quả học tập hoặc rèn luyện cả năm chưa hoàn tất để ký duyệt");
         }
 
-        Long unlockedCount = jdbc.queryForObject("""
-                SELECT count(*) FROM gradebooks
-                WHERE class_id = ? AND term_id IN (SELECT id FROM terms WHERE academic_year_id = ?)
-                  AND status = 'OPEN'
-                """, Long.class, schoolClass.getId(), academicYearId);
-        if (unlockedCount != null && unlockedCount > 0) {
-            throw new AppException(HttpStatus.CONFLICT, "GRADEBOOK_NOT_LOCKED",
-                    "Còn sổ điểm bộ môn chưa khóa trong năm học, không thể ký học bạ");
+        for (Term t : yearTerms) {
+            List<SubjectMeta> reqSubjects = loadClassSubjectsForTerm(schoolClass, t);
+            for (SubjectMeta m : reqSubjects) {
+                GradebookRow gbRow = loadGradebookRow(schoolClass.getId(), t.getId(), m.id(), false);
+                if (gbRow == null || "OPEN".equals(gbRow.status())) {
+                    throw new AppException(HttpStatus.CONFLICT, "GRADEBOOK_NOT_LOCKED",
+                            "Còn sổ điểm bộ môn chưa khóa trong năm học (" + m.name() + " - " + t.getName() + "), không thể ký học bạ");
+                }
+            }
         }
 
         SignoffRow current = loadSignoffForUpdate(studentId, academicYearId);

@@ -213,11 +213,14 @@ public class GradeService {
                 first = s;
             }
         }
-        if (second != null && "NONE".equals(second.getAbsenceType())
-                && (second.getValue() != null || second.getCommentValue() != null)) {
-            return second;
+        if (first != null && "EXCUSED".equals(first.getAbsenceType()) && second != null) {
+            if ("UNEXCUSED".equals(second.getAbsenceType())
+                    || ("NONE".equals(second.getAbsenceType())
+                    && (second.getValue() != null || second.getCommentValue() != null))) {
+                return second;
+            }
         }
-        return first != null ? first : second;
+        return first;
     }
 
     private void write(Assessment a, UserPrincipal p) {

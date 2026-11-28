@@ -82,12 +82,17 @@ public final class Tt22Calculator {
     }
 
     private static Result effective(Mode mode, Attempt first, Attempt makeup) {
-        var replacement = assessed(mode, makeup);
-        if (replacement.complete()) {
-            return replacement;
-        }
-        if (first == null || first.absence() == Absence.EXCUSED) {
+        if (first == null) {
             return INCOMPLETE;
+        }
+        if (first.absence() == Absence.EXCUSED) {
+            if (makeup == null || makeup.absence() == Absence.EXCUSED) {
+                return INCOMPLETE;
+            }
+            if (makeup.absence() == Absence.UNEXCUSED) {
+                return mode == Mode.SCORE ? new Result(BigDecimal.ZERO, null, true) : new Result(null, Comment.CHUA_DAT, true);
+            }
+            return assessed(mode, makeup);
         }
         if (first.absence() == Absence.UNEXCUSED) {
             return mode == Mode.SCORE ? new Result(BigDecimal.ZERO, null, true) : new Result(null, Comment.CHUA_DAT, true);
@@ -106,14 +111,13 @@ public final class Tt22Calculator {
     }
 
     public static Result year(Mode mode, Result first, Result second) {
-        if (second == null || !second.complete()) {
+        if (first == null || !first.complete() || second == null || !second.complete()) {
             return INCOMPLETE;
         }
         if (mode == Mode.COMMENT) {
             return new Result(null, second.comment(), true);
         }
-        return first == null || !first.complete() ? INCOMPLETE
-                : new Result(round(first.average().add(second.average().multiply(TWO)), THREE), null, true);
+        return new Result(round(first.average().add(second.average().multiply(TWO)), THREE), null, true);
     }
 
     public static Level learning(List<Result> subjects, LearningRules rules) {
