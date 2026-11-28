@@ -62,3 +62,5 @@ Tài khoản tư vấn trong seed là `demo_school_staff_0001`, có thêm vai tr
 - Chỉ lưu tên minh chứng BDTX. Hoạt động CLB và quy trình trường tổ chức cần giáo viên xác nhận khi nghiệm thu.
 - File Excel là bốn biểu đối chiếu nội bộ, cần xác nhận mẫu cụ thể khi chuyển qua hệ thống của Sở.
 - Code mới nằm trong `modules/staffeval,counseling,clubs,sdoreports`; migration V47/V48. Seed, reset, verify ở ba file M12B. Điểm dùng chung duy nhất là danh sách seed/reset/verify trong `seed_demo_school.py`, đã giữ phần M9/M10/M11.
+
+Nâng cấp thử schema từ V35 tới bộ migration hiện tại của M12B đã qua, giữ nguyên tám dòng đại diện ở các bảng cũ. Lượt thử có V1–V45 và V47–V48. Phiên bản tích hợp với V46 của Phần A sẽ được đối chiếu lại ở NT-6. [Minh chứng nâng cấp](../evidence/CODEX-M12B/v35-upgrade-smoke.txt).

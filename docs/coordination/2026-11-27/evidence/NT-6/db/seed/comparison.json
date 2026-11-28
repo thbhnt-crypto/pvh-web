@@ -1,0 +1,1079 @@
+{
+  "canonicalVerifiers": {
+    "verify-demo-school": {
+      "checks": 24,
+      "identical": true,
+      "tables": 77
+    },
+    "verify_m10": {
+      "checks": 7,
+      "identical": true,
+      "tables": 7
+    },
+    "verify_m11": {
+      "checks": 8,
+      "identical": true,
+      "tables": 7
+    },
+    "verify_m12b": {
+      "checks": 8,
+      "identical": true,
+      "tables": 9
+    }
+  },
+  "rawHashDifferences": [
+    "admission_applications",
+    "admission_campaigns",
+    "admission_offers",
+    "admission_placement_classes",
+    "admission_public_news",
+    "admission_sync_logs",
+    "assessments",
+    "attendance_records",
+    "attendance_sessions",
+    "book_copies",
+    "book_titles",
+    "classes",
+    "content_posts",
+    "counseling_appointments",
+    "counseling_records",
+    "department_members",
+    "departments",
+    "dept_meeting_attendees",
+    "dept_meetings",
+    "dept_plans",
+    "enrollments",
+    "exam_candidates",
+    "exam_registrations",
+    "exam_room_proctors",
+    "exam_rooms",
+    "exam_schedules",
+    "exam_sessions",
+    "facility_assets",
+    "facility_bookings",
+    "facility_inventories",
+    "facility_inventory_items",
+    "facility_maintenance_tickets",
+    "fee_categories",
+    "fee_invoice_items",
+    "fee_invoices",
+    "gradebooks",
+    "graduation_archive_years",
+    "graduation_candidates",
+    "graduation_exams",
+    "guardian_student_links",
+    "guardians",
+    "health_checkups",
+    "knowledge_sources",
+    "leave_requests",
+    "leave_reviews",
+    "lesson_log_absences",
+    "lesson_log_synced_session_absences",
+    "lesson_log_unlock_requests",
+    "lesson_log_weeks",
+    "lesson_logs",
+    "lib_digital_loans",
+    "lib_reading_progress",
+    "library_cards",
+    "loan_requests",
+    "loans",
+    "medical_room_visits",
+    "multichannel_deliveries",
+    "notification_preferences",
+    "qb_attempt_answers",
+    "qb_attempts",
+    "qb_exam_assignments",
+    "qb_exam_questions",
+    "qb_exams",
+    "qb_options",
+    "qb_questions",
+    "retest_cases",
+    "retest_revisions",
+    "retest_subjects",
+    "rooms",
+    "school_club_attendance",
+    "school_club_meetings",
+    "school_club_memberships",
+    "school_clubs",
+    "scores",
+    "sdo_reporting_periods",
+    "staff_evaluations",
+    "staff_profiles",
+    "staff_rewards",
+    "staff_training_entries",
+    "staff_work_history",
+    "student_disciplines",
+    "student_family_members",
+    "student_fee_exemptions",
+    "student_health_profiles",
+    "student_rewards",
+    "student_status_history",
+    "student_subject_choices",
+    "student_term_results",
+    "student_year_results",
+    "students",
+    "subject_combination_items",
+    "subject_combination_study_topics",
+    "subject_combinations",
+    "subject_term_results",
+    "subject_year_results",
+    "teacher_unavailability",
+    "teaching_assignments",
+    "timetable_entries",
+    "timetable_requirements",
+    "timetable_versions",
+    "timetable_violations",
+    "transcript_signoffs",
+    "user_role_scopes",
+    "users",
+    "year_rollover_graduations",
+    "year_rollover_runs"
+  ],
+  "rawTables": {
+    "academic_years": {
+      "rows": 4,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "administrative_attachments": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "administrative_request_messages": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "administrative_requests": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "admission_applications": {
+      "rows": 185,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "admission_campaigns": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "admission_demo_deliveries": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "admission_offers": {
+      "rows": 8,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "admission_placement_classes": {
+      "rows": 4,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "admission_public_news": {
+      "rows": 6,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "admission_sync_logs": {
+      "rows": 1,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "ai_answer_receipts": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "ai_feedback": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "ai_ingestion_jobs": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "ai_model_releases": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "ai_request_nonces": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "assessments": {
+      "rows": 3720,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "assignment_students": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "attendance_changes": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "attendance_records": {
+      "rows": 48888,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "attendance_sessions": {
+      "rows": 1164,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "audit_logs": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "book_copies": {
+      "rows": 1000,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "book_titles": {
+      "rows": 300,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "borrowing_requests": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "class_assignments": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "classes": {
+      "rows": 38,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "content_approval_actions": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "content_categories": {
+      "rows": 5,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "content_gallery": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "content_posts": {
+      "rows": 6,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "content_revisions": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "counseling_appointments": {
+      "rows": 30,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "counseling_records": {
+      "rows": 24,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "curriculum_lessons": {
+      "rows": 3888,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "department_members": {
+      "rows": 61,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "departments": {
+      "rows": 17,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "dept_meeting_attendees": {
+      "rows": 252,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "dept_meetings": {
+      "rows": 56,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "dept_plans": {
+      "rows": 64,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "document_access_rules": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "document_revisions": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "documents": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "email_verification_tokens": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "enrollments": {
+      "rows": 1553,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "exam_candidates": {
+      "rows": 6300,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "exam_registrations": {
+      "rows": 1008,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "exam_room_proctors": {
+      "rows": 552,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "exam_rooms": {
+      "rows": 276,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "exam_schedules": {
+      "rows": 48,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "exam_sessions": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "external_news_items": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "facility_assets": {
+      "rows": 400,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "facility_bookings": {
+      "rows": 150,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "facility_inventories": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "facility_inventory_items": {
+      "rows": 520,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "facility_maintenance_tickets": {
+      "rows": 40,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "fee_categories": {
+      "rows": 4,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "fee_invoice_items": {
+      "rows": 1855,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "fee_invoices": {
+      "rows": 504,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "flyway_schema_history": {
+      "rows": 47,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "game_participants": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "game_questions": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "game_responses": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "game_rooms": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "gradebooks": {
+      "rows": 720,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "grading_rules": {
+      "rows": 4,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "graduation_archive_years": {
+      "rows": 168,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "graduation_candidates": {
+      "rows": 336,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "graduation_exams": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "guardian_student_links": {
+      "rows": 256,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "guardians": {
+      "rows": 256,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "health_checkups": {
+      "rows": 504,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "honor_nominees": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "honor_periods": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "knowledge_chunks": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "knowledge_sources": {
+      "rows": 6,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "leave_request_attachments": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "leave_requests": {
+      "rows": 163,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "leave_reviews": {
+      "rows": 151,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lesson_log_absences": {
+      "rows": 2341,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lesson_log_synced_session_absences": {
+      "rows": 484,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lesson_log_unlock_requests": {
+      "rows": 3,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lesson_log_weeks": {
+      "rows": 156,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lesson_logs": {
+      "rows": 4247,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lib_books": {
+      "rows": 190,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "lib_categories": {
+      "rows": 8,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "lib_digital_loans": {
+      "rows": 600,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lib_media_cache": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "lib_reading_progress": {
+      "rows": 480,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "lib_resources": {
+      "rows": 8,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "lib_settings": {
+      "rows": 4,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "lib_textbooks": {
+      "rows": 219,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "library_cards": {
+      "rows": 562,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "library_rules": {
+      "rows": 3,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "loan_requests": {
+      "rows": 48,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "loans": {
+      "rows": 420,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "mail_deliveries": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "medical_room_visits": {
+      "rows": 300,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "multichannel_deliveries": {
+      "rows": 400,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "news_section_paths": {
+      "rows": 12,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "news_section_sources": {
+      "rows": 30,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "news_sections": {
+      "rows": 11,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "news_source_feed_items": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "news_sources": {
+      "rows": 17,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "news_sync_runs": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "notification_event_receipts": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "notification_preferences": {
+      "rows": 252,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "notifications": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "outbox_events": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "password_reset_tokens": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "permissions": {
+      "rows": 28,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "public_leadership_profiles": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "public_question_challenges": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "public_questions": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "public_rate_limits": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "qb_attempt_answers": {
+      "rows": 29946,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "qb_attempts": {
+      "rows": 1512,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "qb_exam_assignments": {
+      "rows": 44,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "qb_exam_questions": {
+      "rows": 577,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "qb_exams": {
+      "rows": 32,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "qb_options": {
+      "rows": 68296,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "qb_questions": {
+      "rows": 17134,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "question_bank": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "retest_cases": {
+      "rows": 26,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "retest_revisions": {
+      "rows": 26,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "retest_subjects": {
+      "rows": 131,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "role_permissions": {
+      "rows": 94,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "roles": {
+      "rows": 20,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "rooms": {
+      "rows": 16,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "school_achievements": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "school_club_attendance": {
+      "rows": 500,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "school_club_meetings": {
+      "rows": 16,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "school_club_memberships": {
+      "rows": 250,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "school_clubs": {
+      "rows": 8,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "school_schedules": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "score_change_requests": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "scores": {
+      "rows": 142477,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "sdo_reporting_periods": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "site_daily_statistics": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "site_visitors": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "spring_session": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "spring_session_attributes": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "staff_evaluations": {
+      "rows": 43,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "staff_profiles": {
+      "rows": 52,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "staff_rewards": {
+      "rows": 10,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "staff_training_entries": {
+      "rows": 252,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "staff_work_history": {
+      "rows": 52,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "stored_files": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "student_disciplines": {
+      "rows": 18,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_family_members": {
+      "rows": 1680,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_fee_exemptions": {
+      "rows": 45,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_health_profiles": {
+      "rows": 504,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_rewards": {
+      "rows": 114,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_status_history": {
+      "rows": 1848,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_subject_choices": {
+      "rows": 1512,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_submissions": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "student_term_results": {
+      "rows": 2016,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "student_year_results": {
+      "rows": 1008,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "students": {
+      "rows": 881,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "subject_combination_items": {
+      "rows": 64,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "subject_combination_study_topics": {
+      "rows": 48,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "subject_combinations": {
+      "rows": 16,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "subject_term_results": {
+      "rows": 24192,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "subject_year_results": {
+      "rows": 12096,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "subjects": {
+      "rows": 18,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "teacher_comments": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "teacher_unavailability": {
+      "rows": 4,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "teacher_workload_targets": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "teaching_assignments": {
+      "rows": 940,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "terms": {
+      "rows": 8,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "timetable_constraints": {
+      "rows": 22,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "timetable_entries": {
+      "rows": 696,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "timetable_periods": {
+      "rows": 10,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "timetable_requirements": {
+      "rows": 312,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "timetable_versions": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "timetable_violations": {
+      "rows": 22,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "transcript_signoffs": {
+      "rows": 1008,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "user_role_scopes": {
+      "rows": 1356,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "users": {
+      "rows": 1201,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "year_rollover_closed_years": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "year_rollover_graduations": {
+      "rows": 168,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "year_rollover_runs": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": false
+    },
+    "youth_activities": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "youth_activity_attendance": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "youth_activity_branches": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "youth_branches": {
+      "rows": 2,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "youth_emulation_logs": {
+      "rows": 0,
+      "sameCount": true,
+      "sameRawSha": true
+    },
+    "youth_members": {
+      "rows": 41,
+      "sameCount": true,
+      "sameRawSha": true
+    }
+  }
+}

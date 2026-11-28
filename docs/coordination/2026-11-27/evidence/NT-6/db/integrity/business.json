@@ -1,0 +1,140 @@
+[
+  {
+    "check": "one_active_library_card",
+    "milliseconds": 0.738,
+    "sql": "SELECT count(*) FROM (SELECT user_id FROM library_cards WHERE status='ACTIVE' GROUP BY user_id HAVING count(*)>1) s",
+    "violations": 0
+  },
+  {
+    "check": "one_open_loan_per_copy",
+    "milliseconds": 0.401,
+    "sql": "SELECT count(*) FROM (SELECT copy_id FROM loans WHERE returned_at IS NULL AND status IN ('BORROWED','OVERDUE') GROUP BY copy_id HAVING count(*)>1) s",
+    "violations": 0
+  },
+  {
+    "check": "exam_capacity",
+    "milliseconds": 1.629,
+    "sql": "SELECT count(*) FROM exam_rooms r JOIN rooms p ON p.id=r.room_id WHERE (SELECT count(*) FROM exam_candidates c WHERE c.exam_room_id=r.id)>least(r.max_capacity,p.capacity)",
+    "violations": 0
+  },
+  {
+    "check": "exam_duplicate_seat",
+    "milliseconds": 3.036,
+    "sql": "SELECT count(*) FROM (SELECT exam_room_id,seat_no FROM exam_candidates GROUP BY exam_room_id,seat_no HAVING count(*)>1) x",
+    "violations": 0
+  },
+  {
+    "check": "exam_room_time_overlap",
+    "milliseconds": 2.442,
+    "sql": "SELECT count(*) FROM exam_rooms a JOIN exam_rooms b ON a.id<b.id AND a.room_id=b.room_id JOIN exam_schedules sa ON sa.id=a.schedule_id JOIN exam_schedules sb ON sb.id=b.schedule_id AND sa.exam_date=sb.exam_date AND sa.start_time<sb.end_time AND sa.end_time>sb.start_time JOIN exam_sessions ea ON ea.id=sa.session_id JOIN exam_sessions eb ON eb.id=sb.session_id WHERE ea.status<>'CANCELLED' AND eb.status<>'CANCELLED'",
+    "violations": 0
+  },
+  {
+    "check": "exam_proctor_time_overlap",
+    "milliseconds": 4.699,
+    "sql": "SELECT count(*) FROM exam_room_proctors a JOIN exam_room_proctors b ON a.teacher_id=b.teacher_id AND a.exam_room_id<b.exam_room_id JOIN exam_rooms ra ON ra.id=a.exam_room_id JOIN exam_rooms rb ON rb.id=b.exam_room_id JOIN exam_schedules sa ON sa.id=ra.schedule_id JOIN exam_schedules sb ON sb.id=rb.schedule_id AND sa.exam_date=sb.exam_date AND sa.start_time<sb.end_time AND sa.end_time>sb.start_time JOIN exam_sessions ea ON ea.id=sa.session_id JOIN exam_sessions eb ON eb.id=sb.session_id WHERE ea.status<>'CANCELLED' AND eb.status<>'CANCELLED'",
+    "violations": 0
+  },
+  {
+    "check": "timetable_class_overlap",
+    "milliseconds": 0.669,
+    "sql": "SELECT count(*) FROM (SELECT version_id,class_id,day_of_week,session,period_no FROM timetable_entries GROUP BY version_id,class_id,day_of_week,session,period_no HAVING count(*)>1) x",
+    "violations": 0
+  },
+  {
+    "check": "timetable_teacher_overlap",
+    "milliseconds": 0.489,
+    "sql": "SELECT count(*) FROM (SELECT version_id,teacher_id,day_of_week,session,period_no FROM timetable_entries WHERE teacher_id IS NOT NULL GROUP BY version_id,teacher_id,day_of_week,session,period_no HAVING count(*)>1) x",
+    "violations": 0
+  },
+  {
+    "check": "timetable_room_overlap",
+    "milliseconds": 0.61,
+    "sql": "SELECT count(*) FROM (SELECT version_id,room_id,day_of_week,session,period_no FROM timetable_entries WHERE room_id IS NOT NULL GROUP BY version_id,room_id,day_of_week,session,period_no HAVING count(*)>1) x",
+    "violations": 0
+  },
+  {
+    "check": "lesson_duplicate_period",
+    "milliseconds": 4.833,
+    "sql": "SELECT count(*) FROM (SELECT term_id,class_id,lesson_date,session,period_no FROM lesson_logs GROUP BY term_id,class_id,lesson_date,session,period_no HAVING count(*)>1) x",
+    "violations": 0
+  },
+  {
+    "check": "fee_overpayment",
+    "milliseconds": 0.379,
+    "sql": "SELECT count(*) FROM fee_invoices WHERE paid_amount_vnd>payable_amount_vnd OR paid_amount_vnd<0",
+    "violations": 0
+  },
+  {
+    "check": "fee_invoice_sum",
+    "milliseconds": 2.342,
+    "sql": "SELECT count(*) FROM fee_invoices f WHERE f.payable_amount_vnd<>(SELECT coalesce(sum(i.payable_amount_vnd),0) FROM fee_invoice_items i WHERE i.invoice_id=f.id)",
+    "violations": 0
+  },
+  {
+    "check": "admission_student_enrollment",
+    "milliseconds": 1.415,
+    "sql": "SELECT count(*) FROM admission_applications a JOIN admission_campaigns c ON c.id=a.campaign_id WHERE a.student_id IS NOT NULL AND NOT EXISTS (SELECT FROM enrollments e JOIN classes cl ON cl.id=e.class_id WHERE e.student_id=a.student_id AND e.academic_year_id=c.academic_year_id AND cl.name=a.class_name AND cl.grade_level=10)",
+    "violations": 0
+  },
+  {
+    "check": "completed_admission_missing_student",
+    "milliseconds": 0.428,
+    "sql": "SELECT count(*) FROM admission_applications a JOIN admission_campaigns c ON c.id=a.campaign_id WHERE c.status='COMPLETED' AND a.status='CONFIRMED' AND a.student_id IS NULL",
+    "violations": 0
+  },
+  {
+    "check": "graduation_rollover",
+    "milliseconds": 0.502,
+    "sql": "SELECT count(*) FROM graduation_candidates c LEFT JOIN year_rollover_graduations r ON r.academic_year_id=c.academic_year_id AND r.student_id=c.student_id WHERE c.status='DECIDED' AND (r.student_id IS NULL OR r.graduated IS DISTINCT FROM c.recommended_graduated OR r.decision_reference IS DISTINCT FROM c.decision_reference)",
+    "violations": 0
+  },
+  {
+    "check": "attendance_not_enrolled",
+    "milliseconds": 16.196,
+    "sql": "SELECT count(*) FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id JOIN classes c ON c.id=s.class_id WHERE NOT EXISTS(SELECT FROM enrollments e WHERE e.student_id=r.student_id AND e.class_id=s.class_id AND e.academic_year_id=c.academic_year_id)",
+    "violations": 0
+  },
+  {
+    "check": "score_assessment_not_enrolled",
+    "milliseconds": 49.408,
+    "sql": "SELECT count(*) FROM scores s JOIN assessments a ON a.id=s.assessment_id JOIN terms t ON t.id=a.term_id WHERE NOT EXISTS(SELECT FROM enrollments e WHERE e.student_id=s.student_id AND e.class_id=a.class_id AND e.academic_year_id=t.academic_year_id)",
+    "violations": 0
+  },
+  {
+    "check": "candidate_room_schedule_mismatch",
+    "milliseconds": 1.48,
+    "sql": "SELECT count(*) FROM exam_candidates c JOIN exam_rooms r ON r.id=c.exam_room_id WHERE (c.schedule_id,c.session_id) IS DISTINCT FROM (r.schedule_id,r.session_id)",
+    "violations": 0
+  },
+  {
+    "check": "exam_room_session_mismatch",
+    "milliseconds": 0.89,
+    "sql": "SELECT count(*) FROM exam_rooms r JOIN exam_schedules s ON s.id=r.schedule_id WHERE r.session_id<>s.session_id",
+    "violations": 0
+  },
+  {
+    "check": "lesson_week_scope_mismatch",
+    "milliseconds": 2.197,
+    "sql": "SELECT count(*) FROM lesson_logs l JOIN lesson_log_weeks w ON w.id=l.week_id WHERE (l.term_id,l.class_id) IS DISTINCT FROM (w.term_id,w.class_id)",
+    "violations": 0
+  },
+  {
+    "check": "enrollment_class_year_mismatch",
+    "milliseconds": 0.685,
+    "sql": "SELECT count(*) FROM enrollments e JOIN classes c ON c.id=e.class_id WHERE e.academic_year_id<>c.academic_year_id",
+    "violations": 0
+  },
+  {
+    "check": "one_enrollment_per_year",
+    "milliseconds": 0.708,
+    "sql": "SELECT count(*) FROM (SELECT student_id,academic_year_id FROM enrollments GROUP BY student_id,academic_year_id HAVING count(*)>1) x",
+    "violations": 0
+  },
+  {
+    "check": "club_attendance_membership",
+    "milliseconds": 0.756,
+    "sql": "SELECT count(*) FROM school_club_attendance a JOIN school_club_meetings m ON m.id=a.meeting_id WHERE NOT EXISTS(SELECT FROM school_club_memberships s WHERE s.club_id=m.club_id AND s.student_id=a.student_id)",
+    "violations": 0
+  }
+]

@@ -1,0 +1,1046 @@
+{
+  "pattern": "(^|[^[:alnum:]])(kt_|KT-|\\[M[^]]*-E2E\\])",
+  "tables": [
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "academic_years"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "administrative_request_messages"
+    },
+    {
+      "columnsScanned": 10,
+      "details": [],
+      "matchedRows": 0,
+      "table": "administrative_requests"
+    },
+    {
+      "columnsScanned": 21,
+      "details": [],
+      "matchedRows": 0,
+      "table": "admission_applications"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "admission_campaigns"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "admission_offers"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "admission_placement_classes"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "admission_public_news"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "admission_sync_logs"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "ai_answer_receipts"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "ai_feedback"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "ai_ingestion_jobs"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "ai_model_releases"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "assessments"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "attendance_changes"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "attendance_records"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "attendance_sessions"
+    },
+    {
+      "columnsScanned": 9,
+      "details": [],
+      "matchedRows": 0,
+      "table": "audit_logs"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "book_copies"
+    },
+    {
+      "columnsScanned": 10,
+      "details": [],
+      "matchedRows": 0,
+      "table": "book_titles"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "borrowing_requests"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "class_assignments"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "classes"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "content_approval_actions"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "content_categories"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "content_gallery"
+    },
+    {
+      "columnsScanned": 9,
+      "details": [],
+      "matchedRows": 0,
+      "table": "content_posts"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "content_revisions"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "counseling_appointments"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "counseling_records"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "curriculum_lessons"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "department_members"
+    },
+    {
+      "columnsScanned": 7,
+      "details": [],
+      "matchedRows": 0,
+      "table": "departments"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "dept_meeting_attendees"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "dept_meetings"
+    },
+    {
+      "columnsScanned": 8,
+      "details": [],
+      "matchedRows": 0,
+      "table": "dept_plans"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "document_access_rules"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "document_revisions"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "documents"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "email_verification_tokens"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "enrollments"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "exam_candidates"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "exam_registrations"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "exam_room_proctors"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "exam_rooms"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "exam_schedules"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [
+        {
+          "column": "code",
+          "rows": 2
+        }
+      ],
+      "matchedRows": 2,
+      "table": "exam_sessions"
+    },
+    {
+      "columnsScanned": 11,
+      "details": [],
+      "matchedRows": 0,
+      "table": "external_news_items"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "facility_assets"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "facility_bookings"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "facility_inventories"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "facility_inventory_items"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "facility_maintenance_tickets"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "fee_categories"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "fee_invoice_items"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "fee_invoices"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "flyway_schema_history"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "game_questions"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "game_rooms"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "gradebooks"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "grading_rules"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "graduation_archive_years"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "graduation_candidates"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "graduation_exams"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "guardian_student_links"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "guardians"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "health_checkups"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "honor_nominees"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "honor_periods"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "knowledge_chunks"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "knowledge_sources"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "leave_requests"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "leave_reviews"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lesson_log_absences"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lesson_log_unlock_requests"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lesson_log_weeks"
+    },
+    {
+      "columnsScanned": 11,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lesson_logs"
+    },
+    {
+      "columnsScanned": 24,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_books"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_categories"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_digital_loans"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_media_cache"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_reading_progress"
+    },
+    {
+      "columnsScanned": 16,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_resources"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_settings"
+    },
+    {
+      "columnsScanned": 14,
+      "details": [],
+      "matchedRows": 0,
+      "table": "lib_textbooks"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "library_cards"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "library_rules"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "loan_requests"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "loans"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "mail_deliveries"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "medical_room_visits"
+    },
+    {
+      "columnsScanned": 9,
+      "details": [],
+      "matchedRows": 0,
+      "table": "multichannel_deliveries"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "news_section_paths"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "news_section_sources"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "news_sections"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "news_source_feed_items"
+    },
+    {
+      "columnsScanned": 8,
+      "details": [],
+      "matchedRows": 0,
+      "table": "news_sources"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "news_sync_runs"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "notification_preferences"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "notifications"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "outbox_events"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "password_reset_tokens"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "permissions"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "public_leadership_profiles"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "public_question_challenges"
+    },
+    {
+      "columnsScanned": 9,
+      "details": [],
+      "matchedRows": 0,
+      "table": "public_questions"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "public_rate_limits"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "qb_attempt_answers"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "qb_attempts"
+    },
+    {
+      "columnsScanned": 10,
+      "details": [],
+      "matchedRows": 0,
+      "table": "qb_exams"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "qb_options"
+    },
+    {
+      "columnsScanned": 15,
+      "details": [
+        {
+          "column": "explanation",
+          "rows": 1
+        }
+      ],
+      "matchedRows": 1,
+      "table": "qb_questions"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "question_bank"
+    },
+    {
+      "columnsScanned": 7,
+      "details": [],
+      "matchedRows": 0,
+      "table": "retest_cases"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "retest_revisions"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "retest_subjects"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "role_permissions"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "roles"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "rooms"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "school_achievements"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "school_club_attendance"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "school_club_meetings"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "school_clubs"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "school_schedules"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "score_change_requests"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "scores"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "sdo_reporting_periods"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "site_visitors"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "spring_session"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "spring_session_attributes"
+    },
+    {
+      "columnsScanned": 8,
+      "details": [],
+      "matchedRows": 0,
+      "table": "staff_evaluations"
+    },
+    {
+      "columnsScanned": 23,
+      "details": [],
+      "matchedRows": 0,
+      "table": "staff_profiles"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "staff_rewards"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "staff_training_entries"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "staff_work_history"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "stored_files"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_disciplines"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_family_members"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_fee_exemptions"
+    },
+    {
+      "columnsScanned": 9,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_health_profiles"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [
+        {
+          "column": "decision_no",
+          "rows": 108
+        }
+      ],
+      "matchedRows": 108,
+      "table": "student_rewards"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_status_history"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_submissions"
+    },
+    {
+      "columnsScanned": 4,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_term_results"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "student_year_results"
+    },
+    {
+      "columnsScanned": 23,
+      "details": [],
+      "matchedRows": 0,
+      "table": "students"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "subject_combination_items"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "subject_combination_study_topics"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "subject_combinations"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "subject_term_results"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "subject_year_results"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "subjects"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "teacher_comments"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "teacher_unavailability"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "teaching_assignments"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "terms"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "timetable_constraints"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "timetable_entries"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "timetable_periods"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "timetable_requirements"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "timetable_versions"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "timetable_violations"
+    },
+    {
+      "columnsScanned": 3,
+      "details": [],
+      "matchedRows": 0,
+      "table": "user_role_scopes"
+    },
+    {
+      "columnsScanned": 7,
+      "details": [],
+      "matchedRows": 0,
+      "table": "users"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "year_rollover_graduations"
+    },
+    {
+      "columnsScanned": 6,
+      "details": [],
+      "matchedRows": 0,
+      "table": "year_rollover_runs"
+    },
+    {
+      "columnsScanned": 5,
+      "details": [],
+      "matchedRows": 0,
+      "table": "youth_activities"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "youth_activity_attendance"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "youth_branches"
+    },
+    {
+      "columnsScanned": 1,
+      "details": [],
+      "matchedRows": 0,
+      "table": "youth_emulation_logs"
+    },
+    {
+      "columnsScanned": 2,
+      "details": [],
+      "matchedRows": 0,
+      "table": "youth_members"
+    }
+  ]
+}

@@ -1,0 +1,1186 @@
+{
+  "bangkokEquivalentForAcceptanceDate": true,
+  "columns": [
+    [
+      "academic_years",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "academic_years",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "administrative_request_messages",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "administrative_requests",
+      "submitted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_applications",
+      "confirmed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_applications",
+      "lookup_queued_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_campaigns",
+      "completed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_campaigns",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_public_news",
+      "fetched_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_public_news",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "admission_sync_logs",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_answer_receipts",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_feedback",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_ingestion_jobs",
+      "available_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_ingestion_jobs",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_ingestion_jobs",
+      "lease_until",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_ingestion_jobs",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_model_releases",
+      "activated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "ai_request_nonces",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "assessments",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "attendance_changes",
+      "changed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "attendance_sessions",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "audit_logs",
+      "occurred_at",
+      "timestamp with time zone"
+    ],
+    [
+      "book_copies",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "book_copies",
+      "retired_at",
+      "timestamp with time zone"
+    ],
+    [
+      "book_copies",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "book_titles",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "book_titles",
+      "deleted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "book_titles",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "borrowing_requests",
+      "requested_at",
+      "timestamp with time zone"
+    ],
+    [
+      "class_assignments",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "class_assignments",
+      "due_at",
+      "timestamp with time zone"
+    ],
+    [
+      "classes",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "classes",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "content_approval_actions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "content_posts",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "content_posts",
+      "scheduled_at",
+      "timestamp with time zone"
+    ],
+    [
+      "content_posts",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "content_revisions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "counseling_appointments",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "counseling_appointments",
+      "ends_at",
+      "timestamp with time zone"
+    ],
+    [
+      "counseling_appointments",
+      "starts_at",
+      "timestamp with time zone"
+    ],
+    [
+      "counseling_records",
+      "recorded_at",
+      "timestamp with time zone"
+    ],
+    [
+      "department_members",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "departments",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "departments",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_meetings",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_meetings",
+      "scheduled_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_meetings",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_plans",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_plans",
+      "head_reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_plans",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "dept_plans",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "document_revisions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "documents",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "documents",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "documents",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "email_verification_tokens",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "email_verification_tokens",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "email_verification_tokens",
+      "used_at",
+      "timestamp with time zone"
+    ],
+    [
+      "enrollments",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "enrollments",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "exam_candidates",
+      "entered_at",
+      "timestamp with time zone"
+    ],
+    [
+      "exam_candidates",
+      "synced_at",
+      "timestamp with time zone"
+    ],
+    [
+      "exam_schedules",
+      "end_time",
+      "time without time zone"
+    ],
+    [
+      "exam_schedules",
+      "start_time",
+      "time without time zone"
+    ],
+    [
+      "exam_sessions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "exam_sessions",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "external_news_items",
+      "first_seen_at",
+      "timestamp with time zone"
+    ],
+    [
+      "external_news_items",
+      "last_seen_at",
+      "timestamp with time zone"
+    ],
+    [
+      "external_news_items",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_assets",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_assets",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_bookings",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_inventories",
+      "completed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_inventories",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_maintenance_tickets",
+      "assigned_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_maintenance_tickets",
+      "completed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "facility_maintenance_tickets",
+      "reported_at",
+      "timestamp with time zone"
+    ],
+    [
+      "fee_categories",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "fee_invoices",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "fee_invoices",
+      "paid_at",
+      "timestamp with time zone"
+    ],
+    [
+      "fee_invoices",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "flyway_schema_history",
+      "installed_on",
+      "timestamp without time zone"
+    ],
+    [
+      "game_participants",
+      "joined_at",
+      "timestamp with time zone"
+    ],
+    [
+      "game_responses",
+      "answered_at",
+      "timestamp with time zone"
+    ],
+    [
+      "game_rooms",
+      "closes_at",
+      "timestamp with time zone"
+    ],
+    [
+      "game_rooms",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "gradebooks",
+      "locked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "gradebooks",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "graduation_candidates",
+      "decided_at",
+      "timestamp with time zone"
+    ],
+    [
+      "graduation_candidates",
+      "result_at",
+      "timestamp with time zone"
+    ],
+    [
+      "graduation_candidates",
+      "verified_at",
+      "timestamp with time zone"
+    ],
+    [
+      "graduation_exams",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "guardian_student_links",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "guardian_student_links",
+      "verified_at",
+      "timestamp with time zone"
+    ],
+    [
+      "guardians",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "health_checkups",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "honor_periods",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "knowledge_sources",
+      "approved_at",
+      "timestamp with time zone"
+    ],
+    [
+      "leave_requests",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "leave_requests",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "leave_reviews",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_log_synced_session_absences",
+      "synced_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_log_unlock_requests",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_log_unlock_requests",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_log_weeks",
+      "approved_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_log_weeks",
+      "reopened_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_logs",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_logs",
+      "signed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lesson_logs",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_books",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_books",
+      "deleted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_digital_loans",
+      "borrowed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_digital_loans",
+      "due_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_digital_loans",
+      "returned_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_media_cache",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_media_cache",
+      "fetched_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_reading_progress",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "lib_settings",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "library_cards",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "library_cards",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "library_cards",
+      "issued_at",
+      "timestamp with time zone"
+    ],
+    [
+      "library_cards",
+      "locked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "library_cards",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loan_requests",
+      "requested_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loan_requests",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loans",
+      "borrowed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loans",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loans",
+      "due_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loans",
+      "reminder_sent_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loans",
+      "returned_at",
+      "timestamp with time zone"
+    ],
+    [
+      "loans",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "mail_deliveries",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "mail_deliveries",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "mail_deliveries",
+      "next_attempt_at",
+      "timestamp with time zone"
+    ],
+    [
+      "mail_deliveries",
+      "sent_at",
+      "timestamp with time zone"
+    ],
+    [
+      "medical_room_visits",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "medical_room_visits",
+      "visit_time",
+      "timestamp with time zone"
+    ],
+    [
+      "multichannel_deliveries",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "multichannel_deliveries",
+      "read_at",
+      "timestamp with time zone"
+    ],
+    [
+      "multichannel_deliveries",
+      "sent_at",
+      "timestamp with time zone"
+    ],
+    [
+      "news_source_feed_items",
+      "synced_at",
+      "timestamp with time zone"
+    ],
+    [
+      "news_sources",
+      "last_checked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "news_sources",
+      "last_success_at",
+      "timestamp with time zone"
+    ],
+    [
+      "news_sources",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "news_sync_runs",
+      "finished_at",
+      "timestamp with time zone"
+    ],
+    [
+      "news_sync_runs",
+      "started_at",
+      "timestamp with time zone"
+    ],
+    [
+      "notification_event_receipts",
+      "processed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "notification_preferences",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "notifications",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "notifications",
+      "read_at",
+      "timestamp with time zone"
+    ],
+    [
+      "outbox_events",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "outbox_events",
+      "last_attempt_at",
+      "timestamp with time zone"
+    ],
+    [
+      "password_reset_tokens",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "password_reset_tokens",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "password_reset_tokens",
+      "used_at",
+      "timestamp with time zone"
+    ],
+    [
+      "public_leadership_profiles",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "public_question_challenges",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "public_questions",
+      "answered_at",
+      "timestamp with time zone"
+    ],
+    [
+      "public_questions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "public_rate_limits",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_attempt_answers",
+      "graded_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_attempts",
+      "expires_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_attempts",
+      "started_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_attempts",
+      "submitted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exam_assignments",
+      "close_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exam_assignments",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exam_assignments",
+      "open_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exams",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exams",
+      "deleted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exams",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_exams",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_questions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_questions",
+      "deleted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_questions",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "qb_questions",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "retest_cases",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "retest_cases",
+      "training_at",
+      "timestamp with time zone"
+    ],
+    [
+      "retest_revisions",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "retest_subjects",
+      "evaluated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "retest_subjects",
+      "starts_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_club_attendance",
+      "recorded_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_club_meetings",
+      "ends_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_club_meetings",
+      "starts_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_club_memberships",
+      "joined_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_club_memberships",
+      "left_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_schedules",
+      "end_at",
+      "timestamp with time zone"
+    ],
+    [
+      "school_schedules",
+      "start_at",
+      "timestamp with time zone"
+    ],
+    [
+      "score_change_requests",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "score_change_requests",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "scores",
+      "entered_at",
+      "timestamp with time zone"
+    ],
+    [
+      "sdo_reporting_periods",
+      "locked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "site_visitors",
+      "last_seen",
+      "timestamp with time zone"
+    ],
+    [
+      "staff_evaluations",
+      "reviewed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "staff_evaluations",
+      "submitted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "stored_files",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_disciplines",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_disciplines",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_fee_exemptions",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_health_profiles",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_rewards",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_rewards",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_submissions",
+      "graded_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_submissions",
+      "submitted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_term_results",
+      "locked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "student_year_results",
+      "locked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "students",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "students",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "subject_term_results",
+      "locked_at",
+      "timestamp with time zone"
+    ],
+    [
+      "subjects",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "teacher_comments",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "teacher_workload_targets",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "teaching_assignments",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "terms",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "terms",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "timetable_periods",
+      "end_time",
+      "time without time zone"
+    ],
+    [
+      "timetable_periods",
+      "start_time",
+      "time without time zone"
+    ],
+    [
+      "timetable_versions",
+      "approved_at",
+      "timestamp with time zone"
+    ],
+    [
+      "timetable_versions",
+      "generated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "timetable_versions",
+      "published_at",
+      "timestamp with time zone"
+    ],
+    [
+      "timetable_versions",
+      "submitted_at",
+      "timestamp with time zone"
+    ],
+    [
+      "transcript_signoffs",
+      "signed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "user_role_scopes",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "users",
+      "created_at",
+      "timestamp with time zone"
+    ],
+    [
+      "users",
+      "locked_until",
+      "timestamp with time zone"
+    ],
+    [
+      "users",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "year_rollover_graduations",
+      "recorded_at",
+      "timestamp with time zone"
+    ],
+    [
+      "year_rollover_runs",
+      "confirmed_at",
+      "timestamp with time zone"
+    ],
+    [
+      "year_rollover_runs",
+      "undo_deadline",
+      "timestamp with time zone"
+    ],
+    [
+      "year_rollover_runs",
+      "undone_at",
+      "timestamp with time zone"
+    ],
+    [
+      "youth_activities",
+      "ends_at",
+      "timestamp with time zone"
+    ],
+    [
+      "youth_activities",
+      "starts_at",
+      "timestamp with time zone"
+    ],
+    [
+      "youth_activities",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "youth_activity_attendance",
+      "updated_at",
+      "timestamp with time zone"
+    ],
+    [
+      "youth_emulation_logs",
+      "created_at",
+      "timestamp with time zone"
+    ]
+  ],
+  "sessionTimezone": "Asia/Ho_Chi_Minh"
+}

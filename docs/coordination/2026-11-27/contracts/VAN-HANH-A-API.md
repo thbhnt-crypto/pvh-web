@@ -10,7 +10,7 @@
 - Cập nhật trạng thái có kiểm tra `version`; lệch phiên bản trả `409 STALE_VERSION`. Mọi thao tác ghi yêu cầu phiên đăng nhập + CSRF.
 - Quyền và phạm vi kiểm tra trong service layer; tài khoản `admin` kỹ thuật không tự có quyền nghiệp vụ.
 - Phạm vi bản gọn (không làm ở đợt này): cấu hình lại bộ tiêu chí qua UI, luồng duyệt nhiều cấp, tải tệp đính kèm thật (chỉ lưu tên tệp `attachmentName`), trang thống kê riêng.
-- **Số migration**: lấy 1–2 tệp Flyway ngay sau khi Claude gộp M9 (`V40–V43`) và M11 (`V44+`) vào `master` (dự kiến `V46__school_operations_part_a.sql` hoặc theo số Claude chốt).
+- **Số migration**: `V49__school_operations_part_a.sql` (đã chốt sau `V47`/`V48` của `CODEX-M12B` theo thư `20261128-190211--claude--agy-be--m12a-v49.md`).
 - **Cách ly dữ liệu tư vấn (điều kiện từ `duyet-hop-dong-m12b.md`)**: các phân hệ Phần A (thi đua, văn thư, nghỉ phép, họp PH) không đọc, tham chiếu hay phát thông báo về lịch/hồ sơ tư vấn tâm lý.
 
 ---
