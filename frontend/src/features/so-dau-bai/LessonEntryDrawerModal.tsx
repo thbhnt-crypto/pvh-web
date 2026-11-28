@@ -427,7 +427,7 @@ const LessonEntryModalInner: React.FC<LessonEntryModalInnerProps> = ({
 
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-            <Typography.Text strong>2. Điểm danh sĩ số & Học sinh vắng (đồng bộ chuyên cần)</Typography.Text>
+            <Typography.Text strong>2. Điểm danh sĩ số & Học sinh vắng tiết</Typography.Text>
             <Tag color={absentStudents.length === 0 ? 'success' : 'gold'} style={{ margin: 0 }}>
               Có mặt: {presentCount}/{totalStudents} HS
               {absentStudents.length > 0
@@ -435,6 +435,9 @@ const LessonEntryModalInner: React.FC<LessonEntryModalInnerProps> = ({
                 : ' (Đủ sĩ số)'}
             </Tag>
           </div>
+          <Typography.Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 2 }}>
+            Lưu ý Điều 12 Thông tư 22: Đây là ghi nhận vắng tiết; hệ thống chỉ tự động đồng bộ sang buổi nghỉ chuyên cần khi học sinh vắng tất cả các tiết đã ghi của buổi đó (không ghi đè buổi điểm danh đã có hoặc đã khóa).
+          </Typography.Text>
 
           <div style={{ marginTop: 6 }} data-testid="absent-students-select">
             <Select

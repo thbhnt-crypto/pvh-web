@@ -418,4 +418,74 @@ describe('AGY-M8 Track B — Kỳ thi tập trung (Xếp phòng, Sơ đồ 24 gh
     },
     20000
   );
+
+  it(
+    '6. Khi ô điểm GK/CK trên Sổ điểm đã có giá trị khác, hiện hộp thoại danh sách khác biệt và chỉ ghi đè khi người dùng xác nhận (overwrite=true)',
+    async () => {
+      const syncSpy = vi
+        .spyOn(examSessionApi, 'syncScoresToGradebook')
+        .mockResolvedValueOnce({
+          syncedCount: 0,
+          makeupMarkedCount: 0,
+          gradebookColumn: 'CK',
+          requiresConfirmation: true,
+          differences: [
+            {
+              studentId: 7101,
+              studentCode: 'HS20267101',
+              studentName: 'Nguyễn Minh An',
+              className: '12A1',
+              existingValue: '8,0',
+              newValue: '9,0',
+            },
+          ],
+        })
+        .mockResolvedValueOnce({
+          syncedCount: 1,
+          makeupMarkedCount: 0,
+          gradebookColumn: 'CK',
+        });
+
+      mockAuthenticatedUser(
+        makePrincipal(46, 'demo_school_staff_0046', 'Nguyễn Văn Giáo Vụ', 'giao_vu')
+      );
+      renderExamApp('/portal/ky-thi?tab=scores');
+
+      const scoreInput = await screen.findByLabelText('Điểm thi HS20267101', {}, { timeout: 5000 });
+      fireEvent.change(scoreInput, { target: { value: '9.0' } });
+      fireEvent.blur(scoreInput);
+
+      const syncBtnText = screen.getByText(/Lưu & Đồng bộ về Sổ điểm/i);
+      fireEvent.click(syncBtnText.closest('button') ?? syncBtnText);
+
+      // Lần 1 gọi overwrite=false -> hiển thị hộp thoại xác nhận danh sách khác biệt
+      expect(
+        await screen.findByText(
+          /Phát hiện cột điểm trên Sổ điểm hiện đã có giá trị khác/i,
+          {},
+          { timeout: 5000 }
+        )
+      ).toBeInTheDocument();
+      expect(screen.getByText('8,0')).toBeInTheDocument();
+      expect(screen.getByText('9,0')).toBeInTheDocument();
+      expect(syncSpy).toHaveBeenNthCalledWith(
+        1,
+        802,
+        expect.objectContaining({ overwrite: false })
+      );
+
+      // Bấm "Xác nhận ghi đè vào Sổ điểm" -> gọi lại với overwrite=true
+      const confirmBtnText = screen.getByText(/Xác nhận ghi đè vào Sổ điểm/i);
+      fireEvent.click(confirmBtnText.closest('button') ?? confirmBtnText);
+
+      await waitFor(() => {
+        expect(syncSpy).toHaveBeenNthCalledWith(
+          2,
+          802,
+          expect.objectContaining({ overwrite: true })
+        );
+      });
+    },
+    20000
+  );
 });

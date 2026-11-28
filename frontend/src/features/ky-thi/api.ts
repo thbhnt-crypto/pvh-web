@@ -20,6 +20,7 @@ import type {
   ExamInvigilationOverviewDto,
   ExamRoomClassCountDto,
   ExamRoomDto,
+  ExamScoreDifferenceDto,
   ExamScoreEntryRowDto,
   ExamScoreImportPreviewRawDto,
   ExamScoreNormalizedPreview,
@@ -770,21 +771,82 @@ export const examSessionApi = {
     payload: SyncExamScoresPayload
   ): Promise<SyncExamScoresResultDto> {
     await ensureCsrfReady();
-    const raw = await apiClient.post<unknown, SyncExamScoresPayload>(
-      EXAM_SESSION_ENDPOINTS.syncScoresToGradebook(examId),
-      payload
-    );
-    const rec = isRecord(raw) ? raw : {};
-    const rowsRaw = extractArray(rec.rows, ['rows']);
-    return {
-      syncedCount: asNumber(rec.syncedCount ?? rec.updatedCount, payload.items.length),
-      makeupMarkedCount: asNumber(
-        rec.makeupMarkedCount,
-        payload.items.filter((i) => i.absenceType === 'EXCUSED').length
-      ),
-      gradebookColumn: asString(rec.gradebookColumn, ''),
-      rows: rowsRaw.length > 0 ? rowsRaw.map((it, i) => normalizeScoreRowDto(it, i)) : undefined,
+    const parseDifferences = (src: unknown): ExamScoreDifferenceDto[] => {
+      const list = extractArray(src, ['differences', 'conflicts', 'diffs', 'existingConflicts']);
+      return list.filter(isRecord).map((d, idx) => ({
+        studentId: asNumber(d.studentId, idx + 1),
+        studentCode: asString(d.studentCode, ''),
+        studentName: asString(d.studentName ?? d.fullName, 'Học sinh'),
+        className: asNullableString(d.className),
+        existingValue: asString(
+          d.existingValue ?? d.currentScore ?? d.oldScore ?? d.existingScore ?? d.oldValue,
+          'Đã có điểm'
+        ),
+        newValue: asString(
+          d.newValue ?? d.incomingScore ?? d.newScore ?? d.score,
+          'Điểm mới'
+        ),
+      }));
     };
+
+    try {
+      const raw = await apiClient.post<unknown, SyncExamScoresPayload>(
+        EXAM_SESSION_ENDPOINTS.syncScoresToGradebook(examId),
+        {
+          ...payload,
+          overwrite: payload.overwrite ?? false,
+        }
+      );
+      const rec = isRecord(raw) ? raw : {};
+      const differences = parseDifferences(rec);
+      const requiresConfirmation =
+        Boolean(rec.requiresConfirmation ?? rec.needConfirm ?? rec.overwriteRequired) ||
+        (!payload.overwrite && differences.length > 0);
+      const rowsRaw = extractArray(rec.rows, ['rows']);
+      return {
+        syncedCount: requiresConfirmation
+          ? 0
+          : asNumber(rec.syncedCount ?? rec.updatedCount, payload.items.length),
+        makeupMarkedCount: requiresConfirmation
+          ? 0
+          : asNumber(
+              rec.makeupMarkedCount,
+              payload.items.filter((i) => i.absenceType === 'EXCUSED').length
+            ),
+        gradebookColumn: asString(rec.gradebookColumn, ''),
+        requiresConfirmation,
+        differences,
+        rows: rowsRaw.length > 0 ? rowsRaw.map((it, i) => normalizeScoreRowDto(it, i)) : undefined,
+      };
+    } catch (err) {
+      // Điều kiện 3 duyệt hợp đồng M8: nếu backend trả 409 kèm danh sách ô điểm GK/CK khác biệt khi overwrite=false
+      if (
+        !payload.overwrite &&
+        isRecord(err) &&
+        err.status === 409 &&
+        !/GRADEBOOK_LOCKED|EXAM_LOCKED/i.test(
+          `${asString(err.message)} ${asString(err.detail)} ${asString(err.title)}`
+        )
+      ) {
+        const errDetails = isRecord(err.details) ? err.details : err;
+        const differences = parseDifferences(errDetails);
+        if (
+          differences.length > 0 ||
+          /OVERWRITE|SCORE_DIFF|CONFLICT_SCORE|khác biệt/i.test(
+            `${asString(err.message)} ${asString(err.detail)} ${asString(err.title)}`
+          )
+        ) {
+          return {
+            syncedCount: 0,
+            makeupMarkedCount: 0,
+            gradebookColumn: '',
+            requiresConfirmation: true,
+            differences,
+          };
+        }
+      }
+      throw err;
+    }
   },
 
   downloadScoreTemplateExcel(examId: number, query: ExamScoreSheetQuery) {

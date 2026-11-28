@@ -232,6 +232,7 @@ export interface ExamScoreSyncItemPayload {
   candidateId?: number;
   studentId: number;
   classId?: number;
+  attempt?: 1 | 2;
   score: number | null;
   commentValue?: ExamCommentGrade | null;
   absenceType: ExamAbsenceType;
@@ -243,13 +244,25 @@ export interface SyncExamScoresPayload {
   examRoomId?: number | null;
   classId?: number | null;
   subjectId: string;
+  overwrite?: boolean;
   items: ExamScoreSyncItemPayload[];
+}
+
+export interface ExamScoreDifferenceDto {
+  studentId: number;
+  studentCode: string;
+  studentName: string;
+  className?: string | null;
+  existingValue: string;
+  newValue: string;
 }
 
 export interface SyncExamScoresResultDto {
   syncedCount: number;
   makeupMarkedCount: number;
   gradebookColumn: string;
+  requiresConfirmation?: boolean;
+  differences?: ExamScoreDifferenceDto[];
   rows?: ExamScoreEntryRowDto[];
 }
 

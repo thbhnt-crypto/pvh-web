@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   InputNumber,
+  Modal,
   Segmented,
   Select,
   Space,
@@ -32,6 +33,7 @@ import {
 import type {
   ExamAbsenceType,
   ExamCommentGrade,
+  ExamScoreDifferenceDto,
   ExamScoreEntryRowDto,
   ExamScoreSheetQuery,
   ExamSessionDto,
@@ -66,6 +68,9 @@ export const ExamScoreToGradebookPanel: React.FC<ExamScoreToGradebookPanelProps>
   const [drafts, setDrafts] = useState<Record<number, DraftExamScoreRow>>({});
   const [actionError, setActionError] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
+  const [pendingDifferences, setPendingDifferences] = useState<ExamScoreDifferenceDto[] | null>(
+    null
+  );
 
   const slotsQuery = useQuery({
     queryKey: ['ky-thi', 'slots', exam.id],
@@ -191,7 +196,7 @@ export const ExamScoreToGradebookPanel: React.FC<ExamScoreToGradebookPanelProps>
   };
 
   const syncMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: (opts?: { overwrite?: boolean }) => {
       if (!sheet) throw new Error('Chưa tải được bảng điểm phòng thi');
       const dirtyIds = Object.keys(drafts).map(Number);
       const targetRows =
@@ -204,6 +209,7 @@ export const ExamScoreToGradebookPanel: React.FC<ExamScoreToGradebookPanelProps>
         examRoomId: sheetQueryParams.examRoomId ?? sheet.examRoomId ?? null,
         classId: sheetQueryParams.classId ?? sheet.classId ?? null,
         subjectId: sheet.subjectId || effectiveSubjectId,
+        overwrite: opts?.overwrite ?? false,
         items: targetRows.map((r) => {
           const eff = getEffectiveRow(r);
           return {
@@ -224,6 +230,11 @@ export const ExamScoreToGradebookPanel: React.FC<ExamScoreToGradebookPanelProps>
       });
     },
     onSuccess: (res) => {
+      if (res.requiresConfirmation) {
+        setPendingDifferences(res.differences ?? []);
+        return;
+      }
+      setPendingDifferences(null);
       setActionError(null);
       setDrafts({});
       void queryClient.invalidateQueries({ queryKey: ['diem'] });
@@ -528,7 +539,7 @@ export const ExamScoreToGradebookPanel: React.FC<ExamScoreToGradebookPanelProps>
                   icon={<Save size={15} />}
                   loading={syncMutation.isPending}
                   disabled={!sheet || sheet.rows.length === 0}
-                  onClick={() => syncMutation.mutate()}
+                  onClick={() => syncMutation.mutate({ overwrite: false })}
                 >
                   Lưu & Đồng bộ về Sổ điểm ({targetColumnLabel})
                 </Button>
@@ -597,6 +608,54 @@ export const ExamScoreToGradebookPanel: React.FC<ExamScoreToGradebookPanelProps>
           </div>
         </Card>
       )}
+
+      <Modal
+        open={pendingDifferences !== null}
+        title={`Xác nhận ghi đè điểm đã có trên Sổ điểm (${targetColumnLabel})`}
+        width="min(680px, 96vw)"
+        okText="Xác nhận ghi đè vào Sổ điểm"
+        cancelText="Hủy bỏ"
+        confirmLoading={syncMutation.isPending}
+        onCancel={() => setPendingDifferences(null)}
+        onOk={() => syncMutation.mutate({ overwrite: true })}
+        destroyOnHidden
+      >
+        <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+          <Alert
+            type="warning"
+            showIcon
+            message="Phát hiện cột điểm trên Sổ điểm hiện đã có giá trị khác"
+            description="Vui lòng kiểm tra danh sách khác biệt dưới đây trước khi xác nhận ghi đè điểm mới vào Sổ điểm chính thức."
+          />
+          {pendingDifferences && pendingDifferences.length > 0 && (
+            <Table<ExamScoreDifferenceDto>
+              rowKey={(r) => `${r.studentId}-${r.studentCode}`}
+              size="small"
+              bordered
+              pagination={false}
+              scroll={{ x: 480 }}
+              dataSource={pendingDifferences}
+              columns={[
+                { title: 'Mã HS', dataIndex: 'studentCode', key: 'studentCode', width: 110 },
+                { title: 'Họ và tên', dataIndex: 'studentName', key: 'studentName' },
+                {
+                  title: 'Điểm đang có trên Sổ',
+                  dataIndex: 'existingValue',
+                  key: 'existingValue',
+                  width: 150,
+                },
+                {
+                  title: 'Điểm thi mới',
+                  dataIndex: 'newValue',
+                  key: 'newValue',
+                  width: 130,
+                  render: (val: string) => <strong style={{ color: '#0B57D0' }}>{val}</strong>,
+                },
+              ]}
+            />
+          )}
+        </Space>
+      </Modal>
 
       <ExcelImportModal
         open={importOpen}
