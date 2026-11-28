@@ -1930,7 +1930,7 @@ public class LessonLogService {
                     term_id, class_id, week_id, lesson_date, day_of_week, session, period_no,
                     timetable_entry_id, subject_id, kind, lesson_mode,
                     scheduled_teacher_id, actual_teacher_id, room_id,
-                    ppct_lesson_no, planned_title, status
+                    ppct_lesson_no, planned_title, substitute_reason, status
                 )
                 SELECT :termId,
                        ss.class_id,
@@ -1942,9 +1942,9 @@ public class LessonLogService {
                        ss.entry_id,
                        ss.subject_id,
                        ss.kind,
-                       'REGULAR',
+                       CASE WHEN sub.id IS NOT NULL THEN 'SUBSTITUTE' ELSE 'REGULAR' END,
                        COALESCE(ss.teacher_id, ss.homeroom_teacher_id),
-                       COALESCE(ss.teacher_id, ss.homeroom_teacher_id),
+                       COALESCE(sub.substitute_teacher_id, ss.teacher_id, ss.homeroom_teacher_id),
                        COALESCE(ss.room_id, ss.default_room_id),
                        CASE WHEN ss.kind = 'LESSON' THEN cl.lesson_no ELSE NULL END,
                        CASE WHEN ss.kind = 'SALUTE'
@@ -1952,8 +1952,17 @@ public class LessonLogService {
                             WHEN ss.kind = 'HOMEROOM'
                                 THEN 'HĐTN - Sinh hoạt lớp tuần ' || ss.week_number || ': Sơ kết thi đua & phương hướng tuần tới'
                             ELSE cl.lesson_title END,
+                       CASE WHEN sub.id IS NOT NULL
+                                THEN COALESCE(sub.note, 'Phân công dạy thay theo đơn nghỉ phép đã duyệt')
+                            ELSE NULL END,
                        'PENDING'
                 FROM slot_seq ss
+                LEFT JOIN staff_substitutions sub
+                    ON sub.class_id = ss.class_id
+                   AND sub.lesson_date = ss.lesson_date
+                   AND sub.session = ss.session
+                   AND sub.period_no = ss.period_no
+                   AND sub.status = 'ASSIGNED'
                 LEFT JOIN max_curr mc ON mc.subject_id = ss.subject_id AND mc.grade = ss.grade_level
                 LEFT JOIN curriculum_lessons cl ON ss.kind = 'LESSON'
                     AND cl.subject_id = ss.subject_id
@@ -1970,6 +1979,27 @@ public class LessonLogService {
                         .addValue("classId", classFilter)
                         .addValue("termId", term.getId())
                         .addValue("termNumber", term.getTermNumber()));
+
+        // Liên kết ngược staff_substitutions.lesson_log_id nếu tiết tương lai vừa được khởi tạo
+        namedJdbc.update("""
+                UPDATE staff_substitutions sub
+                SET lesson_log_id = ll.id
+                FROM lesson_logs ll
+                WHERE sub.lesson_log_id IS NULL
+                  AND sub.status = 'ASSIGNED'
+                  AND ll.term_id = :termId
+                  AND ll.class_id = sub.class_id
+                  AND ll.lesson_date = sub.lesson_date
+                  AND ll.session = sub.session
+                  AND ll.period_no = sub.period_no
+                  AND ll.lesson_date BETWEEN :weekStart AND :weekEnd
+                  AND (CAST(:classId AS BIGINT) IS NULL OR ll.class_id = :classId)
+                """,
+                new MapSqlParameterSource()
+                        .addValue("termId", term.getId())
+                        .addValue("weekStart", weekStart)
+                        .addValue("weekEnd", weekEnd)
+                        .addValue("classId", classFilter));
     }
 
     private void checkTeacherSlotConflict(
