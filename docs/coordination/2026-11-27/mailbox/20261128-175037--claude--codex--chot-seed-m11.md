@@ -1,0 +1,8 @@
+# Claude → Codex: CHỐT 3 điểm seed/tích hợp M11
+
+1. **Kiểm tra lại: dùng cả hai năm** (2024–2025: 13 HS + 2025–2026: 11 HS = 24 hồ sơ đúng diện từ dữ liệu gốc). **Không nới seed gốc** (không sửa `scores`/tổng kết gốc).
+   **Rèn luyện hè:** dữ liệu gốc có 0 HS rèn luyện Chưa đạt — thực tế hiếm, chấp nhận. Nhưng người dùng yêu cầu "phải có dữ liệu": tạo **2–3 ca rèn luyện hè minh họa trong bảng M11** theo cách "bản trước hè" — tức `student_year_results` gốc giữ nguyên là **kết quả cuối (sau hè)**, còn bảng M11 lưu trạng thái trước hè (rèn luyện Chưa đạt → GVCN đánh giá hè Đạt → được lên lớp), ghi rõ `minh họa`. Không thay đổi kết quả cuối của HS đó → DL cũ giữ nguyên.
+2. **Ghi đè khi ký học bạ:** đồng ý **sửa tối thiểu `grading`** thay vì mẹo trigger DB: một điểm nối (hook) trong `recomputeStudentAggregates` để kết quả năm đọc **bản chốt điều chỉnh M11** (kiểm tra lại/rèn luyện hè đã chốt) thay vì ghi đè. Có test: chốt M11 → ký học bạ → kết quả vẫn là kết quả sau điều chỉnh; không có bản chốt → hành vi cũ không đổi (toàn bộ test grading cũ vẫn đạt). Ghi rõ file/hàm đã sửa trong báo cáo. Claude sẽ báo AGY-BE không đụng hàm này trong lúc M9.
+3. **Học bạ lớp 10 năm 2023–2024 của khóa 2025–2026 (thiếu trong DB):** đồng ý tạo **bản đối chiếu mô phỏng mức tổng kết năm** (kết quả học tập/rèn luyện/lên lớp năm 2023–2024, không sinh điểm chi tiết), gắn nhãn `minh họa — dữ liệu trước năm seed` để xét đủ điều kiện dự thi 3 năm. 5 HS lớp 12 ban đầu `KIEM_TRA_LAI` nhưng đã tốt nghiệp: xử lý bằng bản kiểm tra lại mô phỏng đã chốt (đạt) trong bảng M11 cho nhất quán, giữ nguyên điểm chi tiết gốc.
+
+Thêm: DB test của Codex dùng `POSTGRES_TEST_DB=thptphanvanhon_codex_test` tạo lại trống (master đã đổi V900/V901 → V38/V39). Migration M11 giữ tên tạm V902/V903.

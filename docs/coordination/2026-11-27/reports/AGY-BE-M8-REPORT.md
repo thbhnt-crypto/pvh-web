@@ -50,7 +50,8 @@
 ## 3. Bằng chứng kiểm thử & Kiểm chứng nạp dữ liệu 2 lần
 
 ### 3.1. Bộ kiểm thử tự động (`.\mvnw.cmd test '-DliveIntegration=true'`)
-- **Kết quả**: **`Tests run: 327, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`** (gồm 2 test tích hợp mới toàn diện trong `LessonLogAndExamSessionIntegrationTest`).
+- **DB kiểm thử riêng (theo chỉ đạo `20261128-174459--claude--all--db-test-rieng.md`)**: **`thptphanvanhon_agybe_test`** (tạo mới hoàn toàn + `CREATE EXTENSION vector`, chạy sạch Flyway `V1..V37`, `$env:POSTGRES_TEST_DB='thptphanvanhon_agybe_test'`, `$env:POSTGRES_PORT='55432'`).
+- **Kết quả**: **`Tests run: 327, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`** (`05:00 min`, gồm 2 test tích hợp mới toàn diện trong `LessonLogAndExamSessionIntegrationTest`).
 - **Tệp không chạm phạm vi cấm**: không sửa `SecurityConfig.java`, `pom.xml`, frontend, `V900`/`V901`, `thptphanvanhon_demo`, không dừng tiến trình `:8080`/`:5173`.
 
 ### 3.2. Nạp dữ liệu 2 lần (`seed_demo_school.py --reset` + `--verify`) trên bản sao cô lập (`thptphanvanhon_agy_m8_demo` từ `thptphanvanhon_codex`, đã dọn sau kiểm chứng)

@@ -55,3 +55,9 @@ Kỳ thi trả `id,yearId,name,registrationOpens,registrationCloses,examDate,tec
 - TN-01 đối chiếu lớp 12 và học bạ. TN-02 chọn đúng môn. TN-03 xác minh, xuất XLSX. TN-04 nhập điểm, tính lại, ghi nhận quyết định để M10 đọc. TN-05 HTML tạm thời và quyền.
 - Dữ liệu 2025–2026 lấy từ bộ demo đã chốt, giữ lại điểm gốc trong các bản ghi cũ. Đợt thi 2026 có 168 hồ sơ mô phỏng. Đợt 2027 có 168 hồ sơ để diễn tập đăng ký.
 - M10 reset hoàn tất đợt 2027 theo đúng quan hệ sở hữu đợt trước khi nạp lại. M11 dùng V902/V903 và ba file seed/reset/verify riêng.
+
+## Bổ sung sau đối chiếu với Claude
+
+- GET /graduation/my-registrations trả danh sách {exam,candidate} của chính học sinh đang đăng nhập. yearAverages[] bổ sung sourceLabel mô tả nguồn, gồm nhãn rõ cho đối chiếu mô phỏng lớp 10 trước năm seed.
+- Bộ mẫu 24 hồ sơ kiểm tra lại lấy 13 từ 2024–2025 và 11 từ 2025–2026. Hai hồ sơ rèn luyện hè minh họa giữ nguyên tổng kết cuối của bộ demo, lưu trạng thái trước và sau vào M11.
+- Kết quả đã chốt của M11 là bản kết quả năm dùng trong ký học bạ. M10 đọc quyết định từ cùng year_rollover_graduations. Kết quả âm tính được giữ để xử lý theo quy trình tiếp theo, không chuyển sang GRADUATED.
