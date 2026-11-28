@@ -389,6 +389,21 @@ class M9HealthFeeFacilityNotificationIntegrationTest extends AbstractIntegration
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.debtors.length()").value(1));
 
+        // Gọi /fees/me KHÔNG truyền academicYearId (như UI/QC gọi thật) cho cả HS lẫn PH (có và không có studentId)
+        mvc.perform(get("/api/v1/fees/me").with(user(pStu1)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.studentId").value(stu1Id))
+                .andExpect(jsonPath("$.data.invoices[0].status").value("PAID"))
+                .andExpect(jsonPath("$.data.invoices[0].payableAmountVnd").value(600000))
+                .andExpect(jsonPath("$.data.invoices[0].paidAmountVnd").value(600000));
+        mvc.perform(get("/api/v1/fees/me").with(user(pPh1)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.studentId").value(stu1Id))
+                .andExpect(jsonPath("$.data.invoices[0].payableAmountVnd").value(600000))
+                .andExpect(jsonPath("$.data.invoices[0].paidAmountVnd").value(600000));
+        mvc.perform(get("/api/v1/fees/me").param("studentId", stu1Id.toString()).with(user(pPh1)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.invoices[0].status").value("PAID"));
         mvc.perform(get("/api/v1/fees/me").param("academicYearId", curYearId.toString()).with(user(pPh1)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.invoices[0].status").value("PAID"));
@@ -559,6 +574,11 @@ class M9HealthFeeFacilityNotificationIntegrationTest extends AbstractIntegration
         mvc.perform(post("/api/v1/facilities/inventories/" + inventoryId + "/complete").with(user(pVp)).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.summary.status").value("COMPLETED"));
+
+        // Kiểm tra GET /facilities/inventories KHÔNG truyền academicYearId không bị lỗi null-param PG
+        mvc.perform(get("/api/v1/facilities/inventories").with(user(pVp)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(org.hamcrest.Matchers.greaterThanOrEqualTo(1)));
 
         mvc.perform(get("/api/v1/facilities/rooms").with(user(pStu1)))
                 .andExpect(status().isForbidden());
