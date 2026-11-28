@@ -22,6 +22,107 @@ import { AsyncStateView } from '../../components/common/AsyncStateView';
 import { PrincipalOverview } from './PrincipalOverview';
 import { computePortalMenuAccess } from '../../features/ho-so/portalMenuAccess';
 
+const ROLE_LABELS: Record<string, string> = {
+  admin: 'Quản trị viên hệ thống',
+  principal: 'Ban Giám hiệu',
+  hieu_truong: 'Hiệu trưởng',
+  pho_hieu_truong: 'Phó Hiệu trưởng',
+  to_truong: 'Tổ trưởng chuyên môn',
+  to_pho: 'Tổ phó chuyên môn',
+  giao_vu: 'Giáo vụ',
+  giam_thi: 'Giám thị',
+  gv_chunhiem: 'Giáo viên chủ nhiệm',
+  gv_bomon: 'Giáo viên bộ môn',
+  teacher: 'Giáo viên',
+  doan_truong: 'Bí thư Đoàn trường',
+  thu_thu: 'Thủ thư',
+  van_phong: 'Văn phòng',
+  ke_toan: 'Kế toán',
+  y_te: 'Nhân viên Y tế',
+  student: 'Học sinh',
+  guardian: 'Phụ huynh',
+};
+
+const SCOPE_TYPE_LABELS: Record<string, string> = {
+  GLOBAL: 'Toàn trường',
+  SCHOOL: 'Toàn trường',
+  DEPARTMENT: 'Tổ / Phòng ban',
+  CLASS: 'Lớp học',
+  GRADE: 'Khối lớp',
+  SUBJECT: 'Môn học',
+  STUDENT: 'Học sinh',
+  SELF: 'Cá nhân',
+};
+
+const USER_STATUS_LABELS: Record<string, string> = {
+  ACTIVE: 'Đang hoạt động',
+  PENDING_VERIFICATION: 'Chờ xác thực',
+  LOCKED: 'Tạm khóa',
+  DISABLED: 'Đã khóa',
+  INACTIVE: 'Ngừng hoạt động',
+};
+
+const SCOPE_TARGET_LABELS: Record<string, string> = {
+  '*': 'Toàn trường',
+  TOAN: 'Toán',
+  VAN: 'Ngữ văn',
+  NGU_VAN: 'Ngữ văn',
+  ANH: 'Tiếng Anh',
+  NGOAI_NGU: 'Ngoại ngữ',
+  LY: 'Vật lý',
+  VAT_LY: 'Vật lý',
+  HOA: 'Hóa học',
+  HOA_HOC: 'Hóa học',
+  SINH: 'Sinh học',
+  SINH_HOC: 'Sinh học',
+  SU: 'Lịch sử',
+  LICH_SU: 'Lịch sử',
+  DIA: 'Địa lý',
+  DIA_LY: 'Địa lý',
+  GDCD: 'GD Kinh tế & Pháp luật',
+  KTPL: 'GD Kinh tế & Pháp luật',
+  GDKTPL: 'GD Kinh tế & Pháp luật',
+  GDKT_PL: 'GD Kinh tế & Pháp luật',
+  TIN: 'Tin học',
+  TIN_HOC: 'Tin học',
+  CONG_NGHE: 'Công nghệ',
+  CN: 'Công nghệ',
+  THE_DUC: 'Giáo dục thể chất',
+  GDTC: 'Giáo dục thể chất',
+  GDQP: 'GD Quốc phòng & An ninh',
+  GDQP_AN: 'GD Quốc phòng & An ninh',
+  GDQPAN: 'GD Quốc phòng & An ninh',
+  AM_NHAC: 'Âm nhạc',
+  MI_THUAT: 'Mỹ thuật',
+  MY_THUAT: 'Mỹ thuật',
+  HDTN: 'HĐ trải nghiệm, hướng nghiệp',
+  HDTN_HN: 'HĐ trải nghiệm, hướng nghiệp',
+  CHUYEN_DE: 'Chuyên đề học tập',
+  TO_TOAN: 'Tổ Toán',
+  TO_TIN_HOC: 'Tổ Tin học',
+  TO_TOAN_TIN: 'Tổ Toán - Tin',
+  TO_NGU_VAN: 'Tổ Ngữ văn',
+  TO_NGOAI_NGU: 'Tổ Ngoại ngữ',
+  TO_LY_CONG_NGHE: 'Tổ Vật lý - Công nghệ',
+  TO_HOA_SINH: 'Tổ Hóa - Sinh',
+  TO_LY_HOA_SINH: 'Tổ Lý - Hóa - Sinh',
+  TO_SU_DIA_KTPL: 'Tổ Sử - Địa - GDKT&PL',
+  TO_SU_DIA_CD: 'Tổ Sử - Địa - GDCD',
+  TO_GDTC_GDQP: 'Tổ GDTC - GDQPAN',
+  TO_NHAC_HOA: 'Tổ Nghệ thuật',
+  VAN_PHONG: 'Văn phòng',
+  BGH: 'Ban Giám hiệu',
+};
+
+function formatGrantScopeTarget(scopeType: string, scopeId: string): string {
+  if (!scopeId || scopeId === '*') return 'Toàn trường';
+  if (SCOPE_TARGET_LABELS[scopeId]) return SCOPE_TARGET_LABELS[scopeId];
+  if (scopeType === 'CLASS' && /^\d+$/.test(scopeId)) return `Lớp #${scopeId}`;
+  if (scopeType === 'GRADE' && /^\d+$/.test(scopeId)) return `Khối ${scopeId}`;
+  if (scopeType === 'STUDENT' && /^\d+$/.test(scopeId)) return `Học sinh #${scopeId}`;
+  return scopeId;
+}
+
 export const PortalDashboardPage: React.FC = () => {
   const { user } = useAuth();
   const access = computePortalMenuAccess(user);
@@ -29,33 +130,33 @@ export const PortalDashboardPage: React.FC = () => {
 
   const grantColumns: ColumnsType<Grant> = [
     {
-      title: 'Vai trò (Role ID)',
+      title: 'Vai trò công tác',
       dataIndex: 'roleId',
       key: 'roleId',
       render: (roleId: string) => {
         let color = 'blue';
         if (roleId === 'admin') color = 'magenta';
-        else if (roleId === 'principal') color = 'gold';
-        else if (roleId.includes('teacher') || roleId.includes('gv_')) color = 'geekblue';
-        return <Tag color={color} style={{ fontWeight: 600 }}>{roleId}</Tag>;
+        else if (roleId === 'principal' || roleId === 'hieu_truong' || roleId === 'pho_hieu_truong') color = 'gold';
+        else if (roleId.includes('teacher') || roleId.includes('gv_') || roleId.startsWith('to_')) color = 'geekblue';
+        return <Tag color={color} style={{ fontWeight: 600 }}>{ROLE_LABELS[roleId] ?? roleId}</Tag>;
       },
     },
     {
-      title: 'Phạm vi thẩm quyền (Scope Type)',
+      title: 'Phạm vi thẩm quyền',
       dataIndex: 'scopeType',
       key: 'scopeType',
       render: (scopeType: string) => (
-        <Tag color="cyan">{scopeType}</Tag>
+        <Tag color="cyan">{SCOPE_TYPE_LABELS[scopeType] ?? scopeType}</Tag>
       ),
     },
     {
-      title: 'Mã đối tượng áp dụng (Scope ID)',
+      title: 'Đối tượng áp dụng',
       dataIndex: 'scopeId',
       key: 'scopeId',
-      render: (scopeId: string) => (
-        <code style={{ backgroundColor: '#F1F5F9', padding: '2px 6px', borderRadius: 4 }}>
-          {scopeId}
-        </code>
+      render: (scopeId: string, record: Grant) => (
+        <span style={{ backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: 4, fontSize: 13 }}>
+          {formatGrantScopeTarget(record.scopeType, scopeId)}
+        </span>
       ),
     },
   ];
@@ -65,7 +166,7 @@ export const PortalDashboardPage: React.FC = () => {
       <AsyncStateView loading={dashboard.isLoading} error={dashboard.error}>
         {dashboard.data && <Metrics values={dashboard.data.counts} />}
       </AsyncStateView>
-      {user?.grants.some(g => g.roleId === 'principal' && g.scopeType === 'GLOBAL' && g.scopeId === '*') && <PrincipalOverview />}
+      {user?.grants.some(g => ['principal', 'hieu_truong', 'pho_hieu_truong'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*') && <PrincipalOverview />}
       {/* Welcome Card */}
       <Card
         style={{
@@ -82,8 +183,8 @@ export const PortalDashboardPage: React.FC = () => {
               <span style={{ fontSize: '14px', color: '#93C5FD', fontWeight: 500 }}>
                 Hệ thống thông tin nội bộ THPT Phan Văn Hớn
               </span>
-              <Tag color="success" icon={<CheckCircle size={12} style={{ marginRight: 4 }} />}>
-                {user?.status}
+              <Tag color={user?.status === 'ACTIVE' ? 'success' : 'warning'} icon={<CheckCircle size={12} style={{ marginRight: 4 }} />}>
+                {USER_STATUS_LABELS[user?.status ?? ''] ?? user?.status ?? 'Đang hoạt động'}
               </Tag>
             </div>
             <h1 style={{ fontSize: '24px', fontWeight: 700, margin: '0 0 8px 0', color: '#FFFFFF' }}>
@@ -269,7 +370,7 @@ export const PortalDashboardPage: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <ShieldCheck size={18} color="#173B5B" />
             <span style={{ color: '#173B5B', fontWeight: 600, whiteSpace: 'normal', minWidth: 0 }}>
-              Danh sách Vai trò & Phạm vi thẩm quyền đã cấp (Active Grants)
+              Danh sách Vai trò & Phạm vi thẩm quyền đã cấp
             </span>
           </div>
         }

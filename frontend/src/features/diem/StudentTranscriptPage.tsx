@@ -380,16 +380,89 @@ const TranscriptYearSection: React.FC<{
 export const StudentTranscriptPage: React.FC = () => {
   const { studentId: routeStudentId } = useParams<{ studentId?: string }>();
   const navigate = useNavigate();
-  const { user, hasRole, hasAnyRole } = useAuth();
+  const { user, hasRole } = useAuth();
   const queryClient = useQueryClient();
+
+  const isSchoolReader = !!user?.grants?.some(
+    (g) =>
+      ['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu'].includes(g.roleId) &&
+      g.scopeType === 'GLOBAL' &&
+      g.scopeId === '*'
+  );
 
   const isStudent =
     hasRole('student') &&
-    !hasAnyRole(['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu', 'gv_chunhiem']);
+    !isSchoolReader &&
+    !hasRole('gv_chunhiem');
+
+  const isGuardian =
+    hasRole('guardian') &&
+    !isSchoolReader &&
+    !hasRole('gv_chunhiem');
+
+  const isPersonalOnly = isStudent || isGuardian;
+  const isHomeroomViewer = !isSchoolReader && !isPersonalOnly && hasRole('gv_chunhiem');
+  const isOutOfScopeViewer = !isSchoolReader && !isPersonalOnly && !isHomeroomViewer;
+
+  const yearsQuery = useQuery({
+    queryKey: ['academic', 'years', 'transcript-scope'],
+    queryFn: academicApi.years,
+    enabled: isHomeroomViewer,
+    retry: false,
+  });
+
+  const currentAcademicYearId =
+    yearsQuery.data?.find((y) => y.isCurrent)?.id ?? yearsQuery.data?.[0]?.id;
+
+  const homeroomClassesQuery = useQuery({
+    queryKey: ['academic', 'classes', 'transcript-homeroom', currentAcademicYearId, user?.id],
+    queryFn: () => academicApi.classes({ academicYearId: currentAcademicYearId, size: 100 }),
+    enabled: isHomeroomViewer && !!currentAcademicYearId,
+    retry: false,
+  });
+
+  const homeroomGrantClassIds = new Set<number>(
+    (user?.grants ?? [])
+      .filter((g) => g.roleId === 'gv_chunhiem' && g.scopeType === 'CLASS' && /^\d+$/.test(g.scopeId))
+      .map((g) => Number(g.scopeId))
+  );
+
+  const homeroomClasses = (homeroomClassesQuery.data?.items ?? []).filter(
+    (c) =>
+      c.homeroomTeacherId === user?.id ||
+      (c.homeroomTeacherId == null && homeroomGrantClassIds.has(c.id))
+  );
+
+  const [selectedHomeroomClassId, setSelectedHomeroomClassId] = useState<number>();
+  const effectiveHomeroomClassId =
+    selectedHomeroomClassId && homeroomClasses.some((c) => c.id === selectedHomeroomClassId)
+      ? selectedHomeroomClassId
+      : homeroomClasses[0]?.id;
+
+  const canLoadStudents =
+    isSchoolReader ||
+    isPersonalOnly ||
+    (isHomeroomViewer && !!effectiveHomeroomClassId);
 
   const studentsQuery = useQuery({
-    queryKey: ['academic', 'transcript-student-options', user?.id],
-    queryFn: () => academicApi.students({ size: 100 }),
+    queryKey: [
+      'academic',
+      'transcript-student-options',
+      user?.id,
+      isHomeroomViewer ? currentAcademicYearId : 'all',
+      isHomeroomViewer ? effectiveHomeroomClassId : 'all',
+    ],
+    queryFn: () =>
+      academicApi.students(
+        isHomeroomViewer
+          ? {
+              academicYearId: currentAcademicYearId,
+              classId: effectiveHomeroomClassId,
+              size: 100,
+            }
+          : { size: 100 }
+      ),
+    enabled: canLoadStudents,
     retry: false,
   });
 
@@ -399,8 +472,18 @@ export const StudentTranscriptPage: React.FC = () => {
   }));
 
   const parsedRouteId = routeStudentId ? Number(routeStudentId) : undefined;
-  const effectiveStudentId =
-    parsedRouteId && Number.isFinite(parsedRouteId) && parsedRouteId > 0
+  const routeStudentAllowed =
+    parsedRouteId &&
+    Number.isFinite(parsedRouteId) &&
+    parsedRouteId > 0 &&
+    (isSchoolReader ||
+      (!isOutOfScopeViewer &&
+        (!isHomeroomViewer ||
+          studentOptions.some((opt) => opt.value === parsedRouteId))));
+
+  const effectiveStudentId = isOutOfScopeViewer
+    ? undefined
+    : routeStudentAllowed
       ? parsedRouteId
       : studentOptions[0]?.value;
 
@@ -517,7 +600,19 @@ export const StudentTranscriptPage: React.FC = () => {
         </div>
 
         <Space wrap>
-          {!isStudent && (
+          {isHomeroomViewer && homeroomClasses.length > 1 && (
+            <Select
+              aria-label="Chọn lớp chủ nhiệm"
+              style={{ width: 160, maxWidth: '100%' }}
+              value={effectiveHomeroomClassId}
+              onChange={(nextClassId) => {
+                setSelectedHomeroomClassId(nextClassId);
+                navigate('/portal/hoc-ba');
+              }}
+              options={homeroomClasses.map((c) => ({ value: c.id, label: `Lớp ${c.name}` }))}
+            />
+          )}
+          {!isStudent && !isOutOfScopeViewer && (
             <Select
               aria-label="Chọn học sinh xem học bạ"
               showSearch
@@ -548,6 +643,21 @@ export const StudentTranscriptPage: React.FC = () => {
           </Button>
         </Space>
       </div>
+
+      {(isOutOfScopeViewer ||
+        (isHomeroomViewer && homeroomClassesQuery.isSuccess && homeroomClasses.length === 0)) && (
+        <Alert
+          type="info"
+          showIcon
+          message="Phạm vi truy cập Học bạ Trung học phổ thông"
+          description="Học bạ tổng hợp 3 năm dành cho Ban Giám hiệu, Giáo vụ, Giáo viên chủ nhiệm của lớp, Học sinh và Phụ huynh. Giáo viên bộ môn vui lòng nhập và tra cứu điểm các lớp được phân công tại mục Sổ điểm."
+          action={
+            <Button type="primary" size="small" onClick={() => navigate('/portal/so-diem')}>
+              Mở Sổ điểm bộ môn
+            </Button>
+          }
+        />
+      )}
 
       {actionError && (
         <Alert

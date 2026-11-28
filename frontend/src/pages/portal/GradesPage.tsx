@@ -33,6 +33,18 @@ import { ScoreChangeApprovalsPanel } from '../../features/diem/ScoreChangeApprov
 import { MyPublishedGradesPanel } from '../../features/diem/MyPublishedGradesPanel';
 
 const required = [{ required: true, message: 'Vui lòng nhập thông tin' }];
+const requiredText = [{ required: true, whitespace: true, message: 'Vui lòng nhập thông tin hợp lệ' }];
+
+function normalizeVnDateTimeOffset(raw: string): string {
+  const trimmed = raw.trim();
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(trimmed)) {
+    return `${trimmed}:00+07:00`;
+  }
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(trimmed)) {
+    return `${trimmed}+07:00`;
+  }
+  return trimmed;
+}
 
 function ErrorView({ error, reload }: { error: Error | null; reload?: () => void }) {
   return error ? (
@@ -101,8 +113,11 @@ function Schedules({
         kind,
         {
           ...v,
-          startAt: `${v.startAt}:00+07:00`,
-          endAt: `${v.endAt}:00+07:00`,
+          title: v.title.trim(),
+          location: v.location?.trim() || null,
+          notes: v.notes?.trim() || null,
+          startAt: normalizeVnDateTimeOffset(v.startAt),
+          endAt: normalizeVnDateTimeOffset(v.endAt),
           version: editing?.version ?? 0,
         },
         editing?.id
@@ -223,7 +238,7 @@ function Schedules({
             if (!upload.isPending && !save.isPending) save.mutate(v);
           }}
         >
-          <Form.Item name="title" label="Nội dung" rules={required}>
+          <Form.Item name="title" label="Nội dung" rules={requiredText}>
             <Input maxLength={128} />
           </Form.Item>
           <Form.Item name="classId" label="Lớp" rules={kind === 'executive' ? [] : required}>
@@ -241,16 +256,33 @@ function Schedules({
               <InputNumber />
             </Form.Item>
           )}
-          <Space>
+          <Space wrap style={{ width: '100%' }}>
             <Form.Item name="startAt" label="Bắt đầu (giờ Việt Nam)" rules={required}>
               <Input type="datetime-local" />
             </Form.Item>
-            <Form.Item name="endAt" label="Kết thúc" rules={required}>
+            <Form.Item
+              name="endAt"
+              label="Kết thúc"
+              dependencies={['startAt']}
+              rules={[
+                ...required,
+                ({ getFieldValue }) => ({
+                  validator(_, value) {
+                    const startVal = getFieldValue('startAt');
+                    if (!value || !startVal) return Promise.resolve();
+                    if (new Date(value).getTime() <= new Date(startVal).getTime()) {
+                      return Promise.reject(new Error('Thời gian kết thúc phải sau thời gian bắt đầu'));
+                    }
+                    return Promise.resolve();
+                  },
+                }),
+              ]}
+            >
               <Input type="datetime-local" />
             </Form.Item>
           </Space>
           <Form.Item name="periodNumber" label="Tiết">
-            <InputNumber min={1} max={15} />
+            <InputNumber min={1} max={15} precision={0} />
           </Form.Item>
           <Form.Item name="location" label="Địa điểm">
             <Input maxLength={128} />
@@ -315,8 +347,9 @@ export function GradesPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get('tab');
+  const canAccessConductTab = manager || homeroom;
   const tabKeys = [
-    ...(staff ? ['book', 'conduct', 'changes'] : []),
+    ...(staff ? ['book', ...(canAccessConductTab ? ['conduct'] : []), 'changes'] : []),
     ...(personal ? ['mine'] : []),
     ...scheduleTabs.map((t) => t.key),
   ];
@@ -377,27 +410,28 @@ export function GradesPage() {
   const rawClasses = classes.data?.items ?? [];
   const homeroomGrantClassIds = new Set<number>(
     (user?.grants ?? [])
-      .filter((g) => g.scopeType === 'CLASS' && /^\d+$/.test(g.scopeId))
+      .filter((g) => g.roleId === 'gv_chunhiem' && g.scopeType === 'CLASS' && /^\d+$/.test(g.scopeId))
       .map((g) => Number(g.scopeId))
   );
+  const homeroomClasses = rawClasses.filter(
+    (c) =>
+      c.homeroomTeacherId === user?.id ||
+      (c.homeroomTeacherId == null && homeroomGrantClassIds.has(c.id))
+  );
+  const homeroomClassIds = new Set<number>(homeroomClasses.map((c) => c.id));
   const taughtClassIds = new Set<number>((myAssignments.data ?? []).map((a) => a.classId));
 
-  const scopedClasses = manager
+  const bookScopedClasses = manager
     ? rawClasses
-    : rawClasses.filter(
-        (c) =>
-          c.homeroomTeacherId === user?.id ||
-          homeroomGrantClassIds.has(c.id) ||
-          taughtClassIds.has(c.id)
-      );
-  const effectiveClasses = scopedClasses.length > 0 ? scopedClasses : rawClasses;
+    : rawClasses.filter((c) => homeroomClassIds.has(c.id) || taughtClassIds.has(c.id));
+  const conductScopedClasses = manager ? rawClasses : homeroomClasses;
+
+  const effectiveClasses = activeTab === 'conduct' ? conductScopedClasses : bookScopedClasses;
   const classOptions = effectiveClasses.map((c) => ({ value: c.id, label: c.name }));
 
   const [selectedClassId, setClass] = useState<number>();
   const preferredDefaultClassId =
-    effectiveClasses.find(
-      (c) => c.homeroomTeacherId === user?.id || homeroomGrantClassIds.has(c.id)
-    )?.id ??
+    effectiveClasses.find((c) => homeroomClassIds.has(c.id))?.id ??
     effectiveClasses.find((c) => taughtClassIds.has(c.id))?.id ??
     classOptions[0]?.value;
 
@@ -420,23 +454,32 @@ export function GradesPage() {
   );
   const rawSubjects = subjects.data ?? [];
   const gradebookSubjects = rawSubjects.filter((s) => s.id !== 'CHUYEN_DE');
+  const isHomeroomOfSelectedClass = !!classId && homeroomClassIds.has(classId);
   const scopedSubjects =
-    !manager && taughtSubjectsInSelectedClass.size > 0
-      ? gradebookSubjects.filter((s) => taughtSubjectsInSelectedClass.has(s.id))
-      : gradebookSubjects;
+    manager || isHomeroomOfSelectedClass
+      ? gradebookSubjects
+      : gradebookSubjects.filter((s) => taughtSubjectsInSelectedClass.has(s.id));
   const subjectOptions = scopedSubjects.map((s) => ({
     value: s.id,
     label: s.name,
   }));
 
   const [selectedSubjectId, setSubject] = useState<string>();
+  const preferredSubjectId =
+    subjectOptions.find((s) => taughtSubjectsInSelectedClass.has(s.value))?.value ??
+    subjectOptions.find((s) => s.value === 'TOAN')?.value ??
+    subjectOptions[0]?.value;
   const subjectId =
     selectedSubjectId && subjectOptions.some((s) => s.value === selectedSubjectId)
       ? selectedSubjectId
-      : (subjectOptions.find((s) => s.value === 'TOAN')?.value ?? subjectOptions[0]?.value);
+      : preferredSubjectId;
 
   const filterLoadError = (years.error ?? terms.error ?? classes.error ?? subjects.error) as Error | null;
-  const staffScopeReady = manager || proctor || !staff || myAssignments.isSuccess || myAssignments.isError;
+  const staffScopeReady =
+    manager ||
+    proctor ||
+    !staff ||
+    (classes.isSuccess && (myAssignments.isSuccess || myAssignments.isError));
 
   return (
     <Space
@@ -578,20 +621,30 @@ export function GradesPage() {
                       <Alert type="info" message="Chọn lớp, học kỳ và môn học để mở sổ điểm Thông tư 22." />
                     ),
                 },
-                {
-                  key: 'conduct',
-                  label: 'Tổng kết lớp & Rèn luyện',
-                  children:
-                    staffScopeReady && classId && termId ? (
-                      <ClassConductSummaryPanel
-                        key={`conduct-${classId}-${termId}`}
-                        classId={classId}
-                        termId={termId}
-                      />
-                    ) : (
-                      <Alert type="info" message="Chọn lớp và học kỳ để xem bảng tổng kết & rèn luyện." />
-                    ),
-                },
+                ...(canAccessConductTab
+                  ? [
+                      {
+                        key: 'conduct',
+                        label: 'Tổng kết lớp & Rèn luyện',
+                        children: !staffScopeReady ? (
+                          <Alert type="info" message="Đang xác định lớp chủ nhiệm trong phạm vi phân công..." />
+                        ) : classId && termId && (manager || homeroomClassIds.has(classId)) ? (
+                          <ClassConductSummaryPanel
+                            key={`conduct-${classId}-${termId}`}
+                            classId={classId}
+                            termId={termId}
+                          />
+                        ) : (
+                          <Alert
+                            type="info"
+                            showIcon
+                            message="Chưa có lớp chủ nhiệm trong năm học đã chọn"
+                            description="Tổng kết lớp & Rèn luyện dành cho Ban Giám hiệu, Giáo vụ và Giáo viên chủ nhiệm của lớp."
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
                 {
                   key: 'changes',
                   label: 'Phê duyệt sửa điểm',

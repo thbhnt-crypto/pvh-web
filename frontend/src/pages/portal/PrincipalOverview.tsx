@@ -39,7 +39,7 @@ export function PrincipalOverview() {
         <section aria-label="Tổng quan nhóm điểm BGH">
           <h3>Nhóm điểm học sinh — mô phỏng ({overview.data.studentCount} học sinh đang học)</h3>
           <p>Trung bình các môn có điểm đã công bố trong học kỳ; chưa có điểm được tách riêng. Công thức phục vụ đồ án, không thay xếp loại học bạ chính thức.</p>
-          <Table size="small" rowKey="band" pagination={false} dataSource={Object.entries(overview.data.quality).map(([band, count]) => ({ band, count }))} columns={[
+          <Table size="small" rowKey="band" scroll={{ x: 320 }} pagination={false} dataSource={Object.entries(overview.data.quality).map(([band, count]) => ({ band, count }))} columns={[
             { title: 'Nhóm', render: (_, r) => bands[r.band] ?? r.band }, { title: 'Số học sinh', dataIndex: 'count' },
             { title: 'Tỷ lệ', render: (_, r) => overview.data!.studentCount ? `${Math.round(r.count / overview.data!.studentCount * 1000) / 10}%` : '—' },
           ]} />
