@@ -566,6 +566,7 @@ def cleanup_kt_artifacts(db: PsqlRunner) -> None:
         DELETE FROM administrative_requests WHERE full_name LIKE 'KT %';
 
         DELETE FROM public_questions WHERE full_name LIKE 'KT %' OR subject LIKE 'KT %';
+        DELETE FROM public_rate_limits;
         UPDATE external_news_items SET hidden = FALSE, hidden_by = NULL, hidden_reason = NULL WHERE hidden_reason LIKE 'KT %';
 
         DELETE FROM teacher_workload_targets WHERE academic_year_id IN (SELECT id FROM academic_years WHERE name LIKE 'KT %');
