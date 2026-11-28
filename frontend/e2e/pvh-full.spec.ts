@@ -155,7 +155,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
 
       await modal.locator('textarea').fill(leaveReason);
       await modal.getByRole('button', { name: 'Gửi đơn' }).click();
-      await expect(page.locator('.ant-table-tbody')).toContainText(/PENDING|APPROVED/i);
+      await expect(page.locator('.ant-table-tbody')).toContainText(/Chờ duyệt|Đã duyệt|PENDING|APPROVED/i);
       await evidence(page, 'NV-02', 1, 'R-PH', 'phu-huynh-gui-don-xin-phep-truc-tuyen');
     });
 
@@ -166,7 +166,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       await evidence(page, 'NV-02', 2, 'R-GVCN', 'gvcn-so-diem-danh-lop-chu-nhiem');
 
       await page.getByRole('tab', { name: /Đơn xin phép/i }).click();
-      const targetRow = page.locator('tr', { hasText: 'PENDING' }).first();
+      const targetRow = page.locator('tr', { hasText: /Chờ duyệt|PENDING/i }).first();
       if ((await targetRow.count()) > 0) {
         const reviewBtn = targetRow.getByRole('button', { name: 'Duyệt' });
         if (await reviewBtn.isVisible()) {

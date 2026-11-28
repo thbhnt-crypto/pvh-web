@@ -147,8 +147,8 @@ test.describe('M02 Identity, Auth & Admin Acceptance [Mocked Transport Fixture -
     await expect(page.locator('text=admin@thptphanvanhon.edu.vn')).toBeVisible();
 
     // Check grants table
-    await expect(page.locator('text=Active Grants')).toBeVisible();
-    await expect(page.locator('text=GLOBAL').first()).toBeVisible();
+    await expect(page.getByText(/Danh sách Vai trò & Phạm vi thẩm quyền đã cấp/i)).toBeVisible();
+    await expect(page.getByText(/Toàn trường/i).first()).toBeVisible();
 
     await captureScreenshot(page, 'portal-dashboard-desktop');
   });
@@ -329,6 +329,6 @@ test.describe('M02 Identity, Auth & Admin Acceptance [Mocked Transport Fixture -
     await page.getByRole('button', { name: 'Xác nhận Đăng ký', exact: true }).click();
 
     await expect(page.locator('text=Tiếp nhận đăng ký tài khoản Phụ huynh')).toBeVisible();
-    await expect(page.locator('text=PENDING_VERIFICATION')).toBeVisible();
+    await expect(page.getByText(/Chờ xác thực/i)).toBeVisible();
   });
 });

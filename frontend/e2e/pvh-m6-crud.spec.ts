@@ -822,7 +822,7 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await expect(lModal).toBeHidden();
 
       await page.reload();
-      await expect(page.locator('.ant-table-tbody')).toContainText('PENDING');
+      await expect(page.locator('.ant-table-tbody')).toContainText(/Chờ duyệt|PENDING/i);
       await evidence(page, 'DPP-C1', 2, 'R-PH', 'danh-sach-don-xin-phep-sau-gui-va-f5');
       await evidence(page, 'DPP-R1', 1, 'R-PH', 'loc-danh-sach-don-xin-phep');
 
@@ -835,7 +835,7 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
     await withRolePage(browser, 'gv_chunhiem', 'Teacher@123', { width: 1440, height: 900 }, async (page) => {
       await page.goto('/portal/diem-danh');
       await page.getByRole('tab', { name: 'Đơn xin phép' }).click();
-      const pendingBtn = page.locator('tr.ant-table-row', { hasText: 'PENDING' }).first().getByRole('button', { name: 'Duyệt' });
+      const pendingBtn = page.locator('tr.ant-table-row', { hasText: /Chờ duyệt|PENDING/i }).first().getByRole('button', { name: 'Duyệt' });
       if (await pendingBtn.isVisible()) {
         await pendingBtn.click();
         const revModal = page.locator('.ant-modal').last();
@@ -1469,7 +1469,7 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
 
       await page.getByRole('button', { name: 'Hủy phòng' }).click();
       await page.locator('.ant-popover:not(.ant-popover-hidden)').getByRole('button', { name: /OK|Đồng ý|Yes/i }).first().click();
-      await expect(page.getByText('CANCELLED').first()).toBeVisible();
+      await expect(page.getByText(/Đã hủy|CANCELLED/i).first()).toBeVisible();
       await evidence(page, 'QUZ-D1', 1, 'R-GVBM', 'sau-khi-ket-thuc-huy-phong-quiz');
     });
 
@@ -1521,7 +1521,7 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await cancelAct.locator('#notes').fill('Đóng kế hoạch kiểm thử tự động KT-DOA.');
       await cancelAct.locator('.ant-modal-footer .ant-btn-primary').click();
       await expect(cancelAct).toBeHidden();
-      await expect(actRow).toContainText('CANCELLED');
+      await expect(actRow).toContainText(/Đã hủy|CANCELLED/i);
       await evidence(page, 'DOA-D1', 1, 'R-DOAN', 'sau-khi-huy-hoat-dong-doan-kt-doa');
     });
 

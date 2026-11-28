@@ -13,6 +13,7 @@ export default defineConfig({
     'pvh-m6-pages.spec.ts',
     'pvh-demo.spec.ts',
     'pvh-m6-postmerge.spec.ts',
+    'pvh-vong2.spec.ts',
   ],
   timeout: 180000,
   expect: {
