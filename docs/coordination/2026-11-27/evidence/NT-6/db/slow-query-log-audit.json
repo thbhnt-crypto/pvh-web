@@ -1,0 +1,19 @@
+{
+  "startIso": "2026-11-28T21:32:19.1219969+07:00",
+  "logMinDurationStatement": "500ms",
+  "postgres": {
+    "logFile": "C:\\pvh-native\\postgres17\\log\\postgres.log",
+    "newLines": 2,
+    "slowQueryCount": 0,
+    "slowQueriesSample": [],
+    "errorCount": 0,
+    "errorsSample": [],
+    "deadlockCount": 0
+  },
+  "backend": {
+    "outLogNewBytes": 0,
+    "errLogNewBytes": 0,
+    "errorLineCount": 0,
+    "errorsSample": []
+  }
+}

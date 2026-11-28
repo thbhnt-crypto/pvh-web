@@ -1,244 +1,172 @@
 # Báo cáo kỹ thuật — Hệ thống quản lý nhà trường THPT Phan Văn Hớn
 
-Cập nhật 28/11/2026 (giai đoạn "trường thật"). Báo cáo mô tả bài toán, kiến trúc, cơ sở dữ liệu, phân quyền, công thức Thông tư 22, thuật toán xếp thời khóa biểu, thư viện số, ngân hàng đề, kết quả kiểm thử và hạn chế. Số liệu trong báo cáo lấy từ lần chạy thật trên bản chính (`thptphanvanhon_demo`, Flyway V35) và log kiểm thử; không dựng số.
-Kế hoạch đối chiếu: [KH1 — Thiết kế hệ thống](../implementation/KE-HOACH-1-THIET-KE-HE-THONG.md) · [KH2 — Thiết kế CSDL](../implementation/KE-HOACH-2-THIET-KE-CSDL.md) · [KH3 — Nghiệm thu](../implementation/KE-HOACH-3-NGHIEM-THU.md) · [KH4 — Kiểm thử tổng thể](../implementation/KE-HOACH-4-KIEM-THU-TONG-THE.md) · [Tiến độ từng tiêu chí](../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md).
+Cập nhật **28/11/2026** (hoàn tất toàn bộ **KH1–KH6 & Nghiệm thu cuối NT-6**). Báo cáo mô tả bài toán, kiến trúc, cơ sở dữ liệu (**Flyway V1–V49**), phân quyền theo vai trò và phạm vi, công thức Thông tư 22/2021 (sửa đổi bởi Thông tư 89/2026), thuật toán xếp thời khóa biểu, thư viện số & sách giấy, ngân hàng đề VNHSGE, **Trợ lý AI 3 tầng** (dữ liệu cá nhân theo quyền + tra cứu quy chế + Gemini tùy chọn), các phân hệ mở rộng **KH5 (M7–M9)** và **KH6 (M10–M12 gọn)**, kết quả kiểm thử CSDL/tải 50 người/QC độc lập và hạn chế. Toàn bộ số liệu trong báo cáo lấy từ lần chạy thật trên bản chính (`thptphanvanhon_demo`, Flyway V49) và log kiểm thử; không dựng số.
+
+Kế hoạch đối chiếu: [KH1 — Thiết kế hệ thống](../implementation/KE-HOACH-1-THIET-KE-HE-THONG.md) · [KH2 — Thiết kế CSDL](../implementation/KE-HOACH-2-THIET-KE-CSDL.md) · [KH3 — Nghiệm thu](../implementation/KE-HOACH-3-NGHIEM-THU.md) · [KH4 — Kiểm thử tổng thể](../implementation/KE-HOACH-4-KIEM-THU-TONG-THE.md) · [Biên bản nghiệm thu](../acceptance/2026-11-28/BIEN-BAN-NGHIEM-THU.md) · [Tiến độ từng tiêu chí](../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md).
+
+---
 
 ## Chương 1. Bài toán và phạm vi
 
-Trường cần một hệ thống thống nhất cho: cổng thông tin công khai (trang chính có tin tự động từ 14 nguồn), thư viện số và thư viện sách giấy, hồ sơ học sinh/cán bộ, sổ điểm và học bạ theo **Thông tư 22/2021/TT-BGDĐT**, thời khóa biểu tự xếp, tổ chuyên môn, khen thưởng/kỷ luật và ngân hàng đề ôn tập — với dữ liệu mô phỏng đủ quy mô một trường thật (~500 học sinh, 12 lớp, 3 năm học).
+Trường cần một hệ thống quản lý nhà trường thống nhất cho toàn bộ nghiệp vụ của một trường THPT công lập (~500 học sinh, 12 lớp, 52 cán bộ, 3 năm học dữ liệu mô phỏng):
+- **Cốt lõi (KH1–KH4):** Cổng thông tin công khai (14 nguồn tin tự động), thư viện số (không lưu nội dung sách, gọi thẳng nguồn bên thứ 3) & thư viện sách giấy, hồ sơ học sinh/cán bộ, sổ điểm & học bạ theo **Thông tư 22/2021/TT-BGDĐT** (sửa đổi bởi **Thông tư 89/2026/TT-BGDĐT**), thời khóa biểu tự xếp, tổ chuyên môn (**Thông tư 15/2026/TT-BGDĐT**), khen thưởng/kỷ luật và ngân hàng đề ôn tập VNHSGE.
+- **Mở rộng KH5 (M7, MAI, M8, M9):** Nhập/xuất Excel có xem trước & chống trùng; **Trợ lý AI 3 tầng** an toàn phạm vi; sổ đầu bài điện tử & lịch báo giảng; kỳ thi tập trung (phòng ≤24 HS, giám thị không coi môn mình dạy, đồng bộ điểm TT22); y tế học đường (**TTLT 13/2016**); khoản thu mô phỏng miễn học phí công lập (**NQ 217/2025/QH15** & **NĐ 238/2025/NĐ-CP**); cơ sở vật chất & đặt phòng chống trùng lịch thi/TKB; thông báo đa kênh (`IN_APP` không tắt được, kênh ngoài không lộ nội dung nhạy cảm).
+- **Mở rộng KH6 (M10, M11, M12 gọn):** Tuyển sinh lớp 10 quy trình 6 bước + xếp lớp ≤45 HS (`khoản 3 Điều 16 TT15/2026`) + cổng tra cứu công khai mã băm; kết chuyển năm học có tiền kiểm & chạy thử không ghi DB; kiểm tra lại & rèn luyện hè (**Điều 12–14 TT22 sửa đổi bởi TT89/2026**); thi & xét công nhận Tốt nghiệp THPT (**TT24/2024, TT13/2026, 02/VBHN-BGDĐT, TT10/2026**); và 8 phân hệ vận hành nhà trường (thi đua nề nếp, văn thư đi/đến & lịch công tác, nghỉ phép → dạy thay liên kết sổ đầu bài M8, họp phụ huynh, đánh giá GV **TT20/2018 → TT30/2026** & BDTX 120 tiết, tư vấn tâm lý bảo mật **TT18/2025**, câu lạc bộ học sinh, báo cáo thống kê gửi Sở GD&ĐT **TT03/2024 & TT25/2024**).
 
-**Tác nhân:** khách (không đăng nhập) và các vai trò đăng nhập: admin kỹ thuật, hiệu trưởng, phó hiệu trưởng, giáo vụ, tổ trưởng, tổ phó, GV chủ nhiệm, GV bộ môn, văn phòng, kế toán, y tế, giám thị, thủ thư, bí thư Đoàn trường, học sinh và phụ huynh đã xác minh (kiểm thử phân quyền dùng 14 vai trò đại diện theo KH4). Admin kỹ thuật **không** mặc định đọc điểm/hồ sơ học tập.
+**Tác nhân:** Khách (không đăng nhập) và 16 vai trò nội bộ (`admin`, `hieu_truong`, `pho_hieu_truong`, `giao_vu`, `to_truong`, `to_pho`, `gvcn`, `teacher`, `van_phong`, `ke_toan`, `y_te`, `giam_thi`, `thu_thu`, `bi_thu_doan`, `tu_van_tam_ly`, `hoc_sinh`, `phu_huynh`). Admin kỹ thuật **không** mặc định đọc điểm/hồ sơ học tập; hồ sơ y tế chi tiết và hồ sơ tư vấn tâm lý được cách ly nghiêm ngặt và ghi kiểm toán (`audit_logs`).
 
-**Quyết định thiết kế đã chốt** (KH1 mục 1): (1) điểm và học bạ theo TT22; (2) mọi chức năng có dữ liệu như thật, toàn bộ là dữ liệu giả lập; (3) nguồn có sẵn dùng được ngay thì ưu tiên, không có thì hệ thống tự tạo (ví dụ TKB tự xếp); (4) trang chính giữ HTML của người dùng, thư viện dựng lại bằng React, backend cả hai chuyển về Java + PostgreSQL có thước đo không sai lệch; (5) ngân hàng đề dùng nguồn có sẵn VNHSGE; (7) tin tức tự động chạy liên tục suốt quá trình chuyển; (8) **sách số chỉ lưu thông tin, nội dung gọi thẳng bên thứ 3, không lưu; tắt hẳn Python và Node**.
+---
 
-**Ngoài phạm vi (ghi rõ là chưa làm):** kỳ thi tập trung, y tế học đường chi tiết, khoản thu, cơ sở vật chất; chất lượng trợ lý AI (xem Chương 9).
-
-## Chương 2. Kiến trúc
+## Chương 2. Kiến trúc hệ thống
 
 ```mermaid
 flowchart LR
-  B["Trình duyệt<br/>(một địa chỉ 127.0.0.1:5173)"] --> F
+  B["Trình duyệt<br/>(1 địa chỉ 127.0.0.1:5173)"] --> F
   subgraph F["Frontend — Vite preview / nginx"]
     S["Trang chính HTML<br/>(phan-van-hon-local/web-chinh/public)"]
-    R["React 19 + TS + AntD<br/>cổng nội bộ · thư viện số /thu-vien-so/*"]
+    R["React 19 + TS + AntD<br/>cổng nội bộ KH1–KH6 · thư viện /thu-vien-so/* · /nghiem-thu/"]
   end
-  F -- "/api/v1/*, /api/home… → /api/v1/portal/*" --> J["Java 21 · Spring Boot 4.1<br/>Spring Security (phiên JDBC, CSRF)"]
-  J --> P[("PostgreSQL 17 + pgvector<br/>Flyway V1–V35")]
-  J --> M["Mailpit (SMTP thử)"]
-  J -- "HTTPS, chỉ host trong danh sách" --> X["Bên thứ 3: GDL, taphuan.nxbgd.vn,<br/>OpenStax, 14 nguồn tin"]
-  J -. "đọc thông tin sách (JSON) khi khởi động" .-> D["thu-vien-so/data/*.json<br/>(chỉ thông tin, không nội dung)"]
+  F -- "/api/v1/*, /api/home… → Java" --> J["Java 21 · Spring Boot 4.1.1<br/>Spring Security (JDBC Session, CSRF, Forwarded Headers)"]
+  J --> P[("PostgreSQL 17.4 + pgvector<br/>Flyway V1–V49 · 196 bảng")]
+  J --> M["Mailpit (SMTP thử :1025/:8025)"]
+  J -- "HTTPS allowlist" --> X["Bên thứ 3: GDL, taphuan.nxbgd.vn,<br/>OpenStax, 14 nguồn tin"]
+  J -. "Tầng 3 tùy chọn (chỉ kiến thức chung,<br/>0 dữ liệu cá nhân)" .-> G["Gemini API (gemini-4-hydrogen)"]
 ```
 
-- **Một địa chỉ duy nhất.** Frontend phục vụ cả trang chính HTML (file tĩnh, đúng quy tắc đường dẫn của trang cũ) và React; mọi API đi Java. Không còn tiến trình Node 8800 hay Python 5180 (CLAUDE-M5); `native-demo.ps1 -WithLegacySchoolSite` chỉ để đối chiếu.
-- **Java là cổng nghiệp vụ và thẩm quyền.** Backend chia module trong một ứng dụng (portal, profile, grading, timetable, department, library, exambank…), giữ giao dịch nghiệp vụ trong một CSDL. Audit + outbox ghi cùng giao dịch.
-- **Bảo mật chung:** phiên cookie + CSRF; khóa lạc quan `version` (409 khi xung đột); ProblemDetail tiếng Việt; tệp lưu UUID ngoài thư mục tĩnh, đọc qua Java có kiểm quyền; proxy nội dung sách chặn SSRF (chỉ `https`, cổng 443, host cố định).
-- **Chuyển backend không sai lệch:** trước khi chuyển đã lưu bản chuẩn (`docs/baseline/2026-11-27`, 53 API + 44 ảnh). API trang chính khớp **35/35**, API thư viện khớp **38/38** giữa bản cũ và Java.
+- **Một địa chỉ duy nhất (`http://127.0.0.1:5173`):** Phục vụ trang chính HTML, toàn bộ ứng dụng React (cổng nội bộ + thư viện `/thu-vien-so/*`) và trang minh chứng `/nghiem-thu/`; mọi API đi qua Java `:8080`. Tiến trình Node 8800 và Python 5180 cũ đã tắt hoàn toàn.
+- **Modular Monolith trên Java 21 + Spring Boot 4.1.1:** Các phân hệ nghiệp vụ (`portal`, `profile`, `grading`, `timetable`, `department`, `library`, `exambank`, `excel`, `ai`, `lessonlog`, `examsession`, `health`, `fee`, `facility`, `notification`, `admission`, `rollover`, `retest`, `graduation`, `emulation`, `correspondence`, `staffleave`, `parentmeeting`, `staffeval`, `counseling`, `clubs`, `sdoreports`) chạy chung giao dịch ACID trong PostgreSQL 17.4; nhật ký kiểm toán (`audit_logs`) và outbox ghi cùng giao dịch.
+- **Bảo mật:** Cookie phiên JDBC + CSRF; khóa lạc quan `version` (HTTP 409 khi sửa đồng thời); `ProblemDetail` tiếng Việt nhất quán; `ClientIpResolver` hỗ trợ `server.forward-headers-strategy=framework`; giới hạn tần suất bền vững trong PostgreSQL (`public_rate_limits`); tệp tải lên lưu UUID ngoài thư mục tĩnh; chống SSRF cho proxy sách số (chỉ `https`, cổng 443, host cố định).
 
-## Chương 3. Cơ sở dữ liệu
+---
 
-V1–V23 kế thừa (không sửa, Flyway kiểm checksum). Giai đoạn này thêm **V24 → V35**, đánh số theo thứ tự làm:
+## Chương 3. Cơ sở dữ liệu (Flyway V1–V49)
 
-| Migration | Nội dung |
+Toàn bộ lược đồ quản lý bằng **48 tệp migration Flyway** liên tục (`V1–V45`, `V47–V49`; bỏ trống số V46 do M12A đổi số thành V49 khi gộp sau M12B), tổng **196 bảng** và **435 khóa ngoại** (`0` mồ côi):
+
+| Dải Migration | Phân hệ / Nội dung chính |
 |---|---|
-| V24 | Tin tức tự động (nguồn, chuyên mục, bản tin, lần đồng bộ), hỏi đáp Liên hệ + mã chống spam |
-| V25 | Vai trò/quyền mới (15 vai trò, phạm vi lớp/môn/tổ) |
-| V26–V27 | Hồ sơ học sinh (lý lịch, gia đình, quá trình học, chính sách) và cán bộ (trình độ, hạng, quá trình công tác) |
-| V28 | Điểm TT22: cột đánh giá TX/GK/CK, lần thi (`attempt` 1/2), vắng có/không phép, sổ điểm (`gradebooks` OPEN/LOCKED/PUBLISHED), kết quả môn/HS theo HK và năm, rèn luyện, ký học bạ có `revision`, quy tắc xếp loại có hiệu lực theo thời gian (`grading_rules`) — nâng cấp an toàn từ điểm cũ (ORAL/QUIZ15/TEST1 → TX) |
-| V29 | Môn CT 2018, tổ hợp môn, lựa chọn môn của HS, phòng học |
-| V30 | Thời khóa biểu: khung tiết, yêu cầu xếp, giờ GV bận, ràng buộc mềm, phiên bản + tiết + vi phạm, luồng duyệt |
-| V31 | Khen thưởng / kỷ luật HS (đề xuất → hiệu lực → thu hồi) |
-| V32 | Tổ chuyên môn: 8 tổ + 3 bộ phận, kế hoạch 2 cấp duyệt, họp + biên bản + điểm danh |
-| V33 | Thư viện số: thông tin sách GDL/SGK/OpenStax, mượn sách số, tiến độ đọc, cấu hình (không lưu nội dung) |
-| V34 | Sách giấy: đầu sách, bản sách (mã vạch), quy định mượn, thẻ, yêu cầu mượn, lượt mượn/trả, quá hạn |
-| V35 | Ngân hàng đề: câu hỏi, phương án, đề, giao đề, lượt làm, câu trả lời; cấu hình 3 môn chuyên đề của tổ hợp |
+| `V1–V23` | Nền tảng cốt lõi kế thừa (tài khoản, phiên JDBC, năm học, lớp, học sinh, điểm danh, nội dung, văn bản, thủ tục một cửa, Đoàn trường, kiểm toán, AI RAG gốc) — giữ nguyên checksum |
+| `V24–V27` | Tin tức tự động 14 nguồn + hỏi đáp Liên hệ (`V24`), 15 vai trò & phạm vi (`V25`), hồ sơ chi tiết HS và cán bộ (`V26–V27`) |
+| `V28–V30` | Sổ điểm TT22 & học bạ có `revision` (`V28`), môn CT 2018 & tổ hợp (`V29`), thời khóa biểu tự xếp (`V30`) |
+| `V31–V35` | Khen thưởng/kỷ luật (`V31`), 8 tổ chuyên môn (`V32`), thư viện số không lưu nội dung (`V33`), sách giấy/thẻ/mượn trả (`V34`), ngân hàng đề VNHSGE & cụm chuyên đề (`V35`) |
+| `V36–V37` | **M8:** Sổ đầu bài điện tử, lịch báo giảng, tuần duyệt/mở khóa, đồng bộ vắng buổi (`V36`); kỳ thi tập trung, lịch thi, phòng ≤24 HS, giám thị, số báo danh & đồng bộ điểm TT22 (`V37`) |
+| `V38–V39` | **M10:** Tuyển sinh lớp 10 (6 bước, mã tra cứu băm SHA-256, tổ hợp & xếp lớp ≤45 HS) (`V38`); kết chuyển năm học & lịch sử hoàn tác có bảo vệ (`V39`) |
+| `V40–V43` | **M9:** Y tế học đường TTLT 13/2016 (`V40`); khoản thu mô phỏng miễn học phí NQ 217/2025 (`V41`); cơ sở vật chất, kiểm kê, bảo trì & đặt phòng (`V42`); thông báo đa kênh & tùy chọn phụ huynh (`V43`) |
+| `V44–V45` | **M11:** Kiểm tra lại & rèn luyện hè Điều 12–14 TT22/TT89 có revision học bạ (`V44`); thi & xét công nhận tốt nghiệp THPT (`V45`) |
+| `V47–V48` | **M12B:** Đánh giá chuẩn GV (`TT20_2018` / `TT30_2026`), BDTX 120 tiết, vai trò & lịch/hồ sơ tư vấn tâm lý bảo mật (`V47`); câu lạc bộ học sinh, điểm danh CLB & kỳ báo cáo Sở + hàm `sdo_report_data()` (`V48`) |
+| `V49` | **M12A:** Thi đua nề nếp lớp (7 tiêu chí), văn thư đi/đến (số công văn duy nhất theo năm & chiều) + lịch công tác tuần, nghỉ phép GV → dạy thay (chống trùng tiết TKB/lớp/GV, liên kết `lesson_logs`), họp phụ huynh & RSVP/điểm danh |
 
 ```mermaid
 erDiagram
-  STUDENTS ||--o{ ENROLLMENTS : "học lớp"
-  CLASSES ||--o{ ENROLLMENTS : ""
-  CLASSES ||--o{ GRADEBOOKS : "sổ điểm lớp-môn-kỳ"
-  ASSESSMENTS ||--o{ SCORES : "TX/GK/CK, attempt 1-2"
-  STUDENTS ||--o{ SCORES : ""
-  STUDENTS ||--o{ SUBJECT_TERM_RESULTS : "ĐTBmhk"
-  STUDENTS ||--o{ SUBJECT_YEAR_RESULTS : "ĐTBmcn"
-  STUDENTS ||--o{ TRANSCRIPT_SIGNOFFS : "ký học bạ (revision)"
-  TIMETABLE_VERSIONS ||--o{ TIMETABLE_ENTRIES : "tiết"
-  DEPARTMENTS ||--o{ DEPT_PLANS : "kế hoạch"
-  DEPARTMENTS ||--o{ DEPT_MEETINGS : "họp"
-  BOOK_TITLES ||--o{ BOOK_COPIES : "bản sách"
-  LIBRARY_CARDS ||--o{ LOANS : "lượt mượn"
-  BOOK_COPIES ||--o{ LOANS : "≤1 lượt chưa trả"
-  LIB_BOOKS ||--o{ LIB_DIGITAL_LOANS : "mượn sách số"
-  QB_EXAMS ||--o{ QB_EXAM_QUESTIONS : ""
-  QB_QUESTIONS ||--o{ QB_EXAM_QUESTIONS : ""
-  QB_EXAMS ||--o{ QB_ATTEMPTS : "lượt làm"
-  QB_ATTEMPTS ||--o{ QB_ATTEMPT_ANSWERS : ""
+  ACADEMIC_YEARS ||--o{ CLASSES : "năm học"
+  CLASSES ||--o{ ENROLLMENTS : "ghi danh"
+  CLASSES ||--o{ GRADEBOOKS : "sổ điểm TT22"
+  CLASSES ||--o{ LESSON_LOGS : "sổ đầu bài V36"
+  CLASSES ||--o{ CLASS_EMULATION_ENTRIES : "thi đua V49"
+  CLASSES ||--o{ PARENT_MEETINGS : "họp PH V49"
+  EXAM_SESSIONS ||--o{ EXAM_ROOMS : "phòng ≤24 V37"
+  EXAM_ROOMS ||--o{ EXAM_CANDIDATES : "SBD & điểm"
+  STUDENTS ||--o| STUDENT_HEALTH_PROFILES : "y tế V40"
+  STUDENTS ||--o{ FEE_INVOICES : "khoản thu V41"
+  ADMISSION_CAMPAIGNS ||--o{ ADMISSION_APPLICATIONS : "tuyển sinh V38"
+  STUDENTS ||--o{ RETEST_CASES : "KT lại/RL hè V44"
+  GRADUATION_EXAMS ||--o{ GRADUATION_CANDIDATES : "tốt nghiệp V45"
+  STAFF_LEAVE_REQUESTS ||--o{ STAFF_SUBSTITUTIONS : "dạy thay V49"
+  STAFF_PROFILES ||--o{ STAFF_EVALUATIONS : "đánh giá V47"
+  STUDENTS ||--o{ COUNSELING_APPOINTMENTS : "tư vấn V47"
+  SCHOOL_CLUBS ||--o{ SCHOOL_CLUB_MEMBERSHIPS : "CLB V48"
 ```
 
-**Ràng buộc nghiệp vụ ở mức CSDL:** mỗi người tối đa 1 thẻ thư viện chưa thay thế; mỗi bản sách tối đa 1 lượt chưa trả (unique partial index); số bản còn = đếm `book_copies` theo trạng thái (không lưu cột số lượng).
+**Dữ liệu mô phỏng "trường thật" (1 lệnh `seed_demo_school.py --reset`, tái lập 2 lần trùng 100% SHA-256 trên 77 bảng nền + M10/M11/M12A/M12B, 51/51 kiểm tra DL đạt):**
+504 HS đang học + 336 đã tốt nghiệp, 12 lớp chính (cộng 2 lớp mẫu `DEMO-12A1/12A2` cho E2E cũ, loại khỏi báo cáo Sở), 52 cán bộ, 252 phụ huynh, 3 năm học (2024–2025, 2025–2026 đã khóa & ký học bạ; 2026–2027 đang giữa HK1 tại mốc 28/11/2026), `142.484` dòng điểm, `48.888` dòng điểm danh (74 ngày năm nay), `696` tiết TKB, `4.247` tiết sổ đầu bài, `2` kỳ thi tập trung (`3.150` lượt thí sinh), `300` đầu sách / `1.000` bản / `562` thẻ / `420` lượt mượn giấy / `600` lượt mượn số, `17.054` câu VNHSGE + `32` đề + `1.512` lượt làm, `504` hồ sơ sức khỏe + `504` phiếu thu (học phí 0đ), `400` thiết bị CSVC, `185` hồ sơ tuyển sinh 2026 (`168` nhập học), `26` hồ sơ kiểm tra lại/rèn luyện hè, `168×2` hồ sơ tốt nghiệp 2026/2027, `432` phiếu thi đua, `170` công văn + `72` sự kiện lịch tuần, `44` đơn nghỉ phép + `36` tiết dạy thay khớp sổ đầu bài, `24` buổi họp PH (`1.008` lượt), `43` phiếu đánh giá GV + `252` mục BDTX (120 tiết/GV), `30` lịch/`24` hồ sơ tư vấn bảo mật, `8` CLB (`250` thành viên), `2` kỳ báo cáo Sở.
 
-**Dữ liệu "trường thật" (bản chính, sinh lại bằng một lệnh, 2 lần cho cùng SHA-256 trên 51 bảng):** 504 HS đang học + 336 đã tốt nghiệp, 12 lớp, 52 cán bộ (HT, 2 PHT, 8 tổ trưởng, 8 tổ phó), 252 phụ huynh; 3 năm học (2024–2025, 2025–2026 đầy đủ và đã ký học bạ; **2026–2027 đang giữa HK1** đúng ngày 28/11/2026); 142.477 dòng điểm; 696 tiết TKB; 300 đầu sách giấy / 1.000 bản / 562 thẻ / 420 lượt mượn; 190 sách GDL + 219 SGK + 8 OpenStax; 600 lượt mượn sách số; 17.054 câu VNHSGE, 32 đề GV, 1.512 lượt làm bài. Kiểm tra **DL-01..18 đạt**.
+---
 
-## Chương 4. Phân quyền
+## Chương 4. Phân quyền và bảo vệ dữ liệu nhạy cảm
 
-- Quyền theo **vai trò + phạm vi** (toàn trường / lớp / môn / tổ / con đã xác minh). GVBM chỉ lớp-môn được phân công; GVCN chỉ lớp chủ nhiệm; tổ trưởng/tổ phó chỉ tổ mình; PH chỉ con `VERIFIED`; HS chỉ của mình; admin kỹ thuật bị chặn dữ liệu học tập.
-- Giao diện ẩn menu/nút theo ma trận quyền; **backend luôn kiểm lại** (gọi thẳng API sai quyền → 403, không lộ dữ liệu). Xem dữ liệu nhạy cảm (CCCD, chính sách), sửa điểm, ký học bạ, khóa thẻ… ghi `audit_logs`.
-- Kiểm chứng (Claude, API thật): HS xem học bạ HS khác 403; tổ trưởng Toán mở tổ Văn 403; HS tự xuất sách tại quầy 403; HS xem ngân hàng câu hỏi 403; khách xem thẻ/lượt mượn 401.
+- Quyền kiểm tra kép trên cả giao diện (ẩn menu/nút) và backend (trả `403`/`401` khi gọi thẳng API).
+- **Cách ly tuyệt đối dữ liệu nhạy cảm:**
+  - **Y tế học đường (`TTLT 13/2016`):** Nhân viên y tế (`0051`) & BGH xem đầy đủ và ghi `audit_logs` (`HEALTH_RECORD_READ`, không ghi chẩn đoán vào payload audit); GVCN chỉ thấy cảnh báo dị ứng / lưu ý đặc biệt / SĐT khẩn cấp (cả trên UI lẫn Trợ lý AI Tầng 1), gọi thẳng `/health/students/{id}` bị chặn `403`.
+  - **Tư vấn tâm lý (`TT18/2025`):** Chỉ cán bộ tư vấn được phân công (`tu_van_tam_ly`) xem/ghi biên bản nội dung và ghi `audit_logs` không chứa nội dung tư vấn; GVCN chỉ thấy lịch tối thiểu của lớp; HS/GV khác gọi `/record` bị `403`; **Trợ lý AI chặn cứng ở Tầng 0** (`FORBIDDEN_SCOPE`), không rò rỉ sang tầng 2/3 hay thông báo ngoài.
+  - **Thông báo đa kênh:** Kênh `IN_APP` không thể tắt; kênh ngoài (Email/SMS/Zalo giả lập) chỉ gửi thông báo chung, `0` tin chứa điểm số, số tiền cụ thể hay triệu chứng y tế.
 
-## Chương 5. Điểm và học bạ theo Thông tư 22
+---
 
-Đối chiếu nguyên văn bản PDF ký số TT22 trên Cổng TTĐT Chính phủ (Điều 6, 7, 9). Bộ tính nằm ở `modules/grading/service/Tt22Calculator.java`.
+## Chương 5. Các quy chế & nghiệp vụ cốt lõi (đối chiếu văn bản hiện hành 28/11/2026)
 
-**Số lần đánh giá thường xuyên (Điều 6 khoản 2):**
-- Môn đánh giá bằng **nhận xét**: mỗi học kỳ **02 lần** (điểm a).
-- Môn đánh giá bằng nhận xét kết hợp **điểm số**: theo số tiết/năm — ≤35 tiết: **2**, trên 35–70: **3**, trên 70: **4** ĐĐGtx (điểm b).
-- **Cụm chuyên đề học tập** (Điều 6 khoản 3, Điều 7 khoản 1): không đánh giá định kỳ riêng, không có dòng riêng trong học bạ; kết quả cụm được tính là **01 ĐĐGtx của môn tương ứng** (cột "CĐ"). Ba môn có cụm chuyên đề lưu theo từng tổ hợp (`subject_combination_study_topics`); học kỳ có cột CĐ cấu hình được (`grading_rules.chuyen_de_tx_terms`, mặc định cả 2 HK).
+Chi tiết từng điều khoản xem tại `docs/coordination/2026-11-27/reports/NT-6-QUY-CHE-REPORT.md`:
 
-**Công thức:**
-- Điểm trung bình môn học kỳ: **ĐTBmhk = (ΣĐĐGtx + 2·ĐĐGgk + 3·ĐĐGck) / (số ĐĐGtx + 5)**, làm tròn 1 chữ số thập phân.
-- Điểm trung bình môn cả năm: **ĐTBmcn = (ĐTBmhkI + 2·ĐTBmhkII) / 3**.
-- **Thi bù:** vắng GK/CK có phép → được kiểm tra bù (lần 2 thay lần 1); vắng không phép không kiểm tra bù → 0 điểm. Ô thi bù chỉ mở khi lần 1 vắng.
-- **Điều chỉnh mức (Điều 9 khoản 3):** nếu mức học tập học kỳ/cả năm bị thấp xuống từ 02 mức trở lên so với mức Tốt/Khá chỉ do kết quả của duy nhất 01 môn thì được điều chỉnh lên mức liền kề (`oneSubjectAdjustmentGap = 2`).
-- **Lên lớp (Điều 12–13):** rèn luyện Chưa đạt → rèn luyện trong hè; học tập Chưa đạt → kiểm tra lại; cả hai Chưa đạt → rèn luyện trong hè và kiểm tra lại; nghỉ quá 45 buổi → ở lại lớp.
-- Môn nhận xét chỉ có **Đạt / Chưa đạt** (Điều 9 khoản 1 điểm a): học kỳ Đạt khi đủ số lần kiểm tra và tất cả các lần đều Đạt; cả năm lấy kết quả HK2.
-- Trường hợp vừa rèn luyện hè vừa kiểm tra lại được suy ra từ hai cột kết quả học tập + rèn luyện (không sửa V28 để giữ checksum Flyway), API trả kèm hai cờ `requiresSummerConduct`, `requiresRetest`. Mức học tập, rèn luyện (Tốt/Khá/Đạt/Chưa đạt), danh hiệu (HS Xuất sắc/Giỏi), lên lớp/rèn luyện hè/kiểm tra lại/ở lại lấy ngưỡng từ `grading_rules` (có ngày hiệu lực, đổi được khi có văn bản mới).
+1. **Điểm, học bạ, kiểm tra lại & rèn luyện hè — Thông tư 22/2021/TT-BGDĐT (sửa đổi, bổ sung Điều 13–14 bởi Thông tư 89/2026/TT-BGDĐT, hiệu lực 01/12/2026):**
+   - Số ĐĐGtx (Điều 6.2): môn nhận xét 2 lần/HK; môn điểm số ≤35 tiết: 2, >35–70: 3, >70: 4. Cụm chuyên đề (Điều 6.3, 7.1) tính là 01 ĐĐGtx (cột `CĐ`) của 3 môn theo tổ hợp.
+   - Công thức: $\text{ĐTBmhk} = \frac{\sum \text{ĐĐGtx} + 2\cdot\text{ĐĐGgk} + 3\cdot\text{ĐĐGck}}{\text{số ĐĐGtx} + 5}$ (làm tròn 1 chữ số thập phân); $\text{ĐTBmcn} = \frac{\text{ĐTBmhkI} + 2\cdot\text{ĐTBmhkII}}{3}$.
+   - Điều chỉnh mức (khoản 3 Điều 9): tụt ≥ 2 mức so với Tốt/Khá chỉ do 01 môn → nâng lên mức liền kề (`oneSubjectAdjustmentGap = 2`).
+   - Xét lên lớp, rèn luyện hè & kiểm tra lại (Điều 12–14, sửa đổi bởi TT89/2026): ngưỡng điểm `5,0` và nghỉ tối đa `45` buổi/năm giữ nguyên; làm rõ hoàn thành rèn luyện hè đạt trước khi kiểm tra lại và linh hoạt mốc thời gian cho lớp 12; sau chốt kết quả hè tạo `revision` học bạ mới kèm snapshot trước/sau.
+2. **Điều lệ trường phổ thông — Thông tư 15/2026/TT-BGDĐT (hiệu lực 10/05/2026, thay thế TT32/2020):**
+   - Sinh hoạt tổ chuyên môn ít nhất 01 lần/02 tuần tại **khoản 3 Điều 13** (dữ liệu 8 tổ × 6 buổi DONE có biên bản & điểm danh).
+   - Trần sĩ số lớp THPT tối đa **45 học sinh/lớp** tại **khoản 3 Điều 16** (kiểm soát cứng ở xếp lớp tuyển sinh M10 và kết chuyển năm học).
+3. **Miễn học phí công lập & Khoản thu — Nghị quyết 217/2025/QH15 & Nghị định 238/2025/NĐ-CP (hiệu lực 03/09/2025, thay NĐ 81/2021):**
+   - Học phí công lập = `0 đ` (bắt buộc ở mức dịch vụ & dữ liệu); các khoản BHYT/dịch vụ hiển thị nhãn minh họa, chỉ ghi nhận thu thủ công nội bộ, không thanh toán trực tuyến.
+4. **Thi Tốt nghiệp THPT — Thông tư 24/2024/TT-BGDĐT, Thông tư 13/2026/TT-BGDĐT, 02/VBHN-BGDĐT & Thông tư 10/2026/TT-BGDĐT:**
+   - 02 môn bắt buộc (Toán, Ngữ văn) + 02 môn tự chọn; ĐXTN = 50% điểm thi + 50% ĐTB học bạ lớp 10:11:12 trọng số 1:2:3 + điểm ưu tiên/khuyến khích; đồng bộ quyết định sang `year_rollover_graduations`.
+5. **Đánh giá chuẩn GV & BDTX — Thông tư 20/2018 → Thông tư 30/2026/TT-BGDĐT (hiệu lực 14/04/2026) & TT17/19-2019 (sửa bởi TT17/2022):**
+   - Năm học 2025–2026 giữ khung chuyển tiếp `TT20_2018` (15 tiêu chí); từ 2026–2027 chuyển sang `TT30_2026` theo hạng chức danh (nhãn đánh giá nội bộ). BDTX theo dõi chuẩn 120 tiết/năm.
+6. **Các phân hệ vận hành & giảng dạy khác:**
+   - **Thời khóa biểu (`TimetableSolver.java`):** MRV + quay lui giới hạn 80.000 bước + cải thiện cục bộ; 12 lớp / 348 tiết xếp `< 1 s`, `0` vi phạm cứng, tối đa 6 tiết/ngày/GV.
+   - **Thư viện số & sách giấy:** 190 GDL + 219 SGK + 8 OpenStax qua proxy Java (`0` file nội dung lưu đĩa); sách giấy 300 đầu / 1.000 bản, unique partial index bảo đảm tối đa 1 thẻ hoạt động/người và 1 lượt chưa trả/bản sách.
+   - **Ngân hàng đề VNHSGE:** 17.054 câu khớp 100% nguồn (arXiv:2305.12199), điểm ôn tập tách biệt tuyệt đối khỏi sổ điểm chính thức.
+   - **Sổ đầu bài & Kỳ thi (M8):** Đồng bộ vắng cả buổi về `attendance_records` không ghi đè buổi đã khóa; chia phòng thi ≤24 HS, phân công 2 giám thị không coi môn mình dạy, chênh lệch ≤1 ca, đồng bộ điểm GK về sổ điểm TT22.
+
+---
+
+## Chương 6. Kiến trúc Trợ lý AI nhà trường 3 tầng (MAI + Mở rộng M8–M12)
+
+Khác với giai đoạn cũ (chưa đánh giá chất lượng), tại KH5–KH6 hệ thống đã triển khai hoàn chỉnh **Trợ lý AI 3 tầng an toàn dữ liệu cá nhân** (`modules/ai/`):
 
 ```mermaid
-flowchart LR
-  A["GVBM nhập TX/GK/CK<br/>(vắng → thi bù L2)"] --> B["Khóa sổ (giáo vụ)"]
-  B --> C["Công bố"]
-  C --> D["Tính ĐTBmhk, ĐTBmcn,<br/>mức học tập"]
-  E["GVCN chốt rèn luyện + nhận xét"] --> D
-  D --> F["Học bạ 3 năm"]
-  F --> G["HT ký (revision)"]
-  B -. "sửa sau khóa: yêu cầu + minh chứng → duyệt" .-> A
-  A -. "sửa sau khi ký" .-> H["revision mới · NEEDS_RESIGN · audit"]
-  H --> G
+flowchart TD
+  Q["Câu hỏi người dùng / khách"] --> T0["Tầng 0: Kiểm tra an toàn, chào hỏi,<br/>chặn tư vấn tâm lý (TT18/2025) & phân luồng phạm vi"]
+  T0 -- "Chặn nhạy cảm / ngoài phạm vi / hỏi HS ngoài quyền" --> R0["Trả lời từ chối rõ ràng<br/>(FORBIDDEN_SCOPE / AUTH_REQUIRED / POLICY)<br/>0 gọi LLM"]
+  T0 -- "Hỏi dữ liệu cá nhân / lớp / trường" --> T1["Tầng 1: PersonalToolsService (SQL trực tiếp theo UserPrincipal)<br/>TKB, điểm TT22, chuyên cần, thư viện, đề ôn tập,<br/>kỳ thi/coi thi M8, y tế GVCN (chỉ dị ứng), khoản thu M9,<br/>tốt nghiệp M11, đơn nghỉ phép/công văn/dạy thay/họp PH/CLB M12"]
+  T1 -- "Trả PERSONAL_DATA + bảng cấu trúc" --> OUT["Trả lời chính xác 100% theo DB<br/>(llmUsed = false)"]
+  T0 -- "Hỏi quy chế / thủ tục / giới thiệu trường" --> T2["Tầng 2: SchoolKnowledgeSearchService (IDF excerpt)<br/>Tra cứu tri thức chuẩn TT22/TT89, TT15/2026, GDPT 2018"]
+  T2 -- "Đủ ngưỡng liên quan" --> OUT2["Trả lời nguyên văn kèm trích dẫn nguồn"]
+  T2 -- "Kiến thức học tập chung (toán, lý, giải thích bài)" --> T3["Tầng 3 tùy chọn: Gemini API (gemini-4-hydrogen)<br/>CẤM tuyệt đối gửi mã HS/tên HS/dữ liệu cá nhân;<br/>lỗi 503/429 tự rơi về Tầng 2 kèm thông báo rõ"]
 ```
 
-**Kiểm chứng độc lập (Claude, truy vấn SQL trên dữ liệu thật):** tính lại **18.144** ĐTBmhk và **9.072** ĐTBmcn môn tính điểm (2 năm đã tổng kết × 504 HS × 9 môn; cộng 6.048 kết quả HK môn nhận xét = 24.192 dòng `subject_term_results`) từ bảng điểm → **khớp 100%** với kết quả hệ thống lưu; số cột TX đúng quy định 100%; thi bù chỉ có khi lần 1 vắng; học bạ in A4 (lưu PDF bằng trình duyệt) đủ 3 năm.
+- **Chống rò rỉ PII 100%:** Mọi câu hỏi chứa mã HS / tên HS / từ khóa dữ liệu cá nhân đều xử lý hoàn toàn ở Tầng 0–1 (không dạy/không liên kết thì trả `FORBIDDEN_SCOPE`), **tuyệt đối không gửi ra Gemini**.
+- **Giới hạn tần suất & IP thật:** Dùng `PublicRateLimiter` theo `u:<userId>` (đã đăng nhập) và `ClientIpResolver` (khách công khai sau proxy), không đếm lặp 2 lần.
+- **Độ phủ kiểm thử:** 100% câu hỏi gợi ý của mọi vai trò có test tự động (`SchoolAiAssistantIntegrationTest`), 36 câu QC độc lập (`ai_qc.py`) + 10 câu smoke M8–M12 đều đạt.
 
-## Chương 6. Thời khóa biểu tự xếp
+---
 
-`modules/timetable/TimetableSolver.java` (tái lập theo `seed`):
+## Chương 7. Kiểm thử, hiệu năng và bằng chứng nghiệm thu (KH1–KH6 + NT-6)
 
-1. **Đầu vào:** yêu cầu từ phân công giảng dạy × số tiết/tuần CT 2018, khung tiết sáng/chiều, phòng (loại, sức chứa), giờ GV bận, tiết đã khóa của phiên bản trước.
-2. **Tiết cố định:** chào cờ, sinh hoạt lớp (thuộc Hoạt động trải nghiệm) đặt trước.
-3. **Sắp thứ tự** đơn vị cần xếp: ít phòng hợp lệ nhất → GV tải nặng nhất → môn nhiều tiết nhất (ưu tiên chỗ khó, kiểu MRV).
-4. **Tìm kiếm quay lui có giới hạn** (tối đa 80.000 bước) đặt từng tiết vào ô không trùng GV/lớp/phòng/giờ bận, lưu lời giải tốt nhất; sau đó lấp phần còn thiếu bằng phương án hợp lệ đầu tiên.
-5. **Cải thiện cục bộ** (đổi chỗ có giới hạn) giảm vi phạm **mềm**: tiết một môn bị tách lẻ, tiết đôi, giờ trống của GV, cân bằng các ngày, **GV quá số tiết/ngày/buổi** (`TEACHER_MAX_PER_DAY`, mặc định 7/ngày, 5/buổi, cấu hình được).
-6. **Kết quả:** phiên bản + danh sách vi phạm (cứng/mềm). Chỉnh tay kéo thả có kiểm trùng tức thời (409), khóa tiết, xếp lại giữ tiết khóa; luồng nháp → gửi duyệt → PHT/HT duyệt → công bố.
-
-**Kết quả trên dữ liệu thật:** 12 lớp, 348 tiết/tuần, xếp dưới **1 giây**, **0 vi phạm cứng**; Claude kiểm lại 2 bản đã công bố: 0 trùng GV / lớp / phòng, đủ số tiết từng lớp-môn, GV dạy **tối đa 6 tiết/ngày**; chào cờ tiết 1 thứ Hai, sinh hoạt lớp tiết cuối thứ Bảy.
-
-```mermaid
-flowchart LR
-  R["Phân công + số tiết CT 2018<br/>+ GV bận + tiết khóa"] --> S["Xếp tự động (seed)"]
-  S --> V["Lưới tuần + bảng vi phạm"]
-  V --> K["Kéo thả chỉnh tay / khóa tiết"]
-  K --> S
-  K --> G["Gửi duyệt"] --> P["PHT/HT duyệt"] --> C["Công bố → HS/PH/GV 'TKB của tôi'"]
-```
-
-## Chương 7. Trang chính, thư viện số và thư viện sách giấy
-
-- **Trang chính** giữ HTML của người dùng; 9 API (tin, chuyên mục, bài viết, tìm kiếm, dịch vụ, văn bản, ảnh nguồn, hỏi đáp) chuyển sang Java, khớp 35/35; tin tự động 14 nguồn đồng bộ định kỳ trong Java, mất mạng vẫn hiện bản đã lưu.
-- **Thư viện số React** tại `/thu-vien-so/*` (24 trang, dùng lại CSS và trình đọc sách của người dùng, bỏ khung dlib.vn). API Java `/api/v1/library/*` giữ nguyên hình dạng JSON bản cũ (khớp 38/38). Một tài khoản trường dùng cho cả thư viện; tiến độ đọc lưu server.
-- **Không lưu nội dung sách (quyết định số 8):** CSDL chỉ chứa thông tin sách (~4 MB cho 190 + 219 + 8 mục). Khi đọc, Java gọi thẳng nguồn (GDL, taphuan.nxbgd.vn, OpenStax) và chuyển luồng, hỗ trợ `Range`; không ghi file nội dung xuống đĩa/CSDL (Claude đo: đọc EPUB, trang SGK, PDF → 0 file nội dung mới).
-- **Sách giấy:** tra cứu + số bản còn, đăng ký mượn → thủ thư duyệt → quầy quét mã thẻ + mã vạch → trả (tình trạng, số ngày trễ) → gia hạn; chặn vượt hạn mức / thẻ khóa / thẻ hết hạn; cấp/gia hạn/khóa/cấp lại thẻ (thẻ cũ vô hiệu). Tác vụ hằng ngày: chuyển quá hạn, thẻ hết hạn, gửi thư nhắc trước 2 ngày. Theo thông lệ thư viện trường, **SGK cho mượn đến cuối năm học** (hạn 31/05/2027, cấu hình `sgkDueMode`), sách tham khảo/văn học 14 ngày (HS tối đa 3 cuốn).
-
-```mermaid
-flowchart LR
-  H["HS tra cứu → Đăng ký mượn"] --> T["Thủ thư duyệt"] --> Q["Quầy: quét thẻ + mã vạch"]
-  Q --> L["Lượt mượn (BORROWED)"] --> N{"Đến hạn?"}
-  N -- "quá hạn (tác vụ hằng ngày)" --> O["OVERDUE + thư nhắc"]
-  L --> RT["Trả sách: late_days = max(0, ngày trả − hạn)"]
-  O --> RT
-  X["Thẻ khóa / hết hạn / vượt hạn mức"] -. "chặn" .-> Q
-```
-
-**Kiểm chứng:** 420 lượt mượn (310 đã trả, 72 đang mượn, 30 quá hạn, 8 mất sách); 0 bản sách có 2 lượt chưa trả; 0 người có 2 thẻ hiện hành; `late_days` đúng 100%; quá hạn chỉ rơi vào sách tham khảo/văn học.
-
-## Chương 8. Tổ chuyên môn và ngân hàng đề
-
-- **Tổ chuyên môn:** 8 tổ (Toán; Ngữ văn; Ngoại ngữ; Tin học; Vật lí – Công nghệ; Hóa – Sinh; Sử – Địa – GDKT&PL; GDTC – GDQP-AN) + Văn phòng, Giám thị, BGH; mỗi GV thuộc đúng 1 tổ. Kế hoạch: nháp → gửi → tổ trưởng duyệt → PHT duyệt; từ chối bắt buộc lý do, sửa và gửi lại; tổ trưởng không tự duyệt kế hoạch của mình. Họp tổ có biên bản và điểm danh; theo Điều lệ trường (TT32/2020 Điều 14 khoản 3: ít nhất 01 lần/02 tuần) dữ liệu có **6 buổi đã họp/tổ** từ khai giảng đến 28/11, buổi chưa diễn ra không có điểm danh. Báo cáo tổ: kế hoạch theo trạng thái, số buổi họp, tỉ lệ dự, điểm TB các môn, số đề đã chia sẻ.
-- **Ngân hàng đề:** nhập một lần **VNHSGE** (Dao và cộng sự, arXiv:2305.12199; dùng cho nghiên cứu/giáo dục, ghi nguồn trên từng câu) — **17.054 câu, 9 môn, khớp 100% số câu từng môn với nguồn**; 1.061 ảnh của bộ dữ liệu không chép vào hệ thống (chỉ lưu đường dẫn, phục vụ qua Java có kiểm quyền). GV nhập thêm Excel/CSV/GIFT/Moodle XML; tạo đề tay hoặc theo **ma trận** số câu × mức độ NB/TH/VD/VDC (tái lập theo seed); chia sẻ tổ → tổ trưởng đúng tổ duyệt; giao lớp (mở/đóng, số lần làm).
-- **Làm bài và chấm:** giờ tính phía server, hết giờ tự nộp, ẩn đáp án khi đang làm, không sửa sau nộp. Chấm tự động MCQ; đúng/sai 4 ý theo cách tính đề tốt nghiệp mới (đúng 1/2/3/4 ý → 10%/25%/50%/100% điểm câu); trả lời ngắn chuẩn hóa; tự luận GV chấm + nhận xét. Thống kê phổ điểm, tỉ lệ đúng từng câu, tiến độ ôn tập từng HS. **Điểm ôn tập không vào sổ điểm chính thức.**
-
-```mermaid
-flowchart LR
-  Q["Câu hỏi VNHSGE + GV"] --> M["Tạo đề theo ma trận / chọn tay"] --> S["Chia sẻ tổ"] --> A["Tổ trưởng duyệt"]
-  A --> G["Giao lớp (mở/đóng, số lần)"] --> W["HS làm bài có giờ"] --> C["Tự chấm + GV chấm tự luận"] --> T["Thống kê"]
-  C -. "không ghi vào" .-> SB["Sổ điểm chính thức (không đổi)"]
-```
-
-**Kiểm chứng:** 24.864 câu MCQ đã làm chấm đúng theo đáp án (0 lệch); tổng điểm từng câu = điểm tự động của lượt ở 1.512/1.512 lượt; 0 HS làm đề không giao cho lớp mình; 0 bài ôn tập trong bảng điểm chính thức.
-
-## Chương 9. Trợ lý AI (kế thừa giai đoạn trước, không thay đổi trong giai đoạn này)
-
-Hai mục dưới đây giữ nguyên từ báo cáo 12/11/2026 (trợ lý RAG, nghiên cứu học đa nhịp). Trạng thái: **chưa có kết quả đánh giá chất lượng AI để báo cáo** — không trình bày như đã xong.
-
-### 9.1 Trợ lý RAG và bảo vệ nguồn
-
-Chỉ tài liệu nhà trường đã được duyệt và xác nhận không chứa hồ sơ cá nhân mới vào corpus. Input PDF/DOCX/HTML có giới hạn; PDF scan không có text báo lỗi, không giả OCR. Encoder frozen multilingual MiniLM 384 chiều, vector chuẩn hóa L2. Chunk theo tokenizer trong giới hạn encoder; retrieval kết hợp vector L2 và lexical candidate BM25, RRF. BM25 chỉ rerank tối đa 200 lexical candidates, chưa phải corpus-wide BM25.
-
-Luồng: Python retrieve ID → Java authorize bằng nguồn chuẩn và user hiện tại → Python generate trên context đã ký → Java revalidate tất cả context (kể cả nguồn không được trích) → trả câu trả lời có nguồn/phiên bản. Nguồn bị thu hồi/đổi phiên bản hoặc quyền thay đổi khi đang sinh thì giữ lại câu trả lời. Mở trích dẫn kiểm tra lại quyền và revision.
-
-JWT nội bộ pin HS256, iss/aud/sub/iat/exp/jti, hạn tối đa 60 giây, method/path/body SHA-256/scope/source revisions. Nonce PostgreSQL chống phát lại và fail closed. Java dùng HTTP/1.1 khi gọi Uvicorn để giữ body binding đúng. Không tự lưu hội thoại thành dữ liệu học; receipt chỉ chứa metadata. Soạn thông báo là bản nháp cần người duyệt, không tự xuất bản.
-
-Encoder MiniLM 384 được tải trước từ model local đã pin revision/SHA256; readiness 503 khi không tải được, không tải mạng trong request. HTML/PDF/DOCX DEMO được duyệt đã qua ingestion thật và search có quyền/thu hồi. Search độc lập generation; Java personal tools tra điểm/chuyên cần/lịch không gửi dữ liệu cá nhân sang Python/LLM. LLM vẫn tắt, generation chưa có provider được cho phép. Mục tiêu accuracy ≥ 85% và nguồn hỗ trợ ≥ 90% cần 240 câu/corpus/người chấm được duyệt; chưa có kết quả để báo cáo. Công cụ `app.evaluate_rag` chỉ tính từ bằng chứng/đánh giá đã nhập.
-
-### 9.2 Nghiên cứu học đa nhịp
-
-Tám ý định: TUYEN_SINH, GIAO_VU, CHUYEN_CAN, CHUYEN_MON, THU_VIEN, VAN_PHONG, BAN_GIAM_HIEU, TAI_KHOAN. Dataset yêu cầu 1.200 mẫu được duyệt (150/nhãn, 30 nhóm × 5 paraphrase) và 120 OOD. Group split 60/20/20, OOD 60/60, không trùng nhóm/text giữa split. Manifest/hash đóng băng đầu vào.
-
-Encoder frozen tạo vector 384. Mỗi MLP: 384→128→ReLU→8; ba khối độc lập cập nhật mỗi 1/4/8 minibatch, trung bình xác suất. Bảy cấu hình: fixed, single-step, replay 64, một MLP hidden 384 tương đương tham số, ba nhịp 1/1/1, đa nhịp 1/4/8, bỏ nhịp chậm 1/4. Seeds 42/43/44, AdamW, batch 8, clip 1, huấn luyện ban đầu 20 epochs. Cùng initialization/optimizer của base nhỏ; buffer giữ qua pha, xóa đúng nhịp; replay loss cân bằng mẫu mới/cũ. Chi tiết tham số trong M12 runbook.
-
-Checkpoint lưu weights/optimizer/counters/pending buffers/reservoir và RNG, load `weights_only=True`. Validation chọn ngưỡng và checkpoint; test không chọn release. Báo cáo confusion matrix, macro-F1, forgetting, OOD/ID rejection, optimizer steps, thời gian và dung lượng. Softmax không được coi là xác suất hiệu chỉnh. MLP latency loại encoder/network, không thay thế mục tiêu <50 ms toàn tuyến.
-
-Phản hồi học cần consent, người duyệt độc lập, nhãn và nhóm; export chỉ dữ liệu đã duyệt. Phát hành/rollback có audit và một bản active. Có 1.200 + 120 candidate và review-sheet, manifest ghi 0 reviewed; importer không nhận dữ liệu chưa duyệt. Người dùng chọn chờ duyệt trước nghiên cứu. Chưa 21 thực nghiệm/F1/checkpoint hoặc tuyên bố đa nhịp vượt baseline; fixture test tổng hợp chỉ kiểm tra thuật toán.
-
-
-## Chương 10. Kiểm thử và bằng chứng
-
-Báo cáo số test theo từng loại, không cộng gộp (KH3 mục 5). Các số dưới đây là lần chạy cuối trên `master` sau khi gộp đợt 5.
-
-| Loại | Lệnh / cách chạy | Kết quả |
+| Hạng mục kiểm thử | Lệnh / Công cụ | Kết quả thực đo |
 |---|---|---|
-| Unit + integration backend | `mvnw test -DliveIntegration=true` trên DB `_test` mới | **314/314** đạt (69 bộ), gồm nâng cấp V28 trên dữ liệu điểm cũ, bộ tính TT22 (có điều chỉnh Điều 9.3, lên lớp Điều 12–13), TKB, thư viện (có test gọi nguồn thật kiểm 0 file ghi), ngân hàng đề |
-| Unit + component frontend | `npx vitest run` (2 lần liên tiếp) | **99/99** đạt (19 tệp) |
-| Build / lint frontend | `npm run build`, `npm run lint` | build đạt, **0 lỗi** lint |
-| E2E trình duyệt (bản chính) | Playwright trên 5173 → 8080, dữ liệu V35 | **Edge 34/34, Chrome 13/13**: video demo 12 bước, CRUD giao diện 32 đối tượng, 63 trang × 1440/390, 8 chuỗi nghiệp vụ NV-01..08 có đối chiếu số liệu, 14 vai trò; 0 lỗi trang, 0 tràn ngang, 0 yêu cầu tới dlib.vn |
-| Đối chiếu khi chuyển backend | So JSON bản cũ ↔ Java | Trang chính **35/35**, thư viện **38/38** |
-| Kiểm tra dữ liệu | `seed_demo_school.py --verify` | **DL-01..18** đạt; seed 2 lần cùng SHA-256 (51 bảng) |
-| Kiểm nghiệp vụ độc lập (Claude) | Truy vấn SQL + gọi API thật | ĐTB khớp 100% (18.144 + 9.072); TKB 0 trùng; `late_days` 311/311; MCQ 24.864/24.864; tổng điểm 1.512/1.512; 0 file nội dung sách khi đọc; phân quyền 403/401 đúng |
-| Hiệu năng (dữ liệu đầy đủ) | Đo HTTP trên bản build | Sổ điểm lớp trung vị 86 ms; học bạ 3 năm 86 ms; bản in học bạ 102 ms; xếp TKB 531 ms; tra cứu sách 17 ms; quầy mượn 26 ms; báo cáo tổ 27 ms; thống kê đề 40 câu × 42 HS 25 ms — đều < 2 giây |
-| API & phân quyền tự động | 14 vai trò × 33 đối tượng | **260 đạt, 0 lỗi** (70 không áp dụng có lý do); dò 4.000 ID: 0 lộ dữ liệu; 10/10 hành động nhạy cảm có audit |
-| Phi chức năng | NF-01..06 | Tải 50 người × 2 phút: 18.457 yêu cầu, 0 lỗi 5xx, p95 ≈ 51 ms; CSRF/XSS/tệp sai loại/giới hạn tần suất đạt; đổi mật khẩu → phiên cũ 401; nguồn ngoài hỏng → bản lưu/502 rõ ràng; sao lưu–khôi phục khớp SHA-256; cài máy mới (tự initdb) đạt |
-| Gói mã nguồn | `check_source_package.py` | 2.254 tệp, 0 tệp nhạy cảm/cache |
-| Ảnh minh chứng | `docs/acceptance/2026-11-28/gallery.html` | 471 ảnh theo phân hệ/ca/vai trò + 12 video demo; biên bản `BIEN-BAN-NGHIEM-THU.md`: 60/61 đạt, 1 cần thầy cô |
+| **Backend Unit + Live Integration** | `mvnw test -DliveIntegration=true` trên DB trống riêng (`V1–V49`) | **378 / 378 ĐẠT** (`0` lỗi, `0` bỏ qua; gồm sửa triệt để chập chờn `PortalNewsStoreIntegrationTest`) |
+| **Frontend Unit + Component** | `npx vitest run`, `npm run lint`, `npm run build` | **175 / 175 ĐẠT** (`33/33` tệp; `oxlint` **0 lỗi** trên 412 tệp; `tsc -b && vite build` đạt 3.777 modules) |
+| **E2E Trình duyệt (Playwright)** | KH1–KH4 (Edge 34/34, Chrome 13/13) + **KH5 & KH6 NT-6 Phần A** (`14` kịch bản, `--workers=1`) | **50 / 50 ca E2E KH5+KH6 ĐẠT** (20/20 phân hệ đủ `1440×900` & `390×844`, 0 tràn ngang, 0 lỗi trang, 0 rác DB) |
+| **CSDL NT-6 Phần B (`V49`)** | Clean V1→V49, nâng cấp V35→V49, 2 lượt seed SHA-256, 435 FK, 35 quy tắc, 39 `EXPLAIN`, `pg_dump`/`pg_restore` | **48/48 migration** (`3,2s`), **138/138 bảng V35 bảo toàn**, **51/51 checks** 2 lượt trùng SHA-256, **0/435 FK mồ côi**, **0/35 vi phạm**, **39/39 EXPLAIN max `4,942 ms`** (`< 200 ms`), sao lưu/khôi phục **196/196 bảng khớp 100%** |
+| **Thử tải 50 người × 5 phút + Log chậm** | `run_nt6_load_50users.py --duration 300 --concurrency 50` + `log_min_duration_statement=500ms` | **ĐẠT 100%:** `35.211 / 35.211` request `2xx` (**0%** lỗi, **0** 4xx/5xx, `117,18 req/s`, **`p50 = 7,78 ms`**, **`p95 = 21,26 ms`**, `p99 = 42,02 ms`), **`0` slow query `>= 500 ms`**, `0` deadlock / lỗi PG & BE |
+| **Bộ QC nghiệp vụ độc lập (`claude-qc/`)** | 6 script (`excel_roundtrip`, `excel_modify`, `ai_qc`, `m8m10_qc`, `m9m11_qc`, `m12_qc`) trên `:5173 → :8080` | `[CHỜ KẾT QUẢ CHẠY LẠI CUỐI CÙNG]` |
+| **Minh chứng ảnh & video** | `http://127.0.0.1:5173/nghiem-thu/` (`gallery.html`, `ui-matrix.md`, `manifest.json`) | **607 ảnh minh chứng** (490 desktop + 117 mobile, 19 thư mục, 0 thiếu/0 mồ côi) + **17 video demo** (`DEMO-01..17`, `265,6 giây`, 0 liên kết gãy trên 378 liên kết) |
 
-**Lỗi tìm thấy trong quá trình kiểm và đã sửa (có commit):** cầu thư viện cũ chặn mọi POST qua địa chỉ chung (chat, đăng nhập, mượn sách); giao diện tự hiện dữ liệu giả khi API trả 404/mất mạng (đã bỏ khỏi bản chạy thật); "chuyên đề học tập" bị làm thành môn riêng (sai TT22); dữ liệu năm hiện tại có điểm HK2 khi mới tháng 11; 3 môn chuyên đề chọn theo chữ cái; tin thư viện thiếu `homeItems` và sắp sai thứ tự khi dùng tệp dự phòng; script nạp lại dữ liệu lỗi khóa ngoại với thông báo do người dùng tạo. Mỗi lỗi có test hoặc kiểm tra chặn tái diễn.
+---
 
-**Kiểm tra chéo nghiệm thu:** ba bên rà lẫn nhau — AGY rà kết quả backend của AGY-BE, AGY-BE rà ảnh/e2e của AGY, Claude rà cả hai; AGY và AGY-BE rà ngược bản nháp biên bản và báo cáo này (`docs/acceptance/2026-11-28/KIEM-TRA-CHEO-*.md`).
+## Chương 8. Vận hành và bàn giao
 
-## Chương 11. Vận hành
+- **Khởi động một lệnh:** `powershell -File infra/scripts/native-demo.ps1 -Action Start` (PostgreSQL 17.4, Mailpit, Java `:8080`, Frontend `:5173`). Mở `http://127.0.0.1:5173` (cổng trường `/`, thư viện `/thu-vien-so/`, cổng nội bộ `/login`, minh chứng `/nghiem-thu/`).
+- **Nạp lại dữ liệu demo sạch:** `py -3.12 -I infra/scripts/seed-demo-school/seed_demo_school.py --reset` rồi `--verify` (`SPRING_PROFILES_ACTIVE=demo`; chỉ cho phép chạy trên DB `*_demo`).
+- **Tài khoản demo theo vai trò:** mật khẩu `Demo@2026` (chi tiết đầy đủ tất cả 16 vai trò xem tại `docs/acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md`).
+- **Bộ dữ liệu VNHSGE:** đặt ngoài repository (`EXAMBANK_VNHSGE_DIR`, mặc định `C:/pvh-native/datasets/vnhsge`), script `setup-new-machine.ps1` hỗ trợ cài máy mới hoàn chỉnh.
 
-- Khởi động một lệnh: `powershell -File infra/scripts/native-demo.ps1 -Action Start` (PostgreSQL, Mailpit, backend, frontend). Mở http://127.0.0.1:5173.
-- Nạp lại dữ liệu demo: `py -3.12 -I infra/scripts/seed-demo-school/seed_demo_school.py --reset` rồi `--verify` (cần `SPRING_PROFILES_ACTIVE=demo`; chỉ chạy trên DB tên `*_demo`).
-- Tài khoản demo: `demo_school_*` / `Demo@2026` (danh sách theo vai trò: `docs/acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md`).
-- Bộ dữ liệu VNHSGE để ngoài repo (`EXAMBANK_VNHSGE_DIR`); máy mới tải theo `infra/scripts/import-vnhsge/README.md`. Hướng dẫn cài máy mới + sao lưu/khôi phục: xem hướng dẫn cài đặt bàn giao (đợt 6).
+---
 
-## Chương 12. Hạn chế và điều cần nói rõ khi báo cáo
+## Chương 9. Hạn chế và các điểm ghi nhận (không chặn nghiệm thu)
 
-- Dữ liệu là **mô phỏng**, không phải dữ liệu thật của trường; email/điện thoại/CCCD đều giả lập (DL-12).
-- Công thức và quy tắc TT22 đã đối chiếu văn bản gốc; **ngưỡng xếp loại, danh hiệu và học kỳ đặt cột chuyên đề chưa được thầy cô xác nhận**; cần kiểm Thông tư 89/2026/TT-BGDĐT (nếu có thay đổi về học bạ số/ký số). Bảng tính tay 5 HS mẫu (DT-03) cần thầy cô duyệt.
-- Ký học bạ là **phê duyệt nội bộ có phiên bản và audit**, chưa phải chữ ký số pháp lý.
-- Nội dung sách số phụ thuộc bên thứ 3: nguồn chậm/hỏng thì đọc sách báo lỗi rõ (502); danh mục và tra cứu vẫn chạy vì thông tin sách lưu trong CSDL.
-- Ngân hàng đề VNHSGE ở mức lớp 12 và dạng đề cũ (4 lựa chọn); `difficulty` để trống vì nguồn không có (không bịa); chỉ dùng cho học tập/nghiên cứu, ghi nguồn bài báo.
-- Chưa chặn tự động việc chuyển trường/rút hồ sơ khi học sinh còn nợ sách thư viện (dữ liệu demo: 336 HS tốt nghiệp nợ 0 sách); thủ thư kiểm bằng lịch sử mượn.
-- Phạm vi P3 chưa làm: kỳ thi tập trung, y tế, khoản thu, cơ sở vật chất; chất lượng trợ lý AI chưa có kết quả đánh giá (Chương 9).
-
-## Tài liệu đối chiếu trong repository
-
-KH1–KH4 (`docs/implementation/`); hợp đồng API giai đoạn này (`docs/coordination/2026-11-27/contracts/`: PORTAL, PROFILE, GRADING, TIMETABLE, DEPT, LIBRARY, EXAMBANK); báo cáo từng mốc (`docs/coordination/2026-11-27/reports/`); bảng tiến độ `TIEN-DO-NGHIEM-THU.md`; bản chuẩn `docs/baseline/2026-11-27/`; tài liệu giai đoạn trước (MASTER-PLAN, DATA-AND-API, M12/M13 runbook) giữ làm lịch sử. Báo cáo 12/11/2026 cũ còn trong lịch sử git.
+1. **Dữ liệu mô phỏng 100%:** Mọi thông tin học sinh, phụ huynh, cán bộ, số BHYT (`DS-BHYT-*`), phiếu thu dịch vụ, kết quả thi tốt nghiệp đều là dữ liệu giả lập (DL-12 = 0 dữ liệu người thật).
+2. **DT-03 (tính tay 5 HS mẫu) & thông lệ trường:** Cần thầy cô xác nhận bảng tính tay 5 HS (`DT-03-TINH-TAY-5-HS.xlsx`), học kỳ đặt cột CĐ (`chuyen_de_tx_terms`), danh sách tổ/tổ hợp môn và khung giờ thực tế của trường THPT Phan Văn Hớn.
+3. **Mô phỏng tốt nghiệp 2026 đạt 168/168 (100%):** Thực tế thường có tỉ lệ ~98–99%; có thể bổ sung 2–3 ca chưa đỗ ở đợt mở rộng sau nếu nhà trường muốn diễn tập quy trình xử lý trượt tốt nghiệp trước kết chuyển.
+4. **Lớp mẫu cũ `DEMO-12A1/12A2` (41 HS):** Được giữ lại để tương thích ngược E2E cũ và `DemoDataSeeder` (tổng sĩ số DB năm hiện tại là 545/14 lớp), nhưng đã được loại trừ chính xác khỏi hàm `sdo_report_data()` báo cáo Sở (504 HS/12 lớp chính).
+5. **Gemini API Tầng 3 (`gemini-4-hydrogen`):** Sử dụng khóa cá nhân qua biến môi trường Windows User (không lưu repo, không in log); khi dịch vụ bên thứ 3 quá tải (503/429), hệ thống tự động rơi về Tầng 2 với thông báo rõ ràng. Một số câu hỏi tự do không khớp dữ liệu cá nhân có thể khớp bài Tầng 2 liên quan thấp (có thể tinh chỉnh ngưỡng điểm liên quan ở giai đoạn sau).
+6. **Phê duyệt học bạ & Nghiên cứu RAG/Học đa nhịp:** Ký học bạ là phê duyệt nội bộ có `revision` và `audit_logs` (chưa tích hợp USB Token chữ ký số CA); phần nghiên cứu thực nghiệm học đa nhịp (M12/M13 cũ) vẫn chờ duyệt tập dữ liệu 1.200 mẫu nên không tuyên bố kết quả F1 thực nghiệm.

@@ -1448,7 +1448,7 @@ def run_suite(base_url: str, db: PsqlRunner, out_dir: Path) -> int:
     r2_hop = clients["R-TT"].request("GET", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}")
     done_hop_list = [m for m in (r1_hop.json().get("data") or []) if m.get("status") == "DONE"]
     r.check_case("R1", r1_hop.status == 200 and len(done_hop_list) >= 6, "R-TT", "GET", "/api/v1/departments/TO_TOAN/meetings", r1_hop,
-                 "Xem danh sách sinh hoạt tổ chuyên môn (đủ >= 6 buổi DONE 2 tuần/lần theo TT32/2020 Điều 14.3).")
+                 "Xem danh sách sinh hoạt tổ chuyên môn (đủ >= 6 buổi DONE 2 tuần/lần theo khoản 3 Điều 13 Thông tư 15/2026/TT-BGDĐT).")
     r.check_case("R2", r2_hop.status == 200 and len((r2_hop.json().get("data") or {}).get("attendees", [])) == 0
                  and bool(done_hop_list) and len(done_hop_list[0].get("attendees", [])) >= 5,
                  "R-TT", "GET", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}", r2_hop,

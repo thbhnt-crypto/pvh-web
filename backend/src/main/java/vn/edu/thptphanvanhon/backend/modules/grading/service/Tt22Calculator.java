@@ -125,7 +125,7 @@ public final class Tt22Calculator {
             return null;
         }
         Level ordinary = classify(subjects, rules);
-        // TT22/2021 Điều 9 khoản 2 không có quy tắc chiếu cố 1 môn (của TT58/2011 cũ); chỉ bật nếu cấu hình oneSubjectAdjustmentGap > 0.
+        // Khoản 3 Điều 9 Thông tư 22/2021/TT-BGDĐT: nếu mức học tập tụt >= 2 mức so với Tốt/Khá chỉ do duy nhất 01 môn thì điều chỉnh lên mức liền kề (oneSubjectAdjustmentGap = 2 trong GradingRules).
         if (rules.oneSubjectAdjustmentGap() > 0) {
             for (int index = 0; index < subjects.size() && ordinary.ordinal() < Level.KHA.ordinal(); index++) {
                 var revised = new ArrayList<>(subjects);
