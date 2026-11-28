@@ -24,7 +24,6 @@ import { CalendarRange, CheckCircle2, Play, Send, ShieldAlert, Sparkles } from '
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { timetableApi } from './api';
-import { DEFAULT_TIMETABLE_TERM_ID, FIXTURE_TERM_OPTIONS } from './fixtures';
 import { TimetableWeeklyGrid } from './TimetableWeeklyGrid';
 import { TimetableConfigPanel } from './TimetableConfigPanel';
 import {
@@ -46,11 +45,17 @@ export const TimetablePage: React.FC = () => {
     'principal',
     'hieu_truong',
     'pho_hieu_truong',
+  ]);
+  const isGiaoVu = hasRole('giao_vu');
+  const isPersonalViewer = hasAnyRole([
+    'student',
+    'guardian',
+    'teacher',
+    'gv_bomon',
+    'gv_chunhiem',
     'to_truong',
     'to_pho',
   ]);
-  const isGiaoVu = hasRole('giao_vu');
-  const isPersonalViewer = hasAnyRole(['student', 'guardian', 'teacher', 'gv_bomon', 'gv_chunhiem']);
   const isGuardian = hasRole('guardian');
 
   const [activeMainTab, setActiveMainTab] = useState<string>(
@@ -73,17 +78,16 @@ export const TimetablePage: React.FC = () => {
     retry: false,
   });
 
-  const termOptions =
-    termsQuery.data && termsQuery.data.length > 0
-      ? termsQuery.data.map((t) => ({ value: t.id, label: t.name }))
-      : FIXTURE_TERM_OPTIONS.map((t) => ({ value: t.id, label: t.name }));
+  const termOptions = (termsQuery.data ?? []).map((t) => ({
+    value: t.id,
+    label: t.name,
+  }));
 
   const [selectedTermId, setSelectedTermId] = useState<number | undefined>(undefined);
   const termId =
     selectedTermId ??
     termsQuery.data?.find((t) => t.isCurrent)?.id ??
-    termsQuery.data?.[0]?.id ??
-    DEFAULT_TIMETABLE_TERM_ID;
+    termsQuery.data?.[0]?.id;
 
   // Chọn con cho Phụ huynh
   const guardianLinksQuery = useQuery({
@@ -104,20 +108,26 @@ export const TimetablePage: React.FC = () => {
         { termId, studentId: isGuardian ? effectiveStudentId : undefined },
         user
       ),
-    enabled: isPersonalViewer || activeMainTab === 'mine',
+    enabled:
+      (isPersonalViewer || activeMainTab === 'mine') &&
+      !!termId &&
+      (!isGuardian || (guardianLinksQuery.isSuccess && !!effectiveStudentId)),
+    retry: false,
   });
 
   // 2. Dữ liệu Cấu hình & Danh sách phiên bản (cho Giáo vụ / BGH)
   const configQuery = useQuery({
     queryKey: ['timetable', 'config', termId, user?.id],
-    queryFn: () => timetableApi.getConfig(termId, user),
-    enabled: isManagerOrLeadership,
+    queryFn: () => timetableApi.getConfig(termId!, user),
+    enabled: isManagerOrLeadership && !!termId,
+    retry: false,
   });
 
   const versionsQuery = useQuery({
     queryKey: ['timetable', 'versions', termId, user?.id],
-    queryFn: () => timetableApi.listVersions(termId, user),
-    enabled: isManagerOrLeadership,
+    queryFn: () => timetableApi.listVersions(termId!, user),
+    enabled: isManagerOrLeadership && !!termId,
+    retry: false,
   });
 
   const versions = versionsQuery.data?.data ?? [];
@@ -179,7 +189,7 @@ export const TimetablePage: React.FC = () => {
     mutationFn: (values: { name: string; seed: number; keepLockedFromCurrent: boolean }) =>
       timetableApi.generate(
         {
-          termId,
+          termId: termId!,
           name: values.name.trim(),
           seed: values.seed,
           baseVersionId: values.keepLockedFromCurrent && activeVersionId ? activeVersionId : undefined,
@@ -234,12 +244,6 @@ export const TimetablePage: React.FC = () => {
     },
   });
 
-  const isFixtureMode =
-    versionDetailQuery.data?.fromFixture ??
-    versionsQuery.data?.fromFixture ??
-    myTimetableQuery.data?.fromFixture ??
-    false;
-
   const detail = versionDetailQuery.data?.data;
   const currentVersion = detail?.version;
   const hardViolations = (detail?.violations ?? []).filter((v) => v.severity === 'HARD');
@@ -285,6 +289,7 @@ export const TimetablePage: React.FC = () => {
           <Select
             aria-label="Chọn học kỳ thời khóa biểu"
             style={{ width: 210 }}
+            placeholder="Chọn học kỳ"
             value={termId}
             onChange={(val) => {
               setSelectedTermId(val);
@@ -292,11 +297,37 @@ export const TimetablePage: React.FC = () => {
             }}
             options={termOptions}
           />
-          {isFixtureMode && (
-            <Tag color="gold">Dữ liệu mẫu hợp đồng · Tự chuyển API thật khi sẵn sàng</Tag>
-          )}
         </Space>
       </div>
+
+      {(yearsQuery.error || termsQuery.error || configQuery.error || versionsQuery.error || versionDetailQuery.error) && (
+        <Alert
+          type="error"
+          showIcon
+          message="Không thể tải dữ liệu Thời khóa biểu từ máy chủ"
+          description={
+            ((yearsQuery.error ??
+              termsQuery.error ??
+              configQuery.error ??
+              versionsQuery.error ??
+              versionDetailQuery.error) as Error)?.message ?? 'Vui lòng kiểm tra kết nối và thử lại.'
+          }
+          action={
+            <Button
+              size="small"
+              onClick={() => {
+                void yearsQuery.refetch();
+                void termsQuery.refetch();
+                void configQuery.refetch();
+                void versionsQuery.refetch();
+                void versionDetailQuery.refetch();
+              }}
+            >
+              Thử lại
+            </Button>
+          }
+        />
+      )}
 
       {actionError && (
         <Alert
@@ -334,6 +365,8 @@ export const TimetablePage: React.FC = () => {
                             <Typography.Text strong>Phiên bản:</Typography.Text>
                             <Select
                               aria-label="Chọn phiên bản thời khóa biểu"
+                              showSearch
+                              optionFilterProp="label"
                               style={{ width: 280, maxWidth: '100%' }}
                               placeholder="Chọn phiên bản TKB"
                               value={activeVersionId}
@@ -666,6 +699,15 @@ export const TimetablePage: React.FC = () => {
                   </Space>
                 </div>
 
+                {isGuardian && guardianLinksQuery.isSuccess && verifiedChildren.length === 0 && (
+                  <Alert
+                    type="warning"
+                    showIcon
+                    style={{ marginBottom: 16 }}
+                    message="Tài khoản phụ huynh chưa có học sinh được xác minh liên kết để xem Thời khóa biểu."
+                  />
+                )}
+
                 {myTimetableQuery.error && (
                   <Alert
                     type="error"
@@ -675,6 +717,11 @@ export const TimetablePage: React.FC = () => {
                       myTimetableQuery.error instanceof Error
                         ? myTimetableQuery.error.message
                         : 'Không thể tải thời khóa biểu cá nhân.'
+                    }
+                    action={
+                      <Button size="small" onClick={() => void myTimetableQuery.refetch()}>
+                        Thử lại
+                      </Button>
                     }
                   />
                 )}

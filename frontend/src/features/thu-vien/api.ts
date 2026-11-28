@@ -1,10 +1,9 @@
 /**
  * Lớp gọi API tập trung cho Thư viện số React (/thu-vien-moi/*).
- * Tạm thời đọc dữ liệu thật từ API thư viện cũ qua cùng origin (/thu-vien-so/api/*).
- * Khi backend Java tiếp quản, chỉ cần đổi đường dẫn và ánh xạ dữ liệu tại file này.
+ * Đã chuyển sang gọi backend Java Spring Boot qua `/api/v1/library/*` theo `contracts/LIBRARY-API.md`.
  */
 
-const LIBRARY_API_PREFIX = '/thu-vien-so/api';
+const LIBRARY_API_PREFIX = '/api/v1/library';
 
 export interface BookCredit {
   name: string;

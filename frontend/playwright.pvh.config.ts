@@ -4,7 +4,7 @@ const baseURL = process.env.PVH_BASE_URL || 'http://127.0.0.1:5373';
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: ['pvh-journey.spec.ts', 'pvh-m3.spec.ts'],
+  testMatch: ['pvh-journey.spec.ts', 'pvh-m3.spec.ts', 'pvh-m4.spec.ts'],
   timeout: 90000,
   expect: {
     timeout: 15000,

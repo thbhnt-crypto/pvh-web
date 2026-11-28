@@ -7,7 +7,6 @@ import { FileSpreadsheet } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { diemApi } from './api';
-import { FIXTURE_GRADING_STUDENTS } from './fixtures';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -79,30 +78,37 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
     retry: false,
   });
 
-  const studentOptions =
-    studentsQuery.data?.items && studentsQuery.data.items.length > 0
-      ? studentsQuery.data.items.map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName}`,
-        }))
-      : FIXTURE_GRADING_STUDENTS.slice(0, 3).map((s) => ({
-          value: s.id,
-          label: `${s.studentCode} — ${s.fullName}`,
-        }));
+  const studentOptions = (studentsQuery.data?.items ?? []).map((s) => ({
+    value: s.id,
+    label: `${s.studentCode} — ${s.fullName}`,
+  }));
 
   const [selectedStudentId, setSelectedStudentId] = useState<number | undefined>(undefined);
-  const effectiveStudentId = selectedStudentId ?? studentOptions[0]?.value ?? user?.id ?? 14;
+  const effectiveStudentId = selectedStudentId ?? studentOptions[0]?.value;
 
   const [selectedTermNum, setSelectedTermNum] = useState<1 | 2>(1);
 
   const resultsQuery = useQuery({
     queryKey: ['diem', 'student-results', effectiveStudentId, academicYearId, user?.id],
-    queryFn: () => diemApi.getStudentResults(effectiveStudentId, academicYearId, user),
+    queryFn: () => diemApi.getStudentResults(effectiveStudentId!, academicYearId, user),
     enabled: !!effectiveStudentId,
+    retry: false,
   });
 
   const yearData = resultsQuery.data?.data;
+  const visibleSubjects = (yearData?.subjects ?? []).filter((row) => row.subjectId !== 'CHUYEN_DE');
   const activeTermSummary = yearData?.terms.find((t) => t.termNumber === selectedTermNum);
+  const maxTxCols = Math.max(
+    4,
+    ...visibleSubjects.map((row) => {
+      const term = row.terms.find((t) => t.termNumber === selectedTermNum);
+      return term?.txScores?.length ?? 0;
+    })
+  );
+  const hasSeparateCdCol = visibleSubjects.some((row) => {
+    const term = row.terms.find((t) => t.termNumber === selectedTermNum);
+    return term?.chuyenDeScore !== undefined;
+  });
 
   const columns: ColumnsType<TranscriptSubjectRow> = [
     {
@@ -117,17 +123,32 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
         </Space>
       ),
     },
-    ...[0, 1, 2, 3].map((txIdx) => ({
-      title: `TX${txIdx + 1}`,
+    ...Array.from({ length: maxTxCols }, (_, txIdx) => ({
+      title: txIdx >= 4 ? 'CĐ' : `TX${txIdx + 1}`,
       key: `tx-${txIdx}`,
       width: 72,
       align: 'center' as const,
       render: (_: unknown, row: TranscriptSubjectRow) => {
         const term = row.terms.find((t) => t.termNumber === selectedTermNum);
-        if (!term || !term.published) return '—';
+        if (!term || (!term.published && !(term.txScores && term.txScores.length > 0))) return '—';
         return renderComponentValue(term.txScores?.[txIdx], row.evaluationMode === 'COMMENT');
       },
     })),
+    ...(hasSeparateCdCol
+      ? [
+          {
+            title: 'CĐ',
+            key: 'tx-cd',
+            width: 72,
+            align: 'center' as const,
+            render: (_: unknown, row: TranscriptSubjectRow) => {
+              const term = row.terms.find((t) => t.termNumber === selectedTermNum);
+              if (!term || (!term.published && term.chuyenDeScore == null)) return '—';
+              return renderComponentValue(term.chuyenDeScore, row.evaluationMode === 'COMMENT');
+            },
+          },
+        ]
+      : []),
     {
       title: 'GK',
       key: 'gk',
@@ -135,7 +156,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
       align: 'center',
       render: (_, row) => {
         const term = row.terms.find((t) => t.termNumber === selectedTermNum);
-        if (!term || !term.published) return '—';
+        if (!term || (!term.published && term.gkScore == null)) return '—';
         return renderComponentValue(term.gkScore, row.evaluationMode === 'COMMENT');
       },
     },
@@ -146,7 +167,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
       align: 'center',
       render: (_, row) => {
         const term = row.terms.find((t) => t.termNumber === selectedTermNum);
-        if (!term || !term.published) return '—';
+        if (!term || (!term.published && term.ckScore == null)) return '—';
         return renderComponentValue(term.ckScore, row.evaluationMode === 'COMMENT');
       },
     },
@@ -232,16 +253,15 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
                 { value: 2, label: 'Điểm thành phần Học kỳ II' },
               ]}
             />
-            {resultsQuery.data?.fromFixture && (
-              <Tag color="gold">Dữ liệu mẫu TT22 · Chỉ hiển thị điểm đã công bố</Tag>
-            )}
           </Space>
 
-          <Link to={`/portal/hoc-ba/${effectiveStudentId}`}>
-            <Button type="primary" ghost icon={<FileSpreadsheet size={15} />}>
-              Mở Học bạ 3 năm & In PDF
-            </Button>
-          </Link>
+          {effectiveStudentId && (
+            <Link to={`/portal/hoc-ba/${effectiveStudentId}`}>
+              <Button type="primary" ghost icon={<FileSpreadsheet size={15} />}>
+                Mở Học bạ 3 năm & In PDF
+              </Button>
+            </Link>
+          )}
         </div>
 
         <Alert
@@ -252,6 +272,33 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
           description="Hệ thống chỉ hiển thị các cột điểm và kết quả môn học đã được nhà trường công bố chính thức. Với kỳ kiểm tra có thi bù (Lần 2), cột GK/CK tự động hiển thị điểm hợp lệ theo Thông tư 22."
         />
 
+        {studentsQuery.error && (
+          <Alert
+            type="error"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message={
+              studentsQuery.error instanceof Error
+                ? studentsQuery.error.message
+                : 'Không thể tải danh sách học sinh liên kết.'
+            }
+            action={
+              <Button size="small" onClick={() => void studentsQuery.refetch()}>
+                Thử lại
+              </Button>
+            }
+          />
+        )}
+
+        {studentsQuery.isSuccess && !effectiveStudentId && (
+          <Alert
+            type="warning"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message="Chưa có hồ sơ học sinh được xác minh liên kết với tài khoản hiện tại."
+          />
+        )}
+
         {resultsQuery.error && (
           <Alert
             type="error"
@@ -261,6 +308,11 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
               resultsQuery.error instanceof Error
                 ? resultsQuery.error.message
                 : 'Không thể tải kết quả học tập.'
+            }
+            action={
+              <Button size="small" onClick={() => void resultsQuery.refetch()}>
+                Thử lại
+              </Button>
             }
           />
         )}
@@ -273,7 +325,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
           pagination={false}
           scroll={{ x: 860 }}
           columns={columns}
-          dataSource={yearData?.subjects ?? []}
+          dataSource={visibleSubjects}
         />
       </Card>
 

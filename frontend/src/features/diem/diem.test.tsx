@@ -1,12 +1,14 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiClient } from '@/api/client';
 import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
-import { resetGradingApiDetection } from './api';
+import { diemApi } from './api';
 import {
   createFixtureScoreChangeRequest,
   getFixtureGradebook,
   getFixtureStudentResults,
   getFixtureStudentTranscript,
+  resetGradingFixtures,
   resolveFixtureScoreChangeRequest,
   saveFixtureGradebookScores,
   signFixtureTranscript,
@@ -14,6 +16,7 @@ import {
 import {
   canEnterMakeupAttempt,
   computeSubjectTermResult,
+  isChuyenDeColumn,
   renderTranscriptPrintHtml,
   resolveEffectivePeriodicScore,
 } from './tt22Utils';
@@ -65,7 +68,8 @@ const studentViewer: Principal = {
 
 describe('TT22 Gradebook, Make-up Exam, Comment Subject & 3-Year Transcript (AGY-M3 Parts A–B)', () => {
   beforeEach(() => {
-    resetGradingApiDetection();
+    resetGradingFixtures();
+    vi.restoreAllMocks();
   });
 
   it('replaces L1 with make-up L2 when L1 is EXCUSED, blocks L2 when L1 present, and counts UNEXCUSED without L2 as 0 (DT-02)', () => {
@@ -253,5 +257,88 @@ describe('TT22 Gradebook, Make-up Exam, Comment Subject & 3-Year Transcript (AGY
     expect(html).toContain('@page');
     expect(html).toContain('HỌC BẠ TRUNG HỌC PHỔ THÔNG');
     expect(html).toContain(transcriptAfter.student.fullName);
+  });
+
+  it('propagates 404 NOT_FOUND and network errors directly from diemApi without falling back to fake data (AGY-M4 Part A)', async () => {
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(404, 'Không tìm thấy học sinh #999999')
+    );
+    await expect(diemApi.getStudentTranscript(999999, principalViewer)).rejects.toMatchObject({
+      status: 404,
+      message: 'Không tìm thấy học sinh #999999',
+    });
+
+    vi.spyOn(apiClient, 'get').mockRejectedValueOnce(
+      new ApiError(0, 'Không thể kết nối máy chủ')
+    );
+    await expect(diemApi.getGradebook(1, 'TOAN', 5, gvbmViewer)).rejects.toMatchObject({
+      status: 0,
+      message: 'Không thể kết nối máy chủ',
+    });
+  });
+
+  it('recognizes CĐ specialized-topic column (Điều 6 khoản 3 TT22), includes it in regular denominator, handles in-progress HK1, and omits CHUYEN_DE row from print HTML', () => {
+    const cdCol: GradebookColumn = {
+      assessmentId: 10,
+      key: 'CD',
+      kind: 'CHUYEN_DE',
+      ordinal: 5,
+      title: 'ĐĐGtx chuyên đề',
+      scheduledDate: null,
+      maxAttempts: 1,
+    };
+    expect(isChuyenDeColumn(cdCol)).toBe(true);
+
+    const colsWithCd: GradebookColumn[] = [
+      { assessmentId: 1, key: 'TX1', kind: 'TX', ordinal: 1, title: 'TX1', scheduledDate: null, maxAttempts: 1 },
+      { assessmentId: 2, key: 'TX2', kind: 'TX', ordinal: 2, title: 'TX2', scheduledDate: null, maxAttempts: 1 },
+      { assessmentId: 3, key: 'TX3', kind: 'TX', ordinal: 3, title: 'TX3', scheduledDate: null, maxAttempts: 1 },
+      { assessmentId: 4, key: 'TX4', kind: 'TX', ordinal: 4, title: 'TX4', scheduledDate: null, maxAttempts: 1 },
+      cdCol,
+      { assessmentId: 5, key: 'GK', kind: 'MIDTERM', ordinal: 1, title: 'Giữa kỳ', scheduledDate: null, maxAttempts: 2 },
+      { assessmentId: 6, key: 'CK', kind: 'FINAL', ordinal: 1, title: 'Cuối kỳ', scheduledDate: null, maxAttempts: 2 },
+    ];
+
+    // Giữa HK1 (chưa thi CK): kết quả chưa tổng kết (complete = false, average = null)
+    const inProgress = computeSubjectTermResult(
+      colsWithCd,
+      [
+        { assessmentId: 1, attempt: 1, value: 8, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 2, attempt: 1, value: 8, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 5, attempt: 1, value: 8.5, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+      ],
+      'SCORE'
+    );
+    expect(inProgress.complete).toBe(false);
+    expect(inProgress.average).toBeNull();
+
+    // Khi đủ 4 TX + 1 CĐ + GK + CK -> mẫu số = 5 + 5 = 10
+    const completedWithCd = computeSubjectTermResult(
+      colsWithCd,
+      [
+        { assessmentId: 1, attempt: 1, value: 8, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 2, attempt: 1, value: 8, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 3, attempt: 1, value: 8, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 4, attempt: 1, value: 8, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 10, attempt: 1, value: 9, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 5, attempt: 1, value: 8.5, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+        { assessmentId: 6, attempt: 1, value: 9, absenceType: 'NONE', absenceReason: null, commentValue: null, version: 0 },
+      ],
+      'SCORE'
+    );
+    // (32 + 9 + 17 + 27) / 10 = 85 / 10 = 8.5
+    expect(completedWithCd.complete).toBe(true);
+    expect(completedWithCd.average).toBe(8.5);
+
+    const transcript = getFixtureStudentTranscript(1, principalViewer);
+    transcript.years[0].subjects.push({
+      subjectId: 'CHUYEN_DE',
+      subjectName: 'Chuyên đề học tập',
+      evaluationMode: 'SCORE',
+      terms: [],
+      year: { average: null, commentValue: null, complete: false },
+    });
+    const html = renderTranscriptPrintHtml(transcript, transcript.years[0].academicYearId);
+    expect(html).not.toContain('Chuyên đề học tập');
   });
 });

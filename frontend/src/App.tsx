@@ -37,6 +37,7 @@ const AttendancePage = React.lazy(() => import('./pages/portal/AttendancePage').
 const GradesPage = React.lazy(() => import('./pages/portal/GradesPage').then(m => ({ default: m.GradesPage })));
 const StudentTranscriptPage = React.lazy(() => import('./features/diem/StudentTranscriptPage').then(m => ({ default: m.StudentTranscriptPage })));
 const TimetablePage = React.lazy(() => import('./features/tkb/TimetablePage').then(m => ({ default: m.TimetablePage })));
+const SubjectDepartmentPage = React.lazy(() => import('./features/to-chuyen-mon/SubjectDepartmentPage').then(m => ({ default: m.SubjectDepartmentPage })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
 const LibraryPage = React.lazy(() => import('./pages/LibraryPage').then(m => ({ default: m.LibraryPage })));
 const RequestsPage = React.lazy(() => import('./pages/portal/RequestsPage').then(m => ({ default: m.RequestsPage })));
@@ -126,6 +127,7 @@ export const App: React.FC = () => {
                 {/* Implemented business workspaces */}
                 <Route path="/portal/ho-so-hoc-sinh/*" element={<StudentProfileRoutes />} />
                 <Route path="/portal/ho-so-can-bo/*" element={<StaffProfileRoutes />} />
+                <Route path="/portal/to-chuyen-mon" element={<SubjectDepartmentPage />} />
                 <Route path="/portal/hoc-vu" element={<AcademicPage />} />
                 <Route path="/portal/thoi-khoa-bieu" element={<TimetablePage />} />
                 <Route path="/portal/thu-vien" element={<LibraryPage />} />

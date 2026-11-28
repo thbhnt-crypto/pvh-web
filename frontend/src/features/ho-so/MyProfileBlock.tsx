@@ -35,7 +35,6 @@ export const MyProfileBlock: React.FC = () => {
             <IdCard size={18} color="#173B5B" />
             <span style={{ color: '#173B5B', fontWeight: 600 }}>Hồ sơ của tôi</span>
           </div>
-          {meQuery.data?.fromFixture && <Tag color="gold">Dữ liệu mẫu hợp đồng</Tag>}
         </div>
       }
       style={{ borderRadius: 8, border: '1px solid #D9E1EA' }}
@@ -49,6 +48,11 @@ export const MyProfileBlock: React.FC = () => {
           showIcon
           message="Chưa tải được hồ sơ nghiệp vụ cá nhân"
           description={meQuery.error instanceof Error ? meQuery.error.message : 'Vui lòng thử lại sau.'}
+          action={
+            <Button size="small" onClick={() => void meQuery.refetch()}>
+              Thử lại
+            </Button>
+          }
         />
       ) : !payload ? (
         <Alert

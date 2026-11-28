@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { BookOpen, Download } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import {
@@ -10,12 +10,16 @@ import {
   getBookCoverUrl,
   getBookEpubUrl,
 } from '../api';
+import { formatLibraryBusinessError, schoolLibraryApi } from '../physicalApi';
 
 export const LibraryBookDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
-  const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { isAuthenticated } = useAuth();
   const [feedback, setFeedback] = useState('');
+  const [borrowingDigital, setBorrowingDigital] = useState(false);
   const [downloadingEpub, setDownloadingEpub] = useState(false);
   const currentUrl = `${location.pathname}${location.search}`;
 
@@ -40,17 +44,24 @@ export const LibraryBookDetailPage: React.FC = () => {
     }
   }, [book?.title]);
 
-  const handleBorrowClick = () => {
+  const handleBorrowClick = async () => {
+    if (!book) return;
     if (!isAuthenticated) {
-      setFeedback(
-        'Vui lòng đăng nhập bằng tài khoản trường để mượn sách. Luồng mượn/trả bằng tài khoản trường sẽ được kích hoạt ở đợt tiếp theo.',
-      );
+      setFeedback('Vui lòng đăng nhập bằng tài khoản trường để mượn sách số và lưu tiến độ đọc.');
       return;
     }
-    const name = user?.fullName || user?.username || 'bạn';
-    setFeedback(
-      `Xin chào ${name}, chức năng ghi nhận phiếu mượn bằng tài khoản trường sẽ được nối ở giai đoạn tiếp theo. Hiện bạn có thể tải tệp EPUB hoặc xem trên bản thư viện cũ.`,
-    );
+    setBorrowingDigital(true);
+    setFeedback('Đang ghi nhận lượt mượn sách số vào tài khoản trường…');
+    try {
+      await schoolLibraryApi.borrowDigitalBook(book.postId);
+      void queryClient.invalidateQueries({ queryKey: ['thu-vien', 'my-overview'] });
+      void queryClient.invalidateQueries({ queryKey: ['thu-vien', 'digital-loans'] });
+      navigate(`/thu-vien-moi/doc-sach/${book.postId}`);
+    } catch (error) {
+      setFeedback(formatLibraryBusinessError(error));
+    } finally {
+      setBorrowingDigital(false);
+    }
   };
 
   const handleDownloadEpub = async () => {
@@ -170,9 +181,10 @@ export const LibraryBookDetailPage: React.FC = () => {
                     <button
                       type="button"
                       className="tv-btn-primary"
-                      onClick={handleBorrowClick}
+                      disabled={borrowingDigital}
+                      onClick={() => void handleBorrowClick()}
                     >
-                      Mượn và đọc
+                      {borrowingDigital ? 'Đang tạo lượt mượn…' : 'Mượn và đọc'}
                     </button>
 
                     <Link

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T23:22:00.468Z",
+  "generatedAt": "2026-11-27T23:36:51.790Z",
   "entries": [
     {
       "caseCode": "CT-01",
@@ -13,8 +13,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:38.990Z",
-      "sha256": "22c21b2dcc28ab4968b11bd78805a1188082b7876a6edef24153bd80072380d4"
+      "timestamp": "2026-11-27T23:32:18.124Z",
+      "sha256": "8b59551269f7f70fac85cd106d8eb273141ace7d8b0c48400291b2415c771ab9"
     },
     {
       "caseCode": "CT-02",
@@ -28,8 +28,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:41.513Z",
-      "sha256": "94a37ac980c3ceedb2be15ccd7078943f7a96ccc77814ac298efdc6cd0f08b3d"
+      "timestamp": "2026-11-27T23:32:20.673Z",
+      "sha256": "23482c44d35d33985ea5e67070e121ccf1b067ea9fe92163bd2bab8db3bef311"
     },
     {
       "caseCode": "TH-12",
@@ -43,8 +43,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:50.500Z",
-      "sha256": "807e88bd241b9ea1926e1a6ddce0e3bd50d5bb3175597b531e509a8c00f54cb4"
+      "timestamp": "2026-11-27T23:32:30.790Z",
+      "sha256": "a457ad95bef4c77fe0a73f78d6fe8dba1095c7409ea98d0464348e648308a746"
     },
     {
       "caseCode": "COT-U1",
@@ -58,8 +58,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:19:21.237Z",
-      "sha256": "f102633dfe5488cf9b9ff7d3ad59172bf25bdf1197b0dfc18751eb3040f84f5a"
+      "timestamp": "2026-11-27T23:34:04.056Z",
+      "sha256": "2804e96af12732c9cd1e50b9b4f7c7a35300dd0e67a1cc726a7da9d877311145"
     },
     {
       "caseCode": "DT-01",
@@ -73,8 +73,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:32.164Z",
-      "sha256": "337fbaafd7d05d0cdbab6de40720b6d4d6d701f6a3ba511a717dc480c2b979df"
+      "timestamp": "2026-11-27T23:33:18.315Z",
+      "sha256": "eeebddf87e4acf015359ea9cd99780a5d7a95655661a029f3c67fa9939d2d3a0"
     },
     {
       "caseCode": "DT-01",
@@ -88,8 +88,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:18:57.995Z",
-      "sha256": "edf43a8fb00853208d2dee69a01a04839d734ad922f2d2c5b1af201587de650d"
+      "timestamp": "2026-11-27T23:33:41.927Z",
+      "sha256": "be32a0b7ee98f94f1dd214a29cf2932c9906e0755c15df41ea76a7297ed64296"
     },
     {
       "caseCode": "DT-02",
@@ -103,8 +103,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:38.807Z",
-      "sha256": "337fbaafd7d05d0cdbab6de40720b6d4d6d701f6a3ba511a717dc480c2b979df"
+      "timestamp": "2026-11-27T23:33:23.938Z",
+      "sha256": "eeebddf87e4acf015359ea9cd99780a5d7a95655661a029f3c67fa9939d2d3a0"
     },
     {
       "caseCode": "DT-04",
@@ -118,7 +118,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:19:24.903Z",
+      "timestamp": "2026-11-27T23:34:07.548Z",
       "sha256": "34d925896e339e7f50c8ed7d276f42e1d6617383d95aaac4a835de6149223554"
     },
     {
@@ -133,8 +133,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:19:30.665Z",
-      "sha256": "1644871483757ac7a374fe69090b2507588f349e85435fbb51413d096184a467"
+      "timestamp": "2026-11-27T23:34:13.377Z",
+      "sha256": "a6fb163c6935cfe5ba77961650e37dcec4db5031a55e0885d2e709d6b1926aca"
     },
     {
       "caseCode": "DT-05",
@@ -148,8 +148,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:19:33.608Z",
-      "sha256": "1694b6e94e18f945592fa5d47064424f1014fa8712566970ee6a7e8b2ab1d60b"
+      "timestamp": "2026-11-27T23:34:16.491Z",
+      "sha256": "49d2ef2fd5d3f141906ae6cb6dc94b0d724ac56e4c13e08d4478314000264931"
     },
     {
       "caseCode": "DT-06",
@@ -158,13 +158,13 @@
       "subsystem": "DT",
       "fileName": "DT-06_01_R-HT_1440_hoc-ba-3-nam-trang-thai-needs-resign.png",
       "relativePath": "DT/DT-06_01_R-HT_1440_hoc-ba-3-nam-trang-thai-needs-resign.png",
-      "url": "http://127.0.0.1:5373/portal/hoc-ba/14426",
+      "url": "http://127.0.0.1:5373/portal/hoc-ba/2986",
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:01.394Z",
-      "sha256": "975ee2d30a8ce0d3ee963716dc154821c36f8af89c93c6efb04f0bd8187daf13"
+      "timestamp": "2026-11-27T23:34:45.444Z",
+      "sha256": "296c89e3f1b9b7e1c2389505749f7df44b20fe73be3dfe59fc6a33f72e20a08d"
     },
     {
       "caseCode": "DT-06",
@@ -173,13 +173,13 @@
       "subsystem": "DT",
       "fileName": "DT-06_04_R-HT_390_hoc-ba-3-nam-di-dong.png",
       "relativePath": "DT/DT-06_04_R-HT_390_hoc-ba-3-nam-di-dong.png",
-      "url": "http://127.0.0.1:5373/portal/hoc-ba/14426",
+      "url": "http://127.0.0.1:5373/portal/hoc-ba/2986",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:20:07.159Z",
-      "sha256": "9636abfbf95829a83a5ba5674265988d6ad8e259ee1584c6748d3f900d4a4dd8"
+      "timestamp": "2026-11-27T23:34:51.470Z",
+      "sha256": "7e719da69e5b8052a7d4895b18ecfa14fb6a9fa1f5b91424b104d5121d42d075"
     },
     {
       "caseCode": "DT-09",
@@ -193,8 +193,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:36.528Z",
-      "sha256": "4731def28c929076fc5995e05cb2b2f44e6a2e4ea10786db5b39787b26f76302"
+      "timestamp": "2026-11-27T23:35:21.249Z",
+      "sha256": "fb069b4763974d8c0eed12c6ebdca3da009389054cd882c9ef36d8a4e76a75d1"
     },
     {
       "caseCode": "DT-09",
@@ -208,8 +208,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:20:37.173Z",
-      "sha256": "9bfdbd3e56545c2033b05d8c1a71d8f9c8103cf1278e58d9a6c71fdb8f0ec9e2"
+      "timestamp": "2026-11-27T23:35:22.025Z",
+      "sha256": "415ca164a3ee68bd5fdc69a204e1d3371b1281cc424a11b5393c3f0a2433fc96"
     },
     {
       "caseCode": "DT-09",
@@ -223,8 +223,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:41.962Z",
-      "sha256": "9ab85dcc48804885d2979baf7cf49f328ff60521b49625be088c44db38203075"
+      "timestamp": "2026-11-27T23:35:28.880Z",
+      "sha256": "eb2432d2400f3520d73858fb40c01fd178fc5a33382a1bddff1775fff8ba05cd"
     },
     {
       "caseCode": "DT-10",
@@ -233,13 +233,13 @@
       "subsystem": "DT",
       "fileName": "DT-10_03_R-HT_1440_xem-truoc-ban-in-hoc-ba-a4.png",
       "relativePath": "DT/DT-10_03_R-HT_1440_xem-truoc-ban-in-hoc-ba-a4.png",
-      "url": "http://127.0.0.1:5373/portal/hoc-ba/14426",
+      "url": "http://127.0.0.1:5373/portal/hoc-ba/2986",
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:05.537Z",
-      "sha256": "fed7819dcb526ec370806a2345f34e478bdfb90ca396bab011c2f6bff2f2c705"
+      "timestamp": "2026-11-27T23:34:49.827Z",
+      "sha256": "d2704fe588fa493a6cdae475b24520028c8c854c16e9b6f2813f2ce3e200340e"
     },
     {
       "caseCode": "HBA-U1",
@@ -248,13 +248,13 @@
       "subsystem": "DT",
       "fileName": "HBA-U1_02_R-HT_1440_hoc-ba-sau-khi-hieu-truong-ky-lai.png",
       "relativePath": "DT/HBA-U1_02_R-HT_1440_hoc-ba-sau-khi-hieu-truong-ky-lai.png",
-      "url": "http://127.0.0.1:5373/portal/hoc-ba/14426",
+      "url": "http://127.0.0.1:5373/portal/hoc-ba/2986",
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:03.730Z",
-      "sha256": "0f0ffa9e784b1686a81f709577476bb26bc9789cf91594ca46575c40c088e985"
+      "timestamp": "2026-11-27T23:34:48.023Z",
+      "sha256": "de8363b4811398c02447f7df3280613b79efb2797bbaa1c23c576e35fa5bcf50"
     },
     {
       "caseCode": "RLU-U1",
@@ -268,8 +268,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:19:32.909Z",
-      "sha256": "7447ddc4dc7185cb99fdab7098b70d8ae522688e4eeb73a665adabb2f59eb186"
+      "timestamp": "2026-11-27T23:34:15.783Z",
+      "sha256": "44c5d81f737bb038021561f195b583b78cf6abba1196413fb1558b20f8a25a0b"
     },
     {
       "caseCode": "HS-01",
@@ -283,8 +283,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:15.469Z",
-      "sha256": "8b8dbcb136bfbed9f8780394537706198fa80320c3aa90e18f3bc4757b901eb2"
+      "timestamp": "2026-11-27T23:33:01.836Z",
+      "sha256": "191bbefbbb5bfc1ed9d9f29e068e3131bc096408ca093bddcad171da9f974d65"
     },
     {
       "caseCode": "HS-04",
@@ -298,8 +298,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:21.239Z",
-      "sha256": "1c9ea50a50344e348d153829f299b08e269e84f4d36808d6d1be25b06a0867e6"
+      "timestamp": "2026-11-27T23:33:07.787Z",
+      "sha256": "54f3ad9d3280f6fc946744aa0b097d5da0a976fa5ef44c889c462e78f33fd1ae"
     },
     {
       "caseCode": "KTH-U1",
@@ -313,8 +313,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:26.057Z",
-      "sha256": "918339806ecc17c30982b141cfca4b085792e5daa3a26bc5220cf86c5a500996"
+      "timestamp": "2026-11-27T23:36:15.201Z",
+      "sha256": "d67132b5673f5ea9421dde7b352c6a8cac3a56d30a605bb2055bf91adebcd84b"
     },
     {
       "caseCode": "KTH-U1",
@@ -328,8 +328,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:21:26.660Z",
-      "sha256": "7ee9e0bf5add09578a5d4e07b256265c5b9574b71a200eb4d21983f6d94d089b"
+      "timestamp": "2026-11-27T23:36:15.751Z",
+      "sha256": "dce03598c01c51d92c363f513b8c6f7e0e9a0db413741fd8d50512875adecf15"
     },
     {
       "caseCode": "PQ-01",
@@ -343,7 +343,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:54.842Z",
+      "timestamp": "2026-11-27T23:32:36.803Z",
       "sha256": "c88ece358a337c663e05d3be4931adafdc532d648323a9f05a72fbdb5239ab24"
     },
     {
@@ -358,8 +358,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:57.650Z",
-      "sha256": "ecbdd9374da98c1a4ff6880cd20d4bcb7b0357b2d096277cac7bcfe9b3964136"
+      "timestamp": "2026-11-27T23:32:40.989Z",
+      "sha256": "ba2f385bfbe3f0236c9ae9aabaa3baf5705b6bf140308b3d964d61ac25dbcc32"
     },
     {
       "caseCode": "PQ-01",
@@ -373,8 +373,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:00.280Z",
-      "sha256": "9691f838aa475dd1155714b5b7b1f9b17678cb3e38eb51101ad00d6d77ec086c"
+      "timestamp": "2026-11-27T23:32:45.355Z",
+      "sha256": "c69dc00ba77ddd0ab3503895b248fa10189d7a74d8f9dfdd71bbfc0041d89fa6"
     },
     {
       "caseCode": "PQ-01",
@@ -388,7 +388,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:05.882Z",
+      "timestamp": "2026-11-27T23:32:52.249Z",
       "sha256": "b80a96081f43b30a5fbe26b78caf32dde1c415680d00ecb1f0d2fbf93ed1cf87"
     },
     {
@@ -403,7 +403,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:18:11.394Z",
+      "timestamp": "2026-11-27T23:32:57.799Z",
       "sha256": "101e4ac7684aace39e72e4c58bfcbe78826be4c47d8a73b8dcaea885dbf1a86b"
     },
     {
@@ -418,8 +418,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:59.182Z",
-      "sha256": "9675c693b5195def3f32a36a113f245f11dcd1b4bd8a47d92c56b7b3300230b0"
+      "timestamp": "2026-11-27T23:35:50.197Z",
+      "sha256": "04ba9f7518fcfcdb863d9c86d40258520132e0bee84efec3167a2fc068a6a2a8"
     },
     {
       "caseCode": "TKB-01",
@@ -433,8 +433,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:16.356Z",
-      "sha256": "02b88f67d50a1a663653bfbd067dee00e9bdae47cf6d63cc27cafe4229162b98"
+      "timestamp": "2026-11-27T23:35:00.236Z",
+      "sha256": "fdb3197ca5621b5921adc01d09d36499e19de7b020da100ed31c5893ee86de8e"
     },
     {
       "caseCode": "TKB-01",
@@ -448,8 +448,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:20:19.333Z",
-      "sha256": "6b9187b9ab91c8aa7f0ff7a24cfd7f34f6edf5677febacdfaa360dfc93795b05"
+      "timestamp": "2026-11-27T23:35:03.415Z",
+      "sha256": "22eb4b65b34009a45108b91c72be63ec57285aa4fa8f45a18f562b1e22efcf5f"
     },
     {
       "caseCode": "TKB-04",
@@ -463,8 +463,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:17.731Z",
-      "sha256": "ac8342b56629fd5b6386ccbadff0a65c3a301d753d7fc7e0e0537eb7fc65aa3a"
+      "timestamp": "2026-11-27T23:35:01.538Z",
+      "sha256": "cb2f6c96b9b7a49ad9863e354a7876d869b0d3644b67a37303ac8c7254afc9da"
     },
     {
       "caseCode": "TKB-05",
@@ -478,8 +478,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:33.279Z",
-      "sha256": "d7e2143362fbcf7b36e88a633f93a1f2d7bf4c4ec6e690da9947269590af1654"
+      "timestamp": "2026-11-27T23:35:17.379Z",
+      "sha256": "63592a0de35ecfd959560f0c8888314cfe5ae035f2b5f71f430234301c2e86b6"
     },
     {
       "caseCode": "TKB-05",
@@ -493,8 +493,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:20:33.958Z",
-      "sha256": "2ec895d2ea0060fb776e149e3c2dab42f2ab1a88c118bbcdf6bd74c31d4e2458"
+      "timestamp": "2026-11-27T23:35:18.091Z",
+      "sha256": "fd9dc249faa730a392b1bfd807964daa108969dce02c9c095849c68658b7369d"
     },
     {
       "caseCode": "HOP-R1",
@@ -508,8 +508,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:09.096Z",
-      "sha256": "d5cb091eaeaa37b1551f9568097760643db2969b9555cfb23cd4ed682337f4be"
+      "timestamp": "2026-11-27T23:35:59.791Z",
+      "sha256": "f67ef6f9651929f824b79d99b38fccb21a36881d8734a75b95464506e4e56510"
     },
     {
       "caseCode": "KHT-C1",
@@ -523,8 +523,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:51.131Z",
-      "sha256": "7cbd8080721f9137a7ca601423c2d9837cf3e9652c33b307789466b7ac870b28"
+      "timestamp": "2026-11-27T23:35:41.267Z",
+      "sha256": "b4da9cc05cf05671999b9bc1b38408f10d1b56b2de9fbb6c10a1eaf7465a51ed"
     },
     {
       "caseCode": "NV-06",
@@ -538,8 +538,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:20:57.143Z",
-      "sha256": "28c4e3abda7d9a83028a34490f13591432c7fd6795aaaf7c23c04074ced24ed6"
+      "timestamp": "2026-11-27T23:35:48.287Z",
+      "sha256": "ecfb6f88c70bfa329821b4e0ce09f7fe85eeed776961b79708b448fa2e1cd0b5"
     },
     {
       "caseCode": "NV-06",
@@ -553,8 +553,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:15.148Z",
-      "sha256": "6106a6b828b5253ec569014e31476d996c8296fa3f35f762bfad1f9871e4587c"
+      "timestamp": "2026-11-27T23:36:05.322Z",
+      "sha256": "17cec0d2e7930d288f728f750ebc5a065a795761d81ec13ff7f054bf4e698336"
     },
     {
       "caseCode": "TCM-04",
@@ -568,8 +568,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:16.281Z",
-      "sha256": "a7125adfde094d1236bdec8f688864e8e31eac182f85f5797ea0adcda6b1bb55"
+      "timestamp": "2026-11-27T23:36:06.214Z",
+      "sha256": "97d27058a8987dc8ec02eb48cd52866e2a0050cbc55298c15b3e1e4c8567362e"
     },
     {
       "caseCode": "TCM-04",
@@ -583,8 +583,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:21:16.885Z",
-      "sha256": "eb1209a0635ee5bbaef8f016d41c5c627caa5997bdbdd68ef799663b52b00aef"
+      "timestamp": "2026-11-27T23:36:06.800Z",
+      "sha256": "0a8feb8cc7980e737cb17b895a5e5b1f6323534e215a3be95be4c121d24826a6"
     },
     {
       "caseCode": "TK-06",
@@ -598,7 +598,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:49.180Z",
+      "timestamp": "2026-11-27T23:32:29.271Z",
       "sha256": "31455c087eddcf8b5056674b6c6457e315d5ed3eec509bdc424cfc6323f785d2"
     },
     {
@@ -613,8 +613,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:47.678Z",
-      "sha256": "0581e56cc740e43b9a79273c0dea7f48cedad56776deacfd143b083e5a03d2fc"
+      "timestamp": "2026-11-27T23:36:34.341Z",
+      "sha256": "926c76828edaa1316792feacc9b731efde701127a48a672e94ec7f5d27571178"
     },
     {
       "caseCode": "NV-05",
@@ -628,8 +628,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:49.147Z",
-      "sha256": "526a7484903fb9b0a9176f86d282f4b564191f16d7c27de6d9753622152e6855"
+      "timestamp": "2026-11-27T23:36:36.238Z",
+      "sha256": "f0858d1a02cdfb45d6c9fe79549ffa95ad7c0cdaefc33b40c45094e2a69e556c"
     },
     {
       "caseCode": "NV-05",
@@ -643,8 +643,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:21:54.634Z",
-      "sha256": "a1ee818d3833fb400998cfb77412a34f347bc99fc7737b59b642235228843665"
+      "timestamp": "2026-11-27T23:36:45.029Z",
+      "sha256": "5ef0e4479c37795d4c25a7f7227af306a6f7eb30869761686111cfd399a62193"
     },
     {
       "caseCode": "THE-U1",
@@ -658,8 +658,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:51.488Z",
-      "sha256": "5d2104a7dd4c7f950cdd6c21f10a2727b0d6d6ef865e474b6da3ecc15e7f38a9"
+      "timestamp": "2026-11-27T23:36:39.741Z",
+      "sha256": "78154f46dffdcd483a41de783a3edf9e7d1a669609a31fc78b06deff90d8f604"
     },
     {
       "caseCode": "TV-01",
@@ -673,8 +673,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:38.281Z",
-      "sha256": "c4a7b1a3cd769e80775ee99c689fdada9d221ac1b2491c6c066dbab2ac42cfed"
+      "timestamp": "2026-11-27T23:36:25.100Z",
+      "sha256": "1bcdfdf9818d0d1a57ed3f5e22158368dd4097e4c7c7c5e7f1d9ca31df741a72"
     },
     {
       "caseCode": "TV-02",
@@ -688,8 +688,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:40.366Z",
-      "sha256": "69d26d1a52ac8d32387db2c16a7393243a2d1c3968fa10e25f4ea862e0717647"
+      "timestamp": "2026-11-27T23:36:27.060Z",
+      "sha256": "9b2430dc7ab8cb97a036e3cd663e1a707e7182cd3d632155052393e17def2ef2"
     },
     {
       "caseCode": "TV-02",
@@ -703,8 +703,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:21:41.007Z",
-      "sha256": "db52b1a4cf81817175b10927786b6c49559945d2e20c60ddc752e49acdfeeac9"
+      "timestamp": "2026-11-27T23:36:27.567Z",
+      "sha256": "0447a4c78157e65c1de1a8f1623d8e149f6a43690a4083d1593990fad153a7f7"
     },
     {
       "caseCode": "TV-04",
@@ -718,8 +718,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:21:53.301Z",
-      "sha256": "b8e190436f45ec154a56ec40251c4e57acafe2cad1f8e4330fb0e9baac389ebd"
+      "timestamp": "2026-11-27T23:36:42.689Z",
+      "sha256": "865a372bc5d30d9aedacf29bdd6070e18bd97b5ce22f9aa6d0218f53ceb7c8ce"
     },
     {
       "caseCode": "TV-07",
@@ -733,7 +733,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:22:00.019Z",
+      "timestamp": "2026-11-27T23:36:51.360Z",
       "sha256": "09249e752c0bbe64d8e22068f8a9273f5c8e07eaf8d21b6f3351465c47f73617"
     },
     {
@@ -748,7 +748,7 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:44.331Z",
+      "timestamp": "2026-11-27T23:32:23.677Z",
       "sha256": "825b6ca2f099f46b9b489b42097ca7f57f2083d9809c1b1dc00e101f87e1edf5"
     },
     {
@@ -763,7 +763,7 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-27T23:22:00.467Z",
+      "timestamp": "2026-11-27T23:36:51.788Z",
       "sha256": "e26b7b0e702d237e9adc1e33736ba01d6883ff8bbf866240cc9e017e7ef886cf"
     },
     {
@@ -778,8 +778,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-27T23:17:46.441Z",
-      "sha256": "36dc022e1e7ac97fabf7d97679ccdc2c56ef0bdfb7bff89e557257ce058096e1"
+      "timestamp": "2026-11-27T23:32:26.025Z",
+      "sha256": "e18875f2ddd883d644de535f5eca4f16595b28aeefce1865ba8d72e5b2e44823"
     }
   ]
 }

@@ -41,6 +41,12 @@ export type PoliticalTheoryCode = 'SO_CAP' | 'TRUNG_CAP' | 'CAO_CAP' | 'KHONG';
 
 export type RewardLevelCode = 'LOP' | 'TRUONG' | 'PHUONG_XA' | 'THANH_PHO' | 'QUOC_GIA';
 
+export type DisciplineFormCode = 'KHIEN_TRACH' | 'CANH_CAO' | 'TAM_DINH_CHI';
+
+export type RewardStatusCode = 'PROPOSED' | 'APPROVED' | 'REJECTED';
+
+export type DisciplineStatusCode = 'PROPOSED' | 'ACTIVE' | 'REVOKED' | 'REJECTED';
+
 export interface StudentProfileSummary {
   id: number;
   studentCode: string;
@@ -182,25 +188,111 @@ export interface StudentAttendanceSummaryItem {
 
 export interface StudentRewardDisciplineItem {
   id?: number | string;
+  kind?: 'REWARD' | 'DISCIPLINE' | string;
   type?: 'REWARD' | 'DISCIPLINE' | string;
   date?: string;
   effectiveDate?: string;
+  decidedAt?: string | null;
   year?: number;
+  academicYearId?: number | null;
+  academicYearName?: string | null;
   termName?: string;
-  title: string;
+  title?: string;
+  content?: string | null;
+  form?: DisciplineFormCode | string | null;
   level?: RewardLevelCode | string | null;
   decisionNo?: string | null;
   reason?: string | null;
+  status?: string;
+  revokedAt?: string | null;
+  revokeReason?: string | null;
+}
+
+export interface StudentRewardRecord {
+  id: number;
+  kind?: 'REWARD';
+  studentId: number;
+  academicYearId: number | null;
+  academicYearName?: string | null;
+  level: RewardLevelCode | string;
+  title: string;
+  content: string | null;
+  decisionNo: string | null;
+  decidedAt: string | null;
+  status: RewardStatusCode | string;
+  proposedBy?: number | null;
+  proposedByName?: string | null;
+  decidedBy?: number | null;
+  decidedByName?: string | null;
+}
+
+export interface StudentDisciplineRecord {
+  id: number;
+  kind?: 'DISCIPLINE';
+  studentId: number;
+  academicYearId: number | null;
+  academicYearName?: string | null;
+  form: DisciplineFormCode | string;
+  reason: string;
+  decisionNo: string | null;
+  decidedAt: string | null;
+  status: DisciplineStatusCode | string;
+  revokedAt: string | null;
+  revokeReason: string | null;
+  proposedBy?: number | null;
+  proposedByName?: string | null;
+  decidedBy?: number | null;
+  decidedByName?: string | null;
+}
+
+export interface StudentAffairsPermissions {
+  canPropose: boolean;
+  canDecide: boolean;
+  canRevoke: boolean;
+}
+
+export interface StudentAffairsData {
+  studentId: number;
+  rewards: StudentRewardRecord[];
+  disciplines: StudentDisciplineRecord[];
+  permissions: StudentAffairsPermissions;
+}
+
+export interface SaveStudentRewardPayload {
+  academicYearId?: number | null;
+  level: RewardLevelCode | string;
+  title: string;
+  content?: string | null;
+  decisionNo?: string | null;
+  decidedAt?: string | null;
+  status?: RewardStatusCode | string;
+}
+
+export interface SaveStudentDisciplinePayload {
+  academicYearId?: number | null;
+  form: DisciplineFormCode | string;
+  reason: string;
+  decisionNo?: string | null;
+  decidedAt?: string | null;
+  status?: DisciplineStatusCode | string;
+}
+
+export interface RevokeStudentDisciplinePayload {
+  revokeReason: string;
+  reason?: string;
 }
 
 export interface StudentLibraryItem {
   id?: number | string;
+  kind?: 'PHYSICAL' | 'DIGITAL' | string;
   bookCode?: string;
   barcode?: string;
+  barcodeOrRef?: string | null;
   title: string;
   borrowedAt: string;
   dueAt?: string | null;
   returnedAt?: string | null;
+  lateDays?: number | null;
   status: string;
 }
 

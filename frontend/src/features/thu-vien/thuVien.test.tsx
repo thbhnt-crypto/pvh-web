@@ -14,6 +14,8 @@ import {
   type ThptResourceItem,
 } from './api';
 import * as libraryApi from './api';
+import { formatLibraryBusinessError, schoolLibraryApi } from './physicalApi';
+import { ApiError } from '@/types/api';
 import { mountOpenBookReader } from './legacy/openBookReader';
 import { mountTextbookReader } from './legacy/textbookReader';
 import { getPrimaryRoleLabel } from './utils/roles';
@@ -356,13 +358,54 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
     });
   });
 
-  it('trang Sách của tôi hiển thị đúng trạng thái chưa đăng nhập và đã đăng nhập', () => {
+  it('trang Sách của tôi hiển thị đúng trạng thái chưa đăng nhập và Thẻ & sách của tôi khi đã đăng nhập (AGY-M4 Part D)', async () => {
+    expect(libraryApi.getLibraryApiPrefix()).toBe('/api/v1/library');
+
     renderLibrary('/thu-vien-moi/app');
     expect(
       screen.getByRole('link', { name: 'Đăng nhập bằng tài khoản trường' }),
     ).toHaveAttribute('href', '/login?redirect=%2Fthu-vien-moi%2Fapp');
 
     cleanup();
+    vi.spyOn(schoolLibraryApi, 'getMyOverview').mockResolvedValue({
+      card: {
+        id: 210,
+        cardNo: 'TV-HS-0337',
+        userId: 10,
+        fullName: 'Trần Gia Huy',
+        userCode: 'HS-0337',
+        className: '10A1',
+        cardType: 'STUDENT',
+        status: 'ACTIVE',
+        issuedAt: '2026-09-05T07:30:00Z',
+        expiresAt: '2027-08-31T23:59:59Z',
+        lockedAt: null,
+        lockedReason: null,
+        replacedCardId: null,
+        maxLoans: 3,
+        loanDays: 14,
+        activeLoansCount: 1,
+        overdueLoansCount: 0,
+      },
+      rules: null,
+      activeLoans: [
+        {
+          id: 501,
+          barcode: 'BC-000125',
+          bookTitle: 'Toán 10 – Tập một',
+          cardNo: 'TV-HS-0337',
+          borrowedAt: '2026-11-20',
+          dueAt: '2026-12-04',
+          returnedAt: null,
+          lateDays: 0,
+          status: 'BORROWED',
+        },
+      ],
+      loanHistory: [],
+      loanRequests: [],
+      digitalLoans: [],
+    });
+
     renderLibrary('/thu-vien-moi/app', {
       isAuthenticated: true,
       status: 'authenticated',
@@ -379,7 +422,8 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
     });
     expect(screen.getByText(/Tài khoản · Trần Gia Huy/)).toBeInTheDocument();
     expect(screen.getByText('Học sinh')).toBeInTheDocument();
-    expect(screen.getByText(/sẽ được nối ở mốc sau/i)).toBeInTheDocument();
+    expect(await screen.findByText('TV-HS-0337')).toBeInTheDocument();
+    expect(screen.getByText('Toán 10 – Tập một')).toBeInTheDocument();
   });
 
   it('trình đọc sách mở (bọc open-library.js) chuyển trang và lưu vị trí vào localStorage', async () => {
@@ -478,5 +522,85 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
 
     cleanupReader();
     root.remove();
+  });
+
+  it('ánh xạ mã lỗi nghiệp vụ thư viện sang tiếng Việt rõ ràng và đồng bộ tiến độ đọc server khi đăng nhập (AGY-M4 Part D)', async () => {
+    expect(
+      formatLibraryBusinessError(
+        new ApiError(409, 'LIBRARY_CARD_LOCKED', 'Thẻ bị khóa do quá hạn'),
+      ),
+    ).toContain('Thẻ thư viện đang bị khóa');
+    expect(
+      formatLibraryBusinessError(new ApiError(409, 'LIBRARY_MAX_LOANS_EXCEEDED')),
+    ).toContain('tối đa');
+    expect(
+      formatLibraryBusinessError(new ApiError(409, 'LIBRARY_COPY_UNAVAILABLE')),
+    ).toContain('đang có người mượn');
+    expect(
+      formatLibraryBusinessError(new ApiError(409, 'LIBRARY_CARD_REPLACED')),
+    ).toContain('vô hiệu');
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          book: sampleBooks[0],
+          credits: sampleBooks[0].credits,
+          publisher: 'StoryWeaver',
+          pages: [
+            { position: 0, blocks: [{ type: 'text', value: 'Trang 1' }] },
+            { position: 1, blocks: [{ type: 'text', value: 'Trang 2' }] },
+            { position: 2, blocks: [{ type: 'text', value: 'Trang 3' }] },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    vi.spyOn(schoolLibraryApi, 'getReadingProgress').mockResolvedValue({
+      targetKey: '17727',
+      pageIndex: 1,
+      location: 'page:2',
+      percent: 66.7,
+    });
+    const saveSpy = vi.spyOn(schoolLibraryApi, 'saveReadingProgress').mockResolvedValue({
+      targetKey: '17727',
+      pageIndex: 2,
+      location: 'page:3',
+      percent: 100,
+    });
+
+    const container = document.createElement('div');
+    container.innerHTML = `
+      <button id="read-prev" disabled></button>
+      <select id="read-page"></select>
+      <span id="read-count"></span>
+      <button id="read-next" disabled></button>
+      <p id="read-status"></p>
+      <article id="read-sheet"></article>
+    `;
+    document.body.appendChild(container);
+
+    const cleanupReader = mountOpenBookReader(container, {
+      bookId: 17727,
+      apiPrefix: '/api/v1/library',
+      syncServerProgress: true,
+    });
+
+    await waitFor(() => {
+      expect(container.querySelector('#read-sheet')?.textContent).toContain('Trang 2');
+    });
+    expect(container.querySelector('#read-count')?.textContent).toBe('2 / 3');
+
+    fireEvent.click(container.querySelector('#read-next')!);
+    await waitFor(() => {
+      expect(saveSpy).toHaveBeenCalledWith('17727', {
+        pageIndex: 2,
+        totalPages: 3,
+        location: 'page:3',
+      });
+    });
+
+    cleanupReader();
+    container.remove();
   });
 });

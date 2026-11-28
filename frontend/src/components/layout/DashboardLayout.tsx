@@ -52,6 +52,20 @@ export const DashboardLayout: React.FC = () => {
   const hasRoleId = (...roles: string[]) => grants.some(g => roles.includes(g.roleId));
   const hasPermissionCode = (...perms: string[]) => perms.some(p => permissions.includes(p));
 
+  // KH1 §2.3 & DEPT-API §1: Tổ chuyên môn — BGH, Giáo vụ, Tổ trưởng/phó, GVCN, GVBM/GV
+  const canViewSubjectDepartments =
+    hasRoleId(
+      'principal',
+      'hieu_truong',
+      'pho_hieu_truong',
+      'giao_vu',
+      'to_truong',
+      'to_pho',
+      'gv_chunhiem',
+      'gv_bomon',
+      'teacher'
+    ) || hasPermissionCode('DEPT_PLAN_REVIEW', 'DEPT_MEETING_WRITE');
+
   // KH1 §2.3: Thời khóa biểu — BGH, Tổ trưởng/phó, GVCN, GVBM/GV, Giáo vụ, Học sinh, Phụ huynh
   const canViewTimetable =
     hasRoleId(
@@ -100,6 +114,9 @@ export const DashboardLayout: React.FC = () => {
       : []),
     ...(access.canViewStaffProfiles
       ? [{ key: '/portal/ho-so-can-bo', icon: <Briefcase size={18} />, label: 'Hồ sơ cán bộ' }]
+      : []),
+    ...(canViewSubjectDepartments
+      ? [{ key: '/portal/to-chuyen-mon', icon: <Building2 size={18} />, label: 'Tổ chuyên môn & Sinh hoạt' }]
       : []),
     ...(access.canViewContent
       ? [{ key: '/portal/noi-dung', icon: <BookOpen size={18} />, label: 'Biên tập & xuất bản' }]
@@ -183,6 +200,7 @@ export const DashboardLayout: React.FC = () => {
 
   const activeModuleKeys = [
     ...access.visibleMenuKeys,
+    ...(canViewSubjectDepartments ? ['/portal/to-chuyen-mon'] : []),
     ...(canViewTimetable ? ['/portal/thoi-khoa-bieu'] : []),
     ...(canViewTranscript ? ['/portal/hoc-ba'] : []),
   ];

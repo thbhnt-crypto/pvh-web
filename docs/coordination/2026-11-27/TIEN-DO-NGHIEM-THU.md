@@ -1,6 +1,6 @@
 # Tiến độ theo tiêu chí Kế hoạch 3 (Claude cập nhật sau mỗi lần gộp mốc)
 
-Cập nhật: 2026-11-28 06:30 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
+Cập nhật: 2026-11-28 06:50 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
 
 Ký hiệu: ✅ đạt (đã kiểm trên master) · 🟡 một phần / đạt sơ bộ, còn phải kiểm khi nghiệm thu · 🔧 đang làm · ⬜ chưa bắt đầu.
 Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cuối (Kế hoạch 4), có ảnh minh chứng.
@@ -10,7 +10,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 |---|---|---|---|
 | TH-01 | ✅ | 5173 hiện trang chính và `/thu-vien-so/` của bạn; chạy bằng một lệnh `native-demo.ps1` | CLAUDE-0a |
 | TH-02 | ✅ | `docs/baseline/2026-11-27`: JSON API + ảnh | CLAUDE-0a |
-| TH-03 | 🟡 | **Trang chính:** 9 API sang Java, khớp 35/35. **Thư viện:** API Java `/api/v1/library/*` đã gộp (AGY-BE-M4), đối chiếu Python ↔ Java 38/38; Claude thử đọc EPUB/SGK/PDF/bìa qua Java đạt. Giao diện React chưa chuyển sang API Java (AGY-M4) | AGY-BE-M4 · AGY-M4 |
+| TH-03 | 🟡 | **Trang chính:** 9 API sang Java, khớp 35/35. **Thư viện:** API Java `/api/v1/library/*` đã gộp (AGY-BE-M4), đối chiếu Python ↔ Java 38/38; Claude thử đọc EPUB/SGK/PDF/bìa qua Java đạt. Giao diện React đã gọi API Java (AGY-M4, Claude xem network: mọi lời gọi `/api/v1/library/*` 200) | còn chuyển hẳn: CLAUDE-M5 |
 | TH-04 | 🟡 | Ảnh trang chính sau khi chuyển khớp bản chuẩn; thư viện chưa chuyển nên chưa so | đợt 5 |
 | TH-05 | 🟡 | Tin tự động đã chạy trong Java (CODEX-M2, đã sửa TLS báo Tuổi Trẻ); còn kiểm "10 chuyên mục có tin trong 10 phút" khi nghiệm thu | CODEX-M2 · đợt 6 |
 | TH-06 | 🟡 | Một tài khoản dùng cho cả thư viện, mượn/đọc sách số: cần backend thư viện Java (V33) | đợt 4–5 |
@@ -52,8 +52,8 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 ## Tổ chuyên môn (TCM), Thư viện + thẻ (TV), Ngân hàng đề (NHD)
 | Nhóm | Trạng thái | Ghi chú | Mốc |
 |---|---|---|---|
-| TCM-01..04 | 🟡 | Backend đã gộp: 8 tổ đủ tổ trưởng/tổ phó, 0 GV 2 tổ, luồng duyệt + từ chối/gửi lại, tổ trưởng chỉ tổ mình (Claude kiểm 403). Giao diện: AGY-M4 | AGY-M4 |
-| TV-01..06 | 🟡 | Backend đã gộp: 190/219/8, 300 đầu sách/1.000 bản, 562 thẻ, mượn/trả/quá hạn/late_days; HS không xuất sách tại quầy (403). Giao diện: AGY-M4 | AGY-M4 |
+| TCM-01..04 | 🟡 | Backend đã gộp: 8 tổ đủ tổ trưởng/tổ phó, 0 GV 2 tổ, luồng duyệt + từ chối/gửi lại, tổ trưởng chỉ tổ mình (Claude kiểm 403). Giao diện đã gộp (AGY-M4), e2e trên 8080 đạt | nghiệm thu đợt 6 |
+| TV-01..06 | 🟡 | Backend đã gộp: 190/219/8, 300 đầu sách/1.000 bản, 562 thẻ, mượn/trả/quá hạn/late_days; HS không xuất sách tại quầy (403). Giao diện đã gộp (AGY-M4), e2e trên 8080 đạt | nghiệm thu đợt 6 |
 | NHD-01..06 | 🔧 | AGY-BE-M5 đang làm; nguồn VNHSGE đã kiểm: 17.054 câu, 9 môn, giấy phép nghiên cứu/học thuật kèm trích dẫn | AGY-BE-M5 |
 
 ## Dữ liệu (DL)
