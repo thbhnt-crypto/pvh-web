@@ -51,6 +51,9 @@ app:
     remote-search-enabled: false
     daily-job:
       enabled: false
+  exambank:
+    vnhsge-dir: C:/pvh-native/datasets/vnhsge
+    auto-import-on-startup: false
   storage:
     minio:
       endpoint: http://localhost:9000

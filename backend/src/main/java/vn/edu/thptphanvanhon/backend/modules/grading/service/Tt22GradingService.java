@@ -129,7 +129,19 @@ public class Tt22GradingService implements GradeChangeCallbacks {
     }
 
     private Set<String> loadStudyTopicSubjectsForClass(Long classId) {
-        List<String> ids = jdbc.queryForList("""
+        List<String> configured = jdbc.queryForList("""
+                SELECT st.subject_id
+                FROM classes c
+                JOIN subject_combination_study_topics st ON st.combination_id = c.combination_id
+                JOIN subjects s ON s.id = st.subject_id
+                WHERE c.id = ? AND c.combination_id IS NOT NULL AND s.evaluation_mode = 'SCORE'
+                ORDER BY st.ordinal ASC, st.subject_id ASC
+                LIMIT 3
+                """, String.class, classId);
+        if (!configured.isEmpty()) {
+            return new LinkedHashSet<>(configured);
+        }
+        List<String> fallback = jdbc.queryForList("""
                 SELECT sci.subject_id
                 FROM classes c
                 JOIN subject_combination_items sci ON sci.combination_id = c.combination_id
@@ -138,7 +150,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 ORDER BY sci.subject_id ASC
                 LIMIT 3
                 """, String.class, classId);
-        return new LinkedHashSet<>(ids);
+        return new LinkedHashSet<>(fallback);
     }
 
     private SubjectMeta toMeta(Subject s, ClassEntity schoolClass, Term term) {

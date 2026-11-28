@@ -727,13 +727,18 @@ public class DepartmentWorkService {
             );
         }, scoreYearId, deptId);
 
+        Integer sharedExams = jdbc.queryForObject("""
+                SELECT count(*) FROM qb_exams
+                WHERE department_id = ? AND status IN ('SHARED', 'APPROVED') AND deleted_at IS NULL
+                """, Integer.class, deptId);
+
         return new DeptReportDto(
                 new DeptSummaryRef(dept.id(), dept.code(), dept.name(), memberCount),
                 yearId,
                 yearName,
                 new PlansSummaryDto(totalPlans, byStatus, avgProgress),
                 new MeetingsSummaryDto(totalMeetings, doneMeetings, schedMeetings, cancelMeetings, attRate),
-                0,
+                sharedExams == null ? 0 : sharedExams,
                 subjectAverages
         );
     }
