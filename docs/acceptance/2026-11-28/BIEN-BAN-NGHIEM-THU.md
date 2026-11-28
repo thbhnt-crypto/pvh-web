@@ -1,6 +1,6 @@
 # Biên bản nghiệm thu (Claude lập, 28/11/2026)
 
-> **Trạng thái: KHÓA SỔ 11:00 (đã kiểm tra chéo ba bên, đã nạp lại dữ liệu sạch, DL-01..18 đạt trên bản chính).** Người dùng duyệt lúc 11:30.
+> **Trạng thái: KHÓA SỔ 11:00, CẬP NHẬT 12:45 sau vòng kiểm tra sâu (vòng 2).** Dữ liệu bản chính nạp lại sạch, DL-01..18 đạt.
 
 Đối chiếu: [KH3 — Nghiệm thu](../../implementation/KE-HOACH-3-NGHIEM-THU.md) mục 2, 3, 6 · [Tiến độ](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Hướng dẫn rà soát](HUONG-DAN-RA-SOAT.md) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md).
 
@@ -81,7 +81,7 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 60 · CẦN THẦY CÔ: 1
 | 1 | Website chạy được, một lệnh khởi động | ĐẠT — máy mới: `setup-new-machine.ps1` tự initdb + tải VNHSGE + seed (NF-05 đạt 3 kịch bản) | `infra/scripts/native-demo.ps1` |
 | 2 | Database trường thật V1–V35 + seed một lệnh | ĐẠT | `backend/src/main/resources/db/migration/`, `infra/scripts/seed-demo-school/` |
 | 3 | Mã nguồn (frontend, backend, seed, TKB, nhập VNHSGE) | ĐẠT | repo `master` |
-| 4 | Bộ kiểm thử + kết quả | ĐẠT — backend 314/314, frontend 99/99, e2e Edge 34/34 + Chrome 13/13, API 260/0 lỗi, NF-01..06 đạt (50 người × 2 phút, 0 lỗi 5xx) | `evidence/`, báo cáo mốc |
+| 4 | Bộ kiểm thử + kết quả | ĐẠT — backend 318/318, frontend 106/106, e2e Edge 34/34 + Chrome 13/13, API 260/0 lỗi, NF-01..06 đạt (50 người × 2 phút, 0 lỗi 5xx) | `evidence/`, báo cáo mốc |
 | 5 | Báo cáo kỹ thuật | ĐẠT (đã sửa theo kiểm tra chéo AGY/AGY-BE) | `docs/handover/BAO-CAO-KY-THUAT.md` |
 | 6 | Sơ đồ (kiến trúc, ERD, 4 luồng) | ĐẠT — 7 sơ đồ Mermaid trong báo cáo kỹ thuật | như trên |
 | 7 | Slide thuyết trình | **KHÔNG LÀM** — người dùng quyết định bỏ (28/11) | — |
@@ -111,3 +111,9 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 60 · CẦN THẦY CÔ: 1
 - Sau kiểm tra chéo đã sửa thêm: số liệu quầy thủ thư hiện 0 (LOI-BE-15), màu nhãn HĐTN trên lưới TKB, số ĐTB trong tài liệu (cập nhật 18.144 + 9.072 môn tính điểm, 0 lệch).
 - Bản chính trước khi bàn giao: gộp đủ các nhánh; backend 314/314, frontend 99/99; dọn toàn bộ bản ghi kiểm thử `kt_`/`KT-` do e2e để lại; nạp lại dữ liệu trường; `--verify` DL-01..18 đạt; Node 8800 / Python 5180 tắt.
 - Quyết định nghiệp vụ Claude chốt theo ủy quyền của người dùng (căn cứ văn bản gốc): giữ quy tắc điều chỉnh mức TT22 Điều 9.3; chuyên đề học tập tính 1 ĐĐGtx của môn (Điều 6.3); môn nhận xét 2 lần/HK (Điều 6.2.a); họp tổ ≥ 1 lần/2 tuần (TT32/2020 Điều 14.3); SGK mượn đến cuối năm học (thông lệ thư viện trường). Chi tiết + lý do: `GOP-Y-QUY-TRINH-NGHIEP-VU.md`.
+
+## 6. Vòng kiểm tra sâu (11:35–12:45, người dùng mở rộng đến 13:00)
+- **Cách làm:** kiểm thử khám phá theo 14 vai trò (bấm mọi nút/tab/bộ lọc, biểu mẫu ca biên, F5, bấm 2 lần, 390px) + ca biên nghiệp vụ (ngưỡng TT22, 45/46 buổi nghỉ, chuyển lớp giữa kỳ, gia hạn khi quá hạn, 2 thủ thư cùng giao 1 bản sách, nộp bài đúng giây, 2 tab cùng làm bài) + Claude quét tự động 8 vai trò × 21 trang.
+- **Kết quả:** 16 lỗi tìm thấy và đã sửa + có test — 10 giao diện (`LOI-V2-UI-01..10`: mã thô tiếng Anh lọt giao diện, chọn mặc định ngoài phạm vi gây 403, hết phiên giữa chừng, biểu mẫu ca biên, bấm 2 lần, cuộn ngang 390px, tạo đầu sách không sinh bản sách…) và 6 backend (`LOI-V2-BE-01..06`: handler lỗi ảnh khi client ngắt kết nối, thi bù L1+L2 đều vắng, đếm buổi nghỉ 01 buổi/ngày theo TT22 Điều 12.2.b, giữ điểm khi chuyển lớp, chặn mượn khi đang quá hạn + hạn thẻ theo ngày VN, chặn xóa phân công đang dùng, khóa dòng chống tranh chấp lượt thi). Chi tiết: `LOI-VONG-2.md`.
+- **Sau gộp:** backend 318/318, frontend 106/106, build + lint 0 lỗi; nạp lại dữ liệu sạch không còn bản ghi kiểm thử; log backend 0 ERROR.
+- **So sánh với trường thật:** website trường không công bố cơ cấu tổ chức, tổ hợp môn, thời khóa biểu, ban giám hiệu (trang trống; PDF kế hoạch quý IV bị chặn 403) → không có số liệu công khai để đối chiếu từng con số; hệ thống đối chiếu theo văn bản quy định (TT22, TT32/2020, CT 2018). **Cần thầy cô cung cấp** danh sách tổ, số lớp/khối, tổ hợp môn, khung giờ học để khớp đúng trường Phan Văn Hớn.

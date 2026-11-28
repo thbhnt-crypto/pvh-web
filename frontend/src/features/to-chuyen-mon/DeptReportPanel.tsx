@@ -131,12 +131,6 @@ export const DeptReportPanel: React.FC<DeptReportPanelProps> = ({ deptId, academ
             dataSource={report.subjectAverages}
             columns={[
               {
-                title: 'Mã môn',
-                dataIndex: 'subjectId',
-                width: 110,
-                render: (id: string) => <code>{id}</code>,
-              },
-              {
                 title: 'Môn học',
                 dataIndex: 'subjectName',
                 render: (name: string) => <strong>{name}</strong>,
