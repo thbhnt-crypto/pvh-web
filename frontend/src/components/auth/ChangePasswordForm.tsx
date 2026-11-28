@@ -97,7 +97,11 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
           <Controller
             name="currentPassword"
             control={control}
-            rules={{ required: 'Vui lòng nhập mật khẩu hiện tại' }}
+            rules={{
+              required: 'Vui lòng nhập mật khẩu hiện tại',
+              validate: (val) =>
+                (Boolean(val) && /\S/.test(val)) || 'Vui lòng nhập mật khẩu hiện tại',
+            }}
             render={({ field }) => (
               <Input.Password
                 {...field}
@@ -129,6 +133,9 @@ export const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
                 value: 8,
                 message: 'Mật khẩu mới phải có ít nhất 8 ký tự',
               },
+              validate: (val) =>
+                (Boolean(val) && /\S/.test(val) && val.trim().length >= 8) ||
+                'Mật khẩu mới phải có ít nhất 8 ký tự (không chỉ gồm khoảng trắng)',
             }}
             render={({ field }) => (
               <Input.Password

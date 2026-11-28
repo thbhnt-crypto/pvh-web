@@ -7,6 +7,35 @@ import type { AdminUser } from '../../types/admin';
 import type { Grant, RoleId, ScopeType } from '../../types/auth';
 import { ApiError } from '../../types/api';
 
+const ROLE_LABELS: Record<string, string> = {
+  admin: 'Quản trị viên kỹ thuật',
+  principal: 'Ban giám hiệu',
+  hieu_truong: 'Hiệu trưởng',
+  pho_hieu_truong: 'Phó hiệu trưởng',
+  giao_vu: 'Giáo vụ',
+  giam_thi: 'Giám thị',
+  to_truong: 'Tổ trưởng',
+  to_pho: 'Tổ phó',
+  gv_chunhiem: 'Giáo viên chủ nhiệm',
+  gv_bomon: 'Giáo viên bộ môn',
+  teacher: 'Giáo viên',
+  doan_truong: 'Bí thư đoàn trường',
+  thu_thu: 'Cán bộ thư viện',
+  van_phong: 'Văn phòng / Kế toán',
+  student: 'Học sinh',
+  guardian: 'Phụ huynh học sinh',
+  guest: 'Khách',
+};
+
+const SCOPE_TYPE_LABELS: Record<string, string> = {
+  GLOBAL: 'Toàn trường',
+  SCHOOL: 'Toàn trường',
+  DEPARTMENT: 'Phòng ban / Tổ',
+  CLASS: 'Lớp học',
+  SUBJECT: 'Môn học',
+  STUDENT: 'Học sinh cụ thể',
+};
+
 const AVAILABLE_ROLES: { value: RoleId; label: string }[] = [
   { value: 'admin', label: 'Quản trị viên kỹ thuật (admin)' },
   { value: 'principal', label: 'Ban giám hiệu (principal)' },
@@ -136,18 +165,25 @@ export const UserRoleScopeModal: React.FC<UserRoleScopeModalProps> = ({
         </h4>
         <Table
           dataSource={grants.map((g, idx) => ({ ...g, key: idx }))}
+          scroll={{ x: 520 }}
           columns={[
             {
               title: 'Vai trò (Role ID)',
               dataIndex: 'roleId',
               key: 'roleId',
-              render: (r: string) => <Tag color="blue">{r}</Tag>,
+              render: (r: string) => (
+                <Tag color="blue">{ROLE_LABELS[r] ? `${ROLE_LABELS[r]} (${r})` : r}</Tag>
+              ),
             },
             {
               title: 'Phạm vi (Scope)',
               dataIndex: 'scopeType',
               key: 'scopeType',
-              render: (s: string) => <Tag color="cyan">{s}</Tag>,
+              render: (s: string) => (
+                <Tag color="cyan">
+                  {SCOPE_TYPE_LABELS[s] ? `${SCOPE_TYPE_LABELS[s]} (${s})` : s}
+                </Tag>
+              ),
             },
             {
               title: 'Mã đối tượng (Scope ID)',
@@ -162,6 +198,7 @@ export const UserRoleScopeModal: React.FC<UserRoleScopeModalProps> = ({
                 <Button
                   type="text"
                   danger
+                  style={{ minWidth: 32, minHeight: 32 }}
                   icon={<Trash2 size={15} />}
                   onClick={() => handleRemoveGrant(idx)}
                   disabled={loading}
@@ -189,7 +226,7 @@ export const UserRoleScopeModal: React.FC<UserRoleScopeModalProps> = ({
         </span>
 
         <Space direction="vertical" style={{ width: '100%' }} size="middle">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.2fr 1fr auto', gap: 10, alignItems: 'flex-end' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10, alignItems: 'flex-end' }}>
             <div>
               <label style={{ fontSize: '12px', color: '#475569', display: 'block', marginBottom: 4 }}>Vai trò</label>
               <Select

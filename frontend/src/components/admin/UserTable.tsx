@@ -5,6 +5,43 @@ import { Shield, KeyRound, UserCheck, UserX, Trash2 } from 'lucide-react';
 import type { AdminUser } from '../../types/admin';
 import type { UserStatus } from '../../types/auth';
 
+const ROLE_LABELS: Record<string, string> = {
+  admin: 'Quản trị viên kỹ thuật',
+  principal: 'Ban giám hiệu',
+  hieu_truong: 'Hiệu trưởng',
+  pho_hieu_truong: 'Phó hiệu trưởng',
+  giao_vu: 'Giáo vụ',
+  giam_thi: 'Giám thị',
+  to_truong: 'Tổ trưởng',
+  to_pho: 'Tổ phó',
+  gv_chunhiem: 'Giáo viên chủ nhiệm',
+  gv_bomon: 'Giáo viên bộ môn',
+  teacher: 'Giáo viên',
+  doan_truong: 'Bí thư đoàn trường',
+  thu_thu: 'Cán bộ thư viện',
+  van_phong: 'Văn phòng / Kế toán',
+  student: 'Học sinh',
+  guardian: 'Phụ huynh học sinh',
+  guest: 'Khách',
+};
+
+const SCOPE_TYPE_LABELS: Record<string, string> = {
+  GLOBAL: 'Toàn trường',
+  SCHOOL: 'Toàn trường',
+  DEPARTMENT: 'Phòng ban / Tổ',
+  CLASS: 'Lớp học',
+  SUBJECT: 'Môn học',
+  STUDENT: 'Học sinh',
+};
+
+const USER_STATUS_LABELS: Record<string, { label: string; color: string }> = {
+  ACTIVE: { label: 'Hoạt động', color: 'success' },
+  PENDING_VERIFICATION: { label: 'Chờ xác thực', color: 'warning' },
+  DISABLED: { label: 'Đã khóa', color: 'error' },
+  LOCKED: { label: 'Tạm khóa', color: 'volcano' },
+  INACTIVE: { label: 'Ngừng hoạt động', color: 'default' },
+};
+
 interface UserTableProps {
   users: AdminUser[];
   loading: boolean;
@@ -62,24 +99,10 @@ export const UserTable: React.FC<UserTableProps> = ({
       key: 'status',
       width: 140,
       render: (status: UserStatus, record) => {
-        let color = 'default';
-        let label: string = status;
-        if (status === 'ACTIVE') {
-          color = 'success';
-          label = 'Hoạt động';
-        } else if (status === 'PENDING_VERIFICATION') {
-          color = 'warning';
-          label = 'Chờ xác thực';
-        } else if (status === 'DISABLED') {
-          color = 'error';
-          label = 'Đã khóa';
-        } else if (status === 'LOCKED') {
-          color = 'volcano';
-          label = 'Tạm khóa';
-        }
+        const mapped = USER_STATUS_LABELS[status] ?? { label: status, color: 'default' };
         return (
           <Space direction="vertical" size={2}>
-            <Tag color={color}>{label}</Tag>
+            <Tag color={mapped.color}>{mapped.label}</Tag>
             {record.mustChangePassword && (
               <Tag color="magenta" style={{ fontSize: '11px', margin: 0 }}>
                 Cần đổi MK
@@ -99,11 +122,20 @@ export const UserTable: React.FC<UserTableProps> = ({
         }
         return (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-            {grants.map((g, idx) => (
-              <Tag key={idx} color="blue" style={{ fontSize: '11px' }}>
-                <strong>{g.roleId}</strong> ({g.scopeType}: {g.scopeId})
-              </Tag>
-            ))}
+            {grants.map((g, idx) => {
+              const roleLabel = ROLE_LABELS[g.roleId]
+                ? `${ROLE_LABELS[g.roleId]} (${g.roleId})`
+                : g.roleId;
+              const scopeLabel =
+                g.scopeType === 'GLOBAL' || g.scopeId === '*'
+                  ? 'Toàn trường'
+                  : `${SCOPE_TYPE_LABELS[g.scopeType] ?? g.scopeType}: ${g.scopeId}`;
+              return (
+                <Tag key={idx} color="blue" style={{ fontSize: '11px' }}>
+                  <strong>{roleLabel}</strong> · {scopeLabel}
+                </Tag>
+              );
+            })}
           </div>
         );
       },
@@ -120,6 +152,7 @@ export const UserTable: React.FC<UserTableProps> = ({
               <Button
                 type="text"
                 size="small"
+                style={{ minWidth: 32, minHeight: 32 }}
                 icon={<Shield size={16} color="#1E4E79" />}
                 onClick={() => onEditRoles(record)}
               />
@@ -129,6 +162,7 @@ export const UserTable: React.FC<UserTableProps> = ({
               <Button
                 type="text"
                 size="small"
+                style={{ minWidth: 32, minHeight: 32 }}
                 icon={<KeyRound size={16} color="#B45309" />}
                 onClick={() => onResetPassword(record)}
               />
@@ -141,6 +175,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                   size="small"
                   danger
                   disabled={isSelf}
+                  style={{ minWidth: 32, minHeight: 32 }}
                   icon={<UserX size={16} />}
                   onClick={() => onToggleStatus(record, 'DISABLED')}
                 />
@@ -150,7 +185,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                 <Button
                   type="text"
                   size="small"
-                  style={{ color: '#15803D' }}
+                  style={{ color: '#15803D', minWidth: 32, minHeight: 32 }}
                   icon={<UserCheck size={16} />}
                   onClick={() => onToggleStatus(record, 'ACTIVE')}
                 />
@@ -172,6 +207,7 @@ export const UserTable: React.FC<UserTableProps> = ({
                   size="small"
                   danger
                   disabled={isSelf}
+                  style={{ minWidth: 32, minHeight: 32 }}
                   icon={<Trash2 size={16} />}
                 />
               </Popconfirm>
@@ -187,6 +223,7 @@ export const UserTable: React.FC<UserTableProps> = ({
       columns={columns}
       dataSource={users.map((u) => ({ ...u, key: u.id }))}
       loading={loading}
+      scroll={{ x: 860 }}
       pagination={{
         current: page,
         pageSize: pageSize,

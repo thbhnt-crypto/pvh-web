@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, Button, Card, Empty, Input, Select, Space, Table, Typography } from 'antd';
 import { useQuery } from '@tanstack/react-query';
 import { academicApi } from '../../api/academic';
@@ -33,13 +33,16 @@ export function PersonalRecords() {
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState<Error>();
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const [page, setPage] = useState(1);
   const load = async (nextPage = 1) => {
+    if (busy || busyRef.current) return;
+    busyRef.current = true;
     setResult(undefined); setError(undefined); setPage(nextPage); setBusy(true);
     try {
       await authApi.getCsrf();
       setResult(await apiClient.post<Result>('/ai/personal-tools', { tool, studentId: selectedStudent, termId: term, academicYearId: year, fromDate, toDate, page: nextPage, size: 20 }));
-    } catch (failure) { setError(failure as Error); } finally { setBusy(false); }
+    } catch (failure) { setError(failure as Error); } finally { busyRef.current = false; setBusy(false); }
   };
   const pagination = result && result.tool !== 'GRADES' ? { current: page, pageSize: 20, total: result.result.totalElements, showSizeChanger: false, onChange: (value: number) => void load(value) } : false;
   return <Card title="Tra cứu học tập cá nhân">
@@ -58,7 +61,7 @@ export function PersonalRecords() {
     {!students.isLoading && !students.error && students.data?.items.length === 0 && <Empty description="Chưa có học sinh được phép theo dõi trong năm học này." />}
     {result?.tool === 'GRADES' && <><Typography.Paragraph type="secondary">{result.result.formula}</Typography.Paragraph><Table rowKey="subjectId" dataSource={result.result.subjects} pagination={false} scroll={{ x: 430 }} columns={[
       { title: 'Môn học', dataIndex: 'subjectName' }, { title: 'Trung bình', dataIndex: 'average', render: value => value ?? 'Chưa đủ điểm' },
-    ]} expandable={{ expandedRowRender: subject => <Table rowKey="assessmentId" dataSource={subject.assessments} pagination={false} columns={[{ title: 'Cột điểm', dataIndex: 'title' }, { title: 'Hệ số', dataIndex: 'weight' }, { title: 'Điểm', dataIndex: 'value', render: value => value ?? 'Chưa có điểm' }]} /> }} /></>}
+    ]} expandable={{ expandedRowRender: subject => <Table rowKey="assessmentId" dataSource={subject.assessments} pagination={false} scroll={{ x: 360 }} columns={[{ title: 'Cột điểm', dataIndex: 'title' }, { title: 'Hệ số', dataIndex: 'weight' }, { title: 'Điểm', dataIndex: 'value', render: value => value ?? 'Chưa có điểm' }]} /> }} /></>}
     {result?.tool === 'ATTENDANCE' && <Table rowKey="id" dataSource={result.result.content} pagination={pagination} scroll={{ x: 550 }} columns={[
       { title: 'Ngày', dataIndex: 'sessionDate' }, { title: 'Buổi', dataIndex: 'sessionType', render: value => value === 'MORNING' ? 'Sáng' : value === 'AFTERNOON' ? 'Chiều' : value },
       { title: 'Trạng thái', dataIndex: 'status', render: value => statusLabels[value] ?? 'Chưa điểm danh' }, { title: 'Ghi chú', dataIndex: 'reason' },

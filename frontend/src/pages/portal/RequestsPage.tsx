@@ -22,7 +22,18 @@ import { apiClient } from '../../api/client';
 import { useAuth } from '../../context/useAuth';
 import { ApiError } from '../../types/api';
 
+const PROCEDURE_TYPE_LABELS: Record<string, string> = {
+  XIN_CAP_BAN_SAO: 'Xin cấp bản sao học bạ / bằng cấp',
+  XIN_CHUYEN_TRUONG: 'Xin chuyển trường',
+  XIN_XAC_NHAN: 'Xin giấy xác nhận học sinh',
+  XIN_NGHI_HOC_TAM_THOI: 'Xin bảo lưu / nghỉ học tạm thời',
+  PHUC_KHAO: 'Đơn phúc khảo bài thi',
+  CONTACT: 'Liên hệ / Góp ý công dân',
+  GOP_Y: 'Góp ý / Phản ánh',
+};
+
 const states: Record<string, string> = {
+  SUBMITTED: 'Đã gửi hồ sơ',
   PENDING: 'Chờ tiếp nhận',
   PROCESSING: 'Đang thẩm định',
   APPROVED: 'Đã hoàn thành',
@@ -160,12 +171,16 @@ export function RequestsPage() {
                   }}
                   columns={[
                     { title: 'Người nộp', dataIndex: 'fullName' },
-                    { title: 'Loại', dataIndex: 'procedureType' },
+                    {
+                      title: 'Loại',
+                      dataIndex: 'procedureType',
+                      render: (v: string) => PROCEDURE_TYPE_LABELS[v] ?? v,
+                    },
                     {
                       title: 'Ngày nộp',
                       render: (_, r) => new Date(r.submittedAt).toLocaleString('vi-VN'),
                     },
-                    { title: 'Trạng thái', render: (_, r) => states[r.status] },
+                    { title: 'Trạng thái', render: (_, r) => states[r.status] ?? r.status },
                     {
                       title: 'Cán bộ',
                       render: (_, r) =>
@@ -333,6 +348,11 @@ export function RequestsPage() {
               items={[
                 { key: 'name', label: 'Họ tên', children: selected.fullName },
                 {
+                  key: 'procedureType',
+                  label: 'Loại thủ tục',
+                  children: PROCEDURE_TYPE_LABELS[selected.procedureType] ?? selected.procedureType,
+                },
+                {
                   key: 'phone',
                   label: 'Liên hệ',
                   children: `${selected.phone} / ${selected.email || ''}`,
@@ -345,6 +365,7 @@ export function RequestsPage() {
                 {
                   key: 'reason',
                   label: 'Nội dung',
+                  span: 2,
                   children: <p style={{ whiteSpace: 'pre-wrap' }}>{selected.reason}</p>,
                 },
               ]}
@@ -392,12 +413,12 @@ export function RequestsPage() {
             >
               <Form.Item name="status" label="Trạng thái" rules={[{ required: true }]}>
                 <Select
-                  options={(selected.status === 'PENDING'
-                    ? ['PENDING', 'PROCESSING', 'REJECTED']
+                  options={(selected.status === 'PENDING' || selected.status === 'SUBMITTED'
+                    ? [selected.status, 'PROCESSING', 'REJECTED']
                     : selected.status === 'PROCESSING'
                       ? ['PROCESSING', 'APPROVED', 'REJECTED']
                       : [selected.status]
-                  ).map((value) => ({ value, label: states[value] }))}
+                  ).map((value) => ({ value, label: states[value] ?? value }))}
                 />
               </Form.Item>
               <Form.Item name="assignedTo" label="Phân công cán bộ">

@@ -6,6 +6,16 @@ import { publicApi } from '../../api/public';
 import type { PublicProcedureFormData, PublicProcedureResponse } from '../../types/content';
 import { DepartmentSuggestion } from './DepartmentSuggestion';
 
+const PROCEDURE_TYPE_LABELS: Record<string, string> = {
+  XIN_CAP_BAN_SAO: 'Xin cấp bản sao học bạ / bằng cấp',
+  XIN_CHUYEN_TRUONG: 'Xin chuyển trường',
+  XIN_XAC_NHAN: 'Xin giấy xác nhận học sinh',
+  XIN_NGHI_HOC_TAM_THOI: 'Xin bảo lưu / nghỉ học tạm thời',
+  PHUC_KHAO: 'Đơn phúc khảo bài thi',
+  CONTACT: 'Liên hệ / Góp ý công dân',
+  GOP_Y: 'Góp ý / Phản ánh',
+};
+
 export const PublicProceduresForm: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'submit' | 'lookup'>('submit');
 
@@ -45,7 +55,12 @@ export const PublicProceduresForm: React.FC = () => {
     setSubmitSuccess(null);
 
     try {
-      const res = await publicApi.submitProcedure({ ...data, attachmentIds: attachments.map(f => f.id) });
+      const res = await publicApi.submitProcedure({
+        ...data,
+        fullName: data.fullName.trim(),
+        reason: data.reason.trim(),
+        attachmentIds: attachments.map((f) => f.id),
+      });
       setSubmitSuccess(res);
       setAttachments([]);
       reset();
@@ -92,6 +107,8 @@ export const PublicProceduresForm: React.FC = () => {
         return <Tag color="processing">ĐANG THẨM ĐỊNH</Tag>;
       case 'REJECTED':
         return <Tag color="error">TỪ CHỐI</Tag>;
+      case 'SUBMITTED':
+        return <Tag color="default">ĐÃ GỬI HỒ SƠ</Tag>;
       default:
         return <Tag color="default">CHỜ TIẾP NHẬN</Tag>;
     }
@@ -207,6 +224,9 @@ export const PublicProceduresForm: React.FC = () => {
                       rules={{
                         required: 'Vui lòng nhập họ và tên',
                         minLength: { value: 2, message: 'Họ và tên tối thiểu 2 ký tự' },
+                        validate: (v) =>
+                          (v ?? '').trim().length >= 2 ||
+                          'Họ và tên tối thiểu 2 ký tự (không chỉ gồm khoảng trắng)',
                       }}
                       render={({ field }) => (
                         <Input
@@ -324,6 +344,9 @@ export const PublicProceduresForm: React.FC = () => {
                       rules={{
                         required: 'Vui lòng nhập lý do hoặc nội dung chi tiết',
                         minLength: { value: 10, message: 'Nội dung tối thiểu 10 ký tự' },
+                        validate: (v) =>
+                          (v ?? '').trim().length >= 10 ||
+                          'Nội dung tối thiểu 10 ký tự (không chỉ gồm khoảng trắng)',
                       }}
                       render={({ field }) => (
                         <Input.TextArea
@@ -438,7 +461,11 @@ export const PublicProceduresForm: React.FC = () => {
                     </div>
 
                     <div style={{ fontSize: '14px', lineHeight: 1.8, color: '#334155' }}>
-                      <div><strong>Thủ tục:</strong> {lookupResult.procedureType}</div>
+                      <div>
+                        <strong>Thủ tục:</strong>{' '}
+                        {PROCEDURE_TYPE_LABELS[lookupResult.procedureType] ??
+                          lookupResult.procedureType}
+                      </div>
                       <div><strong>Thời điểm tiếp nhận:</strong> {new Date(lookupResult.submittedAt).toLocaleString('vi-VN')}</div>
                       <div><strong>Cán bộ được phân công:</strong> {lookupResult.assignedToName || 'Chưa phân công'}</div>
                       <div><strong>Ngày hẹn trả kết quả:</strong> {lookupResult.appointmentDate ? new Date(`${lookupResult.appointmentDate}T00:00:00`).toLocaleDateString('vi-VN') : 'Chưa có ngày hẹn'}</div>

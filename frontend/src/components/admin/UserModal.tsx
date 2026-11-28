@@ -56,6 +56,8 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
     handleSubmit,
     reset,
     setValue,
+    setError,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     defaultValues: {
@@ -72,6 +74,7 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
   const handleScopeTypeChange = (type: ScopeType) => {
     setSelectedScopeType(type);
     setValue('scopeType', type);
+    clearErrors('scopeId');
     if (type === 'GLOBAL') {
       setValue('scopeId', '*');
     } else {
@@ -81,6 +84,21 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
 
   const onSubmit = async (values: FormValues) => {
     setServerError(null);
+    const isGlobalScope =
+      values.scopeType === 'GLOBAL' || (values.scopeType as string) === 'SCHOOL';
+    if (!values.username.trim()) {
+      setError('username', { type: 'validate', message: 'Vui lòng nhập tên đăng nhập' });
+      return;
+    }
+    if (!values.fullName.trim()) {
+      setError('fullName', { type: 'validate', message: 'Vui lòng nhập họ và tên' });
+      return;
+    }
+    if (!isGlobalScope && !values.scopeId.trim()) {
+      setError('scopeId', { type: 'validate', message: 'Vui lòng nhập mã phạm vi hợp lệ' });
+      return;
+    }
+
     try {
       const payload: CreateUserRequest = {
         username: values.username.trim(),
@@ -91,7 +109,7 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
           {
             roleId: values.roleId,
             scopeType: values.scopeType,
-            scopeId: values.scopeId.trim() || '*',
+            scopeId: isGlobalScope ? '*' : values.scopeId.trim(),
           },
         ],
       };
@@ -137,7 +155,10 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
           <Controller
             name="username"
             control={control}
-            rules={{ required: 'Vui lòng nhập tên đăng nhập' }}
+            rules={{
+              required: 'Vui lòng nhập tên đăng nhập',
+              validate: (v) => Boolean(v?.trim()) || 'Vui lòng nhập tên đăng nhập',
+            }}
             render={({ field }) => (
               <Input {...field} placeholder="Ví dụ: gv_nguyenvanan" status={errors.username ? 'error' : ''} />
             )}
@@ -183,7 +204,10 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
           <Controller
             name="fullName"
             control={control}
-            rules={{ required: 'Vui lòng nhập họ và tên' }}
+            rules={{
+              required: 'Vui lòng nhập họ và tên',
+              validate: (v) => Boolean(v?.trim()) || 'Vui lòng nhập họ và tên',
+            }}
             render={({ field }) => (
               <Input {...field} placeholder="Nguyễn Văn An" status={errors.fullName ? 'error' : ''} />
             )}
@@ -206,6 +230,13 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
             rules={{
               required: 'Vui lòng nhập mật khẩu khởi tạo ban đầu',
               minLength: { value: 8, message: 'Mật khẩu tối thiểu 8 ký tự' },
+              validate: (v) => {
+                const pw = v ?? '';
+                return (
+                  (/\S/.test(pw) && pw.trim().length >= 8) ||
+                  'Mật khẩu tối thiểu 8 ký tự (không chỉ gồm khoảng trắng)'
+                );
+              },
             }}
             render={({ field }) => (
               <Input.Password
@@ -239,7 +270,7 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
             Phân quyền vai trò ban đầu (Grant)
           </span>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginBottom: 10 }}>
             <div>
               <label style={{ fontSize: '12px', color: '#475569', display: 'block', marginBottom: 2 }}>Vai trò</label>
               <Controller
@@ -268,15 +299,28 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
             <Controller
               name="scopeId"
               control={control}
-              rules={{ required: 'Vui lòng nhập Scope ID (* nếu toàn trường)' }}
+              rules={{
+                validate: (v) => {
+                  if (selectedScopeType === 'GLOBAL' || (selectedScopeType as string) === 'SCHOOL') {
+                    return true;
+                  }
+                  return Boolean(v?.trim()) || 'Vui lòng nhập mã phạm vi hợp lệ';
+                },
+              }}
               render={({ field }) => (
                 <Input
                   {...field}
                   disabled={selectedScopeType === 'GLOBAL'}
                   placeholder={selectedScopeType === 'GLOBAL' ? '*' : 'Ví dụ: TOAN hoặc 10A1'}
+                  status={errors.scopeId ? 'error' : ''}
                 />
               )}
             />
+            {errors.scopeId && (
+              <span style={{ color: '#E02424', fontSize: '12px', marginTop: 2, display: 'block' }}>
+                {errors.scopeId.message}
+              </span>
+            )}
           </div>
         </div>
 
