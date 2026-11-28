@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Alert, Button, Card, Descriptions, Input, Modal, Progress, Select, Space, Statistic, Table, Tabs, Tag } from 'antd';
+import { Alert, Button, Card, Descriptions, Input, Modal, Progress, Select, Space, Statistic, Table, Tabs, Tag, message } from 'antd';
 import { useQuery } from '@tanstack/react-query';
+import { FileDown } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { academicApi } from '../../api/academic';
 import { reportingApi as api, type Audit } from '../../api/reporting';
+import { exportClassSummaryExcel } from '../../features/diem/excelTransfer';
 import { Metrics } from '../../components/common/Metrics';
 import { AsyncStateView } from '../../components/common/AsyncStateView';
 import { TeacherWorkloads } from './TeacherWorkloads';
@@ -86,6 +88,9 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   LEAVE_REQUEST_REVIEWED: 'Xử lý đơn xin phép',
   GRADEBOOK_INITIALIZED: 'Khởi tạo sổ điểm',
   GRADEBOOK_SCORES_SAVED: 'Lưu điểm số',
+  GRADEBOOK_EXCEL_IMPORTED: 'Nhập sổ điểm từ tệp Excel',
+  GRADEBOOK_EXCEL_EXPORTED: 'Xuất sổ điểm ra tệp Excel',
+  CLASS_SUMMARY_EXCEL_EXPORTED: 'Xuất bảng tổng kết lớp ra Excel',
   GRADEBOOK_LOCKED: 'Khóa sổ điểm',
   GRADEBOOK_PUBLISHED: 'Công bố điểm',
   GRADEBOOK_UNLOCKED: 'Mở khóa sổ điểm',
@@ -98,6 +103,10 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   TRANSCRIPT_NEEDS_RESIGN: 'Yêu cầu ký lại học bạ',
   TIMETABLE_GENERATED: 'Xếp thời khóa biểu tự động',
   TIMETABLE_PUBLISHED: 'Công bố thời khóa biểu',
+  TIMETABLE_EXCEL_EXPORTED: 'Xuất thời khóa biểu ra Excel',
+  BOOK_EXCEL_IMPORTED: 'Nhập danh mục sách từ Excel',
+  LIBRARY_OVERDUE_EXCEL_EXPORTED: 'Xuất danh sách sách quá hạn ra Excel',
+  LIBRARY_STATS_EXCEL_EXPORTED: 'Xuất thống kê thư viện ra Excel',
   CMS_POST_SAVED: 'Lưu bài viết',
   CMS_POST_SUBMITTED: 'Gửi duyệt bài viết',
   CMS_POST_REVIEWED: 'Phê duyệt bài viết',
@@ -131,6 +140,8 @@ const AUDIT_RESOURCE_LABELS: Record<string, string> = {
   PROCEDURE: 'Hồ sơ một cửa',
   ADMIN_REQUEST: 'Hồ sơ một cửa',
   LIBRARY: 'Thư viện',
+  BOOK_TITLE: 'Đầu sách thư viện',
+  BOOK_COPY: 'Bản sách vật lý',
   BOOK_LOAN: 'Phiếu mượn sách',
   EXAM: 'Đề kiểm tra',
   QUESTION: 'Câu hỏi',
@@ -279,6 +290,23 @@ function SchoolReports({ school }: { school: boolean }) {
         <Select aria-label="Năm học báo cáo" placeholder="Năm học" style={{ width: 200 }} value={year} options={years.data?.map(y => ({ value: y.id, label: y.name }))} onChange={v => { setYear(v); setTerm(undefined); setClass(undefined); setPage(1); }} />
         <Select aria-label="Học kỳ báo cáo" placeholder="Học kỳ" style={{ width: 160 }} value={term} options={terms.data?.map(t => ({ value: t.id, label: t.name }))} onChange={v => { setTerm(v); setPage(1); }} />
         <Select aria-label="Lớp báo cáo" placeholder="Tất cả lớp có quyền" allowClear style={{ width: 230 }} value={classId} options={classes.data?.data.map(c => ({ value: c.id, label: c.name }))} onChange={v => { setClass(v); setPage(1); }} />
+        {school && !!classId && (
+          <Button
+            icon={<FileDown size={15} />}
+            onClick={async () => {
+              try {
+                const selectedTermObj = terms.data?.find(t => t.id === term);
+                const scope = selectedTermObj?.termNumber === 2 ? 'HK2' : selectedTermObj?.termNumber === 1 ? 'HK1' : 'YEAR';
+                const { filename } = await exportClassSummaryExcel(classId, scope, scope === 'YEAR' ? undefined : term);
+                void message.success(`Đã xuất bảng tổng kết lớp: ${filename}`);
+              } catch (err) {
+                void message.error(err instanceof Error ? err.message : 'Không thể xuất bảng tổng kết lớp.');
+              }
+            }}
+          >
+            Xuất bảng tổng kết lớp (.xlsx)
+          </Button>
+        )}
       </Space>
       {classes.data && classes.data.meta.totalElements > 100 && <Alert type="info" message="Bộ chọn đang hiển thị 100 lớp đầu; báo cáo tổng vẫn tính toàn bộ lớp được phép." />}
       {!year && !years.isLoading && <Alert type="info" message="Chưa có năm học để lập báo cáo." />}

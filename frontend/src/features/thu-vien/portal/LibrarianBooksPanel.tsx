@@ -17,7 +17,13 @@ import {
   Tag,
   Typography,
 } from 'antd';
-import { BookCopy, Edit3, Plus, Trash2 } from 'lucide-react';
+import { BookCopy, Download, Edit3, FileUp, Plus, Trash2 } from 'lucide-react';
+import { ExcelImportModal } from '@/features/diem/ExcelImportModal';
+import {
+  confirmLibraryBooksImportExcel,
+  downloadLibraryBooksTemplateExcel,
+  previewLibraryBooksImportExcel,
+} from '@/features/diem/excelTransfer';
 import {
   COPY_CONDITION_LABELS,
   COPY_STATUS_COLORS,
@@ -58,6 +64,8 @@ export const LibrarianBooksPanel: React.FC = () => {
   const [newCopyBarcode, setNewCopyBarcode] = useState('');
   const [newCopyCondition, setNewCopyCondition] = useState<BookCopyCondition>('NEW');
   const [actionError, setActionError] = useState<string | null>(null);
+  const [importBooksOpen, setImportBooksOpen] = useState(false);
+  const [downloadingBookTpl, setDownloadingBookTpl] = useState(false);
 
   const [titleForm] = Form.useForm<SaveBookTitlePayload>();
 
@@ -187,22 +195,53 @@ export const LibrarianBooksPanel: React.FC = () => {
           </Checkbox>
         </Space>
 
-        <Button
-          type="primary"
-          icon={<Plus size={15} />}
-          onClick={() => {
-            setActionError(null);
-            titleForm.resetFields();
-            titleForm.setFieldsValue({
-              category: 'THAM_KHAO',
-              publishYear: 2025,
-              initialCopies: 2,
-            });
-            setTitleModal({ open: true, editing: null });
-          }}
-        >
-          Thêm đầu sách giấy mới
-        </Button>
+        <Space wrap>
+          <Button
+            icon={<Download size={15} />}
+            loading={downloadingBookTpl}
+            onClick={async () => {
+              if (downloadingBookTpl) return;
+              setDownloadingBookTpl(true);
+              try {
+                const { filename } = await downloadLibraryBooksTemplateExcel();
+                void message.success(`Đã tải tệp mẫu nhập sách: ${filename}`);
+              } catch (err) {
+                setActionError(
+                  err instanceof Error ? err.message : 'Không thể tải tệp mẫu nhập sách.'
+                );
+              } finally {
+                setDownloadingBookTpl(false);
+              }
+            }}
+          >
+            Tải file mẫu
+          </Button>
+          <Button
+            icon={<FileUp size={15} />}
+            onClick={() => {
+              setActionError(null);
+              setImportBooksOpen(true);
+            }}
+          >
+            Nhập danh mục sách từ Excel
+          </Button>
+          <Button
+            type="primary"
+            icon={<Plus size={15} />}
+            onClick={() => {
+              setActionError(null);
+              titleForm.resetFields();
+              titleForm.setFieldsValue({
+                category: 'THAM_KHAO',
+                publishYear: 2025,
+                initialCopies: 2,
+              });
+              setTitleModal({ open: true, editing: null });
+            }}
+          >
+            Thêm đầu sách giấy mới
+          </Button>
+        </Space>
       </div>
 
       {actionError && (
@@ -542,6 +581,22 @@ export const LibrarianBooksPanel: React.FC = () => {
           />
         </Space>
       </Modal>
+
+      <ExcelImportModal
+        open={importBooksOpen}
+        title="Nhập danh mục sách giấy từ Excel"
+        subtitle="Chọn tệp .xlsx theo mẫu thư viện. Đầu sách trùng ISBN hoặc trùng Tên sách + Tác giả sẽ được cộng thêm bản sách vật lý với mã vạch tự sinh không trùng."
+        identifierColumnTitle="ISBN / Môn"
+        labelColumnTitle="Nhan đề sách"
+        summaryColumnTitle="Tác giả · Thể loại · Số bản · Kệ"
+        onDownloadTemplate={async () => {
+          await downloadLibraryBooksTemplateExcel();
+        }}
+        onPreview={previewLibraryBooksImportExcel}
+        onConfirm={confirmLibraryBooksImportExcel}
+        onClose={() => setImportBooksOpen(false)}
+        onSuccessReload={invalidateBooks}
+      />
     </Space>
   );
 };
