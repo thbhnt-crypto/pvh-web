@@ -35,7 +35,7 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | Thứ tự | Mốc (AGY-BE / AGY) | Nội dung | Kế hoạch | Hạn dự kiến |
 |---|---|---|---|---|
 | 1 | M7 | Nhập/xuất Excel + DT-03 | KH5 #0 | **XONG 14:08** |
-| 2 | MAI | **Trợ lý AI chạy được** (dữ liệu theo quyền + quy chế + Gemini `gemini-4-hydrogen` tùy chọn) | KH5 ★ | **Gộp 15:40; đang sửa MAI-R2 (10 lỗi Claude) hạn 16:40** |
+| 2 | MAI | **Trợ lý AI chạy được** (dữ liệu theo quyền + quy chế + Gemini `gemini-4-hydrogen` tùy chọn) | KH5 ★ | **XONG — nghiệm thu 17:25** |
 | 3 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | KH5 #1–2 | 18:15 (dự kiến 19:00–19:15) |
 | 4 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | KH5 #3–6 | dự kiến 21:15–21:30 |
 | 5 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2); kết chuyển năm học — **backend: [CODEX-M10](tasks/CODEX-M10.md) song song từ 16:35**; UI: AGY sau M9 | KH6 mức 1 | song song |
@@ -87,3 +87,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 15:45 — Gộp MAI (BE 324/324, FE 115/115, lint 0 lỗi). Claude kiểm 34 câu/7 vai trò trên bản chính: đúng phạm vi + quy chế nguyên văn; 10 lỗi (mã HS sang Gemini, đếm 429 gấp đôi, IP sau proxy, chuyên cần sai, gợi ý BGH không trả lời, 'hôm nay dạy tiết nào', thứ tự lịch, tầng 2 lạc đề, LaTeX/mã thô) → AGY-BE MAI-R2 hạn 16:40. Giao AGY-M8; M8 lùi 18:15.
 - 28/11 16:30 — Người dùng duyệt **gộp M12 + M13 thành bản gọn** (8 phân hệ, mỗi phân hệ 1 trang chính, đủ chức năng chính + dữ liệu, ~2,5 giờ). Phiếu AGY-BE-M12/AGY-M12 viết lại; AGY-BE-M13/AGY-M13 đánh dấu đã gộp. Hàng đợi: MAI-R2 → M8 → M9 → M10 → M11 → M12 gọn → NT-6.
 - 28/11 16:35 — Người dùng yêu cầu chia thêm cho Codex. Giao **CODEX-M10** (backend + seed tuyển sinh/kết chuyển) chạy song song; migration tên tạm V900/V901 (Claude đánh số lại khi gộp), seed tách `seed_m10.sql`, module mới. AGY-BE: MAI-R2 → M8 → M9 → M11 → M12 gọn.
+- 28/11 17:25 — **Nghiệm thu MAI.** Gộp MAI-R2 (279853c). Claude kiểm lại 36 câu/7 vai trò trên bản chính: 10/10 lỗi đã hết (GV không dạy hỏi mã HS → FORBIDDEN_SCOPE, GV dạy 12A1 chỉ thấy môn mình; gợi ý BGH ra phổ học lực; 'hôm nay dạy tiết nào' → Thứ Bảy không có tiết; lịch tuần đúng thứ tự; nối tiếp → CLARIFY; ở lại lớp → Điều 12–13 có nguồn; không LaTeX/mã thô). Claude tự sửa 1 lỗi nhỏ: Gemini trả 503/429 (quá tải/giới hạn khóa) thì câu báo nói sai 'khóa để trống' → nay báo đúng lý do. Còn lại không chặn: (a) 'Năm học trước em vắng mấy buổi?' trả học bạ thay vì chuyên cần năm trước; (b) PortalNewsStoreIntegrationTest chập chờn khi chạy cả bộ (chạy riêng 3/3 đạt) → NT-6; (c) điểm danh demo năm nay chỉ 6 buổi/HS (thưa) → bổ sung qua sổ đầu bài M8/NT-6. Ghi nhận: 2 điểm Claude kiểm nhầm ở vòng 1 (vắng có phép là năm trước; hits gấp đôi do Claude chạy 2 lượt).

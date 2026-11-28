@@ -328,7 +328,8 @@ public class AiService {
                         AiTextUtils.profileFor(null).suggestions());
             }
             boolean hitDailyLimit = false;
-            if (!containsPii && llmClient != null && llmClient.isConfigured()) {
+            boolean llmConfigured = llmClient != null && llmClient.isConfigured();
+            if (!containsPii && llmConfigured) {
                 GeminiLlmClient.LlmOutcome tutorOut = llmClient.answerAcademicStudyQuestion(question);
                 if (tutorOut.text().isPresent()) {
                     UUID receipt = UUID.randomUUID();
@@ -343,6 +344,10 @@ public class AiService {
             String studyFallback = "Đây là câu hỏi ôn tập kiến thức môn học. "
                     + (hitDailyLimit
                     ? "Hệ thống đã chạm trần gọi mô hình Gemini trong ngày nên tạm dừng sinh lời giải tự động."
+                    : containsPii
+                    ? "Câu hỏi có chứa mã định danh hoặc thông tin liên hệ cá nhân nên trợ lý không gửi sang mô hình Gemini."
+                    : llmConfigured
+                    ? "Mô hình Gemini đang tạm thời không phản hồi (quá tải hoặc vượt giới hạn số lần gọi), bạn vui lòng thử lại sau ít phút."
                     : "Hiện khóa mô hình ngôn ngữ mở rộng đang để trống nên trợ lý ưu tiên tra cứu dữ liệu nhà trường và quy chế.")
                     + "\nBạn có thể mở **Thư viện số** (`/thu-vien-so`) hoặc **Ngân hàng đề trực tuyến** (`/portal/ngan-hang-de`) để xem tài liệu chuyên đề và luyện tập câu hỏi có lời giải chi tiết.";
             return new Answer(
