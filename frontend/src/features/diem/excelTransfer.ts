@@ -258,8 +258,7 @@ export async function previewGradebookImportExcel(
 
   const dto = await postExcelMultipart<GradebookImportPreviewDto>(
     `/grading/gradebooks/${classId}/${encodeURIComponent(subjectId)}/import/preview`,
-    fd,
-    { termId }
+    fd
   );
 
   const rows = (dto.rows ?? []).map((r, idx) => {

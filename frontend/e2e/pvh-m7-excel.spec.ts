@@ -91,6 +91,8 @@ interface ScoreRestoreState {
   commentValue: string | null;
 }
 
+const RUN_TAG = Date.now().toString().slice(-6);
+
 const teardownState: {
   scoreRestore: ScoreRestoreState | null;
   importedBookIsbns: string[];
@@ -98,12 +100,18 @@ const teardownState: {
 } = {
   scoreRestore: null,
   importedBookIsbns: [
-    '978-604-0-99701-1',
-    '978-604-0-99702-8',
-    '978-604-0-99703-5',
+    `978-604-${RUN_TAG.slice(0, 2)}-${RUN_TAG.slice(2)}-1`,
+    `978-604-${RUN_TAG.slice(0, 2)}-${RUN_TAG.slice(2)}-2`,
+    `978-604-${RUN_TAG.slice(0, 2)}-${RUN_TAG.slice(2)}-3`,
   ],
   createdTitleIds: [],
 };
+
+function readDashboardTotalCopies(body: Record<string, unknown> | null | undefined): number {
+  const data = (body?.data as Record<string, unknown> | undefined) ?? body ?? {};
+  const phys = (data?.physical as Record<string, unknown> | undefined) ?? {};
+  return Number(data?.totalCopies ?? phys?.total_copies ?? phys?.totalCopies ?? 0);
+}
 
 test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết lớp, Thời khóa biểu & Thư viện', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pvh-m7-e2e-'));
@@ -607,8 +615,8 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         ).toBeVisible({ timeout: 20000 });
 
         // Đọc tổng số bản sách trước khi nhập trên dashboard thư viện
-        const dashBefore = await fetchJsonInPage(page, '/api/v1/library/physical/dashboard');
-        const copiesBefore = Number(dashBefore.body?.data?.totalCopies ?? 0);
+        const dashBefore = await fetchJsonInPage(page, '/api/v1/library/admin/dashboard');
+        const copiesBefore = readDashboardTotalCopies(dashBefore.body);
 
         // 3A. Tải file mẫu nhập danh mục sách
         const [tplDl] = await Promise.all([
@@ -632,12 +640,15 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         const r1 = firstDataRow;
         const r2 = firstDataRow + 1;
         const r3 = firstDataRow + 2;
+        const title1 = `Chuyên đề Bồi dưỡng Toán 10 [M7-E2E-${RUN_TAG}-1]`;
+        const title2 = `Tuyển tập Đọc hiểu Văn học Việt Nam [M7-E2E-${RUN_TAG}-2]`;
+        const title3 = `Phương pháp Nghiên cứu Khoa học THPT [M7-E2E-${RUN_TAG}-3]`;
         const booksXlsxPath = path.join(tmpDir, 'nhap-3-dau-sach-m7.xlsx');
         fs.writeFileSync(
           booksXlsxPath,
           modifyXlsxSheetCells(tplFile.buffer, bookSheet.name, {
             [`A${r1}`]: 1,
-            [`B${r1}`]: 'Chuyên đề Bồi dưỡng Toán 10 [M7-E2E-1]',
+            [`B${r1}`]: title1,
             [`C${r1}`]: 'Trần Nam Dũng',
             [`D${r1}`]: 'NXB Giáo dục Việt Nam',
             [`E${r1}`]: 2025,
@@ -650,7 +661,7 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
             [`L${r1}`]: 'MUA',
 
             [`A${r2}`]: 2,
-            [`B${r2}`]: 'Tuyển tập Đọc hiểu Văn học Việt Nam [M7-E2E-2]',
+            [`B${r2}`]: title2,
             [`C${r2}`]: 'Nguyễn Đăng Mạnh',
             [`D${r2}`]: 'NXB Văn học',
             [`E${r2}`]: 2024,
@@ -663,7 +674,7 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
             [`L${r2}`]: 'MUA',
 
             [`A${r3}`]: 3,
-            [`B${r3}`]: 'Phương pháp Nghiên cứu Khoa học THPT [M7-E2E-3]',
+            [`B${r3}`]: title3,
             [`C${r3}`]: 'Lê Văn Hảo',
             [`D${r3}`]: 'NXB Trẻ',
             [`E${r3}`]: 2025,
@@ -706,15 +717,15 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         await expect(modal).toBeHidden({ timeout: 15000 });
 
         // Kiểm tra tổng số bản sách vật lý tăng đúng +12 bản
-        const dashAfter = await fetchJsonInPage(page, '/api/v1/library/physical/dashboard');
-        const copiesAfter = Number(dashAfter.body?.data?.totalCopies ?? 0);
+        const dashAfter = await fetchJsonInPage(page, '/api/v1/library/admin/dashboard');
+        const copiesAfter = readDashboardTotalCopies(dashAfter.body);
         expect(copiesAfter).toBe(copiesBefore + 12);
 
         // Tìm kiếm trên bảng danh mục để chụp bằng chứng 3 đầu sách vừa nhập
         const searchInput = page.getByLabel('Tìm kiếm đầu sách giấy');
-        await searchInput.fill('[M7-E2E-');
+        await searchInput.fill(`[M7-E2E-${RUN_TAG}-`);
         await searchInput.press('Enter');
-        await expect(page.getByText('Chuyên đề Bồi dưỡng Toán 10 [M7-E2E-1]')).toBeVisible({
+        await expect(page.getByText(title1)).toBeVisible({
           timeout: 10000,
         });
 
