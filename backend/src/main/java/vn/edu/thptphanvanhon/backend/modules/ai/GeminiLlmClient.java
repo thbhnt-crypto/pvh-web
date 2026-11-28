@@ -1,7 +1,9 @@
 package vn.edu.thptphanvanhon.backend.modules.ai;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -19,13 +21,14 @@ import java.util.*;
  * Tầng 3 — Bộ gọi mô hình ngôn ngữ bên ngoài (mặc định Google AI Studio Gemini `gemini-4-hydrogen`,
  * tương thích thêm Anthropic Claude và OpenAI).
  *
- * Bảo mật nghiêm ngặt:
- * - Chỉ cho phép gọi tới danh sách host được duyệt (generativelanguage.googleapis.com, api.anthropic.com,
- *   api.openai.com; riêng 127.0.0.1/localhost chỉ phục vụ máy chủ giả lập trong kiểm thử).
+ * Bảo mật & độ tin cậy:
+ * - Trong profile `test` (khi không truyền `-DliveLlm=true` và không trỏ tới máy chủ giả `127.0.0.1`/`localhost`),
+ *   tự động khóa rỗng toàn bộ API key để kiểm thử thường KHÔNG BAO GIỜ gọi mạng thật dù máy có biến môi trường User.
+ * - Chỉ cho phép gọi tới danh sách host được duyệt (`generativelanguage.googleapis.com`, `api.anthropic.com`,
+ *   `api.openai.com`; riêng `127.0.0.1`/`localhost` phục vụ máy chủ giả lập trong kiểm thử).
  * - Khóa Gemini gửi qua header `x-goog-api-key` — TUYỆT ĐỐI không gắn khóa vào URL hay log.
- * - Trần gọi theo ngày `GEMINI_DAILY_LIMIT` (mặc định 500, tính theo Asia/Ho_Chi_Minh): chạm trần thì rơi êm
- *   về Tầng 1–2 kèm ghi chú, không trả 429 hay 503.
- * - Timeout <= 20 giây; bất kỳ lỗi mạng/hết hạn mức/khóa sai đều ghi WARN và trả Optional.empty().
+ * - `maxOutputTokens = 2560` (đủ cho cả thinking tokens của `gemini-4-hydrogen` và câu trả lời đầy đủ);
+ *   kiểm tra `finishReason`: nếu `MAX_TOKENS`, `SAFETY`, rỗng hoặc khác `STOP` thì KHÔNG trả nửa câu mà rơi êm về Tầng 2.
  */
 @Slf4j
 @Component
@@ -36,6 +39,8 @@ public class GeminiLlmClient {
             "api.anthropic.com",
             "api.openai.com"
     );
+
+    private static final int DEFAULT_MAX_OUTPUT_TOKENS = 2560;
 
     public record LlmOutcome(Optional<String> text, boolean dailyLimitReached, String model) {}
 
@@ -61,6 +66,27 @@ public class GeminiLlmClient {
 
     public GeminiLlmClient(
             ObjectMapper mapper,
+            String provider,
+            String geminiApiKey,
+            String geminiModel,
+            String geminiBaseUrl,
+            String anthropicApiKey,
+            String anthropicModel,
+            String anthropicBaseUrl,
+            String openaiApiKey,
+            String openaiModel,
+            String openaiBaseUrl,
+            boolean allowPersonalContext,
+            int geminiDailyLimit) {
+        this(mapper, null, provider, geminiApiKey, geminiModel, geminiBaseUrl,
+                anthropicApiKey, anthropicModel, anthropicBaseUrl,
+                openaiApiKey, openaiModel, openaiBaseUrl, allowPersonalContext, geminiDailyLimit);
+    }
+
+    @Autowired
+    public GeminiLlmClient(
+            ObjectMapper mapper,
+            Environment env,
             @Value("${LLM_PROVIDER:gemini}") String provider,
             @Value("${GEMINI_API_KEY:}") String geminiApiKey,
             @Value("${GEMINI_MODEL:gemini-4-hydrogen}") String geminiModel,
@@ -75,21 +101,43 @@ public class GeminiLlmClient {
             @Value("${GEMINI_DAILY_LIMIT:500}") int geminiDailyLimit) {
         this.mapper = mapper;
         this.provider = cleanOrDefault(provider, "gemini").toLowerCase(Locale.ROOT);
-        this.geminiApiKey = clean(geminiApiKey);
         this.geminiModel = cleanOrDefault(geminiModel, "gemini-4-hydrogen");
         this.geminiBaseUrl = trimTrailingSlash(cleanOrDefault(geminiBaseUrl, "https://generativelanguage.googleapis.com"));
-        this.anthropicApiKey = clean(anthropicApiKey);
         this.anthropicModel = cleanOrDefault(anthropicModel, "claude-sonnet-4-5");
         this.anthropicBaseUrl = trimTrailingSlash(cleanOrDefault(anthropicBaseUrl, "https://api.anthropic.com"));
-        this.openaiApiKey = clean(openaiApiKey);
         this.openaiModel = cleanOrDefault(openaiModel, "gpt-4.1-mini");
         this.openaiBaseUrl = trimTrailingSlash(cleanOrDefault(openaiBaseUrl, "https://api.openai.com"));
         this.allowPersonalContext = allowPersonalContext;
         this.geminiDailyLimit = Math.max(0, geminiDailyLimit);
+
+        boolean isTestProfile = env != null && Arrays.asList(env.getActiveProfiles()).contains("test");
+        boolean liveLlmAllowed = "true".equalsIgnoreCase(System.getProperty("liveLlm"));
+        boolean isLocalMock = isLoopbackUrl(this.geminiBaseUrl) || isLoopbackUrl(this.anthropicBaseUrl) || isLoopbackUrl(this.openaiBaseUrl);
+
+        if (isTestProfile && !liveLlmAllowed && !isLocalMock) {
+            // Chặn tuyệt đối Surefire kế thừa GEMINI_API_KEY / OPENAI_API_KEY từ môi trường máy trong test thường
+            this.geminiApiKey = "";
+            this.anthropicApiKey = "";
+            this.openaiApiKey = "";
+        } else {
+            this.geminiApiKey = clean(geminiApiKey);
+            this.anthropicApiKey = clean(anthropicApiKey);
+            this.openaiApiKey = clean(openaiApiKey);
+        }
+
         this.httpClient = HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(5))
                 .build();
+    }
+
+    private static boolean isLoopbackUrl(String baseUrl) {
+        try {
+            String host = URI.create(baseUrl).getHost();
+            return "127.0.0.1".equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host);
+        } catch (Exception ex) {
+            return false;
+        }
     }
 
     public boolean isAllowPersonalContext() {
@@ -134,11 +182,18 @@ public class GeminiLlmClient {
         }
         String systemPrompt = """
                 Bạn là Trợ lý AI chính thức của Trường THPT Phan Văn Hớn (TP. Hồ Chí Minh).
-                Chỉ sử dụng đúng thông tin trong phần NGỮ CẢNH QUY CHẾ & BÀI VIẾT CÔNG KHAI dưới đây để trả lời ngắn gọn, rõ ràng bằng tiếng Việt chuẩn mực sư phạm.
-                Không tự bịa đặt số liệu, không bịa thêm đường dẫn hay tên nguồn ngoài ngữ cảnh đã cho; luôn nhắc tên văn bản nguồn ở cuối câu trả lời.
+                Chỉ sử dụng đúng thông tin trong phần NGỮ CẢNH QUY CHẾ & BÀI VIẾT CÔNG KHAI dưới đây để trả lời ngắn gọn, trọn vẹn câu văn, rõ ràng bằng tiếng Việt chuẩn mực sư phạm.
+                Không tự bịa đặt số liệu hay quy định ngoài ngữ cảnh. KHÔNG tự viết dòng "(Nguồn: ...)" ở cuối câu trả lời vì giao diện đã tự động hiển thị danh sách trích dẫn nguồn bên dưới.
                 """;
         String userPrompt = "NGỮ CẢNH:\n" + ctx + "\nCÂU HỎI CỦA NGƯỜI DÙNG:\n" + question;
-        return invokeActiveProvider(systemPrompt, userPrompt);
+        LlmOutcome out = invokeActiveProvider(systemPrompt, userPrompt);
+        if (out.text().isPresent()) {
+            String cleaned = stripTrailingManualSourceLine(out.text().get());
+            return cleaned.isBlank()
+                    ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
+                    : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
+        }
+        return out;
     }
 
     public LlmOutcome answerAcademicStudyQuestion(String question) {
@@ -147,7 +202,7 @@ public class GeminiLlmClient {
         }
         String systemPrompt = """
                 Bạn là Trợ lý học tập THPT của Trường THPT Phan Văn Hớn (Chương trình GDPT 2018).
-                Hãy hướng dẫn phương pháp giải bài, giải thích khái niệm khoa học/văn học/ngoại ngữ hoặc hỗ trợ dịch thuật học đường ngắn gọn, dễ hiểu bằng tiếng Việt.
+                Hãy hướng dẫn phương pháp giải bài, giải thích khái niệm khoa học/văn học/ngoại ngữ hoặc hỗ trợ dịch thuật học đường ngắn gọn, trọn vẹn câu văn, dễ hiểu bằng tiếng Việt.
                 Từ chối lịch sự mọi nội dung không phù hợp môi trường giáo dục phổ thông. Không suy đoán điểm số hay hồ sơ cá nhân, và tuyệt đối không bịa đặt trích dẫn nguồn văn bản giả.
                 """;
         return invokeActiveProvider(systemPrompt, question);
@@ -217,12 +272,12 @@ public class GeminiLlmClient {
         )));
         body.put("generationConfig", Map.of(
                 "temperature", 0.2,
-                "maxOutputTokens", 900
+                "maxOutputTokens", DEFAULT_MAX_OUTPUT_TOKENS
         ));
 
         byte[] payload = mapper.writeValueAsBytes(body);
         HttpRequest req = HttpRequest.newBuilder(uri)
-                .timeout(Duration.ofSeconds(18))
+                .timeout(Duration.ofSeconds(19))
                 .header("Content-Type", "application/json")
                 .header("x-goog-api-key", geminiApiKey)
                 .POST(HttpRequest.BodyPublishers.ofByteArray(payload))
@@ -234,13 +289,27 @@ public class GeminiLlmClient {
             return Optional.empty();
         }
         JsonNode root = mapper.readTree(res.body());
-        JsonNode parts = root.path("candidates").path(0).path("content").path("parts");
+        JsonNode candidate = root.path("candidates").path(0);
+        if (candidate.isMissingNode() || candidate.isNull()) {
+            log.warn("Gemini API response contained no candidate; falling back to local tier");
+            return Optional.empty();
+        }
+        String finishReason = candidate.path("finishReason").asString("");
+        if (!"STOP".equalsIgnoreCase(finishReason)) {
+            log.warn("Gemini API finishReason='{}' (incomplete or filtered) for model '{}'; falling back to local tier",
+                    finishReason, geminiModel);
+            return Optional.empty();
+        }
+        JsonNode parts = candidate.path("content").path("parts");
         if (!parts.isArray() || parts.isEmpty()) {
             log.warn("Gemini API response contained no candidate parts; falling back to local tier");
             return Optional.empty();
         }
         StringBuilder sb = new StringBuilder();
         for (JsonNode p : parts) {
+            if (p.path("thought").asBoolean(false)) {
+                continue;
+            }
             JsonNode textNode = p.get("text");
             String t = textNode == null || textNode.isNull() ? "" : textNode.asString("");
             if (!t.isBlank()) {
@@ -260,12 +329,12 @@ public class GeminiLlmClient {
 
         Map<String, Object> body = Map.of(
                 "model", anthropicModel,
-                "max_tokens", 900,
+                "max_tokens", DEFAULT_MAX_OUTPUT_TOKENS,
                 "system", systemPrompt,
                 "messages", List.of(Map.of("role", "user", "content", userPrompt))
         );
         HttpRequest req = HttpRequest.newBuilder(uri)
-                .timeout(Duration.ofSeconds(18))
+                .timeout(Duration.ofSeconds(19))
                 .header("Content-Type", "application/json")
                 .header("x-api-key", anthropicApiKey)
                 .header("anthropic-version", "2023-06-01")
@@ -277,6 +346,11 @@ public class GeminiLlmClient {
             return Optional.empty();
         }
         JsonNode root = mapper.readTree(res.body());
+        String stopReason = root.path("stop_reason").asString("");
+        if ("max_tokens".equalsIgnoreCase(stopReason) || "refusal".equalsIgnoreCase(stopReason)) {
+            log.warn("Anthropic API stop_reason='{}'; falling back to local tier", stopReason);
+            return Optional.empty();
+        }
         JsonNode textNode = root.path("content").path(0).get("text");
         String text = textNode == null || textNode.isNull() ? "" : textNode.asString("").trim();
         return text.isEmpty() ? Optional.empty() : Optional.of(text);
@@ -292,14 +366,14 @@ public class GeminiLlmClient {
         Map<String, Object> body = Map.of(
                 "model", openaiModel,
                 "temperature", 0.2,
-                "max_tokens", 900,
+                "max_tokens", DEFAULT_MAX_OUTPUT_TOKENS,
                 "messages", List.of(
                         Map.of("role", "system", "content", systemPrompt),
                         Map.of("role", "user", "content", userPrompt)
                 )
         );
         HttpRequest req = HttpRequest.newBuilder(uri)
-                .timeout(Duration.ofSeconds(18))
+                .timeout(Duration.ofSeconds(19))
                 .header("Content-Type", "application/json")
                 .header("Authorization", "Bearer " + openaiApiKey)
                 .POST(HttpRequest.BodyPublishers.ofByteArray(mapper.writeValueAsBytes(body)))
@@ -310,9 +384,19 @@ public class GeminiLlmClient {
             return Optional.empty();
         }
         JsonNode root = mapper.readTree(res.body());
+        String finishReason = root.path("choices").path(0).path("finish_reason").asString("");
+        if ("length".equalsIgnoreCase(finishReason) || "content_filter".equalsIgnoreCase(finishReason)) {
+            log.warn("OpenAI API finish_reason='{}'; falling back to local tier", finishReason);
+            return Optional.empty();
+        }
         JsonNode textNode = root.path("choices").path(0).path("message").get("content");
         String text = textNode == null || textNode.isNull() ? "" : textNode.asString("").trim();
         return text.isEmpty() ? Optional.empty() : Optional.of(text);
+    }
+
+    static String stripTrailingManualSourceLine(String raw) {
+        if (raw == null) return "";
+        return raw.replaceAll("(?is)\\n*\\s*\\*{0,2}\\(?\\s*nguồn\\s*:[^\\n]*$", "").trim();
     }
 
     static void assertAllowedHost(URI uri) {

@@ -536,6 +536,15 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void mockGeminiAiStudioServerVerifiesHeaderKeyZeroPersonalDataLeakDailyLimitAndGracefulFallback() throws Exception {
+        // Kiểm tra profile test tự động khóa rỗng API key môi trường ngoài khi không bật -DliveLlm=true
+        var testEnv = new org.springframework.mock.env.MockEnvironment();
+        testEnv.setActiveProfiles("test");
+        GeminiLlmClient isolatedInTest = new GeminiLlmClient(
+                mapper, testEnv, "gemini", "user-env-gemini-key", "gemini-4-hydrogen", "https://generativelanguage.googleapis.com",
+                "user-env-anthropic-key", "claude-sonnet-4-5", "https://api.anthropic.com",
+                "user-env-openai-key", "gpt-4.1-mini", "https://api.openai.com", false, 500);
+        assertThat(isolatedInTest.isConfigured()).isFalse();
+
         // Kiểm tra allowlist chặn host lạ & chặn đặt key trong query URL
         assertThatThrownBy(() -> GeminiLlmClient.assertAllowedHost(URI.create("https://evil.example.com/v1beta/models/x:generateContent")))
                 .isInstanceOf(SecurityException.class);
@@ -544,6 +553,7 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
 
         AtomicInteger geminiCallCount = new AtomicInteger(0);
         AtomicInteger responseStatus = new AtomicInteger(200);
+        AtomicReference<String> mockFinishReason = new AtomicReference<>("STOP");
         AtomicReference<String> capturedHeaderKey = new AtomicReference<>();
         AtomicReference<String> capturedPath = new AtomicReference<>();
         AtomicReference<String> capturedQuery = new AtomicReference<>();
@@ -555,10 +565,14 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
             capturedQuery.set(exchange.getRequestURI().getQuery());
             capturedHeaderKey.set(exchange.getRequestHeaders().getFirst("x-goog-api-key"));
             int st = responseStatus.get();
+            String fr = mockFinishReason.get();
             byte[] respBytes = st == 200
-                    ? """
-                      {"candidates":[{"content":{"parts":[{"text":"Tổng hợp từ Gemini (gemini-4-hydrogen): Học sinh Xuất sắc cần ít nhất 06 môn từ 9,0 trở lên theo Thông tư 22/2021/TT-BGDĐT."}]}}]}
-                      """.getBytes(StandardCharsets.UTF_8)
+                    ? ("""
+                      {"candidates":[{"finishReason":"%s","content":{"parts":[
+                        {"thought":true,"text":"Suy nghĩ nội bộ không hiển thị"},
+                        {"text":"Tổng hợp từ Gemini (gemini-4-hydrogen): Học sinh Xuất sắc cần ít nhất 06 môn từ 9,0 trở lên theo Thông tư 22/2021/TT-BGDĐT.\\n*(Nguồn: Hỏi đáp Quy chế)*"}
+                      ]}}]}
+                      """.formatted(fr)).getBytes(StandardCharsets.UTF_8)
                     : "{\"error\":{\"code\":429,\"message\":\"Quota exceeded\"}}".getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
             exchange.sendResponseHeaders(st, respBytes.length);
@@ -569,7 +583,7 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
 
         try {
             int port = mockServer.getAddress().getPort();
-            // Đặt GEMINI_DAILY_LIMIT = 3 để kiểm tra hành vi chạm trần ngày
+            // Đặt GEMINI_DAILY_LIMIT = 4 để kiểm tra cả MAX_TOKENS lẫn hành vi chạm trần ngày
             GeminiLlmClient mockGemini = new GeminiLlmClient(
                     mapper,
                     "gemini",
@@ -579,7 +593,7 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
                     "", "claude-sonnet-4-5", "https://api.anthropic.com",
                     "", "gpt-4.1-mini", "https://api.openai.com",
                     false,
-                    3);
+                    4);
 
             AiService aiWithGemini = new AiService(
                     gateway, guard, jdbc, mapper,
@@ -620,21 +634,30 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
             assertThat(regAns.llmModel()).isEqualTo("gemini-4-hydrogen");
             assertThat(regAns.tier()).isEqualTo(3);
             assertThat(regAns.citations()).isNotEmpty();
+            assertThat(regAns.answer()).doesNotContain("Suy nghĩ nội bộ").doesNotContain("(Nguồn:");
+
+            // 3b. Khi Gemini bị cắt nửa câu (finishReason = MAX_TOKENS) -> KHÔNG trả nửa câu, rơi êm về Tầng 2 KNOWLEDGE_FTS
+            mockFinishReason.set("MAX_TOKENS");
+            AiService.Answer truncatedFallback = aiWithGemini.askPublic("Điều kiện Học sinh Xuất sắc theo Thông tư 22?", null, false);
+            assertThat(geminiCallCount.get()).isEqualTo(3);
+            assertThat(truncatedFallback.llmUsed()).isFalse();
+            assertThat(truncatedFallback.answerMode()).isEqualTo("KNOWLEDGE_FTS");
+            mockFinishReason.set("STOP");
 
             // 4. Khi Gemini trả 429 (hết hạn mức) -> rơi êm về Tầng 2 KNOWLEDGE_FTS, llmUsed=false, KHÔNG BAO GIỜ trả 503!
             responseStatus.set(429);
             AiService.Answer fallbackAns = aiWithGemini.askPublic("Điều kiện Học sinh Xuất sắc theo Thông tư 22?", null, false);
-            assertThat(geminiCallCount.get()).isEqualTo(3);
+            assertThat(geminiCallCount.get()).isEqualTo(4);
             assertThat(fallbackAns.refused()).isFalse();
             assertThat(fallbackAns.llmUsed()).isFalse();
             assertThat(fallbackAns.answerMode()).isEqualTo("KNOWLEDGE_FTS");
             assertThat(fallbackAns.tier()).isEqualTo(2);
             assertThat(fallbackAns.answer()).contains("9,0");
 
-            // 5. Lượt thứ 4 chạm trần GEMINI_DAILY_LIMIT=3 -> KHÔNG gọi mạng tới Gemini, rơi êm về Tầng 2 kèm ghi chú!
+            // 5. Lượt thứ 5 chạm trần GEMINI_DAILY_LIMIT=4 -> KHÔNG gọi mạng tới Gemini, rơi êm về Tầng 2 kèm ghi chú!
             responseStatus.set(200);
             AiService.Answer cappedAns = aiWithGemini.askPublic("Điều kiện Học sinh Xuất sắc theo Thông tư 22?", null, false);
-            assertThat(geminiCallCount.get()).isEqualTo(3); // vẫn = 3, không gọi thêm!
+            assertThat(geminiCallCount.get()).isEqualTo(4); // vẫn = 4, không gọi thêm!
             assertThat(cappedAns.refused()).isFalse();
             assertThat(cappedAns.llmUsed()).isFalse();
             assertThat(cappedAns.answerMode()).isEqualTo("KNOWLEDGE_FTS");
