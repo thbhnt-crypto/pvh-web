@@ -91,11 +91,11 @@ Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy th
 2. Bảng tính tay 5 HS mẫu (DT-03).
 3. Cột ĐĐGtx của **cụm chuyên đề học tập** đặt ở học kỳ nào (mặc định cả HK1 và HK2; đổi được trong `grading_rules`).
 
-## KH5 + KH6 (cập nhật 28/11 15:46)
+## KH5 + KH6 (cập nhật 28/11 17:25)
 | Mốc | Nội dung | Giao diện (AGY) | Backend/dữ liệu (AGY-BE) | Claude QC | Trạng thái |
 |---|---|---|---|---|---|
 | M7 | Nhập/xuất Excel + DT-03 | ✅ 111/111 | ✅ 322/322 | ✅ khứ hồi, 409, nạp lại DL-01..18 | **XONG 14:08** |
-| MAI | Trợ lý AI 3 tầng + Gemini | ✅ gộp 115/115 (sửa nhỏ LaTeX) | 🟡 gộp 324/324; đang sửa MAI-R2 (10 lỗi) | 🟡 34 câu: phạm vi + quy chế đúng; chuyên cần sai, mã HS sang Gemini, 429 gấp đôi… | hạn R2 16:40 |
+| MAI | Trợ lý AI 3 tầng + Gemini | ✅ 115/115 | ✅ 325/325 (MAI-R2) | ✅ 36 câu/7 vai trò đạt; 3 việc nhỏ không chặn | **XONG 17:25** |
 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | 🟡 AGY bắt đầu 15:46 | ⬜ sau MAI-R2 | ⬜ | hạn 18:15 |
 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | ⬜ | ⬜ | ⬜ | hạn 19:00 |
 | M10–M11 | KH6 Mức 1: tuyển sinh + xếp lớp, kết chuyển năm, kiểm tra lại/rèn luyện hè, tốt nghiệp | ⬜ | ⬜ | ⬜ | theo KH6 |

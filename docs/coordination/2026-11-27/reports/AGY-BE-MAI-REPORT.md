@@ -1,6 +1,6 @@
 # AGY-BE-MAI — Trợ lý AI nhà trường CHẠY ĐƯỢC (backend 3 tầng + Google AI Studio Gemini)
-Trạng thái: DONE
-Nhánh / commit: agy-be/work @ d6327da (gộp sạch `master` @ `da768bb`, gồm `549b309` + `d6327da`)
+Trạng thái: DONE (Vòng 1 + Vòng 2 `MAI-R2`)
+Nhánh / commit: agy-be/work @ cb0373d (gộp sạch `master` @ `fe18554`)
 
 ## Đã làm
 - **Ban hành & cập nhật hợp đồng `contracts/AI-ASSISTANT-API.md`**: xuất bản trong 15 phút đầu và cập nhật đầy đủ 6 điều kiện duyệt hợp đồng của Claude lúc `14:09` cùng các mục QC sớm lúc `15:03`.
@@ -80,4 +80,68 @@ Nhánh / commit: agy-be/work @ d6327da (gộp sạch `master` @ `da768bb`, gồm
 
 ## Việc còn lại / rủi ro / câu hỏi
 - Không sửa `.env.example` (file dùng chung do Claude quản lý); `GeminiLlmClient` đã đặt mặc định `@Value("${GEMINI_DAILY_LIMIT:500}")`, Claude có thể thêm dòng `GEMINI_DAILY_LIMIT=500` vào `.env.example` khi gộp `master` nếu muốn hiển thị tường minh trong mẫu cấu hình.
-- Backend `:8180` hiện đang giữ chạy ở chế độ khóa rỗng (`GEMINI_API_KEY=''`) để sẵn sàng phục vụ chụp ảnh minh chứng `AI-06` nếu cần.
+
+---
+
+## Vòng 2 (MAI-R2 — commit `cb0373d`)
+
+### 1. Đã khắc phục triệt để cả 10 lỗi từ kết quả kiểm độc lập 34 câu của Claude
+1. **Bảo mật mã HS / họ tên HS / dữ liệu cá nhân — KHÔNG BAO GIỜ lọt sang Gemini (`PersonalToolsService`, `AiTextUtils`, `AiService`, `GeminiLlmClient`)**:
+   - Mọi câu hỏi chứa mã học sinh (`DS-HS-\d+`, `DEMO-HS-*`, `HS-?\d+`, `"mã HS …"`), tham số `studentId`, hoặc họ tên học sinh đi kèm thông tin học vụ (`điểm`, `kết quả`, `học bạ`, `chuyên cần`, `điểm danh`, `hồ sơ`, `sách`, `thời khóa biểu`) đều được `handleExplicitStudentTarget(...)` xử lý **dứt điểm ngay tại Tầng 1** (không bao giờ trả `Optional.empty()` để rơi xuống Tầng 2–3).
+   - Phân quyền năm học hiện hành chặt chẽ:
+     - GV không dạy lớp hiện hành của học sinh (như `demo_school_staff_0001` hỏi `"Điểm của học sinh DS-HS-0350"`, kể cả khi từng dạy năm học cũ) → trả `status = "FORBIDDEN_SCOPE"`, `refused = true`, `llmUsed = false`, ghi audit `AI_PERSONAL_DENIED`.
+     - GV bộ môn có dạy lớp hiện hành của học sinh → chỉ trả đúng các môn GV đó trực tiếp được phân công dạy ở Tầng 1 (`PERSONAL_DATA`), không lộ điểm môn khác; nếu hỏi đích danh môn không dạy → `FORBIDDEN_SCOPE`.
+     - GVCN hoặc Giáo vụ/BGH → trả đầy đủ theo phạm vi lớp chủ nhiệm / toàn trường ở Tầng 1 (`PERSONAL_DATA`).
+   - Thêm bộ lọc PII chung `AiTextUtils.containsSensitiveIdentifier(...)` kiểm tra kép tại cả `AiService` lẫn đầu mọi phương thức gọi mô hình trong `GeminiLlmClient` (`synthesizeGroundedKnowledge`, `answerAcademicStudyQuestion`, `summarizeOrDraft`): nếu đầu vào chứa mã HS, mã CB (`DS-CB-*`, `CB*`, `GV*`), số điện thoại, CCCD 12 số hoặc email → chặn tuyệt đối không gọi LLM bên ngoài.
+2. **Đếm giới hạn tần suất chuẩn 1 lần/câu + dọn sạch bộ đếm khi nạp lại dữ liệu (`PublicRateLimiter`, `reset.sql`)**:
+   - Đối chiếu nhật ký pháp chứng trên `thptphanvanhon_demo` (`audit_logs` `#1292..#1328` và `spring_session`): kịch bản kiểm thử trước đó đã chạy 2 lượt liên tiếp cách nhau ~25 giây trong cùng cửa sổ 60 giây (Lượt 1 lúc `15:42:52–15:43:16`: 6 câu khách → `hits=6`, 12 câu HS phiên `45b07d1a` → `hits=12` rồi dừng ở PH; Lượt 2 lúc `15:43:25–15:44:03`: gửi tiếp 6 câu khách nâng `hits` lên `12` và chạm `429` ở câu 5–6, đăng nhập phiên mới `517dbb88` gửi tiếp 12 câu HS nâng `hits` lên `24` — đúng tỉ lệ `1 request = 1 hit`).
+   - Gia cố thêm: (a) hỗ trợ chống đếm lặp idempotent theo header `X-Request-Id` / `Idempotency-Key` trong `PublicRateLimiter` để trình duyệt/proxy retry cùng một yêu cầu không bao giờ tăng `hits` lần 2; (b) bổ sung `DELETE FROM public_rate_limits;` vào `infra/scripts/seed-demo-school/reset.sql` để mỗi lần nạp lại dữ liệu bắt đầu từ `hits = 0`; (c) thêm kiểm thử tích hợp xác nhận trực tiếp trên bảng `public_rate_limits`: 6 câu khách → `hits = 6`, 12 câu HS → `hits = 12`, retry trùng `X-Request-Id` → chỉ tăng `1`.
+3. **Lấy IP thật phía sau reverse proxy (`application.yml`, `ClientIpResolver`, toàn bộ controller dùng `PublicRateLimiter`)**:
+   - Đã bật `server.forward-headers-strategy: native` trong `backend/src/main/resources/application.yml` (Tomcat `RemoteIpValve` chỉ tin proxy nội bộ loopback/RFC1918).
+   - Bổ sung `ClientIpResolver.resolve(HttpServletRequest)` (duyệt chuỗi `X-Forwarded-For` từ phải sang trái để chống giả mạo header khi đi qua proxy nội bộ, tự động tương thích cả live Tomcat lẫn `MockMvc`) và áp dụng đồng bộ tại **tất cả** nơi gọi `PublicRateLimiter` theo IP: `AiController`, `ResearchController`, `AdministrativeController`, `LearningController`, `DigitalLibraryController`, `PortalController`, `PortalQuestions`, `ReportController`.
+   - **Hướng dẫn cấu hình `nginx` (và Vite dev proxy)**:
+     ```nginx
+     # Khi nginx là reverse proxy ngoài cùng tiếp nhận trực tiếp kết nối từ máy khách:
+     location /api/ {
+         proxy_pass http://127.0.0.1:8080;
+         proxy_http_version 1.1;
+         proxy_set_header Host $host;
+         proxy_set_header X-Real-IP $remote_addr;
+         proxy_set_header X-Forwarded-For $remote_addr;
+         proxy_set_header X-Forwarded-Proto $scheme;
+     }
+     ```
+     *(Nếu phía trước nginx còn một tầng cân bằng tải nội bộ tin cậy `<LB_CIDR>`, bật thêm `set_real_ip_from <LB_CIDR>; real_ip_header X-Forwarded-For; real_ip_recursive on;` và giữ `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. Trên môi trường dev `frontend/vite.config.ts`, có thể bật thêm `xfwd: true` cho mục proxy `/api/v1`.)*
+4. **Chuyên cần HS/PH chính xác & đối chiếu khớp trang Chuyên cần (`PersonalToolsService`)**:
+   - Đưa nhánh nhận diện chuyên cần (`"điểm danh"`, `"chuyên cần"`, `"vắng"`, `"nghỉ học"`) lên trước nhánh `"điểm"` để `"điểm danh"` không bao giờ bị bắt nhầm sang điểm số.
+   - Đếm tách biệt số buổi nghỉ trong năm học hiện hành theo Điều 12 TT22 (`EXCUSED_ABSENCE`, `UNEXCUSED_ABSENCE` gộp theo ngày) và đếm độc lập `LATE` (`count(*) FILTER (WHERE r.status = 'LATE')`, không bị nuốt khi cùng ngày có buổi vắng và buổi đi trễ), kèm tổng số buổi điểm danh có mặt (`6/6` hoặc `30/30`).
+   - Đối chiếu đồng thời: (a) **đơn xin phép đang chờ duyệt (`PENDING`)** trong `leave_requests` (ví dụ `demo_school_guardian_0337` thấy rõ `1 đơn đang chờ giáo viên duyệt ngày 27/11/2026`); và (b) **lịch sử `attendance_records` của các năm học trước** hiển thị trên trang Chuyên cần khi không lọc ngày (ví dụ `demo_school_student_0350` năm hiện tại `2026–2027` nghỉ `0 buổi`, đồng thời ghi rõ lịch sử năm trước `2025–2026` Lớp `11A1` có **`1 buổi vắng có phép` ngày `28/09/2025`**).
+5. **Toàn bộ câu gợi ý của mọi vai trò đều trả lời đúng tầng (`PersonalToolsService`, `AiTextUtils`, `SchoolKnowledgeSearchService`, `seed.sql`)**:
+   - Mở rộng bộ nhận diện BGH (`asksPriorAcademic` bắt `"Phổ kết quả học tập và danh hiệu năm học trước?"`, `asksTimetableOrGradebooks` bắt `"Tình hình khóa và công bố sổ điểm hiện nay?"`), Giáo viên (`"hôm nay và cả tuần"` vừa tóm tắt số tiết hôm nay vừa hiển thị bảng cả tuần), Học sinh (`"Điểm Toán và điểm trung bình các môn"` hiển thị đủ các môn), Phụ huynh (`"năm học trước"`), Khách & Nhân viên (`"hồ sơ một cửa"`, `"quy chế làm việc"`, `"liên hệ các bộ phận"` — bỏ `"mot"` khỏi `STOP_WORDS` và bổ sung đầy đủ nội dung chuẩn vào `REGULATION_SEEDS` + `seed.sql`).
+   - Đã thêm kiểm thử tự động trong `SchoolAiAssistantIntegrationTest` duyệt **toàn bộ 55 câu gợi ý** (gồm cả danh sách gợi ý từ backend `/ai/suggestions` lẫn danh sách dự phòng frontend `api.ts`) trên tất cả **7 nhóm vai trò** (`GUEST`, `REGISTRAR_BGH`, `LIBRARIAN`, `TEACHER`, `GUARDIAN`, `STUDENT`, `STAFF`) → 100% trả `status = "ANSWERED"`, câu số liệu luôn `PERSONAL_DATA` (Tầng 1), câu quy chế luôn `KNOWLEDGE_FTS` có `citations[]`.
+6. **GV hỏi `"hôm nay tôi dạy tiết nào"` (`PersonalToolsService`)**:
+   - Bổ sung đầy đủ mẫu ý định lịch giảng dạy (`"dạy tiết nào"`, `"tiết dạy"`, `"lịch dạy"`, `"hôm nay dạy"`, `"tôi dạy"` hoặc `"dạy"` đi kèm thứ/ngày/tiết). Khi ngày hỏi không có tiết dạy (ví dụ Thứ Bảy `28/11/2026`), trả rõ: `"Hôm nay (Thứ Bảy 28/11/2026) thầy/cô không có tiết giảng dạy chính khóa trong thời khóa biểu đã công bố (tổng cả tuần: ... tiết)."`
+7. **Sắp xếp đúng thứ tự Thời khóa biểu tuần (`PersonalToolsService`)**:
+   - Áp dụng bộ sắp xếp tường minh `TIMETABLE_ENTRY_ORDER` theo `(dayOfWeek ASC, session Sáng→Chiều, periodNo ASC, className ASC)` cho cả lịch dạy giáo viên lẫn lịch học học sinh/phụ huynh.
+8. **Ngưỡng điểm liên quan Tầng 2 & Ngữ cảnh câu hỏi nối tiếp (`SchoolKnowledgeSearchService`, `PersonalToolsService`)**:
+   - Nâng ngưỡng điểm liên quan tối thiểu tại `SchoolKnowledgeSearchService` (`>= 16` cho bài viết/tài liệu quy chế, `>= 22` cho tin cổng ngoài) để các từ rời rạc như `"ngày"`, `"thì"` không bao giờ khớp nhầm tin tức không liên quan.
+   - Câu nối tiếp phụ thuộc ngữ cảnh (`"Thế ngày mai thì sao?"`, `"Còn môn Văn?"`...) **chỉ** kế thừa ý định khi lượt liền trước có `status = "ANSWERED"`; nếu chưa có lịch sử hoặc lượt liền trước bị từ chối (`FORBIDDEN_SCOPE`, `OUT_OF_SCOPE`...) thì trả ngay `status = "CLARIFY"`.
+9. **Câu quy chế `"Nghỉ học bao nhiêu buổi thì phải ở lại lớp?"` (`PersonalToolsService`, `AiService`)**:
+   - Định tuyến chính xác sang Tầng 2 Quy chế trích dẫn **Điều 12 & Điều 13 Thông tư 22/2021/TT-BGDĐT** (`nghỉ học không quá 45 buổi/năm học`, nghỉ quá 45 buổi không được lên lớp) kèm `citations[]`; riêng học sinh và phụ huynh đã đăng nhập được ghép thêm 1 dòng đối chiếu số buổi nghỉ hiện tại (`.../45 buổi`) hoàn toàn bằng Java ở hậu kỳ (không gửi sang Gemini).
+10. **Làm sạch hiển thị: không LaTeX, không mã thô, ngày `dd/MM/yyyy`, bỏ chữ `"trong bộ DEMO"` (`GeminiLlmClient`, `PersonalToolsService`, `chatbot-policy.json`)**:
+    - Bổ sung chỉ thị cấm LaTeX trong toàn bộ system prompt của `GeminiLlmClient` và hàm hậu xử lý `sanitizePlainDisplay(...)` chuyển đổi tự động `$x^2$`, `$$\Delta$$`, `\sqrt`, `\geq`, `\leq`, `\frac` sang ký tự Unicode (`x²`, `Δ`, `√`, `≥`, `≤`).
+    - Việt hóa toàn bộ mã trạng thái (`EXPIRED` + `2026-08-31` → `"Hết hạn ngày 31/08/2026"`, `ACTIVE` → `"Đang hoạt động"`, `SUBMITTED` → `"Chờ duyệt"`, `OPEN` → `"Đang mở nhập"`, bỏ nhãn `DEMO` đầu tên năm học/học kỳ khi hiển thị) và chuẩn hóa mọi ngày tháng sang `dd/MM/yyyy`.
+    - Gỡ bỏ hoàn toàn cụm `"trong bộ DEMO"` / `"trợ lý DEMO"` trong `chatbot-policy.json` và `AiService.java`.
+
+### 2. Ghi nhận kiểm tra phụ thuộc 2 lớp gốc `DEMO-12A1` và `DEMO-12A2` (báo Claude trước khi quyết định)
+- Đã rà soát toàn bộ mã nguồn backend, kiểm thử và kịch bản E2E: **KHÔNG NÊN xóa hoặc chuyển `DEMO-12A1` / `DEMO-12A2` trong `reset.sql`** nếu chưa cập nhật đồng bộ các thành phần sau vì hiện đang phụ thuộc trực tiếp:
+  1. `DemoDataSeeder.java` (tự động khởi tạo lại `DEMO-12A1`, `DEMO-12A2` và 40 học sinh `hs01..hs40` mỗi lần backend chạy profile `demo`).
+  2. Kiểm thử tích hợp backend `DemoSeedIntegrationTest.java` và script nghiệm thu `infra/scripts/accept-csv500-quiz40.py`.
+  3. Bộ kiểm thử Playwright E2E trên bản chính: `pvh-m3.spec.ts`, `pvh-m6-crud.spec.ts`, `pvh-full.spec.ts`, `pvh-journey.spec.ts`.
+- Giữ nguyên theo đúng chỉ đạo của Claude (*"báo Claude trước khi làm"*).
+
+### 3. Kết quả kiểm tra thật Vòng 2 (`MAI-R2`)
+- **Toàn bộ bộ kiểm thử tích hợp backend**:
+  - `cd backend; .\mvnw.cmd test '-DliveIntegration=true'` (`$env:MAVEN_ARGS='-Dmaven.compiler.proc=full'`, `$env:SERVER_PORT='-1'`) → **`Tests run: 325, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
+- **Nạp lại và kiểm chứng 2 lượt liên tiếp trên `thptphanvanhon_codex`**:
+  - `python .\infra\scripts\seed-demo-school\seed_demo_school.py --psql "$env:NATIVE_PG_BIN\psql.exe" --reset` + `--verify` (**× 2 lượt**) → **`DL-01..DL-18` đạt `true` 100%**, mã băm SHA-256 trùng khớp tuyệt đối giữa 2 lượt.
