@@ -596,9 +596,14 @@ export const StudentTranscriptPage: React.FC = () => {
               : 'Lỗi truy cập Học bạ'
           }
           action={
-            <Button size="small" onClick={() => void transcriptQuery.refetch()}>
-              Thử lại
-            </Button>
+            <Space size={6}>
+              <Button size="small" onClick={() => navigate('/portal/so-diem')}>
+                Quay lại
+              </Button>
+              <Button size="small" type="primary" onClick={() => void transcriptQuery.refetch()}>
+                Thử lại
+              </Button>
+            </Space>
           }
         />
       )}

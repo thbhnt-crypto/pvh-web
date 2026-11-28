@@ -221,7 +221,7 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
         </div>
 
         {canDrag && (
-          <Space size={4} style={{ marginTop: 4 }}>
+          <Space className="tkb-entry-actions" size={4} wrap style={{ marginTop: 4 }}>
             <Button
               size="small"
               type="link"
@@ -486,6 +486,18 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
         @media (max-width: 767.98px) {
           .tkb-desktop-grid { display: none; }
           .tkb-mobile-cards { display: block; }
+          .tkb-mobile-cards .tkb-entry-actions {
+            margin-top: 8px !important;
+            gap: 8px !important;
+          }
+          .tkb-mobile-cards .tkb-entry-actions .ant-btn {
+            height: 34px !important;
+            padding: 4px 10px !important;
+            font-size: 12px !important;
+            border: 1px solid #BFDBFE !important;
+            border-radius: 6px !important;
+            background: #FFFFFF !important;
+          }
         }
       `}</style>
     </div>

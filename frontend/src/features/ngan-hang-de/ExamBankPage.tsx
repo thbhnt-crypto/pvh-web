@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Alert, Button, Result, Space, Tabs, Typography } from 'antd';
+import { Alert, Space, Tabs, Typography } from 'antd';
 import { ClipboardList } from 'lucide-react';
 import { academicApi } from '@/api/academic';
+import { UnifiedAccessResult } from '@/components/common/UnifiedErrorState';
 import { useAuth } from '@/context/useAuth';
 import { ExamManagementPanel } from './ExamManagementPanel';
 import { NHD_06_NOTICE_DESCRIPTION, NHD_06_NOTICE_TITLE } from './labels';
@@ -27,7 +27,6 @@ const REVIEWER_ROLES = ['principal', 'hieu_truong', 'pho_hieu_truong', 'to_truon
 
 export const ExamBankPage: React.FC = () => {
   const { user, hasAnyRole } = useAuth();
-  const navigate = useNavigate();
 
   const isStaff = hasAnyRole(STAFF_EXAM_ROLES);
   const canReviewDepartment = hasAnyRole(REVIEWER_ROLES);
@@ -71,21 +70,11 @@ export const ExamBankPage: React.FC = () => {
 
   if (!hasAccess) {
     return (
-      <div style={{ padding: '40px 16px' }}>
-        <Result
-          status="403"
-          title="403 — Không có quyền truy cập"
-          subTitle="Phân hệ Ngân hàng đề & Ôn tập chỉ dành cho Giáo viên, Tổ chuyên môn, Giáo vụ, Ban Giám hiệu, Học sinh và Phụ huynh. Tài khoản kỹ thuật hoặc hành chính khác không truy cập dữ liệu bài làm học sinh."
-          extra={
-            <Space wrap>
-              <Button onClick={() => window.history.back()}>Quay lại trang trước</Button>
-              <Button type="primary" onClick={() => navigate('/portal')}>
-                Về Bàn làm việc
-              </Button>
-            </Space>
-          }
-        />
-      </div>
+      <UnifiedAccessResult
+        status="403"
+        title="403 — Không có quyền truy cập"
+        subTitle="Phân hệ Ngân hàng đề & Ôn tập chỉ dành cho Giáo viên, Tổ chuyên môn, Giáo vụ, Ban Giám hiệu, Học sinh và Phụ huynh. Tài khoản kỹ thuật hoặc hành chính khác không truy cập dữ liệu bài làm học sinh."
+      />
     );
   }
 

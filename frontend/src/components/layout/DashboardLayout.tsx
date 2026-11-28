@@ -425,6 +425,38 @@ export const DashboardLayout: React.FC = () => {
           .dashboard-brand, .dashboard-public-link, .dashboard-user-status { display: none !important; }
           .dashboard-header-actions { gap: 8px !important; }
           .dashboard-user-label { max-width: 150px; }
+          .ant-layout-content {
+            margin: 12px 10px !important;
+            max-width: 100%;
+            min-width: 0;
+            overflow-x: hidden;
+          }
+          .ant-layout-content .ant-card-head-wrapper {
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+          .ant-layout-content .ant-card-head-title,
+          .ant-layout-content .ant-card-extra {
+            white-space: normal !important;
+            min-width: 0;
+            max-width: 100%;
+            padding: 8px 0 !important;
+          }
+          .ant-layout-content .ant-space,
+          .ant-layout-content .ant-space-item {
+            max-width: 100%;
+            min-width: 0;
+          }
+          .ant-layout-content .ant-select,
+          .ant-layout-content .ant-input-search,
+          .ant-layout-content .ant-input-group-wrapper,
+          .ant-layout-content .ant-picker {
+            max-width: 100% !important;
+          }
+          .ant-layout-content .ant-segmented {
+            max-width: 100%;
+            overflow-x: auto;
+          }
         }
       `}</style>
     </Layout>

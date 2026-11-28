@@ -21,6 +21,13 @@ export const LibraryNotFoundPage: React.FC = () => {
             chủ thư viện hoặc tra cứu sách trong danh mục.
           </p>
           <div className="tv-detail-actions">
+            <button
+              type="button"
+              className="tv-btn-outline"
+              onClick={() => window.history.back()}
+            >
+              Quay lại trang trước
+            </button>
             <Link to={libraryPath('/')} className="tv-btn-primary">
               Về trang chủ thư viện
             </Link>
