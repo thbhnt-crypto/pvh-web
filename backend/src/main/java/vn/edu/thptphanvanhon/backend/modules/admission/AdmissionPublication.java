@@ -28,6 +28,7 @@ class AdmissionPublication {
     private final PasswordEncoder passwords;
     private final MailQueue mail;
     private final AcademicAccess access;
+    private final vn.edu.thptphanvanhon.backend.modules.account.AccountOnboardingService accountOnboarding;
 
     @Value("${app.public-base-url:http://localhost:5173}")
     private String publicBase;
@@ -192,10 +193,15 @@ class AdmissionPublication {
                 INSERT INTO student_subject_choices(student_id,academic_year_id,combination_id) VALUES (?,?,?)
                 """, id, year, combo);
         if (a.guardianEmail() != null || a.guardianPhone() != null) {
+            String normPhone = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.normalize(a.guardianPhone());
             store.sql().update("""
                     INSERT INTO student_family_members(student_id,relation,full_name,phone,email,is_primary_contact)
                     VALUES (?,'GUARDIAN','Người liên hệ tuyển sinh',?,?,true)
-                    """, id, a.guardianPhone(), a.guardianEmail());
+                    """, id, normPhone != null ? normPhone : a.guardianPhone(), a.guardianEmail());
+            if (vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.isValid(normPhone)) {
+                accountOnboarding.ensureParentAccountAndLink(
+                        id, "GUARDIAN", "Người liên hệ tuyển sinh", normPhone, a.guardianEmail(), null, !c.demo());
+            }
         }
         return id;
     }
@@ -206,12 +212,15 @@ class AdmissionPublication {
                 INSERT INTO password_reset_tokens(user_id,token_hash,expires_at) VALUES (?,?,now()+interval '7 days')
                 """, id, PublicRateLimiter.digest(token));
         String base = publicBase.replaceFirst("/+$", "");
+        String normPhone = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.normalize(a.guardianPhone());
+        String parentHint = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.isValid(normPhone)
+                ? "\nTài khoản phụ huynh (đã tạo sẵn và tự liên kết theo SĐT hồ sơ): " + normPhone
+                : "\nPhụ huynh chưa có SĐT hợp lệ có thể đăng ký tại " + base + "/dang-ky-phu-huynh bằng SĐT, mã học sinh " + code + " và ngày sinh của con.";
         mail.enqueue(a.guardianEmail(), "Tiếp nhận học sinh lớp 10 — lớp " + a.className(),
                 "Mã học sinh: " + code + "\nLớp: " + a.className()
-                        + "\nTài khoản học sinh: " + code.toLowerCase(Locale.ROOT)
+                        + "\nTài khoản học sinh (Mã HS): " + code
                         + "\nĐặt mật khẩu lần đầu trong 7 ngày: " + base + "/dat-lai-mat-khau?token=" + token
-                        + "\nPhụ huynh đăng ký tài khoản riêng tại " + base + "/dang-ky-phu-huynh và yêu cầu liên kết bằng ID hồ sơ " + id + ", "
-                        + "sau đó chờ nhà trường xác minh.", Duration.ofDays(7));
+                        + parentHint, Duration.ofDays(7));
     }
 
     List<PublishedClass> published(long id) {

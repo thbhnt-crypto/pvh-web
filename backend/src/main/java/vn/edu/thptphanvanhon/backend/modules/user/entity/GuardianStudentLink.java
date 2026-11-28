@@ -36,6 +36,10 @@ public class GuardianStudentLink {
     @Builder.Default
     private String relationship = "OTHER";
 
+    @Column(nullable = false, length = 32)
+    @Builder.Default
+    private String source = "AUTO_FAMILY_RECORD";
+
     @Column(name = "verified_by")
     private Long verifiedBy;
 

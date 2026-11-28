@@ -463,31 +463,199 @@ public class AcademicService {
     private static String enrollmentSnapshot(Enrollment e) {
         return "{\"academicYearId\":"+e.getAcademicYear().getId()+",\"classId\":"+e.getClassEntity().getId()+",\"status\":\""+e.getStatus()+"\"}";
     }
-    private GuardianLinkDto linkDto(GuardianStudentLink l,boolean revealStudent) {
-        // A pending claim is not evidence of parentage. Do not reveal a child's name/code.
-        var s=revealStudent?students.findById(l.getStudent().getId()).orElse(null):null;
-        return new GuardianLinkDto(l.getId(),l.getGuardian().getId(),l.getGuardian().getUser().getFullName(),l.getStudent().getId(),
-            s==null?null:s.getStudentCode(),s==null?null:s.getUser().getFullName(),l.getRelationship(),l.getStatus(),l.getVerifiedBy(),l.getVerifiedAt(),l.getVerificationNotes(),l.getCreatedAt());
+    private GuardianLinkDto linkDto(GuardianStudentLink l, boolean revealStudent) {
+        // A pending claim is not evidence of parentage for self-view. Do not reveal a child's name/code.
+        var s = revealStudent ? students.findById(l.getStudent().getId()).orElse(null) : null;
+        Long classId = null;
+        String className = null;
+        if (s != null) {
+            var cur = s.getEnrollments().stream()
+                    .filter(e -> "STUDYING".equals(e.getStatus()))
+                    .max(Comparator.comparing(e -> e.getAcademicYear().getStartDate()))
+                    .orElse(null);
+            if (cur != null) {
+                classId = cur.getClassEntity().getId();
+                className = cur.getClassEntity().getName();
+            }
+        }
+        String gPhone = l.getGuardian().getUser().getPhone();
+        String normPhone = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.normalize(gPhone);
+        boolean inFamily = false;
+        if (normPhone != null) {
+            List<String> famPhones = jdbc.queryForList(
+                    "SELECT phone FROM student_family_members WHERE student_id = ? AND phone IS NOT NULL",
+                    String.class, l.getStudent().getId());
+            for (String fp : famPhones) {
+                if (normPhone.equals(vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.normalize(fp))) {
+                    inFamily = true;
+                    break;
+                }
+            }
+        }
+        return new GuardianLinkDto(
+                l.getId(),
+                l.getGuardian().getId(),
+                l.getGuardian().getUser().getId(),
+                l.getGuardian().getUser().getFullName(),
+                gPhone,
+                l.getGuardian().getUser().getEmail(),
+                l.getStudent().getId(),
+                s == null ? null : s.getStudentCode(),
+                s == null ? null : s.getUser().getFullName(),
+                classId,
+                className,
+                l.getRelationship(),
+                l.getStatus(),
+                l.getSource(),
+                inFamily,
+                l.getVerifiedBy(),
+                l.getVerifiedAt(),
+                l.getVerificationNotes(),
+                l.getCreatedAt()
+        );
     }
-    @Transactional public GuardianLinkDto requestLink(LinkRequest r,UserPrincipal p) {
-        if(!access.role(p,"guardian")) AcademicAccess.denied(); var guardian=required(guardians.findByUserId(p.getId()));
-        var student=required(students.findById(r.studentId()));
-        if(links.findByGuardianIdAndStudentId(guardian.getId(),r.studentId()).isPresent()) throw invalid("Đã có yêu cầu liên kết với học sinh này");
-        var l=links.save(GuardianStudentLink.builder().guardian(guardian).student(student.getUser()).relationship(r.relationship()).build());
-        event(p,"GUARDIAN_LINK_REQUESTED",l.getId()); return linkDto(l,false);
+
+    @Transactional
+    public GuardianLinkDto requestLink(LinkRequest r, UserPrincipal p) {
+        if (!access.role(p, "guardian")) AcademicAccess.denied();
+        var guardian = required(guardians.findByUserId(p.getId()));
+        var student = students.findByStudentCode(r.studentCode().trim())
+                .filter(s -> r.studentDateOfBirth().equals(s.getDateOfBirth()))
+                .orElseThrow(() -> new AppException(HttpStatus.BAD_REQUEST, "INVALID_STUDENT_VERIFICATION",
+                        "Thông tin mã học sinh và ngày sinh không khớp hồ sơ nhà trường."));
+        if (links.findByGuardianIdAndStudentId(guardian.getId(), student.getId()).isPresent()) {
+            throw invalid("Đã có yêu cầu liên kết với học sinh này");
+        }
+        String normPhone = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.normalize(guardian.getUser().getPhone());
+        boolean inFamily = false;
+        if (normPhone != null) {
+            List<String> famPhones = jdbc.queryForList(
+                    "SELECT phone FROM student_family_members WHERE student_id = ? AND phone IS NOT NULL",
+                    String.class, student.getId());
+            for (String fp : famPhones) {
+                if (normPhone.equals(vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer.normalize(fp))) {
+                    inFamily = true;
+                    break;
+                }
+            }
+        }
+        var l = GuardianStudentLink.builder()
+                .guardian(guardian)
+                .student(student.getUser())
+                .relationship(r.relationship())
+                .status(inFamily ? "VERIFIED" : "PENDING")
+                .source(inFamily ? "AUTO_FAMILY_RECORD" : "PHONE_REGISTRATION")
+                .verifiedAt(inFamily ? Instant.now() : null)
+                .verificationNotes(inFamily ? "Tự động xác minh khớp SĐT hồ sơ gia đình" : null)
+                .build();
+        l = links.save(l);
+        if (inFamily) {
+            jdbc.update("UPDATE student_family_members SET guardian_user_id = ? WHERE student_id = ? AND phone = ?",
+                    guardian.getUser().getId(), student.getId(), normPhone);
+        }
+        event(p, inFamily ? "GUARDIAN_LINK_AUTO_VERIFIED" : "GUARDIAN_LINK_REQUESTED", l.getId());
+        return linkDto(l, inFamily);
     }
+
     public List<GuardianLinkDto> myLinks(UserPrincipal p) {
-        if(!access.role(p,"guardian")) AcademicAccess.denied(); var g=required(guardians.findByUserId(p.getId()));
-        return links.findByGuardianId(g.getId()).stream().map(l -> linkDto(l,"VERIFIED".equals(l.getStatus()))).toList();
+        if (!access.role(p, "guardian")) AcademicAccess.denied();
+        var g = required(guardians.findByUserId(p.getId()));
+        return links.findByGuardianId(g.getId()).stream().map(l -> linkDto(l, "VERIFIED".equals(l.getStatus()))).toList();
     }
-    public List<GuardianLinkDto> pendingLinks(String status,UserPrincipal p) {
-        access.manage(p); return links.findByStatus(status).stream().map(l -> linkDto(l,true)).toList();
+
+    public List<GuardianLinkDto> pendingLinks(String status, Long classId, UserPrincipal p) {
+        boolean isSchoolManager = access.schoolReader(p);
+        Set<Long> homeroomClasses = Set.of();
+        if (!isSchoolManager) {
+            homeroomClasses = homeroomClassIds(p);
+            if (homeroomClasses.isEmpty()) {
+                AcademicAccess.denied();
+            }
+            if (classId != null && !homeroomClasses.contains(classId)) {
+                AcademicAccess.denied();
+            }
+        }
+        List<GuardianStudentLink> raw = (status == null || status.isBlank() || "ALL".equalsIgnoreCase(status))
+                ? links.findAll(Sort.by(Sort.Direction.DESC, "createdAt"))
+                : links.findByStatus(status.trim().toUpperCase(Locale.ROOT));
+
+        Set<Long> allowedHomerooms = homeroomClasses;
+        return raw.stream()
+                .map(l -> linkDto(l, true))
+                .filter(dto -> classId == null || classId.equals(dto.classId()))
+                .filter(dto -> isSchoolManager || (dto.classId() != null && allowedHomerooms.contains(dto.classId())))
+                .toList();
     }
-    @Transactional public GuardianLinkDto decideLink(LinkDecision r,UserPrincipal p) {
-        access.manage(p); var l=required(links.findForUpdate(r.linkId()));
-        if(l.getGuardian().getUser().getId().equals(p.getId())) throw invalid("Người xác minh phải độc lập với người yêu cầu");
-        if(!"PENDING".equals(l.getStatus()) && !("VERIFIED".equals(l.getStatus()) && "REJECTED".equals(r.status()))) throw invalid("Liên kết không còn chờ duyệt");
-        l.setStatus(r.status()); l.setVerifiedBy(p.getId()); l.setVerifiedAt(Instant.now()); l.setVerificationNotes(r.verificationNotes().trim());
-        event(p,"GUARDIAN_LINK_"+r.status(),l.getId()); return linkDto(l,true);
+
+    @Transactional
+    public GuardianLinkDto decideLink(LinkDecision r, UserPrincipal p) {
+        var l = required(links.findForUpdate(r.linkId()));
+        if (!access.schoolReader(p)) {
+            Set<Long> ownClasses = homeroomClassIds(p);
+            Long studentCurrentClassId = findStudentCurrentClassId(l.getStudent().getId());
+            if (studentCurrentClassId == null || !ownClasses.contains(studentCurrentClassId)) {
+                AcademicAccess.denied();
+            }
+        }
+        if (l.getGuardian().getUser().getId().equals(p.getId())) {
+            throw invalid("Người xác minh phải độc lập với người yêu cầu");
+        }
+        if (!"PENDING".equals(l.getStatus()) && !("VERIFIED".equals(l.getStatus()) && "REJECTED".equals(r.status()))) {
+            throw invalid("Liên kết không còn chờ duyệt");
+        }
+        l.setStatus(r.status());
+        l.setVerifiedBy(p.getId());
+        l.setVerifiedAt(Instant.now());
+        l.setVerificationNotes(r.verificationNotes().trim());
+
+        if ("VERIFIED".equals(r.status())) {
+            Long guardianUserId = l.getGuardian().getUser().getId();
+            String gPhone = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer
+                    .normalize(l.getGuardian().getUser().getPhone());
+            String gName = l.getGuardian().getUser().getFullName();
+            String gEmail = l.getGuardian().getUser().getEmail();
+            Integer existingFm = gPhone == null ? 0 : jdbc.queryForObject(
+                    "SELECT count(*) FROM student_family_members WHERE student_id = ? AND phone = ?",
+                    Integer.class, l.getStudent().getId(), gPhone);
+            if (existingFm != null && existingFm > 0) {
+                jdbc.update("UPDATE student_family_members SET guardian_user_id = ? WHERE student_id = ? AND phone = ?",
+                        guardianUserId, l.getStudent().getId(), gPhone);
+            } else {
+                String fmRel = Set.of("FATHER", "MOTHER", "GUARDIAN", "OTHER").contains(l.getRelationship())
+                        ? l.getRelationship() : "GUARDIAN";
+                jdbc.update("""
+                        INSERT INTO student_family_members(student_id, relation, full_name, phone, email, is_primary_contact, guardian_user_id)
+                        VALUES (?, ?, ?, ?, ?, FALSE, ?)
+                        """, l.getStudent().getId(), fmRel, gName, gPhone, gEmail, guardianUserId);
+            }
+        } else if ("REJECTED".equals(r.status())) {
+            jdbc.update("UPDATE student_family_members SET guardian_user_id = NULL WHERE student_id = ? AND guardian_user_id = ?",
+                    l.getStudent().getId(), l.getGuardian().getUser().getId());
+        }
+
+        event(p, "GUARDIAN_LINK_" + r.status(), l.getId());
+        return linkDto(l, true);
+    }
+
+    private Set<Long> homeroomClassIds(UserPrincipal p) {
+        Set<Long> ids = new HashSet<>();
+        for (var c : classes.findByHomeroomTeacherId(p.getId())) {
+            if (access.homeroom(p, c.getId())) {
+                ids.add(c.getId());
+            }
+        }
+        return ids;
+    }
+
+    private Long findStudentCurrentClassId(Long studentId) {
+        List<Long> ids = jdbc.queryForList("""
+                SELECT e.class_id
+                FROM enrollments e
+                JOIN academic_years ay ON ay.id = e.academic_year_id
+                WHERE e.student_id = ? AND e.status = 'STUDYING'
+                ORDER BY ay.is_current DESC, ay.start_date DESC
+                LIMIT 1
+                """, Long.class, studentId);
+        return ids.isEmpty() ? null : ids.getFirst();
     }
 }

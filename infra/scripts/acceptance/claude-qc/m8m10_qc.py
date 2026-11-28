@@ -49,7 +49,7 @@ chk('Diem thi GK lech so diem (cot GK attempt 1)', """select count(*) from exam_
   join scores sc on sc.assessment_id=a.id and sc.student_id=c.student_id and sc.attempt=1
   where e.exam_type='MIDTERM' and c.score_value is not null and sc.value is not null and sc.value<>c.score_value""", '0')
 chk('Ky CK da co diem (phai chua)', "select count(*) from exam_candidates c join exam_sessions e on e.id=c.session_id where e.exam_type='FINAL' and (c.score_value is not null or c.comment_value is not null)", '0')
-chk('Diem danh buoi HS 0350 nam nay', "select count(*) from attendance_records ar join attendance_sessions s on s.id=ar.session_id join terms t on t.id=s.term_id join academic_years y on y.id=t.academic_year_id where y.is_current and ar.student_id=(select id from users where username='demo_school_student_0350')")
+chk('Diem danh buoi HS 0350 nam nay', "select count(*) from attendance_records ar join attendance_sessions s on s.id=ar.session_id join terms t on t.id=s.term_id join academic_years y on y.id=t.academic_year_id where y.is_current and ar.student_id=(select id from users where username in ('DS-HS-0350','demo_school_student_0350') limit 1)")
 # ---------- M10 ----------
 chk('Dot tuyen sinh', "select string_agg(intake_year||':'||status||':demo='||demo,', ' order by intake_year) from admission_campaigns")
 chk('Ho so 2026 theo trang thai', "select string_agg(status||'='||n,',') from (select a.status,count(*) n from admission_applications a join admission_campaigns c on c.id=a.campaign_id where c.intake_year=2026 group by 1 order by 1) s")

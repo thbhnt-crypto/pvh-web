@@ -82,6 +82,9 @@ public class AcademicController {
     @PostMapping("/guardians/link-requests") @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<GuardianLinkDto> link(@Valid @RequestBody LinkRequest r,Authentication a) { return ApiResponse.created(service.requestLink(r,p(a))); }
     @GetMapping("/guardians/my-links") public ApiResponse<List<GuardianLinkDto>> myLinks(Authentication a) { return ApiResponse.ok(service.myLinks(p(a))); }
-    @GetMapping("/guardians/links") public ApiResponse<List<GuardianLinkDto>> links(@RequestParam(defaultValue="PENDING") String status,Authentication a) { return ApiResponse.ok(service.pendingLinks(status,p(a))); }
+    @GetMapping("/guardians/links") public ApiResponse<List<GuardianLinkDto>> links(
+            @RequestParam(defaultValue="PENDING") String status,
+            @RequestParam(required=false) Long classId,
+            Authentication a) { return ApiResponse.ok(service.pendingLinks(status,classId,p(a))); }
     @PostMapping("/guardians/verify-link") public ApiResponse<GuardianLinkDto> verifyLink(@Valid @RequestBody LinkDecision r,Authentication a) { return ApiResponse.ok(service.decideLink(r,p(a))); }
 }

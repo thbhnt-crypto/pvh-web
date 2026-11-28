@@ -371,15 +371,17 @@ BEGIN
         OR to_regclass('public.graduation_archive_years') IS NULL
         OR to_regclass('public.sdo_reporting_periods') IS NULL
         OR to_regclass('public.class_emulation_entries') IS NULL
-        OR to_regclass('public.staff_substitutions') IS NULL THEN
-        RAISE EXCEPTION 'Cần migrations CODEX-M11, CODEX-M12B (V47-V48) và AGY-BE-M12A (V49) trước khi nạp dữ liệu' USING ERRCODE='P2530';
+        OR to_regclass('public.staff_substitutions') IS NULL
+        OR to_regclass('public.user_login_aliases') IS NULL
+        OR to_regclass('public.account_activation_tokens') IS NULL THEN
+        RAISE EXCEPTION 'Cần migrations CODEX-M11, CODEX-M12B (V47-V48), AGY-BE-M12A (V49) và M13 (V50) trước khi nạp dữ liệu' USING ERRCODE='P2530';
     END IF;
 END
 $m11_schema_guard$;
 """
         if args.verify:
             verify_milestones = [(HERE / name).read_text(encoding="utf-8")
-                                 for name in ("verify_m10.sql", "verify_m11.sql", "verify_m12b.sql", "verify_m12a.sql")]
+                                 for name in ("verify_m10.sql", "verify_m11.sql", "verify_m12b.sql", "verify_m12a.sql", "verify_m13.sql")]
             sql = "\n".join(["BEGIN READ ONLY;", guard, verify, *verify_milestones, "COMMIT;"])
         else:
             vnhsge_path = Path(args.vnhsge_dir)
@@ -419,9 +421,9 @@ $m11_schema_guard$;
                 .replace("{{m5_copy}}", m5_copy)
             )
             reset = "\n".join((HERE / name).read_text(encoding="utf-8")
-                              for name in ("reset_m12a.sql", "reset_m12b.sql", "reset_m11.sql", "reset_m10.sql", "reset.sql")) if args.reset else ""
+                              for name in ("reset_m13.sql", "reset_m12a.sql", "reset_m12b.sql", "reset_m11.sql", "reset_m10.sql", "reset.sql")) if args.reset else ""
             extensions = [(HERE / name).read_text(encoding="utf-8")
-                          for name in ("seed_m10.sql", "seed_m9.sql", "seed_m11.sql", "seed_m12b.sql", "seed_m12a.sql")]
+                          for name in ("seed_m10.sql", "seed_m9.sql", "seed_m11.sql", "seed_m12b.sql", "seed_m12a.sql", "seed_m13.sql")]
             sql = "\n".join(["BEGIN;", guard, "SELECT pg_advisory_xact_lock(96125027);",
                              seed.replace("{{reset}}", reset), *extensions, "COMMIT;"])
     except ValueError as failure:
@@ -450,12 +452,13 @@ $m11_schema_guard$;
         return result.returncode
     output = result.stdout.decode("utf-8").strip()
     if args.verify:
-        original, m10, m11, m12b, m12a = (json.loads(line) for line in output.splitlines() if line.strip())
+        original, m10, m11, m12b, m12a, m13 = (json.loads(line) for line in output.splitlines() if line.strip())
         original["checks"].update(m10["checks"])
         original["checks"].update(m11["checks"])
         original["checks"].update(m12b["checks"])
         original["checks"].update(m12a["checks"])
-        original["milestones"] = {"M10": m10, "M11": m11, "M12B": m12b, "M12A": m12a}
+        original["checks"].update(m13["checks"])
+        original["milestones"] = {"M10": m10, "M11": m11, "M12B": m12b, "M12A": m12a, "M13": m13}
         print(json.dumps(original, ensure_ascii=False, sort_keys=True))
         return 0 if all(original["checks"].values()) else 3
     print(output)

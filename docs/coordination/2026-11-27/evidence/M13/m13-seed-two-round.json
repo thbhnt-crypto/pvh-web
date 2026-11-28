@@ -1,0 +1,23 @@
+﻿{
+  "r1_pass": "56/56",
+  "r2_pass": "56/56",
+  "failed1": {},
+  "failed2": {},
+  "base_tables_total": 77,
+  "table_diffs": [],
+  "milestone_sha_equal": {
+    "M10": true,
+    "M11": true,
+    "M12A": true,
+    "M12B": true,
+    "M13": true
+  },
+  "m13_counts": {
+    "pendingGvcnLinks": 6,
+    "siblingParentAccounts": 25,
+    "studyingStudents": 504,
+    "unactivatedDemoAccounts": 10,
+    "verifiedParentAccounts": 479
+  },
+  "m13_sha256": "5ed7caaff376fa2fe6f0acec615ec8373ed4bd6bff3df2d03731523932593a18"
+}

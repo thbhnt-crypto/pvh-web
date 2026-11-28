@@ -32,12 +32,17 @@ public final class AcademicDtos {
     public record EnrollmentDto(Long id, Long studentId, Long academicYearId, Long classId, String status, LocalDate enrollDate) {}
     public record EnrollmentInput(@NotNull Long academicYearId, @NotNull Long classId,
             @NotBlank @Pattern(regexp="STUDYING|TRANSFERRED|GRADUATED|DROPPED") String status) {}
-    public record LinkRequest(@NotNull Long studentId, @NotBlank @Pattern(regexp="FATHER|MOTHER|SPONSOR|OTHER") String relationship) {}
-    public record LinkDecision(@NotNull Long linkId, @NotBlank @Pattern(regexp="VERIFIED|REJECTED") String status,
-            @NotBlank @Size(max=2000) String verificationNotes) {}
-    public record GuardianLinkDto(Long id, Long guardianId, String guardianName, Long studentId,
-            String studentCode, String studentName, String relationship, String status, Long verifiedBy,
-            Instant verifiedAt, String verificationNotes, Instant createdAt) {}
+    public record LinkRequest(
+            @NotBlank(message = "Vui lòng nhập mã học sinh") @Pattern(regexp = "[A-Za-z0-9_-]{1,32}") String studentCode,
+            @NotNull(message = "Vui lòng chọn ngày sinh của học sinh") @Past LocalDate studentDateOfBirth,
+            @NotBlank @Pattern(regexp = "FATHER|MOTHER|GUARDIAN|SPONSOR|OTHER") String relationship) {}
+    public record LinkDecision(@NotNull Long linkId, @NotBlank @Pattern(regexp = "VERIFIED|REJECTED") String status,
+            @NotBlank @Size(max = 2000) String verificationNotes) {}
+    public record GuardianLinkDto(Long id, Long guardianId, Long guardianUserId, String guardianName,
+            String guardianPhone, String guardianEmail, Long studentId,
+            String studentCode, String studentName, Long classId, String className,
+            String relationship, String status, String source, boolean inFamilyRecord,
+            Long verifiedBy, Instant verifiedAt, String verificationNotes, Instant createdAt) {}
     public record CsvError(int row, String field, String message) {}
     public record CsvResult(boolean valid, int totalRows, int acceptedRows, List<CsvError> errors, int importedCount) {}
 }

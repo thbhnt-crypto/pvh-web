@@ -124,6 +124,7 @@ public class AttendanceService {
     private Specification<AttendanceRecord> recordScope(Long classId,Long studentId,LocalDate from,LocalDate to,String status,UserPrincipal p) {
         var visible=readableClasses(p); var personal=access.personalStudents(p);
         if(classId!=null && !visible.contains(classId) && personal.isEmpty()) AcademicAccess.denied();
+        if(studentId!=null && visible.isEmpty() && !personal.contains(studentId)) AcademicAccess.denied();
         return (root,query,cb) -> {
             var s=root.get("session"); var predicates=new ArrayList<Predicate>();
             predicates.add(cb.or(visible.isEmpty()?cb.disjunction():s.get("schoolClass").get("id").in(visible),personal.isEmpty()?cb.disjunction():root.get("student").get("id").in(personal)));
@@ -166,6 +167,7 @@ public class AttendanceService {
     }
     public Page<LeaveDto> leaves(Long classId,Long studentId,String status,int page,int size,UserPrincipal p) {
         var personal=access.personalStudents(p); var visible=readableClasses(p);
+        if(studentId!=null && visible.isEmpty() && !personal.contains(studentId)) AcademicAccess.denied();
         Specification<LeaveRequest> spec=(root,query,cb) -> {
             var predicates=new ArrayList<Predicate>(); predicates.add(cb.or(personal.isEmpty()?cb.disjunction():root.get("studentId").in(personal),visible.isEmpty()?cb.disjunction():root.get("classId").in(visible)));
             if(classId!=null) predicates.add(cb.equal(root.get("classId"),classId)); if(studentId!=null) predicates.add(cb.equal(root.get("studentId"),studentId)); if(status!=null) predicates.add(cb.equal(root.get("status"),status));
