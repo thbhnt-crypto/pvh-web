@@ -198,15 +198,28 @@ export const UserModal: React.FC<UserModalProps> = ({ open, onClose, onSuccess }
         {/* Password */}
         <div style={{ marginBottom: 16 }}>
           <label style={{ display: 'block', fontWeight: 600, marginBottom: 4, fontSize: '13px', color: '#173B5B' }}>
-            Mật khẩu khởi tạo ban đầu (Tùy chọn)
+            Mật khẩu khởi tạo ban đầu <span style={{ color: '#E02424' }}>*</span>
           </label>
           <Controller
             name="password"
             control={control}
+            rules={{
+              required: 'Vui lòng nhập mật khẩu khởi tạo ban đầu',
+              minLength: { value: 8, message: 'Mật khẩu tối thiểu 8 ký tự' },
+            }}
             render={({ field }) => (
-              <Input.Password {...field} placeholder="Nếu để trống, hệ thống tự cấp mật khẩu ngẫu nhiên" />
+              <Input.Password
+                {...field}
+                placeholder="Tối thiểu 8 ký tự (VD: Staff@123)"
+                status={errors.password ? 'error' : ''}
+              />
             )}
           />
+          {errors.password && (
+            <span style={{ color: '#E02424', fontSize: '12px', marginTop: 2, display: 'block' }}>
+              {errors.password.message}
+            </span>
+          )}
           <span style={{ fontSize: '11px', color: '#64748B', display: 'block', marginTop: 4 }}>
             * Tài khoản do Admin khởi tạo sẽ có cờ <code>mustChangePassword: true</code> và yêu cầu đổi mật khẩu ở lần đăng nhập đầu tiên.
           </span>

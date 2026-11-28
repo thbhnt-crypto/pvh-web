@@ -335,11 +335,14 @@ export const DeptMeetingsPanel: React.FC<DeptMeetingsPanelProps> = ({
                 key: 'attendance',
                 width: 140,
                 align: 'center',
-                render: (_, r) => (
-                  <Tag color="blue">
-                    {r.presentCount ?? 0} / {r.totalAttendees ?? members.length} có mặt
-                  </Tag>
-                ),
+                render: (_, r) =>
+                  r.status === 'SCHEDULED' && (r.presentCount ?? 0) === 0 ? (
+                    <Tag>Chưa điểm danh</Tag>
+                  ) : (
+                    <Tag color="blue">
+                      {r.presentCount ?? 0} / {r.totalAttendees ?? members.length} có mặt
+                    </Tag>
+                  ),
               },
               {
                 title: 'Trạng thái',
@@ -421,7 +424,11 @@ export const DeptMeetingsPanel: React.FC<DeptMeetingsPanelProps> = ({
               }))}
             />
           </Form.Item>
-          <Form.Item name="agenda" label="Nội dung dự kiến (Agenda)">
+          <Form.Item
+            name="agenda"
+            label="Nội dung dự kiến (Agenda)"
+            rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập nội dung dự kiến buổi họp' }]}
+          >
             <Input.TextArea rows={3} maxLength={2000} />
           </Form.Item>
         </Form>
