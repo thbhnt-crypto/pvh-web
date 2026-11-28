@@ -1,4 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test';
+import { formatPoints } from '../src/features/ngan-hang-de/labels';
 import { libraryPath, libraryUrlRegex } from '../src/features/thu-vien/constants';
 import { attachEvidenceGuards, evidence } from './support/evidence';
 
@@ -204,6 +205,30 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       await page.goto('/portal/so-diem');
       await expect(page.getByRole('heading', { name: /Sổ điểm Thông tư 22/i })).toBeVisible();
       await expect(page.getByText(/105 tiết\/năm/i)).toBeVisible();
+
+      // Đối chiếu số liệu ĐTBmhk trên giao diện khớp API backend (/api/v1/gradebooks)
+      const yearsRes = await fetchJsonWithSession(page, '/api/v1/academic-years');
+      const curYear =
+        (yearsRes.body?.data ?? []).find((y: { isCurrent?: boolean }) => y.isCurrent) ??
+        yearsRes.body?.data?.[0];
+      const termsRes = await fetchJsonWithSession(page, `/api/v1/academic-years/${curYear.id}/terms`);
+      const curTerm =
+        (termsRes.body?.data ?? []).find((t: { isCurrent?: boolean }) => t.isCurrent) ??
+        termsRes.body?.data?.[0];
+      const gbRes = await fetchJsonWithSession(
+        page,
+        `/api/v1/gradebooks?classId=1&subjectId=TOAN&termId=${curTerm.id}`,
+      );
+      const sampleWithAvg = (gbRes.body?.data?.students ?? []).find(
+        (s: { termAverage?: number | null }) => typeof s.termAverage === 'number',
+      );
+      if (sampleWithAvg) {
+        const stuRow = page.locator('tr.ant-table-row', { hasText: sampleWithAvg.studentCode }).first();
+        if ((await stuRow.count()) > 0) {
+          await expect(stuRow).toContainText(Number(sampleWithAvg.termAverage).toFixed(1));
+        }
+      }
+
       await evidence(page, 'NV-03', 1, 'R-GVBM', 'so-diem-tt22-cong-thuc-chuan');
 
       await page.setViewportSize({ width: 390, height: 844 });
@@ -283,6 +308,15 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
 
       await page.goto('/portal/thu-vien?tab=desk');
       await expect(page.getByText(/Quầy Giao sách mượn/i)).toBeVisible();
+
+      // Đối chiếu số liệu quá hạn & late_days với API backend (/api/v1/library/loans?status=OVERDUE)
+      const overdueRes = await fetchJsonWithSession(page, '/api/v1/library/loans?status=OVERDUE&page=0&size=5');
+      expect(overdueRes.status).toBe(200);
+      const firstOverdue = overdueRes.body?.data?.[0] ?? overdueRes.body?.data?.items?.[0];
+      if (firstOverdue && typeof firstOverdue.lateDays === 'number') {
+        expect(firstOverdue.lateDays).toBeGreaterThan(0);
+      }
+
       await evidence(page, 'NV-05', 3, 'R-THU', 'quay-thu-thu-muon-tra-1440');
 
       // Kiểm 390px quầy thủ thư không tràn ngang, thao tác chạm
@@ -614,11 +648,16 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
 
         await page.locator('.ant-drawer-close').first().click();
 
-        // Xem thống kê phổ điểm 10 khoảng & tỉ lệ đúng từng câu
+        // Xem thống kê phổ điểm 10 khoảng & tỉ lệ đúng từng câu + đối chiếu khớp API /statistics
+        const statsApiRes = await fetchJsonWithSession(page, `/api/v1/exambank/exams/${createdExamId}/statistics`);
+        expect(statsApiRes.status).toBe(200);
+        const expectedAvg = formatPoints(statsApiRes.body?.data?.averageScore ?? 0);
+
         await examRow.getByRole('button', { name: 'Thống kê' }).click();
         const statsModal = page.locator('.ant-modal').last();
         await expect(statsModal.getByText(/Phổ điểm 10 khoảng/i)).toBeVisible();
         await expect(statsModal.getByText(/Tỉ lệ làm đúng theo từng câu hỏi/i)).toBeVisible();
+        await expect(statsModal).toContainText(expectedAvg);
         await evidence(page, 'NHD-05', 9, 'R-GVBM', 'thong-ke-pho-diem-va-ti-le-dung-tung-cau');
         await statsModal.getByRole('button', { name: 'Đóng thống kê' }).click();
 

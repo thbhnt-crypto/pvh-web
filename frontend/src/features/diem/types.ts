@@ -12,7 +12,15 @@ export type Tt22Level = 'TOT' | 'KHA' | 'DAT' | 'CHUA_DAT';
 
 export type StudentTitle = 'HS_XUAT_SAC' | 'HS_GIOI' | null;
 
-export type PromotionStatus = 'LEN_LOP' | 'REN_LUYEN_HE' | 'KIEM_TRA_LAI' | 'O_LAI' | null;
+export type PromotionStatus =
+  | 'LEN_LOP'
+  | 'REN_LUYEN_HE'
+  | 'KIEM_TRA_LAI'
+  | 'REN_LUYEN_HE_VA_KIEM_TRA_LAI'
+  | 'O_LAI'
+  | 'O_LAI_LOP'
+  | (string & {})
+  | null;
 
 export type SignoffStatus = 'UNSIGNED' | 'SIGNED' | 'NEEDS_RESIGN';
 
