@@ -42,7 +42,7 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | 6 | M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | KH6 mức 1 | +1,5 giờ |
 | 7 | M12 | Thi đua nề nếp; văn thư; nghỉ phép CB; họp PH | KH6 mức 2 | +2 giờ |
 | 8 | M13 | Đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo Sở | KH6 mức 3 | +2 giờ |
-| 9 | NT-6 | Nghiệm thu bổ sung toàn bộ KH5 + KH6 | — | +1 giờ |
+| 9 | [NT-6](tasks/NT-6.md) | Nghiệm thu cuối KH5 + KH6: **chụp lại minh chứng** + **kiểm thử CSDL** (migration sạch, toàn vẹn, EXPLAIN truy vấn nặng + chỉ mục, log truy vấn chậm, 0 lỗi, seed/verify, sao lưu) | — | +1,5 giờ |
 Quy tắc: xong mốc → báo cáo → Claude kiểm + gộp → Claude nhắn "giao mốc tiếp" (không tự nhảy mốc khi chưa gộp).
 
 ## Đã xong
