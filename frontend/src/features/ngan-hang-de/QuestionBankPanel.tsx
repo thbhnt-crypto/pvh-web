@@ -134,8 +134,9 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
 
   // Import Modal
   const [importModalOpen, setImportModalOpen] = useState<boolean>(false);
+  const defaultSubjectId = subjects.find((s) => s.id === 'TOAN')?.id ?? subjects[0]?.id ?? 'TOAN';
   const [importFormat, setImportFormat] = useState<ImportFileFormat>('CSV');
-  const [importSubjectId, setImportSubjectId] = useState<string>(subjects[0]?.id ?? 'TOAN');
+  const [importSubjectId, setImportSubjectId] = useState<string>(defaultSubjectId);
   const [importGrade, setImportGrade] = useState<number>(12);
   const [importTopic, setImportTopic] = useState<string>('');
   const [importFile, setImportFile] = useState<File | null>(null);
@@ -187,7 +188,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
     setUploadedMediaIds([]);
     form.resetFields();
     form.setFieldsValue({
-      subjectId: subjectId ?? subjects[0]?.id ?? 'TOAN',
+      subjectId: subjectId ?? defaultSubjectId,
       grade: grade ?? 12,
       type: 'MCQ',
       difficulty: 'NB',

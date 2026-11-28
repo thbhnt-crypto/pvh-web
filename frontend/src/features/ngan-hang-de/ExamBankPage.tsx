@@ -78,7 +78,7 @@ export const ExamBankPage: React.FC = () => {
     );
   }
 
-  const subjects = subjectsQuery.data ?? [];
+  const subjects = (subjectsQuery.data ?? []).filter((s) => s.id !== 'CHUYEN_DE');
   const terms = termsQuery.data ?? [];
   const classes = classesQuery.data?.items ?? [];
 

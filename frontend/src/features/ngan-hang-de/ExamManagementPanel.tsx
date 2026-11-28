@@ -114,11 +114,12 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
   const [page, setPage] = useState<number>(0);
   const [pageSize, setPageSize] = useState<number>(15);
 
+  const defaultSubjectId = subjects.find((s) => s.id === 'TOAN')?.id ?? subjects[0]?.id ?? 'TOAN';
   // Matrix Generate Modal
   const [matrixModalOpen, setMatrixModalOpen] = useState<boolean>(false);
   const [matrixTitle, setMatrixTitle] = useState<string>('');
   const [matrixDescription, setMatrixDescription] = useState<string>('');
-  const [matrixSubjectId, setMatrixSubjectId] = useState<string>(subjects[0]?.id ?? 'TOAN');
+  const [matrixSubjectId, setMatrixSubjectId] = useState<string>(defaultSubjectId);
   const [matrixGrade, setMatrixGrade] = useState<number>(12);
   const [matrixTermId, setMatrixTermId] = useState<number | undefined>(terms[0]?.id);
   const [matrixExamType, setMatrixExamType] = useState<ExamType>('MOCK');
@@ -316,7 +317,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
     setEditingExam(null);
     setManualTitle('');
     setManualDesc('');
-    setManualSubjectId(subjectId ?? subjects[0]?.id ?? 'TOAN');
+    setManualSubjectId(subjectId ?? defaultSubjectId);
     setManualGrade(grade ?? 12);
     setManualTermId(terms[0]?.id);
     setManualExamType('PRACTICE');
@@ -661,7 +662,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
               icon={<Sparkles size={16} />}
               onClick={() => {
                 setMatrixError(null);
-                setMatrixSubjectId(subjectId ?? subjects[0]?.id ?? 'TOAN');
+                setMatrixSubjectId(subjectId ?? defaultSubjectId);
                 setMatrixGrade(grade ?? 12);
                 setMatrixTermId(terms[0]?.id);
                 setMatrixModalOpen(true);

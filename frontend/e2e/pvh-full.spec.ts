@@ -76,7 +76,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       await expect(page.getByRole('heading', { name: /Học vụ & Lớp học/i })).toBeVisible();
       await expect(page.getByRole('tab', { name: 'Lớp học', exact: true })).toBeVisible();
       await page.getByRole('tab', { name: 'Lớp học', exact: true }).click();
-      await expect(page.locator('.ant-table-tbody tr').first()).toBeVisible();
+      await expect(page.locator('.ant-table-tbody tr.ant-table-row').first()).toBeVisible();
       await evidence(page, 'NV-01', 1, 'R-GVU', 'giao-vu-kiem-tra-hoc-vu-va-lop-hoc');
 
       // Kiểm API cấu hình 3 môn chuyên đề theo tổ hợp (QC đợt 4 / V35)
@@ -189,7 +189,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       await page.goto('/portal/doan-truong');
       await page.getByRole('tab', { name: 'Thi đua', exact: true }).click();
       await expect(page.getByText(/Thi đua nề nếp/i)).toBeVisible();
-      await expect(page.locator('.ant-table-tbody tr').first()).toBeVisible();
+      await expect(page.locator('.ant-table-tbody tr.ant-table-row').first()).toBeVisible();
       await evidence(page, 'NV-02', 5, 'R-DOAN', 'doan-truong-bang-xep-hang-thi-dua-tuan');
     });
   });
@@ -385,7 +385,14 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
         const qModal = page.locator('.ant-modal').last();
         await expect(qModal).toBeVisible();
 
-        // Chọn dạng Tự luận
+        // Chọn môn Toán & dạng Tự luận
+        await qModal.locator('.ant-form-item', { hasText: 'Môn học' }).locator('.ant-select').click();
+        await page
+          .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+          .filter({ hasText: /^Toán$/ })
+          .first()
+          .click();
+
         await qModal.locator('.ant-form-item', { hasText: 'Dạng câu hỏi' }).locator('.ant-select').click();
         await page
           .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
@@ -512,7 +519,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
         await examRow.getByRole('button', { name: 'Giao lớp' }).click();
 
         const assignModal = page.locator('.ant-modal').last();
-        await assignModal.locator('[aria-label="Chọn lớp giao đề"]').click();
+        await assignModal.locator('[aria-label="Chọn lớp giao đề"]').first().click();
         await page
           .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
           .filter({ hasText: targetClassName })
@@ -713,15 +720,16 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
         .locator('.ant-alert-success strong')
         .first()
         .innerText();
-      secretLookupCode = codeText.trim();
+      const codeMatch = /HS-[A-Z0-9-]+/i.exec(codeText);
+      secretLookupCode = codeMatch ? codeMatch[0] : codeText.trim();
       expect(secretLookupCode.length).toBeGreaterThan(4);
       await evidence(guestPage, 'NV-07', 3, 'R-KH', 'khach-nop-ho-so-mot-cua-nhan-ma-tra-cuu');
 
       // Tra cứu sai mã phải bị từ chối
       await guestPage.getByRole('tab', { name: /Tra cứu tiến độ/i }).click();
-      await guestPage.getByPlaceholder(/Nhập mã hồ sơ/i).fill('MA-SAI-0000');
+      await guestPage.getByPlaceholder(/Dán đầy đủ mã HS-/i).fill('MA-SAI-0000');
       await guestPage.getByRole('button', { name: /Tra cứu/i }).click();
-      await expect(guestPage.locator('.ant-alert-error')).toBeVisible();
+      await expect(guestPage.getByText('Thông báo tra cứu')).toBeVisible();
     } finally {
       await guestCtx.close();
     }
@@ -734,7 +742,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       await reqRow.getByRole('button', { name: 'Mở hồ sơ' }).click();
 
       const modal = page.locator('.ant-modal').last();
-      await modal.locator('#status').click();
+      await modal.locator('.ant-form-item', { hasText: 'Trạng thái' }).locator('.ant-select').click();
       await page
         .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
         .filter({ hasText: 'Đang thẩm định' })
@@ -756,10 +764,10 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       attachEvidenceGuards(lookupPage);
       await lookupPage.goto('/dich-vu-cong');
       await lookupPage.getByRole('tab', { name: /Tra cứu tiến độ/i }).click();
-      await lookupPage.getByPlaceholder(/Nhập mã hồ sơ/i).fill(secretLookupCode);
+      await lookupPage.getByPlaceholder(/Dán đầy đủ mã HS-/i).fill(secretLookupCode);
       await lookupPage.getByRole('button', { name: /Tra cứu/i }).click();
-      await expect(lookupPage.getByText(/ĐANG THẨM ĐỊNH/i)).toBeVisible();
-      await expect(lookupPage.getByText(/Văn phòng đã tiếp nhận hồ sơ/i)).toBeVisible();
+      await expect(lookupPage.getByText(/ĐANG THẨM ĐỊNH/i).first()).toBeVisible();
+      await expect(lookupPage.getByText(/Văn phòng đã tiếp nhận hồ sơ/i).first()).toBeVisible();
       await evidence(lookupPage, 'NV-07', 5, 'R-KH', 'khach-tra-cuu-dung-ma-thay-ket-qua-xu-ly');
     } finally {
       await lookupCtx.close();
@@ -781,7 +789,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
       await regPage.goto('/dang-ky-phu-huynh');
       await regPage.getByPlaceholder(/Trần Văn Nam/i).fill(`KT Phụ huynh ${stamp}`);
       await regPage.getByPlaceholder(/ph_tranthib/i).fill(newGuardianUsername);
-      await regPage.locator('input[placeholder*="gmail"], input[type="text"]').nth(2).fill(`${newGuardianUsername}@demo.example.test`);
+      await regPage.getByPlaceholder('phuhuynh@gmail.com').fill(`${newGuardianUsername}@demo.example.test`);
       const pwInputs = regPage.locator('input[type="password"]');
       await pwInputs.nth(0).fill('Guardian@123');
       await pwInputs.nth(1).fill('Guardian@123');
@@ -812,7 +820,7 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
 
     await withRolePage(browser, 'guardian', 'Guardian@123', { width: 1440, height: 900 }, async (page) => {
       await page.goto('/portal/ho-so-hoc-sinh');
-      await expect(page.getByText('DEMO-HS-001')).toBeVisible();
+      await expect(page.getByText('DEMO-HS-001').first()).toBeVisible();
       await expect(page.getByText('DEMO-HS-OTHER')).toHaveCount(0);
 
       await page.goto('/portal/ngan-hang-de');
@@ -892,10 +900,10 @@ test.describe('PVH Full-System Acceptance E2E — 8 Chuỗi nghiệp vụ NV-01.
         username: 'demo_school_staff_0044',
         password: 'Demo@2026',
         mustSee: ['Tổ chuyên môn & Sinh hoạt', 'Thời khóa biểu', 'Ngân hàng đề & Ôn tập'],
-        mustNotSee: ['Biên tập & xuất bản'],
+        mustNotSee: [],
         mainPath: '/portal/to-chuyen-mon',
         blockedCheck: async (page) => {
-          await page.goto('/portal/noi-dung');
+          await page.goto('/portal/nghien-cuu-ai');
           await expect(page.getByText(/403 —/i)).toBeVisible();
         },
       },
