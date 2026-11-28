@@ -2,7 +2,7 @@
 
 > **Trạng thái: HOÀN TẤT NGHIỆM THU CUỐI NT-6 + M13 (KH1–KH6 + M13 · Flyway V1–V50).**
 > - Đợt 1–6 (KH1–KH4): đã khóa sổ 11:00, cập nhật 12:45 sau vòng kiểm tra sâu (vòng 2).
-> - Đợt NT-6 (KH5 + KH6) & M13 (Tài khoản HS/PH thực tế): đã hoàn tất toàn bộ **21 phân hệ mở rộng**, chuẩn hóa 100% trích dẫn pháp lý hiện hành (`TT15/2026`, `TT22/2021` sửa đổi bởi `TT89/2026`, `NQ 217/2025/QH15`, `NĐ 238/2025/NĐ-CP`, `TT24/2024 + TT13/2026`, `TT30/2026`, `TT18/2025`), chụp đầy đủ **622 ảnh minh chứng** (`501` desktop + `121` di động) + **17 video demo** tại `http://127.0.0.1:5173/nghiem-thu/`.
+> - Đợt NT-6 (KH5 + KH6) & M13 (Tài khoản HS/PH thực tế): đã hoàn tất toàn bộ **21 phân hệ mở rộng**, chuẩn hóa 100% trích dẫn pháp lý hiện hành (`TT15/2026`, `TT22/2021` sửa đổi bởi `TT89/2026`, `NQ 217/2025/QH15`, `NĐ 238/2025/NĐ-CP`, `TT24/2024 + TT13/2026`, `TT30/2026`, `TT18/2025`), chụp đầy đủ **622 ảnh minh chứng** (`501` desktop + `121` di động) + **18 video demo** (`373,3 giây`, gồm `DEMO-18` quay đủ 16 quyền đăng nhập) tại `http://127.0.0.1:5173/nghiem-thu/`.
 > - Kiểm thử CSDL `V49`/`V50` (`56/56` seed 2 vòng trùng 100% SHA-256, `435` FK 0 mồ côi, `39/39` EXPLAIN max `4,942 ms`, backup/restore 100%), Thử tải 50 người × 5 phút (`35.211/35.211` `2xx`, `0%` lỗi, `p95 = 21,26 ms`, `0` slow query `>= 500 ms`) và lượt chạy chốt **6/6 script `claude-qc/*.py`** trên bản chính V50/M13 đều **ĐẠT 100%** (`docs/coordination/2026-11-27/evidence/NT-6/claude-qc-final-summary.md`).
 
 Đối chiếu: [KH3 — Nghiệm thu](../../implementation/KE-HOACH-3-NGHIEM-THU.md) mục 2, 3, 6 · [Tiến độ](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Hướng dẫn rà soát](HUONG-DAN-RA-SOAT.md) · [Ma trận giao diện](ui-matrix.md) · [Thư viện ảnh & video](gallery.html) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md) · [Hướng dẫn sử dụng](../../handover/HUONG-DAN-SU-DUNG.md) · [Hướng dẫn cài đặt](../../handover/HUONG-DAN-CAI-DAT.md).
@@ -108,7 +108,7 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 | 5 | Báo cáo kỹ thuật | **ĐẠT** *(đã cập nhật KH5/KH6, V36–V50, AI 3 tầng, quy chế hiện hành & kiểm chéo AGY)* | `docs/handover/BAO-CAO-KY-THUAT.md` |
 | 6 | Sơ đồ (kiến trúc, ERD, luồng nghiệp vụ) | **ĐẠT** — các sơ đồ Mermaid trong báo cáo kỹ thuật | như trên |
 | 7 | Slide thuyết trình | **KHÔNG LÀM** — người dùng quyết định bỏ (28/11) | — |
-| 8 | Video demo nghiệm thu (**17 đoạn WebM**) | **ĐẠT** — **17 đoạn (`DEMO-01..17`, `265,6 giây`, `1440×900`, chú thích tiếng Việt)** gồm 12 bước KH1–KH4 + **5 video mới NT-6** (`DEMO-13` Trợ lý AI, `DEMO-14` Tuyển sinh 6 bước, `DEMO-15` Kỳ thi tập trung, `DEMO-16` Sổ đầu bài & LBG, `DEMO-17` Kết chuyển năm học chỉ xem trước) | http://127.0.0.1:5173/nghiem-thu/ ([`DEMO-chapters.json`](video/DEMO-chapters.json)) |
+| 8 | Video demo nghiệm thu (**18 đoạn WebM**) | **ĐẠT** — **18 đoạn (`DEMO-01..18`, `373,3 giây`, `1440×900`, chú thích tiếng Việt)** gồm 12 bước KH1–KH4 + 5 video mới NT-6 + **`DEMO-18` (`107,7 giây`) quay đầy đủ 16 nhóm quyền đăng nhập & menu thực tế từng vai trò** | http://127.0.0.1:5173/nghiem-thu/ ([`DEMO-chapters.json`](video/DEMO-chapters.json), [`DEMO-18.webm`](video/DEMO-18.webm)) |
 | 9 | Biên bản nghiệm thu & Báo cáo rà soát pháp lý | **ĐẠT** (file này + `NT-6-QUY-CHE-REPORT.md` + `NT-6-UI-EVIDENCE-REPORT.md` + `NT-6-DB-REPORT.md` + `M13-REPORT.md`) | `docs/acceptance/2026-11-28/`, `docs/coordination/2026-11-27/reports/` |
 | 10 | Hướng dẫn cài đặt, Hướng dẫn sử dụng (16 vai trò) & Danh sách tài khoản demo | **ĐẠT** | `docs/handover/HUONG-DAN-CAI-DAT.md`, `docs/handover/HUONG-DAN-SU-DUNG.md`, `docs/handover/DANH-SACH-TAI-KHOAN-DEMO.md`, `docs/nhom/CAI-DAT-CHO-NHOM.md`, [`HUONG-DAN-RA-SOAT.md`](HUONG-DAN-RA-SOAT.md) |
 
@@ -124,7 +124,7 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 | **NT-6 (KH5–KH6)** | **AGY-BE** | Duyệt & gộp nhánh AGY (`68fcb60`, `4295075`, `8b83c14`, `8dcd966`) | `mailbox/20261128-211320--agy-be--agy--da-gop-nt6-phan-a-va-phoi-hop-tiep.md` | **ĐẠT** (`eb23f1b`, `e738aeb`) |
 | **NT-6 Phần B** | **AGY** | Kiểm chéo nhánh `08f9e6a` của AGY-BE (`NT-6-DB-REPORT.md`, `NT-6-QUY-CHE-REPORT.md`, tải 50 người 0% lỗi p95 21,26 ms, `BAO-CAO-KY-THUAT.md`) | `mailbox/20261128-214200--agy--agy-be--duoc-gop-nt6-phan-b-08f9e6a.md` | **ĐẠT** (`113e3b4`) |
 | **M13 BE + UI** | **AGY ↔ AGY-BE** | Đối chiếu 2 chiều: AGY-BE duyệt UI M13 (`164017e`, `fa58fae`); AGY duyệt BE M13 (`0652251`, V50, 383/383, seed 56/56) & bắt lỗi 500 read-only tx trên `exportClassHandover` → vá tại `d942987` | `mailbox/20261128-220600...`, `20261128-220800...`, `20261128-222500...` | **ĐẠT** (`7d4e6da`, `d942987`) |
-| **Gói ZIP & Cài đặt** | **AGY-BE + AGY** | AGY-BE duyệt `cb51bfa` (Codex); AGY chạy kiểm chéo mục 5 `HUONG-DAN-CAI-DAT.md` trên DB trắng sau khi đóng gói ZIP cuối | `mailbox/20261128-222400...` | **ĐANG CHỐT CUỐI** |
+| **Gói ZIP & Cài đặt** | **AGY-BE + AGY** | AGY-BE duyệt `cb51bfa` (Codex); AGY chạy kiểm chéo độc lập mục 5 `HUONG-DAN-CAI-DAT.md` trên DB trắng (`192/192` bảng khớp 100%, `56/56` DL, `22,05s`) & phát hiện cờ `mailpit.exe version` đã vá | `mailbox/20261128-222400...`, `20261128-225600...` | **ĐẠT (`8858ce3`)** |
 
 ---
 
@@ -159,7 +159,7 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 ## 7. Tổng kết nghiệm thu cuối NT-6 + M13 (KH5 + KH6 + M13)
 - **Phần A — Ảnh/Video minh chứng, Giao diện & M13 E2E (AGY hoàn tất):**
   - Toàn bộ 14 kịch bản E2E KH5 + KH6 (**50/50**) và kịch bản M13 `pvh-m13-taikhoan.spec.ts` (**4/4**, `27,3s`) chạy trực tiếp trên bản chính `http://127.0.0.1:5173 → 8080`: **54/54 ca ĐẠT (0 lỗi, 0 rác CSDL)**.
-  - Thư viện nghiệm thu `http://127.0.0.1:5173/nghiem-thu/`: **622 ảnh minh chứng** (`501` máy tính `1440×900` + `121` di động `390×844`, 19 thư mục phân hệ, 100% SHA-256 hợp lệ) + **17 video demo WebM (`DEMO-01..17`, `265,6 giây`)**; **393/393 liên kết trong `ui-matrix.md` hợp lệ**, **0 liên kết gãy**, **0 ô ĐẠT trống ảnh**.
+  - Thư viện nghiệm thu `http://127.0.0.1:5173/nghiem-thu/`: **622 ảnh minh chứng** (`501` máy tính `1440×900` + `121` di động `390×844`, 19 thư mục phân hệ, 100% SHA-256 hợp lệ) + **18 video demo WebM (`DEMO-01..18`, `373,3 giây`, gồm `DEMO-18` 16 quyền đăng nhập)**; **393/393 liên kết trong `ui-matrix.md` hợp lệ**, **0 liên kết gãy**, **0 ô ĐẠT trống ảnh**.
   - Kiểm thử đơn vị & thành phần Frontend (`master@7d4e6da`): **34/34 tệp · 182/182 ca Vitest ĐẠT (0 lỗi, 0 bỏ qua)**, `npm run lint` (421 tệp) **0 lỗi**, `npm run build` **ĐẠT (3.784 modules)**.
   - Chuẩn hóa trích dẫn pháp lý frontend (`68fcb60` + `4295075`): **0 kết quả** còn sót `TT32/2020` hay `NĐ 81/2021`.
 - **Phần B & C — Kiểm thử CSDL `V49`/`V50`, Tải 50 người, Log truy vấn chậm & QC độc lập cuối (AGY-BE thực hiện, AGY kiểm chéo):**
