@@ -1,0 +1,4 @@
+mvnw.cmd test -DliveIntegration=true
+DB thptphanvanhon_codex_test
+[INFO] Tests run: 352, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
