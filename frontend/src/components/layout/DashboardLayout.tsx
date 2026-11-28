@@ -25,6 +25,8 @@ import {
   ClipboardList,
   FilePenLine,
   FileCheck2,
+  UserPlus,
+  RefreshCw,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
@@ -149,6 +151,23 @@ export const DashboardLayout: React.FC = () => {
       'parent'
     ) || hasPermissionCode('EXAM_SESSION_MANAGE', 'EXAM_SESSION_PROCTOR');
 
+  // KH6 M10: Tuyển sinh lớp 10 — Giáo vụ, BGH, GVCN (xem lớp đã công bố); chặn admin kỹ thuật
+  const canViewAdmissions = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'gv_chunhiem'
+  );
+
+  // KH6 M10: Kết chuyển năm học — Giáo vụ, BGH; chặn admin kỹ thuật
+  const canViewYearRollover = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu'
+  );
+
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
       ? [
@@ -191,6 +210,12 @@ export const DashboardLayout: React.FC = () => {
       : []),
     ...(access.canViewAcademic
       ? [{ key: '/portal/hoc-vu', icon: <GraduationCap size={18} />, label: 'Học vụ & Lớp học' }]
+      : []),
+    ...(canViewAdmissions
+      ? [{ key: '/portal/tuyen-sinh', icon: <UserPlus size={18} />, label: 'Tuyển sinh lớp 10' }]
+      : []),
+    ...(canViewYearRollover
+      ? [{ key: '/portal/ket-chuyen', icon: <RefreshCw size={18} />, label: 'Kết chuyển năm học' }]
       : []),
     ...(canViewTimetable
       ? [{ key: '/portal/thoi-khoa-bieu', icon: <CalendarRange size={18} />, label: 'Thời khóa biểu' }]
@@ -277,6 +302,8 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewTranscript ? ['/portal/hoc-ba'] : []),
     ...(canViewExamSession ? ['/portal/ky-thi'] : []),
     ...(canViewExamBank ? ['/portal/ngan-hang-de'] : []),
+    ...(canViewAdmissions ? ['/portal/tuyen-sinh'] : []),
+    ...(canViewYearRollover ? ['/portal/ket-chuyen'] : []),
   ];
 
   const selectedMenuKey =
@@ -357,6 +384,8 @@ export const DashboardLayout: React.FC = () => {
     if (pathname.startsWith('/portal/thu-vien')) return 'Thư viện & Mượn sách';
     if (pathname.startsWith('/portal/ho-so-hanh-chinh')) return 'Hồ sơ một cửa & Góp ý';
     if (pathname.startsWith('/portal/hoc-vu')) return 'Học vụ & Lớp học';
+    if (pathname.startsWith('/portal/tuyen-sinh')) return 'Tuyển sinh lớp 10';
+    if (pathname.startsWith('/portal/ket-chuyen')) return 'Kết chuyển năm học';
     if (pathname.startsWith('/portal/thoi-khoa-bieu')) return 'Thời khóa biểu';
     if (pathname.startsWith('/portal/so-dau-bai')) return 'Sổ đầu bài & Báo giảng';
     if (pathname.startsWith('/portal/diem-danh')) return 'Điểm danh & Chuyên cần';

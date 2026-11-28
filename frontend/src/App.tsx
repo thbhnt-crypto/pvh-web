@@ -48,6 +48,9 @@ const StudentTranscriptPage = React.lazy(() => import('./features/diem/StudentTr
 const TimetablePage = React.lazy(() => import('./features/tkb/TimetablePage').then(m => ({ default: m.TimetablePage })));
 const LessonLogRoutes = React.lazy(() => import('./features/so-dau-bai/LessonLogRoutes').then(m => ({ default: m.LessonLogRoutes })));
 const ExamSessionRoutes = React.lazy(() => import('./features/ky-thi/ExamSessionRoutes').then(m => ({ default: m.ExamSessionRoutes })));
+const AdmissionRoutes = React.lazy(() => import('./features/tuyen-sinh/AdmissionRoutes').then(m => ({ default: m.AdmissionRoutes })));
+const PublicAdmissionLookupPage = React.lazy(() => import('./features/tuyen-sinh/PublicAdmissionLookupPage').then(m => ({ default: m.PublicAdmissionLookupPage })));
+const YearRolloverRoutes = React.lazy(() => import('./features/ket-chuyen/YearRolloverRoutes').then(m => ({ default: m.YearRolloverRoutes })));
 const SubjectDepartmentPage = React.lazy(() => import('./features/to-chuyen-mon/SubjectDepartmentPage').then(m => ({ default: m.SubjectDepartmentPage })));
 const ExamBankRoutes = React.lazy(() => import('./features/ngan-hang-de/ExamBankRoutes').then(m => ({ default: m.ExamBankRoutes })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
@@ -93,6 +96,7 @@ export const App: React.FC = () => {
                 }
               />
               <Route path="/tuyen-sinh" element={<SchoolSiteRedirect to="/tuyen-sinh-lop-10/c/99766" />} />
+              <Route path="/tuyen-sinh/xac-nhan-nhap-hoc" element={<PublicAdmissionLookupPage />} />
               <Route path="/lien-he" element={<SchoolSiteRedirect to="/lienhe" />} />
               <Route path="/" element={<AppShell />}>
                 <Route path="dich-vu-cong" element={<ProceduresPage />} />
@@ -156,6 +160,8 @@ export const App: React.FC = () => {
                 <Route path="/portal/ho-so-can-bo/*" element={<StaffProfileRoutes />} />
                 <Route path="/portal/to-chuyen-mon" element={<SubjectDepartmentPage />} />
                 <Route path="/portal/hoc-vu" element={<AcademicPage />} />
+                <Route path="/portal/tuyen-sinh/*" element={<AdmissionRoutes />} />
+                <Route path="/portal/ket-chuyen/*" element={<YearRolloverRoutes />} />
                 <Route path="/portal/thoi-khoa-bieu" element={<TimetablePage />} />
                 <Route path="/portal/so-dau-bai/*" element={<LessonLogRoutes />} />
                 <Route path="/portal/thu-vien" element={<LibraryPage />} />
