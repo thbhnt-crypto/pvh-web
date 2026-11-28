@@ -96,6 +96,16 @@ public class DepartmentController {
         return ResponseEntity.noContent().build();
     }
 
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('DEPT_WRITE') or hasRole('ADMIN') or hasRole('PRINCIPAL')")
+    public ResponseEntity<Void> deleteDepartment(
+            @PathVariable String id,
+            Authentication authentication) {
+        UserPrincipal actor = getPrincipal(authentication);
+        departmentService.deleteDepartment(id, actor);
+        return ResponseEntity.noContent().build();
+    }
+
     private UserPrincipal getPrincipal(Authentication authentication) {
         if (authentication != null && authentication.getPrincipal() instanceof UserPrincipal principal) {
             return principal;

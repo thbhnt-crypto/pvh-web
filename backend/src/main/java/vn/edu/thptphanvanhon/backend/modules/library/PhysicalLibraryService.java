@@ -488,6 +488,9 @@ public class PhysicalLibraryService {
 
     @Transactional
     public Map<String, Object> createLoanRequest(UserPrincipal viewer, long titleId, String notes) {
+        if (titleId <= 0) {
+            throw badRequest("INVALID_TITLE_ID", "Cần truyền mã đầu sách hợp lệ (titleId > 0).");
+        }
         Map<String, Object> card = requireUsableCardForUser(viewer.getId());
         long cardId = ((Number) card.get("id")).longValue();
         ensureUnderLoanLimit(viewer.getId(), (String) card.get("card_type"));

@@ -265,6 +265,16 @@ public class DigitalLibraryCatalogImporter implements ApplicationRunner {
                 }
             }
 
+            Map<String, Integer> fallbackResourcePages = Map.of(
+                    "physics", 875,
+                    "statistics", 871,
+                    "algebra-and-trigonometry-2e", 1467,
+                    "precalculus-2e", 1411,
+                    "chemistry-2e", 1203,
+                    "concepts-biology", 613,
+                    "biology-2e", 1475,
+                    "introduction-python-programming", 397
+            );
             JsonNode resRoot = json.readTree(Files.readString(dataDir.resolve("thpt-resources.json"), StandardCharsets.UTF_8));
             Path resCache = dataDir.resolve("resource-cache");
             int rOrd = 0;
@@ -272,7 +282,9 @@ public class DigitalLibraryCatalogImporter implements ApplicationRunner {
                 String slug = text(item, "id", "");
                 String pdfUrl = text(item, "pdf", "");
                 String updated = text(item, "updated", "");
-                Integer pageCount = item.has("pages") && !item.get("pages").isNull() ? item.get("pages").asInt() : null;
+                Integer pageCount = item.has("pages") && !item.get("pages").isNull()
+                        ? item.get("pages").asInt()
+                        : fallbackResourcePages.get(slug);
                 String digest = sha256Hex(pdfUrl + updated).substring(0, 16);
                 Path infoFile = resCache.resolve(slug + "-" + digest + ".json");
                 if (Files.isRegularFile(infoFile)) {

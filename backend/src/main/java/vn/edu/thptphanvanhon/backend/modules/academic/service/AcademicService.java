@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -44,6 +45,7 @@ public class AcademicService {
     private final AcademicAccess access;
     private final AuditService audit;
     private final OutboxService outbox;
+    private final JdbcTemplate jdbc;
 
     public List<TeacherOption> teachers(UserPrincipal p) { access.manage(p); return users.findAcademicTeachers().stream().map(u -> new TeacherOption(u.getId(),u.getFullName())).toList(); }
 
@@ -125,6 +127,13 @@ public class AcademicService {
     }
     public List<SubjectDto> subjects() { return subjects.findAll(Sort.by("name")).stream().map(this::subjectDto).toList(); }
     private SubjectDto subjectDto(Subject s) { return new SubjectDto(s.getId(),s.getName(),s.getDepartment()==null?null:s.getDepartment().getId(),s.getCredits(),s.getWeeklyPeriods()); }
+    @Transactional public SubjectDto createSubject(SubjectInput r,UserPrincipal p) {
+        access.manage(p);
+        if (subjects.existsById(r.id())) {
+            throw new AppException(HttpStatus.CONFLICT, "DUPLICATE_SUBJECT", "Mã môn học đã tồn tại: " + r.id());
+        }
+        return saveSubject(r.id(), r, p);
+    }
     @Transactional public SubjectDto saveSubject(String id,SubjectInput r,UserPrincipal p) {
         access.manage(p); if (!id.equals(r.id())) throw invalid("Không được đổi mã môn học");
         var s=subjects.findById(id).orElseGet(() -> Subject.builder().id(id).build());
@@ -132,6 +141,77 @@ public class AcademicService {
         s.setPeriodsPerWeek(r.weeklyPeriods()); s.setPeriodsPerYear(r.weeklyPeriods() * 35);
         s.setDepartment(r.departmentId()==null || r.departmentId().isBlank()?null:required(departments.findById(r.departmentId())));
         subjects.save(s); event(p,"SUBJECT_SAVED",id); return subjectDto(s);
+    }
+    @Transactional public void deleteYear(Long id, UserPrincipal p) {
+        access.manage(p);
+        var y = required(years.findById(id));
+        if (y.isCurrent()) {
+            throw new AppException(HttpStatus.CONFLICT, "ACADEMIC_YEAR_IN_USE", "Không thể xóa năm học đang kích hoạt hiện hành.");
+        }
+        Long refs = jdbc.queryForObject("""
+                SELECT (SELECT COUNT(*) FROM terms WHERE academic_year_id = ?)
+                     + (SELECT COUNT(*) FROM classes WHERE academic_year_id = ?)
+                     + (SELECT COUNT(*) FROM enrollments WHERE academic_year_id = ?)
+                     + (SELECT COUNT(*) FROM teaching_assignments WHERE academic_year_id = ?)
+                     + (SELECT COUNT(*) FROM subject_combinations WHERE academic_year_id = ?)
+                """, Long.class, id, id, id, id, id);
+        if (refs != null && refs > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "ACADEMIC_YEAR_IN_USE", "Không thể xóa năm học đang có dữ liệu học kỳ, lớp học hoặc hồ sơ học vụ.");
+        }
+        years.delete(y); years.flush(); event(p, "ACADEMIC_YEAR_DELETED", id);
+    }
+    @Transactional public void deleteTerm(Long yearId, Long id, UserPrincipal p) {
+        access.manage(p);
+        var t = required(terms.findById(id));
+        if (!t.getAcademicYear().getId().equals(yearId)) throw invalid("Học kỳ không thuộc năm học");
+        if (t.isCurrent()) {
+            throw new AppException(HttpStatus.CONFLICT, "TERM_IN_USE", "Không thể xóa học kỳ đang kích hoạt hiện hành.");
+        }
+        Long refs = jdbc.queryForObject("""
+                SELECT (SELECT COUNT(*) FROM teaching_assignments WHERE term_id = ?)
+                     + (SELECT COUNT(*) FROM assessments WHERE term_id = ?)
+                     + (SELECT COUNT(*) FROM gradebooks WHERE term_id = ?)
+                     + (SELECT COUNT(*) FROM timetable_versions WHERE term_id = ?)
+                     + (SELECT COUNT(*) FROM student_term_results WHERE term_id = ?)
+                """, Long.class, id, id, id, id, id);
+        if (refs != null && refs > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "TERM_IN_USE", "Không thể xóa học kỳ đang có dữ liệu phân công, điểm số hoặc thời khóa biểu.");
+        }
+        terms.delete(t); terms.flush(); event(p, "TERM_DELETED", id);
+    }
+    @Transactional public void deleteClass(Long id, UserPrincipal p) {
+        access.manage(p);
+        var c = required(classes.findById(id));
+        Long refs = jdbc.queryForObject("""
+                SELECT (SELECT COUNT(*) FROM enrollments WHERE class_id = ?)
+                     + (SELECT COUNT(*) FROM teaching_assignments WHERE class_id = ?)
+                     + (SELECT COUNT(*) FROM attendance_sessions WHERE class_id = ?)
+                     + (SELECT COUNT(*) FROM gradebooks WHERE class_id = ?)
+                     + (SELECT COUNT(*) FROM timetable_entries WHERE class_id = ?)
+                     + (SELECT COUNT(*) FROM youth_branches WHERE class_id = ?)
+                """, Long.class, id, id, id, id, id, id);
+        if (refs != null && refs > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "CLASS_IN_USE", "Không thể xóa lớp học đang có học sinh hoặc dữ liệu giảng dạy.");
+        }
+        classes.delete(c); classes.flush(); event(p, "CLASS_DELETED", id);
+    }
+    @Transactional public void deleteSubject(String id, UserPrincipal p) {
+        access.manage(p);
+        var s = required(subjects.findById(id));
+        Long refs = jdbc.queryForObject("""
+                SELECT (SELECT COUNT(*) FROM teaching_assignments WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM subject_combination_items WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM subject_combination_study_topics WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM assessments WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM gradebooks WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM timetable_entries WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM qb_questions WHERE subject_id = ?)
+                     + (SELECT COUNT(*) FROM qb_exams WHERE subject_id = ?)
+                """, Long.class, id, id, id, id, id, id, id, id);
+        if (refs != null && refs > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "SUBJECT_IN_USE", "Không thể xóa môn học đang được sử dụng trong chương trình hoặc dữ liệu điểm/đề.");
+        }
+        subjects.delete(s); subjects.flush(); event(p, "SUBJECT_DELETED", id);
     }
     public List<AssignmentDto> assignments(Long yearId,Long termId,Long classId,Long teacherId,UserPrincipal p) {
         var allowed=access.readableClasses(p,yearId);

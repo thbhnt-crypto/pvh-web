@@ -3,6 +3,7 @@ package vn.edu.thptphanvanhon.backend.modules.organization.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.edu.thptphanvanhon.backend.core.audit.AuditService;
@@ -31,6 +32,7 @@ public class DepartmentService {
     private final UserRepository userRepository;
     private final AuditService auditService;
     private final OutboxService outboxService;
+    private final JdbcTemplate jdbc;
 
     @Transactional(readOnly = true)
     public List<DepartmentDto> listDepartments() {
@@ -223,6 +225,40 @@ public class DepartmentService {
                 "DEPARTMENT",
                 id,
                 "{\"departmentId\": \"" + id + "\", \"memberCount\": " + request.getMembers().size() + "}"
+        );
+    }
+
+    @Transactional
+    public void deleteDepartment(String id, UserPrincipal actor) {
+        Department department = departmentRepository.findById(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "DEPARTMENT_NOT_FOUND", "Không tìm thấy phòng ban: " + id));
+
+        Long refs = jdbc.queryForObject("""
+                SELECT (SELECT COUNT(*) FROM department_members WHERE department_id = ?)
+                     + (SELECT COUNT(*) FROM subjects WHERE department_id = ?)
+                     + (SELECT COUNT(*) FROM staff_profiles WHERE department_id = ?)
+                     + (SELECT COUNT(*) FROM dept_plans WHERE department_id = ?)
+                     + (SELECT COUNT(*) FROM dept_meetings WHERE department_id = ?)
+                     + (SELECT COUNT(*) FROM user_role_scopes WHERE scope_type = 'DEPARTMENT' AND scope_id = ?)
+                """, Long.class, id, id, id, id, id, id);
+        if (refs != null && refs > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "DEPARTMENT_IN_USE",
+                    "Không thể xóa phòng ban/tổ chuyên môn đang có thành viên hoặc dữ liệu liên kết: " + id);
+        }
+
+        departmentRepository.delete(department);
+        departmentRepository.flush();
+
+        auditService.record(
+                actor != null ? String.valueOf(actor.getId()) : "SYSTEM",
+                "ADMIN",
+                "DEPARTMENT_DELETE",
+                "DEPARTMENT",
+                id,
+                null,
+                null,
+                "{\"code\": \"" + department.getCode() + "\"}",
+                "SUCCESS"
         );
     }
 

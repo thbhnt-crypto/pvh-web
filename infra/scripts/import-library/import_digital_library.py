@@ -158,6 +158,16 @@ def build_payload(data_dir: Path) -> dict:
                     "reader_source_url": reader_source,
                 }
 
+    fallback_resource_pages = {
+        "physics": 875,
+        "statistics": 871,
+        "algebra-and-trigonometry-2e": 1467,
+        "precalculus-2e": 1411,
+        "chemistry-2e": 1203,
+        "concepts-biology": 613,
+        "biology-2e": 1475,
+        "introduction-python-programming": 397,
+    }
     res_raw = json.loads((data_dir / "thpt-resources.json").read_text("utf-8"))
     res_cache = data_dir / "resource-cache"
     resources = []
@@ -165,7 +175,7 @@ def build_payload(data_dir: Path) -> dict:
         slug = item["id"]
         digest = hashlib.sha256((item["pdf"] + item.get("updated", "")).encode("utf-8")).hexdigest()[:16]
         cache_info = res_cache / f"{slug}-{digest}.json"
-        pages_cnt = item.get("pages")
+        pages_cnt = item.get("pages") if item.get("pages") is not None else fallback_resource_pages.get(slug)
         if cache_info.is_file():
             try:
                 pages_cnt = json.loads(cache_info.read_text("utf-8")).get("pages", pages_cnt)

@@ -38,4 +38,6 @@ public class AttendanceController {
         @RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="20") int size,Authentication a) { return page(service.leaves(classId,studentId,status,page,size,p(a))); }
     @GetMapping("/leave-requests/{id}") public ApiResponse<LeaveDto> leave(@PathVariable Long id,Authentication a) { return ApiResponse.ok(service.leave(id,p(a))); }
     @PutMapping("/leave-requests/{id}/review") public ApiResponse<LeaveDto> review(@PathVariable Long id,@Valid @RequestBody ReviewInput input,Authentication a) { return ApiResponse.ok(service.review(id,input,p(a))); }
+    @DeleteMapping("/leave-requests/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void cancelLeave(@PathVariable Long id, Authentication a) { service.cancelLeave(id, p(a)); }
 }

@@ -303,6 +303,20 @@ class DigitalLibraryIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.answer").isNotEmpty());
 
+        // Regression test for LOI-BE-01 (NF-02): public /api/v1/library/chat enforces 15 req / 600s rate limit (429)
+        for (int hit = 1; hit <= 15; hit++) {
+            mvc.perform(post("/api/v1/library/chat")
+                            .with(req -> { req.setRemoteAddr("198.51.100.77"); return req; })
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"question\":\"Thử giới hạn tần suất\"}"))
+                    .andExpect(status().isOk());
+        }
+        mvc.perform(post("/api/v1/library/chat")
+                        .with(req -> { req.setRemoteAddr("198.51.100.77"); return req; })
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"Quá ngưỡng\"}"))
+                .andExpect(status().isTooManyRequests());
+
         long studentId = jdbc.queryForObject(
                 "INSERT INTO users(username,email,password_hash,full_name) VALUES ('m4_dig_hs','m4_dig_hs@demo.example.test','disabled','HS Sách số') RETURNING id",
                 Long.class);

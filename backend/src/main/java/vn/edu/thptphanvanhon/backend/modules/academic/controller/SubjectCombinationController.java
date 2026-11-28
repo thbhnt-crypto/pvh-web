@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.Authentication;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
 import vn.edu.thptphanvanhon.backend.core.error.AppException;
@@ -126,6 +128,28 @@ public class SubjectCombinationController {
         Map<String, Object> r = rows.getFirst();
         return ApiResponse.ok(loadDto(id, ((Number) r.get("academic_year_id")).longValue(),
                 String.valueOf(r.get("code")), String.valueOf(r.get("name"))));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    public void deleteCombination(Authentication auth, @PathVariable long id) {
+        requireAdminOrAcademicManager(access.principal(auth));
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT id FROM subject_combinations WHERE id = ?", id);
+        if (rows.isEmpty()) {
+            throw new AppException(HttpStatus.NOT_FOUND, "COMBINATION_NOT_FOUND", "Không tìm thấy tổ hợp môn học.");
+        }
+        Long refs = jdbc.queryForObject("""
+                SELECT (SELECT COUNT(*) FROM classes WHERE combination_id = ?)
+                     + (SELECT COUNT(*) FROM student_subject_choices WHERE combination_id = ?)
+                """, Long.class, id, id);
+        if (refs != null && refs > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "COMBINATION_IN_USE",
+                    "Không thể xóa tổ hợp môn đang được gán cho lớp hoặc học sinh.");
+        }
+        jdbc.update("DELETE FROM subject_combination_study_topics WHERE combination_id = ?", id);
+        jdbc.update("DELETE FROM subject_combination_items WHERE combination_id = ?", id);
+        jdbc.update("DELETE FROM subject_combinations WHERE id = ?", id);
     }
 
     private void saveStudyTopics(long combinationId, List<String> rawTopics) {
