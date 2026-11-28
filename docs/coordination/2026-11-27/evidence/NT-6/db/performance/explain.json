@@ -1,0 +1,482 @@
+{
+  "database": "thptphanvanhon_codex_nt6_demo",
+  "queries": [
+    {
+      "executionMs": 0.118,
+      "name": "admission-applications",
+      "nodes": [
+        {
+          "actualMs": 0.092,
+          "actualRows": 50,
+          "index": null,
+          "node": "Limit",
+          "planRows": 50,
+          "relation": null
+        },
+        {
+          "actualMs": 0.088,
+          "actualRows": 50,
+          "index": "admission_applications_campaign_id_application_code_key",
+          "node": "Index Scan",
+          "planRows": 185,
+          "relation": "admission_applications"
+        }
+      ],
+      "params": [
+        3
+      ],
+      "planningMs": 6.737,
+      "rows": 50,
+      "sql": "SELECT id,application_code,status FROM admission_applications WHERE campaign_id=%s ORDER BY application_code LIMIT 50"
+    },
+    {
+      "executionMs": 0.095,
+      "name": "rollover-classes",
+      "nodes": [
+        {
+          "actualMs": 0.074,
+          "actualRows": 14,
+          "index": null,
+          "node": "Sort",
+          "planRows": 14,
+          "relation": null
+        },
+        {
+          "actualMs": 0.032,
+          "actualRows": 14,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 14,
+          "relation": "classes"
+        }
+      ],
+      "params": [
+        1
+      ],
+      "planningMs": 0.192,
+      "rows": 14,
+      "sql": "SELECT id,name,grade_level,student_count FROM classes WHERE academic_year_id=%s ORDER BY grade_level,name"
+    },
+    {
+      "executionMs": 1.836,
+      "name": "year-results-class",
+      "nodes": [
+        {
+          "actualMs": 1.809,
+          "actualRows": 0,
+          "index": "student_year_results_pkey",
+          "node": "Index Scan",
+          "planRows": 1,
+          "relation": "student_year_results"
+        }
+      ],
+      "params": [
+        1,
+        1
+      ],
+      "planningMs": 2.462,
+      "rows": 0,
+      "sql": "SELECT student_id,academic_year_id,class_id,promotion_status FROM student_year_results WHERE academic_year_id=%s AND class_id=%s ORDER BY student_id"
+    },
+    {
+      "executionMs": 0.247,
+      "name": "exam-candidates",
+      "nodes": [
+        {
+          "actualMs": 0.205,
+          "actualRows": 200,
+          "index": null,
+          "node": "Limit",
+          "planRows": 200,
+          "relation": null
+        },
+        {
+          "actualMs": 0.191,
+          "actualRows": 200,
+          "index": "exam_candidates_pkey",
+          "node": "Index Scan",
+          "planRows": 3150,
+          "relation": "exam_candidates"
+        }
+      ],
+      "params": [
+        3
+      ],
+      "planningMs": 8.62,
+      "rows": 200,
+      "sql": "SELECT id,student_id,attendance_status,score_value FROM exam_candidates WHERE session_id=%s ORDER BY id LIMIT 200"
+    },
+    {
+      "executionMs": 0.271,
+      "name": "timetable-version",
+      "nodes": [
+        {
+          "actualMs": 0.245,
+          "actualRows": 348,
+          "index": null,
+          "node": "Sort",
+          "planRows": 348,
+          "relation": null
+        },
+        {
+          "actualMs": 0.12,
+          "actualRows": 348,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 348,
+          "relation": "timetable_entries"
+        }
+      ],
+      "params": [
+        3
+      ],
+      "planningMs": 4.851,
+      "rows": 348,
+      "sql": "SELECT id,class_id,day_of_week,session,period_no FROM timetable_entries WHERE version_id=%s ORDER BY class_id,day_of_week,period_no"
+    },
+    {
+      "executionMs": 0.14,
+      "name": "attendance-class",
+      "nodes": [
+        {
+          "actualMs": 0.089,
+          "actualRows": 0,
+          "index": null,
+          "node": "Limit",
+          "planRows": 42,
+          "relation": null
+        },
+        {
+          "actualMs": 0.087,
+          "actualRows": 0,
+          "index": null,
+          "node": "Sort",
+          "planRows": 42,
+          "relation": null
+        },
+        {
+          "actualMs": 0.08,
+          "actualRows": 0,
+          "index": null,
+          "node": "Nested Loop",
+          "planRows": 42,
+          "relation": null
+        },
+        {
+          "actualMs": 0.079,
+          "actualRows": 0,
+          "index": "attendance_sessions_class_id_session_date_session_type_key",
+          "node": "Index Scan",
+          "planRows": 1,
+          "relation": "attendance_sessions"
+        },
+        {
+          "actualMs": 0.0,
+          "actualRows": 0,
+          "index": null,
+          "node": "Bitmap Heap Scan",
+          "planRows": 42,
+          "relation": "attendance_records"
+        },
+        {
+          "actualMs": 0.0,
+          "actualRows": 0,
+          "index": "attendance_records_session_id_student_id_key",
+          "node": "Bitmap Index Scan",
+          "planRows": 42,
+          "relation": null
+        }
+      ],
+      "params": [
+        1
+      ],
+      "planningMs": 26.448,
+      "rows": 0,
+      "sql": "SELECT r.id,r.student_id,r.status FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id WHERE s.class_id=%s ORDER BY r.id LIMIT 500"
+    },
+    {
+      "executionMs": 0.066,
+      "name": "scores-student",
+      "nodes": [
+        {
+          "actualMs": 0.038,
+          "actualRows": 0,
+          "index": null,
+          "node": "Sort",
+          "planRows": 151,
+          "relation": null
+        },
+        {
+          "actualMs": 0.029,
+          "actualRows": 0,
+          "index": null,
+          "node": "Bitmap Heap Scan",
+          "planRows": 151,
+          "relation": "scores"
+        },
+        {
+          "actualMs": 0.015,
+          "actualRows": 0,
+          "index": "idx_score_student",
+          "node": "Bitmap Index Scan",
+          "planRows": 151,
+          "relation": null
+        }
+      ],
+      "params": [
+        13
+      ],
+      "planningMs": 3.034,
+      "rows": 0,
+      "sql": "SELECT id,student_id,value,assessment_id FROM scores WHERE student_id=%s ORDER BY assessment_id,attempt"
+    },
+    {
+      "executionMs": 1.056,
+      "name": "library-loans-student",
+      "nodes": [
+        {
+          "actualMs": 1.016,
+          "actualRows": 0,
+          "index": null,
+          "node": "Sort",
+          "planRows": 1,
+          "relation": null
+        },
+        {
+          "actualMs": 1.008,
+          "actualRows": 0,
+          "index": null,
+          "node": "Nested Loop",
+          "planRows": 1,
+          "relation": null
+        },
+        {
+          "actualMs": 1.006,
+          "actualRows": 0,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 1,
+          "relation": "library_cards"
+        },
+        {
+          "actualMs": 0.0,
+          "actualRows": 0,
+          "index": "idx_loans_card_status",
+          "node": "Index Scan",
+          "planRows": 1,
+          "relation": "loans"
+        }
+      ],
+      "params": [
+        13
+      ],
+      "planningMs": 26.195,
+      "rows": 0,
+      "sql": "SELECT l.id,c.user_id,l.borrowed_at,l.due_at,l.returned_at FROM loans l JOIN library_cards c ON c.id=l.card_id WHERE c.user_id=%s ORDER BY l.id"
+    },
+    {
+      "executionMs": 9.7,
+      "name": "exam-bank-answers",
+      "nodes": [
+        {
+          "actualMs": 9.637,
+          "actualRows": 400,
+          "index": null,
+          "node": "Sort",
+          "planRows": 198,
+          "relation": null
+        },
+        {
+          "actualMs": 9.534,
+          "actualRows": 400,
+          "index": null,
+          "node": "Nested Loop",
+          "planRows": 198,
+          "relation": null
+        },
+        {
+          "actualMs": 7.98,
+          "actualRows": 10,
+          "index": null,
+          "node": "Aggregate",
+          "planRows": 10,
+          "relation": null
+        },
+        {
+          "actualMs": 7.961,
+          "actualRows": 10,
+          "index": null,
+          "node": "Limit",
+          "planRows": 10,
+          "relation": null
+        },
+        {
+          "actualMs": 7.958,
+          "actualRows": 10,
+          "index": "qb_attempts_pkey",
+          "node": "Index Only Scan",
+          "planRows": 1512,
+          "relation": "qb_attempts"
+        },
+        {
+          "actualMs": 0.149,
+          "actualRows": 40,
+          "index": "qb_attempt_answers_pkey",
+          "node": "Index Scan",
+          "planRows": 20,
+          "relation": "qb_attempt_answers"
+        }
+      ],
+      "params": [],
+      "planningMs": 14.085,
+      "rows": 400,
+      "sql": "SELECT attempt_id,question_id,is_correct,score FROM qb_attempt_answers WHERE attempt_id IN (SELECT id FROM qb_attempts ORDER BY id LIMIT 10) ORDER BY attempt_id,question_id"
+    },
+    {
+      "executionMs": 0.347,
+      "name": "fee-invoices-year",
+      "nodes": [
+        {
+          "actualMs": 0.312,
+          "actualRows": 500,
+          "index": null,
+          "node": "Limit",
+          "planRows": 500,
+          "relation": null
+        },
+        {
+          "actualMs": 0.286,
+          "actualRows": 500,
+          "index": null,
+          "node": "Sort",
+          "planRows": 504,
+          "relation": null
+        },
+        {
+          "actualMs": 0.197,
+          "actualRows": 504,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 504,
+          "relation": "fee_invoices"
+        }
+      ],
+      "params": [
+        1
+      ],
+      "planningMs": 5.802,
+      "rows": 500,
+      "sql": "SELECT id,student_id,payable_amount_vnd,paid_amount_vnd,status FROM fee_invoices WHERE academic_year_id=%s ORDER BY id LIMIT 500"
+    },
+    {
+      "executionMs": 1.117,
+      "name": "graduation-candidates",
+      "nodes": [
+        {
+          "actualMs": 1.083,
+          "actualRows": 168,
+          "index": null,
+          "node": "Sort",
+          "planRows": 168,
+          "relation": null
+        },
+        {
+          "actualMs": 1.038,
+          "actualRows": 168,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 168,
+          "relation": "graduation_candidates"
+        }
+      ],
+      "params": [
+        3
+      ],
+      "planningMs": 3.667,
+      "rows": 168,
+      "sql": "SELECT exam_id,academic_year_id,student_id,status FROM graduation_candidates WHERE exam_id=%s ORDER BY class_id,student_id"
+    },
+    {
+      "executionMs": 0.074,
+      "name": "sdo-period",
+      "nodes": [
+        {
+          "actualMs": 0.037,
+          "actualRows": 1,
+          "index": "sdo_reporting_periods_pkey",
+          "node": "Index Scan",
+          "planRows": 1,
+          "relation": "sdo_reporting_periods"
+        }
+      ],
+      "params": [
+        3
+      ],
+      "planningMs": 0.143,
+      "rows": 1,
+      "sql": "SELECT id,academic_year_id,kind,locked_at FROM sdo_reporting_periods WHERE id=%s"
+    },
+    {
+      "executionMs": 0.048,
+      "name": "ai-knowledge-chunks",
+      "nodes": [
+        {
+          "actualMs": 0.022,
+          "actualRows": 0,
+          "index": null,
+          "node": "Limit",
+          "planRows": 105,
+          "relation": null
+        },
+        {
+          "actualMs": 0.021,
+          "actualRows": 0,
+          "index": null,
+          "node": "Sort",
+          "planRows": 105,
+          "relation": null
+        },
+        {
+          "actualMs": 0.016,
+          "actualRows": 0,
+          "index": null,
+          "node": "Hash Join",
+          "planRows": 105,
+          "relation": null
+        },
+        {
+          "actualMs": 0.015,
+          "actualRows": 0,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 210,
+          "relation": "knowledge_chunks"
+        },
+        {
+          "actualMs": 0.0,
+          "actualRows": 0,
+          "index": null,
+          "node": "Hash",
+          "planRows": 40,
+          "relation": null
+        },
+        {
+          "actualMs": 0.0,
+          "actualRows": 0,
+          "index": null,
+          "node": "Seq Scan",
+          "planRows": 40,
+          "relation": "knowledge_sources"
+        }
+      ],
+      "params": [],
+      "planningMs": 8.567,
+      "rows": 0,
+      "sql": "SELECT id,source_id,revision,ordinal FROM knowledge_chunks WHERE source_id IN (SELECT id FROM knowledge_sources WHERE enabled) ORDER BY source_id,revision,ordinal LIMIT 500"
+    }
+  ],
+  "targets": {
+    "pageMs": 2000,
+    "queryMs": 200
+  }
+}

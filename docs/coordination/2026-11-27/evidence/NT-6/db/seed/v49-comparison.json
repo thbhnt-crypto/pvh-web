@@ -1,0 +1,36 @@
+{
+  "round1Checks": [
+    51,
+    51,
+    []
+  ],
+  "round2Checks": [
+    51,
+    51,
+    []
+  ],
+  "sameBaseTables": true,
+  "m12": {
+    "M10": {
+      "round1": "d1d5b3cefb174f2c01ce83d45099d5bb34e297132264817dec316c2edf33171f",
+      "round2": "d1d5b3cefb174f2c01ce83d45099d5bb34e297132264817dec316c2edf33171f",
+      "same": true
+    },
+    "M11": {
+      "round1": "18a554e4f4b9990fb46dd405d2f95f9735a66eaf8a10fe034578ef5db08c4eb1",
+      "round2": "18a554e4f4b9990fb46dd405d2f95f9735a66eaf8a10fe034578ef5db08c4eb1",
+      "same": true
+    },
+    "M12A": {
+      "round1": "ea5cf0bf6f5571bc84172539d72beeb18c979814d0378433d11ff53b19c7d27c",
+      "round2": "ea5cf0bf6f5571bc84172539d72beeb18c979814d0378433d11ff53b19c7d27c",
+      "same": true
+    },
+    "M12B": {
+      "round1": "0304100487f50bc0cacf7fd110b145bf6c854a28fb1b9f29a695c908c4fac85c",
+      "round2": "0304100487f50bc0cacf7fd110b145bf6c854a28fb1b9f29a695c908c4fac85c",
+      "same": true
+    }
+  },
+  "baseTableCount": 77
+}

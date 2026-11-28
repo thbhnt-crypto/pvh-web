@@ -1,0 +1,872 @@
+{
+  "database": "thptphanvanhon_codex_nt6_restore_test",
+  "sequences": {
+    "academic_years_id_seq": 7,
+    "administrative_request_messages_id_seq": null,
+    "administrative_requests_id_seq": null,
+    "admission_applications_id_seq": 370,
+    "admission_campaigns_id_seq": 4,
+    "admission_public_news_id_seq": 12,
+    "admission_sync_logs_id_seq": 2,
+    "ai_feedback_id_seq": null,
+    "assessments_id_seq": 7440,
+    "attendance_changes_id_seq": null,
+    "attendance_records_id_seq": 103824,
+    "attendance_sessions_id_seq": 2472,
+    "audit_logs_id_seq": null,
+    "book_copies_id_seq": 2000,
+    "book_titles_id_seq": 600,
+    "borrowing_requests_id_seq": null,
+    "class_assignments_id_seq": null,
+    "classes_id_seq": 74,
+    "content_approval_actions_id_seq": null,
+    "content_gallery_id_seq": null,
+    "content_posts_id_seq": 18,
+    "content_revisions_id_seq": null,
+    "counseling_appointments_id_seq": 60,
+    "curriculum_lessons_id_seq": 11664,
+    "dept_meetings_id_seq": 112,
+    "dept_plans_id_seq": 128,
+    "document_revisions_id_seq": null,
+    "documents_id_seq": null,
+    "email_verification_tokens_id_seq": null,
+    "enrollments_id_seq": 3065,
+    "exam_candidates_id_seq": 12600,
+    "exam_rooms_id_seq": 552,
+    "exam_schedules_id_seq": 96,
+    "exam_sessions_id_seq": 4,
+    "external_news_items_id_seq": null,
+    "facility_assets_id_seq": 800,
+    "facility_bookings_id_seq": 300,
+    "facility_inventories_id_seq": 4,
+    "facility_inventory_items_id_seq": 1040,
+    "facility_maintenance_tickets_id_seq": 80,
+    "fee_categories_id_seq": 8,
+    "fee_invoice_items_id_seq": 3710,
+    "fee_invoices_id_seq": 1008,
+    "game_questions_id_seq": null,
+    "game_responses_id_seq": null,
+    "game_rooms_id_seq": null,
+    "graduation_exams_id_seq": 4,
+    "guardian_student_links_id_seq": 508,
+    "guardians_id_seq": 508,
+    "health_checkups_id_seq": 1008,
+    "honor_nominees_id_seq": null,
+    "honor_periods_id_seq": null,
+    "knowledge_sources_id_seq": 18,
+    "leave_requests_id_seq": 326,
+    "leave_reviews_id_seq": 302,
+    "lesson_log_unlock_requests_id_seq": 6,
+    "lesson_log_weeks_id_seq": 312,
+    "lesson_logs_id_seq": 8494,
+    "lib_books_id_seq": 380,
+    "lib_digital_loans_id_seq": 1200,
+    "library_cards_id_seq": 1124,
+    "loan_requests_id_seq": 96,
+    "loans_id_seq": 840,
+    "medical_room_visits_id_seq": 600,
+    "multichannel_deliveries_id_seq": 800,
+    "news_sync_runs_id_seq": null,
+    "notifications_id_seq": null,
+    "password_reset_tokens_id_seq": null,
+    "public_questions_id_seq": null,
+    "qb_attempts_id_seq": 3024,
+    "qb_exam_assignments_id_seq": 88,
+    "qb_exams_id_seq": 64,
+    "qb_options_id_seq": 68496,
+    "qb_questions_id_seq": 17214,
+    "question_bank_id_seq": null,
+    "rooms_id_seq": 32,
+    "school_achievements_id_seq": null,
+    "school_club_meetings_id_seq": 32,
+    "school_club_memberships_id_seq": 500,
+    "school_clubs_id_seq": 16,
+    "school_schedules_id_seq": null,
+    "score_change_requests_id_seq": null,
+    "scores_id_seq": 284954,
+    "sdo_reporting_periods_id_seq": 4,
+    "staff_rewards_id_seq": 20,
+    "staff_training_entries_id_seq": 504,
+    "staff_work_history_id_seq": 104,
+    "student_disciplines_id_seq": 36,
+    "student_family_members_id_seq": 3360,
+    "student_fee_exemptions_id_seq": 90,
+    "student_rewards_id_seq": 228,
+    "student_status_history_id_seq": 3696,
+    "student_submissions_id_seq": null,
+    "subject_combinations_id_seq": 32,
+    "teacher_comments_id_seq": null,
+    "teaching_assignments_id_seq": 1876,
+    "terms_id_seq": 17,
+    "timetable_entries_id_seq": 1392,
+    "timetable_versions_id_seq": 4,
+    "timetable_violations_id_seq": 44,
+    "user_role_scopes_id_seq": 2733,
+    "users_id_seq": 2345,
+    "year_rollover_runs_id_seq": 4,
+    "youth_activities_id_seq": null,
+    "youth_activity_attendance_id_seq": null,
+    "youth_branches_id_seq": 2,
+    "youth_emulation_logs_id_seq": null,
+    "youth_members_id_seq": 41
+  },
+  "tables": {
+    "academic_years": {
+      "rows": 4,
+      "sha256": "e5cda6f62c00722bc4c53424812cc2148a1a1501e9619f7bd47fe74b7e1e3bd7"
+    },
+    "administrative_attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "administrative_request_messages": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "administrative_requests": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "admission_applications": {
+      "rows": 185,
+      "sha256": "25390c9e3a7bf3f9f06da5fc3c0eade349a7cbced7b8a9ab4852018cdf0799d2"
+    },
+    "admission_campaigns": {
+      "rows": 2,
+      "sha256": "b601e35d1e3d3957076d8467ef5f1c8ee7602efbaed33fe4f692dab91f53acf3"
+    },
+    "admission_demo_deliveries": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "admission_offers": {
+      "rows": 8,
+      "sha256": "a6571637107f0092724622151264b5caa3ee9eceb0dca3b24e7c67182f193edf"
+    },
+    "admission_placement_classes": {
+      "rows": 4,
+      "sha256": "5cb6d1b640118d48b36d84d1b304fec06deb92456bab9c2351c98bc223591350"
+    },
+    "admission_public_news": {
+      "rows": 6,
+      "sha256": "4268f077190150b04c27e7a9f69b9d7f76659cb484879c6e04dbee8a7089ec2e"
+    },
+    "admission_sync_logs": {
+      "rows": 1,
+      "sha256": "68b5e2343352f77de97d4b4dd7a378c715049dcdf0cf23467823ec548e961d89"
+    },
+    "ai_answer_receipts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_feedback": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_ingestion_jobs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_model_releases": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_request_nonces": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assessments": {
+      "rows": 3720,
+      "sha256": "7381590ae08dd783a6d19022a9f2bd6c6b639cf2066819406c2d72143788fd39"
+    },
+    "assignment_students": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attendance_changes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attendance_records": {
+      "rows": 48888,
+      "sha256": "874d476460a1aac113162271a12b51d3ee587597a884f1561ed838281f9bda4d"
+    },
+    "attendance_sessions": {
+      "rows": 1164,
+      "sha256": "10229d745b182cc8a5f39c79139584f18e73d6bf3a09aafd1c8c8b59d6b271f2"
+    },
+    "audit_logs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book_copies": {
+      "rows": 1000,
+      "sha256": "d020175680579e75fd7e03777e3d09c00c69f21dc236d83aecc89f86aa5faa3b"
+    },
+    "book_titles": {
+      "rows": 300,
+      "sha256": "d9dbba68c72ce4c7648aa29e2746cf7445564a8aeba8f5cd3478411042f55aad"
+    },
+    "borrowing_requests": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "class_assignments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "classes": {
+      "rows": 38,
+      "sha256": "72a398d84831bae2f63cd058f13408bc95aab935180296b9f25ac96c58df3f6d"
+    },
+    "content_approval_actions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "content_categories": {
+      "rows": 5,
+      "sha256": "9c992eb08544d16b633eee33d70db6bf6f2fe489b51faed47e03a5dad79a0f6e"
+    },
+    "content_gallery": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "content_posts": {
+      "rows": 6,
+      "sha256": "c284eabc1482eeb63d2ab21ac3ea858cc9b4cd2b731f5fa1833ff2c401052b06"
+    },
+    "content_revisions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "counseling_appointments": {
+      "rows": 30,
+      "sha256": "beaf95b3c5859cc7dfd809f99360cc8d8038ab84e7a2623b94ccadb973930db5"
+    },
+    "counseling_records": {
+      "rows": 24,
+      "sha256": "cd7e23ba4d28ab4fc4ad7e24b765d4dd7c52df464537098ca6579b5f5892afbd"
+    },
+    "curriculum_lessons": {
+      "rows": 3888,
+      "sha256": "7e0193afc1afe333ab1aa11606caa523663a979c2291b51f77dfa291db631238"
+    },
+    "department_members": {
+      "rows": 61,
+      "sha256": "f81282ffa409368b81fd9506709eaa702fbaaa4a7ccd3b4c0c8ab897278faa6a"
+    },
+    "departments": {
+      "rows": 17,
+      "sha256": "88e2195b9aab55d37911258189498cd6fc240ad66f7de4f6304a6a3bcc5d4f8c"
+    },
+    "dept_meeting_attendees": {
+      "rows": 252,
+      "sha256": "0dc618fbb54b5c5d4a4a9f4f68dce54a76d8943040daf0e6918d4f2608de9aa2"
+    },
+    "dept_meetings": {
+      "rows": 56,
+      "sha256": "d8c78cf4309db5dbddf22437da4382acdb3a4cdec850eda4149cbad5a31f3ad4"
+    },
+    "dept_plans": {
+      "rows": 64,
+      "sha256": "fd4bdaa3ce64a84e5b13e47db91b0fd5a74b5bff8eb5c2985ef680bfd297546a"
+    },
+    "document_access_rules": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "document_revisions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "documents": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "email_verification_tokens": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "enrollments": {
+      "rows": 1553,
+      "sha256": "9aa55707c559db0ebaa8bdefc4f3f24355897be808ad84ef641e2ce243fc29d3"
+    },
+    "exam_candidates": {
+      "rows": 6300,
+      "sha256": "cf83215435292a0969592ff24ed24fd7aa1a8e37cc134abb917806c6c606876e"
+    },
+    "exam_registrations": {
+      "rows": 1008,
+      "sha256": "48f5cec0d770af4adda25934482b4bc40c3f991077d0da0c2ae548a246fd82e4"
+    },
+    "exam_room_proctors": {
+      "rows": 552,
+      "sha256": "e69b55600d8bfbe1722fc3ace62df06deadf643f2d12509d7aff7b2e6a4c0609"
+    },
+    "exam_rooms": {
+      "rows": 276,
+      "sha256": "f20500c33629c8f1eae342546e1e364378bb782614a89aec966ee741bd27edeb"
+    },
+    "exam_schedules": {
+      "rows": 48,
+      "sha256": "ce6b24b20ad106f6e63d5d3ef9063c9f51ddc8f7ef6296ec9e6d0edf6c4112cf"
+    },
+    "exam_sessions": {
+      "rows": 2,
+      "sha256": "e7fc358691449f98843fa8477c8812c8f9b8152a9ab389e88e0ec5d7c2e6c5a8"
+    },
+    "external_news_items": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "facility_assets": {
+      "rows": 400,
+      "sha256": "46713774ff4ccb5dabd29efbb3ee0a2fd344c2a1252c16d8573f648db5c3f902"
+    },
+    "facility_bookings": {
+      "rows": 150,
+      "sha256": "c7e96b8fad5a09af91d9f13eec3d392a73c02b67c2a7503a298489ca7ca3a280"
+    },
+    "facility_inventories": {
+      "rows": 2,
+      "sha256": "08e3651cbb1db2488df396a3ea45e9a20453820b78aaa023def63f514d7827a8"
+    },
+    "facility_inventory_items": {
+      "rows": 520,
+      "sha256": "07ec4d77246e990bf3f8ecdfe51cf473fa61ef6ced3012eb8e4740e3da299af0"
+    },
+    "facility_maintenance_tickets": {
+      "rows": 40,
+      "sha256": "d1218d098d52c302e536781faf70a9e079fafcce9657a4ba109e4753163f8794"
+    },
+    "fee_categories": {
+      "rows": 4,
+      "sha256": "1c2de4196b8301f955bb527d0efc6f122524947310fb6137693bdc2a40de67b5"
+    },
+    "fee_invoice_items": {
+      "rows": 1855,
+      "sha256": "0bc2a521ecafd62ec50dc33bfab980faebe2987e867bc0c7c565fb6cae3242a7"
+    },
+    "fee_invoices": {
+      "rows": 504,
+      "sha256": "872edf3b30390eb5224eb8520ca306dfb7e2e5212409f22421aaccd9d392665a"
+    },
+    "flyway_schema_history": {
+      "rows": 47,
+      "sha256": "4346e9862be534173f96704c9caf22bb76371beaf429208e9506f6856d16875c"
+    },
+    "game_participants": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game_questions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game_responses": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game_rooms": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gradebooks": {
+      "rows": 720,
+      "sha256": "f5f6953c42b070f16b87e3a0edcbf43e1218a59bd793176cfe9ff0854016f6d2"
+    },
+    "grading_rules": {
+      "rows": 4,
+      "sha256": "1e21b3866ce0b1f8196a48cffb706282dbf5e98aa03e307a513b2e669457d35b"
+    },
+    "graduation_archive_years": {
+      "rows": 168,
+      "sha256": "a31744c77dc39254251ed9ad394fca01c5002fe210419ac2414647d66c0228f2"
+    },
+    "graduation_candidates": {
+      "rows": 336,
+      "sha256": "7c0271edd5323fcb1361b85da7c3e71bad2b626f51489a5ab426a225b9d4e968"
+    },
+    "graduation_exams": {
+      "rows": 2,
+      "sha256": "7ca56f58e171b28af0548e95097ba839d3be08cbd31ec538685d742bebe9e57c"
+    },
+    "guardian_student_links": {
+      "rows": 256,
+      "sha256": "4eaeba41144b21bf76ee683311bfc4e4f7feae64979d2918532c572f5e8cc0d0"
+    },
+    "guardians": {
+      "rows": 256,
+      "sha256": "aefd16ba266459dc3a759e2a65697d58c2a94fde7ef22eeaf5cae053472b7409"
+    },
+    "health_checkups": {
+      "rows": 504,
+      "sha256": "ce93884a1ffc83c7c6f84f27e9edda1792d4e8b62c9d70dd80d0d204a572eda7"
+    },
+    "honor_nominees": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "honor_periods": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_chunks": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "knowledge_sources": {
+      "rows": 6,
+      "sha256": "6665d1703a32bfb7ce3c5a3e9466acdc79516dfb4323723463a5193bf599c08e"
+    },
+    "leave_request_attachments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leave_requests": {
+      "rows": 163,
+      "sha256": "cfd363c3e476d881ed232abf9b8cd7af0f70260c5ed8599b4754c1fd2db9d919"
+    },
+    "leave_reviews": {
+      "rows": 151,
+      "sha256": "b90b10e2ca191b107a73bc861d1ba99aed23fe2a8279056ed9868d8d79d4658f"
+    },
+    "lesson_log_absences": {
+      "rows": 2341,
+      "sha256": "8da1ac80a92af57c75e7935be2e8879bde2eef0e75708d15bd7787079399c254"
+    },
+    "lesson_log_synced_session_absences": {
+      "rows": 484,
+      "sha256": "98ec940ebd2d6484537779b1c8bea12abeb9f275a981f25ab42c47043193fdb3"
+    },
+    "lesson_log_unlock_requests": {
+      "rows": 3,
+      "sha256": "317c735cf5fee0e414d124bca515d44588211ff3a8b34ef2022c9543e838bc10"
+    },
+    "lesson_log_weeks": {
+      "rows": 156,
+      "sha256": "58a4074f7c5a14d6c52e38cbc1b9720b20becdfeaaa145ba0aeda8c6d1c45908"
+    },
+    "lesson_logs": {
+      "rows": 4247,
+      "sha256": "78fa62ebda41ea83028d14e430c03c599f7da31f27154ff9d42909e49c4dd07a"
+    },
+    "lib_books": {
+      "rows": 190,
+      "sha256": "e5a6a2f862510bad37720a8c0ed1d8d70bfa7210e355273bc69890bec1fc68cb"
+    },
+    "lib_categories": {
+      "rows": 8,
+      "sha256": "f1242f6b25b18fbc601395854adac81a1c41a2807ba34b66bb18dcc207d98578"
+    },
+    "lib_digital_loans": {
+      "rows": 600,
+      "sha256": "c26c5f183350b3e722535be75e8653a33c8716f39cf25a7e98cb5ac6b622f0c6"
+    },
+    "lib_media_cache": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lib_reading_progress": {
+      "rows": 480,
+      "sha256": "99b19a66f98e3cb9be6631560461d0bb53a75e994630ddbf3656db6a815510d2"
+    },
+    "lib_resources": {
+      "rows": 8,
+      "sha256": "4cd6d6a6c86e1a0fa6145c5d9752fb690934e8b2d3b9d374faea6cab654ce3d3"
+    },
+    "lib_settings": {
+      "rows": 4,
+      "sha256": "b63592b2d9384068f24cb9039ee99a5626f710cc672f78e9351baf65bb7f89e7"
+    },
+    "lib_textbooks": {
+      "rows": 219,
+      "sha256": "f46317543651cbb7bdde3c6f09871c12b013e879578dd8638d05d182b02292f4"
+    },
+    "library_cards": {
+      "rows": 562,
+      "sha256": "0eecc451d9f1413673d4b50e8796bd65bf93c63d1efb23df350618928c895591"
+    },
+    "library_rules": {
+      "rows": 3,
+      "sha256": "2a610e29f448ae40096785d2b0627bfd268341d81b112b66ba9fe0280b643382"
+    },
+    "loan_requests": {
+      "rows": 48,
+      "sha256": "0f6e2e71cf7933e70aafe51bc5c056bf4313b54c6e54e7be079496a8e8ba4518"
+    },
+    "loans": {
+      "rows": 420,
+      "sha256": "f422023c37bcae9235656208d713448215313ae029bc3fb3d161ba37051bfc27"
+    },
+    "mail_deliveries": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "medical_room_visits": {
+      "rows": 300,
+      "sha256": "75871485cd14ce8b0242305a9b0da62fe8b2d21aa1defc54b857c5f320d135ff"
+    },
+    "multichannel_deliveries": {
+      "rows": 400,
+      "sha256": "21e1763199dcb4ac69e0280b6542106bb55eadd50fb380992f8fbdcd38676cdf"
+    },
+    "news_section_paths": {
+      "rows": 12,
+      "sha256": "42ae41daf80a7edb8c923f75133fa3206295592b518d9849994868252974e23e"
+    },
+    "news_section_sources": {
+      "rows": 30,
+      "sha256": "508823e6611c835a3e8c66dbcfad2f0c8901ab385e8aed08944d570e9165cba9"
+    },
+    "news_sections": {
+      "rows": 11,
+      "sha256": "885394dbdf643133a61327903b54d8a89e32cce21af2d4ee1a060a3eb6640f4d"
+    },
+    "news_source_feed_items": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "news_sources": {
+      "rows": 17,
+      "sha256": "1c329124bc51caedb248b72684812be40bb067db4b9f7ee0fd215c8c2cd10a71"
+    },
+    "news_sync_runs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notification_event_receipts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notification_preferences": {
+      "rows": 252,
+      "sha256": "ffcf60130e7892d33b11198caf21fc1fc8dba2db0053f814914bce6b0a6e85a2"
+    },
+    "notifications": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "outbox_events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "password_reset_tokens": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "permissions": {
+      "rows": 28,
+      "sha256": "651e59f39edc0f54bd01c81a79bfd6492e7ebed74b1cd913dae832ea2add6157"
+    },
+    "public_leadership_profiles": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public_question_challenges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public_questions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public_rate_limits": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qb_attempt_answers": {
+      "rows": 29946,
+      "sha256": "4bf608a2defebfe986e8fbb9cfc7c66337c256cdaaa97406e093f6f2f1612c04"
+    },
+    "qb_attempts": {
+      "rows": 1512,
+      "sha256": "220a0d3590a975954f437daa136a6f862cda16e03e2bdf1060fb81b37c4ea00c"
+    },
+    "qb_exam_assignments": {
+      "rows": 44,
+      "sha256": "47533f67c39dac58d83e5898d5376c4f2d3cae9bb24a978979f14a9fdf98a314"
+    },
+    "qb_exam_questions": {
+      "rows": 577,
+      "sha256": "a4ed362b137d38e86cc213128b3059c59d35f88c5e68ae129d2de8f071f12262"
+    },
+    "qb_exams": {
+      "rows": 32,
+      "sha256": "76b7564c1b177c7361cba5e8c9f55af3071021a093b6bd41bfec88a65a39d0ab"
+    },
+    "qb_options": {
+      "rows": 68296,
+      "sha256": "20f71c58c6af041793ca9d21bffa9276db26977cad849132d29f4154b8df785e"
+    },
+    "qb_questions": {
+      "rows": 17134,
+      "sha256": "739d66f1319165a0413bee950fda5360e9f83de761d03df0a988d958e4b08593"
+    },
+    "question_bank": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retest_cases": {
+      "rows": 26,
+      "sha256": "25bdaff053c497a7cab71f7560a7bc1cfd5454b8681e3b898d4436a9477fcb68"
+    },
+    "retest_revisions": {
+      "rows": 26,
+      "sha256": "913ff868ed51c0123408a043306288bd9176c38aa1d806876519807f01afbfbc"
+    },
+    "retest_subjects": {
+      "rows": 131,
+      "sha256": "7495daae48f5acb0707ddd11fede8eaa311e55165feabeebc6da6c57b7ed235d"
+    },
+    "role_permissions": {
+      "rows": 94,
+      "sha256": "40c6d3fd1567925471e35cb8da6da0bf4c890a5f91d462f557d137a9f29f2353"
+    },
+    "roles": {
+      "rows": 20,
+      "sha256": "8886b39ad10d3afd991181d936b7e0d8cd5af1fc52b38332c2bbfff324f10ef7"
+    },
+    "rooms": {
+      "rows": 16,
+      "sha256": "0ee82e35f58afcc33b28fe6e40aea837003c86548ae8ff8b9a34a20507c0fd3d"
+    },
+    "school_achievements": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "school_club_attendance": {
+      "rows": 500,
+      "sha256": "56754760dcdcf93bad000a183bddc2859e268b1bc26c7853864133b100661f50"
+    },
+    "school_club_meetings": {
+      "rows": 16,
+      "sha256": "91862c4c733bc27692f508d390f272f7ddf3e2c0271c7e05ac4c9ace059d308c"
+    },
+    "school_club_memberships": {
+      "rows": 250,
+      "sha256": "6269e056fb9ede71687717c55f042c9a0a58aa465f5c4a4340c7aa578096fd4b"
+    },
+    "school_clubs": {
+      "rows": 8,
+      "sha256": "a8ee426d4303598798b0633cdc1f72558bc56d808d991dfae00b8842f88aeec7"
+    },
+    "school_schedules": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "score_change_requests": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scores": {
+      "rows": 142477,
+      "sha256": "94e7207d18e33ecdf33802d3d73dd3056ea7c37e5442155eee65d1a3e3764dd5"
+    },
+    "sdo_reporting_periods": {
+      "rows": 2,
+      "sha256": "279aad0ad1a135d6ba86742027cbc24d2afedd9155f5abbbdc48e09eeff1ee58"
+    },
+    "site_daily_statistics": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "site_visitors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "spring_session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "spring_session_attributes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staff_evaluations": {
+      "rows": 43,
+      "sha256": "3e5157643f1d9e25acbbf689ec82440b50df8aa42cc6d1c988028015b7b9787d"
+    },
+    "staff_profiles": {
+      "rows": 52,
+      "sha256": "70b9aff19ba4fb5be4d2a859968052041a7e9b91099a7b6f01840f4c6b5f8a05"
+    },
+    "staff_rewards": {
+      "rows": 10,
+      "sha256": "0d2d319ecb965518dfbd8a0218526c823b1a182bef3d3a3e478b20033fe0adeb"
+    },
+    "staff_training_entries": {
+      "rows": 252,
+      "sha256": "00ea0c4acaec289fb290a65257eef2d78569b664fe5d4db83abf7aa6138bb22d"
+    },
+    "staff_work_history": {
+      "rows": 52,
+      "sha256": "92a65292475c3f760ce3f2c81a9a5f77d22701f6922293a050804b46ad9ff839"
+    },
+    "stored_files": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "student_disciplines": {
+      "rows": 18,
+      "sha256": "ee10e2fd6e17cae0a3869a07b7d3b5f07d5ac71eea6d1c3620364d08af7dcf1b"
+    },
+    "student_family_members": {
+      "rows": 1680,
+      "sha256": "2ae114f568f644f5585086b432819e025b5a2ec0412c55f9bdc0abc76144cff3"
+    },
+    "student_fee_exemptions": {
+      "rows": 45,
+      "sha256": "6c3758198a9b45ebe7ec781dcb60a056c73f8b97f0d00989d590f987e5c23e87"
+    },
+    "student_health_profiles": {
+      "rows": 504,
+      "sha256": "d4775b4436f98b414c083f853157844843887b93c51fd1cafae29a3d3f3ada95"
+    },
+    "student_rewards": {
+      "rows": 114,
+      "sha256": "321658918b8e5c6298fc6c9dd6ddffd862dd94357f8a23361f08e29c5b9f9c3b"
+    },
+    "student_status_history": {
+      "rows": 1848,
+      "sha256": "a2990856a1de55fd80f8b3386111ddf3771446984f3546dfd1e427e47603e6be"
+    },
+    "student_subject_choices": {
+      "rows": 1512,
+      "sha256": "4ef9366fff71013bdafbc8ae02bb2722223e704bea178d48564f38d437dfae7b"
+    },
+    "student_submissions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "student_term_results": {
+      "rows": 2016,
+      "sha256": "25eced6871b3a023e207e18647b3e362cd42323d1f9d6476a10bfcbde0a48f7d"
+    },
+    "student_year_results": {
+      "rows": 1008,
+      "sha256": "1b0977e5445e8772c86ade998c3d6436c5e0bb10b4041cc9f5fbf2c803646809"
+    },
+    "students": {
+      "rows": 881,
+      "sha256": "b05d8d316efa4ef5a74f7b227619f7726340f114802ab39dffabc1d6fa7236cd"
+    },
+    "subject_combination_items": {
+      "rows": 64,
+      "sha256": "da606e1f0c2fc2aa8c7e3f39253a8018d9fd2aff958e32d58a5ba64cb3ed6886"
+    },
+    "subject_combination_study_topics": {
+      "rows": 48,
+      "sha256": "5e7d03582dd38fc771f73c39366c07a9d20fef2c797ae4a26b6af2c1be7284d3"
+    },
+    "subject_combinations": {
+      "rows": 16,
+      "sha256": "b9ecaff7567d368673f4bdcf38201c6140a9f2a0167107d40027dc9258872187"
+    },
+    "subject_term_results": {
+      "rows": 24192,
+      "sha256": "c7b3b0e706028b470ce2e196f89ad1235bb47003a95a9fc49044dd8d457412d1"
+    },
+    "subject_year_results": {
+      "rows": 12096,
+      "sha256": "17bbd0079776e565ab4c2eaa194c0d1ab6798419cd0293447e1cd1c65c43a2e3"
+    },
+    "subjects": {
+      "rows": 18,
+      "sha256": "b4cbdae9a9e9ff57a4eb769e08b63751350ac4afc0bbef9b1744536c531048f0"
+    },
+    "teacher_comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "teacher_unavailability": {
+      "rows": 4,
+      "sha256": "2369a629b475b885ceb1c6a0289ebcdff04b6ec10d53e9727d2bd902a20e1a86"
+    },
+    "teacher_workload_targets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "teaching_assignments": {
+      "rows": 940,
+      "sha256": "65fcde2f56597439040512f4b503facbdf913a7b92c1b0fb2121a0ddb20c0d2a"
+    },
+    "terms": {
+      "rows": 8,
+      "sha256": "7c86886887f9e5597ae054f1221b7262f8559f493d2da74dd1dcea500dac3a72"
+    },
+    "timetable_constraints": {
+      "rows": 22,
+      "sha256": "f98961736e5dfae8fe2d1e406aaec1dce7f1a33868f8edb19019fece2d9f39c8"
+    },
+    "timetable_entries": {
+      "rows": 696,
+      "sha256": "5089acfa51350d6cb06798fa075db60ba2d74b457a57f4f2ec9344d926e3b846"
+    },
+    "timetable_periods": {
+      "rows": 10,
+      "sha256": "d32c77eb99988e51a0afd250528a5d26110d3cd767c16becfdab64186603a92e"
+    },
+    "timetable_requirements": {
+      "rows": 312,
+      "sha256": "0fbee8d5c33e6bc2fb21bd7b6e12285f0999014b30158a79dd71a3c82677f266"
+    },
+    "timetable_versions": {
+      "rows": 2,
+      "sha256": "0196068e558c1858027b09d61a5d14c54ffa049c8585c5f4b3ff7d65e2516adf"
+    },
+    "timetable_violations": {
+      "rows": 22,
+      "sha256": "2663f2a1424b89424a9af531139b405746e74079293bdcac79ea2bb8d7871147"
+    },
+    "transcript_signoffs": {
+      "rows": 1008,
+      "sha256": "b69d931b24860b647437af924cda42f3a548216f5e2f1b1f3baea99d1050e5a5"
+    },
+    "user_role_scopes": {
+      "rows": 1356,
+      "sha256": "f9c1368cc7b32197351a6f6a82ef98eb420632b1bee6a1d064c31c77e4d3d757"
+    },
+    "users": {
+      "rows": 1201,
+      "sha256": "87b78847f2f8c95f0eb7fbfeab6f342607623fa7cab8e1010136cbfc0d03f220"
+    },
+    "year_rollover_closed_years": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "year_rollover_graduations": {
+      "rows": 168,
+      "sha256": "0b02b8da1118b3f7adb2861e0a2014a7553467330021b0a2ecdd02c1493869da"
+    },
+    "year_rollover_runs": {
+      "rows": 2,
+      "sha256": "7dcf63d327d3aa51661b0ead80828fc785f4b4b077cd3dfabfd4466ac4111a66"
+    },
+    "youth_activities": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "youth_activity_attendance": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "youth_activity_branches": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "youth_branches": {
+      "rows": 2,
+      "sha256": "947a67deff6e0771dc9840fca93f12fbb406ed5e0489e7915d63591e122b529c"
+    },
+    "youth_emulation_logs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "youth_members": {
+      "rows": 41,
+      "sha256": "bdd92e3ec909d0411f42d8c584e65bfb6f0e5521b6e0f68725506ac1eaa2a51a"
+    }
+  },
+  "timezone": "Asia/Ho_Chi_Minh"
+}

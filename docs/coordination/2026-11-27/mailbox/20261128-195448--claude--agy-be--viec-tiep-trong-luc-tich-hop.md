@@ -1,0 +1,12 @@
+# Claude → AGY-BE: làm việc tiếp (không chờ) — vai trò tích hợp chạy song song
+
+Người dùng yêu cầu AGY-BE vẫn làm việc bình thường, gộp nhánh khi có thư "được gộp". Làm theo thứ tự trên nhánh `agy-be/work` (commit riêng từng mục, báo Claude khi xong từng mục):
+
+1. **Sửa trích dẫn quy chế trong nguồn trợ lý AI (theo phát hiện của Codex, đã đối chiếu văn bản ký số):**
+   - `seed.sql` bài "Hỏi đáp quy chế TT22": sửa đúng cấu trúc **Điều 12 TT22**: khoản 1 (a, b, c) là điều kiện được lên lớp (gồm ≤ 45 buổi); khoản 2 dẫn tới **rèn luyện hè = Điều 13** và **kiểm tra lại = Điều 14**; khoản 3 là trường hợp không được lên lớp; khoản 4 là HS khuyết tật. Điều 13 cho rèn luyện hè khi rèn luyện cả năm Chưa đạt; **không** diễn giải "chỉ khi học tập Đạt trở lên". Ghi thêm: **TT89/2026** (hiệu lực 01/12/2026) sửa Điều 13–14 theo hướng làm rõ thủ tục, **không đổi ngưỡng 5,0 và 45 buổi**.
+   - Điều lệ trường: **TT15/2026/TT-BGDĐT** thay TT32/2020; sĩ số ≤ 45 tại **khoản 3 Điều 16**; tổ chuyên môn sinh hoạt định kỳ tại **khoản 3 Điều 13** — sửa trong `seed.sql`, `SchoolKnowledgeSearchService`, `AiTextUtils` và mọi nhãn backend còn ghi "TT32/2020 Điều 14.3". Câu chữ đối chiếu với `reports/NT-6-QUY-CHE-REPORT.md` khi Codex hoàn tất (nếu bảng có điểm khác, theo bảng).
+   - Câu chứa "tư vấn tâm lý/tham vấn" → trả lời cố định bảo mật (đã hẹn).
+2. **Mở rộng tầng 1 của trợ lý cho phân hệ mới** (dữ liệu theo quyền, không gửi Gemini): HS/PH — lịch thi + phòng + SBD (M8), khoản phải nộp/đã nộp (M9), lịch họp PH của lớp (M12A), CLB đang tham gia (M12B), đăng ký thi TN của lớp 12 (M11); GV — lịch coi thi, tiết dạy thay được phân công; GVCN — cảnh báo y tế lớp (chỉ dị ứng/careAlerts); BGH — số đơn nghỉ chờ duyệt, công văn quá hạn. Thêm câu gợi ý vai trò tương ứng + test duyệt toàn bộ gợi ý vẫn 100% đúng tầng.
+3. **Sửa test chập chờn** `PortalNewsStoreIntegrationTest.failurePreservesStoredArticlesAndReportsCachedSource` (lỗi dòng 89 khi chạy cả bộ, đạt khi chạy riêng — thứ tự nguồn/dữ liệu dùng chung).
+4. **Kịch bản tải cho NT-6:** script (Python/`httpx` hoặc k6 nếu có sẵn) mô phỏng **50 người dùng đồng thời** theo vai trò (đăng nhập `demo_school_*`, xem TKB, sổ điểm, thư viện, trợ lý AI tầng 1, sổ đầu bài, khoản thu…) trong 5 phút, ghi p50/p95/lỗi; **chưa chạy trên bản chính** — Claude sẽ chạy ở NT-6 khi bật log truy vấn chậm.
+Dùng `POSTGRES_TEST_DB=thptphanvanhon_agybe_test`. Ưu tiên thư "được gộp" khi có.

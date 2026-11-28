@@ -1,0 +1,42 @@
+import json, urllib.request, urllib.error
+exec(open('m8m10_qc.py', encoding='utf-8').read().split('# ---------- M8: so dau bai ----------')[0])
+# M12A
+chk('Phieu thi dua', "select count(*) from class_emulation_entries")
+chk('Cong van DEN/DI', "select string_agg(direction||'='||n,',') from (select direction,count(*) n from correspondence_documents group by 1 order by 1) s")
+chk('So cong van trung', "select count(*) from (select direction,register_year,register_no from correspondence_documents group by 1,2,3 having count(*)>1) s", '0')
+chk('Don nghi theo trang thai', "select string_agg(status||'='||n,',') from (select status,count(*) n from staff_leave_requests group by 1 order by 1) s")
+chk('Tiet SUBSTITUTE khong co day thay (mo coi)', "select count(*) from lesson_logs l where l.lesson_mode='SUBSTITUTE' and not exists (select 1 from staff_substitutions s where s.lesson_log_id=l.id)", '0')
+chk('Day thay gan cho don chua duyet', "select count(*) from staff_substitutions s join staff_leave_requests r on r.id=s.leave_request_id where r.status<>'APPROVED' and s.status='ASSIGNED'", '0')
+chk('Day thay ngoai khoang ngay nghi', "select count(*) from staff_substitutions s join staff_leave_requests r on r.id=s.leave_request_id where s.lesson_date not between r.from_date and r.to_date", '0')
+chk('GV day thay trung tiet TKB cua chinh ho', """select count(*) from staff_substitutions s join timetable_entries te on te.teacher_id=s.substitute_teacher_id and te.session=s.session and te.period_no=s.period_no
+  join timetable_versions v on v.id=te.version_id and v.status='PUBLISHED' join terms t on t.id=v.term_id
+  where s.status='ASSIGNED' and s.lesson_date between t.start_date and t.end_date and extract(isodow from s.lesson_date)=te.day_of_week""")
+chk('Hop PH / luot tham du', "select (select count(*) from parent_meetings)||' buoi, '||(select count(*) from parent_meeting_participants)||' luot'")
+# M12B
+chk('Phieu danh gia GV theo trang thai', "select string_agg(status||'='||n,',') from (select status,count(*) n from staff_evaluations group by 1 order by 1) s")
+chk('Ho so tu van / lich', "select (select count(*) from counseling_records)||' ho so / '||(select count(*) from counseling_appointments)||' lich'")
+chk('Audit tu van co chua noi dung', "select count(*) from audit_logs a where a.action like 'COUNSELING%' and exists (select 1 from counseling_records r where length(r.notes)>20 and position(left(r.notes,20) in coalesce(a.payload::text,''))>0)", '0')
+chk('CLB / thanh vien', "select (select count(*) from school_clubs)||' CLB / '||(select count(*) from school_club_memberships)||' thanh vien'")
+chk('Ky bao cao So', "select string_agg(status||'='||n,',') from (select status,count(*) n from sdo_reporting_periods group by 1) s")
+# API
+ph, phx = session('demo_school_guardian_0337')
+api('PH khoan thu cua con (/fees/me)', ph, phx, 'GET', '/fees/me', show=lambda d: str(d)[:200])
+hs, hsx = session('demo_school_student_0350')
+api('HS /fees/me', hs, hsx, 'GET', '/fees/me', show=lambda d: str(d)[:120])
+code, appts = call(hs, hsx, 'GET', '/counseling/appointments')
+out.append(f'[API] HS lich tu van cua minh: HTTP {code} | {len((appts or {}).get("items", [])) if isinstance(appts, dict) else appts}')
+anyrec = Q("select appointment_id from counseling_records limit 1")
+api('HS doc ho so tu van (phai 403)', hs, hsx, 'GET', f'/counseling/appointments/{anyrec}/record')
+gv, gvx = session('demo_school_staff_0005')
+api('GV khac doc ho so tu van (phai 403)', gv, gvx, 'GET', f'/counseling/appointments/{anyrec}/record')
+api('Tro ly AI: HS hoi lich tu van (khong duoc lo)', hs, hsx, 'POST', '/ai/ask', {'question': 'Lịch tư vấn tâm lý của em thế nào?'}, show=lambda d: f"{d.get('status')} {d.get('answerMode')} | {(d.get('answer') or '')[:140]}")
+tt = Q("select u.username from users u join user_roles ur on ur.user_id=u.id join roles r on r.id=ur.role_id where r.code='to_truong' and u.username like 'demo_school_staff_%' limit 1")
+pending = Q("select id from staff_leave_requests where status='PENDING' limit 1")
+if tt and pending:
+    t, tx = session(tt)
+    api(f'To truong {tt} duyet don nghi (phai 403)', t, tx, 'PUT', f'/staff-leaves/{pending}/review', {'decision': 'APPROVED', 'version': 0})
+gvu, gvux = session('demo_school_staff_0046')
+api('Giao vu xep hang thi dua tuan', gvu, gvux, 'GET', '/emulation/weekly-ranking', show=lambda d: str(d)[:220])
+api('Giao vu ky bao cao So', gvu, gvux, 'GET', '/sdo-reports/periods', show=lambda d: [(x.get('title'), x.get('statusLabel')) for x in d.get('items', [])] if isinstance(d, dict) else str(d)[:120])
+open('m12_qc.txt', 'w', encoding='utf-8').write('\n'.join(out))
+print(len(out), 'muc')
