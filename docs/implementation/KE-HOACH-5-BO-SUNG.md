@@ -6,6 +6,7 @@ Người dùng yêu cầu "lên danh sách, bổ sung một thể". Đi kèm KH1
 
 | # | Phân hệ | Làm gì (đủ dùng như trường thật) | Vai trò chính | Tiêu chí |
 |---|---|---|---|---|
+| ★ | **Trợ lý AI nhà trường chạy được** (bắt buộc — người dùng yêu cầu) | Luôn trả lời được không cần dịch vụ ngoài: (1) dữ liệu cá nhân theo quyền (TKB, điểm, vắng, sách mượn, lịch dạy, lớp chủ nhiệm, số liệu BGH), (2) tra cứu quy chế/bài viết đã duyệt có trích nguồn (PostgreSQL full-text khi ai-service tắt), (3) mô hình ngôn ngữ tùy chọn khi có khóa API; không lộ dữ liệu ngoài phạm vi | Mọi vai trò | AI-01..06 |
 | 0 | **Nhập/xuất Excel** (đang làm, M7) | Sổ điểm (xuất + nhập có xem trước), tổng kết lớp, TKB, sách giấy, quá hạn/thống kê, DT-03 tính tay | GV, GVCN, giáo vụ, thủ thư | XX-01..06 |
 | 1 | **Sổ đầu bài điện tử + lịch báo giảng** | Mỗi tiết theo TKB đã công bố: GV ghi tên bài/nội dung (theo PPCT môn), HS vắng, nhận xét + xếp loại tiết (A/B/C/D), ký xác nhận; GVCN xem sổ lớp mình; giáo vụ/BGH duyệt tuần, thống kê tiết thiếu ghi / dạy thay / dạy bù; lịch báo giảng tuần sinh từ TKB | GVBM, GVCN, giáo vụ, BGH | SDB-01..05 |
 | 2 | **Kỳ thi tập trung** (giữa kỳ / cuối kỳ) | Tạo kỳ thi theo khối–môn–ngày–ca; **xếp phòng thi tự động** (≤ 24 HS/phòng, trộn lớp, số báo danh, danh sách dán phòng), **phân công coi thi** (2 GV/phòng, không coi môn mình dạy, cân bằng số buổi), sơ đồ chỗ ngồi; xuất Excel danh sách phòng/coi thi; nhập điểm thi về sổ điểm cột GK/CK (có ghi vắng → thi bù) | Giáo vụ, BGH, GV | KTT-01..05 |
@@ -18,7 +19,7 @@ Người dùng yêu cầu "lên danh sách, bổ sung một thể". Đi kèm KH1
 - **Kết nối CSDL ngành / SMAS / vnEdu:** cần tài liệu API + tài khoản do Sở cấp.
 - **Chữ ký số học bạ pháp lý:** cần chứng thư số + nhà cung cấp chữ ký số được công nhận; hiện là ký duyệt nội bộ có phiên bản + audit.
 - **Gửi SMS/Zalo thật, thanh toán trực tuyến thật:** cần hợp đồng nhà mạng/Zalo OA/cổng thanh toán — làm kênh giả lập có nhật ký.
-- **Đánh giá chất lượng trợ lý AI:** cần bộ câu hỏi + người chấm được duyệt (KH cũ).
+- **Đánh giá chất lượng trợ lý AI theo bộ 240 câu có người chấm** (KH cũ): cần người chấm được duyệt; trợ lý vẫn được làm cho chạy được và kiểm bằng ≥ 30 câu hỏi theo vai trò.
 
 ## 3. Căn cứ (đối chiếu khi làm, trích dẫn vào báo cáo)
 - Sổ đầu bài, kiểm tra/đánh giá, kỳ thi: TT22/2021 (đánh giá), Điều lệ trường TT32/2020 (hồ sơ quản lý: sổ ghi đầu bài, kế hoạch dạy học), thông lệ tổ chức kiểm tra tập trung.
@@ -37,7 +38,8 @@ Sổ đầu bài: đủ tiết đã dạy từ 05/09 đến 28/11/2026 cho 12 l�
 | Mốc | Bên | Nội dung | Hạn |
 |---|---|---|---|
 | M7 | AGY-BE + AGY | Nhập/xuất Excel + DT-03 (đang làm) | 14:30 |
-| M8 | AGY-BE + AGY | Sổ đầu bài + báo giảng; Kỳ thi tập trung | 16:00 |
-| M9 | AGY-BE + AGY | Y tế; Khoản thu; Cơ sở vật chất; Thông báo đa kênh | 17:30 |
-| Nghiệm thu bổ sung | Claude + kiểm tra chéo | Test, e2e, ảnh, quét vai trò, nạp lại sạch, cập nhật biên bản + báo cáo kỹ thuật | 18:00 |
+| **MAI** | AGY-BE + AGY | **Trợ lý AI chạy được (ưu tiên cao nhất)** | 16:00 |
+| M8 | AGY-BE + AGY | Sổ đầu bài + báo giảng; Kỳ thi tập trung | 17:30 |
+| M9 | AGY-BE + AGY | Y tế; Khoản thu; Cơ sở vật chất; Thông báo đa kênh | 19:00 |
+| Nghiệm thu bổ sung | Claude + kiểm tra chéo | Test, e2e, ảnh, quét vai trò, nạp lại sạch, cập nhật biên bản + báo cáo kỹ thuật | 19:30 |
 Hợp đồng API mỗi mốc gửi trước trong 15 phút đầu; Claude duyệt; kiểm tra chéo AGY ↔ AGY-BE như đợt 6.
