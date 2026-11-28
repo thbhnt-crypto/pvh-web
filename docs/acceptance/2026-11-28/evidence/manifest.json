@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T14:02:25.334Z",
-  "totalImages": 607,
+  "generatedAt": "2026-11-28T15:32:34.668Z",
+  "totalImages": 622,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
   "videos": [
@@ -7578,6 +7578,231 @@
       },
       "timestamp": "2026-11-28T02:54:56.207Z",
       "sha256": "31455c087eddcf8b5056674b6c6457e315d5ed3eec509bdc424cfc6323f785d2"
+    },
+    {
+      "caseCode": "TK-M13-01",
+      "step": 1,
+      "role": "R-KH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-01_01_R-KH_1440_dang-nhap-mot-o-ma-hs-sdt-ph.png",
+      "relativePath": "TK/TK-M13-01_01_R-KH_1440_dang-nhap-mot-o-ma-hs-sdt-ph.png",
+      "url": "http://127.0.0.1:5173/login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:36.478Z",
+      "sha256": "32a779e93d65017da64ec8d15b789e6a0771b761a96e9825314ca371032589d9"
+    },
+    {
+      "caseCode": "TK-M13-01",
+      "step": 2,
+      "role": "R-HS",
+      "subsystem": "TK",
+      "fileName": "TK-M13-01_02_R-HS_1440_hoc-sinh-dang-nhap-bang-ma-hs.png",
+      "relativePath": "TK/TK-M13-01_02_R-HS_1440_hoc-sinh-dang-nhap-bang-ma-hs.png",
+      "url": "http://127.0.0.1:5173/portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:38.416Z",
+      "sha256": "e602ee21468a296ffe0b71acfcaf8bd6dc5c159c751a5a2f09983948563db677"
+    },
+    {
+      "caseCode": "TK-M13-01",
+      "step": 3,
+      "role": "R-KH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-01_03_R-KH_1440_trang-kich-hoat-tai-khoan-lan-dau.png",
+      "relativePath": "TK/TK-M13-01_03_R-KH_1440_trang-kich-hoat-tai-khoan-lan-dau.png",
+      "url": "http://127.0.0.1:5173/kich-hoat-tai-khoan?code=KH-M13S-0835",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:41.280Z",
+      "sha256": "75ef00f6c1d6c81752d3b61aaf53e80e09c28b6ec5588e9f8ba6ea25393780d2"
+    },
+    {
+      "caseCode": "TK-M13-01",
+      "step": 4,
+      "role": "R-KH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-01_04_R-KH_390_kich-hoat-tai-khoan-di-dong-390.png",
+      "relativePath": "TK/TK-M13-01_04_R-KH_390_kich-hoat-tai-khoan-di-dong-390.png",
+      "url": "http://127.0.0.1:5173/kich-hoat-tai-khoan?code=KH-M13S-0835",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T15:31:41.675Z",
+      "sha256": "30dd55b400143bc3f043a5b97fb27e0945a839da21d412f6e6e71693517042cf"
+    },
+    {
+      "caseCode": "TK-M13-02",
+      "step": 1,
+      "role": "R-PH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-02_01_R-PH_1440_cong-con-toi-phu-huynh-2-con-12a1.png",
+      "relativePath": "TK/TK-M13-02_01_R-PH_1440_cong-con-toi-phu-huynh-2-con-12a1.png",
+      "url": "http://127.0.0.1:5173/portal/con-toi",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:44.539Z",
+      "sha256": "75d076cb70c6b691e850d02992b5ab6a0c411b65782897c2ff9e56f825642a95"
+    },
+    {
+      "caseCode": "TK-M13-02",
+      "step": 2,
+      "role": "R-PH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-02_02_R-PH_1440_chuyen-chon-con-thu-2-lop-10a1.png",
+      "relativePath": "TK/TK-M13-02_02_R-PH_1440_chuyen-chon-con-thu-2-lop-10a1.png",
+      "url": "http://127.0.0.1:5173/portal/con-toi",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:45.543Z",
+      "sha256": "8b87906a6dde9d48a6d9ab02cb17b5617ba85f745954d62fbaf8cbe139cacb6f"
+    },
+    {
+      "caseCode": "TK-M13-02",
+      "step": 3,
+      "role": "R-PH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-02_03_R-PH_1440_phu-huynh-gui-don-xin-nghi-cho-con.png",
+      "relativePath": "TK/TK-M13-02_03_R-PH_1440_phu-huynh-gui-don-xin-nghi-cho-con.png",
+      "url": "http://127.0.0.1:5173/portal/con-toi",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:47.058Z",
+      "sha256": "45abed6fc02e9f744fa60bec25b1d8cb011eeb219cd98fd38eb0fc0f73e621e2"
+    },
+    {
+      "caseCode": "TK-M13-02",
+      "step": 4,
+      "role": "R-PH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-02_04_R-PH_390_cong-con-toi-di-dong-390.png",
+      "relativePath": "TK/TK-M13-02_04_R-PH_390_cong-con-toi-di-dong-390.png",
+      "url": "http://127.0.0.1:5173/portal/con-toi",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T15:31:48.302Z",
+      "sha256": "fc59330a39f6970a938dbee849663402b5dda4a6c980e84ce25217f1267fbafa"
+    },
+    {
+      "caseCode": "TK-M13-03",
+      "step": 1,
+      "role": "R-KH",
+      "subsystem": "TK",
+      "fileName": "TK-M13-03_01_R-KH_1440_tu-dang-ky-phu-huynh-otp-mo-phong.png",
+      "relativePath": "TK/TK-M13-03_01_R-KH_1440_tu-dang-ky-phu-huynh-otp-mo-phong.png",
+      "url": "http://127.0.0.1:5173/dang-ky-phu-huynh",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:49.873Z",
+      "sha256": "5881a907dc9065d5aaff0565c277645f29925dddb95250925520ae47a18cb32b"
+    },
+    {
+      "caseCode": "TK-M13-03",
+      "step": 2,
+      "role": "R-GVCN",
+      "subsystem": "TK",
+      "fileName": "TK-M13-03_02_R-GVCN_1440_gvcn-duyet-lien-ket-phu-huynh-lop-12a1.png",
+      "relativePath": "TK/TK-M13-03_02_R-GVCN_1440_gvcn-duyet-lien-ket-phu-huynh-lop-12a1.png",
+      "url": "http://127.0.0.1:5173/portal/tai-khoan-hs-ph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:52.231Z",
+      "sha256": "c018cc82c1c24d1981cfedd6ff674e736acea364f1cb58f74ca9d4d8d06ce0e1"
+    },
+    {
+      "caseCode": "TK-M13-03",
+      "step": 3,
+      "role": "R-GVCN",
+      "subsystem": "TK",
+      "fileName": "TK-M13-03_03_R-GVCN_390_gvcn-tai-khoan-di-dong-390.png",
+      "relativePath": "TK/TK-M13-03_03_R-GVCN_390_gvcn-tai-khoan-di-dong-390.png",
+      "url": "http://127.0.0.1:5173/portal/tai-khoan-hs-ph",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T15:31:54.440Z",
+      "sha256": "ab3d178bdf97da1faf63447859ed62d0e782a4fc02bf3f40a6d9e0dfd67a5371"
+    },
+    {
+      "caseCode": "TK-M13-04",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "TK",
+      "fileName": "TK-M13-04_01_R-GVU_1440_giao-vu-danh-sach-tai-khoan-hs-gia-dinh.png",
+      "relativePath": "TK/TK-M13-04_01_R-GVU_1440_giao-vu-danh-sach-tai-khoan-hs-gia-dinh.png",
+      "url": "http://127.0.0.1:5173/portal/tai-khoan-hs-ph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:57.261Z",
+      "sha256": "6151f12c8c77befed39d055a0bee8f5fd9b4571a99eea98451b6bb80c93fd63c"
+    },
+    {
+      "caseCode": "TK-M13-04",
+      "step": 2,
+      "role": "R-GVU",
+      "subsystem": "TK",
+      "fileName": "TK-M13-04_02_R-GVU_1440_giao-vu-loc-phu-huynh-anh-chi-em.png",
+      "relativePath": "TK/TK-M13-04_02_R-GVU_1440_giao-vu-loc-phu-huynh-anh-chi-em.png",
+      "url": "http://127.0.0.1:5173/portal/tai-khoan-hs-ph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:31:58.581Z",
+      "sha256": "20280fc5bd73a3f444b1e0fca6c6792fee5e175a7d9491074529157e58d25928"
+    },
+    {
+      "caseCode": "TK-M13-04",
+      "step": 3,
+      "role": "R-GVU",
+      "subsystem": "TK",
+      "fileName": "TK-M13-04_03_R-GVU_1440_giao-vu-xem-truoc-nhap-excel-17-cot.png",
+      "relativePath": "TK/TK-M13-04_03_R-GVU_1440_giao-vu-xem-truoc-nhap-excel-17-cot.png",
+      "url": "http://127.0.0.1:5173/portal/tai-khoan-hs-ph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T15:32:00.115Z",
+      "sha256": "210335c6eb07306ee282828d602dd1b06d8b402288bb170089bd42259a762ea9"
+    },
+    {
+      "caseCode": "TK-M13-04",
+      "step": 4,
+      "role": "R-GVU",
+      "subsystem": "TK",
+      "fileName": "TK-M13-04_04_R-GVU_390_giao-vu-excel-di-dong-390.png",
+      "relativePath": "TK/TK-M13-04_04_R-GVU_390_giao-vu-excel-di-dong-390.png",
+      "url": "http://127.0.0.1:5173/portal/tai-khoan-hs-ph",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T15:32:01.315Z",
+      "sha256": "f8c9e113bbcefaef87d7bf08db452b21b7e9b0bdf21a7d0a140f9f878f1f181c"
     },
     {
       "caseCode": "MUO-01",

@@ -1,9 +1,9 @@
-# Hướng dẫn rà soát hệ thống (bản nghiệm thu cuối NT-6 — KH1 đến KH6, 28/11/2026)
+# Hướng dẫn rà soát hệ thống (bản nghiệm thu cuối NT-6 + M13 — KH1 đến KH6, 28/11/2026)
 
-Mở toàn bộ hệ thống qua **một địa chỉ duy nhất**: http://127.0.0.1:5173 — bản chính chỉ còn **Java Spring Boot (`:8080`) + PostgreSQL 17 (Flyway `V1–V49`) + Giao diện React (`:5173`)**; **Node `8800` và Python `5180` đã tắt hoàn toàn**.
-- Mật khẩu chung các tài khoản trường mẫu `demo_school_*`: **`Demo@2026`** *(100% dữ liệu giả lập tổng hợp, không có dữ liệu người thật)*.
-- Thư viện ảnh & video minh chứng tổng nghiệm thu (**607 ảnh + 17 video demo `DEMO-01..17`**): **http://127.0.0.1:5173/nghiem-thu/**.
-- Tài liệu đối chiếu: [Biên bản nghiệm thu](BIEN-BAN-NGHIEM-THU.md) · [Ma trận giao diện](ui-matrix.md) · [Tiến độ nghiệm thu](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md).
+Mở toàn bộ hệ thống qua **một địa chỉ duy nhất**: http://127.0.0.1:5173 — bản chính chỉ còn **Java Spring Boot (`:8080`) + PostgreSQL 17 (Flyway `V1–V50`) + Giao diện React (`:5173`)**; **Node `8800` và Python `5180` đã tắt hoàn toàn**.
+- **Đăng nhập M13 (một ô duy nhất `/login`):** Học sinh dùng **Mã HS** (`DS-HS-0350`), Phụ huynh dùng **Số điện thoại** (`0900033701` hoặc `0900033901` có 2 con anh/chị em), Cán bộ/GV dùng `demo_school_staff_*`. Toàn bộ bí danh cũ `demo_school_student_*` / `demo_school_guardian_*` vẫn hoạt động bình thường. Mật khẩu chung các tài khoản đã kích hoạt: **`Demo@2026`** *(100% dữ liệu giả lập tổng hợp, dải SĐT `09000xxxxx`, không có dữ liệu người thật)*.
+- Thư viện ảnh & video minh chứng tổng nghiệm thu: **http://127.0.0.1:5173/nghiem-thu/**.
+- Tài liệu đối chiếu: [Biên bản nghiệm thu](BIEN-BAN-NGHIEM-THU.md) · [Ma trận giao diện](ui-matrix.md) · [Tiến độ nghiệm thu](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md) · [Hướng dẫn sử dụng](../../handover/HUONG-DAN-SU-DUNG.md) · [Danh sách tài khoản demo](../../handover/DANH-SACH-TAI-KHOAN-DEMO.md).
 
 ---
 
@@ -24,10 +24,12 @@ Mở toàn bộ hệ thống qua **một địa chỉ duy nhất**: http://127.0
 | Tổ phó Tổ Toán | `demo_school_staff_0002` | `Demo@2026` | Sinh hoạt tổ chuyên môn, thư ký biên bản họp tổ |
 | GVBM thuần (Toán) | `demo_school_staff_0005` | `Demo@2026` | Nhập điểm môn phân công, lịch coi thi cá nhân, lịch kiểm tra lại môn dạy (bị chặn `/retest/cases` toàn trường) |
 | GVCN lớp 12A1 | `demo_school_staff_0033` | `Demo@2026` | Tổng kết & rèn luyện 12A1, sổ đầu bài lớp 12A1, cảnh báo dị ứng y tế lớp (bị chặn 403 bệnh án chi tiết), họp phụ huynh, chỉ xem lịch tư vấn tối thiểu (bị chặn 403 nội dung tư vấn), xem phiếu đánh giá bản thân |
-| Học sinh đang học (12A1) | `demo_school_student_0337` · `demo_school_student_0338` | `Demo@2026` | Xem TKB, điểm công bố, phiếu báo dự thi, y tế/khoản thu cá nhân, Trợ lý AI cá nhân, CLB, lịch tư vấn cá nhân (bị chặn 403 dữ liệu bạn khác & phân hệ quản trị). Dãy HS đang học: `0337…0840` |
-| HS thẻ thư viện **bị khóa** / **hết hạn** | `demo_school_student_0343` / `demo_school_student_0349` | `Demo@2026` | Thử chặn mượn sách tại quầy Thủ thư (TV-03) |
-| Học sinh đã tốt nghiệp | `demo_school_student_0001` | `Demo@2026` | Chỉ có học bạ lưu trữ các năm học trước |
-| Phụ huynh | `demo_school_guardian_0337` | `Demo@2026` | Chỉ xem con đã xác minh (12A1): điểm, TKB, đơn xin phép, phiếu báo dự thi, y tế, khoản thu, cài đặt kênh thông báo (`IN_APP` bắt buộc), họp phụ huynh & RSVP |
+| Học sinh đang học (12A1) | **`DS-HS-0337`** · **`DS-HS-0350`** *(bí danh `demo_school_student_0337/0350`)* | `Demo@2026` | Đăng nhập bằng **Mã HS**: xem TKB, điểm công bố, phiếu báo dự thi, y tế/khoản thu cá nhân, Trợ lý AI cá nhân, CLB, lịch tư vấn cá nhân (bị chặn 403 dữ liệu bạn khác & phân hệ quản trị). Dãy HS đang học: `DS-HS-0337…0840` |
+| HS chưa kích hoạt (demo M13, lớp 10A4) | **`DS-HS-0835`** *(mã kích hoạt `KH-M13S-0835`)* | *(đặt lần đầu)* | Mở `/kich-hoat-tai-khoan?code=KH-M13S-0835` để xem luồng kích hoạt một lần không lộ mật khẩu thô |
+| HS thẻ thư viện **bị khóa** / **hết hạn** | `DS-HS-0343` / `DS-HS-0349` | `Demo@2026` | Thử chặn mượn sách tại quầy Thủ thư (TV-03) |
+| Học sinh đã tốt nghiệp | `DS-HS-0001` *(bí danh `demo_school_student_0001`)* | `Demo@2026` | Chỉ có học bạ lưu trữ các năm học trước |
+| Phụ huynh 1 con (12A1) | **`0900033701`** *(bí danh `demo_school_guardian_0337`)* | `Demo@2026` | Đăng nhập bằng **SĐT**: mở Cổng **"Con tôi"** (`/portal` & `/portal/con-toi`), xem điểm/TKB/chuyên cần/lịch thi/khoản thu/y tế, gửi & hủy đơn xin nghỉ phép, RSVP họp PH, cài đặt kênh thông báo (`IN_APP` bắt buộc) |
+| Phụ huynh 2 con anh/chị em (12A1 & 10A1) | **`0900033901`** *(bí danh `demo_school_guardian_0339`)* | `Demo@2026` | Kiểm thử bộ chọn **"Chọn con"** chuyển giữa `DS-HS-0339` (12A1) và `DS-HS-0674` (10A1) trên cùng 1 tài khoản phụ huynh |
 | Admin kỹ thuật | `admin` | `Admin@123456` | Quản lý tài khoản, vai trò, phòng ban; **không đọc được điểm/hồ sơ học tập/y tế/tư vấn (PQ-04)** |
 
 ---
@@ -65,7 +67,8 @@ Mở toàn bộ hệ thống qua **một địa chỉ duy nhất**: http://127.0
 | 18 | **M11 — Thi & Xét Tốt nghiệp THPT** | Giáo vụ `0046` & BGH `0043` vào `/portal/tot-nghiep` (**TT24/2024, TT13/2026, 02/VBHN-BGDĐT**): rà soát kỳ 2027, đối chiếu học bạ 3 năm & xuất Excel nộp Sở ≥168 thí sinh, xem ĐXTN 50/50 kỳ 2026 & mở Giấy chứng nhận tạm thời A4 có nhãn **`BẢN MÔ PHỎNG — KHÔNG CÓ GIÁ TRỊ PHÁP LÝ`** (khoản 2 Điều 11 TT10/2026) | `TN` |
 | 19 | **M12A — Thi đua · Văn thư · Nghỉ phép · Họp PH** | Giám thị `0052` → `/portal/thi-dua` (xếp hạng tuần liên kết SĐB M8); Văn phòng `0047` → `/portal/van-thu` (170 công văn + quá hạn + lịch tuần); BGH `0043` → `/portal/nghi-phep` (Drawer gợi ý dạy thay không trùng TKB); GVCN `0033` & PH `0337` → `/portal/hop-phu-huynh` (lịch họp, RSVP, biên bản) | `TD, VT, NP, HP` |
 | 20 | **M12B — Đánh giá GV · Tư vấn tâm lý · CLB · Báo cáo Sở** | HT `0043` → `/portal/danh-gia-gv` (chuyển tiếp `TT20/2018` → `TT30/2026` & BDTX 120 tiết); Cán bộ tư vấn `0001` → `/portal/tu-van-tam-ly` (mở hồ sơ ghi audit `COUNSELING_RECORD_READ`, GVCN/HS gọi `/record` bị 403, PH bị chặn toàn phân hệ theo **TT18/2025**); BGH/HS → `/portal/cau-lac-bo` (8 CLB); BGH `0043` → `/portal/bao-cao-so` (4 biểu thống kê tiếng Việt TT03/2024 & TT25/2024 + xuất Excel 4 sheet) | `DG, TV2, CLB, BC` |
-| 21 | **Thư viện Ảnh & Video Minh chứng NT-6** | Mở **http://127.0.0.1:5173/nghiem-thu/** — xem **607 ảnh minh chứng** (`490` máy tính `1440×900` + `117` di động `390×844`, lọc theo phân hệ/vai trò/cỡ màn hình, dải xác thực URL + SHA-256) và **17 video demo WebM (`DEMO-01..17`)** | `NT-6 Phần A` |
+| 21 | **M13 — Tài khoản HS/PH thực tế, OTP & Excel 17 cột** | Đăng nhập bằng Mã HS (`DS-HS-0350`), SĐT PH (`0900033901` — đổi 2 con tại **"Chọn con"**, gửi/hủy đơn xin nghỉ); mở `/kich-hoat-tai-khoan?code=KH-M13S-0835` & `/dang-ky-phu-huynh` (OTP mô phỏng, 0 còn `"ID học sinh"`); GVCN `0033` vào `/portal/tai-khoan-hs-ph` duyệt liên kết lớp 12A1 & xuất bảng bàn giao 0 mật khẩu; Giáo vụ `0046` lọc PH ≥2 con, xem trước tệp `mau-nhap-hoc-sinh-gia-dinh.xlsx` (40 HS) & xuất bảng bàn giao lớp 10A4 | `M13 (TK)` |
+| 22 | **Thư viện Ảnh & Video Minh chứng NT-6 + M13** | Mở **http://127.0.0.1:5173/nghiem-thu/** — xem **622 ảnh minh chứng** (`501` máy tính `1440×900` + `121` di động `390×844`, lọc theo phân hệ/vai trò/cỡ màn hình, dải xác thực URL + SHA-256) và **17 video demo WebM (`DEMO-01..17`)** | `NT-6 Phần A + M13` |
 
 ---
 

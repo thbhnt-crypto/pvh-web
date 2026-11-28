@@ -1,15 +1,15 @@
-# Biên bản nghiệm thu tổng thể (KH1–KH6 · NT-6, 28/11/2026)
+# Biên bản nghiệm thu tổng thể (KH1–KH6 · NT-6 · M13, 28/11/2026)
 
-> **Trạng thái: CẬP NHẬT NGHIỆM THU CUỐI NT-6 (KH1–KH6 · Flyway V1–V49).**
+> **Trạng thái: HOÀN TẤT NGHIỆM THU CUỐI NT-6 + M13 (KH1–KH6 + M13 · Flyway V1–V50).**
 > - Đợt 1–6 (KH1–KH4): đã khóa sổ 11:00, cập nhật 12:45 sau vòng kiểm tra sâu (vòng 2).
-> - Đợt NT-6 (KH5 + KH6): đã hoàn tất toàn bộ 20 phân hệ mở rộng, chuẩn hóa 100% trích dẫn pháp lý hiện hành (`TT15/2026`, `TT22/2021` sửa đổi bởi `TT89/2026`, `NQ 217/2025/QH15`, `NĐ 238/2025/NĐ-CP`, `TT24/2024 + TT13/2026`, `TT30/2026`, `TT18/2025`), chụp lại đầy đủ **607 ảnh minh chứng** + **17 video demo** tại `http://127.0.0.1:5173/nghiem-thu/`.
-> - Phần số liệu chạy tải 50 người, slow query log, `NT-6-DB-REPORT.md` & `claude-qc/*.py` cuối: `[CHỜ SỐ TẢI 50 NGƯỜI & CLAUDE-QC TỪ AGY-BE]`.
+> - Đợt NT-6 (KH5 + KH6) & M13 (Tài khoản HS/PH thực tế): đã hoàn tất toàn bộ **21 phân hệ mở rộng**, chuẩn hóa 100% trích dẫn pháp lý hiện hành (`TT15/2026`, `TT22/2021` sửa đổi bởi `TT89/2026`, `NQ 217/2025/QH15`, `NĐ 238/2025/NĐ-CP`, `TT24/2024 + TT13/2026`, `TT30/2026`, `TT18/2025`), chụp đầy đủ **622 ảnh minh chứng** (`501` desktop + `121` di động) + **17 video demo** tại `http://127.0.0.1:5173/nghiem-thu/`.
+> - Kiểm thử CSDL `V49`/`V50` (`56/56` seed 2 vòng trùng SHA-256, `435` FK 0 mồ côi, `39/39` EXPLAIN max `4,942 ms`, backup/restore 100%) và Thử tải 50 người × 5 phút (`35.211/35.211` `2xx`, `0%` lỗi, `p95 = 21,26 ms`, `0` slow query `>= 500 ms`) đều **ĐẠT 100%**. Riêng lượt chạy chốt 6 script `claude-qc/*.py` sau khi gộp M13: `[CHỜ AGY-BE ĐIỀN KẾT QUẢ CHẠY LẠI CUỐI CÙNG]`.
 
-Đối chiếu: [KH3 — Nghiệm thu](../../implementation/KE-HOACH-3-NGHIEM-THU.md) mục 2, 3, 6 · [Tiến độ](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Hướng dẫn rà soát](HUONG-DAN-RA-SOAT.md) · [Ma trận giao diện](ui-matrix.md) · [Thư viện ảnh & video](gallery.html) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md).
+Đối chiếu: [KH3 — Nghiệm thu](../../implementation/KE-HOACH-3-NGHIEM-THU.md) mục 2, 3, 6 · [Tiến độ](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Hướng dẫn rà soát](HUONG-DAN-RA-SOAT.md) · [Ma trận giao diện](ui-matrix.md) · [Thư viện ảnh & video](gallery.html) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md) · [Hướng dẫn sử dụng](../../handover/HUONG-DAN-SU-DUNG.md) · [Hướng dẫn cài đặt](../../handover/HUONG-DAN-CAI-DAT.md).
 
 Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/log đầy đủ · **CẦN THẦY CÔ** = hệ thống không tự quyết.
 
-**Tổng hiện tại (81 tiêu chí = 61 KH1–KH4 + 20 KH5–KH6): ĐẠT: 80 · CẦN THẦY CÔ: 1 (`DT-03`)**
+**Tổng hiện tại (82 tiêu chí = 61 KH1–KH4 + 20 KH5–KH6 + 1 M13): ĐẠT: 81 · CẦN THẦY CÔ: 1 (`DT-03`)**
 
 ---
 
@@ -65,11 +65,11 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 | NHD-04 | HS làm bài có giờ; trắc nghiệm tự chấm đúng; GV chấm tự luận | **ĐẠT** | Claude SQL: 24.864 câu MCQ chấm đúng, tổng điểm 1.512/1.512 lượt; tự luận GV chấm (e2e) |
 | NHD-05 | Thống kê phổ điểm, tỉ lệ đúng từng câu khớp dữ liệu | **ĐẠT** | Phổ điểm, tỉ lệ đúng từng câu (test `ExamBankIntegrationTest`; e2e) |
 | NHD-06 | Điểm ôn tập không xuất hiện trong sổ điểm chính thức | **ĐẠT** | Claude SQL: 0 bài ôn tập trong `assessments`; e2e kiểm snapshot sổ điểm không đổi |
-| DL-01..DL-13 | 13 tiêu chí dữ liệu trường thật (504 HS, 12 lớp, 52 CB, 0 trùng, đủ phân công, đủ TX, khớp `*_results`, 0 trùng TKB, 0 sách/thẻ trùng, đúng `late_days`, 0 PII thật, seed tái lập SHA-256) | **ĐẠT** | Nạp lại sạch & `--verify` đạt **51/51 true** (DL-01..24 + M10 7 + M11 8 + M12B 8 + M12A 4); `[CHỜ SỐ SHA 2 LẦN SEED & NT-6-DB-REPORT TỪ AGY-BE]` |
+| DL-01..DL-13 | 13 tiêu chí dữ liệu trường thật (504 HS, 12 lớp, 52 CB, 0 trùng, đủ phân công, đủ TX, khớp `*_results`, 0 trùng TKB, 0 sách/thẻ trùng, đúng `late_days`, 0 PII thật, seed tái lập SHA-256) | **ĐẠT** | Nạp lại sạch 2 lượt liên tiếp & `--verify` đạt **56/56 true** (`51` nền + `5` M13; `77/77` bảng nền + `M10`/`M11`/`M12A`/`M12B`/`M13` trùng 100% SHA-256 — `NT-6-DB-REPORT.md` & `evidence/M13/m13-seed-two-round.json`) |
 
 ---
 
-## 1B. Tiêu chí mở rộng KH5 & KH6 (20 phân hệ mới — Nghiệm thu NT-6)
+## 1B. Tiêu chí mở rộng KH5, KH6 & M13 (21 phân hệ mới — Nghiệm thu NT-6 + M13)
 
 | Mã | Đợt | Phân hệ & Căn cứ pháp lý hiện hành | Kết quả | Minh chứng ảnh (`1440` + `390`), Video & Kiểm chứng |
 |---|---|---|---|---|
@@ -93,23 +93,24 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 | **TV2** | KH6 (M12B) | Tư vấn tâm lý học đường bảo mật (**TT18/2025/TT-BGDĐT**: ghi audit `COUNSELING_RECORD_READ`, chặn 403 `/record` với GVCN/HS, chặn PH, cách ly tuyệt đối khỏi SMS/Zalo/AI) | **ĐẠT** | Ảnh [`1440`](evidence/HS/TV2-02_01_R-TV_1440_can-bo-tu-van-mo-ho-so-chi-tiet-audit.png), [`GVCN chặn`](evidence/HS/TV2-03_01_R-GVCN_1440_gvcn-chi-xem-lich-toi-thieu-khong-doc-ho-so.png), [`390`](evidence/HS/TV2-03_02_R-HS_390_hoc-sinh-lich-tu-van-ca-nhan-mobile-390.png) · E2E `pvh-m12-vanhanh-b.spec.ts` (**ĐẠT**) |
 | **CLB** | KH6 (M12B) | Câu lạc bộ học sinh (8 CLB, lịch sinh hoạt & điểm danh; HS xem/đăng ký 390px không lộ thành viên khác) | **ĐẠT** | Ảnh [`1440`](evidence/DN/CLB-01_01_R-BGH_1440_bgh-danh-sach-8-cau-lac-bo-hoc-sinh.png), [`390`](evidence/DN/CLB-03_01_R-HS_390_hoc-sinh-xem-dang-ky-clb-mobile-390.png) · E2E `pvh-m12-vanhanh-b.spec.ts` (**ĐẠT**) |
 | **BC** | KH6 (M12B) | Báo cáo thống kê gửi Sở GD&ĐT (**TT03/2024 & TT25/2024**: 4 biểu tiếng Việt không lộ danh tính cá nhân, loại lớp `DEMO-12A1/12A2`, liên kết CSVC M9, khóa snapshot & xuất `.xlsx` 4 sheet thật) | **ĐẠT** | Ảnh [`1440`](evidence/BC/BC-01_01_R-BGH_1440_bgh-bao-cao-thong-ke-so-bieu-si-so.png), [`xuất xlsx`](evidence/BC/BC-03_01_R-BGH_1440_bgh-xuat-excel-4-bieu-gui-so.png), [`390`](evidence/BC/BC-03_02_R-BGH_390_bgh-bao-cao-so-mobile-390.png) · E2E `pvh-m12-vanhanh-b.spec.ts` (**ĐẠT**) |
+| **M13** | M13 (`V50`) | Tài khoản Học sinh & Phụ huynh theo mô hình trường THPT thực tế (1 ô đăng nhập Mã HS / SĐT / bí danh; kích hoạt một lần 0 mật khẩu thô; tự đăng ký OTP mô phỏng bỏ `"ID học sinh"`; Cổng **"Con tôi"** 2 con anh/chị em + gửi/hủy đơn nghỉ; GVCN duyệt lớp mình & bàn giao `.xlsx` 0 mật khẩu; Giáo vụ nhập/xuất Excel 17 cột) | **ĐẠT** | Ảnh [`đăng nhập`](evidence/TK/TK-M13-01_01_R-KH_1440_dang-nhap-mot-o-ma-hs-sdt-ph.png), [`kích hoạt`](evidence/TK/TK-M13-01_03_R-KH_1440_trang-kich-hoat-tai-khoan-lan-dau.png), [`Con tôi 2 con`](evidence/TK/TK-M13-02_01_R-PH_1440_cong-con-toi-phu-huynh-2-con-12a1.png), [`Excel 17 cột`](evidence/TK/TK-M13-04_03_R-GVU_1440_giao-vu-xem-truoc-nhap-excel-17-cot.png), [`390`](evidence/TK/TK-M13-02_04_R-PH_390_cong-con-toi-di-dong-390.png) · E2E `pvh-m13-taikhoan.spec.ts` (**4/4 ĐẠT**, `27,3s`, 0 rác DB) · BE `M13StudentParentAccountIntegrationTest` 5/5 · Seed 2 vòng `56/56` (`M13-REPORT.md`) |
 
 ---
 
-## 2. Sản phẩm bàn giao (KH3 mục 1 + mở rộng KH5/KH6)
+## 2. Sản phẩm bàn giao (KH3 mục 1 + mở rộng KH5/KH6/M13)
 
 | # | Sản phẩm | Trạng thái | Nơi lưu |
 |---|---|---|---|
-| 1 | Website chạy được, một lệnh khởi động | **ĐẠT** — máy mới: `setup-new-machine.ps1` tự initdb + tải VNHSGE + seed (NF-05 đạt 3 kịch bản) | `infra/scripts/native-demo.ps1` |
-| 2 | Database trường thật **Flyway V1–V49** + seed một lệnh | **ĐẠT** — `51/51` kiểm tra DL đạt; `[CHỜ SỐ SHA 2 LẦN SEED & NT-6-DB-REPORT TỪ AGY-BE]` | `backend/src/main/resources/db/migration/`, `infra/scripts/seed-demo-school/` |
-| 3 | Mã nguồn hoàn chỉnh KH1–KH6 (frontend, backend, seed, TKB, VNHSGE, Trợ lý AI 3 tầng, 20 phân hệ mở rộng) | **ĐẠT** | repo `master` (`[CHỜ COMMIT MASTER CUỐI TỪ AGY-BE]`) |
-| 4 | Bộ kiểm thử + kết quả tự động | **ĐẠT** — Backend **378/378** (`[CHỜ SỐ BACKEND CUỐI + TẢI 50 NGƯỜI + CLAUDE-QC TỪ AGY-BE]`); Frontend Vitest **33/33 tệp · 175/175 ca ĐẠT** (`npm run lint` 412 tệp 0 lỗi, `npm run build` 3.777 modules đạt); E2E KH1–KH4 Edge `34/34` + Chrome `13/13`; E2E KH5–KH6 **`50/50`** (0 lỗi, 0 rác DB); **607 ảnh minh chứng** (`490` 1440px + `117` 390px, 0 liên kết gãy) | [`gallery.html`](gallery.html), [`ui-matrix.md`](ui-matrix.md), `docs/coordination/2026-11-27/reports/` |
-| 5 | Báo cáo kỹ thuật | **ĐẠT** *(AGY-BE cập nhật KH5/KH6, V36–V49, AI 3 tầng, quy chế hiện hành & kiểm chéo AGY)* | `docs/handover/BAO-CAO-KY-THUAT.md` |
+| 1 | Website chạy được, một lệnh khởi động | **ĐẠT** — máy mới: `setup-new-machine.ps1` + khôi phục gói dữ liệu `restore-bundle.ps1` (`192/192` bảng khớp `fingerprint.json` 100%) | `infra/scripts/native-demo.ps1`, `infra/scripts/release/` |
+| 2 | Database trường thật **Flyway V1–V50** + seed một lệnh | **ĐẠT** — `56/56` kiểm tra DL đạt 2 lượt trùng SHA-256 (`NT-6-DB-REPORT.md`, `M13-REPORT.md`) | `backend/src/main/resources/db/migration/`, `infra/scripts/seed-demo-school/` |
+| 3 | Mã nguồn hoàn chỉnh KH1–KH6 + M13 (frontend, backend, seed, TKB, VNHSGE, Trợ lý AI 3 tầng, 21 phân hệ mở rộng) | **ĐẠT** | repo `master` (đã gộp `08f9e6a`, `0652251`, `164017e`, `fa58fae`, `cb51bfa`, `d942987`) |
+| 4 | Bộ kiểm thử + kết quả tự động | **ĐẠT** — Backend **383/383** (`mvnw test -DliveIntegration=true` trên DB riêng `V1–V50`); Thử tải 50 VU × 5 phút: **`35.211/35.211` `2xx`, `0%` lỗi, `p95 = 21,26 ms`, `0` slow query `>= 500ms`**; Frontend Vitest **34/34 tệp · 182/182 ca ĐẠT** (`npm run lint` 421 tệp 0 lỗi, `npm run build` 3.784 modules đạt); E2E KH1–KH4 Edge `34/34` + Chrome `13/13`; E2E KH5–KH6 + M13 **`54/54`** (0 lỗi, 0 rác DB); **622 ảnh minh chứng** (`501` 1440px + `121` 390px, `393/393` liên kết hợp lệ) | [`gallery.html`](gallery.html), [`ui-matrix.md`](ui-matrix.md), `docs/coordination/2026-11-27/reports/` |
+| 5 | Báo cáo kỹ thuật | **ĐẠT** *(đã cập nhật KH5/KH6, V36–V50, AI 3 tầng, quy chế hiện hành & kiểm chéo AGY)* | `docs/handover/BAO-CAO-KY-THUAT.md` |
 | 6 | Sơ đồ (kiến trúc, ERD, luồng nghiệp vụ) | **ĐẠT** — các sơ đồ Mermaid trong báo cáo kỹ thuật | như trên |
 | 7 | Slide thuyết trình | **KHÔNG LÀM** — người dùng quyết định bỏ (28/11) | — |
 | 8 | Video demo nghiệm thu (**17 đoạn WebM**) | **ĐẠT** — **17 đoạn (`DEMO-01..17`, `265,6 giây`, `1440×900`, chú thích tiếng Việt)** gồm 12 bước KH1–KH4 + **5 video mới NT-6** (`DEMO-13` Trợ lý AI, `DEMO-14` Tuyển sinh 6 bước, `DEMO-15` Kỳ thi tập trung, `DEMO-16` Sổ đầu bài & LBG, `DEMO-17` Kết chuyển năm học chỉ xem trước) | http://127.0.0.1:5173/nghiem-thu/ ([`DEMO-chapters.json`](video/DEMO-chapters.json)) |
-| 9 | Biên bản nghiệm thu & Báo cáo rà soát pháp lý | **ĐẠT** (file này + `NT-6-QUY-CHE-REPORT.md` + `NT-6-UI-EVIDENCE-REPORT.md` + `NT-6-DB-REPORT.md`) | `docs/acceptance/2026-11-28/`, `docs/coordination/2026-11-27/reports/` |
-| 10 | Hướng dẫn cài đặt + Hướng dẫn rà soát đầy đủ 14+ vai trò | **ĐẠT** | `README.md`, `docs/nhom/CAI-DAT-CHO-NHOM.md`, [`HUONG-DAN-RA-SOAT.md`](HUONG-DAN-RA-SOAT.md) |
+| 9 | Biên bản nghiệm thu & Báo cáo rà soát pháp lý | **ĐẠT** (file này + `NT-6-QUY-CHE-REPORT.md` + `NT-6-UI-EVIDENCE-REPORT.md` + `NT-6-DB-REPORT.md` + `M13-REPORT.md`) | `docs/acceptance/2026-11-28/`, `docs/coordination/2026-11-27/reports/` |
+| 10 | Hướng dẫn cài đặt, Hướng dẫn sử dụng (16 vai trò) & Danh sách tài khoản demo | **ĐẠT** | `docs/handover/HUONG-DAN-CAI-DAT.md`, `docs/handover/HUONG-DAN-SU-DUNG.md`, `docs/handover/DANH-SACH-TAI-KHOAN-DEMO.md`, `docs/nhom/CAI-DAT-CHO-NHOM.md`, [`HUONG-DAN-RA-SOAT.md`](HUONG-DAN-RA-SOAT.md) |
 
 ---
 
@@ -120,8 +121,10 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 | Đợt 6 (KH1–KH4) | AGY | Kết quả AGY-BE-M6 + biên bản + báo cáo kỹ thuật | [`KIEM-TRA-CHEO-AGY.md`](KIEM-TRA-CHEO-AGY.md) | **XONG** — 8 mục, chọn mẫu > 25% chạy lại: 10/10 nhóm đạt |
 | Đợt 6 (KH1–KH4) | AGY-BE | Kết quả AGY-M6 + biên bản + báo cáo kỹ thuật | [`GOP-Y-QUY-TRINH-NGHIEP-VU.md`](GOP-Y-QUY-TRINH-NGHIEP-VU.md), [`KIEM-TRA-CHEO-AGY-BE.md`](KIEM-TRA-CHEO-AGY-BE.md) | **XONG** |
 | Đợt 6 (KH1–KH4) | Claude | Gộp, test lại, kiểm nghiệp vụ độc lập | `evidence-claude/` | **XONG** — 10 góp ý Antigravity được chấp nhận |
-| **NT-6 (KH5–KH6)** | **AGY-BE** | Duyệt & gộp nhánh AGY (`68fcb60`, `4295075`, `8b83c14` — 607 ảnh, 17 video, QC-04/QC-07, biên bản & hướng dẫn rà soát) | `mailbox/20261128-211320--agy-be--agy--da-gop-nt6-phan-a-va-phoi-hop-tiep.md` | **ĐẠT** (`eb23f1b`) |
-| **NT-6 (KH5–KH6)** | **AGY** *(thay Codex)* | Kiểm chéo nhánh tổng AGY-BE (`NT-6-DB-REPORT.md`, `NT-6-QUY-CHE-REPORT.md`, tải 50 người + slow query log, `claude-qc/*.py`, `BAO-CAO-KY-THUAT.md`, `BAO-CAO-CUOI.md`) | `[CHỜ THƯ KIỂM CHÉO CUỐI AGY → AGY-BE]` | **ĐANG PHỐI HỢP CHỐT** |
+| **NT-6 (KH5–KH6)** | **AGY-BE** | Duyệt & gộp nhánh AGY (`68fcb60`, `4295075`, `8b83c14`, `8dcd966`) | `mailbox/20261128-211320--agy-be--agy--da-gop-nt6-phan-a-va-phoi-hop-tiep.md` | **ĐẠT** (`eb23f1b`, `e738aeb`) |
+| **NT-6 Phần B** | **AGY** | Kiểm chéo nhánh `08f9e6a` của AGY-BE (`NT-6-DB-REPORT.md`, `NT-6-QUY-CHE-REPORT.md`, tải 50 người 0% lỗi p95 21,26 ms, `BAO-CAO-KY-THUAT.md`) | `mailbox/20261128-214200--agy--agy-be--duoc-gop-nt6-phan-b-08f9e6a.md` | **ĐẠT** (`113e3b4`) |
+| **M13 BE + UI** | **AGY ↔ AGY-BE** | Đối chiếu 2 chiều: AGY-BE duyệt UI M13 (`164017e`, `fa58fae`); AGY duyệt BE M13 (`0652251`, V50, 383/383, seed 56/56) & bắt lỗi 500 read-only tx trên `exportClassHandover` → vá tại `d942987` | `mailbox/20261128-220600...`, `20261128-220800...`, `20261128-222500...` | **ĐẠT** (`7d4e6da`, `d942987`) |
+| **Gói ZIP & Cài đặt** | **AGY-BE + AGY** | AGY-BE duyệt `cb51bfa` (Codex); AGY chạy kiểm chéo mục 5 `HUONG-DAN-CAI-DAT.md` trên DB trắng sau khi đóng gói ZIP cuối | `mailbox/20261128-222400...` | **ĐANG CHỐT CUỐI** |
 
 ---
 
@@ -153,11 +156,14 @@ Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/ảnh/l
 - **Kết quả:** 16 lỗi tìm thấy và đã sửa + có test — 10 giao diện (`LOI-V2-UI-01..10`) và 6 backend (`LOI-V2-BE-01..06`). Chi tiết: [`LOI-VONG-2.md`](LOI-VONG-2.md).
 - **So sánh với trường thật:** website trường chưa công bố công khai cơ cấu tổ chức, tổ hợp môn, thời khóa biểu, ban giám hiệu → hệ thống đối chiếu theo văn bản quy phạm hiện hành (**TT22/2021 sửa đổi bởi TT89/2026, TT15/2026, CT GDPT 2018 TT32/2018 sửa bởi TT13/2022, NQ 217/2025/QH15, NĐ 238/2025/NĐ-CP, TT24/2024 + TT13/2026, TT30/2026, TT18/2025**). **Cần thầy cô cung cấp** danh sách tổ, số lớp/khối, tổ hợp môn, khung giờ học để khớp đúng thực tế Trường THPT Phan Văn Hớn.
 
-## 7. Tổng kết nghiệm thu cuối NT-6 (KH5 + KH6)
-- **Phần A — Ảnh/Video minh chứng & Giao diện (AGY hoàn tất, AGY-BE đã duyệt gộp `eb23f1b`):**
-  - Toàn bộ 14 kịch bản E2E KH5 + KH6 chạy trực tiếp trên bản chính `http://127.0.0.1:5173 → 8080`: **50/50 ca ĐẠT (0 lỗi, 0 rác CSDL)**.
-  - Thư viện nghiệm thu `http://127.0.0.1:5173/nghiem-thu/`: **607 ảnh minh chứng** (`490` máy tính `1440×900` + `117` di động `390×844`, 19 thư mục phân hệ, 100% SHA-256 hợp lệ) + **17 video demo WebM (`DEMO-01..17`, `265,6 giây`)**; **378/378 liên kết trong `ui-matrix.md` hợp lệ**, **0 liên kết gãy**, **0 ô ĐẠT trống ảnh**.
-  - Kiểm thử đơn vị & thành phần Frontend (`master@eb23f1b`): **33/33 tệp · 175/175 ca Vitest ĐẠT (0 lỗi, 0 bỏ qua)**, `npm run lint` (412 tệp) **0 lỗi**, `npm run build` **ĐẠT (3.777 modules)**.
+## 7. Tổng kết nghiệm thu cuối NT-6 + M13 (KH5 + KH6 + M13)
+- **Phần A — Ảnh/Video minh chứng, Giao diện & M13 E2E (AGY hoàn tất):**
+  - Toàn bộ 14 kịch bản E2E KH5 + KH6 (**50/50**) và kịch bản M13 `pvh-m13-taikhoan.spec.ts` (**4/4**, `27,3s`) chạy trực tiếp trên bản chính `http://127.0.0.1:5173 → 8080`: **54/54 ca ĐẠT (0 lỗi, 0 rác CSDL)**.
+  - Thư viện nghiệm thu `http://127.0.0.1:5173/nghiem-thu/`: **622 ảnh minh chứng** (`501` máy tính `1440×900` + `121` di động `390×844`, 19 thư mục phân hệ, 100% SHA-256 hợp lệ) + **17 video demo WebM (`DEMO-01..17`, `265,6 giây`)**; **393/393 liên kết trong `ui-matrix.md` hợp lệ**, **0 liên kết gãy**, **0 ô ĐẠT trống ảnh**.
+  - Kiểm thử đơn vị & thành phần Frontend (`master@7d4e6da`): **34/34 tệp · 182/182 ca Vitest ĐẠT (0 lỗi, 0 bỏ qua)**, `npm run lint` (421 tệp) **0 lỗi**, `npm run build` **ĐẠT (3.784 modules)**.
   - Chuẩn hóa trích dẫn pháp lý frontend (`68fcb60` + `4295075`): **0 kết quả** còn sót `TT32/2020` hay `NĐ 81/2021`.
-- **Phần B & C — Kiểm thử CSDL V49, Tải 50 người, Log truy vấn chậm & QC độc lập cuối (AGY-BE thực hiện, AGY kiểm chéo):**
-  - `[CHỜ SỐ TẢI 50 NGƯỜI & CLAUDE-QC TỪ AGY-BE]` *(điền kết quả `NT-6-DB-REPORT.md`, tải 50 người p50/p95/0 lỗi 5xx, slow query log `>= 500ms`, reseed 2 lần khớp SHA-256, backup/restore bản cuối, và 6 kịch bản `infra/scripts/acceptance/claude-qc/*.py`)*.
+- **Phần B & C — Kiểm thử CSDL `V49`/`V50`, Tải 50 người, Log truy vấn chậm & QC độc lập cuối (AGY-BE thực hiện, AGY kiểm chéo):**
+  - **CSDL `V49` & `V50` (`NT-6-DB-REPORT.md`, `M13-REPORT.md`):** migration sạch `V1→V49` (`48/48`, `3,20s`) + `V50` (`success = t`); nâng cấp `V35→V49` bảo toàn `138/138` bảng; seed 2 lượt liên tiếp đạt **`56/56`** (`77/77` bảng nền + `M10`/`M11`/`M12A`/`M12B`/`M13` trùng 100% SHA-256); **`435/435` khóa ngoại** `0` mồ côi; **`35/35` quy tắc nghiệp vụ** `0` vi phạm; **`39/39` truy vấn `EXPLAIN`** max `4,942 ms` (`< 200 ms`); sao lưu/khôi phục `pg_dump`/`pg_restore` khớp **`196/196` bảng & 100% sequence**.
+  - **Thử tải 50 người × 5 phút (`load-50users.md`, `slow-query-log-audit.json`):** **`35.211 / 35.211`** request `2xx` (**0,00% lỗi**, `0` 4xx/5xx, `117,18 req/s`, **`p50 = 7,78 ms`**, **`p95 = 21,26 ms`**, `p99 = 42,02 ms`), **`0` slow query `>= 500 ms`**, `0` deadlock / lỗi PG & BE.
+  - **Backend Live Integration (`V1–V50`):** **`383 / 383` ĐẠT** (`0` lỗi, `0` bỏ qua).
+  - **6 kịch bản `infra/scripts/acceptance/claude-qc/*.py` cuối:** `[CHỜ AGY-BE ĐIỀN KẾT QUẢ CHẠY LẠI CUỐI CÙNG SAU KHI GỘP M13]`.
