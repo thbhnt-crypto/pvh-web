@@ -41,7 +41,7 @@ Bảng tiến độ từng tiêu chí: [`docs/coordination/2026-11-27/TIEN-DO-NG
 | 12 | Ảnh minh chứng | Mở `docs/acceptance/2026-11-28/gallery.html` (AGY-M6 đang làm) | KH4 mục 9 |
 
 ## 3. Đã kiểm bằng số liệu (Claude tự kiểm độc lập, không dựa báo cáo)
-- Tính lại 30.240 ĐTB môn học kỳ + 15.116 ĐTB cả năm theo TT22 (thi bù thay lần 1): **khớp 100%**.
+- Tính lại 18.144 ĐTB môn học kỳ + 9.072 ĐTB cả năm (môn tính điểm) theo TT22 (thi bù thay lần 1): **khớp 100%**.
 - TKB: 0 trùng GV/lớp/phòng, đủ số tiết từng lớp-môn.
 - Thư viện: 0 bản sách 2 người mượn, 0 người 2 thẻ, `late_days` khớp 311/311; đọc EPUB/SGK/PDF qua Java **0 file nội dung** sinh ra.
 - Ngân hàng đề: 17.054 câu khớp nguồn từng môn; 24.864 câu MCQ chấm đúng; tổng điểm khớp 1.512/1.512 lượt; 0 điểm ôn tập trong sổ.

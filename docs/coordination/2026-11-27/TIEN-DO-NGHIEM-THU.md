@@ -41,7 +41,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 ## Điểm TT22 + học bạ (DT) — đợt 3
 | Mã | Trạng thái | Ghi chú | Mốc |
 |---|---|---|---|
-| DT-01..06 | 🟡 | **Đã gộp** AGY-BE-M3 + AGY-M3 (backend 304/304, frontend 86/86). Claude tự kiểm trên dữ liệu thật: 30.240 ĐTBmhk + 15.116 ĐTBmcn tính lại **khớp 100%**, thi bù đúng, HS khác 403, học bạ 3 năm. **Còn sửa** (AGY-BE-M4 Phần H): chuyên đề học tập không phải môn riêng (tính 1 ĐĐGtx vào môn tương ứng, Điều 6.3 TT22), năm hiện tại phải đang học HK1. (Môn nhận xét giữ 02 lần ĐGtx/HK theo Điều 6.2.a — Claude đã nhầm khi nêu 4/3, AGY-BE đối chiếu văn bản gốc.) Giao diện mới thử dữ liệu mẫu → nối API thật ở AGY-M4 A | AGY-BE-M4 H, AGY-M4 A |
+| DT-01..06 | 🟡 | **Đã gộp** AGY-BE-M3 + AGY-M3 (backend 304/304, frontend 86/86). Claude tự kiểm trên dữ liệu thật: 18.144 ĐTBmhk + 9.072 ĐTBmcn tính lại **khớp 100%**, thi bù đúng, HS khác 403, học bạ 3 năm. **Còn sửa** (AGY-BE-M4 Phần H): chuyên đề học tập không phải môn riêng (tính 1 ĐĐGtx vào môn tương ứng, Điều 6.3 TT22), năm hiện tại phải đang học HK1. (Môn nhận xét giữ 02 lần ĐGtx/HK theo Điều 6.2.a — Claude đã nhầm khi nêu 4/3, AGY-BE đối chiếu văn bản gốc.) Giao diện mới thử dữ liệu mẫu → nối API thật ở AGY-M4 A | AGY-BE-M4 H, AGY-M4 A |
 | DT-03 | ⬜ | Tính tay 5 HS mẫu trên Excel để đối chiếu: làm ở đợt 6, **cần thầy cô xác nhận ngưỡng** (lưu ý Thông tư 89/2026) | đợt 6 |
 
 ## Thời khóa biểu (TKB) — đợt 3
@@ -65,7 +65,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 
 ## Tóm tắt
 - Trên 61 tiêu chí KH3: ✅ 16 · 🟡 43 (đã làm xong phần lõi; còn ảnh minh chứng / kiểm khi nghiệm thu ở đợt 6) · 🔧 1 (TH-10, AGY-BE-M6) · ⬜ 1 (DT-03 cần thầy cô).
-- **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
+- **Thư viện:** giao diện React, dữ liệu qua Java, chuyển hẳn sang `/thu-vien-so/*` (tắt Node + Python) và sách giấy/thẻ/mượn trả **đều đã xong** (28/11); còn ảnh minh chứng đợt 6.
 
 ## Dữ liệu bản chính (V35, 07:30)
 DL-01..18 đạt: 504 HS đang học, 336 đã tốt nghiệp, 52 cán bộ, 252 PH, 142.477 dòng điểm, 696 tiết TKB, 300 đầu sách/1.000 bản, 562 thẻ, 420 lượt mượn giấy, 600 lượt mượn số, 17.054 câu VNHSGE, 32 đề GV, 1.512 lượt làm bài.

@@ -34,7 +34,7 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 30 · ĐẠT — chờ ảnh đợt
 | HS-02 | Hồ sơ BGH/GV đủ: lý lịch, trình độ, hạng chức danh, chức vụ, quá trình công tác, phân công, TKB cá nhân | **ĐẠT — chờ ảnh đợt 6** | Hồ sơ cán bộ đủ nhóm (CODEX-M2, AGY-M2) |
 | HS-03 | Chuyển lớp một HS → lịch sử ghi lại, điểm cũ giữ nguyên | **ĐẠT — chờ ảnh đợt 6** | Lịch sử lớp có; điểm cũ giữ khi chuyển lớp — kiểm lại trong CRUD HSO đợt 6 |
 | DT-01 | Sổ điểm có cột TX theo đúng số tiết (2/3/4 cột), GK và CK có cột thi bù | **ĐẠT** | Claude SQL: số cột TX đúng 2/3/4 (môn điểm) và 2 (môn nhận xét, Điều 6.2.a); 1 GK + 1 CK, ô thi bù; cột CĐ đúng tổ hợp |
-| DT-02 | Vắng có phép + thi bù → dùng điểm thi bù; vắng không phép không thi bù → 0 | **ĐẠT** | Claude SQL: thi bù chỉ khi L1 vắng; vắng không phép không bù = 0; tính lại 30.240 ĐTBmhk khớp 100% |
+| DT-02 | Vắng có phép + thi bù → dùng điểm thi bù; vắng không phép không thi bù → 0 | **ĐẠT** | Claude SQL: thi bù chỉ khi L1 vắng; vắng không phép không bù = 0; tính lại 18.144 ĐTBmhk khớp 100% |
 | DT-03 | Tính tay 5 HS mẫu (Excel) khớp hệ thống: ĐTB môn HK, ĐTB cả năm, xếp loại học tập, danh hiệu | **CẦN THẦY CÔ** | Bảng tính tay 5 HS mẫu (`docs/coordination/2026-11-27/evidence/AGY-BE-M3/tinh-tay-va-nang-cap-v28.md`) khớp bộ tính; **cần thầy cô duyệt** ngưỡng xếp loại |
 | DT-04 | Môn đánh giá bằng nhận xét chỉ có Đạt/Chưa đạt, không có điểm số | **ĐẠT** | Môn nhận xét chỉ Đạt/Chưa đạt (test + e2e GDTC 0 ô số) |
 | DT-05 | GVCN chốt rèn luyện; khóa sổ xong GV không sửa được điểm nếu không qua yêu cầu sửa điểm | **ĐẠT — chờ ảnh đợt 6** | GVCN chốt rèn luyện; khóa sổ → yêu cầu sửa + minh chứng → duyệt (e2e `pvh-m3.spec.ts` trên 8080) |
