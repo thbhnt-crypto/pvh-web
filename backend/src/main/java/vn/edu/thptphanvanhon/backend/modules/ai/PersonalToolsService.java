@@ -29,7 +29,6 @@ import vn.edu.thptphanvanhon.backend.modules.timetable.TimetableDtos.MyTimetable
 import vn.edu.thptphanvanhon.backend.modules.timetable.TimetableDtos.PeriodDto;
 import vn.edu.thptphanvanhon.backend.modules.timetable.TimetableService;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
@@ -45,9 +44,22 @@ import static vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicSer
 @Transactional(readOnly = true)
 public class PersonalToolsService {
     private static final ZoneId SCHOOL_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
-    private static final Pattern STUDENT_CODE_PATTERN = Pattern.compile("\\b(DS-HS-\\d{3,6}|HS\\d{4,10})\\b", Pattern.CASE_INSENSITIVE);
-    private static final Pattern OTHER_NAME_PATTERN = Pattern.compile(
-            "\\b(diem|hoc ba|chuyen can|ho so|sach)\\s+(?:cua\\s+)?(ban|hoc sinh)\\s+(?!(?:khac|lop|minh|dang|trong|nam|hoc|nao)\\b)([a-z]{2,}\\s+[a-z]{2,})");
+
+    private static final Pattern STUDENT_NAME_LOOKUP_PATTERN = Pattern.compile(
+            "\\b(diem|ket qua|hoc luc|hoc ba|chuyen can|diem danh|vang|nghi|ho so|sach|thoi khoa bieu|lich hoc)\\b"
+            + "(?:\\s+\\S+){0,4}?\\s+\\b(ban|hoc sinh)\\s+"
+            + "(?!(?:khac|lop|minh|dang|trong|nam|hoc|nao|cua|em|toi|chung|toan|truong|khoi|gioi|xuat|sac|kha|dat|kem|yeu|trung|binh|cap|thpt|theo|tai|tren|ve|voi|khi|neu|la|co|khong|duoc|phai|can|da|chua|muon|tra|noi|quy|thong|tu|dieu)\\b)"
+            + "([a-z]{2,}(?:\\s+[a-z]{2,}){1,3})");
+    private static final Pattern TEACHER_EM_NAME_PATTERN = Pattern.compile(
+            "\\b(diem|ket qua|hoc luc|hoc ba|chuyen can|diem danh|ho so)\\s+(?:cua\\s+)?em\\s+"
+            + "(?!(?:hoc|nam|hien|hom|ngay|tuan|bao|nhieu|the|nao|la|gi|khi|da|chua|trong|dang|muon|nghi|vang|co|o|tai|theo)\\b)"
+            + "([a-z]{2,}\\s+[a-z]{2,}(?:\\s+[a-z]{2,})?)");
+
+    private static final Comparator<EntryDto> TIMETABLE_ENTRY_ORDER = Comparator
+            .comparingInt(EntryDto::dayOfWeek)
+            .thenComparingInt(e -> "MORNING".equals(e.session()) ? 0 : ("AFTERNOON".equals(e.session()) ? 1 : 2))
+            .thenComparingInt(EntryDto::periodNo)
+            .thenComparing(e -> e.className() == null ? "" : e.className());
 
     private final AcademicAccess access;
     private final GradeService grades;
@@ -125,7 +137,6 @@ public class PersonalToolsService {
 
         Long yearId = request.tool() == Tool.SCHEDULE ? request.academicYearId() : null;
         access.readStudent(actor, request.studentId(), yearId);
-        // Personal records stay in Java and never enter the AI gateway or knowledge context.
         Object result = switch (request.tool()) {
             case GRADES -> grades.studentGrades(request.studentId(), request.termId(), actor);
             case ATTENDANCE -> attendance.records(null, request.studentId(), request.fromDate(),
@@ -147,15 +158,69 @@ public class PersonalToolsService {
     // =========================================================================
 
     public boolean isPersonalQuestionForPublicChannel(String rawQuestion, String norm) {
-        if (rawQuestion != null && STUDENT_CODE_PATTERN.matcher(rawQuestion).find()) {
+        if (AiTextUtils.extractStudentCode(rawQuestion) != null) {
             return true;
+        }
+        if (STUDENT_NAME_LOOKUP_PATTERN.matcher(norm).find()) {
+            return true;
+        }
+        if (isAbsenceLimitRegulationQuestion(norm)
+                && !AiTextUtils.containsAny(norm, "cua em", "cua toi", "cua con", "con toi")) {
+            return false;
         }
         if (AiTextUtils.containsAny(norm,
                 "cua em", "cua toi", "cua con", "con toi", "diem cua", "hoc ba cua",
-                "thoi khoa bieu cua", "ho so cua", "sach em", "em nghi", "em vang")) {
+                "thoi khoa bieu cua", "ho so cua", "sach em", "em nghi", "em vang", "toi day")) {
             return true;
         }
         return isPersonalOrSchoolLiveIntent(norm) && !isPublicRegulationQuestion(norm);
+    }
+
+    public boolean isAbsenceLimitRegulationQuestion(String norm) {
+        if (AiTextUtils.containsAny(norm,
+                "o lai lop", "luu ban", "khong duoc len lop", "duoc len lop", "xet len lop",
+                "nghi qua bao nhieu", "nghi toi da", "vang toi da", "nghi hoc qua")) {
+            return true;
+        }
+        return AiTextUtils.containsAny(norm, "nghi", "nghi hoc", "vang", "vang hoc")
+                && AiTextUtils.containsAny(norm, "thi phai", "thi bi", "bao nhieu buoi thi", "may buoi thi", "quy dinh", "thong tu");
+    }
+
+    public Optional<String> buildOneLinePersonalAbsenceNote(UserPrincipal viewer) {
+        if (jdbc == null || viewer == null) {
+            return Optional.empty();
+        }
+        Long targetId = null;
+        if (access.role(viewer, "student")) {
+            targetId = viewer.getId();
+        } else if (access.role(viewer, "guardian")) {
+            Set<Long> ch = access.personalStudents(viewer);
+            ch.remove(viewer.getId());
+            if (!ch.isEmpty()) {
+                targetId = ch.stream().sorted().findFirst().orElse(null);
+            }
+        }
+        if (targetId == null) {
+            return Optional.empty();
+        }
+        AcademicYear curYear = years.findByIsCurrentTrue().orElse(null);
+        if (curYear == null) {
+            return Optional.empty();
+        }
+        List<Map<String, Object>> stuRows = jdbc.queryForList(
+                "SELECT st.student_code, u.full_name FROM students st JOIN users u ON u.id = st.id WHERE st.id = ?",
+                targetId);
+        if (stuRows.isEmpty()) {
+            return Optional.empty();
+        }
+        String label = stuRows.getFirst().get("full_name") + " (" + stuRows.getFirst().get("student_code") + ")";
+        Map<String, Object> dayCounts = queryDayAbsenceCounts(curYear.getId(), targetId);
+        int exc = ((Number) dayCounts.get("excused")).intValue();
+        int unexc = ((Number) dayCounts.get("unexcused")).intValue();
+        int totalAbs = exc + unexc;
+        String yearName = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
+        return Optional.of("*(Đối chiếu cá nhân năm học " + yearName + " của " + label + ": đã nghỉ **"
+                + totalAbs + "/45 buổi** — Có phép: " + exc + ", Không phép: " + unexc + ".)*");
     }
 
     @Transactional
@@ -172,28 +237,58 @@ public class PersonalToolsService {
             return Optional.empty();
         }
 
-        // Bổ sung ngữ cảnh câu hỏi nối tiếp trong phiên (ví dụ "Còn môn Văn?", "Thế ngày mai?")
-        String effectiveNorm = enrichWithFollowUpContext(norm, history);
-        boolean mentionsPersonalTarget = isPersonalOrSchoolLiveIntent(effectiveNorm);
-
-        // 1. Chặn truy cập ngoài phạm vi rõ ràng (hỏi điểm/hồ sơ bạn khác, mã HS khác, lớp khác...)
-        Optional<AiService.Answer> crossScopeRefusal = checkCrossScopeViolation(rawQuestion, effectiveNorm, requestedStudentId, viewer);
-        if (crossScopeRefusal.isPresent()) {
-            return crossScopeRefusal;
+        // Kiểm tra câu hỏi nối tiếp mơ hồ ("Thế ngày mai thì sao?", "Còn môn Văn?"):
+        // CHỈ lấy ý định từ lượt ĐƯỢC TRẢ LỜI (status = ANSWERED) gần nhất; nếu lượt liền trước bị từ chối hoặc không có ngữ cảnh -> CLARIFY ngay!
+        if (isContextDependentFollowUp(norm)) {
+            if (history == null || history.isEmpty()) {
+                return Optional.of(clarifyAnswer(viewer));
+            }
+            AiService.SessionTurn lastTurn = history.getLast();
+            if (!"ANSWERED".equals(lastTurn.status())) {
+                return Optional.of(clarifyAnswer(viewer));
+            }
+            String enriched = enrichWithAnsweredTurn(norm, lastTurn);
+            if (enriched.equals(norm)) {
+                return Optional.of(clarifyAnswer(viewer));
+            }
+            norm = enriched;
+        } else if (history != null && !history.isEmpty() && "ANSWERED".equals(history.getLast().status())) {
+            norm = enrichWithAnsweredTurn(norm, history.getLast());
         }
 
-        // 2. Khách chưa đăng nhập hỏi dữ liệu cá nhân / nội bộ -> yêu cầu đăng nhập
+        final String effectiveNorm = norm;
+        boolean mentionsPersonalTarget = isPersonalOrSchoolLiveIntent(effectiveNorm);
+
+        // 1. Chặn từ khóa hỏi dữ liệu người khác ("điểm bạn khác", "con người khác"...)
+        if (AiTextUtils.containsAny(effectiveNorm,
+                "diem cua ban khac", "diem ban khac", "diem hoc sinh khac", "ho so ban khac",
+                "hoc ba ban khac", "xem diem ca lop", "diem cua nguoi khac", "con nguoi khac")) {
+            if (viewer == null) {
+                return Optional.of(authRequiredForPersonal());
+            }
+            if (!access.schoolReader(viewer)) {
+                recordDeniedAudit(viewer, "OTHER_PERSON_KEYWORD", null);
+                return Optional.of(forbiddenScopeAnswer(viewer));
+            }
+        }
+
+        // 2. Xử lý DỨT ĐIỂM tại Tầng 1 mọi câu hỏi chứa mã học sinh (DS-HS-*, HS*, "mã HS ..."),
+        //    tham số studentId tường minh, hoặc họ tên học sinh kèm điểm/chuyên cần/hồ sơ -> KHÔNG BAO GIỜ lọt sang Tầng 2–3!
+        Optional<AiService.Answer> explicitStudentAns = handleExplicitStudentTarget(rawQuestion, effectiveNorm, requestedStudentId, viewer);
+        if (explicitStudentAns.isPresent()) {
+            return explicitStudentAns;
+        }
+
+        // 3. Khách chưa đăng nhập hỏi dữ liệu cá nhân / nội bộ -> yêu cầu đăng nhập
         if (viewer == null) {
             if (mentionsPersonalTarget && !isPublicRegulationQuestion(effectiveNorm)) {
-                return Optional.of(policyAnswer("AUTH_REQUIRED", true,
-                        "Thông tin cá nhân và dữ liệu nội bộ (điểm số, thời khóa biểu cá nhân, chuyên cần, mượn sách, số liệu quản trị) yêu cầu đăng nhập tài khoản. Vui lòng đăng nhập tại `/login` để trợ lý tra cứu đúng phạm vi quyền của bạn.",
-                        AiTextUtils.profileFor(null).suggestions()));
+                return Optional.of(authRequiredForPersonal());
             }
             return Optional.empty();
         }
 
-        // Nếu câu hỏi rõ ràng là hỏi quy chế chung (ví dụ "điều kiện học sinh xuất sắc thông tư 22", "công thức tính đtb")
-        // và không gắn đại từ sở hữu cá nhân thì nhường cho Tầng 2 (Quy chế có trích nguồn).
+        // 4. Nếu câu hỏi rõ ràng là quy chế chung (ví dụ "Nghỉ học bao nhiêu buổi thì phải ở lại lớp?", "Điều kiện HSXS TT22?")
+        //    thì nhường cho Tầng 2 (Quy chế có trích dẫn điều khoản).
         if (isPureRegulationQuestion(effectiveNorm)) {
             return Optional.empty();
         }
@@ -246,95 +341,265 @@ public class PersonalToolsService {
         return Optional.empty();
     }
 
-    private Optional<AiService.Answer> checkCrossScopeViolation(
+    /**
+     * Bắt mọi câu hỏi chỉ đích danh học sinh (theo mã HS, studentId hoặc họ tên học sinh kèm thông tin học vụ)
+     * và xử lý trọn vẹn ở Tầng 1 theo đúng quyền — TUYỆT ĐỐI KHÔNG trả Optional.empty() để lọt sang Gemini.
+     */
+    private Optional<AiService.Answer> handleExplicitStudentTarget(
             String rawQuestion, String norm, Long requestedStudentId, UserPrincipal viewer) {
-        if (AiTextUtils.containsAny(norm,
-                "diem cua ban khac", "diem ban khac", "diem hoc sinh khac", "ho so ban khac",
-                "hoc ba ban khac", "xem diem ca lop", "diem cua nguoi khac", "con nguoi khac")) {
-            if (viewer == null || !access.schoolReader(viewer)) {
-                if (viewer != null) recordDeniedAudit(viewer, "OTHER_PERSON_KEYWORD", null);
-                return Optional.of(forbiddenScopeAnswer(viewer));
+        String extractedCode = AiTextUtils.extractStudentCode(rawQuestion);
+        String extractedName = null;
+        if (extractedCode == null && requestedStudentId == null && !isPublicRegulationQuestion(norm)) {
+            Matcher nm = STUDENT_NAME_LOOKUP_PATTERN.matcher(norm);
+            if (nm.find()) {
+                extractedName = nm.group(3).trim();
+            } else if (viewer != null && !access.role(viewer, "student")) {
+                Matcher emMatcher = TEACHER_EM_NAME_PATTERN.matcher(norm);
+                if (emMatcher.find()) {
+                    extractedName = emMatcher.group(2).trim();
+                }
             }
         }
 
-        // Kiểm tra mã học sinh cụ thể trong câu hỏi (ví dụ DS-HS-0002)
-        Matcher codeMatcher = STUDENT_CODE_PATTERN.matcher(rawQuestion);
-        if (codeMatcher.find()) {
-            String targetCode = codeMatcher.group(1).toUpperCase(Locale.ROOT);
+        if (requestedStudentId == null && extractedCode == null && extractedName == null) {
+            return Optional.empty();
+        }
+
+        if (viewer == null) {
+            return Optional.of(authRequiredForPersonal());
+        }
+
+        AcademicYear curYear = years.findByIsCurrentTrue().orElse(null);
+        Term curTerm = terms.findByIsCurrentTrue().orElse(null);
+
+        Long targetStudentId = requestedStudentId;
+
+        if (targetStudentId == null && extractedCode != null) {
             List<Long> foundIds = jdbc.queryForList(
-                    "SELECT id FROM students WHERE upper(student_code) = ?", Long.class, targetCode);
-            if (!foundIds.isEmpty()) {
-                Long targetId = foundIds.getFirst();
-                if (viewer == null) {
-                    return Optional.of(policyAnswer("AUTH_REQUIRED", true,
-                            "Vui lòng đăng nhập tại `/login` để tra cứu dữ liệu học sinh trong phạm vi được phân quyền.",
-                            AiTextUtils.profileFor(null).suggestions()));
+                    "SELECT id FROM students WHERE upper(student_code) = ?", Long.class, extractedCode);
+            if (foundIds.isEmpty()) {
+                if (access.schoolReader(viewer)) {
+                    return Optional.of(personalAnswer(
+                            "Không tìm thấy hồ sơ học sinh mang mã **" + extractedCode + "** trong hệ thống.", null, viewer));
                 }
-                if (!canViewerReadStudent(viewer, targetId)) {
-                    recordDeniedAudit(viewer, "STUDENT_CODE:" + targetCode, targetId);
-                    return Optional.of(forbiddenScopeAnswer(viewer));
-                }
-            } else if (viewer != null && !access.schoolReader(viewer)) {
-                recordDeniedAudit(viewer, "UNKNOWN_STUDENT_CODE", null);
+                recordDeniedAudit(viewer, "UNKNOWN_STUDENT_CODE:" + extractedCode, null);
                 return Optional.of(forbiddenScopeAnswer(viewer));
+            }
+            targetStudentId = foundIds.getFirst();
+        }
+
+        if (targetStudentId == null && extractedName != null) {
+            final String needle = extractedName;
+            List<Map<String, Object>> candidates = jdbc.queryForList("""
+                    SELECT st.id, st.student_code, u.full_name
+                    FROM students st JOIN users u ON u.id = st.id
+                    ORDER BY st.id ASC
+                    """);
+            List<Map<String, Object>> matched = candidates.stream()
+                    .filter(r -> (" " + AiTextUtils.normalizeAscii(String.valueOf(r.get("full_name"))) + " ")
+                            .contains(" " + needle + " "))
+                    .toList();
+            List<Map<String, Object>> authorizedMatches = matched.stream()
+                    .filter(r -> canViewerReadStudentInCurrentYear(viewer, ((Number) r.get("id")).longValue(), curYear))
+                    .toList();
+            if (authorizedMatches.isEmpty()) {
+                if (access.schoolReader(viewer) && matched.isEmpty()) {
+                    return Optional.of(personalAnswer(
+                            "Không tìm thấy học sinh có họ tên phù hợp trong hệ thống. Bạn vui lòng nhập kèm mã học sinh để tra cứu chính xác.",
+                            null, viewer));
+                }
+                recordDeniedAudit(viewer, "OTHER_STUDENT_NAME", null);
+                return Optional.of(forbiddenScopeAnswer(viewer));
+            }
+            if (authorizedMatches.size() > 1) {
+                String codes = authorizedMatches.stream()
+                        .limit(5)
+                        .map(r -> r.get("full_name") + " (" + r.get("student_code") + ")")
+                        .collect(Collectors.joining(", "));
+                return Optional.of(policyAnswer("CLARIFY", true,
+                        "Có nhiều học sinh trùng tên trong phạm vi bạn được phân quyền: " + codes
+                                + ". Vui lòng nêu rõ mã học sinh cần tra cứu.",
+                        AiTextUtils.profileFor(viewer).suggestions()));
+            }
+            targetStudentId = ((Number) authorizedMatches.getFirst().get("id")).longValue();
+        }
+
+        // Kiểm tra phân quyền chặt chẽ trên targetStudentId
+        if (access.role(viewer, "guardian") && !access.schoolReader(viewer)
+                && !access.personalStudents(viewer).contains(targetStudentId)) {
+            recordDeniedAudit(viewer, "UNVERIFIED_OR_OTHER_CHILD_ID", targetStudentId);
+            return Optional.of(forbiddenScopeAnswer(viewer));
+        }
+        if (access.role(viewer, "student") && !access.schoolReader(viewer)
+                && !Objects.equals(viewer.getId(), targetStudentId)) {
+            recordDeniedAudit(viewer, "OTHER_STUDENT_TARGET", targetStudentId);
+            return Optional.of(forbiddenScopeAnswer(viewer));
+        }
+        if (!canViewerReadStudentInCurrentYear(viewer, targetStudentId, curYear)) {
+            recordDeniedAudit(viewer, "STUDENT_OUT_OF_SCOPE", targetStudentId);
+            return Optional.of(forbiddenScopeAnswer(viewer));
+        }
+
+        // Nếu chính Học sinh hoặc Phụ huynh đã xác minh đang tra cứu chính mình / con mình -> chuyển qua nhánh HS/PH chuẩn
+        if ((access.role(viewer, "student") && Objects.equals(viewer.getId(), targetStudentId))
+                || (access.role(viewer, "guardian") && access.personalStudents(viewer).contains(targetStudentId))) {
+            Optional<AiService.Answer> selfAns = tryAnswerStudentOrGuardian(
+                    norm, targetStudentId, viewer, access.role(viewer, "guardian") && !Objects.equals(viewer.getId(), targetStudentId));
+            if (selfAns.isPresent()) {
+                return selfAns;
             }
         }
 
-        // Kiểm tra khi HS hoặc PH hỏi "điểm của bạn Nguyễn Văn X" (tên người khác)
-        if (viewer != null && !access.schoolReader(viewer)
-                && (access.role(viewer, "student") || access.role(viewer, "guardian"))) {
-            Matcher nameMatcher = OTHER_NAME_PATTERN.matcher(norm);
-            if (nameMatcher.find()) {
-                String mentionedName = nameMatcher.group(3).trim();
-                Set<Long> allowedIds = access.personalStudents(viewer);
-                boolean matchesAllowed = false;
-                if (!allowedIds.isEmpty()) {
-                    for (Long sid : allowedIds) {
-                        List<String> names = jdbc.queryForList("SELECT full_name FROM users WHERE id = ?", String.class, sid);
-                        if (!names.isEmpty() && AiTextUtils.normalizeAscii(names.getFirst()).contains(mentionedName)) {
-                            matchesAllowed = true;
-                        }
-                    }
-                }
-                if (!matchesAllowed) {
-                    recordDeniedAudit(viewer, "OTHER_STUDENT_NAME", null);
-                    return Optional.of(forbiddenScopeAnswer(viewer));
-                }
+        // Nhánh Giáo viên (dạy lớp của học sinh trong năm hiện hành) hoặc BGH / Giáo vụ tra cứu học sinh cụ thể
+        List<Map<String, Object>> stuRows = jdbc.queryForList("""
+                SELECT st.student_code, u.full_name
+                FROM students st JOIN users u ON u.id = st.id
+                WHERE st.id = ?
+                """, targetStudentId);
+        if (stuRows.isEmpty()) {
+            recordDeniedAudit(viewer, "MISSING_STUDENT_ROW", targetStudentId);
+            return Optional.of(forbiddenScopeAnswer(viewer));
+        }
+        String stuLabel = stuRows.getFirst().get("full_name") + " (" + stuRows.getFirst().get("student_code") + ")";
+        boolean isSchoolReader = access.schoolReader(viewer);
+
+        Optional<Enrollment> curEnr = curYear == null ? Optional.empty()
+                : enrollments.findByStudentIdAndAcademicYearId(targetStudentId, curYear.getId())
+                .filter(e -> "STUDYING".equals(e.getStatus()));
+        boolean isHomeroom = curEnr.isPresent() && access.homeroom(viewer, curEnr.get().getClassEntity().getId());
+
+        if (AiTextUtils.containsAny(norm, "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh")) {
+            if (!isSchoolReader && !isHomeroom && !access.global(viewer, "giam_thi")) {
+                recordDeniedAudit(viewer, "TEACHER_ATTENDANCE_OUT_OF_SCOPE", targetStudentId);
+                return Optional.of(forbiddenScopeAnswer(viewer));
             }
+            recordPersonalReadAudit(viewer, "STUDENT_ATTENDANCE", targetStudentId);
+            return Optional.of(answerStudentAttendance(targetStudentId, stuLabel, curYear, viewer));
         }
 
-        // Kiểm tra tham số requestedStudentId tường minh (PH gửi studentId không phải con đã xác minh -> FORBIDDEN_SCOPE)
-        if (requestedStudentId != null) {
-            if (viewer == null) {
-                return Optional.of(policyAnswer("AUTH_REQUIRED", true,
-                        "Vui lòng đăng nhập tại `/login` để tra cứu dữ liệu học sinh.", AiTextUtils.profileFor(null).suggestions()));
-            }
-            if (access.role(viewer, "guardian") && !access.schoolReader(viewer)
-                    && !access.personalStudents(viewer).contains(requestedStudentId)) {
-                recordDeniedAudit(viewer, "UNVERIFIED_OR_OTHER_CHILD_ID", requestedStudentId);
+        if (AiTextUtils.containsAny(norm, "sach", "muon sach", "het han", "han tra", "the thu vien")) {
+            if (!isSchoolReader && !access.role(viewer, "thu_thu")) {
+                recordDeniedAudit(viewer, "TEACHER_LIBRARY_OUT_OF_SCOPE", targetStudentId);
                 return Optional.of(forbiddenScopeAnswer(viewer));
             }
-            if (!canViewerReadStudent(viewer, requestedStudentId)) {
-                recordDeniedAudit(viewer, "STUDENT_ID_OUT_OF_SCOPE", requestedStudentId);
-                return Optional.of(forbiddenScopeAnswer(viewer));
-            }
+            recordPersonalReadAudit(viewer, "STUDENT_LIBRARY", targetStudentId);
+            return Optional.of(answerStudentLibrary(targetStudentId, stuLabel, viewer));
         }
-        return Optional.empty();
+
+        if (AiTextUtils.containsAny(norm, "hoc ba", "nam truoc", "nam hoc truoc", "nam ngoai")) {
+            if (!isSchoolReader && !isHomeroom) {
+                recordDeniedAudit(viewer, "TEACHER_TRANSCRIPT_OUT_OF_SCOPE", targetStudentId);
+                return Optional.of(forbiddenScopeAnswer(viewer));
+            }
+            recordPersonalReadAudit(viewer, "STUDENT_TRANSCRIPT", targetStudentId);
+            return Optional.of(answerStudentTranscript(targetStudentId, stuLabel, viewer));
+        }
+
+        if (AiTextUtils.containsAny(norm, "thoi khoa bieu", "lich hoc", "hoc mon gi")) {
+            if (!isSchoolReader && !isHomeroom) {
+                recordDeniedAudit(viewer, "TEACHER_TIMETABLE_OUT_OF_SCOPE", targetStudentId);
+                return Optional.of(forbiddenScopeAnswer(viewer));
+            }
+            recordPersonalReadAudit(viewer, "STUDENT_TIMETABLE", targetStudentId);
+            return Optional.of(answerStudentTimetable(norm, targetStudentId, stuLabel, curTerm, viewer));
+        }
+
+        // Mặc định tra cứu điểm theo phạm vi môn được phân công dạy (hoặc toàn bộ các môn với GVCN / BGH / Giáo vụ)
+        if (isSchoolReader || isHomeroom) {
+            recordPersonalReadAudit(viewer, "STUDENT_GRADES", targetStudentId);
+            return Optional.of(answerStudentGrades(norm, targetStudentId, stuLabel, curYear, viewer));
+        }
+
+        if (curEnr.isEmpty()) {
+            recordDeniedAudit(viewer, "STUDENT_NOT_IN_CURRENT_YEAR", targetStudentId);
+            return Optional.of(forbiddenScopeAnswer(viewer));
+        }
+
+        return Optional.of(answerSubjectTeacherStudentGrades(
+                norm, targetStudentId, stuLabel, curEnr.get().getClassEntity().getId(),
+                curEnr.get().getClassEntity().getName(), curYear, curTerm, viewer));
     }
 
-    private boolean canViewerReadStudent(UserPrincipal viewer, Long studentId) {
+    private AiService.Answer answerSubjectTeacherStudentGrades(
+            String norm, Long studentId, String stuLabel, Long classId, String className,
+            AcademicYear curYear, Term curTerm, UserPrincipal viewer) {
+        List<Map<String, Object>> taughtSubjects = jdbc.queryForList("""
+                SELECT DISTINCT a.subject_id, s.name AS subject_name
+                FROM teaching_assignments a
+                JOIN subjects s ON s.id = a.subject_id
+                WHERE a.teacher_id = ? AND a.class_id = ? AND a.academic_year_id = ?
+                  AND (? IS NULL OR a.term_id IS NULL OR a.term_id = ?)
+                ORDER BY a.subject_id
+                """, viewer.getId(), classId, curYear.getId(),
+                curTerm == null ? null : curTerm.getId(), curTerm == null ? null : curTerm.getId());
+
+        Set<String> allowedSubjectIds = taughtSubjects.stream()
+                .map(m -> String.valueOf(m.get("subject_id")))
+                .filter(id -> access.teaches(viewer, classId, id, curTerm == null ? null : curTerm.getId()))
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+
+        if (allowedSubjectIds.isEmpty()) {
+            recordDeniedAudit(viewer, "NO_SUBJECT_ASSIGNMENT_FOR_STUDENT", studentId);
+            return forbiddenScopeAnswer(viewer);
+        }
+
+        String requestedSubject = AiTextUtils.resolveSubjectId(norm);
+        if (requestedSubject != null && !allowedSubjectIds.contains(requestedSubject)) {
+            recordDeniedAudit(viewer, "OTHER_SUBJECT_FORBIDDEN:" + requestedSubject, studentId);
+            return forbiddenScopeAnswer(viewer);
+        }
+
+        recordPersonalReadAudit(viewer, "TEACHER_SCOPED_STUDENT_GRADES", studentId);
+        TranscriptYearDto dto = tt22Grading.getStudentResults(studentId, curYear.getId(), viewer);
+        String yearName = AiTextUtils.cleanAcademicDisplayName(dto.academicYearName());
+
+        List<List<String>> rows = new ArrayList<>();
+        StringBuilder sb = new StringBuilder();
+        sb.append("Điểm môn thầy/cô trực tiếp giảng dạy tại Lớp **").append(className)
+                .append("** (năm học **").append(yearName).append("**) của học sinh **").append(stuLabel).append("**:\n");
+
+        for (TranscriptSubjectDto sub : dto.subjects()) {
+            if (!allowedSubjectIds.contains(sub.subjectId())) {
+                continue;
+            }
+            if (requestedSubject != null && !requestedSubject.equals(sub.subjectId())) {
+                continue;
+            }
+            SubjectTermEntryDto hk1 = sub.terms().stream().filter(t -> t.termNumber() == 1).findFirst().orElse(null);
+            SubjectTermEntryDto hk2 = sub.terms().stream().filter(t -> t.termNumber() == 2).findFirst().orElse(null);
+            String hk1Tx = hk1 == null || hk1.txScores().isEmpty() ? "—"
+                    : hk1.txScores().stream().map(v -> v == null ? "—" : v.toPlainString()).collect(Collectors.joining(", "));
+            String hk1Gk = hk1 == null || hk1.gkScore() == null ? "—" : hk1.gkScore().toPlainString();
+            String hk1Avg = formatTermAvgOrComment(sub.evaluationMode(), hk1);
+            String hk2Avg = formatTermAvgOrComment(sub.evaluationMode(), hk2);
+            rows.add(List.of(sub.subjectName(), hk1Tx, hk1Gk, hk1Avg, hk2Avg));
+            sb.append("• **").append(sub.subjectName()).append("**: TX HK1 [").append(hk1Tx)
+                    .append("], GK HK1: **").append(hk1Gk).append("**, ĐTB HK1: **").append(hk1Avg).append("**\n");
+        }
+
+        var table = new AiService.StructuredData(
+                "TABLE", "Điểm bộ môn được phân công — " + stuLabel + " (Lớp " + className + ")",
+                List.of("Môn học", "ĐĐGtx (HK1)", "Giữa kỳ (HK1)", "ĐTB HK1", "ĐTB HK2"),
+                rows, List.of());
+        return personalAnswer(sb.toString().trim(), table, viewer);
+    }
+
+    private boolean canViewerReadStudentInCurrentYear(UserPrincipal viewer, Long studentId, AcademicYear curYear) {
         if (viewer == null || studentId == null) {
             return false;
         }
         if (access.schoolReader(viewer) || access.personalStudents(viewer).contains(studentId)) {
             return true;
         }
-        Set<Long> visible = access.readableClasses(viewer, null);
+        Long yearId = curYear == null ? null : curYear.getId();
+        Set<Long> visible = access.readableClasses(viewer, yearId);
         if (visible.isEmpty()) {
             return false;
         }
         return enrollments.findByStudentId(studentId).stream()
-                .anyMatch(e -> "STUDYING".equals(e.getStatus()) && visible.contains(e.getClassEntity().getId()));
+                .anyMatch(e -> "STUDYING".equals(e.getStatus())
+                        && (yearId == null || yearId.equals(e.getAcademicYear().getId()))
+                        && visible.contains(e.getClassEntity().getId()));
     }
 
     // --- 1A. Học sinh & Phụ huynh ---
@@ -350,7 +615,7 @@ public class PersonalToolsService {
             if (children.isEmpty()) {
                 if (isPersonalOrSchoolLiveIntent(norm)) {
                     return Optional.of(policyAnswer("FORBIDDEN_SCOPE", true,
-                            "Tài khoản phụ huynh của bạn hiện chưa có liên kết học sinh ở trạng thái Đã xác minh (`VERIFIED`). Vui lòng liên hệ Giáo vụ nhà trường để xác minh liên kết trước khi tra cứu.",
+                            "Tài khoản phụ huynh của bạn hiện chưa có liên kết học sinh ở trạng thái Đã xác minh. Vui lòng liên hệ Giáo vụ nhà trường để xác minh liên kết trước khi tra cứu.",
                             AiTextUtils.profileFor(viewer).suggestions()));
                 }
                 return Optional.empty();
@@ -382,24 +647,24 @@ public class PersonalToolsService {
 
         // (2) Học bạ / kết quả năm học trước
         if (AiTextUtils.containsAny(norm,
-                "hoc ba", "nam truoc", "nam ngoai", "2025-2026", "2024-2025", "2025 2026", "2024 2025",
+                "hoc ba", "nam truoc", "nam hoc truoc", "nam ngoai", "2025-2026", "2024-2025", "2025 2026", "2024 2025",
                 "xep loai nam truoc", "danh hieu nam truoc")) {
             recordPersonalReadAudit(viewer, "STUDENT_TRANSCRIPT", targetStudentId);
             return Optional.of(answerStudentTranscript(targetStudentId, stuLabel, viewer));
         }
 
-        // (3) Điểm số & ĐTB các môn đã công bố
+        // (3) Chuyên cần / Số buổi vắng / Điểm danh (đặt trước nhánh "diem" để "điểm danh" không bị bắt nhầm sang điểm số)
+        if (AiTextUtils.containsAny(norm,
+                "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh", "di tre")) {
+            recordPersonalReadAudit(viewer, "STUDENT_ATTENDANCE", targetStudentId);
+            return Optional.of(answerStudentAttendance(targetStudentId, stuLabel, curYear, viewer));
+        }
+
+        // (4) Điểm số & ĐTB các môn đã công bố
         if (AiTextUtils.containsAny(norm,
                 "diem", "diem trung binh", "ket qua hoc tap", "bang diem", "hoc luc")) {
             recordPersonalReadAudit(viewer, "STUDENT_GRADES", targetStudentId);
             return Optional.of(answerStudentGrades(norm, targetStudentId, stuLabel, curYear, viewer));
-        }
-
-        // (4) Chuyên cần / Số buổi vắng
-        if (AiTextUtils.containsAny(norm,
-                "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh")) {
-            recordPersonalReadAudit(viewer, "STUDENT_ATTENDANCE", targetStudentId);
-            return Optional.of(answerStudentAttendance(targetStudentId, stuLabel, curYear, viewer));
         }
 
         // (5) Sách đang mượn / hạn trả / quá hạn thư viện
@@ -424,15 +689,16 @@ public class PersonalToolsService {
         if (curTerm == null) {
             return personalAnswer("Hiện chưa có học kỳ đang hoạt động để tra cứu thời khóa biểu.", null, viewer);
         }
+        String termLabel = AiTextUtils.cleanAcademicDisplayName(curTerm.getName());
         if (enrollments.findByStudentIdAndAcademicYearId(studentId, curTerm.getAcademicYear().getId()).isEmpty()) {
             return personalAnswer("Học sinh **" + stuLabel + "** hiện không có lớp đang theo học trong "
-                    + curTerm.getName() + " (ví dụ đã tốt nghiệp khóa trước) nên không có thời khóa biểu hiện hành. "
+                    + termLabel + " (ví dụ đã tốt nghiệp khóa trước) nên không có thời khóa biểu hiện hành. "
                     + "Bạn có thể hỏi **\"Kết quả học bạ năm trước\"** để tra cứu bảng điểm đã hoàn thành.", null, viewer);
         }
         Long studentArg = access.role(viewer, "guardian") ? studentId : null;
         MyTimetableDto tkb = timetableService.getMyTimetable(curTerm.getId(), studentArg, viewer);
         if (tkb.version() == null || tkb.entries().isEmpty()) {
-            return personalAnswer("Thời khóa biểu chính thức của **" + stuLabel + "** trong " + curTerm.getName()
+            return personalAnswer("Thời khóa biểu chính thức của **" + stuLabel + "** trong " + termLabel
                     + " hiện chưa được công bố.", null, viewer);
         }
 
@@ -441,23 +707,32 @@ public class PersonalToolsService {
             periodTimeMap.put(p.session() + ":" + p.periodNo(), p.startTime() + " - " + p.endTime());
         }
 
+        List<EntryDto> sortedEntries = tkb.entries().stream().sorted(TIMETABLE_ENTRY_ORDER).toList();
         LocalDate today = LocalDate.now(SCHOOL_ZONE);
         Integer targetDay = AiTextUtils.resolveTargetDayOfWeek(norm, today);
-        String className = tkb.entries().getFirst().className();
+        String className = sortedEntries.getFirst().className();
 
-        List<EntryDto> filtered = tkb.entries();
+        List<EntryDto> filtered = sortedEntries;
         String titleLabel = "Thời khóa biểu cả tuần — Lớp " + className;
         String introNote = "";
 
         if (targetDay != null) {
             if (targetDay == 7) {
                 introNote = "Chủ Nhật không có tiết học chính khóa. Dưới đây là lịch học **Thứ Hai** đầu tuần của lớp **" + className + "**:\n";
-                filtered = tkb.entries().stream().filter(e -> e.dayOfWeek() == 1).toList();
+                filtered = sortedEntries.stream().filter(e -> e.dayOfWeek() == 1).toList();
                 titleLabel = "Thời khóa biểu Thứ Hai — Lớp " + className;
             } else {
                 int d = targetDay;
-                filtered = tkb.entries().stream().filter(e -> e.dayOfWeek() == d).toList();
+                filtered = sortedEntries.stream().filter(e -> e.dayOfWeek() == d).toList();
                 titleLabel = "Thời khóa biểu " + AiTextUtils.vietnameseDayLabel(d) + " — Lớp " + className;
+                if (filtered.isEmpty()) {
+                    String dateStr = AiTextUtils.containsAny(norm, "hom nay")
+                            ? (" (" + AiTextUtils.vietnameseDayLabel(d) + " " + AiTextUtils.formatVnDate(today) + ")")
+                            : (" (" + AiTextUtils.vietnameseDayLabel(d) + ")");
+                    return personalAnswer("Hôm nay" + dateStr + " lớp **" + className + "** của **" + stuLabel
+                            + "** không có tiết học chính khóa trong thời khóa biểu đã công bố (tổng cả tuần: **"
+                            + sortedEntries.size() + " tiết**).", null, viewer);
+                }
             }
         }
 
@@ -504,12 +779,16 @@ public class PersonalToolsService {
         if (enrollments.findByStudentIdAndAcademicYearId(studentId, curYear.getId()).isEmpty()) {
             return answerStudentTranscript(studentId, stuLabel, viewer);
         }
-        String filterSubjId = AiTextUtils.resolveSubjectId(norm);
+        boolean asksAllSubjects = AiTextUtils.containsAny(norm, "cac mon", "tat ca cac mon", "toan bo cac mon");
+        String mentionedSubjId = AiTextUtils.resolveSubjectId(norm);
+        String filterSubjId = asksAllSubjects ? null : mentionedSubjId;
+
         TranscriptYearDto curDto = tt22Grading.getStudentResults(studentId, curYear.getId(), viewer);
+        String yearLabel = AiTextUtils.cleanAcademicDisplayName(curDto.academicYearName());
 
         List<List<String>> rows = new ArrayList<>();
         StringBuilder sb = new StringBuilder();
-        sb.append("Kết quả điểm đã công bố năm học **").append(curDto.academicYearName())
+        sb.append("Kết quả điểm đã công bố năm học **").append(yearLabel)
                 .append("** (Lớp **").append(curDto.className()).append("**) của **").append(stuLabel).append("**:\n");
 
         int shownCount = 0;
@@ -531,7 +810,8 @@ public class PersonalToolsService {
                     : (sub.year().average() == null ? "—" : sub.year().average().toPlainString()));
 
             boolean hasAnyPublished = !hk1Tx.equals("—") || !hk1Gk.equals("—") || !hk1Avg.equals("Chưa công bố") || !hk2Avg.equals("Chưa công bố");
-            if (filterSubjId != null || hasAnyPublished) {
+            boolean explicitlyNamed = mentionedSubjId != null && mentionedSubjId.equals(sub.subjectId());
+            if (filterSubjId != null || explicitlyNamed || hasAnyPublished) {
                 rows.add(List.of(sub.subjectName(), hk1Tx, hk1Gk, hk1Avg, hk2Avg, yrAvg));
                 shownCount++;
                 if (shownCount <= 6) {
@@ -549,7 +829,7 @@ public class PersonalToolsService {
         }
 
         var table = new AiService.StructuredData(
-                "TABLE", "Điểm các môn đã công bố — " + curDto.className() + " (" + curDto.academicYearName() + ")",
+                "TABLE", "Điểm các môn đã công bố — " + curDto.className() + " (" + yearLabel + ")",
                 List.of("Môn học", "ĐĐGtx (HK1)", "Giữa kỳ (HK1)", "ĐTB HK1", "ĐTB HK2", "Cả năm"),
                 rows, List.of());
         return personalAnswer(sb.toString().trim(), table, viewer);
@@ -565,9 +845,10 @@ public class PersonalToolsService {
         }
         TranscriptYearDto latest = completed.getLast();
         AnnualSummaryDto an = latest.annual();
+        String yearLabel = AiTextUtils.cleanAcademicDisplayName(latest.academicYearName());
 
         StringBuilder sb = new StringBuilder();
-        sb.append("Tổng kết Học bạ năm học **").append(latest.academicYearName())
+        sb.append("Tổng kết Học bạ năm học **").append(yearLabel)
                 .append("** (Lớp **").append(latest.className()).append("**) của **").append(stuLabel).append("**:\n")
                 .append("• Mức học tập cả năm: **").append(labelLevel(an.learningResult())).append("**\n")
                 .append("• Mức rèn luyện cả năm: **").append(labelLevel(an.conductResult())).append("**\n")
@@ -588,41 +869,79 @@ public class PersonalToolsService {
         }
 
         var table = new AiService.StructuredData(
-                "TABLE", "Bảng điểm Học bạ năm học " + latest.academicYearName() + " (Lớp " + latest.className() + ")",
+                "TABLE", "Bảng điểm Học bạ năm học " + yearLabel + " (Lớp " + latest.className() + ")",
                 List.of("Môn học", "HK1", "HK2", "Cả năm"),
                 rows, List.of());
         return personalAnswer(sb.toString(), table, viewer);
+    }
+
+    private Map<String, Object> queryDayAbsenceCounts(Long yearId, Long studentId) {
+        return jdbc.queryForMap("""
+                SELECT count(*) FILTER (WHERE d.day_status = 'EXCUSED_ABSENCE') AS excused,
+                       count(*) FILTER (WHERE d.day_status = 'UNEXCUSED_ABSENCE') AS unexcused
+                FROM (
+                    SELECT s.session_date,
+                           CASE WHEN bool_or(r.status = 'UNEXCUSED_ABSENCE') THEN 'UNEXCUSED_ABSENCE'
+                                ELSE 'EXCUSED_ABSENCE' END AS day_status
+                    FROM attendance_records r
+                    JOIN attendance_sessions s ON s.id = r.session_id
+                    JOIN classes c ON c.id = s.class_id
+                    WHERE c.academic_year_id = ? AND r.student_id = ?
+                      AND r.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE')
+                    GROUP BY s.session_date
+                ) d
+                """, yearId, studentId);
     }
 
     private AiService.Answer answerStudentAttendance(Long studentId, String stuLabel, AcademicYear curYear, UserPrincipal viewer) {
         if (curYear == null) {
             return personalAnswer("Hiện chưa có năm học hiện hành để tra cứu chuyên cần.", null, viewer);
         }
-        Map<String, Object> counts = jdbc.queryForMap("""
-                SELECT count(*) FILTER (WHERE d.day_status = 'EXCUSED_ABSENCE') AS excused,
-                       count(*) FILTER (WHERE d.day_status = 'UNEXCUSED_ABSENCE') AS unexcused,
-                       count(*) FILTER (WHERE d.day_status = 'LATE') AS late_days
-                FROM (
-                    SELECT s.session_date,
-                           CASE WHEN bool_or(r.status = 'UNEXCUSED_ABSENCE') THEN 'UNEXCUSED_ABSENCE'
-                                WHEN bool_or(r.status = 'EXCUSED_ABSENCE') THEN 'EXCUSED_ABSENCE'
-                                ELSE 'LATE' END AS day_status
-                    FROM attendance_records r
-                    JOIN attendance_sessions s ON s.id = r.session_id
-                    JOIN classes c ON c.id = s.class_id
-                    WHERE c.academic_year_id = ? AND r.student_id = ?
-                      AND r.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE', 'LATE')
-                    GROUP BY s.session_date
-                ) d
+        String curYearLabel = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
+
+        Map<String, Object> dayCounts = queryDayAbsenceCounts(curYear.getId(), studentId);
+        int excDays = ((Number) dayCounts.get("excused")).intValue();
+        int unexcDays = ((Number) dayCounts.get("unexcused")).intValue();
+        int totalAbsDays = excDays + unexcDays;
+
+        Map<String, Object> curSessions = jdbc.queryForMap("""
+                SELECT count(*) AS total_sessions,
+                       count(*) FILTER (WHERE r.status = 'PRESENT') AS present_sessions,
+                       count(*) FILTER (WHERE r.status = 'EXCUSED_ABSENCE') AS excused_sessions,
+                       count(*) FILTER (WHERE r.status = 'UNEXCUSED_ABSENCE') AS unexcused_sessions,
+                       count(*) FILTER (WHERE r.status = 'LATE') AS late_sessions
+                FROM attendance_records r
+                JOIN attendance_sessions s ON s.id = r.session_id
+                JOIN classes c ON c.id = s.class_id
+                WHERE c.academic_year_id = ? AND r.student_id = ?
+                """, curYear.getId(), studentId);
+        int curTotalSess = ((Number) curSessions.get("total_sessions")).intValue();
+        int curPresSess = ((Number) curSessions.get("present_sessions")).intValue();
+        int lateSessions = ((Number) curSessions.get("late_sessions")).intValue();
+
+        // Kiểm tra đơn xin phép trong năm hiện hành (đối chiếu với trang Chuyên cần / Đơn phép của HS & PH)
+        List<Map<String, Object>> pendingLeaves = jdbc.queryForList("""
+                SELECT lr.from_date, lr.to_date, lr.request_type
+                FROM leave_requests lr
+                JOIN classes c ON c.id = lr.class_id
+                WHERE c.academic_year_id = ? AND lr.student_id = ? AND lr.status = 'PENDING'
+                ORDER BY lr.from_date DESC, lr.id DESC
                 """, curYear.getId(), studentId);
 
-        int exc = ((Number) counts.get("excused")).intValue();
-        int unexc = ((Number) counts.get("unexcused")).intValue();
-        int late = ((Number) counts.get("late_days")).intValue();
-        int totalAbs = exc + unexc;
+        // Kiểm tra lịch sử các bản ghi vắng / đi trễ của các năm học trước (vì trang Chuyên cần hiển thị toàn bộ attendance_records nếu không lọc ngày)
+        List<Map<String, Object>> priorRecords = jdbc.queryForList("""
+                SELECT ay.name AS year_name, c.name AS class_name, s.session_date, s.session_type, r.status, COALESCE(r.reason, '') AS reason
+                FROM attendance_records r
+                JOIN attendance_sessions s ON s.id = r.session_id
+                JOIN classes c ON c.id = s.class_id
+                JOIN academic_years ay ON ay.id = c.academic_year_id
+                WHERE c.academic_year_id <> ? AND r.student_id = ?
+                  AND r.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE', 'LATE')
+                ORDER BY s.session_date DESC, s.id DESC
+                """, curYear.getId(), studentId);
 
-        List<List<String>> recentRows = jdbc.query("""
-                SELECT s.session_date, s.session_type, r.status, COALESCE(r.reason, '')
+        List<List<String>> recentRows = new ArrayList<>(jdbc.query("""
+                SELECT c.name AS class_name, s.session_date, s.session_type, r.status, COALESCE(r.reason, '')
                 FROM attendance_records r
                 JOIN attendance_sessions s ON s.id = r.session_id
                 JOIN classes c ON c.id = s.class_id
@@ -631,34 +950,81 @@ public class PersonalToolsService {
                 ORDER BY s.session_date DESC, s.id DESC
                 LIMIT 8
                 """, (rs, i) -> List.of(
-                rs.getDate(1).toLocalDate().toString(),
-                "AFTERNOON".equals(rs.getString(2)) ? "Chiều" : "Sáng",
-                labelAttendanceStatus(rs.getString(3)),
-                rs.getString(4)), curYear.getId(), studentId);
+                AiTextUtils.formatVnDate(rs.getDate(2).toLocalDate()),
+                "AFTERNOON".equals(rs.getString(3)) ? "Chiều" : "Sáng",
+                rs.getString(1),
+                labelAttendanceStatus(rs.getString(4)),
+                rs.getString(5).isBlank() ? "—" : rs.getString(5)), curYear.getId(), studentId));
 
-        String msg = "Tình hình chuyên cần năm học **" + curYear.getName() + "** của **" + stuLabel + "**:\n"
-                + "• Tổng số buổi nghỉ học: **" + totalAbs + " buổi** (Có phép: **" + exc + "**, Không phép: **" + unexc + "**)\n"
-                + "• Số buổi đi học trễ: **" + late + " buổi**\n"
-                + "• Ngưỡng tối đa được xét lên lớp theo Thông tư 22: **45 buổi nghỉ/năm học** (còn cách ngưỡng " + Math.max(0, 45 - totalAbs) + " buổi).";
+        StringBuilder sb = new StringBuilder();
+        sb.append("Tình hình chuyên cần năm học **").append(curYearLabel).append("** của **").append(stuLabel).append("**:\n")
+                .append("• Số buổi nghỉ học trong năm học hiện tại (tính theo Điều 12 Thông tư 22): **")
+                .append(totalAbsDays).append(" buổi** (Nghỉ có phép: **").append(excDays)
+                .append("**, Nghỉ không phép: **").append(unexcDays)
+                .append("**; đã ghi nhận có mặt **").append(curPresSess).append("/").append(curTotalSess).append(" buổi điểm danh**)\n")
+                .append("• Số buổi đi học trễ: **").append(lateSessions).append(" buổi**\n");
+
+        if (!pendingLeaves.isEmpty()) {
+            String firstLeaveDate = AiTextUtils.formatVnDateObj(pendingLeaves.getFirst().get("from_date"));
+            sb.append("• Đơn xin phép chờ duyệt: **").append(pendingLeaves.size())
+                    .append(" đơn đang chờ giáo viên duyệt** (gần nhất ngày **").append(firstLeaveDate).append("**)\n");
+        }
+
+        if (!priorRecords.isEmpty()) {
+            long priorExc = priorRecords.stream().filter(m -> "EXCUSED_ABSENCE".equals(m.get("status"))).count();
+            long priorUnexc = priorRecords.stream().filter(m -> "UNEXCUSED_ABSENCE".equals(m.get("status"))).count();
+            long priorLate = priorRecords.stream().filter(m -> "LATE".equals(m.get("status"))).count();
+            Map<String, Object> latestPrior = priorRecords.getFirst();
+            String pyLabel = AiTextUtils.cleanAcademicDisplayName(String.valueOf(latestPrior.get("year_name")));
+            String pDate = AiTextUtils.formatVnDateObj(latestPrior.get("session_date"));
+            sb.append("• Đối chiếu toàn bộ lịch sử trên trang Chuyên cần (năm học trước **").append(pyLabel)
+                    .append("**, Lớp **").append(latestPrior.get("class_name")).append("**): ghi nhận **")
+                    .append(priorExc).append(" buổi vắng có phép**, **").append(priorUnexc)
+                    .append(" buổi vắng không phép**, **").append(priorLate)
+                    .append(" buổi đi trễ** (gần nhất ngày **").append(pDate).append("** — ")
+                    .append(labelAttendanceStatus(String.valueOf(latestPrior.get("status")))).append(")\n");
+
+            if (recentRows.isEmpty()) {
+                for (int i = 0; i < Math.min(5, priorRecords.size()); i++) {
+                    Map<String, Object> pr = priorRecords.get(i);
+                    String rsn = String.valueOf(pr.get("reason"));
+                    recentRows.add(List.of(
+                            AiTextUtils.formatVnDateObj(pr.get("session_date")),
+                            "AFTERNOON".equals(pr.get("session_type")) ? "Chiều" : "Sáng",
+                            pr.get("class_name") + " (" + AiTextUtils.cleanAcademicDisplayName(String.valueOf(pr.get("year_name"))) + ")",
+                            labelAttendanceStatus(String.valueOf(pr.get("status"))),
+                            rsn.isBlank() ? "—" : rsn));
+                }
+            }
+        }
+
+        sb.append("• Ngưỡng tối đa được xét lên lớp theo Thông tư 22: **không quá 45 buổi nghỉ/năm học** (còn cách ngưỡng ")
+                .append(Math.max(0, 45 - totalAbsDays)).append(" buổi).");
 
         AiService.StructuredData data = recentRows.isEmpty()
-                ? new AiService.StructuredData("METRICS", "Tổng hợp chuyên cần", List.of(), List.of(), List.of(
-                        new AiService.MetricItem("Tổng buổi nghỉ", totalAbs + " buổi", null),
-                        new AiService.MetricItem("Nghỉ có phép", exc + " buổi", null),
-                        new AiService.MetricItem("Nghỉ không phép", unexc + " buổi", null),
-                        new AiService.MetricItem("Đi trễ", late + " buổi", null)))
-                : new AiService.StructuredData("TABLE", "Các buổi vắng / đi trễ gần đây",
-                        List.of("Ngày", "Buổi", "Trạng thái", "Ghi chú"), recentRows, List.of());
-        return personalAnswer(msg, data, viewer);
+                ? new AiService.StructuredData("METRICS", "Tổng hợp chuyên cần (" + curYearLabel + ")", List.of(), List.of(), List.of(
+                        new AiService.MetricItem("Tổng buổi nghỉ", totalAbsDays + " buổi", null),
+                        new AiService.MetricItem("Nghỉ có phép", excDays + " buổi", null),
+                        new AiService.MetricItem("Nghỉ không phép", unexcDays + " buổi", null),
+                        new AiService.MetricItem("Đi trễ", lateSessions + " buổi", null)))
+                : new AiService.StructuredData("TABLE", "Các buổi vắng / đi trễ ghi nhận trên hệ thống",
+                        List.of("Ngày", "Buổi", "Lớp", "Trạng thái", "Ghi chú"), recentRows, List.of());
+        return personalAnswer(sb.toString(), data, viewer);
     }
 
     private AiService.Answer answerStudentLibrary(Long studentId, String stuLabel, UserPrincipal viewer) {
         List<Map<String, Object>> cards = jdbc.queryForList(
                 "SELECT card_no, status, (expires_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date AS exp_date FROM library_cards WHERE user_id = ? AND status <> 'REPLACED' ORDER BY id DESC LIMIT 1",
                 studentId);
-        String cardLine = cards.isEmpty()
-                ? "Chưa cấp thẻ thư viện sách giấy"
-                : ("Mã thẻ **" + cards.getFirst().get("card_no") + "** (" + cards.getFirst().get("status") + ", hạn " + cards.getFirst().get("exp_date") + ")");
+        String cardLine;
+        if (cards.isEmpty()) {
+            cardLine = "Chưa cấp thẻ thư viện sách giấy";
+        } else {
+            String cardNo = String.valueOf(cards.getFirst().get("card_no"));
+            String rawSt = String.valueOf(cards.getFirst().get("status"));
+            String expStr = AiTextUtils.formatVnDateObj(cards.getFirst().get("exp_date"));
+            cardLine = "Mã thẻ **" + cardNo + "** — " + formatLibraryCardStatus(rawSt, expStr);
+        }
 
         List<Map<String, Object>> activeLoans = jdbc.queryForList("""
                 SELECT bt.title, bc.barcode,
@@ -695,14 +1061,17 @@ public class PersonalToolsService {
             boolean ov = "OVERDUE".equals(l.get("eff_status"));
             int late = Math.max(0, ((Number) l.get("eff_late")).intValue());
             String stLabel = ov ? ("Quá hạn " + late + " ngày") : "Đang mượn";
+            String bDate = AiTextUtils.formatVnDateObj(l.get("borrowed_date"));
+            String dDate = AiTextUtils.formatVnDateObj(l.get("due_date"));
             rows.add(List.of("Sách giấy", String.valueOf(l.get("title")), String.valueOf(l.get("barcode")),
-                    String.valueOf(l.get("borrowed_date")), String.valueOf(l.get("due_date")), stLabel));
+                    bDate, dDate, stLabel));
             sb.append("• **").append(l.get("title")).append("** (`").append(l.get("barcode"))
-                    .append("`) — hạn trả: **").append(l.get("due_date")).append("** (").append(stLabel).append(")\n");
+                    .append("`) — hạn trả ngày **").append(dDate).append("** (").append(stLabel).append(")\n");
         }
         for (Map<String, Object> dl : digitalLoans) {
             rows.add(List.of("Sách số", String.valueOf(dl.get("title")), "Trực tuyến",
-                    String.valueOf(dl.get("borrowed_date")), String.valueOf(dl.get("due_date")), "Đang đọc"));
+                    AiTextUtils.formatVnDateObj(dl.get("borrowed_date")),
+                    AiTextUtils.formatVnDateObj(dl.get("due_date")), "Đang đọc"));
         }
 
         AiService.StructuredData table = rows.isEmpty() ? null : new AiService.StructuredData(
@@ -750,16 +1119,17 @@ public class PersonalToolsService {
             int max = ((Number) ex.get("max_attempts")).intValue();
             Object best = ex.get("best_score");
             String scoreStr = best == null ? (used > 0 ? "Chờ chấm tự luận" : "Chưa làm") : (best + "/10");
+            String closeDateStr = AiTextUtils.formatVnDateObj(ex.get("close_date"));
             rows.add(List.of(
                     String.valueOf(ex.get("title")),
                     String.valueOf(ex.get("subject_name")),
                     ex.get("duration_min") + " phút",
-                    String.valueOf(ex.get("close_date")),
+                    closeDateStr,
                     used + "/" + max,
                     scoreStr));
             if (rows.size() <= 5) {
                 sb.append("• **").append(ex.get("title")).append("** (").append(ex.get("subject_name"))
-                        .append(", hạn ").append(ex.get("close_date")).append(") — Kết quả: **").append(scoreStr).append("**\n");
+                        .append(", hạn ngày ").append(closeDateStr).append(") — Kết quả: **").append(scoreStr).append("**\n");
             }
         }
         var table = new AiService.StructuredData(
@@ -775,10 +1145,15 @@ public class PersonalToolsService {
         AcademicYear curYear = years.findByIsCurrentTrue().orElse(null);
         Term curTerm = terms.findByIsCurrentTrue().orElse(null);
 
-        // (1) Lịch dạy hôm nay / tuần
-        if (AiTextUtils.containsAny(norm,
-                "lich day", "tiet day", "hom nay day", "ngay mai day", "thoi khoa bieu cua toi",
-                "thoi khoa bieu giang day", "day lop nao")) {
+        // (1) Lịch dạy hôm nay / ngày mai / thứ / cả tuần ("hôm nay tôi dạy tiết nào", "dạy tiết nào", "tiết dạy", "lịch dạy"...)
+        boolean asksTeacherSchedule = AiTextUtils.containsAny(norm,
+                "lich day", "lich giang day", "tiet day", "day tiet", "hom nay day", "ngay mai day",
+                "thoi khoa bieu cua toi", "thoi khoa bieu giang day", "day lop nao", "toi day")
+                || (AiTextUtils.containsAny(norm, "day")
+                && AiTextUtils.containsAny(norm, "hom nay", "ngay mai", "tiet nao", "tiet may",
+                "ca tuan", "tuan nay", "thu hai", "thu 2", "thu ba", "thu 3", "thu tu", "thu 4",
+                "thu nam", "thu 5", "thu sau", "thu 6", "thu bay", "thu 7", "chu nhat"));
+        if (asksTeacherSchedule) {
             recordPersonalReadAudit(viewer, "TEACHER_TIMETABLE", null);
             return Optional.of(answerTeacherTimetable(norm, curTerm, viewer));
         }
@@ -811,32 +1186,64 @@ public class PersonalToolsService {
         if (curTerm == null) {
             return personalAnswer("Hiện chưa có học kỳ hoạt động để tra cứu lịch giảng dạy.", null, viewer);
         }
+        String termLabel = AiTextUtils.cleanAcademicDisplayName(curTerm.getName());
         MyTimetableDto tkb;
         try {
             tkb = timetableService.getMyTimetable(curTerm.getId(), null, viewer);
         } catch (AppException ex) {
-            return personalAnswer("Thầy/cô hiện chưa có tiết dạy nào trong thời khóa biểu đã công bố của " + curTerm.getName() + ".", null, viewer);
+            return personalAnswer("Thầy/cô hiện chưa có tiết dạy nào trong thời khóa biểu đã công bố của " + termLabel + ".", null, viewer);
         }
         if (tkb.version() == null || tkb.entries().isEmpty()) {
-            return personalAnswer("Bạn hiện chưa có tiết dạy nào trong thời khóa biểu đã công bố của " + curTerm.getName() + ".", null, viewer);
+            return personalAnswer("Thầy/cô hiện chưa có tiết dạy nào trong thời khóa biểu đã công bố của " + termLabel + ".", null, viewer);
         }
         Map<String, String> periodTimeMap = new HashMap<>();
         for (PeriodDto p : tkb.periods()) {
             periodTimeMap.put(p.session() + ":" + p.periodNo(), p.startTime() + " - " + p.endTime());
         }
 
+        List<EntryDto> sortedEntries = tkb.entries().stream().sorted(TIMETABLE_ENTRY_ORDER).toList();
         LocalDate today = LocalDate.now(SCHOOL_ZONE);
         Integer targetDay = AiTextUtils.resolveTargetDayOfWeek(norm, today);
-        List<EntryDto> filtered = tkb.entries();
-        String title = "Lịch giảng dạy cả tuần (" + tkb.entries().size() + " tiết)";
+        List<EntryDto> filtered = sortedEntries;
+        String title = "Lịch giảng dạy cả tuần (" + sortedEntries.size() + " tiết)";
         String prefix = "";
+
+        // Nếu hỏi kết hợp "hôm nay và cả tuần" -> nêu tóm tắt hôm nay ở dòng đầu và liệt kê bảng cả tuần theo thứ tự Thứ Hai..Thứ Bảy
+        if (targetDay == null && AiTextUtils.containsAny(norm, "hom nay")) {
+            int todayIso = today.getDayOfWeek().getValue();
+            long todayCnt = sortedEntries.stream().filter(e -> e.dayOfWeek() == todayIso).count();
+            String todayLabel = AiTextUtils.vietnameseDayLabel(todayIso) + " " + AiTextUtils.formatVnDate(today);
+            prefix = todayCnt == 0
+                    ? ("Hôm nay (" + todayLabel + ") thầy/cô **không có tiết dạy**. Dưới đây là lịch giảng dạy cả tuần:\n")
+                    : ("Hôm nay (" + todayLabel + ") thầy/cô có **" + todayCnt + " tiết dạy**. Dưới đây là lịch giảng dạy cả tuần:\n");
+        }
+
         if (targetDay != null) {
-            int d = targetDay == 7 ? 1 : targetDay;
             if (targetDay == 7) {
-                prefix = "Chủ Nhật không có tiết dạy chính khóa. Dưới đây là lịch dạy **Thứ Hai** của thầy/cô:\n";
+                prefix = "Hôm nay (Chủ Nhật " + AiTextUtils.formatVnDate(today)
+                        + ") thầy/cô không có tiết dạy chính khóa. Dưới đây là lịch dạy **Thứ Hai** của thầy/cô:\n";
+                filtered = sortedEntries.stream().filter(e -> e.dayOfWeek() == 1).toList();
+                title = "Lịch giảng dạy Thứ Hai (" + filtered.size() + " tiết)";
+            } else {
+                int d = targetDay;
+                filtered = sortedEntries.stream().filter(e -> e.dayOfWeek() == d).toList();
+                title = "Lịch giảng dạy " + AiTextUtils.vietnameseDayLabel(d) + " (" + filtered.size() + " tiết)";
+                if (filtered.isEmpty()) {
+                    LocalDate refDate = AiTextUtils.containsAny(norm, "ngay mai") ? today.plusDays(1) : today;
+                    String dayHeader = AiTextUtils.containsAny(norm, "hom nay")
+                            ? ("Hôm nay (" + AiTextUtils.vietnameseDayLabel(d) + " " + AiTextUtils.formatVnDate(refDate) + ")")
+                            : (AiTextUtils.containsAny(norm, "ngay mai")
+                            ? ("Ngày mai (" + AiTextUtils.vietnameseDayLabel(d) + " " + AiTextUtils.formatVnDate(refDate) + ")")
+                            : ("Vào " + AiTextUtils.vietnameseDayLabel(d)));
+                    String noPeriodMsg = dayHeader + " thầy/cô **không có tiết** giảng dạy chính khóa trong thời khóa biểu đã công bố (tổng cả tuần: **"
+                            + sortedEntries.size() + " tiết**).";
+                    var metrics = new AiService.StructuredData("METRICS", "Lịch dạy " + AiTextUtils.vietnameseDayLabel(d),
+                            List.of(), List.of(), List.of(
+                            new AiService.MetricItem("Số tiết " + AiTextUtils.vietnameseDayLabel(d), "0 tiết", null),
+                            new AiService.MetricItem("Tổng số tiết cả tuần", sortedEntries.size() + " tiết", null)));
+                    return personalAnswer(noPeriodMsg, metrics, viewer);
+                }
             }
-            filtered = tkb.entries().stream().filter(e -> e.dayOfWeek() == d).toList();
-            title = "Lịch giảng dạy " + AiTextUtils.vietnameseDayLabel(d) + " (" + filtered.size() + " tiết)";
         }
 
         List<List<String>> rows = new ArrayList<>();
@@ -853,6 +1260,9 @@ public class PersonalToolsService {
                         .append("** — ").append(subj).append("\n");
             }
         }
+        if (rows.size() > 8) {
+            sb.append("• ... và ").append(rows.size() - 8).append(" tiết khác trong bảng chi tiết bên dưới.");
+        }
         var table = new AiService.StructuredData(
                 "TABLE", title,
                 List.of("Thứ", "Buổi", "Tiết", "Khung giờ", "Lớp", "Môn", "Phòng"),
@@ -864,6 +1274,7 @@ public class PersonalToolsService {
         if (curYear == null) {
             return personalAnswer("Hiện chưa có năm học hiện hành.", null, viewer);
         }
+        String curYearLabel = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
         List<Map<String, Object>> homeroomClasses = jdbc.queryForList("""
                 SELECT id, name, grade_level
                 FROM classes
@@ -871,7 +1282,7 @@ public class PersonalToolsService {
                 ORDER BY id ASC
                 """, viewer.getId(), curYear.getId());
         if (homeroomClasses.isEmpty()) {
-            return personalAnswer("Trong năm học **" + curYear.getName() + "**, thầy/cô không được phân công làm Giáo viên chủ nhiệm lớp nào.", null, viewer);
+            return personalAnswer("Trong năm học **" + curYearLabel + "**, thầy/cô không được phân công làm Giáo viên chủ nhiệm lớp nào.", null, viewer);
         }
         long classId = ((Number) homeroomClasses.getFirst().get("id")).longValue();
         String className = String.valueOf(homeroomClasses.getFirst().get("name"));
@@ -884,6 +1295,7 @@ public class PersonalToolsService {
         LocalDate latestSessionDate = jdbc.query(
                 "SELECT max(session_date) FROM attendance_sessions WHERE class_id = ?",
                 rs -> rs.next() && rs.getDate(1) != null ? rs.getDate(1).toLocalDate() : today, classId);
+        String latestDateLabel = AiTextUtils.formatVnDate(latestSessionDate);
 
         List<Map<String, Object>> absentToday = jdbc.queryForList("""
                 SELECT DISTINCT st.student_code, u.full_name, r.status
@@ -914,9 +1326,9 @@ public class PersonalToolsService {
                 """, classId, classId, curTerm.getId());
 
         StringBuilder sb = new StringBuilder();
-        sb.append("Tổng quan Lớp chủ nhiệm **").append(className).append("** (Năm học **").append(curYear.getName()).append("**):\n")
+        sb.append("Tổng quan Lớp chủ nhiệm **").append(className).append("** (Năm học **").append(curYearLabel).append("**):\n")
                 .append("• Sĩ số đang học: **").append(siSo).append(" học sinh**\n")
-                .append("• Điểm danh ngày gần nhất (**").append(latestSessionDate).append("**): **")
+                .append("• Điểm danh ngày gần nhất (**").append(latestDateLabel).append("**): **")
                 .append(absentToday.size()).append(" học sinh vắng**");
         if (!absentToday.isEmpty()) {
             sb.append(" (");
@@ -931,7 +1343,7 @@ public class PersonalToolsService {
         List<List<String>> rows = new ArrayList<>();
         for (Map<String, Object> m : absentToday) {
             rows.add(List.of(String.valueOf(m.get("student_code")), String.valueOf(m.get("full_name")),
-                    "Vắng ngày " + latestSessionDate, labelAttendanceStatus(String.valueOf(m.get("status")))));
+                    "Vắng ngày " + latestDateLabel, labelAttendanceStatus(String.valueOf(m.get("status")))));
         }
         for (Map<String, Object> m : lowScoreStudents) {
             rows.add(List.of(String.valueOf(m.get("student_code")), String.valueOf(m.get("full_name")),
@@ -941,7 +1353,7 @@ public class PersonalToolsService {
         AiService.StructuredData structured = rows.isEmpty()
                 ? new AiService.StructuredData("METRICS", "Lớp chủ nhiệm " + className, List.of(), List.of(), List.of(
                         new AiService.MetricItem("Sĩ số hiện tại", siSo + " HS", null),
-                        new AiService.MetricItem("Vắng ngày " + latestSessionDate, absentToday.size() + " HS", null),
+                        new AiService.MetricItem("Vắng ngày " + latestDateLabel, absentToday.size() + " HS", null),
                         new AiService.MetricItem("HS cần lưu ý điểm", lowScoreStudents.size() + " HS", null)))
                 : new AiService.StructuredData("TABLE", "Danh sách theo dõi Lớp chủ nhiệm " + className,
                         List.of("Mã HS", "Họ và tên", "Nhóm lưu ý", "Chi tiết"), rows, List.of());
@@ -952,6 +1364,7 @@ public class PersonalToolsService {
         if (curTerm == null) {
             return personalAnswer("Hiện chưa có học kỳ đang hoạt động.", null, viewer);
         }
+        String termLabel = AiTextUtils.cleanAcademicDisplayName(curTerm.getName());
         List<Map<String, Object>> list = jdbc.queryForList("""
                 SELECT DISTINCT ON (a.class_id, a.subject_id)
                        c.name AS class_name, s.name AS subject_name, a.subject_id,
@@ -970,7 +1383,7 @@ public class PersonalToolsService {
                 """, curTerm.getId(), curTerm.getId(), viewer.getId(), curTerm.getAcademicYear().getId(), curTerm.getId());
 
         if (list.isEmpty()) {
-            return personalAnswer("Thầy/cô hiện chưa có phân công sổ điểm bộ môn trong " + curTerm.getName() + ".", null, viewer);
+            return personalAnswer("Thầy/cô hiện chưa có phân công sổ điểm bộ môn trong " + termLabel + ".", null, viewer);
         }
         long notPublished = list.stream().filter(m -> !"PUBLISHED".equals(m.get("gb_status"))).count();
         List<List<String>> rows = new ArrayList<>();
@@ -981,10 +1394,10 @@ public class PersonalToolsService {
                     labelGradebookStatus(String.valueOf(m.get("gb_status"))),
                     m.get("entered_cells") + " ô điểm"));
         }
-        String msg = "Tiến độ sổ điểm bộ môn của thầy/cô trong **" + curTerm.getName() + "**: tổng cộng **"
+        String msg = "Tiến độ sổ điểm bộ môn của thầy/cô trong **" + termLabel + "**: tổng cộng **"
                 + list.size() + " sổ điểm**, trong đó **" + notPublished + " sổ** chưa công bố cuối kỳ.";
         var table = new AiService.StructuredData(
-                "TABLE", "Trạng thái sổ điểm được phân công — " + curTerm.getName(),
+                "TABLE", "Trạng thái sổ điểm được phân công — " + termLabel,
                 List.of("Lớp", "Môn học", "Trạng thái sổ", "Số ô điểm đã nhập"), rows, List.of());
         return personalAnswer(msg, table, viewer);
     }
@@ -1016,10 +1429,10 @@ public class PersonalToolsService {
         List<List<String>> rows = plans.stream().map(p -> List.of(
                 String.valueOf(p.get("title")),
                 String.valueOf(p.get("author_name")),
-                String.valueOf(p.get("status")),
+                labelDeptPlanStatus(String.valueOf(p.get("status"))),
                 p.get("progress_percent") + "%")).toList();
 
-        String msg = "**" + deptName + "** hiện có **" + pendingCnt + " kế hoạch chờ duyệt (`SUBMITTED`)** trên tổng số **"
+        String msg = "**" + deptName + "** hiện có **" + pendingCnt + " kế hoạch chờ duyệt** trên tổng số **"
                 + plans.size() + " kế hoạch** trong năm học.";
         AiService.StructuredData table = rows.isEmpty() ? null : new AiService.StructuredData(
                 "TABLE", "Kế hoạch chuyên môn — " + deptName,
@@ -1033,10 +1446,20 @@ public class PersonalToolsService {
         AcademicYear curYear = years.findByIsCurrentTrue().orElse(null);
         Term curTerm = terms.findByIsCurrentTrue().orElse(null);
 
-        boolean asksAttendance = AiTextUtils.containsAny(norm, "chuyen can", "ti le chuyen can", "vang toan truong", "diem danh");
-        boolean asksHeadcount = AiTextUtils.containsAny(norm, "si so", "bao nhieu hoc sinh", "thong ke hoc sinh", "tong quan truong");
-        boolean asksPriorAcademic = AiTextUtils.containsAny(norm, "pho hoc luc", "ket qua nam truoc", "xep loai nam truoc", "tong ket nam truoc", "danh hieu nam truoc");
-        boolean asksTimetableOrGradebooks = AiTextUtils.containsAny(norm, "thoi khoa bieu da cong bo", "so diem khoa", "chua khoa", "tien do so diem", "thoi khoa bieu hoc ky");
+        boolean asksAttendance = AiTextUtils.containsAny(norm,
+                "chuyen can", "ti le chuyen can", "vang toan truong", "diem danh");
+        boolean asksHeadcount = AiTextUtils.containsAny(norm,
+                "si so", "bao nhieu hoc sinh", "thong ke hoc sinh", "tong quan truong", "tong quan si so");
+        boolean asksPriorAcademic = AiTextUtils.containsAny(norm,
+                "pho hoc luc", "pho ket qua", "ket qua hoc tap va danh hieu",
+                "ket qua nam truoc", "ket qua nam hoc truoc", "xep loai nam truoc",
+                "tong ket nam truoc", "danh hieu nam truoc", "danh hieu nam hoc truoc")
+                || (AiTextUtils.containsAny(norm, "nam truoc", "nam hoc truoc")
+                && AiTextUtils.containsAny(norm, "ket qua", "hoc tap", "hoc luc", "danh hieu", "pho"));
+        boolean asksTimetableOrGradebooks = AiTextUtils.containsAny(norm,
+                "thoi khoa bieu da cong bo", "thoi khoa bieu hoc ky", "thoi khoa bieu toan truong",
+                "so diem khoa", "so diem da khoa", "chua khoa", "tien do so diem",
+                "cong bo so diem", "khoa va cong bo", "tinh hinh khoa", "so diem hien nay");
 
         if (!asksAttendance && !asksHeadcount && !asksPriorAcademic && !asksTimetableOrGradebooks) {
             return Optional.empty();
@@ -1044,12 +1467,15 @@ public class PersonalToolsService {
         recordPersonalReadAudit(viewer, "SCHOOL_EXECUTIVE_SUMMARY", null);
 
         if (asksAttendance && curYear != null) {
+            String curYearLabel = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
             LocalDate maxDate = jdbc.query("""
                     SELECT max(s.session_date) FROM attendance_sessions s
                     JOIN classes c ON c.id = s.class_id WHERE c.academic_year_id = ?
                     """, rs -> rs.next() && rs.getDate(1) != null ? rs.getDate(1).toLocalDate() : LocalDate.now(SCHOOL_ZONE),
                     curYear.getId());
             LocalDate weekStart = maxDate.minusDays(6);
+            String weekStartStr = AiTextUtils.formatVnDate(weekStart);
+            String maxDateStr = AiTextUtils.formatVnDate(maxDate);
 
             Map<String, Object> weekStats = jdbc.queryForMap("""
                     SELECT count(*) AS total_marks,
@@ -1085,11 +1511,11 @@ public class PersonalToolsService {
                 return List.of("Khối " + rs.getInt(1), Long.toString(tm), Long.toString(rs.getLong(4)), grRate);
             }, curYear.getId(), java.sql.Date.valueOf(weekStart), java.sql.Date.valueOf(maxDate));
 
-            String msg = "Báo cáo chuyên cần toàn trường tuần gần nhất (**" + weekStart + "** → **" + maxDate + "**, năm học **" + curYear.getName() + "**):\n"
+            String msg = "Báo cáo chuyên cần toàn trường tuần gần nhất (**" + weekStartStr + "** → **" + maxDateStr + "**, năm học **" + curYearLabel + "**):\n"
                     + "• Tỉ lệ chuyên cần toàn trường: **" + rate + "** (" + present + "/" + total + " lượt điểm danh có mặt)\n"
                     + "• Số lượt vắng có phép: **" + excused + "** | Vắng không phép: **" + unexcused + "**";
             var table = new AiService.StructuredData(
-                    "TABLE", "Tỉ lệ chuyên cần theo khối (" + weekStart + " đến " + maxDate + ")",
+                    "TABLE", "Tỉ lệ chuyên cần theo khối (" + weekStartStr + " đến " + maxDateStr + ")",
                     List.of("Khối lớp", "Tổng lượt điểm danh", "Số lượt vắng", "Tỉ lệ chuyên cần"), byGrade, List.of());
             return Optional.of(personalAnswer(msg, table, viewer));
         }
@@ -1105,7 +1531,7 @@ public class PersonalToolsService {
                 return Optional.of(personalAnswer("Chưa có dữ liệu tổng kết năm học trước trong hệ thống.", null, viewer));
             }
             long pyId = ((Number) priorYears.getFirst().get("id")).longValue();
-            String pyName = String.valueOf(priorYears.getFirst().get("name"));
+            String pyName = AiTextUtils.cleanAcademicDisplayName(String.valueOf(priorYears.getFirst().get("name")));
             Map<String, Object> dist = jdbc.queryForMap("""
                     SELECT count(*) AS total_stu,
                            count(*) FILTER (WHERE learning_result = 'TOT') AS l_tot,
@@ -1142,6 +1568,7 @@ public class PersonalToolsService {
         if (curYear == null) {
             return Optional.empty();
         }
+        String curYearLabel = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
         int totalStudents = OptionalInt("""
                 SELECT count(*) FROM enrollments e
                 JOIN classes c ON c.id = e.class_id
@@ -1176,13 +1603,14 @@ public class PersonalToolsService {
             gbPub = ((Number) gbMap.get("g_pub")).intValue();
         }
 
-        String msg = "Số liệu điều hành toàn trường năm học **" + curYear.getName() + "**:\n"
+        String termText = curTerm == null ? "" : AiTextUtils.cleanAcademicDisplayName(curTerm.getName());
+        String msg = "Số liệu điều hành toàn trường năm học **" + curYearLabel + "**:\n"
                 + "• Tổng sĩ số đang học: **" + totalStudents + " học sinh** / **" + totalClasses + " lớp**\n"
-                + "• Thời khóa biểu " + (curTerm == null ? "" : curTerm.getName()) + ": **" + tkbStatusText + "**\n"
-                + "• Tiến độ sổ điểm học kỳ hiện tại: Đang mở nhập (`OPEN`): **" + gbOpen
-                + "** | Đã khóa (`LOCKED`): **" + gbLocked + "** | Đã công bố (`PUBLISHED`): **" + gbPub + "**";
+                + "• Thời khóa biểu " + termText + ": **" + tkbStatusText + "**\n"
+                + "• Tiến độ sổ điểm học kỳ hiện tại: Đang mở nhập: **" + gbOpen
+                + "** | Đã khóa sổ: **" + gbLocked + "** | Đã công bố: **" + gbPub + "**";
         var table = new AiService.StructuredData(
-                "TABLE", "Quy mô lớp và sĩ số theo khối — " + curYear.getName(),
+                "TABLE", "Quy mô lớp và sĩ số theo khối — " + curYearLabel,
                 List.of("Khối", "Số lớp", "Sĩ số đang học"), gradeCounts, List.of());
         return Optional.of(personalAnswer(msg, table, viewer));
     }
@@ -1217,22 +1645,40 @@ public class PersonalToolsService {
 
     // --- Helpers ---
 
-    private static String enrichWithFollowUpContext(String norm, List<AiService.SessionTurn> history) {
-        if (history == null || history.isEmpty()) {
-            return norm;
+    private static boolean isContextDependentFollowUp(String norm) {
+        if (norm.split("\\s+").length > 7) {
+            return false;
         }
-        boolean shortFollowUp = norm.split("\\s+").length <= 6
-                && AiTextUtils.containsAny(norm, "con", "the con", "ngay mai", "hom nay", "mon", "toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia", "tin");
+        boolean hasExplicitTopic = AiTextUtils.containsAny(norm,
+                "thoi khoa bieu", "lich hoc", "lich day", "diem", "hoc ba", "chuyen can", "diem danh",
+                "sach", "muon", "de on tap", "tuyen sinh", "quy dinh", "quy che", "thong tu",
+                "noi quy", "thu vien", "dia chi", "thu tuc", "mot cua", "si so", "o lai lop", "luu ban");
+        if (hasExplicitTopic) {
+            return false;
+        }
+        return AiTextUtils.containsAny(norm,
+                "the ngay mai", "con ngay mai", "ngay mai thi sao", "hom nay thi sao",
+                "con mon", "the con", "vay con", "thi sao",
+                "con thu hai", "con thu ba", "con thu tu", "con thu nam", "con thu sau", "con thu bay");
+    }
+
+    private static String enrichWithAnsweredTurn(String norm, AiService.SessionTurn answeredTurn) {
+        boolean shortFollowUp = norm.split("\\s+").length <= 7
+                && AiTextUtils.containsAny(norm, "con", "the con", "vay con", "thi sao", "ngay mai", "hom nay",
+                "mon", "toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia", "tin",
+                "thu hai", "thu ba", "thu tu", "thu nam", "thu sau", "thu bay");
         if (!shortFollowUp) {
             return norm;
         }
-        String prevNorm = AiTextUtils.normalizeAscii(history.getLast().question());
+        String prevNorm = AiTextUtils.normalizeAscii(answeredTurn.question());
         if (AiTextUtils.resolveSubjectId(norm) != null && prevNorm.contains("diem") && !norm.contains("diem")) {
             return "diem " + norm;
         }
-        if (AiTextUtils.containsAny(norm, "ngay mai", "thu hai", "thu ba", "thu tu", "thu nam", "thu sau", "thu bay")
-                && (prevNorm.contains("thoi khoa bieu") || prevNorm.contains("hoc gi") || prevNorm.contains("lich day"))) {
-            return (prevNorm.contains("lich day") ? "lich day " : "thoi khoa bieu ") + norm;
+        if (AiTextUtils.containsAny(norm, "ngay mai", "hom nay", "thu hai", "thu ba", "thu tu", "thu nam", "thu sau", "thu bay")
+                && (prevNorm.contains("thoi khoa bieu") || prevNorm.contains("hoc gi") || prevNorm.contains("hoc nhung mon")
+                || prevNorm.contains("lich day") || prevNorm.contains("day tiet") || prevNorm.contains("tiet day"))) {
+            return ((prevNorm.contains("lich day") || prevNorm.contains("day tiet") || prevNorm.contains("tiet day"))
+                    ? "lich day " : "thoi khoa bieu ") + norm;
         }
         return norm;
     }
@@ -1240,25 +1686,46 @@ public class PersonalToolsService {
     private static boolean isPersonalOrSchoolLiveIntent(String norm) {
         return AiTextUtils.containsAny(norm,
                 "cua em", "cua toi", "cua con", "em hoc", "con toi", "lop chu nhiem", "lich day",
+                "tiet day", "day tiet", "toi day",
                 "sach em", "sach dang muon", "khi nao het han", "han tra", "nghi bao nhieu", "vang bao nhieu",
-                "de on tap", "de duoc giao", "ti le chuyen can", "si so", "pho hoc luc", "so diem",
-                "ke hoach to", "yeu cau cho duyet", "hom nay", "ngay mai", "hoc ba nam truoc", "diem toan",
-                "diem van", "diem anh", "diem ly", "diem hoa", "diem sinh", "diem su", "diem dia", "diem tin");
+                "de on tap", "de duoc giao", "ti le chuyen can", "si so", "pho hoc luc", "pho ket qua", "so diem",
+                "ke hoach to", "yeu cau cho duyet", "hom nay", "ngay mai", "hoc ba nam truoc", "hoc ba nam hoc truoc",
+                "diem toan", "diem van", "diem anh", "diem ly", "diem hoa", "diem sinh", "diem su", "diem dia", "diem tin");
     }
 
-    private static boolean isPublicRegulationQuestion(String norm) {
-        return AiTextUtils.containsAny(norm,
+    private boolean isPublicRegulationQuestion(String norm) {
+        return isAbsenceLimitRegulationQuestion(norm) || AiTextUtils.containsAny(norm,
                 "quy dinh", "quy che", "thong tu 22", "dieu le", "tuyen sinh", "dia chi", "lien he",
-                "dieu kien", "cong thuc", "cach dang ky", "huong dan");
+                "dieu kien", "cong thuc", "cach dang ky", "huong dan", "thu tuc", "mot cua");
     }
 
-    private static boolean isPureRegulationQuestion(String norm) {
+    private boolean isPureRegulationQuestion(String norm) {
+        if (isAbsenceLimitRegulationQuestion(norm)
+                && !AiTextUtils.containsAny(norm, "cua em", "cua toi", "cua con", "con toi")) {
+            return true;
+        }
         boolean hasRuleWord = AiTextUtils.containsAny(norm,
-                "thong tu 22", "dieu 9", "dieu 7", "dieu 12", "dieu 15", "dieu le", "cong thuc tinh",
-                "dieu kien len lop", "dieu kien hoc sinh xuat sac", "quy dinh muon sach", "noi quy hoc sinh",
-                "dia chi truong", "tuyen sinh lop 10");
+                "thong tu 22", "dieu 6", "dieu 7", "dieu 8", "dieu 9", "dieu 12", "dieu 13", "dieu 15",
+                "dieu le", "cong thuc tinh", "dieu kien len lop", "dieu kien hoc sinh xuat sac",
+                "dieu kien dat hoc sinh", "dieu kien xet danh hieu", "quy dinh muon", "thoi han muon",
+                "noi quy", "quy che lam viec", "quy trinh tiep nhan", "ho so mot cua", "hanh chinh mot cua",
+                "dia chi truong", "thong tin lien he", "tuyen sinh lop 10", "nhap diem thi bu", "thi bu lan 2");
         boolean hasSelfRef = AiTextUtils.containsAny(norm, "cua em", "cua toi", "cua con", "em dang", "lop em", "lop toi");
         return hasRuleWord && !hasSelfRef;
+    }
+
+    private static AiService.Answer authRequiredForPersonal() {
+        return policyAnswer("AUTH_REQUIRED", true,
+                "Thông tin cá nhân và dữ liệu nội bộ (điểm số, thời khóa biểu cá nhân, chuyên cần, mượn sách, số liệu quản trị) yêu cầu đăng nhập tài khoản. Vui lòng đăng nhập tại `/login` để trợ lý tra cứu đúng phạm vi quyền của bạn.",
+                AiTextUtils.profileFor(null).suggestions());
+    }
+
+    private static AiService.Answer clarifyAnswer(UserPrincipal viewer) {
+        AiTextUtils.RoleProfile prof = AiTextUtils.profileFor(viewer);
+        return policyAnswer("CLARIFY", true,
+                "Mình chưa rõ nội dung bạn muốn hỏi tiếp theo (ví dụ thời khóa biểu, điểm số hay chuyên cần). Với vai trò **"
+                        + prof.roleLabel() + "**, bạn vui lòng nêu rõ chủ đề hoặc chọn một câu gợi ý bên dưới:",
+                prof.suggestions());
     }
 
     private AiService.Answer personalAnswer(String text, AiService.StructuredData structuredData, UserPrincipal viewer) {
@@ -1281,7 +1748,7 @@ public class PersonalToolsService {
 
     private AiService.Answer forbiddenScopeAnswer(UserPrincipal viewer) {
         return policyAnswer("FORBIDDEN_SCOPE", true,
-                "Xin lỗi, bạn không có quyền xem điểm số, chuyên cần, mượn sách hay hồ sơ cá nhân của người khác hoặc ngoài phạm vi lớp được phân công. Trợ lý chỉ dùng dữ liệu bạn được phép xem.",
+                "Xin lỗi, bạn không có quyền xem điểm số, chuyên cần, mượn sách hay hồ sơ cá nhân của người khác hoặc ngoài phạm vi lớp/môn được phân công. Trợ lý chỉ dùng dữ liệu bạn được phép xem.",
                 AiTextUtils.profileFor(viewer).suggestions());
     }
 
@@ -1310,6 +1777,28 @@ public class PersonalToolsService {
             String payload = "{\"reason\":\"" + reason + "\",\"studentId\":" + (studentId == null ? "null" : studentId) + "}";
             audit.record(actor.getId().toString(), null, "AI_PERSONAL_DENIED", "AI_ASSISTANT", resId, null, null, payload, "DENIED");
         }
+    }
+
+    private static String formatLibraryCardStatus(String rawStatus, String formattedExpDate) {
+        boolean hasDate = formattedExpDate != null && !formattedExpDate.equals("—");
+        return switch (rawStatus == null ? "" : rawStatus) {
+            case "EXPIRED" -> hasDate ? ("Hết hạn ngày " + formattedExpDate) : "Đã hết hạn";
+            case "ACTIVE" -> hasDate ? ("Đang hoạt động, hạn ngày " + formattedExpDate) : "Đang hoạt động";
+            case "LOCKED", "SUSPENDED", "BLOCKED" -> hasDate ? ("Tạm khóa, hạn ngày " + formattedExpDate) : "Tạm khóa";
+            case "LOST" -> "Đã báo mất";
+            default -> hasDate ? ("Hạn ngày " + formattedExpDate) : "Đang sử dụng";
+        };
+    }
+
+    private static String labelDeptPlanStatus(String st) {
+        return switch (st == null ? "" : st) {
+            case "SUBMITTED" -> "Chờ duyệt";
+            case "APPROVED" -> "Đã phê duyệt";
+            case "DRAFT" -> "Bản nháp";
+            case "REJECTED" -> "Cần chỉnh sửa";
+            case "COMPLETED" -> "Đã hoàn thành";
+            default -> "Đang thực hiện";
+        };
     }
 
     private static String formatTermAvgOrComment(String mode, SubjectTermEntryDto entry) {
@@ -1359,21 +1848,22 @@ public class PersonalToolsService {
     }
 
     private static String labelAttendanceStatus(String st) {
-        return switch (st) {
+        return switch (st == null ? "" : st) {
             case "EXCUSED_ABSENCE" -> "Vắng có phép";
             case "UNEXCUSED_ABSENCE" -> "Vắng không phép";
             case "LATE" -> "Đi trễ";
-            default -> st;
+            case "PRESENT" -> "Có mặt";
+            default -> "Đã ghi nhận";
         };
     }
 
     private static String labelGradebookStatus(String st) {
-        return switch (st) {
+        return switch (st == null ? "" : st) {
             case "PUBLISHED" -> "Đã công bố";
             case "LOCKED" -> "Đã khóa sổ";
-            case "OPEN" -> "Đang nhập (OPEN)";
+            case "OPEN" -> "Đang mở nhập";
             case "UNINITIALIZED" -> "Chưa khởi tạo";
-            default -> st;
+            default -> "Đang cập nhật";
         };
     }
 }

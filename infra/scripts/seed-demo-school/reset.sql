@@ -147,6 +147,7 @@ DELETE FROM leave_reviews WHERE reviewer_id IN (SELECT id FROM ds_old_users)
     OR leave_request_id IN (SELECT id FROM leave_requests WHERE student_id IN (SELECT id FROM ds_old_users) OR applicant_id IN (SELECT id FROM ds_old_users) OR reviewer_id IN (SELECT id FROM ds_old_users));
 DELETE FROM leave_requests WHERE student_id IN (SELECT id FROM ds_old_users) OR applicant_id IN (SELECT id FROM ds_old_users) OR reviewer_id IN (SELECT id FROM ds_old_users);
 DELETE FROM ai_answer_receipts WHERE user_id IN (SELECT id FROM ds_old_users);
+DELETE FROM public_rate_limits;
 UPDATE ai_feedback SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
 DELETE FROM ai_feedback WHERE user_id IN (SELECT id FROM ds_old_users);
 DELETE FROM knowledge_chunks WHERE source_id IN (

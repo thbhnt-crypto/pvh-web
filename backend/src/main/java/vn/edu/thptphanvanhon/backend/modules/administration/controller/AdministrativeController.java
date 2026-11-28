@@ -7,6 +7,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.security.core.Authentication;
 import org.springframework.http.*;
 import vn.edu.thptphanvanhon.backend.core.common.*;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 import vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter;
 import vn.edu.thptphanvanhon.backend.core.storage.SafeFileUpload;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
@@ -24,15 +25,15 @@ public class AdministrativeController {
     private final SafeFileUpload upload;
     @GetMapping("/admin/admin-requests/staff") public ApiResponse<List<StaffOption>> staff(Authentication a) { return ApiResponse.ok(service.staffOptions(access.principal(a))); }
     @PostMapping("/public/admin-requests") public ResponseEntity<ApiResponse<PublicReceipt>> submit(@Valid @RequestBody RequestInput r,HttpServletRequest request) {
-        limiter.check("request-submit",request.getRemoteAddr(),10,3600);
+        limiter.check("request-submit",ClientIpResolver.resolve(request),10,3600);
         return ResponseEntity.status(HttpStatus.CREATED).cacheControl(CacheControl.noStore()).body(ApiResponse.created(service.submit(r,AdministrativeService.guestOwner(request.getSession(true).getId()))));
     }
     @GetMapping("/public/admin-requests") public ResponseEntity<ApiResponse<PublicReceipt>> lookup(@RequestParam(required=false) String code,HttpServletRequest request) {
-        limiter.check("request-lookup",request.getRemoteAddr(),30,600);
+        limiter.check("request-lookup",ClientIpResolver.resolve(request),30,600);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).header("Referrer-Policy","no-referrer").body(ApiResponse.ok(service.lookup(code)));
     }
     @PostMapping(value="/public/admin-request-files",consumes=MediaType.MULTIPART_FORM_DATA_VALUE) public ResponseEntity<ApiResponse<FileDto>> upload(@RequestParam MultipartFile file,HttpServletRequest request) throws IOException {
-        limiter.check("request-upload",request.getRemoteAddr(),10,3600);
+        limiter.check("request-upload",ClientIpResolver.resolve(request),10,3600);
         var f=upload.upload(file,AdministrativeService.guestOwner(request.getSession(true).getId()));
         return ResponseEntity.status(HttpStatus.CREATED).cacheControl(CacheControl.noStore()).body(ApiResponse.created(new FileDto(f.getId(),f.getOriginalName(),f.getFileSize(),f.getContentType())));
     }

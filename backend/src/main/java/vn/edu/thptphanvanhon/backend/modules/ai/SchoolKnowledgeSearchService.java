@@ -16,12 +16,15 @@ import java.util.*;
 /**
  * Tầng 2 — Tra cứu kiến thức, quy chế và bài viết nhà trường trực tiếp trên PostgreSQL
  * (full-text `to_tsvector('simple', ...)` kết hợp đối chiếu từ khóa không dấu / đồng nghĩa),
- * hoạt động độc lập ngay cả khi `ai-service` Python không chạy.
+ * áp dụng ngưỡng điểm liên quan tối thiểu để không bao giờ trả tin tức ngẫu nhiên cho câu hỏi mơ hồ.
  */
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class SchoolKnowledgeSearchService {
+
+    private static final int MIN_DOC_RELEVANCE_SCORE = 16;
+    private static final int MIN_NEWS_RELEVANCE_SCORE = 22;
 
     public record RegulationArticleSeed(
             String slug,
@@ -50,7 +53,7 @@ public class SchoolKnowledgeSearchService {
                     "hoi-dap-quy-che-thong-tu-22",
                     "THONG_BAO",
                     "Hỏi đáp Quy chế đánh giá, tính điểm và xếp loại học sinh theo Thông tư 22/2021/TT-BGDĐT",
-                    "Trích dẫn chính xác Điều 6, Điều 7, Điều 8, Điều 9 (khoản 3), Điều 12, Điều 13 và Điều 15 Thông tư số 22/2021/TT-BGDĐT ngày 20/7/2021 của Bộ Giáo dục và Đào tạo.",
+                    "Trích dẫn chính xác Điều 6, Điều 7 (nhập điểm kiểm tra bù / thi bù lần 2), Điều 8, Điều 9 (khoản 3), Điều 12, Điều 13 (điều kiện lên lớp, ở lại lớp quá 45 buổi) và Điều 15 Thông tư số 22/2021/TT-BGDĐT.",
                     """
                     Căn cứ văn bản: Thông tư số 22/2021/TT-BGDĐT ngày 20/7/2021 của Bộ Giáo dục và Đào tạo quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông.
 
@@ -62,12 +65,12 @@ public class SchoolKnowledgeSearchService {
                       + Môn học có trên 70 tiết/năm học: 04 ĐĐGtx.
                     - Khoản 3 Điều 6: Đối với cụm chuyên đề học tập của môn học ở cấp trung học phổ thông, mỗi học sinh được kiểm tra, đánh giá theo từng chuyên đề học tập, trong đó chọn kết quả của 01 (một) lần kiểm tra, đánh giá làm điểm đánh giá thường xuyên (01 ĐĐGtx) của môn học đó trong mỗi học kỳ.
 
-                    2. Đánh giá định kỳ, kiểm tra bù và cách tính điểm trung bình môn học (Điều 7, Điều 8):
+                    2. Đánh giá định kỳ, nhập điểm kiểm tra bù (thi bù lần 2) và cách tính điểm trung bình môn học (Điều 7, Điều 8):
                     - Khoản 1, khoản 2 Điều 7: Môn học đánh giá bằng nhận xét được xếp mức Đạt (khi đủ số lần kiểm tra và tất cả đạt mức Đạt) hoặc Chưa đạt; cả năm xếp theo kết quả Học kỳ II. Đối với môn học đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số:
                       + ĐTBmhk = (TĐĐGtx + 2 × ĐĐGgk + 3 × ĐĐGck) / (Số ĐĐGtx + 5).
                       + ĐTBmcn = (ĐTBmhkI + 2 × ĐTBmhkII) / 3.
                       + Điểm trung bình môn học kỳ (ĐTBmhk) và điểm trung bình môn cả năm (ĐTBmcn) là số nguyên hoặc số thập phân được lấy đến chữ số thập phân thứ nhất sau khi làm tròn số.
-                    - Khoản 3, khoản 4 Điều 7 (Kiểm tra, đánh giá bù): Học sinh chưa thực hiện đủ số ĐĐGtx hoặc vắng mặt ở lần kiểm tra, đánh giá định kỳ (ĐĐGgk, ĐĐGck) vì lý do bất khả kháng / có lý do chính đáng được thực hiện kiểm tra, đánh giá bù với yêu cầu tương đương lần kiểm tra trước đó. Trường hợp học sinh không tham gia kiểm tra, đánh giá bù hoặc vắng không có lý do chính đáng thì nhận 0 (không) điểm (đối với môn đánh giá bằng nhận xét kết hợp điểm số) hoặc xếp mức Chưa đạt (đối với môn đánh giá bằng nhận xét).
+                    - Khoản 3, khoản 4 Điều 7 (Quy định kiểm tra, đánh giá bù và nhập điểm thi bù lần 2): Học sinh chưa thực hiện đủ số ĐĐGtx hoặc vắng mặt ở lần kiểm tra, đánh giá định kỳ (ĐĐGgk, ĐĐGck) vì lý do bất khả kháng / có lý do chính đáng được thực hiện kiểm tra, đánh giá bù (nhập điểm thi bù lần 2 trên sổ điểm điện tử) với yêu cầu tương đương lần kiểm tra trước đó; việc kiểm tra, đánh giá bù được hoàn thành trong từng học kỳ. Trường hợp học sinh không tham gia kiểm tra, đánh giá bù hoặc vắng không có lý do chính đáng thì nhận 0 (không) điểm (đối với môn đánh giá bằng nhận xét kết hợp điểm số) hoặc xếp mức Chưa đạt (đối với môn đánh giá bằng nhận xét).
                     - Điều 8: Kết quả rèn luyện của học sinh trong từng học kỳ và cả năm học được đánh giá theo 04 (bốn) mức: Tốt, Khá, Đạt, Chưa đạt.
 
                     3. Đánh giá kết quả học tập và quy tắc điều chỉnh mức đánh giá (Điều 9):
@@ -78,11 +81,11 @@ public class SchoolKnowledgeSearchService {
                       + Mức Chưa đạt: Các trường hợp còn lại.
                     - Khoản 3 Điều 9 (Quy tắc điều chỉnh mức đánh giá): Đối với mức Tốt và mức Khá, nếu kết quả học tập của một học kỳ hoặc cả năm học bị thấp xuống từ 02 (hai) mức trở lên chỉ do kết quả đánh giá của duy nhất 01 (một) môn học thì mức đánh giá kết quả học tập của học kỳ đó hoặc cả năm học đó được điều chỉnh lên mức liền kề.
 
-                    4. Được lên lớp, rèn luyện trong kỳ nghỉ hè, kiểm tra lại và không được lên lớp (Điều 12, Điều 13):
+                    4. Được lên lớp, rèn luyện trong kỳ nghỉ hè, kiểm tra lại và trường hợp phải ở lại lớp / không được lên lớp (Điều 12, Điều 13):
                     - Khoản 1 Điều 12 (Được lên lớp): Học sinh có đủ các điều kiện sau đây thì được lên lớp hoặc được công nhận hoàn thành chương trình trung học phổ thông: Kết quả rèn luyện cả năm học đạt từ mức Đạt trở lên; Kết quả học tập cả năm học đạt từ mức Đạt trở lên; Nghỉ học không quá 45 buổi trong một năm học (tính theo kế hoạch giáo dục 01 buổi/ngày được quy định trong Chương trình giáo dục phổ thông, bao gồm nghỉ học có phép và không phép, nghỉ học liên tục hoặc không liên tục).
                     - Khoản 2 Điều 12 (Rèn luyện trong kỳ nghỉ hè): Học sinh có kết quả học tập cả năm học đạt từ mức Đạt trở lên nhưng kết quả rèn luyện cả năm học được đánh giá mức Chưa đạt thì phải rèn luyện trong kỳ nghỉ hè và được đánh giá lại mức rèn luyện sau kỳ nghỉ hè.
-                    - Khoản 3 Điều 12 & Điều 13 (Kiểm tra, đánh giá lại các môn học trong kỳ nghỉ hè): Học sinh có kết quả rèn luyện cả năm học đạt từ mức Đạt trở lên nhưng kết quả học tập cả năm học được đánh giá mức Chưa đạt thì được kiểm tra, đánh giá lại đối với các môn học có ĐTBmcn dưới 5,0 điểm (đối với môn học đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số) hoặc được đánh giá mức Chưa đạt (đối với môn học đánh giá bằng nhận xét); kết quả kiểm tra, đánh giá lại được dùng thay thế cho kết quả học tập cả năm học của môn học đó để tính lại kết quả học tập cả năm học theo Điều 9.
-                    - Khoản 4 Điều 12 (Không được lên lớp): Học sinh không đáp ứng điều kiện lên lớp tại khoản 1 Điều 12, bao gồm trường hợp nghỉ học quá 45 buổi trong một năm học, hoặc cả hai kết quả rèn luyện và học tập cả năm học đều ở mức Chưa đạt, hoặc sau khi rèn luyện / kiểm tra, đánh giá lại trong kỳ nghỉ hè vẫn không đạt mức Đạt thì không được lên lớp.
+                    - Khoản 3 Điều 12 & Điều 13 (Kiểm tra, đánh giá lại các môn học trong kỳ nghỉ hè): Học sinh có kết quả rèn luyện cả năm học đạt từ mức Đạt trở lên nhưng kết quả học tập cả năm học được đánh giá mức Chưa đạt thì được kiểm tra, đánh giá lại đối với các môn học có ĐTBmcn dưới 5,0 điểm (đối với môn học đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số) hoặc được đánh giá mức Chưa đạt (đối với môn học đánh giá bằng nhận xét); kết quả kiểm tra, đánh giá lại theo Điều 13 được dùng thay thế cho kết quả học tập cả năm học của môn học đó để xét lên lớp.
+                    - Khoản 4 Điều 12 & Điều 13 (Không được lên lớp / phải ở lại lớp): Học sinh nghỉ học quá 45 buổi trong một năm học (tức từ 46 buổi nghỉ trở lên, tính cả có phép và không phép), hoặc cả hai kết quả rèn luyện và học tập cả năm học đều ở mức Chưa đạt, hoặc sau khi rèn luyện / kiểm tra, đánh giá lại trong kỳ nghỉ hè theo Điều 13 vẫn không đạt điều kiện lên lớp thì không được lên lớp (phải ở lại lớp).
 
                     5. Khen thưởng danh hiệu Học sinh Xuất sắc và Học sinh Giỏi cuối năm học (Điều 15):
                     - Điểm a khoản 1 Điều 15 — Danh hiệu "Học sinh Xuất sắc": Khen thưởng đối với những học sinh có kết quả rèn luyện cả năm học được đánh giá mức Tốt, kết quả học tập cả năm học được đánh giá mức Tốt và có ít nhất 06 (sáu) môn học được đánh giá bằng nhận xét kết hợp với đánh giá bằng điểm số có ĐTBmcn đạt từ 9,0 điểm trở lên.
@@ -93,8 +96,8 @@ public class SchoolKnowledgeSearchService {
             new RegulationArticleSeed(
                     "hoi-dap-dieu-le-truong-thpt",
                     "THONG_BAO",
-                    "Hỏi đáp Điều lệ trường THCS, THPT và quyền, nhiệm vụ của học sinh – giáo viên",
-                    "Trích dẫn Điều 14, Điều 34, Điều 35, Điều 37 Điều lệ trường phổ thông (Thông tư 32/2020/TT-BGDĐT) và hướng dẫn thủ tục học vụ.",
+                    "Hỏi đáp Điều lệ trường THPT, Thủ tục hành chính một cửa và Quyền, nhiệm vụ học sinh",
+                    "Trích dẫn Điều 14, Điều 34, Điều 35, Điều 37 Điều lệ trường phổ thông (Thông tư 32/2020/TT-BGDĐT) và hướng dẫn quy trình tiếp nhận hồ sơ hành chính một cửa (/dich-vu-cong).",
                     """
                     Căn cứ văn bản: Thông tư số 32/2020/TT-BGDĐT ngày 15/9/2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường THCS, trường THPT và trường phổ thông có nhiều cấp học.
 
@@ -107,64 +110,68 @@ public class SchoolKnowledgeSearchService {
                     - Điều 35 (Quyền của học sinh): Được bình đẳng trong việc hưởng thụ giáo dục toàn diện, được sử dụng cơ sở vật chất, thư viện, trang thiết bị phục vụ các hoạt động học tập, văn hóa, thể dục, thể thao của nhà trường; được nghỉ học khi có lý do chính đáng.
                     - Điều 37: Học sinh không được xúc phạm nhân phẩm, danh dự, xâm phạm thân thể giáo viên, cán bộ, nhân viên, người khác và học sinh khác; không được gian lận trong học tập, kiểm tra, thi, tuyển sinh.
 
-                    3. Thủ tục xin nghỉ phép và hành chính học vụ (thông lệ — cần thầy cô xác nhận theo từng trường hợp cụ thể):
-                    - Học sinh nghỉ học cần có đơn xin phép của cha mẹ hoặc người giám hộ gửi qua Cổng thông tin hoặc báo trực tiếp cho Giáo viên chủ nhiệm trước buổi học.
-                    - Thủ tục cấp giấy xác nhận học sinh, trích sao học bạ hoặc chuyển trường được tiếp nhận tại Bộ phận Giáo vụ – Văn phòng (thông lệ — cần thầy cô xác nhận hồ sơ gốc trước khi giải quyết).
+                    3. Thủ tục hành chính một cửa và quy trình tiếp nhận hồ sơ một cửa của nhà trường (thông lệ — cần thầy cô Văn phòng / Giáo vụ xác nhận hồ sơ gốc):
+                    - Danh mục thủ tục hành chính một cửa tại Trường THPT Phan Văn Hớn gồm: cấp giấy xác nhận học sinh đang theo học; cấp bản sao / trích sao học bạ từ sổ gốc; tiếp nhận hồ sơ chuyển trường đi và chuyển trường đến; đơn xin phúc khảo bài kiểm tra định kỳ; cấp lại thẻ học sinh / thẻ thư viện và đơn xin nghỉ phép dài ngày.
+                    - Quy trình tiếp nhận hồ sơ một cửa gồm 04 bước: (1) Phụ huynh / học sinh nộp yêu cầu trực tuyến tại mục Dịch vụ công một cửa (/dich-vu-cong) hoặc nộp trực tiếp tại Quầy Văn phòng một cửa kèm giấy tờ minh chứng; (2) Hệ thống cấp mã biên nhận tra cứu tiến độ; (3) Cán bộ Văn phòng – Giáo vụ kiểm tra tính hợp lệ, đối chiếu hồ sơ gốc và trình Ban Giám hiệu phê duyệt; (4) Thông báo trả kết quả đúng hẹn tại Bộ phận một cửa nhà trường.
                     """,
-                    "Thông tư 32/2020/TT-BGDĐT"
+                    "Thông tư 32/2020/TT-BGDĐT & Quy trình một cửa"
             ),
             new RegulationArticleSeed(
                     "hoi-dap-quy-dinh-thu-vien-nha-truong",
                     "HOAT_DONG",
-                    "Hỏi đáp Quy định Thư viện sách giấy và Thư viện số Trường THPT Phan Văn Hớn",
-                    "Quy định thẻ thư viện, hạn mức mượn sách tham khảo (3 cuốn/14 ngày), gia hạn, mượn sách giáo khoa và xử lý quá hạn tại hệ thống Thư viện.",
+                    "Hỏi đáp Quy định mượn trả Thư viện sách giấy và Hướng dẫn tra cứu Thư viện số Trường THPT Phan Văn Hớn",
+                    "Quy định mượn trả sách, thẻ thư viện, thời hạn mượn và gia hạn sách giáo khoa / sách tham khảo (03 cuốn / 14 ngày) cùng hướng dẫn tra cứu Thư viện số (/thu-vien-so).",
                     """
                     Căn cứ văn bản: Quy định vận hành phân hệ Thư viện Trường THPT Phan Văn Hớn (thông lệ — cần thầy cô Thủ thư xác nhận đối với trường hợp đặc biệt).
 
-                    1. Cấp thẻ thư viện và hạn mức mượn sách giấy trên hệ thống:
+                    1. Quy định mượn trả sách, thời hạn mượn và gia hạn sách giáo khoa – sách tham khảo:
                     - Mỗi học sinh, giáo viên và nhân viên được cấp 01 mã thẻ thư viện định danh trên hệ thống.
-                    - Hạn mức cấu hình mặc định trên phần mềm thư viện nhà trường (thông lệ — cần thầy cô Thủ thư xác nhận khi mượn số lượng lớn phục vụ chuyên đề): Học sinh mượn tối đa 03 cuốn sách tham khảo/văn học cùng lúc trong thời hạn 14 ngày (gia hạn tối đa 01 lần thêm 07 ngày nếu sách chưa quá hạn); Giáo viên mượn tối đa 05–10 cuốn trong 30 ngày; Sách giáo khoa áp dụng chế độ mượn theo năm học.
+                    - Hạn mức cấu hình mặc định trên phần mềm thư viện nhà trường (thông lệ — cần thầy cô Thủ thư xác nhận khi mượn số lượng lớn phục vụ chuyên đề): Học sinh mượn tối đa 03 cuốn sách tham khảo/văn học cùng lúc trong thời hạn 14 ngày (được gia hạn tối đa 01 lần thêm 07 ngày nếu sách chưa quá hạn và chưa có người đặt trước); Giáo viên mượn tối đa 05–10 cuốn trong 30 ngày; Sách giáo khoa áp dụng chế độ mượn theo từng học kỳ hoặc cả năm học và được gia hạn đầu học kỳ II theo danh mục lớp.
 
-                    2. Quy định quá hạn, làm mất hoặc hư hỏng sách:
+                    2. Quy định quá hạn, làm mất hoặc hư hỏng sách khi mượn trả:
                     - Bạn đọc đang giữ sách quá hạn chưa trả sẽ tạm thời bị khóa đăng ký mượn cuốn mới trên hệ thống cho đến khi hoàn trả sách quá hạn tại quầy Thủ thư.
                     - Trường hợp làm mất hoặc hư hỏng sách, bạn đọc liên hệ trực tiếp quầy Thủ thư để lập biên bản và hướng dẫn khắc phục (thông lệ — cần thầy cô xác nhận).
 
-                    3. Cách đọc Thư viện số và đăng ký mượn trực tuyến:
-                    - Truy cập mục Thư viện số (/thu-vien-so) để đọc trực tuyến học liệu mở, sách giáo khoa điện tử hoặc gửi yêu cầu đăng ký mượn sách giấy trực tuyến.
+                    3. Hướng dẫn tra cứu Thư viện số và đăng ký mượn sách trực tuyến:
+                    - Truy cập mục Thư viện số (/thu-vien-so) để tìm kiếm theo tên sách, môn học, khối lớp, đọc trực tuyến sách giáo khoa điện tử, học liệu mở hoặc gửi yêu cầu đăng ký mượn sách giấy trực tuyến để nhận tại quầy Thủ thư.
                     """,
                     "Quy định Thư viện THPT Phan Văn Hớn"
             ),
             new RegulationArticleSeed(
                     "hoi-dap-noi-quy-hoc-sinh-phan-van-hon",
                     "THONG_BAO",
-                    "Hỏi đáp Nội quy học sinh, khung giờ tiết học và nề nếp Trường THPT Phan Văn Hớn",
-                    "Khung giờ 5 tiết buổi Sáng (07:00–11:20) và 5 tiết buổi Chiều (13:00–17:20), lịch Chào cờ Thứ Hai, Sinh hoạt lớp Thứ Bảy và nề nếp.",
+                    "Hỏi đáp Nội quy học sinh, Quy chế làm việc nhà trường và Khung giờ tiết học THPT Phan Văn Hớn",
+                    "Khung giờ 5 tiết buổi Sáng (07:00–11:20), 5 tiết buổi Chiều (13:00–17:20), lịch Chào cờ Thứ Hai, Sinh hoạt lớp Thứ Bảy cùng nội quy và quy chế làm việc của nhà trường.",
                     """
-                    Căn cứ văn bản: Khung thời gian thời khóa biểu trên hệ thống và Nội quy học sinh Trường THPT Phan Văn Hớn (thông lệ — cần thầy cô Giám thị / GVCN xác nhận khi có lịch điều chỉnh đột xuất).
+                    Căn cứ văn bản: Khung thời gian thời khóa biểu trên hệ thống, Nội quy học sinh và Quy chế làm việc Trường THPT Phan Văn Hớn (thông lệ — cần thầy cô Ban Giám hiệu / Giám thị xác nhận khi có lịch điều chỉnh đột xuất).
 
                     1. Khung giờ tiết học chính khóa cấu hình trên hệ thống (Thứ Hai đến Thứ Bảy):
                     - Buổi Sáng (05 tiết): Tiết 1 (07:00 – 07:45), Tiết 2 (07:50 – 08:35), giải lao 20 phút, Tiết 3 (08:55 – 09:40), Tiết 4 (09:45 – 10:30), Tiết 5 (10:35 – 11:20).
                     - Buổi Chiều (05 tiết): Tiết 1 (13:00 – 13:45), Tiết 2 (13:50 – 14:35), giải lao 20 phút, Tiết 3 (14:55 – 15:40), Tiết 4 (15:45 – 16:30), Tiết 5 (16:35 – 17:20).
                     - Tiết cố định hằng tuần: Chào cờ đầu tuần vào Tiết 1 sáng Thứ Hai; Sinh hoạt lớp cuối tuần vào Tiết 5 ngày Thứ Bảy.
 
-                    2. Đồng phục, chuyên cần và tác phong (thông lệ — cần thầy cô xác nhận theo kế hoạch từng đợt hoạt động):
+                    2. Nội quy học sinh về đồng phục, chuyên cần và tác phong:
                     - Học sinh có mặt tại trường đúng giờ, mặc đồng phục và đeo bảng tên theo quy định nhà trường.
                     - Các trường hợp đi học trễ hoặc vắng học được Giám thị và Giáo viên chủ nhiệm ghi nhận trên sổ điểm danh điện tử để phối hợp cùng phụ huynh theo dõi.
+
+                    3. Nội quy và quy chế làm việc của cán bộ, giáo viên, nhân viên nhà trường:
+                    - Giáo viên thực hiện giảng dạy đúng phân công chuyên môn và thời khóa biểu đã công bố, cập nhật sổ điểm danh, sổ đầu bài và sổ điểm điện tử đúng tiến độ học kỳ; tham gia sinh hoạt tổ chuyên môn định kỳ theo Điều 14 Thông tư 32/2020/TT-BGDĐT.
+                    - Cán bộ hành chính, Văn phòng, Giáo vụ, Thư viện, Giám thị và Y tế trực trong giờ hành chính từ Thứ Hai đến Thứ Bảy (Sáng 07:00 – 11:30, Chiều 13:00 – 17:00), tuân thủ chuẩn mực ứng xử sư phạm và quy trình tiếp nhận hồ sơ một cửa.
                     """,
-                    "Nội quy Trường THPT Phan Văn Hớn"
+                    "Nội quy & Quy chế làm việc THPT Phan Văn Hớn"
             ),
             new RegulationArticleSeed(
                     "hoi-dap-tuyen-sinh-va-lien-he",
                     "TUYEN_SINH",
-                    "Hỏi đáp Tuyển sinh lớp 10, Tổ hợp môn tự chọn CT 2018 và Liên hệ Trường THPT Phan Văn Hớn",
-                    "Thông tin địa chỉ trường tại xã Bà Điểm – huyện Hóc Môn – TP.HCM, Chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT & Thông tư 13/2022/TT-BGDĐT) và kênh liên hệ.",
+                    "Hỏi đáp Tuyển sinh lớp 10, Tổ hợp môn tự chọn CT 2018 và Thông tin liên hệ các bộ phận Trường THPT Phan Văn Hớn",
+                    "Thông tin địa chỉ trường tại xã Bà Điểm – huyện Hóc Môn – TP.HCM, tuyển sinh lớp 10 Chương trình GDPT 2018 và thông tin liên hệ các bộ phận trong trường.",
                     """
                     Căn cứ văn bản: Thông tư 32/2018/TT-BGDĐT, Thông tư 13/2022/TT-BGDĐT của Bộ GD&ĐT về Chương trình GDPT 2018 cấp THPT và thông tin giới thiệu Trường THPT Phan Văn Hớn.
 
-                    1. Địa chỉ và Thông tin liên hệ nhà trường:
+                    1. Địa chỉ nhà trường và Thông tin liên hệ các bộ phận trong trường:
                     - Tên đơn vị: Trường Trung học Phổ thông Phan Văn Hớn (trực thuộc Sở Giáo dục và Đào tạo TP. Hồ Chí Minh).
                     - Địa bàn: Xã Bà Điểm, Huyện Hóc Môn, Thành phố Hồ Chí Minh.
-                    - Kênh tiếp nhận trực tuyến: Cổng thông tin điện tử chính thức, mục Liên hệ (/lien-he) và Dịch vụ công trực tuyến (/dich-vu-cong).
+                    - Các bộ phận chuyên trách tiếp nhận công tác tại trường gồm: Ban Giám hiệu (điều hành chung và tiếp công dân); Văn phòng – Bộ phận hành chính một cửa (tiếp nhận giấy xác nhận, hồ sơ chuyển trường tại /dich-vu-cong); Bộ phận Giáo vụ (quản lý học vụ, học bạ, thời khóa biểu, kỳ thi); Bộ phận Giám thị – Công tác học sinh (chuyên cần, nề nếp); Thư viện (/thu-vien-so); Bộ phận Kế toán – Tài vụ; Phòng Y tế học đường và Văn phòng Đoàn Thanh niên. Phụ huynh và cán bộ có thể gửi câu hỏi trực tuyến tại mục Liên hệ (/lien-he).
 
                     2. Tuyển sinh lớp 10 và Tổ hợp môn học Chương trình GDPT 2018:
                     - Tuyển sinh vào lớp 10 thực hiện theo kế hoạch kỳ thi tuyển sinh lớp 10 công lập hằng năm của Sở GD&ĐT TP. Hồ Chí Minh (chỉ tiêu và điểm chuẩn từng năm là thông lệ theo văn bản Sở — cần thầy cô Ban Tuyển sinh xác nhận theo năm tuyển sinh cụ thể).
@@ -182,12 +189,12 @@ public class SchoolKnowledgeSearchService {
 
                     1. Đăng nhập và bảo mật phân quyền tài khoản:
                     - Bấm nút Đăng nhập (/login) để truy cập Cổng nội bộ (/portal) và Trợ lý AI nội bộ (/portal/tro-ly-ai).
-                    - Tài khoản Phụ huynh chỉ tra cứu được điểm số, chuyên cần, thời khóa biểu và sách mượn của con sau khi liên kết Phụ huynh – Học sinh ở trạng thái Đã xác minh (VERIFIED).
+                    - Tài khoản Phụ huynh chỉ tra cứu được điểm số, chuyên cần, thời khóa biểu và sách mượn của con sau khi liên kết Phụ huynh – Học sinh đã được Giáo vụ nhà trường xác minh.
 
                     2. Tra cứu điểm, Thời khóa biểu, Thư viện và Ngân hàng đề:
-                    - Học sinh và Phụ huynh xem các cột điểm bộ môn đã công bố và Thời khóa biểu phiên bản đã công bố (PUBLISHED).
+                    - Học sinh và Phụ huynh xem các cột điểm bộ môn đã công bố và Thời khóa biểu phiên bản chính thức đã công bố.
                     - Học sinh làm bài ôn tập và kiểm tra trực tuyến tại phân hệ Ngân hàng đề (/portal/ngan-hang-de).
-                    - Giáo viên, Giáo vụ và Thủ thư sử dụng chức năng tải biểu mẫu, xem trước (Preview) và nhập/xuất tệp Excel (.xlsx) cho sổ điểm, bảng tổng kết lớp, thời khóa biểu và danh mục sách giấy.
+                    - Giáo viên, Giáo vụ và Thủ thư sử dụng chức năng tải biểu mẫu, xem trước và nhập/xuất tệp Excel (.xlsx) cho sổ điểm, bảng tổng kết lớp, thời khóa biểu và danh mục sách giấy.
                     """,
                     "Tài liệu hướng dẫn hệ thống THPT Phan Văn Hớn"
             )
@@ -307,8 +314,9 @@ public class SchoolKnowledgeSearchService {
             Long ksId = rs.getObject("ks_id") == null ? null : rs.getLong("ks_id");
             double ftsRank = rs.getDouble("fts_rank");
 
-            int score = scoreDocument(normQ, queryTokens, title, summary, content) + (int) Math.round(ftsRank * 30);
-            if (score > 0) {
+            int docScore = scoreDocument(normQ, queryTokens, title, summary, content);
+            int score = docScore + (docScore > 0 ? (int) Math.round(ftsRank * 30) : 0);
+            if (score >= MIN_DOC_RELEVANCE_SCORE) {
                 seenSlugsOrKeys.add("SLUG:" + slug);
                 String bestExcerpt = pickBestExcerpt(queryTokens, summary, content);
                 String url = ksId != null
@@ -329,7 +337,7 @@ public class SchoolKnowledgeSearchService {
                 continue;
             }
             int score = scoreDocument(normQ, queryTokens, seed.title(), seed.summary(), seed.content());
-            if (score > 0) {
+            if (score >= MIN_DOC_RELEVANCE_SCORE) {
                 String excerpt = pickBestExcerpt(queryTokens, seed.summary(), seed.content());
                 String url = seed.slug().contains("thu-vien") ? "/thu-vien-so"
                         : seed.slug().contains("tuyen-sinh") ? "/tuyen-sinh"
@@ -359,7 +367,7 @@ public class SchoolKnowledgeSearchService {
                     }
                     String desc = doc.getDescription() == null ? "" : doc.getDescription();
                     int score = scoreDocument(normQ, queryTokens, doc.getTitle(), desc, doc.getCategory());
-                    if (score > 0) {
+                    if (score >= MIN_DOC_RELEVANCE_SCORE) {
                         candidates.add(new KnowledgeHit(
                                 "doc-" + docId + "-r" + rev,
                                 ksId, rev, doc.getTitle(),
@@ -371,7 +379,7 @@ public class SchoolKnowledgeSearchService {
             });
         });
 
-        // 4. Tìm thêm trên tin cổng thông tin công khai (external_news_items không bị ẩn)
+        // 4. Tìm thêm trên tin cổng thông tin công khai (external_news_items không bị ẩn) với ngưỡng chặt hơn
         jdbc.query("""
                 SELECT id, title, COALESCE(summary, ''), external_url
                 FROM external_news_items
@@ -384,7 +392,7 @@ public class SchoolKnowledgeSearchService {
             String summary = rs.getString(3);
             String extUrl = rs.getString(4);
             int score = scoreDocument(normQ, queryTokens, title, summary, "") - 4;
-            if (score >= 12) {
+            if (score >= MIN_NEWS_RELEVANCE_SCORE) {
                 candidates.add(new KnowledgeHit(
                         "news-" + id,
                         id, 1, title,
@@ -403,7 +411,7 @@ public class SchoolKnowledgeSearchService {
     private static final Set<String> STOP_WORDS = Set.of(
             "la", "gi", "the", "nao", "nhu", "co", "khong", "duoc", "cho", "em", "toi", "minh",
             "hoi", "ve", "cua", "tai", "trong", "va", "hay", "o", "dau", "khi", "bao", "nhieu",
-            "can", "phai", "lam", "sao", "neu", "voi", "cac", "nhung", "mot", "nhe", "a", "ah"
+            "can", "phai", "lam", "sao", "neu", "voi", "cac", "nhung", "nhe", "a", "ah", "vay", "con"
     );
 
     static Set<String> extractSearchTokens(String normAscii) {
