@@ -100,7 +100,8 @@ erDiagram
 - **Thi bù:** vắng GK/CK có phép → được kiểm tra bù (lần 2 thay lần 1); vắng không phép không kiểm tra bù → 0 điểm. Ô thi bù chỉ mở khi lần 1 vắng.
 - **Điều chỉnh mức (Điều 9 khoản 3):** nếu mức học tập học kỳ/cả năm bị thấp xuống từ 02 mức trở lên so với mức Tốt/Khá chỉ do kết quả của duy nhất 01 môn thì được điều chỉnh lên mức liền kề (`oneSubjectAdjustmentGap = 2`).
 - **Lên lớp (Điều 12–13):** rèn luyện Chưa đạt → rèn luyện trong hè; học tập Chưa đạt → kiểm tra lại; cả hai Chưa đạt → rèn luyện trong hè và kiểm tra lại; nghỉ quá 45 buổi → ở lại lớp.
-- Môn nhận xét chỉ có **Đạt / Chưa đạt**. Mức học tập, rèn luyện (Tốt/Khá/Đạt/Chưa đạt), danh hiệu (HS Xuất sắc/Giỏi), lên lớp/rèn luyện hè/kiểm tra lại/ở lại lấy ngưỡng từ `grading_rules` (có ngày hiệu lực, đổi được khi có văn bản mới).
+- Môn nhận xét chỉ có **Đạt / Chưa đạt** (Điều 9 khoản 1 điểm a): học kỳ Đạt khi đủ số lần kiểm tra và tất cả các lần đều Đạt; cả năm lấy kết quả HK2.
+- Trường hợp vừa rèn luyện hè vừa kiểm tra lại được suy ra từ hai cột kết quả học tập + rèn luyện (không sửa V28 để giữ checksum Flyway), API trả kèm hai cờ `requiresSummerConduct`, `requiresRetest`. Mức học tập, rèn luyện (Tốt/Khá/Đạt/Chưa đạt), danh hiệu (HS Xuất sắc/Giỏi), lên lớp/rèn luyện hè/kiểm tra lại/ở lại lấy ngưỡng từ `grading_rules` (có ngày hiệu lực, đổi được khi có văn bản mới).
 
 ```mermaid
 flowchart LR
@@ -183,19 +184,19 @@ Chỉ tài liệu nhà trường đã được duyệt và xác nhận không ch
 
 Luồng: Python retrieve ID → Java authorize bằng nguồn chuẩn và user hiện tại → Python generate trên context đã ký → Java revalidate tất cả context (kể cả nguồn không được trích) → trả câu trả lời có nguồn/phiên bản. Nguồn bị thu hồi/đổi phiên bản hoặc quyền thay đổi khi đang sinh thì giữ lại câu trả lời. Mở trích dẫn kiểm tra lại quyền và revision.
 
-JWT nội bộ pin HS256, iss/aud/sub/iat/exp/jti, hạn tối đa60 giây, method/path/body SHA-256/scope/source revisions. Nonce PostgreSQL chống phát lại và fail closed. Java dùng HTTP/1.1 khi gọi Uvicorn để giữ body binding đúng. Không tự lưu hội thoại thành dữ liệu học; receipt chỉ chứa metadata. Soạn thông báo là bản nháp cần người duyệt, không tự xuất bản.
+JWT nội bộ pin HS256, iss/aud/sub/iat/exp/jti, hạn tối đa 60 giây, method/path/body SHA-256/scope/source revisions. Nonce PostgreSQL chống phát lại và fail closed. Java dùng HTTP/1.1 khi gọi Uvicorn để giữ body binding đúng. Không tự lưu hội thoại thành dữ liệu học; receipt chỉ chứa metadata. Soạn thông báo là bản nháp cần người duyệt, không tự xuất bản.
 
-Encoder MiniLM384 được tải trước từ model local đã pin revision/SHA256; readiness503 khi không tải được, không tải mạng trong request. HTML/PDF/DOCX DEMO được duyệt đã qua ingestion thật và search có quyền/thu hồi. Search độc lập generation; Java personal tools tra điểm/chuyên cần/lịch không gửi dữ liệu cá nhân sang Python/LLM. LLM vẫn tắt, generation chưa có provider được cho phép. Mục tiêu accuracy≥85% và nguồn hỗ trợ≥90% cần240 câu/corpus/người chấm được duyệt; chưa có kết quả để báo cáo. Công cụ `app.evaluate_rag` chỉ tính từ bằng chứng/đánh giá đã nhập.
+Encoder MiniLM 384 được tải trước từ model local đã pin revision/SHA256; readiness 503 khi không tải được, không tải mạng trong request. HTML/PDF/DOCX DEMO được duyệt đã qua ingestion thật và search có quyền/thu hồi. Search độc lập generation; Java personal tools tra điểm/chuyên cần/lịch không gửi dữ liệu cá nhân sang Python/LLM. LLM vẫn tắt, generation chưa có provider được cho phép. Mục tiêu accuracy ≥ 85% và nguồn hỗ trợ ≥ 90% cần 240 câu/corpus/người chấm được duyệt; chưa có kết quả để báo cáo. Công cụ `app.evaluate_rag` chỉ tính từ bằng chứng/đánh giá đã nhập.
 
 ### 9.2 Nghiên cứu học đa nhịp
 
-Tám ý định: TUYEN_SINH, GIAO_VU, CHUYEN_CAN, CHUYEN_MON, THU_VIEN, VAN_PHONG, BAN_GIAM_HIEU, TAI_KHOAN. Dataset yêu cầu 1.200 mẫu được duyệt (150/nhãn, 30 nhóm ×5 paraphrase) và 120 OOD. Group split 60/20/20, OOD 60/60, không trùng nhóm/text giữa split. Manifest/hash đóng băng đầu vào.
+Tám ý định: TUYEN_SINH, GIAO_VU, CHUYEN_CAN, CHUYEN_MON, THU_VIEN, VAN_PHONG, BAN_GIAM_HIEU, TAI_KHOAN. Dataset yêu cầu 1.200 mẫu được duyệt (150/nhãn, 30 nhóm × 5 paraphrase) và 120 OOD. Group split 60/20/20, OOD 60/60, không trùng nhóm/text giữa split. Manifest/hash đóng băng đầu vào.
 
-Encoder frozen tạo vector 384. Mỗi MLP: 384→128→ReLU→8; ba khối độc lập cập nhật mỗi 1/4/8 minibatch, trung bình xác suất. Bảy cấu hình: fixed, single-step, replay64, một MLP hidden384 tương đương tham số, ba nhịp1/1/1, đa nhịp1/4/8, bỏ nhịp chậm1/4. Seeds42/43/44, AdamW, batch8, clip1, huấn luyện ban đầu20epochs. Cùng initialization/optimizer của base nhỏ; buffer giữ qua pha, xóa đúng nhịp; replay loss cân bằng mẫu mới/cũ. Chi tiết tham số trong M12 runbook.
+Encoder frozen tạo vector 384. Mỗi MLP: 384→128→ReLU→8; ba khối độc lập cập nhật mỗi 1/4/8 minibatch, trung bình xác suất. Bảy cấu hình: fixed, single-step, replay 64, một MLP hidden 384 tương đương tham số, ba nhịp 1/1/1, đa nhịp 1/4/8, bỏ nhịp chậm 1/4. Seeds 42/43/44, AdamW, batch 8, clip 1, huấn luyện ban đầu 20 epochs. Cùng initialization/optimizer của base nhỏ; buffer giữ qua pha, xóa đúng nhịp; replay loss cân bằng mẫu mới/cũ. Chi tiết tham số trong M12 runbook.
 
 Checkpoint lưu weights/optimizer/counters/pending buffers/reservoir và RNG, load `weights_only=True`. Validation chọn ngưỡng và checkpoint; test không chọn release. Báo cáo confusion matrix, macro-F1, forgetting, OOD/ID rejection, optimizer steps, thời gian và dung lượng. Softmax không được coi là xác suất hiệu chỉnh. MLP latency loại encoder/network, không thay thế mục tiêu <50 ms toàn tuyến.
 
-Phản hồi học cần consent, người duyệt độc lập, nhãn và nhóm; export chỉ dữ liệu đã duyệt. Phát hành/rollback có audit và một bản active. Có1.200+120 candidate và review-sheet, manifest ghi0 reviewed; importer không nhận dữ liệu chưa duyệt. Người dùng chọn chờ duyệt trước nghiên cứu. Chưa21 thực nghiệm/F1/checkpoint hoặc tuyên bố đa nhịp vượt baseline; fixture test tổng hợp chỉ kiểm tra thuật toán.
+Phản hồi học cần consent, người duyệt độc lập, nhãn và nhóm; export chỉ dữ liệu đã duyệt. Phát hành/rollback có audit và một bản active. Có 1.200 + 120 candidate và review-sheet, manifest ghi 0 reviewed; importer không nhận dữ liệu chưa duyệt. Người dùng chọn chờ duyệt trước nghiên cứu. Chưa 21 thực nghiệm/F1/checkpoint hoặc tuyên bố đa nhịp vượt baseline; fixture test tổng hợp chỉ kiểm tra thuật toán.
 
 
 ## Chương 10. Kiểm thử và bằng chứng
@@ -233,6 +234,7 @@ Báo cáo số test theo từng loại, không cộng gộp (KH3 mục 5). Các 
 - Ký học bạ là **phê duyệt nội bộ có phiên bản và audit**, chưa phải chữ ký số pháp lý.
 - Nội dung sách số phụ thuộc bên thứ 3: nguồn chậm/hỏng thì đọc sách báo lỗi rõ (502); danh mục và tra cứu vẫn chạy vì thông tin sách lưu trong CSDL.
 - Ngân hàng đề VNHSGE ở mức lớp 12 và dạng đề cũ (4 lựa chọn); `difficulty` để trống vì nguồn không có (không bịa); chỉ dùng cho học tập/nghiên cứu, ghi nguồn bài báo.
+- Chưa chặn tự động việc chuyển trường/rút hồ sơ khi học sinh còn nợ sách thư viện (dữ liệu demo: 336 HS tốt nghiệp nợ 0 sách); thủ thư kiểm bằng lịch sử mượn.
 - Phạm vi P3 chưa làm: kỳ thi tập trung, y tế, khoản thu, cơ sở vật chất; chất lượng trợ lý AI chưa có kết quả đánh giá (Chương 9).
 
 ## Tài liệu đối chiếu trong repository
