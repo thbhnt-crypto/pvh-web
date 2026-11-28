@@ -91,15 +91,15 @@ Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy th
 2. Bảng tính tay 5 HS mẫu (DT-03).
 3. Cột ĐĐGtx của **cụm chuyên đề học tập** đặt ở học kỳ nào (mặc định cả HK1 và HK2; đổi được trong `grading_rules`).
 
-## KH5 + KH6 (cập nhật 28/11 19:40)
+## KH5 + KH6 (cập nhật 28/11 20:25)
 | Mốc | Nội dung | Giao diện (AGY) | Backend/dữ liệu (AGY-BE) | Claude QC | Trạng thái |
 |---|---|---|---|---|---|
 | M7 | Nhập/xuất Excel + DT-03 | ✅ 111/111 | ✅ 322/322 | ✅ khứ hồi, 409, nạp lại DL-01..18 | **XONG 14:08** |
 | MAI | Trợ lý AI 3 tầng + Gemini | ✅ 115/115 | ✅ 325/325 (MAI-R2) | ✅ 36 câu/7 vai trò đạt; 3 việc nhỏ không chặn | **XONG 17:25** |
 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | ✅ E2E 9/9 | ✅ gộp 327/327 | ✅ QC nghiệp vụ đạt | **XONG 18:45** |
-| M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | 🟡 AGY làm UI | ✅ gộp V40–V43 + sửa `/fees/me` | ✅ QC đạt | chờ UI |
+| M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | ✅ E2E 13/13 | ✅ gộp V40–V43 + sửa `/fees/me` | ✅ QC đạt | **XONG 20:25** |
 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2), kết chuyển năm | ✅ E2E 7/7 | ✅ gộp (V38–V39) | ✅ QC đạt; lỗi reset đã sửa | **XONG 18:45** |
-| M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | 🟡 AGY làm UI | ✅ gộp V44–V45 | ✅ QC nghiệp vụ đạt | chờ UI |
+| M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | ✅ E2E 7/7 | ✅ gộp V44–V45 | ✅ QC nghiệp vụ đạt | **XONG 20:25** |
 | M12 gọn A | Thi đua, văn thư, nghỉ phép → dạy thay, họp PH | ⬜ AGY | ✅ gộp V49 | ✅ QC đạt | chờ UI |
 | M12 gọn B | Đánh giá GV + BDTX, tư vấn, CLB, báo cáo Sở | ⬜ AGY | ✅ gộp V47–V48 | ✅ QC đạt | chờ UI |
 | NT-6 | Ảnh minh chứng lại + kiểm thử CSDL | ⬜ | 🟡 Codex chuẩn bị phần CSDL + rà quy chế từ 19:05 | ⬜ | sau M12 gọn |
