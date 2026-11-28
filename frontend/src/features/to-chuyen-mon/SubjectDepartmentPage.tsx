@@ -30,6 +30,8 @@ import {
   DEPT_MEMBER_ROLE_COLORS,
   DEPT_MEMBER_ROLE_LABELS,
   DEPT_TYPE_LABELS,
+  getDepartmentLabel,
+  getSubjectLabel,
 } from './labels';
 import type {
   DepartmentAssignmentItem,
@@ -62,7 +64,9 @@ export const SubjectDepartmentPage: React.FC = () => {
     retry: false,
   });
 
-  const subjectDepts = (deptsQuery.data ?? []).filter((d) => d.type === 'SUBJECT');
+  const subjectDepts = (deptsQuery.data ?? []).filter(
+    (d) => d.type === 'SUBJECT' || d.type === 'ACADEMIC',
+  );
   const allVisibleDepts =
     subjectDepts.length > 0 ? deptsQuery.data ?? [] : deptsQuery.data ?? [];
 
@@ -189,7 +193,7 @@ export const SubjectDepartmentPage: React.FC = () => {
             onChange={handleDeptChange}
             options={allVisibleDepts.map((d) => ({
               value: d.id,
-              label: `${d.name} (${d.memberCount ?? 0} CB)`,
+              label: `${getDepartmentLabel(d.name)} (${d.memberCount ?? 0} CB)`,
             }))}
           />
           <Select
@@ -259,7 +263,7 @@ export const SubjectDepartmentPage: React.FC = () => {
           action={
             allVisibleDepts.length > 0 && requestedDeptId !== allVisibleDepts[0].id ? (
               <Button size="small" onClick={() => handleDeptChange(allVisibleDepts[0].id)}>
-                Về tổ của tôi ({allVisibleDepts[0].name})
+                Về tổ của tôi ({getDepartmentLabel(allVisibleDepts[0].name)})
               </Button>
             ) : (
               <Button size="small" onClick={() => void detailQuery.refetch()}>
@@ -280,9 +284,14 @@ export const SubjectDepartmentPage: React.FC = () => {
             }}
             title={
               <Space wrap>
-                <span style={{ fontSize: 18, fontWeight: 700, color: '#173B5B' }}>{dept.name}</span>
-                <Tag color="blue">{DEPT_TYPE_LABELS[dept.type] ?? dept.type}</Tag>
-                <Tag color="geekblue">Mã: {dept.code}</Tag>
+                <span style={{ fontSize: 18, fontWeight: 700, color: '#173B5B' }}>
+                  {getDepartmentLabel(dept.name)}
+                </span>
+                <Tag color="blue">{DEPT_TYPE_LABELS[dept.type] ?? getDepartmentLabel(dept.type)}</Tag>
+                {dept.code &&
+                  getDepartmentLabel(dept.code) !== getDepartmentLabel(dept.name) && (
+                    <Tag color="geekblue">{getDepartmentLabel(dept.code)}</Tag>
+                  )}
                 <Tag color="cyan">{dept.memberCount} thành viên</Tag>
               </Space>
             }
@@ -339,7 +348,7 @@ export const SubjectDepartmentPage: React.FC = () => {
               </Descriptions.Item>
               {dept.description && (
                 <Descriptions.Item label="Chức năng & Nhiệm vụ" span={3}>
-                  {dept.description}
+                  {getDepartmentLabel(dept.description)}
                 </Descriptions.Item>
               )}
             </Descriptions>
@@ -394,7 +403,8 @@ export const SubjectDepartmentPage: React.FC = () => {
                           title: 'Môn giảng dạy chính',
                           dataIndex: 'mainSubjectName',
                           width: 170,
-                          render: (subj: string | null) => subj || '—',
+                          render: (subj: string | null, r) =>
+                            getSubjectLabel(subj || r.mainSubjectId),
                         },
                         {
                           title: 'Email công vụ',
@@ -457,7 +467,13 @@ export const SubjectDepartmentPage: React.FC = () => {
                             render: (cls: string) => <Tag color="geekblue">{cls}</Tag>,
                           },
                           { title: 'Khối', dataIndex: 'gradeLevel', width: 90 },
-                          { title: 'Môn học', dataIndex: 'subjectName', width: 180 },
+                          {
+                            title: 'Môn học',
+                            dataIndex: 'subjectName',
+                            width: 180,
+                            render: (subj: string | null, r) =>
+                              getSubjectLabel(subj || r.subjectId),
+                          },
                           {
                             title: 'Giáo viên phụ trách',
                             dataIndex: 'teacherName',
@@ -514,7 +530,7 @@ export const SubjectDepartmentPage: React.FC = () => {
           {/* Modal sửa thông tin liên hệ tổ */}
           <Modal
             open={infoModalOpen}
-            title={`Cập nhật thông tin — ${dept.name}`}
+            title={`Cập nhật thông tin — ${getDepartmentLabel(dept.name)}`}
             onCancel={() => {
               if (!updateInfoMutation.isPending) setInfoModalOpen(false);
             }}
@@ -535,7 +551,10 @@ export const SubjectDepartmentPage: React.FC = () => {
             <Form
               form={infoForm}
               layout="vertical"
-              onFinish={(values) => updateInfoMutation.mutate(values)}
+              onFinish={(values) => {
+                if (updateInfoMutation.isPending) return;
+                updateInfoMutation.mutate(values);
+              }}
             >
               <Form.Item name="description" label="Mô tả chức năng / nhiệm vụ chuyên môn">
                 <Input.TextArea rows={3} maxLength={1000} />
@@ -552,12 +571,15 @@ export const SubjectDepartmentPage: React.FC = () => {
           {/* Modal phân công Tổ trưởng / Tổ phó */}
           <Modal
             open={membersModalOpen}
-            title={`Cơ cấu vai trò thành viên — ${dept.name}`}
+            title={`Cơ cấu vai trò thành viên — ${getDepartmentLabel(dept.name)}`}
             width={680}
             onCancel={() => {
               if (!updateMembersMutation.isPending) setMembersModalOpen(false);
             }}
-            onOk={() => updateMembersMutation.mutate()}
+            onOk={() => {
+              if (updateMembersMutation.isPending) return;
+              updateMembersMutation.mutate();
+            }}
             confirmLoading={updateMembersMutation.isPending}
             okText="Lưu cơ cấu tổ"
             cancelText="Hủy"
@@ -581,11 +603,17 @@ export const SubjectDepartmentPage: React.FC = () => {
               rowKey="userId"
               size="small"
               pagination={false}
+              scroll={{ x: 620 }}
               dataSource={dept.members}
               columns={[
                 { title: 'Mã CB', dataIndex: 'staffCode', width: 110 },
                 { title: 'Họ và tên', dataIndex: 'fullName' },
-                { title: 'Môn chính', dataIndex: 'mainSubjectName', width: 140 },
+                {
+                  title: 'Môn chính',
+                  dataIndex: 'mainSubjectName',
+                  width: 140,
+                  render: (subj: string | null, r) => getSubjectLabel(subj || r.mainSubjectId),
+                },
                 {
                   title: 'Vai trò trong tổ',
                   key: 'role',

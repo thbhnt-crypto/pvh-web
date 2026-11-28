@@ -172,6 +172,7 @@ export const DepartmentMembersModal: React.FC<DepartmentMembersModalProps> = ({
             </h4>
             <Table
               dataSource={members.map((m) => ({ ...m, key: m.userId }))}
+              scroll={{ x: 560 }}
               columns={[
                 {
                   title: 'User ID',
@@ -216,6 +217,7 @@ export const DepartmentMembersModal: React.FC<DepartmentMembersModalProps> = ({
                     <Button
                       type="text"
                       danger
+                      style={{ minWidth: 32, minHeight: 32 }}
                       icon={<Trash2 size={15} />}
                       onClick={() => handleRemoveMember(record.userId)}
                     />
@@ -240,7 +242,7 @@ export const DepartmentMembersModal: React.FC<DepartmentMembersModalProps> = ({
             <span style={{ fontWeight: 600, fontSize: '13px', color: '#173B5B', display: 'block', marginBottom: 10 }}>
               Thêm cán bộ / giáo viên vào tổ
             </span>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr auto', gap: 10, alignItems: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10, alignItems: 'end' }}>
               <div>
                 <label style={{ fontSize: '12px', color: '#475569', display: 'block', marginBottom: 4 }}>
                   Tìm cán bộ / giáo viên
@@ -265,7 +267,7 @@ export const DepartmentMembersModal: React.FC<DepartmentMembersModalProps> = ({
                   style={{ width: '100%' }}
                 />
               </div>
-              <div style={{ marginTop: 22 }}>
+              <div>
                 <Button
                   type="dashed"
                   icon={<Plus size={16} />}

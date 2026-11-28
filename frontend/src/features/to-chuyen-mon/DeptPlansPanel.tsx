@@ -582,7 +582,7 @@ export const DeptPlansPanel: React.FC<DeptPlansPanelProps> = ({
               label="Tiến độ hoàn thành (%)"
               rules={[{ required: true, message: 'Nhập tiến độ 0–100%' }]}
             >
-              <InputNumber min={0} max={100} addonAfter="%" style={{ width: 150 }} />
+              <InputNumber min={0} max={100} precision={0} addonAfter="%" style={{ width: 150 }} />
             </Form.Item>
 
             <Form.Item label="Tệp kế hoạch đính kèm (PDF / Ảnh)">

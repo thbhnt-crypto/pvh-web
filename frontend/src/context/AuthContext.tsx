@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { authApi } from '../api/auth';
+import { subscribeUnauthorized } from '../api/client';
 import type { Principal, LoginRequest, RoleId } from '../types/auth';
 import { ApiError } from '../types/api';
 import { AuthContext, type AuthStatus } from './authContextInstance';
@@ -49,6 +50,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     void refreshSession().catch(() => {});
     return () => { ++sessionGeneration.current; };
   }, [refreshSession]);
+
+  useEffect(() => {
+    return subscribeUnauthorized(() => {
+      if (status !== 'authenticated') return;
+      ++generation.current;
+      queryClient.clear();
+      setUser(null);
+      setStatus('unauthenticated');
+      setError(null);
+    });
+  }, [status, queryClient]);
 
   const login = async (credentials: LoginRequest): Promise<Principal> => {
     const current = ++generation.current;

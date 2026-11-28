@@ -31,6 +31,16 @@ import {
   type SaveBookTitlePayload,
 } from '../physicalApi';
 
+const BOOK_CATEGORY_LABELS: Record<string, string> = {
+  SGK: 'Sách giáo khoa',
+  THAM_KHAO: 'Sách tham khảo',
+  VAN_HOC: 'Văn học & Kỹ năng',
+  KHOA_HOC: 'Khoa học & Công nghệ',
+  SCHOOL_POLICY: 'Quy định nhà trường',
+  PROCEDURE: 'Thủ tục hành chính',
+  PUBLIC_NOTICE: 'Thông báo nhà trường',
+};
+
 export const LibrarianBooksPanel: React.FC = () => {
   const { message } = App.useApp();
   const queryClient = useQueryClient();
@@ -78,11 +88,18 @@ export const LibrarianBooksPanel: React.FC = () => {
   };
 
   const saveTitleMutation = useMutation({
-    mutationFn: (values: SaveBookTitlePayload) => {
+    mutationFn: async (values: SaveBookTitlePayload) => {
       if (titleModal.editing) {
         return schoolLibraryApi.updatePhysicalTitle(titleModal.editing.id, values);
       }
-      return schoolLibraryApi.createPhysicalTitle(values);
+      const created = await schoolLibraryApi.createPhysicalTitle(values);
+      if (values.initialCopies && values.initialCopies > 0 && (created.totalCopies ?? 0) === 0) {
+        await schoolLibraryApi.addPhysicalCopies(created.id, {
+          count: Math.trunc(values.initialCopies),
+          condition: 'GOOD',
+        });
+      }
+      return created;
     },
     onSuccess: () => {
       setActionError(null);
@@ -234,7 +251,9 @@ export const LibrarianBooksPanel: React.FC = () => {
               width: 155,
               render: (_, r) => (
                 <div style={{ fontSize: 12 }}>
-                  <Tag color="geekblue">{r.category || 'Sách in'}</Tag>
+                  <Tag color="geekblue">
+                    {(r.category && BOOK_CATEGORY_LABELS[r.category]) || r.category || 'Sách in'}
+                  </Tag>
                   <div>{r.shelfLocation || '—'}</div>
                 </div>
               ),
@@ -332,7 +351,10 @@ export const LibrarianBooksPanel: React.FC = () => {
         <Form
           form={titleForm}
           layout="vertical"
-          onFinish={(values) => saveTitleMutation.mutate(values)}
+          onFinish={(values) => {
+            if (saveTitleMutation.isPending) return;
+            saveTitleMutation.mutate(values);
+          }}
         >
           <Form.Item
             name="title"
@@ -354,7 +376,7 @@ export const LibrarianBooksPanel: React.FC = () => {
               <Input maxLength={32} />
             </Form.Item>
             <Form.Item name="publishYear" label="Năm XB" style={{ width: 120 }}>
-              <InputNumber min={1950} max={2035} style={{ width: '100%' }} />
+              <InputNumber min={1950} max={2035} precision={0} style={{ width: '100%' }} />
             </Form.Item>
             <Form.Item name="category" label="Phân loại" style={{ width: 180 }}>
               <Select
@@ -376,7 +398,7 @@ export const LibrarianBooksPanel: React.FC = () => {
               label="Số bản sách vật lý khởi tạo tự động"
               initialValue={2}
             >
-              <InputNumber min={0} max={50} />
+              <InputNumber min={0} max={50} precision={0} />
             </Form.Item>
           )}
           <Form.Item name="description" label="Giới thiệu tóm tắt">
@@ -434,6 +456,7 @@ export const LibrarianBooksPanel: React.FC = () => {
             size="small"
             loading={detailQuery.isLoading}
             pagination={false}
+            scroll={{ x: 720 }}
             dataSource={detailQuery.data?.copies ?? []}
             columns={[
               {

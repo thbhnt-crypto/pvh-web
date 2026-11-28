@@ -25,6 +25,7 @@ import {
 import { ArrowLeft, Edit3, Plus, ShieldAlert, Trash2, Users } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { UnifiedErrorAlert } from '@/components/common/UnifiedErrorState';
+import { LOAN_STATUS_COLORS, LOAN_STATUS_LABELS } from '@/features/thu-vien/physicalApi';
 import { profileApi } from './api';
 import { StudentAffairsTab } from './StudentAffairsTab';
 import {
@@ -47,6 +48,18 @@ import type {
 interface FamilyFormValues {
   members: Array<StudentFamilyMemberInput & { hasAccount?: boolean }>;
 }
+
+const STUDENT_LOAN_STATUS_LABELS: Record<string, string> = {
+  ...LOAN_STATUS_LABELS,
+  ACTIVE: 'Đang mượn',
+  EXPIRED: 'Đã hết hạn',
+};
+
+const STUDENT_LOAN_STATUS_COLORS: Record<string, string> = {
+  ...LOAN_STATUS_COLORS,
+  ACTIVE: 'processing',
+  EXPIRED: 'default',
+};
 
 export const StudentProfileDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -503,6 +516,7 @@ export const StudentProfileDetailPage: React.FC = () => {
                   loading={attendanceQuery.isLoading}
                   dataSource={attendanceQuery.data?.data ?? []}
                   pagination={false}
+                  scroll={{ x: 600 }}
                   columns={[
                     { title: 'Học kỳ', dataIndex: 'termName' },
                     { title: 'Vắng có phép', dataIndex: 'excusedAbsences' },
@@ -588,16 +602,8 @@ export const StudentProfileDetailPage: React.FC = () => {
                       width: 160,
                       render: (_, r) => (
                         <Space size={4}>
-                          <Tag
-                            color={
-                              r.status === 'OVERDUE'
-                                ? 'error'
-                                : r.status === 'RETURNED'
-                                  ? 'success'
-                                  : 'processing'
-                            }
-                          >
-                            {r.status}
+                          <Tag color={STUDENT_LOAN_STATUS_COLORS[r.status] ?? 'default'}>
+                            {STUDENT_LOAN_STATUS_LABELS[r.status] ?? r.status}
                           </Tag>
                           {typeof r.lateDays === 'number' && r.lateDays > 0 && (
                             <Tag color="red">Trễ {r.lateDays} ngày</Tag>
@@ -797,7 +803,12 @@ export const StudentProfileDetailPage: React.FC = () => {
                           <Input maxLength={128} />
                         </Form.Item>
                         <Form.Item name={[field.name, 'birthYear']} label="Năm sinh" style={{ width: 110 }}>
-                          <InputNumber min={1930} max={2025} style={{ width: '100%' }} />
+                          <InputNumber
+                            min={1930}
+                            max={new Date().getFullYear()}
+                            precision={0}
+                            style={{ width: '100%' }}
+                          />
                         </Form.Item>
                       </Space>
                       <Space wrap style={{ width: '100%' }}>

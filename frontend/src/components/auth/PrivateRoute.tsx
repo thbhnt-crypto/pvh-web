@@ -57,7 +57,12 @@ export const PrivateRoute: React.FC<PrivateRouteProps> = ({
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    const returnTo = `${location.pathname}${location.search}${location.hash}`;
+    const loginUrl =
+      returnTo && returnTo !== '/portal'
+        ? `/login?redirect=${encodeURIComponent(returnTo)}`
+        : '/login';
+    return <Navigate to={loginUrl} state={{ from: location }} replace />;
   }
 
   // Enforce mandatory password change if flagged on account

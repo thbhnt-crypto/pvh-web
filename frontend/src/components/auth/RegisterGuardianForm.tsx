@@ -69,7 +69,7 @@ export const RegisterGuardianForm: React.FC = () => {
                 Hệ thống đã ghi nhận yêu cầu và gửi email chứa liên kết kích hoạt tới hòm thư của bạn.
               </p>
               <p>
-                Tài khoản mới ở trạng thái <strong>CHỜ XÁC THỰC (PENDING_VERIFICATION)</strong>. Vui lòng kiểm tra hộp thư (hoặc Mailpit) và thực hiện xác thực để kích hoạt tài khoản.
+                Tài khoản mới ở trạng thái <strong>Chờ xác thực email</strong>. Vui lòng kiểm tra hộp thư (hoặc Mailpit) và thực hiện xác thực để kích hoạt tài khoản.
               </p>
               <p style={{ fontSize: '12px', color: '#64748B' }}>
                 * Lưu ý: Quyền truy cập hồ sơ học bạ của học sinh sẽ được kích hoạt tại Văn phòng nhà trường sau khi đối chiếu giấy tờ hợp lệ.
@@ -131,7 +131,11 @@ export const RegisterGuardianForm: React.FC = () => {
           <Controller
             name="fullName"
             control={control}
-            rules={{ required: 'Vui lòng nhập họ và tên' }}
+            rules={{
+              required: 'Vui lòng nhập họ và tên',
+              validate: (v) =>
+                (v ?? '').trim().length >= 2 || 'Họ và tên phải có ít nhất 2 ký tự',
+            }}
             render={({ field }) => (
               <Input
                 {...field}
@@ -160,6 +164,8 @@ export const RegisterGuardianForm: React.FC = () => {
             rules={{
               required: 'Vui lòng nhập tên đăng nhập',
               minLength: { value: 3, message: 'Tối thiểu 3 ký tự' },
+              validate: (v) =>
+                (v ?? '').trim().length >= 3 || 'Tối thiểu 3 ký tự (không chỉ gồm khoảng trắng)',
             }}
             render={({ field }) => (
               <Input
@@ -221,6 +227,9 @@ export const RegisterGuardianForm: React.FC = () => {
             rules={{
               required: 'Vui lòng nhập mật khẩu',
               minLength: { value: 8, message: 'Mật khẩu phải từ 8 ký tự trở lên' },
+              validate: (v) =>
+                (Boolean(v) && /\S/.test(v) && v.trim().length >= 8) ||
+                'Mật khẩu phải từ 8 ký tự trở lên (không chỉ gồm khoảng trắng)',
             }}
             render={({ field }) => (
               <Input.Password

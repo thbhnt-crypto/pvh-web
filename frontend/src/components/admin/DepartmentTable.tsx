@@ -90,6 +90,7 @@ export const DepartmentTable: React.FC<DepartmentTableProps> = ({
             <Button
               type="text"
               size="small"
+              style={{ minWidth: 32, minHeight: 32 }}
               icon={<Edit size={16} color="#1E4E79" />}
               onClick={() => onEdit(record)}
             />
@@ -98,6 +99,7 @@ export const DepartmentTable: React.FC<DepartmentTableProps> = ({
             <Button
               type="text"
               size="small"
+              style={{ minWidth: 32, minHeight: 32 }}
               icon={<Users size={16} color="#15803D" />}
               onClick={() => onManageMembers(record)}
             />
@@ -113,6 +115,7 @@ export const DepartmentTable: React.FC<DepartmentTableProps> = ({
       dataSource={departments.map((d) => ({ ...d, key: d.id }))}
       loading={loading}
       pagination={false}
+      scroll={{ x: 860 }}
       size="middle"
       style={{ backgroundColor: '#FFFFFF', borderRadius: 8 }}
       locale={{ emptyText: 'Chưa có phòng ban hoặc tổ chuyên môn nào' }}

@@ -23,9 +23,9 @@ export const AdminResetPasswordModal: React.FC<AdminResetPasswordModalProps> = (
   const [serverError, setServerError] = useState<string | null>(null);
 
   const handleReset = async () => {
-    if (!user) return;
-    if (!temporaryPassword || temporaryPassword.length < 8) {
-      setServerError('Mật khẩu tạm thời phải có ít nhất 8 ký tự.');
+    if (!user || loading) return;
+    if (!temporaryPassword || !/\S/.test(temporaryPassword) || temporaryPassword.trim().length < 8) {
+      setServerError('Mật khẩu tạm thời phải có ít nhất 8 ký tự (không chỉ gồm khoảng trắng).');
       return;
     }
 

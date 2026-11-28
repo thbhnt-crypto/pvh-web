@@ -61,7 +61,7 @@ export const AppShell: React.FC = () => {
       {/* 5. School Footer */}
       <AppFooter />
       <Button type="primary" style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 100 }} onClick={() => setChatOpen(true)}>Hỏi trợ lý nhà trường</Button>
-      <Drawer title="Trợ lý AI" open={chatOpen} onClose={() => setChatOpen(false)} width={520}>{chatOpen && <React.Suspense fallback={<p role="status">Đang tải trợ lý…</p>}><AiChat publicView /></React.Suspense>}</Drawer>
+      <Drawer title="Trợ lý AI" open={chatOpen} onClose={() => setChatOpen(false)} width="min(520px, 100vw)">{chatOpen && <React.Suspense fallback={<p role="status">Đang tải trợ lý…</p>}><AiChat publicView /></React.Suspense>}</Drawer>
 
       <style>{`
         @media (max-width: 768px) {

@@ -59,11 +59,19 @@ export const DepartmentModal: React.FC<DepartmentModalProps> = ({
 
   const onSubmit = async (data: SaveDepartmentRequest) => {
     setServerError(null);
+    const cleaned: SaveDepartmentRequest = {
+      ...data,
+      code: data.code.trim(),
+      name: data.name.trim(),
+      description: data.description?.trim() || '',
+      contactEmail: data.contactEmail?.trim() || '',
+      contactPhone: data.contactPhone?.trim() || '',
+    };
     try {
       if (department) {
-        await orgApi.updateDepartment(department.id, data);
+        await orgApi.updateDepartment(department.id, cleaned);
       } else {
-        await orgApi.createDepartment(data);
+        await orgApi.createDepartment(cleaned);
       }
       onSuccess();
       onClose();
@@ -104,7 +112,10 @@ export const DepartmentModal: React.FC<DepartmentModalProps> = ({
           <Controller
             name="code"
             control={control}
-            rules={{ required: 'Vui lòng nhập mã phòng ban/tổ' }}
+            rules={{
+              required: 'Vui lòng nhập mã phòng ban/tổ',
+              validate: (v) => Boolean(v?.trim()) || 'Vui lòng nhập mã phòng ban/tổ',
+            }}
             render={({ field }) => (
               <Input
                 {...field}
@@ -129,7 +140,10 @@ export const DepartmentModal: React.FC<DepartmentModalProps> = ({
           <Controller
             name="name"
             control={control}
-            rules={{ required: 'Vui lòng nhập tên phòng ban' }}
+            rules={{
+              required: 'Vui lòng nhập tên phòng ban',
+              validate: (v) => Boolean(v?.trim()) || 'Vui lòng nhập tên phòng ban',
+            }}
             render={({ field }) => (
               <Input {...field} placeholder="Ví dụ: Tổ Toán - Tin học" status={errors.name ? 'error' : ''} />
             )}
@@ -162,7 +176,7 @@ export const DepartmentModal: React.FC<DepartmentModalProps> = ({
           {leaders.error && <Alert type="error" message={leaders.error.message} />}
           <Controller name="leaderId" control={control} render={({ field }) => <Select {...field} allowClear showSearch filterOption={false} onSearch={setSearch} onChange={v => field.onChange(v ?? null)} placeholder="Chọn theo tên hoặc tài khoản" loading={leaders.isFetching} style={{ width: '100%' }} options={leaders.data?.data.map(u => ({ value: u.id, label: `${u.fullName} · ${u.username}` }))} />} />
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginBottom: 14 }}>
           <div>
             <label style={{ display: 'block', fontWeight: 600, marginBottom: 4, fontSize: '13px', color: '#173B5B' }}>
               Email liên hệ

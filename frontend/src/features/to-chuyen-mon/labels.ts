@@ -1,3 +1,4 @@
+import { getSubjectLabel } from '@/features/tkb/labels';
 import type {
   DeptAttendanceStatusCode,
   DeptMeetingStatusCode,
@@ -9,9 +10,43 @@ import type {
 
 export const DEPT_TYPE_LABELS: Record<string, string> = {
   SUBJECT: 'Tổ chuyên môn',
+  ACADEMIC: 'Tổ chuyên môn',
   ADMIN: 'Bộ phận hành chính',
+  ADMINISTRATIVE: 'Bộ phận hành chính',
   LEADERSHIP: 'Ban Giám hiệu',
 };
+
+export const DEPT_CODE_LABELS: Record<string, string> = {
+  TO_TOAN: 'Tổ Toán',
+  TO_VAN: 'Tổ Ngữ văn',
+  TO_NGOAI_NGU: 'Tổ Ngoại ngữ',
+  TO_TIN_HOC: 'Tổ Tin học',
+  TO_LY_CONG_NGHE: 'Tổ Vật lí – Công nghệ',
+  TO_HOA_SINH: 'Tổ Hóa – Sinh',
+  TO_SU_DIA_KTPL: 'Tổ Sử – Địa – GDKT&PL',
+  TO_GDTC_GDQP: 'Tổ GDTC – GDQP-AN',
+  TO_TOAN_TIN: 'Tổ Toán – Tin',
+  TO_LY_HOA_SINH: 'Tổ Lý – Hóa – Sinh',
+  TO_SU_DIA_CD: 'Tổ Sử – Địa – GDKT&PL',
+  VAN_PHONG: 'Văn phòng',
+  VANPHONG: 'Văn phòng',
+  GIAM_THI: 'Giám thị',
+  BGH: 'Ban Giám hiệu',
+  GIAO_VU: 'Giáo vụ',
+  THU_VIEN: 'Thư viện',
+  DOAN_TRUONG: 'Đoàn trường',
+};
+
+export function getDepartmentLabel(value: string | null | undefined): string {
+  if (!value) return '—';
+  const trimmed = value.trim();
+  if (!trimmed) return '—';
+  const upper = trimmed.toUpperCase();
+  if (DEPT_CODE_LABELS[upper]) return DEPT_CODE_LABELS[upper];
+  return getSubjectLabel(trimmed);
+}
+
+export { getSubjectLabel };
 
 export const DEPT_MEMBER_ROLE_LABELS: Record<DeptMemberRoleCode, string> = {
   HEAD: 'Tổ trưởng',

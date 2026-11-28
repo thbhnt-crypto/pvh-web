@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 import { Card, Input, Button, Alert, Spin } from 'antd';
 import { CheckCircle2, AlertCircle, ArrowLeft, MailCheck, KeyRound } from 'lucide-react';
@@ -15,16 +15,19 @@ export const VerifyEmailPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     setTokenInput(tokenFromUrl); setSuccess(false); setErrorMsg(null);
   }, [tokenFromUrl]);
 
-  const handleVerify = async (tokenToUse: string) => {
+  const handleConfirmVerification = async (tokenToUse: string) => {
+    if (submittingRef.current) return;
     if (!tokenToUse.trim()) {
       setErrorMsg('Vui lòng nhập mã token xác thực');
       return;
     }
+    submittingRef.current = true;
     setLoading(true);
     setErrorMsg(null);
     try {
@@ -38,6 +41,7 @@ export const VerifyEmailPage: React.FC = () => {
         setErrorMsg('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
       }
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
@@ -138,7 +142,7 @@ export const VerifyEmailPage: React.FC = () => {
               description={
                 <div style={{ marginTop: 8, fontSize: '13px', lineHeight: 1.6, color: '#334155' }}>
                   <p>
-                    Tài khoản của bạn đã được kích hoạt thành công (trạng thái <strong>ACTIVE</strong>). Bây giờ bạn đã có thể đăng nhập vào hệ thống.
+                    Tài khoản của bạn đã được kích hoạt thành công (trạng thái <strong>Hoạt động</strong>). Bây giờ bạn đã có thể đăng nhập vào hệ thống.
                   </p>
                   <p style={{ fontSize: '12px', color: '#64748B' }}>
                     * Quyền theo dõi kết quả học tập của học sinh sẽ được đối chiếu và kích hoạt bởi Ban giám hiệu/Văn phòng nhà trường.
@@ -203,7 +207,7 @@ export const VerifyEmailPage: React.FC = () => {
                   fontWeight: 600,
                   marginBottom: 16,
                 }}
-                onClick={() => handleVerify(tokenInput)}
+                onClick={() => void handleConfirmVerification(tokenInput)}
               >
                 Xác thực ngay
               </Button>

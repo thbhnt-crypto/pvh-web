@@ -366,6 +366,7 @@ export const TimetableConfigPanel: React.FC<TimetableConfigPanelProps> = ({ conf
                           aria-label={`Trọng số ${r.key}`}
                           min={0}
                           max={20}
+                          precision={0}
                           disabled={!canManage}
                           value={constraintWeights[r.key] ?? r.weight}
                           onChange={(val) =>
@@ -465,6 +466,7 @@ export const TimetableConfigPanel: React.FC<TimetableConfigPanelProps> = ({ conf
                       <InputNumber
                         min={1}
                         max={8}
+                        precision={0}
                         disabled={!canManage}
                         value={r.periodsPerWeek}
                         onChange={(val) => {

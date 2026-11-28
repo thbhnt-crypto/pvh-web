@@ -555,6 +555,7 @@ export const DeptMeetingsPanel: React.FC<DeptMeetingsPanelProps> = ({
           size="small"
           bordered
           pagination={false}
+          scroll={{ x: 540 }}
           dataSource={attendeeRows}
           columns={[
             { title: 'Giáo viên / Thành viên', dataIndex: 'fullName', width: 200 },

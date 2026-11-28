@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { AuthProvider } from '../context/AuthContext';
 import { useAuth } from '../context/useAuth';
 import { authApi } from '../api/auth';
+import { apiClient } from '../api/client';
 import type { Principal } from '../types/auth';
 
 vi.mock('../api/auth', () => ({ authApi: { getCsrf: vi.fn(), getMe: vi.fn(), login: vi.fn(), logout: vi.fn() } }));
@@ -49,5 +50,24 @@ describe('Session state isolation', () => {
     const { result } = setup();
     await waitFor(() => expect(result.current.status).toBe('error'));
     expect(authApi.getMe).not.toHaveBeenCalled();
+  });
+  it('mid-session 401 on protected API clears session to unauthenticated so PrivateRoute redirects to login', async () => {
+    vi.mocked(authApi.getMe).mockResolvedValue(admin);
+    const { result, cache } = setup();
+    await waitFor(() => expect(result.current.isAuthenticated).toBe(true));
+    cache.setQueryData(['grades'], [10]);
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ detail: 'Unauthorized' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/problem+json' },
+      })
+    );
+    await act(async () => {
+      await expect(apiClient.get('/classes')).rejects.toThrow();
+    });
+    expect(result.current.isAuthenticated).toBe(false);
+    expect(result.current.status).toBe('unauthenticated');
+    expect(cache.getQueryData(['grades'])).toBeUndefined();
+    fetchSpy.mockRestore();
   });
 });

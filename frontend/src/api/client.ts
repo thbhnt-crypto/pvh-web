@@ -68,6 +68,16 @@ function extractFieldErrors(errorsUnknown: unknown): Record<string, string[] | s
   return Object.keys(result).length > 0 ? result : undefined;
 }
 
+type UnauthorizedListener = (path: string) => void;
+const unauthorizedListeners = new Set<UnauthorizedListener>();
+
+export function subscribeUnauthorized(listener: UnauthorizedListener): () => void {
+  unauthorizedListeners.add(listener);
+  return () => {
+    unauthorizedListeners.delete(listener);
+  };
+}
+
 export class ApiClient {
   private readonly baseUrl: string;
 
@@ -203,6 +213,27 @@ export class ApiClient {
         } else if (title) {
           message = title;
         }
+
+        if (errors) {
+          const fieldMessages = Array.from(
+            new Set(
+              Object.values(errors)
+                .flatMap((v) => (Array.isArray(v) ? v : [v]))
+                .map((s) => s.trim())
+                .filter(Boolean)
+            )
+          );
+          if (
+            fieldMessages.length > 0 &&
+            (!message ||
+              message === 'Dữ liệu yêu cầu không hợp lệ' ||
+              message === 'Validation failed' ||
+              message === title)
+          ) {
+            const detailSummary = fieldMessages.join('; ');
+            message = message ? `${message}: ${detailSummary}` : detailSummary;
+          }
+        }
       }
 
       if (!message) {
@@ -218,6 +249,21 @@ export class ApiClient {
             : response.status >= 500
             ? 'Lỗi máy chủ nội bộ. Vui lòng thử lại sau.'
             : `Yêu cầu thất bại với mã lỗi HTTP ${response.status}`;
+      }
+
+      const cleanPath = (path.startsWith('/') ? path : `/${path}`).split('?')[0];
+      if (
+        response.status === 401 &&
+        !cleanPath.startsWith('/auth/') &&
+        !(method.toUpperCase() === 'GET' && cleanPath.startsWith('/library/reading-progress/'))
+      ) {
+        unauthorizedListeners.forEach((fn) => {
+          try {
+            fn(cleanPath);
+          } catch {
+            // ignore listener errors
+          }
+        });
       }
 
       throw new ApiError(response.status, message, detail, errors, title);

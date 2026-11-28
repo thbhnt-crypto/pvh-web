@@ -39,9 +39,14 @@ export const DashboardLayout: React.FC = () => {
   const { message } = App.useApp();
 
   const handleLogout = async () => {
+    const returnTo = `${location.pathname}${location.search}${location.hash}`;
+    const loginTarget =
+      returnTo && returnTo !== '/portal'
+        ? `/login?redirect=${encodeURIComponent(returnTo)}`
+        : '/login';
     try {
       await logout();
-      navigate('/login');
+      navigate(loginTarget, { replace: true });
     } catch (error) {
       void message.error(error instanceof Error ? error.message : 'Chưa kết thúc được phiên trên máy chủ. Vui lòng thử lại.');
     }
@@ -86,7 +91,7 @@ export const DashboardLayout: React.FC = () => {
   // KH1 §2.3: Học bạ — BGH (xem/ký), GVCN (nhận xét/rèn luyện), Giáo vụ (in/xuất), Học sinh, Phụ huynh
   const canViewTranscript =
     hasRoleId('principal', 'hieu_truong', 'pho_hieu_truong', 'gv_chunhiem', 'giao_vu', 'student', 'guardian') ||
-    hasPermissionCode('TRANSCRIPT_READ', 'TRANSCRIPT_SIGN', 'CONDUCT_WRITE');
+    hasPermissionCode('TRANSCRIPT_SIGN', 'CONDUCT_WRITE');
 
   // KH1 §4.6 & EXAMBANK-API §1: Ngân hàng đề & Ôn tập — GV, Tổ trưởng/phó, Giáo vụ, BGH, Học sinh, Phụ huynh (chặn admin kỹ thuật)
   const canViewExamBank = hasRoleId(
@@ -284,6 +289,40 @@ export const DashboardLayout: React.FC = () => {
     guest: 'Khách',
   };
 
+  const statusLabels: Record<string, string> = {
+    ACTIVE: 'Đang hoạt động',
+    PENDING_VERIFICATION: 'Chờ xác thực',
+    LOCKED: 'Tạm khóa',
+    DISABLED: 'Đã khóa',
+    INACTIVE: 'Ngừng hoạt động',
+  };
+
+  const resolveBreadcrumbTitle = (pathname: string): string => {
+    if (pathname === '/portal') return 'Bàn làm việc tổng quan';
+    if (pathname === '/ho-so') return 'Hồ sơ cá nhân & Bảo mật';
+    if (pathname.startsWith('/admin/nguoi-dung')) return 'Quản lý Người dùng & Quyền';
+    if (pathname.startsWith('/admin/phong-ban')) return 'Phòng ban & Tổ chuyên môn';
+    if (pathname.startsWith('/portal/ho-so-hoc-sinh')) return 'Hồ sơ học sinh';
+    if (pathname.startsWith('/portal/ho-so-can-bo')) return 'Hồ sơ cán bộ';
+    if (pathname.startsWith('/portal/to-chuyen-mon')) return 'Tổ chuyên môn & Sinh hoạt';
+    if (pathname.startsWith('/portal/noi-dung')) return 'Biên tập & Xuất bản';
+    if (pathname.startsWith('/portal/thu-vien')) return 'Thư viện & Mượn sách';
+    if (pathname.startsWith('/portal/ho-so-hanh-chinh')) return 'Hồ sơ một cửa & Góp ý';
+    if (pathname.startsWith('/portal/hoc-vu')) return 'Học vụ & Lớp học';
+    if (pathname.startsWith('/portal/thoi-khoa-bieu')) return 'Thời khóa biểu';
+    if (pathname.startsWith('/portal/diem-danh')) return 'Điểm danh & Chuyên cần';
+    if (pathname.startsWith('/portal/so-diem')) return 'Sổ điểm & Kế hoạch';
+    if (pathname.startsWith('/portal/hoc-ba')) return 'Học bạ & Tổng kết';
+    if (pathname.startsWith('/portal/ngan-hang-de')) return 'Ngân hàng đề & Ôn tập';
+    if (pathname.startsWith('/portal/bai-tap')) return 'Học trực tuyến & Quiz';
+    if (pathname.startsWith('/portal/doan-truong')) return 'Đoàn trường & Thi đua';
+    if (pathname.startsWith('/portal/bao-cao')) return 'Báo cáo & Thống kê BGH';
+    if (pathname.startsWith('/portal/thong-bao')) return 'Hộp thông báo';
+    if (pathname.startsWith('/portal/tro-ly-ai')) return 'Trợ lý AI Nhà trường';
+    if (pathname.startsWith('/portal/nghien-cuu-ai')) return 'Nghiên cứu & Phiên bản AI';
+    return 'Không gian làm việc';
+  };
+
   return (
     <Layout style={{ minHeight: '100vh' }}>
       {/* 1. Desktop Sider */}
@@ -336,6 +375,30 @@ export const DashboardLayout: React.FC = () => {
           }}
           style={{ borderRight: 0 }}
         />
+        <div
+          style={{
+            padding: '12px 16px',
+            borderTop: '1px solid #E8EEF5',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+          }}
+        >
+          <a
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            style={{ color: '#0B57D0', fontSize: 13, fontWeight: 600 }}
+          >
+            Cổng thông tin công khai →
+          </a>
+          <Link
+            to="/thu-vien-so/"
+            onClick={() => setMobileMenuOpen(false)}
+            style={{ color: '#0B57D0', fontSize: 13, fontWeight: 600 }}
+          >
+            Thư viện số nhà trường →
+          </Link>
+        </div>
       </Drawer>
 
       <Layout style={{ minWidth: 0 }}>
@@ -358,7 +421,7 @@ export const DashboardLayout: React.FC = () => {
               type="text"
               icon={<MenuIcon size={20} />}
               onClick={() => setMobileMenuOpen(true)}
-              style={{ display: 'none' }}
+              style={{ display: 'none', minWidth: 40, minHeight: 40, alignItems: 'center', justifyContent: 'center' }}
               aria-label="Mở menu quản trị"
             />
             <div className="dashboard-brand" style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
@@ -387,7 +450,7 @@ export const DashboardLayout: React.FC = () => {
                   </div>
                 </div>
                 <Tag className="dashboard-user-status" color={user?.status === 'ACTIVE' ? 'success' : 'warning'} style={{ marginLeft: 4 }}>
-                  {user?.status}
+                  {statusLabels[user?.status ?? ''] ?? user?.status ?? 'Đang hoạt động'}
                 </Tag>
               </Button>
             </Dropdown>
@@ -405,7 +468,7 @@ export const DashboardLayout: React.FC = () => {
             <Breadcrumb
               items={[
                 { title: <Link to="/portal">Nội bộ</Link> },
-                { title: location.pathname.replace(/^\/(admin|portal)\//, '').replace(/-/g, ' ') },
+                { title: resolveBreadcrumbTitle(location.pathname) },
               ]}
             />
           </div>

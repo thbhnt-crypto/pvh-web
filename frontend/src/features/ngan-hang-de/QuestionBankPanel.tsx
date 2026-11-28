@@ -56,6 +56,7 @@ import {
   TRUE_FALSE_KEYS,
   WORKFLOW_STATUS_COLORS,
   WORKFLOW_STATUS_LABELS,
+  getSubjectLabel,
   parseTrueFalseAnswer,
   serializeTrueFalseAnswer,
   type TrueFalseStatementKey,
@@ -254,10 +255,15 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
           c: Boolean(vals.tf_c),
           d: Boolean(vals.tf_d),
         };
+        const statements = [vals.optA, vals.optB, vals.optC, vals.optD].map((s) =>
+          String(s ?? '').trim(),
+        );
+        if (statements.some((s) => !s)) {
+          throw new Error('Vui lòng nhập đầy đủ nội dung 4 mệnh đề Đúng/Sai (a, b, c, d).');
+        }
         options = TRUE_FALSE_KEYS.map((k, idx) => ({
           label: k,
-          content:
-            [vals.optA, vals.optB, vals.optC, vals.optD][idx]?.trim() || `Mệnh đề ${k}`,
+          content: statements[idx],
           isCorrect: tfMap[k],
         }));
         answerKey = serializeTrueFalseAnswer(tfMap, true);
@@ -394,7 +400,9 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
       width: 135,
       render: (_, q) => (
         <div>
-          <div style={{ fontWeight: 600, color: '#173B5B' }}>{q.subjectName || q.subjectId}</div>
+          <div style={{ fontWeight: 600, color: '#173B5B' }}>
+            {getSubjectLabel(q.subjectName || q.subjectId)}
+          </div>
           <Typography.Text type="secondary" style={{ fontSize: 12 }}>
             Khối {q.grade} {q.topic ? `· ${q.topic}` : ''}
           </Typography.Text>
@@ -548,7 +556,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
             <Space size={[6, 6]} wrap>
               {summary.bySubject.map((s) => (
                 <Tag key={s.subjectId} color="blue" style={{ margin: 0 }}>
-                  {s.subjectName}: <strong>{s.totalCount.toLocaleString('vi-VN')}</strong>
+                  {getSubjectLabel(s.subjectName || s.subjectId)}: <strong>{s.totalCount.toLocaleString('vi-VN')}</strong>
                 </Tag>
               ))}
             </Space>
@@ -601,7 +609,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
               setSubjectId(val);
               setPage(0);
             }}
-            options={subjects.map((s) => ({ value: s.id, label: s.name }))}
+            options={subjects.map((s) => ({ value: s.id, label: getSubjectLabel(s.name || s.id) }))}
           />
           <Select
             allowClear
@@ -758,7 +766,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
           <Space direction="vertical" size="middle" style={{ width: '100%' }}>
             <Descriptions bordered size="small" column={{ xs: 1, sm: 2 }}>
               <Descriptions.Item label="Môn học / Khối">
-                {viewingQuestion.subjectName} · Khối {viewingQuestion.grade}
+                {getSubjectLabel(viewingQuestion.subjectName || viewingQuestion.subjectId)} · Khối {viewingQuestion.grade}
               </Descriptions.Item>
               <Descriptions.Item label="Chủ đề">{viewingQuestion.topic || '—'}</Descriptions.Item>
               <Descriptions.Item label="Dạng câu hỏi">
@@ -876,7 +884,10 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
         <Form<QuestionFormValues>
           form={form}
           layout="vertical"
-          onFinish={(vals) => saveQuestionMutation.mutate(vals)}
+          onFinish={(vals) => {
+            if (saveQuestionMutation.isPending) return;
+            saveQuestionMutation.mutate(vals);
+          }}
         >
           {formError && (
             <Alert
@@ -889,7 +900,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
             <Form.Item name="subjectId" label="Môn học" rules={[{ required: true, message: 'Chọn môn học' }]}>
-              <Select options={subjects.map((s) => ({ value: s.id, label: s.name }))} />
+              <Select options={subjects.map((s) => ({ value: s.id, label: getSubjectLabel(s.name || s.id) }))} />
             </Form.Item>
             <Form.Item name="grade" label="Khối lớp" rules={[{ required: true }]}>
               <Select
@@ -921,7 +932,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
           <Form.Item
             name="content"
             label="Nội dung câu hỏi"
-            rules={[{ required: true, message: 'Nhập nội dung đề bài' }]}
+            rules={[{ required: true, whitespace: true, message: 'Nhập nội dung đề bài' }]}
           >
             <Input.TextArea rows={3} placeholder="Nhập đầy đủ câu dẫn / yêu cầu của câu hỏi..." />
           </Form.Item>
@@ -937,16 +948,16 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
                 </Radio.Group>
               </Form.Item>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 10 }}>
-                <Form.Item name="optA" label="Phương án A" rules={[{ required: true, message: 'Nhập phương án A' }]}>
+                <Form.Item name="optA" label="Phương án A" rules={[{ required: true, whitespace: true, message: 'Nhập phương án A' }]}>
                   <Input placeholder="Nội dung phương án A" />
                 </Form.Item>
-                <Form.Item name="optB" label="Phương án B" rules={[{ required: true, message: 'Nhập phương án B' }]}>
+                <Form.Item name="optB" label="Phương án B" rules={[{ required: true, whitespace: true, message: 'Nhập phương án B' }]}>
                   <Input placeholder="Nội dung phương án B" />
                 </Form.Item>
-                <Form.Item name="optC" label="Phương án C" rules={[{ required: true, message: 'Nhập phương án C' }]}>
+                <Form.Item name="optC" label="Phương án C" rules={[{ required: true, whitespace: true, message: 'Nhập phương án C' }]}>
                   <Input placeholder="Nội dung phương án C" />
                 </Form.Item>
-                <Form.Item name="optD" label="Phương án D" rules={[{ required: true, message: 'Nhập phương án D' }]}>
+                <Form.Item name="optD" label="Phương án D" rules={[{ required: true, whitespace: true, message: 'Nhập phương án D' }]}>
                   <Input placeholder="Nội dung phương án D" />
                 </Form.Item>
               </div>
@@ -972,7 +983,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
                     name={field}
                     label={`Mệnh đề ${key})`}
                     style={{ flex: 1, marginBottom: 0 }}
-                    rules={[{ required: true, message: `Nhập mệnh đề ${key}` }]}
+                    rules={[{ required: true, whitespace: true, message: `Nhập mệnh đề ${key}` }]}
                   >
                     <Input placeholder={`Nội dung phát biểu ${key}...`} />
                   </Form.Item>
@@ -1000,6 +1011,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
               rules={[
                 {
                   required: watchedType === 'SHORT_ANSWER',
+                  whitespace: watchedType === 'SHORT_ANSWER',
                   message: 'Vui lòng nhập đáp án chuẩn cho câu trả lời ngắn',
                 },
               ]}
@@ -1060,7 +1072,7 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
         }
         onCancel={() => setReviewTarget(null)}
         onOk={() => {
-          if (!reviewTarget) return;
+          if (!reviewTarget || reviewMutation.isPending) return;
           reviewMutation.mutate({
             id: reviewTarget.question.id,
             action: reviewTarget.action,
@@ -1089,7 +1101,10 @@ export const QuestionBankPanel: React.FC<QuestionBankPanelProps> = ({
         title="Nhập hàng loạt câu hỏi (Excel .xlsx / CSV / GIFT / Moodle XML)"
         width={880}
         onCancel={() => setImportModalOpen(false)}
-        onOk={() => importMutation.mutate()}
+        onOk={() => {
+          if (importMutation.isPending) return;
+          importMutation.mutate();
+        }}
         okText="Nhập vào ngân hàng câu hỏi"
         cancelText="Đóng"
         okButtonProps={{

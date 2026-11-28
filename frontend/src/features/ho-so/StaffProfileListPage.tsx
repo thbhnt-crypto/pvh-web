@@ -6,6 +6,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { Briefcase, Eye } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { apiClient } from '@/api/client';
+import { getSubjectLabel } from '@/features/tkb/labels';
 import { profileApi } from './api';
 import { STAFF_POSITION_LABELS, getStaffPositionLabel } from './labels';
 import type { StaffProfileSummary } from './types';
@@ -28,7 +29,7 @@ export const StaffProfileListPage: React.FC = () => {
 
   const departmentOptions = (departmentsQuery.data ?? []).map((d) => ({
     value: d.id,
-    label: d.name,
+    label: getSubjectLabel(d.name),
   }));
 
   const query = useQuery({
@@ -84,14 +85,29 @@ export const StaffProfileListPage: React.FC = () => {
       title: 'Tổ / Đơn vị',
       key: 'department',
       width: 200,
-      render: (_, record) => record.department?.name || '—',
+      render: (_, record) => (record.department?.name ? getSubjectLabel(record.department.name) : '—'),
     },
     {
       title: 'Môn giảng dạy chính',
       dataIndex: 'mainSubject',
       key: 'mainSubject',
       width: 160,
-      render: (subj: string | null) => subj || '—',
+      render: (subj: string | null, record) => {
+        const extra = (record as { secondarySubjects?: string[] | string | null }).secondarySubjects;
+        const extraLabel = Array.isArray(extra)
+          ? extra
+              .map((s) => getSubjectLabel(s))
+              .filter((s) => s !== '—')
+              .join(', ')
+          : extra
+            ? getSubjectLabel(extra)
+            : '';
+        const mainLabel = getSubjectLabel(subj);
+        if (extraLabel && extraLabel !== '—') {
+          return `${mainLabel} (${extraLabel})`;
+        }
+        return mainLabel;
+      },
     },
     {
       title: 'Thao tác',

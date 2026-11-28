@@ -42,7 +42,7 @@ function isSafeInternalPath(candidate: string | null | undefined): candidate is 
 
 export function resolveSafeRedirect(
   search: string,
-  stateFrom?: { pathname?: string; search?: string } | null
+  stateFrom?: { pathname?: string; search?: string; hash?: string } | null
 ): string {
   const params = new URLSearchParams(search);
   const redirectParam = params.get('redirect');
@@ -50,7 +50,7 @@ export function resolveSafeRedirect(
     return redirectParam;
   }
   if (stateFrom?.pathname) {
-    const combined = `${stateFrom.pathname}${stateFrom.search || ''}`;
+    const combined = `${stateFrom.pathname}${stateFrom.search || ''}${stateFrom.hash || ''}`;
     if (isSafeInternalPath(combined)) {
       return combined;
     }
