@@ -1,0 +1,8 @@
+DB thptphanvanhon_codex_test (PostgreSQL 17, pgvector)
+mvnw.cmd test -DliveIntegration=true
+[INFO] Tests run: 340, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+TS-01..10: 10 đạt
+KC-01..05: 5 đạt
+Lượt ngay trước đó lỗi 1 ca cache portal có sẵn. Lượt xác nhận chạy lại qua ca đó.
+seed_open_gradebooks=144
