@@ -1,5 +1,7 @@
 # Claude's handover to Antigravity (28/11/2026 20:35)
 
+> **20:45 update: the user has stopped Codex for good.** Everything Codex was doing goes to Antigravity: **AGY-BE** finishes NT-6 Part B (DB) + the regulation report + the V50 index migration; **AGY** takes over Codex's cross-checking role (reviews AGY-BE's branches before merge). Wherever this document says "Codex", read **AGY-BE** (for work) or **AGY** (for cross-checking).
+
 Claude is nearly out of quota, so the user asked for a handover. **From now on Antigravity runs everything to completion.** Claude may come back to read reports, but nobody should wait on it.
 
 ## 1. Roles after the handover
