@@ -115,7 +115,7 @@ flowchart LR
   H --> G
 ```
 
-**Kiểm chứng độc lập (Claude, truy vấn SQL trên dữ liệu thật):** tính lại **30.240** ĐTBmhk và **15.116** ĐTBmcn từ bảng điểm → **khớp 100%** với kết quả hệ thống lưu; số cột TX đúng quy định 100%; thi bù chỉ có khi lần 1 vắng; học bạ in A4 (lưu PDF bằng trình duyệt) đủ 3 năm.
+**Kiểm chứng độc lập (Claude, truy vấn SQL trên dữ liệu thật):** tính lại **18.144** ĐTBmhk và **9.072** ĐTBmcn môn tính điểm (2 năm đã tổng kết × 504 HS × 9 môn; cộng 6.048 kết quả HK môn nhận xét = 24.192 dòng `subject_term_results`) từ bảng điểm → **khớp 100%** với kết quả hệ thống lưu; số cột TX đúng quy định 100%; thi bù chỉ có khi lần 1 vắng; học bạ in A4 (lưu PDF bằng trình duyệt) đủ 3 năm.
 
 ## Chương 6. Thời khóa biểu tự xếp
 
@@ -210,7 +210,7 @@ Báo cáo số test theo từng loại, không cộng gộp (KH3 mục 5). Các 
 | E2E trình duyệt (bản chính) | Playwright Edge trên 5173 → 8080, dữ liệu V35 | **21/21** kịch bản: 8 chuỗi nghiệp vụ NV-01..08 + 14 vai trò ở 1440 và 390; 0 lỗi trang, 0 tràn ngang, 0 yêu cầu tới dlib.vn |
 | Đối chiếu khi chuyển backend | So JSON bản cũ ↔ Java | Trang chính **35/35**, thư viện **38/38** |
 | Kiểm tra dữ liệu | `seed_demo_school.py --verify` | **DL-01..18** đạt; seed 2 lần cùng SHA-256 (51 bảng) |
-| Kiểm nghiệp vụ độc lập (Claude) | Truy vấn SQL + gọi API thật | ĐTB khớp 100% (30.240 + 15.116); TKB 0 trùng; `late_days` 311/311; MCQ 24.864/24.864; tổng điểm 1.512/1.512; 0 file nội dung sách khi đọc; phân quyền 403/401 đúng |
+| Kiểm nghiệp vụ độc lập (Claude) | Truy vấn SQL + gọi API thật | ĐTB khớp 100% (18.144 + 9.072); TKB 0 trùng; `late_days` 311/311; MCQ 24.864/24.864; tổng điểm 1.512/1.512; 0 file nội dung sách khi đọc; phân quyền 403/401 đúng |
 | Hiệu năng (dữ liệu đầy đủ) | Đo HTTP trên bản build | Sổ điểm lớp trung vị 86 ms; học bạ 3 năm 86 ms; bản in học bạ 102 ms; xếp TKB 531 ms; tra cứu sách 17 ms; quầy mượn 26 ms; báo cáo tổ 27 ms; thống kê đề 40 câu × 42 HS 25 ms — đều < 2 giây |
 | API & phân quyền tự động, tải ~50 người, bảo mật, sao lưu/khôi phục, cài máy mới, gói source | AGY-BE-M6 | Xem biên bản nghiệm thu (đợt 6) |
 | CRUD giao diện 32 đối tượng, mọi trang 1440/390, Edge + Chrome, video demo | AGY-M6 | Xem biên bản nghiệm thu (đợt 6) và `docs/acceptance/2026-11-28/` |

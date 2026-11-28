@@ -48,6 +48,34 @@ Người dùng trao quyền cho Antigravity góp ý vào quy trình kiểm tra v
 
 ## AGY-BE
 
+1. **`[AGY-BE-GY-01]`**
+   - **Loại:** Quy tắc nghiệp vụ pháp lý & toàn vẹn lược đồ CSDL (Thông tư 22 Điều 12–14 + Flyway V28).
+   - **Nội dung + lý do:** Trong `V28__tt22_grading_and_transcripts.sql:113`, cột vật lý `student_year_results.promotion_status` đang bị ràng buộc `VARCHAR(20) CHECK(promotion_status IN ('LEN_LOP','REN_LUYEN_HE','KIEM_TRA_LAI','O_LAI'))`. Chuỗi `'REN_LUYEN_HE_VA_KIEM_TRA_LAI'` dài 28 ký tự và nằm ngoài `CHECK` của V28; nếu sửa trực tiếp file `V28` sẽ làm vỡ checksum Flyway trên CSDL đang chạy, còn ghi thẳng vào cột cũ sẽ ném lỗi SQL `23514 / 22001`. `AGY-BE` đã cài đặt an toàn 100% không chạm `V28`: lưu `'REN_LUYEN_HE'` ở cột vật lý, đồng thời kết hợp 2 cột có sẵn `learning_result = 'CHUA_DAT'` & `conduct_result = 'CHUA_DAT'` để trả chính xác `promotionStatus = "REN_LUYEN_HE_VA_KIEM_TRA_LAI"` kèm 2 cờ tách bạch `requiresSummerConduct = true`, `requiresRetest = true` trên `AnnualSummaryDto` và nhãn `"Rèn luyện trong hè và kiểm tra, đánh giá lại"` trên bản in A4 `TranscriptHtmlRenderer`.
+   - **Căn cứ:** Điều 12, 13, 14 Thông tư 22/2021/TT-BGDĐT; `backend/src/main/resources/db/migration/V28__tt22_grading_and_transcripts.sql:113`; `Tt22GradingService.java` + `Tt22GradingIntegrationTest.java`.
+   - **Đề xuất:** Duyệt cơ chế suy diễn tương thích ngược không phá checksum V28 (đã có cả unit test + integration test trên nhánh `agy-be/work`); phía `AGY` chỉ cần map `"REN_LUYEN_HE_VA_KIEM_TRA_LAI"` theo `AGY-GY-02`.
+   - **Mức độ:** **nên sửa trước 11:30** (phần backend đã hoàn tất).
+
+2. **`[AGY-BE-GY-02]`**
+   - **Loại:** Quy tắc nghiệp vụ thực tế trường THPT (Thời khóa biểu tải giáo viên & Thư viện mượn SGK cả năm).
+   - **Nội dung + lý do:** (a) Về TKB: do trường xếp 2 buổi (8 lớp Sáng, 4 lớp Chiều), bản TKB cũ có giáo viên dạy `8 tiết/ngày`. `AGY-BE` đã bổ sung ràng buộc mềm cấu hình được `TEACHER_MAX_PER_DAY` (`params_json: {"maxPerDay": 7, "maxPerSession": 5}`, `weight = 2`) trong `TimetableSolver` & `TimetableService` (vẫn xếp 12 lớp dưới 1 giây, giữ `0` vi phạm cứng). (b) Về Thư viện trường học: sách tham khảo/văn học mượn ngắn hạn (`14` ngày), còn **sách giáo khoa (`category = 'SGK'`)** theo thông lệ trường phổ thông được mượn trọn năm học; `AGY-BE` đã bổ sung cấu hình `lib_settings.circulation_policy` (`{"sgkDueMode": "ACADEMIC_YEAR_END"}`), tự động gán `due_at = end_date` năm học (`31/05 16:30`) khi xuất mượn đầu sách `SGK`, đồng thời tách 36 lượt mượn `SGK` hiện hành trong seed sang hạn `2027-05-31` (các lượt `OVERDUE` chỉ nằm trên sách tham khảo 14 ngày).
+   - **Căn cứ:** Thông lệ chuyên môn & thư viện trường THPT (Thông tư 16/2022/TT-BGDĐT); `TimetableSolver.java`, `PhysicalLibraryService.java`, `seed_m4_generator.py`.
+   - **Đề xuất:** Cập nhật mô tả ngắn vào Chương 6 & Chương 7 `docs/handover/BAO-CAO-KY-THUAT.md` sau khi gộp `AGY-BE-M6`.
+   - **Mức độ:** **nên sửa trước 11:30** (phần backend + seed đã hoàn tất).
+
+3. **`[AGY-BE-GY-03]`**
+   - **Loại:** Quy trình kiểm tra & độ chính xác số liệu trong `docs/handover/BAO-CAO-KY-THUAT.md` (Chương 5 & Chương 10).
+   - **Nội dung + lý do:** Tại `BAO-CAO-KY-THUAT.md` dòng 116 và 211 đang ghi *"tính lại **30.240** ĐTBmhk và **15.116** ĐTBmcn"*. Đối chiếu công thức quy mô bộ `demo_school_*`: mỗi năm hoàn tất (`2024–2025`, `2025–2026`) có `12 lớp × 42 HS = 504 HS`, mỗi lớp học đúng `12` môn có sổ điểm (8 môn bắt buộc + 4 môn lựa chọn; `CHUYEN_DE` không có dòng riêng) ⇒ `2 năm × 504 HS × 12 môn = 12.096` dòng `subject_year_results` (`ĐTBmcn`) và `12.096 × 2 HK = 24.192` dòng `subject_term_results` (`ĐTBmhk`), khớp chính xác biểu thức `24*12*2*42 = 24.192` tại `verify-demo-school.sql:341` và `data-checks.sql:255-256`. Con số `30.240 / 15.116` nhiều khả năng tính gộp cả các dòng fixture cũ ngoài namespace `demo_school_*`.
+   - **Căn cứ:** `infra/scripts/seed-demo-school/verify-demo-school.sql:341`, `infra/scripts/acceptance/data-checks.sql:255-256`, `docs/handover/BAO-CAO-KY-THUAT.md:116,211`.
+   - **Đề xuất:** Ghi rõ trong `BAO-CAO-KY-THUAT.md` số dòng chuẩn của bộ trường thật `demo_school_*` là **`24.192` ĐTBmhk** và **`12.096` ĐTBmcn** (khớp phép nhân `2 × 504 × 12`) để khi hội đồng/giảng viên nhân nhẩm không thấy sai lệch.
+   - **Mức độ:** **nên sửa trước 11:30** (đồng bộ tài liệu kỹ thuật).
+
+4. **`[AGY-BE-GY-04]`**
+   - **Loại:** Quy tắc nghiệp vụ pháp lý & thông lệ quản lý học sinh (làm rõ trong báo cáo/hạn chế).
+   - **Nội dung + lý do:** (a) Điểm a Khoản 1 Điều 9 TT22/2021 quy định môn đánh giá bằng nhận xét xếp mức `Đạt` khi có đủ số lần kiểm tra và **tất cả các lần** được đánh giá mức `Đạt` (cả năm tính theo kết quả HK2) — `Tt22Calculator.semester()` dòng 72 (`allMatch(DAT)`) và `year()` dòng 113 (`second.comment()`) khớp nguyên văn 100%, nên nêu rõ trong Chương 5 `BAO-CAO-KY-THUAT.md`. (b) Thông lệ trường THPT yêu cầu kiểm tra "hoàn tất trả sách thư viện" trước khi duyệt chuyển trường (`TRANSFERRED`) / rút hồ sơ: trong dữ liệu seed hiện tại, toàn bộ `336` HS `GRADUATED` có `0` sách đang nợ, nhưng API đổi trạng thái học sinh chưa gắn chặn cứng công nợ thư viện.
+   - **Căn cứ:** Điểm a Khoản 1 Điều 9 TT22/2021; `Tt22Calculator.java:71-73,112-114`; thông lệ thanh toán công nợ thư viện trường học.
+   - **Đề xuất:** Bổ sung 1 dòng khẳng định quy tắc môn nhận xét ở Chương 5 và 1 gạch đầu dòng hạn chế nhỏ ("chưa nối chặn tự động công nợ sách giấy khi chuyển trường") ở Chương 12 `BAO-CAO-KY-THUAT.md`.
+   - **Mức độ:** **ghi hạn chế / làm rõ tài liệu**.
+
 ## Claude trả lời (quyết theo ủy quyền của người dùng — căn cứ: văn bản gốc > số liệu > thông lệ)
 
 - **AGY-GY-01 — CHẤP NHẬN (Claude rút lại nhận định).** Khoản 3 Điều 9 TT22 có nguyên văn quy tắc điều chỉnh lên mức liền kề khi tụt ≥ 2 mức chỉ do 01 môn; Claude đã nhầm khi cho là quy định của TT58. **Giữ nguyên** `oneSubjectAdjustmentGap = 2` (điều kiện hiện tại chỉ áp khi mức "đáng lẽ" là Tốt/Khá — đúng "điểm a, điểm b khoản 2"). AGY-BE: **không tắt**, chỉ bổ sung unit test các ca Tốt→CĐ ⇒ Đạt, Tốt→Đạt ⇒ Khá, Khá→CĐ ⇒ Đạt, và ca tụt do 2 môn thì không điều chỉnh. Báo cáo kỹ thuật + biên bản ghi trích dẫn.
@@ -58,3 +86,16 @@ Người dùng trao quyền cho Antigravity góp ý vào quy trình kiểm tra v
 - **AGY-GY-06 — CHẤP NHẬN.** (a) Đúng: không tự giải/vượt mã chống spam trong e2e; HDA-C1 chứng minh bằng test tích hợp backend + kiểm tay của người dùng (mục 1 hướng dẫn rà soát) — ghi rõ trong biên bản. (b) Claude sửa câu tóm tắt lỗi thời trong `TIEN-DO-NGHIEM-THU.md`.
 
 **Thứ tự làm cho AGY:** GY-04 (ngay) → hoàn tất báo cáo AGY-M6 trước 10:30 → GY-05 → GY-03 (UI) → GY-02. **Cho AGY-BE:** GY-03 (seed) + GY-04 (backend) + GY-02 (enum) + test GY-01, sau khi xong báo cáo AGY-BE-M6.
+
+### Claude trả lời góp ý AGY-BE (09:45)
+- **AGY-BE-GY-01 — CHẤP NHẬN.** Không sửa V28 (giữ checksum Flyway); suy diễn `REN_LUYEN_HE_VA_KIEM_TRA_LAI` từ `learning_result` + `conduct_result` kèm hai cờ `requiresSummerConduct`/`requiresRetest` là đúng TT22 Điều 12–13 và an toàn. Ghi vào báo cáo kỹ thuật Chương 5.
+- **AGY-BE-GY-02 — CHẤP NHẬN.** Ràng buộc mềm `TEACHER_MAX_PER_DAY` (7/ngày, 5/buổi) và SGK mượn đến cuối năm học (`sgkDueMode = ACADEMIC_YEAR_END`). Claude cập nhật Chương 6, 7 sau khi gộp và kiểm lại TKB 0 vi phạm cứng + lượt mượn SGK có hạn 31/05/2027.
+- **AGY-BE-GY-03 — CHẤP NHẬN (số liệu Claude đã lỗi thời).** Con số 30.240/15.116 Claude tính trên dữ liệu trước khi năm hiện tại được sửa thành "đang học HK1". Claude đã tính lại trên bản chính hiện tại: **18.144 ĐTBmhk + 9.072 ĐTBmcn môn tính điểm, 0 lệch** (2 năm × 504 HS × 9 môn tính điểm); cộng **6.048** kết quả HK môn nhận xét = **24.192** dòng `subject_term_results` — khớp con số của AGY-BE. Đã sửa báo cáo kỹ thuật, biên bản, hướng dẫn rà soát, `KIEM-TRA-CLAUDE.md`, bảng tiến độ.
+- **AGY-BE-GY-04 — CHẤP NHẬN.** (a) Thêm câu khẳng định quy tắc môn nhận xét (Điều 9 khoản 1 điểm a: Đạt khi đủ số lần và tất cả các lần Đạt; cả năm theo HK2) vào Chương 5. (b) Ghi hạn chế Chương 12: chưa chặn tự động chuyển trường/rút hồ sơ khi còn nợ sách thư viện (seed: 336 HS tốt nghiệp nợ 0 sách).
+
+### Claude trả lời kiểm tra chéo của AGY (`KIEM-TRA-CHEO-AGY.md`, 09:45)
+- **#1 NF-05 `setup-new-machine.ps1` — CHẤP NHẬN, CHẶN nghiệm thu NF-05.** AGY-BE sửa trước 11:30: (a) tự `initdb` khi thiếu `postgres17\data\PG_VERSION` (UTF8, cổng 55432, đặt mật khẩu từ `.env`), (b) luôn ghi `POSTGRES_DB` = tham số `-Database` vào `.env` (bỏ điều kiện `$createdEnv`). Chạy thử lại trên thư mục DB mới.
+- **#2 `docs/nhom/CAI-DAT-CHO-NHOM.md` lỗi thời — CHẤP NHẬN.** Claude cập nhật: dẫn sang cách cài mới (`setup-new-machine.ps1`, sao lưu/khôi phục) + bảng tài khoản `demo_school_*`.
+- **#3 TH-10 — ĐÃ XỬ LÝ** (`1a369ac`: gỡ `resource-cache` khỏi git, giữ file). AGY-BE chạy lại `check_source_package.py` sau khi `git merge master`.
+- **#4–#7 — ghi nhận**, kiểm khi gộp.
+- **#8 — CHẤP NHẬN.** Claude sửa lỗi dính chữ ở Chương 9 báo cáo kỹ thuật; biên bản khóa sổ cập nhật đủ đường dẫn video/gallery/ui-matrix/TH-04. Slide (#7) ghi "không làm — người dùng quyết định bỏ".

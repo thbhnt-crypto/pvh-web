@@ -15,8 +15,8 @@ Chạy trên bản chính `thptphanvanhon_demo` (Flyway V35) qua truy vấn SQL 
 ## Điểm TT22 (DT-01, DT-02, DT-04)
 | Kiểm tra | Kết quả |
 |---|---|
-| Tính lại ĐTBmhk = (ΣTX + 2GK + 3CK)/(nTX+5), lần thi bù thay lần 1, vắng không phép không bù = 0 | **30.240 / 30.240 khớp** |
-| ĐTBmcn = (HK1 + 2·HK2)/3 | **15.116 / 15.116 khớp** |
+| Tính lại ĐTBmhk = (ΣTX + 2GK + 3CK)/(nTX+5), lần thi bù thay lần 1, vắng không phép không bù = 0 | **18.144 / 18.144 khớp** |
+| ĐTBmcn = (HK1 + 2·HK2)/3 | **9.072 / 9.072 khớp** |
 | Số cột TX môn điểm theo số tiết (2/3/4); 1 GK + 1 CK mỗi sổ | **0 lệch**; 936/936 sổ đúng |
 | Môn nhận xét 2 lần/HK (TT22 Điều 6.2.a — AGY-BE đối chiếu bản PDF ký số) | đúng |
 | Thi bù: lần 2 khi lần 1 có mặt | **0** |

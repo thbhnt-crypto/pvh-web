@@ -41,7 +41,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 ## Điểm TT22 + học bạ (DT) — đợt 3
 | Mã | Trạng thái | Ghi chú | Mốc |
 |---|---|---|---|
-| DT-01..06 | 🟡 | **Đã gộp** AGY-BE-M3 + AGY-M3 (backend 304/304, frontend 86/86). Claude tự kiểm trên dữ liệu thật: 30.240 ĐTBmhk + 15.116 ĐTBmcn tính lại **khớp 100%**, thi bù đúng, HS khác 403, học bạ 3 năm. **Còn sửa** (AGY-BE-M4 Phần H): chuyên đề học tập không phải môn riêng (tính 1 ĐĐGtx vào môn tương ứng, Điều 6.3 TT22), năm hiện tại phải đang học HK1. (Môn nhận xét giữ 02 lần ĐGtx/HK theo Điều 6.2.a — Claude đã nhầm khi nêu 4/3, AGY-BE đối chiếu văn bản gốc.) Giao diện mới thử dữ liệu mẫu → nối API thật ở AGY-M4 A | AGY-BE-M4 H, AGY-M4 A |
+| DT-01..06 | 🟡 | **Đã gộp** AGY-BE-M3 + AGY-M3 (backend 304/304, frontend 86/86). Claude tự kiểm trên dữ liệu thật: 18.144 ĐTBmhk + 9.072 ĐTBmcn tính lại **khớp 100%**, thi bù đúng, HS khác 403, học bạ 3 năm. **Còn sửa** (AGY-BE-M4 Phần H): chuyên đề học tập không phải môn riêng (tính 1 ĐĐGtx vào môn tương ứng, Điều 6.3 TT22), năm hiện tại phải đang học HK1. (Môn nhận xét giữ 02 lần ĐGtx/HK theo Điều 6.2.a — Claude đã nhầm khi nêu 4/3, AGY-BE đối chiếu văn bản gốc.) Giao diện mới thử dữ liệu mẫu → nối API thật ở AGY-M4 A | AGY-BE-M4 H, AGY-M4 A |
 | DT-03 | ⬜ | Tính tay 5 HS mẫu trên Excel để đối chiếu: làm ở đợt 6, **cần thầy cô xác nhận ngưỡng** (lưu ý Thông tư 89/2026) | đợt 6 |
 
 ## Thời khóa biểu (TKB) — đợt 3
