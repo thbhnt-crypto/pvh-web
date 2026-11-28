@@ -1,0 +1,1521 @@
+{
+  "database": "thptphanvanhon_agybe_nt6_demo",
+  "queryCount": 39,
+  "maxExecutionMs": 4.942,
+  "targets": {
+    "queryMs": 200,
+    "pageMs": 2000
+  },
+  "flagged": [
+    {
+      "name": "attendance-by-student",
+      "executionMs": 0.322,
+      "seqScanOnLargeTable": [
+        "attendance_sessions"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "name": "grading-scores-by-student",
+      "sql": "SELECT id,student_id,value,assessment_id FROM scores WHERE student_id=%s ORDER BY assessment_id,attempt",
+      "executionMs": 0.161,
+      "planningMs": 0.068,
+      "rows": 282,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 151,
+          "actualRows": 282,
+          "actualMs": 0.134,
+          "sharedHit": 67,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "scores",
+          "index": null,
+          "planRows": 151,
+          "actualRows": 282,
+          "actualMs": 0.096,
+          "sharedHit": 67,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "idx_score_student",
+          "planRows": 151,
+          "actualRows": 282,
+          "actualMs": 0.018,
+          "sharedHit": 4,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "grading-class-gradebook",
+      "sql": "SELECT s.id,s.student_id,s.assessment_id,s.attempt,s.value FROM scores s JOIN assessments a ON a.id=s.assessment_id WHERE a.class_id=%s AND a.term_id=%s AND a.subject_id=%s ORDER BY s.student_id,a.id",
+      "executionMs": 0.084,
+      "planningMs": 0.149,
+      "rows": 127,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 38,
+          "actualRows": 127,
+          "actualMs": 0.065,
+          "sharedHit": 33,
+          "sharedRead": 0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "planRows": 38,
+          "actualRows": 127,
+          "actualMs": 0.041,
+          "sharedHit": 33,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "assessments",
+          "index": "idx_assessment_class_term",
+          "planRows": 1,
+          "actualRows": 7,
+          "actualMs": 0.005,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "scores",
+          "index": "uq_score_attempt",
+          "planRows": 42,
+          "actualRows": 18,
+          "actualMs": 0.003,
+          "sharedHit": 30,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "grading-transcript-year-results",
+      "sql": "SELECT academic_year_id,class_id,learning_result,conduct_result,promotion_status FROM student_year_results WHERE student_id=%s ORDER BY academic_year_id",
+      "executionMs": 0.011,
+      "planningMs": 0.03,
+      "rows": 2,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Index Scan",
+          "relation": "student_year_results",
+          "index": "student_year_results_pkey",
+          "planRows": 1,
+          "actualRows": 2,
+          "actualMs": 0.005,
+          "sharedHit": 4,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "grading-subject-term-results",
+      "sql": "SELECT subject_id,term_id,avg_score,comment_value FROM subject_term_results WHERE student_id=%s AND term_id=%s",
+      "executionMs": 0.01,
+      "planningMs": 0.035,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Index Scan",
+          "relation": "subject_term_results",
+          "index": "idx_subject_term_lookup",
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.005,
+          "sharedHit": 3,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "attendance-by-student",
+      "sql": "SELECT r.id,s.session_date,r.status FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id WHERE r.student_id=%s ORDER BY s.session_date DESC LIMIT 50",
+      "executionMs": 0.322,
+      "planningMs": 0.445,
+      "rows": 50,
+      "seqScanOnLargeTable": [
+        "attendance_sessions"
+      ],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 50,
+          "actualRows": 50,
+          "actualMs": 0.29,
+          "sharedHit": 49,
+          "sharedRead": 0
+        },
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 52,
+          "actualRows": 50,
+          "actualMs": 0.285,
+          "sharedHit": 49,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "planRows": 52,
+          "actualRows": 97,
+          "actualMs": 0.263,
+          "sharedHit": 49,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "attendance_sessions",
+          "index": null,
+          "planRows": 1166,
+          "actualRows": 1166,
+          "actualMs": 0.105,
+          "sharedHit": 33,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "planRows": 52,
+          "actualRows": 97,
+          "actualMs": 0.053,
+          "sharedHit": 16,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "attendance_records",
+          "index": "idx_attendance_student",
+          "planRows": 52,
+          "actualRows": 97,
+          "actualMs": 0.038,
+          "sharedHit": 16,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "attendance-by-class",
+      "sql": "SELECT r.id,r.student_id,r.status FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id WHERE s.class_id=%s ORDER BY r.id LIMIT 500",
+      "executionMs": 4.942,
+      "planningMs": 0.303,
+      "rows": 500,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 500,
+          "actualRows": 500,
+          "actualMs": 4.911,
+          "sharedHit": 1596,
+          "sharedRead": 0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "planRows": 3061,
+          "actualRows": 500,
+          "actualMs": 4.886,
+          "sharedHit": 1596,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "attendance_records",
+          "index": "attendance_records_pkey",
+          "planRows": 48888,
+          "actualRows": 15368,
+          "actualMs": 1.561,
+          "sharedHit": 315,
+          "sharedRead": 0
+        },
+        {
+          "node": "Memoize",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.0,
+          "sharedHit": 1281,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "attendance_sessions",
+          "index": "attendance_sessions_pkey",
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.001,
+          "sharedHit": 1281,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "timetable-published-class",
+      "sql": "SELECT id,day_of_week,session,period_no,subject_id,teacher_id FROM timetable_entries WHERE version_id=%s AND class_id=%s ORDER BY day_of_week,session,period_no",
+      "executionMs": 0.033,
+      "planningMs": 0.054,
+      "rows": 29,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 29,
+          "actualRows": 29,
+          "actualMs": 0.024,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "timetable_entries",
+          "index": null,
+          "planRows": 29,
+          "actualRows": 29,
+          "actualMs": 0.013,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "timetable_entries_version_id_class_id_day_of_week_session_p_key",
+          "planRows": 29,
+          "actualRows": 29,
+          "actualMs": 0.005,
+          "sharedHit": 2,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "timetable-published-teacher",
+      "sql": "SELECT id,class_id,day_of_week,session,period_no,subject_id FROM timetable_entries WHERE version_id=%s AND teacher_id=%s ORDER BY day_of_week,session,period_no",
+      "executionMs": 0.013,
+      "planningMs": 0.045,
+      "rows": 9,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Index Scan",
+          "relation": "timetable_entries",
+          "index": "timetable_entries_version_id_teacher_id_day_of_week_session_key",
+          "planRows": 9,
+          "actualRows": 9,
+          "actualMs": 0.007,
+          "sharedHit": 5,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "library-loans-by-user",
+      "sql": "SELECT l.id,c.user_id,l.borrowed_at,l.due_at,l.returned_at FROM loans l JOIN library_cards c ON c.id=l.card_id WHERE c.user_id=%s ORDER BY l.id",
+      "executionMs": 0.107,
+      "planningMs": 0.204,
+      "rows": 2,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 2,
+          "actualMs": 0.083,
+          "sharedHit": 35,
+          "sharedRead": 0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 2,
+          "actualMs": 0.077,
+          "sharedHit": 35,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "library_cards",
+          "index": null,
+          "planRows": 2,
+          "actualRows": 2,
+          "actualMs": 0.065,
+          "sharedHit": 29,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "loans",
+          "index": "idx_loans_card_status",
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.004,
+          "sharedHit": 6,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "library-overdue-loans",
+      "sql": "SELECT id,card_id,copy_id,due_at,status FROM loans WHERE status='OVERDUE' AND returned_at IS NULL ORDER BY due_at",
+      "executionMs": 0.045,
+      "planningMs": 0.099,
+      "rows": 30,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 8,
+          "actualRows": 30,
+          "actualMs": 0.034,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "loans",
+          "index": "uq_loans_one_open_per_copy",
+          "planRows": 8,
+          "actualRows": 30,
+          "actualMs": 0.025,
+          "sharedHit": 4,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "exambank-questions-filter",
+      "sql": "SELECT id,subject_id,grade,type,source FROM qb_questions WHERE subject_id=%s AND grade=12 AND deleted_at IS NULL ORDER BY id LIMIT 50",
+      "executionMs": 0.518,
+      "planningMs": 0.123,
+      "rows": 50,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 50,
+          "actualRows": 50,
+          "actualMs": 0.504,
+          "sharedHit": 204,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "qb_questions",
+          "index": "qb_questions_pkey",
+          "planRows": 2558,
+          "actualRows": 50,
+          "actualMs": 0.5,
+          "sharedHit": 204,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "exambank-attempt-answers",
+      "sql": "SELECT attempt_id,question_id,is_correct,score FROM qb_attempt_answers WHERE attempt_id IN (SELECT id FROM qb_attempts ORDER BY id LIMIT 10) ORDER BY attempt_id,question_id",
+      "executionMs": 0.212,
+      "planningMs": 0.121,
+      "rows": 400,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 198,
+          "actualRows": 400,
+          "actualMs": 0.182,
+          "sharedHit": 44,
+          "sharedRead": 0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "planRows": 198,
+          "actualRows": 400,
+          "actualMs": 0.097,
+          "sharedHit": 44,
+          "sharedRead": 0
+        },
+        {
+          "node": "Aggregate",
+          "relation": null,
+          "index": null,
+          "planRows": 10,
+          "actualRows": 10,
+          "actualMs": 0.011,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 10,
+          "actualRows": 10,
+          "actualMs": 0.007,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Only Scan",
+          "relation": "qb_attempts",
+          "index": "qb_attempts_pkey",
+          "planRows": 1512,
+          "actualRows": 10,
+          "actualMs": 0.006,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "qb_attempt_answers",
+          "index": "qb_attempt_answers_pkey",
+          "planRows": 20,
+          "actualRows": 40,
+          "actualMs": 0.005,
+          "sharedHit": 41,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m8-lesson-logs-class-term",
+      "sql": "SELECT id,lesson_date,session,period_no,subject_id,actual_teacher_id,lesson_mode FROM lesson_logs WHERE term_id=%s AND class_id=%s ORDER BY lesson_date DESC,period_no LIMIT 100",
+      "executionMs": 0.08,
+      "planningMs": 0.099,
+      "rows": 100,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 100,
+          "actualRows": 100,
+          "actualMs": 0.064,
+          "sharedHit": 14,
+          "sharedRead": 0
+        },
+        {
+          "node": "Incremental Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 354,
+          "actualRows": 100,
+          "actualMs": 0.06,
+          "sharedHit": 14,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "lesson_logs",
+          "index": "lesson_logs_class_id_lesson_date_session_period_no_key",
+          "planRows": 354,
+          "actualRows": 104,
+          "actualMs": 0.036,
+          "sharedHit": 14,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m8-lesson-logs-teacher-date",
+      "sql": "SELECT id,class_id,lesson_date,session,period_no,subject_id FROM lesson_logs WHERE actual_teacher_id=%s AND lesson_date>=DATE '2026-11-01' ORDER BY lesson_date DESC",
+      "executionMs": 0.075,
+      "planningMs": 0.081,
+      "rows": 36,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 35,
+          "actualRows": 36,
+          "actualMs": 0.054,
+          "sharedHit": 18,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "lesson_logs",
+          "index": null,
+          "planRows": 35,
+          "actualRows": 36,
+          "actualMs": 0.044,
+          "sharedHit": 18,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "idx_lesson_logs_actual_teacher_date",
+          "planRows": 35,
+          "actualRows": 36,
+          "actualMs": 0.017,
+          "sharedHit": 2,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m8-exam-candidates-session",
+      "sql": "SELECT id,student_id,exam_room_id,seat_no,score_value FROM exam_candidates WHERE session_id=%s ORDER BY id LIMIT 200",
+      "executionMs": 0.064,
+      "planningMs": 0.052,
+      "rows": 200,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 200,
+          "actualRows": 200,
+          "actualMs": 0.052,
+          "sharedHit": 29,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "exam_candidates",
+          "index": "exam_candidates_pkey",
+          "planRows": 3150,
+          "actualRows": 200,
+          "actualMs": 0.043,
+          "sharedHit": 29,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m8-exam-candidates-student",
+      "sql": "SELECT c.id,c.session_id,c.exam_room_id,c.seat_no,c.score_value FROM exam_candidates c WHERE c.student_id=%s ORDER BY c.id",
+      "executionMs": 0.032,
+      "planningMs": 0.055,
+      "rows": 12,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 12,
+          "actualRows": 12,
+          "actualMs": 0.022,
+          "sharedHit": 14,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "exam_candidates",
+          "index": null,
+          "planRows": 12,
+          "actualRows": 12,
+          "actualMs": 0.017,
+          "sharedHit": 14,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "idx_exam_candidates_student",
+          "planRows": 12,
+          "actualRows": 12,
+          "actualMs": 0.006,
+          "sharedHit": 2,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m8-exam-proctors-teacher",
+      "sql": "SELECT p.exam_room_id,r.schedule_id,s.exam_date,s.start_time FROM exam_room_proctors p JOIN exam_rooms r ON r.id=p.exam_room_id JOIN exam_schedules s ON s.id=r.schedule_id WHERE p.teacher_id=%s ORDER BY s.exam_date",
+      "executionMs": 0.186,
+      "planningMs": 0.445,
+      "rows": 14,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 14,
+          "actualRows": 14,
+          "actualMs": 0.144,
+          "sharedHit": 46,
+          "sharedRead": 0
+        },
+        {
+          "node": "Nested Loop",
+          "relation": null,
+          "index": null,
+          "planRows": 14,
+          "actualRows": 14,
+          "actualMs": 0.131,
+          "sharedHit": 46,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "planRows": 14,
+          "actualRows": 14,
+          "actualMs": 0.108,
+          "sharedHit": 18,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "exam_rooms",
+          "index": null,
+          "planRows": 276,
+          "actualRows": 276,
+          "actualMs": 0.04,
+          "sharedHit": 12,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "planRows": 14,
+          "actualRows": 14,
+          "actualMs": 0.035,
+          "sharedHit": 6,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "exam_room_proctors",
+          "index": null,
+          "planRows": 14,
+          "actualRows": 14,
+          "actualMs": 0.031,
+          "sharedHit": 6,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "idx_exam_room_proctors_teacher",
+          "planRows": 14,
+          "actualRows": 14,
+          "actualMs": 0.011,
+          "sharedHit": 1,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "exam_schedules",
+          "index": "exam_schedules_pkey",
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.001,
+          "sharedHit": 28,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m9-fee-invoices-student",
+      "sql": "SELECT id,academic_year_id,payable_amount_vnd,paid_amount_vnd,status FROM fee_invoices WHERE student_id=%s ORDER BY id DESC",
+      "executionMs": 0.029,
+      "planningMs": 0.087,
+      "rows": 1,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.016,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "fee_invoices",
+          "index": "idx_fee_invoices_student",
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.011,
+          "sharedHit": 3,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m9-fee-invoices-year",
+      "sql": "SELECT id,student_id,payable_amount_vnd,paid_amount_vnd,status FROM fee_invoices WHERE academic_year_id=%s ORDER BY id LIMIT 500",
+      "executionMs": 0.196,
+      "planningMs": 0.073,
+      "rows": 500,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 500,
+          "actualRows": 500,
+          "actualMs": 0.172,
+          "sharedHit": 52,
+          "sharedRead": 0
+        },
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 504,
+          "actualRows": 500,
+          "actualMs": 0.149,
+          "sharedHit": 52,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "fee_invoices",
+          "index": null,
+          "planRows": 504,
+          "actualRows": 504,
+          "actualMs": 0.093,
+          "sharedHit": 52,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m9-health-class-alerts",
+      "sql": "SELECT sh.student_id,sh.allergies,sh.special_care_note,sh.emergency_contact_phone FROM student_health_profiles sh JOIN enrollments e ON e.student_id=sh.student_id WHERE e.class_id=%s AND e.academic_year_id=%s AND (coalesce(sh.allergies,'')<>'' OR coalesce(sh.special_care_note,'')<>'')",
+      "executionMs": 0.116,
+      "planningMs": 0.149,
+      "rows": 7,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "planRows": 9,
+          "actualRows": 7,
+          "actualMs": 0.102,
+          "sharedHit": 51,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "student_health_profiles",
+          "index": null,
+          "planRows": 504,
+          "actualRows": 80,
+          "actualMs": 0.076,
+          "sharedHit": 47,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "planRows": 15,
+          "actualRows": 42,
+          "actualMs": 0.017,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "enrollments",
+          "index": null,
+          "planRows": 15,
+          "actualRows": 42,
+          "actualMs": 0.014,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "idx_enrollments_class",
+          "planRows": 42,
+          "actualRows": 42,
+          "actualMs": 0.005,
+          "sharedHit": 2,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m9-notifications-inbox",
+      "sql": "SELECT id,title,target_path,read_at,created_at FROM notifications WHERE recipient_id=%s ORDER BY created_at DESC LIMIT 20",
+      "executionMs": 0.028,
+      "planningMs": 0.066,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.019,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.019,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "notifications",
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.016,
+          "sharedHit": 4,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m9-multichannel-deliveries",
+      "sql": "SELECT id,channel,status,created_at FROM multichannel_deliveries WHERE recipient_user_id=%s ORDER BY created_at DESC LIMIT 50",
+      "executionMs": 0.015,
+      "planningMs": 0.055,
+      "rows": 1,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.008,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "multichannel_deliveries",
+          "index": "idx_mc_deliveries_recipient",
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.007,
+          "sharedHit": 3,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m10-admission-lookup-hash",
+      "sql": "SELECT campaign_id,id,status FROM admission_applications WHERE lookup_hash=%s",
+      "executionMs": 0.009,
+      "planningMs": 0.041,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Index Scan",
+          "relation": "admission_applications",
+          "index": "admission_applications_lookup_hash_key",
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.003,
+          "sharedHit": 1,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m10-admission-campaign-list",
+      "sql": "SELECT id,application_code,status FROM admission_applications WHERE campaign_id=%s ORDER BY application_code LIMIT 50",
+      "executionMs": 0.054,
+      "planningMs": 0.105,
+      "rows": 50,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 50,
+          "actualRows": 50,
+          "actualMs": 0.038,
+          "sharedHit": 5,
+          "sharedRead": 0
+        },
+        {
+          "node": "Index Scan",
+          "relation": "admission_applications",
+          "index": "admission_applications_campaign_id_application_code_key",
+          "planRows": 185,
+          "actualRows": 50,
+          "actualMs": 0.032,
+          "sharedHit": 5,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m11-retest-cases-year",
+      "sql": "SELECT academic_year_id,student_id,class_id,status FROM retest_cases WHERE academic_year_id=%s ORDER BY student_id",
+      "executionMs": 0.027,
+      "planningMs": 0.074,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.016,
+          "sharedHit": 1,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "retest_cases",
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.013,
+          "sharedHit": 1,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m11-graduation-candidates",
+      "sql": "SELECT exam_id,academic_year_id,student_id,status FROM graduation_candidates WHERE exam_id=%s ORDER BY class_id,student_id",
+      "executionMs": 0.213,
+      "planningMs": 0.067,
+      "rows": 168,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 168,
+          "actualRows": 168,
+          "actualMs": 0.195,
+          "sharedHit": 40,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "graduation_candidates",
+          "index": null,
+          "planRows": 168,
+          "actualRows": 168,
+          "actualMs": 0.167,
+          "sharedHit": 40,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-emulation-week-class",
+      "sql": "SELECT id,class_id,criteria_code,points,entry_date FROM class_emulation_entries WHERE academic_year_id=%s AND week_number=12 ORDER BY class_id,entry_date",
+      "executionMs": 0.061,
+      "planningMs": 0.068,
+      "rows": 36,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 36,
+          "actualRows": 36,
+          "actualMs": 0.052,
+          "sharedHit": 36,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "class_emulation_entries",
+          "index": null,
+          "planRows": 36,
+          "actualRows": 36,
+          "actualMs": 0.043,
+          "sharedHit": 36,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-correspondence-overdue",
+      "sql": "SELECT id,direction,register_no,summary,due_date,status FROM correspondence_documents WHERE status<>'COMPLETED' AND due_date<DATE '2026-11-28' ORDER BY due_date ASC",
+      "executionMs": 0.049,
+      "planningMs": 0.063,
+      "rows": 17,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 40,
+          "actualRows": 17,
+          "actualMs": 0.042,
+          "sharedHit": 26,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "correspondence_documents",
+          "index": null,
+          "planRows": 40,
+          "actualRows": 17,
+          "actualMs": 0.036,
+          "sharedHit": 26,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-work-calendar-week",
+      "sql": "SELECT id,event_date,start_time,end_time,title,scope FROM work_calendar_events WHERE week_start>=DATE '2026-11-01' ORDER BY week_start DESC,event_date ASC,start_time ASC",
+      "executionMs": 0.029,
+      "planningMs": 0.04,
+      "rows": 24,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 24,
+          "actualRows": 24,
+          "actualMs": 0.021,
+          "sharedHit": 10,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "work_calendar_events",
+          "index": null,
+          "planRows": 24,
+          "actualRows": 24,
+          "actualMs": 0.013,
+          "sharedHit": 10,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-staff-leaves-pending",
+      "sql": "SELECT id,teacher_id,leave_type,from_date,to_date,status FROM staff_leave_requests WHERE status='PENDING' ORDER BY from_date DESC",
+      "executionMs": 0.037,
+      "planningMs": 0.081,
+      "rows": 5,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 5,
+          "actualRows": 5,
+          "actualMs": 0.026,
+          "sharedHit": 5,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "staff_leave_requests",
+          "index": null,
+          "planRows": 5,
+          "actualRows": 5,
+          "actualMs": 0.019,
+          "sharedHit": 5,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-substitutions-teacher",
+      "sql": "SELECT id,lesson_date,session,period_no,class_id,subject_id FROM staff_substitutions WHERE substitute_teacher_id=%s AND status='ASSIGNED' ORDER BY lesson_date DESC",
+      "executionMs": 0.027,
+      "planningMs": 0.1,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.016,
+          "sharedHit": 3,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "staff_substitutions",
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.013,
+          "sharedHit": 3,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-parent-meetings-class",
+      "sql": "SELECT id,phase,meeting_date,status FROM parent_meetings WHERE academic_year_id=%s AND class_id=%s ORDER BY meeting_date DESC",
+      "executionMs": 0.039,
+      "planningMs": 0.073,
+      "rows": 2,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 2,
+          "actualRows": 2,
+          "actualMs": 0.025,
+          "sharedHit": 7,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "parent_meetings",
+          "index": null,
+          "planRows": 2,
+          "actualRows": 2,
+          "actualMs": 0.019,
+          "sharedHit": 7,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12a-parent-meeting-participants",
+      "sql": "SELECT id,student_id,guardian_user_id,rsvp_status,attendance_status FROM parent_meeting_participants WHERE meeting_id=%s ORDER BY id",
+      "executionMs": 0.049,
+      "planningMs": 0.077,
+      "rows": 42,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 42,
+          "actualRows": 42,
+          "actualMs": 0.034,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Heap Scan",
+          "relation": "parent_meeting_participants",
+          "index": null,
+          "planRows": 42,
+          "actualRows": 42,
+          "actualMs": 0.023,
+          "sharedHit": 4,
+          "sharedRead": 0
+        },
+        {
+          "node": "Bitmap Index Scan",
+          "relation": null,
+          "index": "idx_pm_participants_meeting",
+          "planRows": 42,
+          "actualRows": 42,
+          "actualMs": 0.008,
+          "sharedHit": 2,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12b-staff-eval-year",
+      "sql": "SELECT teacher_id,framework,final_level FROM staff_evaluations WHERE academic_year_id=%s ORDER BY teacher_id",
+      "executionMs": 0.012,
+      "planningMs": 0.048,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Index Scan",
+          "relation": "staff_evaluations",
+          "index": "staff_evaluations_pkey",
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.004,
+          "sharedHit": 1,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12b-counseling-student",
+      "sql": "SELECT id,starts_at,ends_at,status FROM counseling_appointments WHERE student_id=%s ORDER BY starts_at DESC",
+      "executionMs": 0.016,
+      "planningMs": 0.045,
+      "rows": 1,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.01,
+          "sharedHit": 2,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "counseling_appointments",
+          "index": null,
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.007,
+          "sharedHit": 2,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12b-club-members-active",
+      "sql": "SELECT student_id,joined_at FROM school_club_memberships WHERE club_id=%s AND left_at IS NULL ORDER BY joined_at",
+      "executionMs": 0.032,
+      "planningMs": 0.043,
+      "rows": 32,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 32,
+          "actualRows": 32,
+          "actualMs": 0.024,
+          "sharedHit": 6,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "school_club_memberships",
+          "index": null,
+          "planRows": 32,
+          "actualRows": 32,
+          "actualMs": 0.019,
+          "sharedHit": 6,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12b-club-members-by-student",
+      "sql": "SELECT club_id,joined_at FROM school_club_memberships WHERE student_id=%s AND left_at IS NULL",
+      "executionMs": 0.023,
+      "planningMs": 0.037,
+      "rows": 1,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Seq Scan",
+          "relation": "school_club_memberships",
+          "index": null,
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 0.018,
+          "sharedHit": 6,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "m12b-sdo-report-data-fn",
+      "sql": "SELECT sdo_report_data(%s, DATE '2026-11-28')",
+      "executionMs": 3.851,
+      "planningMs": 0.491,
+      "rows": 1,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Result",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 1,
+          "actualMs": 3.763,
+          "sharedHit": 342,
+          "sharedRead": 0
+        }
+      ]
+    },
+    {
+      "name": "ai-knowledge-chunks-active",
+      "sql": "SELECT id,source_id,revision,ordinal FROM knowledge_chunks WHERE source_id IN (SELECT id FROM knowledge_sources WHERE enabled) ORDER BY source_id,revision,ordinal LIMIT 500",
+      "executionMs": 0.023,
+      "planningMs": 0.105,
+      "rows": 0,
+      "seqScanOnLargeTable": [],
+      "withinTarget200ms": true,
+      "nodes": [
+        {
+          "node": "Limit",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.011,
+          "sharedHit": 0,
+          "sharedRead": 0
+        },
+        {
+          "node": "Sort",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.01,
+          "sharedHit": 0,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash Join",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.008,
+          "sharedHit": 0,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "knowledge_sources",
+          "index": null,
+          "planRows": 6,
+          "actualRows": 0,
+          "actualMs": 0.0,
+          "sharedHit": 0,
+          "sharedRead": 0
+        },
+        {
+          "node": "Hash",
+          "relation": null,
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.006,
+          "sharedHit": 0,
+          "sharedRead": 0
+        },
+        {
+          "node": "Seq Scan",
+          "relation": "knowledge_chunks",
+          "index": null,
+          "planRows": 1,
+          "actualRows": 0,
+          "actualMs": 0.006,
+          "sharedHit": 0,
+          "sharedRead": 0
+        }
+      ]
+    }
+  ]
+}

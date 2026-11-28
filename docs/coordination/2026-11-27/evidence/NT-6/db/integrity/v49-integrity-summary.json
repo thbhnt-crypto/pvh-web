@@ -1,0 +1,3356 @@
+{
+  "foreignKeys": {
+    "total": 435,
+    "totalOrphans": 0,
+    "unvalidated": 0,
+    "items": [
+      {
+        "constraint": "administrative_attachments_file_id_fkey",
+        "table": "administrative_attachments",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "administrative_attachments_request_id_fkey",
+        "table": "administrative_attachments",
+        "parent": "administrative_requests",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "administrative_request_messages_actor_id_fkey",
+        "table": "administrative_request_messages",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "administrative_request_messages_assigned_to_fkey",
+        "table": "administrative_request_messages",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "administrative_request_messages_request_id_fkey",
+        "table": "administrative_request_messages",
+        "parent": "administrative_requests",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "administrative_requests_assigned_to_fkey",
+        "table": "administrative_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_applications_campaign_id_assigned_combination_fkey",
+        "table": "admission_applications",
+        "parent": "admission_offers",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_applications_campaign_id_class_name_assigned_com_fkey",
+        "table": "admission_applications",
+        "parent": "admission_placement_classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_applications_campaign_id_first_choice_fkey",
+        "table": "admission_applications",
+        "parent": "admission_offers",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_applications_campaign_id_fkey",
+        "table": "admission_applications",
+        "parent": "admission_campaigns",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_applications_campaign_id_second_choice_fkey",
+        "table": "admission_applications",
+        "parent": "admission_offers",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_applications_student_id_fkey",
+        "table": "admission_applications",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_campaigns_academic_year_id_fkey",
+        "table": "admission_campaigns",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_campaigns_created_by_fkey",
+        "table": "admission_campaigns",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_demo_deliveries_campaign_id_fkey",
+        "table": "admission_demo_deliveries",
+        "parent": "admission_campaigns",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_demo_deliveries_delivery_id_fkey",
+        "table": "admission_demo_deliveries",
+        "parent": "mail_deliveries",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_offers_campaign_id_fkey",
+        "table": "admission_offers",
+        "parent": "admission_campaigns",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_placement_classes_campaign_id_combination_code_fkey",
+        "table": "admission_placement_classes",
+        "parent": "admission_offers",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_placement_classes_published_class_id_fkey",
+        "table": "admission_placement_classes",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_placement_classes_teacher_id_fkey",
+        "table": "admission_placement_classes",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "admission_sync_logs_campaign_id_fkey",
+        "table": "admission_sync_logs",
+        "parent": "admission_campaigns",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "ai_answer_receipts_user_id_fkey",
+        "table": "ai_answer_receipts",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "ai_feedback_receipt_id_fkey",
+        "table": "ai_feedback",
+        "parent": "ai_answer_receipts",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "ai_feedback_reviewer_id_fkey",
+        "table": "ai_feedback",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "ai_feedback_user_id_fkey",
+        "table": "ai_feedback",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "ai_model_releases_activated_by_fkey",
+        "table": "ai_model_releases",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "assessments_class_id_fkey",
+        "table": "assessments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "assessments_subject_id_fkey",
+        "table": "assessments",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "assessments_term_id_fkey",
+        "table": "assessments",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "assignment_students_assignment_id_fkey",
+        "table": "assignment_students",
+        "parent": "class_assignments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "assignment_students_student_id_fkey",
+        "table": "assignment_students",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "attendance_changes_actor_id_fkey",
+        "table": "attendance_changes",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "attendance_changes_record_id_fkey",
+        "table": "attendance_changes",
+        "parent": "attendance_records",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "attendance_records_session_id_fkey",
+        "table": "attendance_records",
+        "parent": "attendance_sessions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "attendance_records_student_id_fkey",
+        "table": "attendance_records",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "attendance_sessions_class_id_fkey",
+        "table": "attendance_sessions",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "book_copies_title_id_fkey",
+        "table": "book_copies",
+        "parent": "book_titles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "book_titles_subject_id_fkey",
+        "table": "book_titles",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "borrowing_requests_document_id_fkey",
+        "table": "borrowing_requests",
+        "parent": "documents",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "borrowing_requests_requester_id_fkey",
+        "table": "borrowing_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "borrowing_requests_reviewer_id_fkey",
+        "table": "borrowing_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_assignments_class_id_fkey",
+        "table": "class_assignments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_assignments_file_id_fkey",
+        "table": "class_assignments",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_assignments_subject_id_fkey",
+        "table": "class_assignments",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_assignments_teacher_id_fkey",
+        "table": "class_assignments",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_assignments_term_id_fkey",
+        "table": "class_assignments",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_emulation_entries_academic_year_id_fkey",
+        "table": "class_emulation_entries",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_emulation_entries_class_id_fkey",
+        "table": "class_emulation_entries",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "class_emulation_entries_recorded_by_fkey",
+        "table": "class_emulation_entries",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "classes_academic_year_id_fkey",
+        "table": "classes",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "classes_homeroom_teacher_id_fkey",
+        "table": "classes",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fk_class_combination_year",
+        "table": "classes",
+        "parent": "subject_combinations",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fk_class_default_room",
+        "table": "classes",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_approval_actions_actor_id_fkey",
+        "table": "content_approval_actions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_approval_actions_post_id_fkey",
+        "table": "content_approval_actions",
+        "parent": "content_posts",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_gallery_file_id_fkey",
+        "table": "content_gallery",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_gallery_post_id_fkey",
+        "table": "content_gallery",
+        "parent": "content_posts",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_posts_author_id_fkey",
+        "table": "content_posts",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_posts_category_id_fkey",
+        "table": "content_posts",
+        "parent": "content_categories",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_posts_image_file_id_fkey",
+        "table": "content_posts",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_revisions_actor_id_fkey",
+        "table": "content_revisions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "content_revisions_post_id_fkey",
+        "table": "content_revisions",
+        "parent": "content_posts",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "correspondence_documents_assignee_id_fkey",
+        "table": "correspondence_documents",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "correspondence_documents_created_by_fkey",
+        "table": "correspondence_documents",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "counseling_appointments_class_id_academic_year_id_fkey",
+        "table": "counseling_appointments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "counseling_appointments_counselor_id_fkey",
+        "table": "counseling_appointments",
+        "parent": "staff_profiles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "counseling_appointments_created_by_fkey",
+        "table": "counseling_appointments",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "counseling_appointments_student_id_fkey",
+        "table": "counseling_appointments",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "counseling_records_appointment_id_fkey",
+        "table": "counseling_records",
+        "parent": "counseling_appointments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "counseling_records_recorded_by_fkey",
+        "table": "counseling_records",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "curriculum_lessons_subject_id_fkey",
+        "table": "curriculum_lessons",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "department_members_department_id_fkey",
+        "table": "department_members",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "department_members_user_id_fkey",
+        "table": "department_members",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "departments_leader_id_fkey",
+        "table": "departments",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_meeting_attendees_meeting_id_fkey",
+        "table": "dept_meeting_attendees",
+        "parent": "dept_meetings",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_meeting_attendees_user_id_fkey",
+        "table": "dept_meeting_attendees",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_meetings_created_by_fkey",
+        "table": "dept_meetings",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_meetings_department_id_fkey",
+        "table": "dept_meetings",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_meetings_minutes_file_id_fkey",
+        "table": "dept_meetings",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_meetings_secretary_id_fkey",
+        "table": "dept_meetings",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_plans_academic_year_id_fkey",
+        "table": "dept_plans",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_plans_author_id_fkey",
+        "table": "dept_plans",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_plans_department_id_fkey",
+        "table": "dept_plans",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_plans_file_id_fkey",
+        "table": "dept_plans",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_plans_head_reviewer_id_fkey",
+        "table": "dept_plans",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "dept_plans_reviewer_id_fkey",
+        "table": "dept_plans",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "document_access_rules_document_id_fkey",
+        "table": "document_access_rules",
+        "parent": "documents",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "document_revisions_actor_id_fkey",
+        "table": "document_revisions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "document_revisions_document_id_fkey",
+        "table": "document_revisions",
+        "parent": "documents",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "document_revisions_file_id_fkey",
+        "table": "document_revisions",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "documents_author_id_fkey",
+        "table": "documents",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "documents_file_id_fkey",
+        "table": "documents",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "documents_reviewer_id_fkey",
+        "table": "documents",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "email_verification_tokens_user_id_fkey",
+        "table": "email_verification_tokens",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "enrollments_academic_year_id_fkey",
+        "table": "enrollments",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "enrollments_class_id_fkey",
+        "table": "enrollments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "enrollments_student_id_fkey",
+        "table": "enrollments",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fk_enrollment_class_year",
+        "table": "enrollments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_candidates_class_id_fkey",
+        "table": "exam_candidates",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_candidates_entered_by_fkey",
+        "table": "exam_candidates",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_candidates_exam_room_id_fkey",
+        "table": "exam_candidates",
+        "parent": "exam_rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_candidates_schedule_id_fkey",
+        "table": "exam_candidates",
+        "parent": "exam_schedules",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_candidates_session_id_fkey",
+        "table": "exam_candidates",
+        "parent": "exam_sessions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_candidates_student_id_fkey",
+        "table": "exam_candidates",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_registrations_class_id_fkey",
+        "table": "exam_registrations",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_registrations_session_id_fkey",
+        "table": "exam_registrations",
+        "parent": "exam_sessions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_registrations_student_id_fkey",
+        "table": "exam_registrations",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_room_proctors_exam_room_id_fkey",
+        "table": "exam_room_proctors",
+        "parent": "exam_rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_room_proctors_teacher_id_fkey",
+        "table": "exam_room_proctors",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_rooms_room_id_fkey",
+        "table": "exam_rooms",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_rooms_schedule_id_fkey",
+        "table": "exam_rooms",
+        "parent": "exam_schedules",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_rooms_session_id_fkey",
+        "table": "exam_rooms",
+        "parent": "exam_sessions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_schedules_session_id_fkey",
+        "table": "exam_schedules",
+        "parent": "exam_sessions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_schedules_subject_id_fkey",
+        "table": "exam_schedules",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_sessions_academic_year_id_fkey",
+        "table": "exam_sessions",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_sessions_created_by_fkey",
+        "table": "exam_sessions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "exam_sessions_term_id_fkey",
+        "table": "exam_sessions",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "external_news_items_hidden_by_fkey",
+        "table": "external_news_items",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "external_news_items_source_key_fkey",
+        "table": "external_news_items",
+        "parent": "news_sources",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_assets_room_id_fkey",
+        "table": "facility_assets",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_bookings_asset_id_fkey",
+        "table": "facility_bookings",
+        "parent": "facility_assets",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_bookings_booked_by_fkey",
+        "table": "facility_bookings",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_bookings_class_id_fkey",
+        "table": "facility_bookings",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_bookings_room_id_fkey",
+        "table": "facility_bookings",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_inventories_academic_year_id_fkey",
+        "table": "facility_inventories",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_inventories_conducted_by_fkey",
+        "table": "facility_inventories",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_inventory_items_asset_id_fkey",
+        "table": "facility_inventory_items",
+        "parent": "facility_assets",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_inventory_items_inventory_id_fkey",
+        "table": "facility_inventory_items",
+        "parent": "facility_inventories",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_maintenance_tickets_asset_id_fkey",
+        "table": "facility_maintenance_tickets",
+        "parent": "facility_assets",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_maintenance_tickets_assigned_to_fkey",
+        "table": "facility_maintenance_tickets",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_maintenance_tickets_reported_by_fkey",
+        "table": "facility_maintenance_tickets",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "facility_maintenance_tickets_room_id_fkey",
+        "table": "facility_maintenance_tickets",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_categories_academic_year_id_fkey",
+        "table": "fee_categories",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_categories_created_by_fkey",
+        "table": "fee_categories",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_invoice_items_category_id_fkey",
+        "table": "fee_invoice_items",
+        "parent": "fee_categories",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_invoice_items_invoice_id_fkey",
+        "table": "fee_invoice_items",
+        "parent": "fee_invoices",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_invoices_academic_year_id_fkey",
+        "table": "fee_invoices",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_invoices_class_id_fkey",
+        "table": "fee_invoices",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_invoices_recorded_by_fkey",
+        "table": "fee_invoices",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fee_invoices_student_id_fkey",
+        "table": "fee_invoices",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_participants_room_id_fkey",
+        "table": "game_participants",
+        "parent": "game_rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_participants_student_id_fkey",
+        "table": "game_participants",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_questions_room_id_fkey",
+        "table": "game_questions",
+        "parent": "game_rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_responses_room_id_fkey",
+        "table": "game_responses",
+        "parent": "game_rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_responses_room_id_student_id_fkey",
+        "table": "game_responses",
+        "parent": "game_participants",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_responses_student_id_fkey",
+        "table": "game_responses",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_rooms_class_id_fkey",
+        "table": "game_rooms",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_rooms_host_id_fkey",
+        "table": "game_rooms",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_rooms_subject_id_fkey",
+        "table": "game_rooms",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "game_rooms_term_id_fkey",
+        "table": "game_rooms",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "gradebooks_class_id_fkey",
+        "table": "gradebooks",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "gradebooks_subject_id_fkey",
+        "table": "gradebooks",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "gradebooks_term_id_fkey",
+        "table": "gradebooks",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_archive_years_exam_id_student_id_fkey",
+        "table": "graduation_archive_years",
+        "parent": "graduation_candidates",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_candidates_class_id_academic_year_id_fkey",
+        "table": "graduation_candidates",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_candidates_exam_id_academic_year_id_fkey",
+        "table": "graduation_candidates",
+        "parent": "graduation_exams",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_candidates_reviewed_by_fkey",
+        "table": "graduation_candidates",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_candidates_student_id_academic_year_id_fkey",
+        "table": "graduation_candidates",
+        "parent": "enrollments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_exams_academic_year_id_fkey",
+        "table": "graduation_exams",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "graduation_exams_created_by_fkey",
+        "table": "graduation_exams",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "guardian_student_links_guardian_id_fkey",
+        "table": "guardian_student_links",
+        "parent": "guardians",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "guardian_student_links_student_id_fkey",
+        "table": "guardian_student_links",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "guardian_student_links_verified_by_fkey",
+        "table": "guardian_student_links",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "guardians_user_id_fkey",
+        "table": "guardians",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "health_checkups_academic_year_id_fkey",
+        "table": "health_checkups",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "health_checkups_recorded_by_fkey",
+        "table": "health_checkups",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "health_checkups_student_id_fkey",
+        "table": "health_checkups",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "honor_nominees_period_id_fkey",
+        "table": "honor_nominees",
+        "parent": "honor_periods",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "honor_nominees_student_id_fkey",
+        "table": "honor_nominees",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "honor_periods_academic_year_id_fkey",
+        "table": "honor_periods",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "honor_periods_author_id_fkey",
+        "table": "honor_periods",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "honor_periods_reviewer_id_fkey",
+        "table": "honor_periods",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "knowledge_chunks_source_id_fkey",
+        "table": "knowledge_chunks",
+        "parent": "knowledge_sources",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "knowledge_sources_approved_by_fkey",
+        "table": "knowledge_sources",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_request_attachments_file_id_fkey",
+        "table": "leave_request_attachments",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_request_attachments_leave_request_id_fkey",
+        "table": "leave_request_attachments",
+        "parent": "leave_requests",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_requests_applicant_id_fkey",
+        "table": "leave_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_requests_class_id_fkey",
+        "table": "leave_requests",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_requests_reviewer_id_fkey",
+        "table": "leave_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_requests_student_id_fkey",
+        "table": "leave_requests",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_reviews_leave_request_id_fkey",
+        "table": "leave_reviews",
+        "parent": "leave_requests",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "leave_reviews_reviewer_id_fkey",
+        "table": "leave_reviews",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_absences_lesson_log_id_fkey",
+        "table": "lesson_log_absences",
+        "parent": "lesson_logs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_absences_student_id_fkey",
+        "table": "lesson_log_absences",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_synced_session_absences_session_id_fkey",
+        "table": "lesson_log_synced_session_absences",
+        "parent": "attendance_sessions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_synced_session_absences_student_id_fkey",
+        "table": "lesson_log_synced_session_absences",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_unlock_requests_lesson_log_id_fkey",
+        "table": "lesson_log_unlock_requests",
+        "parent": "lesson_logs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_unlock_requests_requester_id_fkey",
+        "table": "lesson_log_unlock_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_unlock_requests_reviewer_id_fkey",
+        "table": "lesson_log_unlock_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_unlock_requests_week_id_fkey",
+        "table": "lesson_log_unlock_requests",
+        "parent": "lesson_log_weeks",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_weeks_approved_by_fkey",
+        "table": "lesson_log_weeks",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_weeks_class_id_fkey",
+        "table": "lesson_log_weeks",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_weeks_reopened_by_fkey",
+        "table": "lesson_log_weeks",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_log_weeks_term_id_fkey",
+        "table": "lesson_log_weeks",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_actual_teacher_id_fkey",
+        "table": "lesson_logs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_class_id_fkey",
+        "table": "lesson_logs",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_room_id_fkey",
+        "table": "lesson_logs",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_scheduled_teacher_id_fkey",
+        "table": "lesson_logs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_session_period_no_fkey",
+        "table": "lesson_logs",
+        "parent": "timetable_periods",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_signed_by_fkey",
+        "table": "lesson_logs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_subject_id_fkey",
+        "table": "lesson_logs",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_term_id_fkey",
+        "table": "lesson_logs",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_timetable_entry_id_fkey",
+        "table": "lesson_logs",
+        "parent": "timetable_entries",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lesson_logs_week_id_fkey",
+        "table": "lesson_logs",
+        "parent": "lesson_log_weeks",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_categories_parent_id_fkey",
+        "table": "lib_categories",
+        "parent": "lib_categories",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_digital_loans_book_id_fkey",
+        "table": "lib_digital_loans",
+        "parent": "lib_books",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_digital_loans_user_id_fkey",
+        "table": "lib_digital_loans",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_media_cache_stored_file_id_fkey",
+        "table": "lib_media_cache",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_reading_progress_book_id_fkey",
+        "table": "lib_reading_progress",
+        "parent": "lib_books",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_reading_progress_user_id_fkey",
+        "table": "lib_reading_progress",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_settings_updated_by_fkey",
+        "table": "lib_settings",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "lib_textbooks_subject_id_fkey",
+        "table": "lib_textbooks",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "library_cards_issued_by_fkey",
+        "table": "library_cards",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "library_cards_replaced_card_id_fkey",
+        "table": "library_cards",
+        "parent": "library_cards",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "library_cards_user_id_fkey",
+        "table": "library_cards",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loan_requests_card_id_fkey",
+        "table": "loan_requests",
+        "parent": "library_cards",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loan_requests_reviewer_id_fkey",
+        "table": "loan_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loan_requests_title_id_fkey",
+        "table": "loan_requests",
+        "parent": "book_titles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loans_card_id_fkey",
+        "table": "loans",
+        "parent": "library_cards",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loans_copy_id_fkey",
+        "table": "loans",
+        "parent": "book_copies",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loans_handled_by_fkey",
+        "table": "loans",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "loans_request_id_fkey",
+        "table": "loans",
+        "parent": "loan_requests",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "medical_room_visits_class_id_fkey",
+        "table": "medical_room_visits",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "medical_room_visits_handled_by_fkey",
+        "table": "medical_room_visits",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "medical_room_visits_student_id_fkey",
+        "table": "medical_room_visits",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "multichannel_deliveries_recipient_user_id_fkey",
+        "table": "multichannel_deliveries",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "multichannel_deliveries_student_id_fkey",
+        "table": "multichannel_deliveries",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "news_section_paths_section_key_fkey",
+        "table": "news_section_paths",
+        "parent": "news_sections",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "news_section_sources_section_key_fkey",
+        "table": "news_section_sources",
+        "parent": "news_sections",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "news_section_sources_source_key_fkey",
+        "table": "news_section_sources",
+        "parent": "news_sources",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "news_source_feed_items_external_url_fkey",
+        "table": "news_source_feed_items",
+        "parent": "external_news_items",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "news_source_feed_items_source_key_fkey",
+        "table": "news_source_feed_items",
+        "parent": "news_sources",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "news_sync_runs_source_key_fkey",
+        "table": "news_sync_runs",
+        "parent": "news_sources",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "notification_event_receipts_event_id_fkey",
+        "table": "notification_event_receipts",
+        "parent": "outbox_events",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "notification_preferences_user_id_fkey",
+        "table": "notification_preferences",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "notifications_event_id_fkey",
+        "table": "notifications",
+        "parent": "outbox_events",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "notifications_recipient_id_fkey",
+        "table": "notifications",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "parent_meeting_participants_guardian_user_id_fkey",
+        "table": "parent_meeting_participants",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "parent_meeting_participants_meeting_id_fkey",
+        "table": "parent_meeting_participants",
+        "parent": "parent_meetings",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "parent_meeting_participants_student_id_fkey",
+        "table": "parent_meeting_participants",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "parent_meetings_academic_year_id_fkey",
+        "table": "parent_meetings",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "parent_meetings_class_id_fkey",
+        "table": "parent_meetings",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "parent_meetings_created_by_fkey",
+        "table": "parent_meetings",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "password_reset_tokens_user_id_fkey",
+        "table": "password_reset_tokens",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "public_leadership_profiles_user_id_fkey",
+        "table": "public_leadership_profiles",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "public_questions_answered_by_fkey",
+        "table": "public_questions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_attempt_answers_attempt_id_fkey",
+        "table": "qb_attempt_answers",
+        "parent": "qb_attempts",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_attempt_answers_graded_by_fkey",
+        "table": "qb_attempt_answers",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_attempt_answers_question_id_fkey",
+        "table": "qb_attempt_answers",
+        "parent": "qb_questions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_attempts_assignment_id_fkey",
+        "table": "qb_attempts",
+        "parent": "qb_exam_assignments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_attempts_exam_id_fkey",
+        "table": "qb_attempts",
+        "parent": "qb_exams",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_attempts_student_id_fkey",
+        "table": "qb_attempts",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exam_assignments_assigned_by_fkey",
+        "table": "qb_exam_assignments",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exam_assignments_class_id_fkey",
+        "table": "qb_exam_assignments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exam_assignments_exam_id_fkey",
+        "table": "qb_exam_assignments",
+        "parent": "qb_exams",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exam_questions_exam_id_fkey",
+        "table": "qb_exam_questions",
+        "parent": "qb_exams",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exam_questions_question_id_fkey",
+        "table": "qb_exam_questions",
+        "parent": "qb_questions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exams_department_id_fkey",
+        "table": "qb_exams",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exams_file_id_fkey",
+        "table": "qb_exams",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exams_owner_id_fkey",
+        "table": "qb_exams",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exams_reviewer_id_fkey",
+        "table": "qb_exams",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exams_subject_id_fkey",
+        "table": "qb_exams",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_exams_term_id_fkey",
+        "table": "qb_exams",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_options_question_id_fkey",
+        "table": "qb_options",
+        "parent": "qb_questions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_questions_department_id_fkey",
+        "table": "qb_questions",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_questions_owner_id_fkey",
+        "table": "qb_questions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_questions_reviewer_id_fkey",
+        "table": "qb_questions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "qb_questions_subject_id_fkey",
+        "table": "qb_questions",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "question_bank_author_id_fkey",
+        "table": "question_bank",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "question_bank_subject_id_fkey",
+        "table": "question_bank",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_cases_class_id_academic_year_id_fkey",
+        "table": "retest_cases",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_cases_student_id_academic_year_id_fkey",
+        "table": "retest_cases",
+        "parent": "student_year_results",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_cases_training_by_fkey",
+        "table": "retest_cases",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_revisions_academic_year_id_student_id_fkey",
+        "table": "retest_revisions",
+        "parent": "retest_cases",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_revisions_reviewed_by_fkey",
+        "table": "retest_revisions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_revisions_student_id_academic_year_id_revision_fkey",
+        "table": "retest_revisions",
+        "parent": "transcript_signoffs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_subjects_academic_year_id_student_id_fkey",
+        "table": "retest_subjects",
+        "parent": "retest_cases",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_subjects_evaluated_by_fkey",
+        "table": "retest_subjects",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "retest_subjects_subject_id_fkey",
+        "table": "retest_subjects",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "role_permissions_permission_id_fkey",
+        "table": "role_permissions",
+        "parent": "permissions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "role_permissions_role_id_fkey",
+        "table": "role_permissions",
+        "parent": "roles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_achievements_author_id_fkey",
+        "table": "school_achievements",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_club_attendance_meeting_id_fkey",
+        "table": "school_club_attendance",
+        "parent": "school_club_meetings",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_club_attendance_recorded_by_fkey",
+        "table": "school_club_attendance",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_club_attendance_student_id_fkey",
+        "table": "school_club_attendance",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_club_meetings_club_id_fkey",
+        "table": "school_club_meetings",
+        "parent": "school_clubs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_club_memberships_club_id_fkey",
+        "table": "school_club_memberships",
+        "parent": "school_clubs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_club_memberships_student_id_fkey",
+        "table": "school_club_memberships",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_clubs_academic_year_id_fkey",
+        "table": "school_clubs",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_clubs_leader_id_fkey",
+        "table": "school_clubs",
+        "parent": "staff_profiles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_schedules_class_id_fkey",
+        "table": "school_schedules",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_schedules_file_id_fkey",
+        "table": "school_schedules",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_schedules_subject_id_fkey",
+        "table": "school_schedules",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "school_schedules_teacher_id_fkey",
+        "table": "school_schedules",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "score_change_requests_evidence_file_id_fkey",
+        "table": "score_change_requests",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "score_change_requests_requester_id_fkey",
+        "table": "score_change_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "score_change_requests_reviewer_id_fkey",
+        "table": "score_change_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "score_change_requests_score_id_fkey",
+        "table": "score_change_requests",
+        "parent": "scores",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "scores_assessment_id_fkey",
+        "table": "scores",
+        "parent": "assessments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "scores_entered_by_fkey",
+        "table": "scores",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "scores_student_id_fkey",
+        "table": "scores",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "sdo_reporting_periods_academic_year_id_fkey",
+        "table": "sdo_reporting_periods",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "sdo_reporting_periods_created_by_fkey",
+        "table": "sdo_reporting_periods",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "sdo_reporting_periods_locked_by_fkey",
+        "table": "sdo_reporting_periods",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "spring_session_attributes_fk",
+        "table": "spring_session_attributes",
+        "parent": "spring_session",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_evaluations_academic_year_id_fkey",
+        "table": "staff_evaluations",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_evaluations_reviewed_by_fkey",
+        "table": "staff_evaluations",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_evaluations_teacher_id_fkey",
+        "table": "staff_evaluations",
+        "parent": "staff_profiles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_leave_requests_department_id_fkey",
+        "table": "staff_leave_requests",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_leave_requests_reviewer_id_fkey",
+        "table": "staff_leave_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_leave_requests_teacher_id_fkey",
+        "table": "staff_leave_requests",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_profiles_department_id_fkey",
+        "table": "staff_profiles",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_profiles_main_subject_id_fkey",
+        "table": "staff_profiles",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_profiles_photo_file_id_fkey",
+        "table": "staff_profiles",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_profiles_user_id_fkey",
+        "table": "staff_profiles",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_rewards_user_id_fkey",
+        "table": "staff_rewards",
+        "parent": "staff_profiles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_assigned_by_fkey",
+        "table": "staff_substitutions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_class_id_fkey",
+        "table": "staff_substitutions",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_leave_request_id_fkey",
+        "table": "staff_substitutions",
+        "parent": "staff_leave_requests",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_lesson_log_id_fkey",
+        "table": "staff_substitutions",
+        "parent": "lesson_logs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_original_teacher_id_fkey",
+        "table": "staff_substitutions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_subject_id_fkey",
+        "table": "staff_substitutions",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_substitutions_substitute_teacher_id_fkey",
+        "table": "staff_substitutions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_training_entries_academic_year_id_fkey",
+        "table": "staff_training_entries",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_training_entries_entered_by_fkey",
+        "table": "staff_training_entries",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_training_entries_teacher_id_fkey",
+        "table": "staff_training_entries",
+        "parent": "staff_profiles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "staff_work_history_user_id_fkey",
+        "table": "staff_work_history",
+        "parent": "staff_profiles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_disciplines_academic_year_id_fkey",
+        "table": "student_disciplines",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_disciplines_decided_by_fkey",
+        "table": "student_disciplines",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_disciplines_proposed_by_fkey",
+        "table": "student_disciplines",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_disciplines_revoked_by_fkey",
+        "table": "student_disciplines",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_disciplines_student_id_fkey",
+        "table": "student_disciplines",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_family_members_guardian_user_id_fkey",
+        "table": "student_family_members",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_family_members_student_id_fkey",
+        "table": "student_family_members",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_fee_exemptions_academic_year_id_fkey",
+        "table": "student_fee_exemptions",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_fee_exemptions_approved_by_fkey",
+        "table": "student_fee_exemptions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_fee_exemptions_student_id_fkey",
+        "table": "student_fee_exemptions",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_health_profiles_student_id_fkey",
+        "table": "student_health_profiles",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_health_profiles_updated_by_fkey",
+        "table": "student_health_profiles",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_rewards_academic_year_id_fkey",
+        "table": "student_rewards",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_rewards_decided_by_fkey",
+        "table": "student_rewards",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_rewards_proposed_by_fkey",
+        "table": "student_rewards",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_rewards_student_id_fkey",
+        "table": "student_rewards",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_status_history_actor_id_fkey",
+        "table": "student_status_history",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_status_history_from_class_id_fkey",
+        "table": "student_status_history",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_status_history_student_id_fkey",
+        "table": "student_status_history",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_status_history_to_class_id_fkey",
+        "table": "student_status_history",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_subject_choices_academic_year_id_fkey",
+        "table": "student_subject_choices",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_subject_choices_combination_id_academic_year_id_fkey",
+        "table": "student_subject_choices",
+        "parent": "subject_combinations",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_subject_choices_student_id_fkey",
+        "table": "student_subject_choices",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_submissions_assignment_id_fkey",
+        "table": "student_submissions",
+        "parent": "class_assignments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_submissions_file_id_fkey",
+        "table": "student_submissions",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_submissions_grader_id_fkey",
+        "table": "student_submissions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_submissions_student_id_fkey",
+        "table": "student_submissions",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_term_results_class_id_fkey",
+        "table": "student_term_results",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_term_results_student_id_fkey",
+        "table": "student_term_results",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_term_results_term_id_fkey",
+        "table": "student_term_results",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_year_results_academic_year_id_fkey",
+        "table": "student_year_results",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_year_results_class_id_fkey",
+        "table": "student_year_results",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "student_year_results_student_id_fkey",
+        "table": "student_year_results",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "students_id_fkey",
+        "table": "students",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "students_photo_file_id_fkey",
+        "table": "students",
+        "parent": "stored_files",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_combination_items_combination_id_fkey",
+        "table": "subject_combination_items",
+        "parent": "subject_combinations",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_combination_items_subject_id_fkey",
+        "table": "subject_combination_items",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_combination_study_topics_combination_id_fkey",
+        "table": "subject_combination_study_topics",
+        "parent": "subject_combinations",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_combination_study_topics_subject_id_fkey",
+        "table": "subject_combination_study_topics",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_combinations_academic_year_id_fkey",
+        "table": "subject_combinations",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_term_results_student_id_fkey",
+        "table": "subject_term_results",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_term_results_subject_id_fkey",
+        "table": "subject_term_results",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_term_results_term_id_fkey",
+        "table": "subject_term_results",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_year_results_academic_year_id_fkey",
+        "table": "subject_year_results",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_year_results_student_id_fkey",
+        "table": "subject_year_results",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subject_year_results_subject_id_fkey",
+        "table": "subject_year_results",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "subjects_department_id_fkey",
+        "table": "subjects",
+        "parent": "departments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_comments_author_id_fkey",
+        "table": "teacher_comments",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_comments_class_id_fkey",
+        "table": "teacher_comments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_comments_student_id_fkey",
+        "table": "teacher_comments",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_comments_term_id_fkey",
+        "table": "teacher_comments",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_unavailability_session_period_no_fkey",
+        "table": "teacher_unavailability",
+        "parent": "timetable_periods",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_unavailability_teacher_id_fkey",
+        "table": "teacher_unavailability",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_unavailability_term_id_fkey",
+        "table": "teacher_unavailability",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_workload_targets_academic_year_id_fkey",
+        "table": "teacher_workload_targets",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teacher_workload_targets_teacher_id_fkey",
+        "table": "teacher_workload_targets",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fk_assignment_class_year",
+        "table": "teaching_assignments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "fk_assignment_term_year",
+        "table": "teaching_assignments",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teaching_assignments_academic_year_id_fkey",
+        "table": "teaching_assignments",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teaching_assignments_class_id_fkey",
+        "table": "teaching_assignments",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teaching_assignments_subject_id_fkey",
+        "table": "teaching_assignments",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teaching_assignments_teacher_id_fkey",
+        "table": "teaching_assignments",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "teaching_assignments_term_id_fkey",
+        "table": "teaching_assignments",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "terms_academic_year_id_fkey",
+        "table": "terms",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_constraints_term_id_fkey",
+        "table": "timetable_constraints",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_entries_class_id_fkey",
+        "table": "timetable_entries",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_entries_room_id_fkey",
+        "table": "timetable_entries",
+        "parent": "rooms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_entries_session_period_no_fkey",
+        "table": "timetable_entries",
+        "parent": "timetable_periods",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_entries_subject_id_fkey",
+        "table": "timetable_entries",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_entries_teacher_id_fkey",
+        "table": "timetable_entries",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_entries_version_id_fkey",
+        "table": "timetable_entries",
+        "parent": "timetable_versions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_requirements_class_id_fkey",
+        "table": "timetable_requirements",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_requirements_subject_id_fkey",
+        "table": "timetable_requirements",
+        "parent": "subjects",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_requirements_teacher_id_fkey",
+        "table": "timetable_requirements",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_requirements_term_id_fkey",
+        "table": "timetable_requirements",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_versions_approved_by_fkey",
+        "table": "timetable_versions",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_versions_term_id_fkey",
+        "table": "timetable_versions",
+        "parent": "terms",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "timetable_violations_version_id_fkey",
+        "table": "timetable_violations",
+        "parent": "timetable_versions",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "transcript_signoffs_academic_year_id_fkey",
+        "table": "transcript_signoffs",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "transcript_signoffs_signed_by_fkey",
+        "table": "transcript_signoffs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "transcript_signoffs_student_id_fkey",
+        "table": "transcript_signoffs",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "user_role_scopes_role_id_fkey",
+        "table": "user_role_scopes",
+        "parent": "roles",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "user_role_scopes_user_id_fkey",
+        "table": "user_role_scopes",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "work_calendar_events_created_by_fkey",
+        "table": "work_calendar_events",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "work_calendar_events_lead_user_id_fkey",
+        "table": "work_calendar_events",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_closed_years_academic_year_id_fkey",
+        "table": "year_rollover_closed_years",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_closed_years_run_id_fkey",
+        "table": "year_rollover_closed_years",
+        "parent": "year_rollover_runs",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_graduations_recorded_by_fkey",
+        "table": "year_rollover_graduations",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_graduations_student_id_academic_year_id_fkey",
+        "table": "year_rollover_graduations",
+        "parent": "enrollments",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_runs_confirmed_by_fkey",
+        "table": "year_rollover_runs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_runs_source_year_id_fkey",
+        "table": "year_rollover_runs",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_runs_target_year_id_fkey",
+        "table": "year_rollover_runs",
+        "parent": "academic_years",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "year_rollover_runs_undone_by_fkey",
+        "table": "year_rollover_runs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activities_author_id_fkey",
+        "table": "youth_activities",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activities_principal_reviewer_fkey",
+        "table": "youth_activities",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activities_secretary_reviewer_fkey",
+        "table": "youth_activities",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activity_attendance_activity_id_fkey",
+        "table": "youth_activity_attendance",
+        "parent": "youth_activities",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activity_attendance_actor_id_fkey",
+        "table": "youth_activity_attendance",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activity_attendance_branch_id_fkey",
+        "table": "youth_activity_attendance",
+        "parent": "youth_branches",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activity_attendance_member_id_fkey",
+        "table": "youth_activity_attendance",
+        "parent": "youth_members",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activity_branches_activity_id_fkey",
+        "table": "youth_activity_branches",
+        "parent": "youth_activities",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_activity_branches_branch_id_fkey",
+        "table": "youth_activity_branches",
+        "parent": "youth_branches",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_branches_class_id_fkey",
+        "table": "youth_branches",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_branches_secretary_id_fkey",
+        "table": "youth_branches",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_emulation_logs_actor_id_fkey",
+        "table": "youth_emulation_logs",
+        "parent": "users",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_emulation_logs_class_id_fkey",
+        "table": "youth_emulation_logs",
+        "parent": "classes",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_members_branch_id_fkey",
+        "table": "youth_members",
+        "parent": "youth_branches",
+        "validated": true,
+        "orphans": 0
+      },
+      {
+        "constraint": "youth_members_student_id_fkey",
+        "table": "youth_members",
+        "parent": "students",
+        "validated": true,
+        "orphans": 0
+      }
+    ]
+  },
+  "businessRules": {
+    "total": 35,
+    "totalViolations": 0,
+    "items": [
+      {
+        "check": "one_active_library_card",
+        "violations": 0,
+        "milliseconds": 0.567,
+        "sql": "SELECT count(*) FROM (SELECT user_id FROM library_cards WHERE status='ACTIVE' GROUP BY user_id HAVING count(*)>1) s"
+      },
+      {
+        "check": "one_open_loan_per_copy",
+        "violations": 0,
+        "milliseconds": 0.43,
+        "sql": "SELECT count(*) FROM (SELECT copy_id FROM loans WHERE returned_at IS NULL AND status IN ('BORROWED','OVERDUE') GROUP BY copy_id HAVING count(*)>1) s"
+      },
+      {
+        "check": "exam_capacity",
+        "violations": 0,
+        "milliseconds": 2.751,
+        "sql": "SELECT count(*) FROM exam_rooms r JOIN rooms p ON p.id=r.room_id WHERE (SELECT count(*) FROM exam_candidates c WHERE c.exam_room_id=r.id)>least(r.max_capacity,p.capacity)"
+      },
+      {
+        "check": "exam_duplicate_seat",
+        "violations": 0,
+        "milliseconds": 4.193,
+        "sql": "SELECT count(*) FROM (SELECT exam_room_id,seat_no FROM exam_candidates GROUP BY exam_room_id,seat_no HAVING count(*)>1) x"
+      },
+      {
+        "check": "exam_room_time_overlap",
+        "violations": 0,
+        "milliseconds": 3.196,
+        "sql": "SELECT count(*) FROM exam_rooms a JOIN exam_rooms b ON a.id<b.id AND a.room_id=b.room_id JOIN exam_schedules sa ON sa.id=a.schedule_id JOIN exam_schedules sb ON sb.id=b.schedule_id AND sa.exam_date=sb.exam_date AND sa.start_time<sb.end_time AND sa.end_time>sb.start_time JOIN exam_sessions ea ON ea.id=sa.session_id JOIN exam_sessions eb ON eb.id=sb.session_id WHERE ea.status<>'CANCELLED' AND eb.status<>'CANCELLED'"
+      },
+      {
+        "check": "exam_proctor_time_overlap",
+        "violations": 0,
+        "milliseconds": 5.454,
+        "sql": "SELECT count(*) FROM exam_room_proctors a JOIN exam_room_proctors b ON a.teacher_id=b.teacher_id AND a.exam_room_id<b.exam_room_id JOIN exam_rooms ra ON ra.id=a.exam_room_id JOIN exam_rooms rb ON rb.id=b.exam_room_id JOIN exam_schedules sa ON sa.id=ra.schedule_id JOIN exam_schedules sb ON sb.id=rb.schedule_id AND sa.exam_date=sb.exam_date AND sa.start_time<sb.end_time AND sa.end_time>sb.start_time JOIN exam_sessions ea ON ea.id=sa.session_id JOIN exam_sessions eb ON eb.id=sb.session_id WHERE ea.status<>'CANCELLED' AND eb.status<>'CANCELLED'"
+      },
+      {
+        "check": "timetable_class_overlap",
+        "violations": 0,
+        "milliseconds": 0.915,
+        "sql": "SELECT count(*) FROM (SELECT version_id,class_id,day_of_week,session,period_no FROM timetable_entries GROUP BY version_id,class_id,day_of_week,session,period_no HAVING count(*)>1) x"
+      },
+      {
+        "check": "timetable_teacher_overlap",
+        "violations": 0,
+        "milliseconds": 0.648,
+        "sql": "SELECT count(*) FROM (SELECT version_id,teacher_id,day_of_week,session,period_no FROM timetable_entries WHERE teacher_id IS NOT NULL GROUP BY version_id,teacher_id,day_of_week,session,period_no HAVING count(*)>1) x"
+      },
+      {
+        "check": "timetable_room_overlap",
+        "violations": 0,
+        "milliseconds": 0.611,
+        "sql": "SELECT count(*) FROM (SELECT version_id,room_id,day_of_week,session,period_no FROM timetable_entries WHERE room_id IS NOT NULL GROUP BY version_id,room_id,day_of_week,session,period_no HAVING count(*)>1) x"
+      },
+      {
+        "check": "lesson_duplicate_period",
+        "violations": 0,
+        "milliseconds": 5.057,
+        "sql": "SELECT count(*) FROM (SELECT term_id,class_id,lesson_date,session,period_no FROM lesson_logs GROUP BY term_id,class_id,lesson_date,session,period_no HAVING count(*)>1) x"
+      },
+      {
+        "check": "fee_overpayment",
+        "violations": 0,
+        "milliseconds": 0.482,
+        "sql": "SELECT count(*) FROM fee_invoices WHERE paid_amount_vnd>payable_amount_vnd OR paid_amount_vnd<0"
+      },
+      {
+        "check": "fee_invoice_sum",
+        "violations": 0,
+        "milliseconds": 2.214,
+        "sql": "SELECT count(*) FROM fee_invoices f WHERE f.payable_amount_vnd<>(SELECT coalesce(sum(i.payable_amount_vnd),0) FROM fee_invoice_items i WHERE i.invoice_id=f.id)"
+      },
+      {
+        "check": "fee_tuition_zero_nq217",
+        "violations": 0,
+        "milliseconds": 0.455,
+        "sql": "SELECT count(*) FROM fee_categories WHERE fee_group='TUITION' AND amount_vnd<>0"
+      },
+      {
+        "check": "admission_student_enrollment",
+        "violations": 0,
+        "milliseconds": 3.289,
+        "sql": "SELECT count(*) FROM admission_applications a JOIN admission_campaigns c ON c.id=a.campaign_id WHERE a.student_id IS NOT NULL AND NOT EXISTS (SELECT FROM enrollments e JOIN classes cl ON cl.id=e.class_id WHERE e.student_id=a.student_id AND e.academic_year_id=c.academic_year_id AND cl.name=a.class_name AND cl.grade_level=10)"
+      },
+      {
+        "check": "completed_admission_missing_student",
+        "violations": 0,
+        "milliseconds": 0.537,
+        "sql": "SELECT count(*) FROM admission_applications a JOIN admission_campaigns c ON c.id=a.campaign_id WHERE c.status='COMPLETED' AND a.status='CONFIRMED' AND a.student_id IS NULL"
+      },
+      {
+        "check": "nt6_admission_combo_orphans",
+        "violations": 0,
+        "milliseconds": 4.362,
+        "sql": "SELECT count(*) FROM admission_applications a JOIN admission_campaigns g ON g.id=a.campaign_id WHERE g.status='COMPLETED' AND a.status='DA_NHAP_HOC' AND NOT EXISTS (SELECT FROM admission_placement_classes p JOIN enrollments e ON e.class_id=p.published_class_id AND e.student_id=a.student_id AND e.academic_year_id=g.academic_year_id AND e.status='STUDYING' JOIN student_subject_choices sc ON (sc.academic_year_id,sc.student_id)=(e.academic_year_id,e.student_id) JOIN subject_combinations combo ON combo.id=sc.combination_id WHERE (p.campaign_id,p.class_name)=(a.campaign_id,a.class_name) AND combo.code=a.assigned_combination AND p.combination_code=a.assigned_combination)"
+      },
+      {
+        "check": "nt6_retest_revision_orphans",
+        "violations": 0,
+        "milliseconds": 1.506,
+        "sql": "SELECT count(*) FROM retest_cases k WHERE k.status='FINALIZED' AND NOT EXISTS (SELECT FROM retest_revisions r JOIN transcript_signoffs s USING (student_id,academic_year_id,revision) WHERE (r.academic_year_id,r.student_id)=(k.academic_year_id,k.student_id) AND jsonb_typeof(r.before_snapshot->'annual')='object' AND jsonb_typeof(r.after_snapshot->'annual')='object' AND jsonb_typeof(r.after_snapshot->'subjects')='array' AND r.after_snapshot->'annual'->>'promotion_status'=r.outcome)"
+      },
+      {
+        "check": "graduation_rollover",
+        "violations": 0,
+        "milliseconds": 0.635,
+        "sql": "SELECT count(*) FROM graduation_candidates c LEFT JOIN year_rollover_graduations r ON r.academic_year_id=c.academic_year_id AND r.student_id=c.student_id WHERE c.status='DECIDED' AND (r.student_id IS NULL OR r.graduated IS DISTINCT FROM c.recommended_graduated OR r.decision_reference IS DISTINCT FROM c.decision_reference)"
+      },
+      {
+        "check": "attendance_not_enrolled",
+        "violations": 0,
+        "milliseconds": 31.095,
+        "sql": "SELECT count(*) FROM attendance_records r JOIN attendance_sessions s ON s.id=r.session_id JOIN classes c ON c.id=s.class_id WHERE NOT EXISTS(SELECT FROM enrollments e WHERE e.student_id=r.student_id AND e.class_id=s.class_id AND e.academic_year_id=c.academic_year_id)"
+      },
+      {
+        "check": "score_assessment_not_enrolled",
+        "violations": 0,
+        "milliseconds": 150.606,
+        "sql": "SELECT count(*) FROM scores s JOIN assessments a ON a.id=s.assessment_id JOIN terms t ON t.id=a.term_id WHERE NOT EXISTS(SELECT FROM enrollments e WHERE e.student_id=s.student_id AND e.class_id=a.class_id AND e.academic_year_id=t.academic_year_id)"
+      },
+      {
+        "check": "candidate_room_schedule_mismatch",
+        "violations": 0,
+        "milliseconds": 2.175,
+        "sql": "SELECT count(*) FROM exam_candidates c JOIN exam_rooms r ON r.id=c.exam_room_id WHERE (c.schedule_id,c.session_id) IS DISTINCT FROM (r.schedule_id,r.session_id)"
+      },
+      {
+        "check": "exam_room_session_mismatch",
+        "violations": 0,
+        "milliseconds": 0.666,
+        "sql": "SELECT count(*) FROM exam_rooms r JOIN exam_schedules s ON s.id=r.schedule_id WHERE r.session_id<>s.session_id"
+      },
+      {
+        "check": "lesson_week_scope_mismatch",
+        "violations": 0,
+        "milliseconds": 3.324,
+        "sql": "SELECT count(*) FROM lesson_logs l JOIN lesson_log_weeks w ON w.id=l.week_id WHERE (l.term_id,l.class_id) IS DISTINCT FROM (w.term_id,w.class_id)"
+      },
+      {
+        "check": "enrollment_class_year_mismatch",
+        "violations": 0,
+        "milliseconds": 0.795,
+        "sql": "SELECT count(*) FROM enrollments e JOIN classes c ON c.id=e.class_id WHERE e.academic_year_id<>c.academic_year_id"
+      },
+      {
+        "check": "one_enrollment_per_year",
+        "violations": 0,
+        "milliseconds": 0.896,
+        "sql": "SELECT count(*) FROM (SELECT student_id,academic_year_id FROM enrollments GROUP BY student_id,academic_year_id HAVING count(*)>1) x"
+      },
+      {
+        "check": "club_attendance_membership",
+        "violations": 0,
+        "milliseconds": 0.83,
+        "sql": "SELECT count(*) FROM school_club_attendance a JOIN school_club_meetings m ON m.id=a.meeting_id WHERE NOT EXISTS(SELECT FROM school_club_memberships s WHERE s.club_id=m.club_id AND s.student_id=a.student_id)"
+      },
+      {
+        "check": "m12b_club_over_capacity",
+        "violations": 0,
+        "milliseconds": 0.489,
+        "sql": "SELECT count(*) FROM school_clubs c WHERE (SELECT count(*) FROM school_club_memberships m WHERE m.club_id=c.id AND m.left_at IS NULL) > c.capacity"
+      },
+      {
+        "check": "m12b_counseling_time_overlap",
+        "violations": 0,
+        "milliseconds": 0.703,
+        "sql": "SELECT count(*) FROM counseling_appointments a JOIN counseling_appointments b ON a.id<b.id AND a.status<>'CANCELLED' AND b.status<>'CANCELLED' AND (a.student_id=b.student_id OR a.counselor_id=b.counselor_id) AND a.starts_at<b.ends_at AND a.ends_at>b.starts_at"
+      },
+      {
+        "check": "m12a_correspondence_dup_reg_no",
+        "violations": 0,
+        "milliseconds": 0.581,
+        "sql": "SELECT count(*) FROM (SELECT register_year,direction,register_no FROM correspondence_documents GROUP BY 1,2,3 HAVING count(*)>1) x"
+      },
+      {
+        "check": "m12a_substitution_unapproved_leave",
+        "violations": 0,
+        "milliseconds": 0.494,
+        "sql": "SELECT count(*) FROM staff_substitutions s JOIN staff_leave_requests l ON l.id=s.leave_request_id WHERE s.status='ASSIGNED' AND l.status<>'APPROVED'"
+      },
+      {
+        "check": "m12a_substitution_timetable_clash",
+        "violations": 0,
+        "milliseconds": 1.518,
+        "sql": "SELECT count(*) FROM staff_substitutions s JOIN timetable_entries te ON te.teacher_id=s.substitute_teacher_id AND te.day_of_week=extract(isodow FROM s.lesson_date)::smallint AND te.session=s.session AND te.period_no=s.period_no JOIN timetable_versions tv ON tv.id=te.version_id AND tv.status='PUBLISHED' JOIN terms t ON t.id=tv.term_id AND s.lesson_date BETWEEN t.start_date AND t.end_date WHERE s.status='ASSIGNED'"
+      },
+      {
+        "check": "m12a_substitution_double_booked_teacher",
+        "violations": 0,
+        "milliseconds": 0.347,
+        "sql": "SELECT count(*) FROM (SELECT substitute_teacher_id,lesson_date,session,period_no FROM staff_substitutions WHERE status='ASSIGNED' GROUP BY 1,2,3,4 HAVING count(*)>1) x"
+      },
+      {
+        "check": "m12a_lesson_log_orphan_substitute",
+        "violations": 0,
+        "milliseconds": 0.783,
+        "sql": "SELECT count(*) FROM lesson_logs ll WHERE ll.lesson_mode='SUBSTITUTE' AND NOT EXISTS (SELECT 1 FROM staff_substitutions s JOIN staff_leave_requests l ON l.id=s.leave_request_id WHERE s.lesson_log_id=ll.id AND s.status='ASSIGNED' AND l.status='APPROVED' AND s.original_teacher_id=ll.scheduled_teacher_id AND s.substitute_teacher_id=ll.actual_teacher_id)"
+      },
+      {
+        "check": "m12a_parent_meeting_participant_not_enrolled",
+        "violations": 0,
+        "milliseconds": 1.607,
+        "sql": "SELECT count(*) FROM parent_meeting_participants p JOIN parent_meetings m ON m.id=p.meeting_id WHERE NOT EXISTS (SELECT 1 FROM enrollments e WHERE e.student_id=p.student_id AND e.class_id=m.class_id AND e.academic_year_id=m.academic_year_id)"
+      },
+      {
+        "check": "m12a_emulation_invalid_points",
+        "violations": 0,
+        "milliseconds": 0.651,
+        "sql": "SELECT count(*) FROM class_emulation_entries WHERE points=0 OR points<-20 OR points>20"
+      }
+    ]
+  },
+  "temporalTypes": {
+    "totalTemporalColumns": 254,
+    "timestampWithoutTimeZone": [
+      {
+        "table": "flyway_schema_history",
+        "column": "installed_on",
+        "type": "timestamp without time zone"
+      }
+    ],
+    "wallClockTimeColumns": [
+      {
+        "table": "exam_schedules",
+        "column": "end_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "exam_schedules",
+        "column": "start_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "parent_meetings",
+        "column": "end_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "parent_meetings",
+        "column": "start_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "timetable_periods",
+        "column": "end_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "timetable_periods",
+        "column": "start_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "work_calendar_events",
+        "column": "end_time",
+        "type": "time without time zone"
+      },
+      {
+        "table": "work_calendar_events",
+        "column": "start_time",
+        "type": "time without time zone"
+      }
+    ]
+  },
+  "testResidue": {
+    "pattern": "(^|[^[:alnum:]])(kt_|KT-|\\[M[^]]*-E2E\\])",
+    "matches": [
+      {
+        "table": "exam_sessions",
+        "column": "code",
+        "rows": 2,
+        "samples": [
+          "DS-KT-CK1-2026",
+          "DS-KT-GK1-2026"
+        ]
+      },
+      {
+        "table": "qb_questions",
+        "column": "explanation",
+        "rows": 1,
+        "samples": [
+          "Chọn đáp án  D\nNước ta có đầy đủ các loại hình giao thông vận tải, tuy vậy do sự tác động của các nhân tố tự nhiên cũng "
+        ]
+      },
+      {
+        "table": "student_rewards",
+        "column": "decision_no",
+        "rows": 108,
+        "samples": [
+          "DS-KT-2024-DS-HS-0018",
+          "DS-KT-2024-DS-HS-0024",
+          "DS-KT-2024-DS-HS-0034",
+          "DS-KT-2024-DS-HS-0056",
+          "DS-KT-2024-DS-HS-0060"
+        ]
+      }
+    ]
+  }
+}

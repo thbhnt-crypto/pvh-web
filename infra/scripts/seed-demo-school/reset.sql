@@ -299,7 +299,46 @@ WHERE approved_by IN (SELECT id FROM ds_old_users)
 DELETE FROM content_posts WHERE slug LIKE 'hoi-dap-%';
 UPDATE departments SET leader_id = NULL WHERE leader_id IN (SELECT id FROM ds_old_users);
 
+-- Dọn các bản ghi tồn dư kiểm thử tự động mang tiền tố kt_/KT-/[M*-E2E] (chỉ xóa dữ liệu thử, không đụng dữ liệu thật hay mã hạt giống DS-KT-*)
+DELETE FROM administrative_attachments WHERE request_id IN (
+    SELECT id FROM administrative_requests WHERE full_name LIKE 'KT-%' OR reason LIKE '%KT-%'
+);
+DELETE FROM administrative_request_messages WHERE request_id IN (
+    SELECT id FROM administrative_requests WHERE full_name LIKE 'KT-%' OR reason LIKE '%KT-%'
+);
+DELETE FROM administrative_requests WHERE full_name LIKE 'KT-%' OR reason LIKE '%KT-%';
+DELETE FROM student_submissions WHERE assignment_id IN (
+    SELECT id FROM class_assignments WHERE title LIKE 'KT-%'
+);
+DELETE FROM assignment_students WHERE assignment_id IN (
+    SELECT id FROM class_assignments WHERE title LIKE 'KT-%'
+);
+DELETE FROM class_assignments WHERE title LIKE 'KT-%';
+DELETE FROM game_responses WHERE room_id IN (
+    SELECT room_id FROM game_questions WHERE question LIKE 'KT-%'
+);
+DELETE FROM game_questions WHERE question LIKE 'KT-%';
+DELETE FROM question_bank WHERE question LIKE 'KT-%';
+DELETE FROM leave_reviews WHERE notes LIKE '%KT-%' OR leave_request_id IN (
+    SELECT id FROM leave_requests WHERE reason LIKE 'KT-%' OR review_notes LIKE '%KT-%'
+);
+DELETE FROM leave_request_attachments WHERE leave_request_id IN (
+    SELECT id FROM leave_requests WHERE reason LIKE 'KT-%' OR review_notes LIKE '%KT-%'
+);
+DELETE FROM leave_requests WHERE reason LIKE 'KT-%' OR review_notes LIKE '%KT-%';
+DELETE FROM youth_activity_attendance WHERE activity_id IN (
+    SELECT id FROM youth_activities WHERE title LIKE 'KT-%' OR review_notes LIKE '%KT-%'
+);
+DELETE FROM youth_activity_branches WHERE activity_id IN (
+    SELECT id FROM youth_activities WHERE title LIKE 'KT-%' OR review_notes LIKE '%KT-%'
+);
+DELETE FROM youth_activities WHERE title LIKE 'KT-%' OR review_notes LIKE '%KT-%';
+DELETE FROM mail_deliveries WHERE recipient LIKE 'kt_%' OR recipient LIKE 'KT-%';
+
 DELETE FROM student_subject_choices WHERE student_id IN (SELECT id FROM ds_old_users);
+-- Xóa tường minh enrollments và teaching_assignments trước khi xóa classes (tránh lỗi 23503 fk_enrollment_class_year / fk_assignment_class_year NO ACTION sau pg_restore khi thứ tự trigger thay đổi)
+DELETE FROM teaching_assignments WHERE class_id IN (SELECT id FROM ds_old_classes) OR teacher_id IN (SELECT id FROM ds_old_users);
+DELETE FROM enrollments WHERE class_id IN (SELECT id FROM ds_old_classes) OR student_id IN (SELECT id FROM ds_old_users);
 DELETE FROM classes WHERE id IN (SELECT id FROM ds_old_classes);
 DELETE FROM subject_combinations WHERE code LIKE 'DS-%';
 DELETE FROM rooms WHERE code LIKE 'DS-%';

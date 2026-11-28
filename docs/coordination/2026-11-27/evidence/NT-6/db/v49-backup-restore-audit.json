@@ -1,0 +1,11 @@
+{
+  "source": "thptphanvanhon_agybe_nt6_demo",
+  "restore": "thptphanvanhon_agybe_nt6_restore",
+  "dumpSizeKb": 7008.4,
+  "dumpMs": 1816.7,
+  "restoreMs": 6992.9,
+  "tableCount": 196,
+  "sequenceCount": 115,
+  "tableDifferences": [],
+  "sequenceDifferences": []
+}

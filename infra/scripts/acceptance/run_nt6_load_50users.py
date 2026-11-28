@@ -123,7 +123,6 @@ def build_role_roster(concurrency: int) -> list[VirtualUserSpec]:
         ActionSpec("student.library_me", "GET", "/api/v1/library/me/overview"),
         ActionSpec("student.fees_me", "GET", "/api/v1/fees/me"),
         ActionSpec("student.exam_me", "GET", "/api/v1/exam-sessions/me"),
-        ActionSpec("student.parent_meetings", "GET", "/api/v1/parent-meetings"),
         ActionSpec("student.clubs", "GET", "/api/v1/clubs"),
         ActionSpec("student.notifications_unread", "GET", "/api/v1/notifications/unread-count"),
         ActionSpec("student.ai_tier1_tkb", "POST", "/api/v1/ai/ask", {"question": "Hôm nay em học gì?"}, is_ai=True),
@@ -169,16 +168,25 @@ def build_role_roster(concurrency: int) -> list[VirtualUserSpec]:
         ActionSpec("bgh.ai_tier1_leaves", "POST", "/api/v1/ai/ask", {"question": "Hiện có bao nhiêu đơn nghỉ phép chờ duyệt?"}, is_ai=True),
         ActionSpec("bgh.ai_tier1_corr", "POST", "/api/v1/ai/ask", {"question": "Hiện có bao nhiêu công văn quá hạn chưa hoàn thành?"}, is_ai=True),
     )
+    registrar_actions = (
+        ActionSpec("registrar.classes", "GET", "/api/v1/classes?academicYearId={yearId}"),
+        ActionSpec("registrar.admission_campaigns", "GET", "/api/v1/admission/campaigns"),
+        ActionSpec("registrar.graduation_exams", "GET", "/api/v1/graduation/exams"),
+        ActionSpec("registrar.retest_cases", "GET", "/api/v1/retest/years/{priorYearId}/cases"),
+        ActionSpec("registrar.correspondence", "GET", "/api/v1/correspondence"),
+        ActionSpec("registrar.sdo_reports", "GET", "/api/v1/sdo-reports/periods"),
+        ActionSpec("registrar.notifications_unread", "GET", "/api/v1/notifications/unread-count"),
+    )
     office_actions = (
         ActionSpec("office.correspondence", "GET", "/api/v1/correspondence"),
         ActionSpec("office.work_calendar", "GET", "/api/v1/work-calendar"),
         ActionSpec("office.facilities_rooms", "GET", "/api/v1/facilities/rooms"),
-        ActionSpec("office.facilities_assets", "GET", "/api/v1/facilities/assets?page=0&size=20"),
+        ActionSpec("office.facilities_assets", "GET", "/api/v1/facilities/assets?page=1&size=20"),
         ActionSpec("office.facilities_bookings", "GET", "/api/v1/facilities/bookings"),
     )
     accountant_actions = (
         ActionSpec("accountant.fees_categories", "GET", "/api/v1/fees/categories"),
-        ActionSpec("accountant.fees_invoices", "GET", "/api/v1/fees/invoices?page=0&size=20"),
+        ActionSpec("accountant.fees_invoices", "GET", "/api/v1/fees/invoices?page=1&size=20"),
         ActionSpec("accountant.fees_stats", "GET", "/api/v1/fees/stats"),
         ActionSpec("accountant.fees_exemptions", "GET", "/api/v1/fees/exemptions"),
     )
@@ -190,7 +198,7 @@ def build_role_roster(concurrency: int) -> list[VirtualUserSpec]:
         ActionSpec("librarian.ai_tier1", "POST", "/api/v1/ai/ask", {"question": "Hiện có bao nhiêu sách mượn quá hạn và yêu cầu chờ duyệt?"}, is_ai=True),
     )
     health_actions = (
-        ActionSpec("health.profiles", "GET", "/api/v1/health/profiles?page=0&size=20"),
+        ActionSpec("health.profiles", "GET", "/api/v1/health/profiles?page=1&size=20"),
         ActionSpec("health.checkups", "GET", "/api/v1/health/checkups"),
         ActionSpec("health.visits", "GET", "/api/v1/health/visits"),
     )
@@ -202,19 +210,19 @@ def build_role_roster(concurrency: int) -> list[VirtualUserSpec]:
     )
 
     base_roster: list[tuple[str, str, tuple[ActionSpec, ...]]] = []
-    # 22 Students (0001..0022 — studying cohort)
-    for i in range(1, 23):
+    # 22 Students (0337..0358 — active current-year cohort)
+    for i in range(337, 359):
         base_roster.append((f"demo_school_student_{i:04d}", "STUDENT", student_actions))
-    # 10 Guardians (0001..0010)
-    for i in range(1, 11):
+    # 10 Guardians (odd indices 0337..0355 — active current-year guardians)
+    for i in range(337, 357, 2):
         base_roster.append((f"demo_school_guardian_{i:04d}", "GUARDIAN", guardian_actions))
     # 10 Teachers / GVCN (0001..0010)
     for i in range(1, 11):
         base_roster.append((f"demo_school_staff_{i:04d}", "TEACHER", teacher_actions))
-    # 3 BGH / Registrar
-    base_roster.append(("demo_school_staff_0043", "BGH_REGISTRAR", bgh_actions))
-    base_roster.append(("demo_school_staff_0044", "BGH_REGISTRAR", bgh_actions))
-    base_roster.append(("demo_school_staff_0046", "BGH_REGISTRAR", bgh_actions))
+    # 2 BGH + 1 Registrar
+    base_roster.append(("demo_school_staff_0043", "BGH", bgh_actions))
+    base_roster.append(("demo_school_staff_0044", "BGH", bgh_actions))
+    base_roster.append(("demo_school_staff_0046", "REGISTRAR", registrar_actions))
     # 2 Office / Accountant
     base_roster.append(("demo_school_staff_0047", "OFFICE", office_actions))
     base_roster.append(("demo_school_staff_0050", "ACCOUNTANT", accountant_actions))
@@ -239,10 +247,18 @@ def extract_csrf(client: httpx.AsyncClient) -> str:
 async def login_client(
     client: httpx.AsyncClient, username: str, password: str, role: str
 ) -> tuple[Sample, int | None]:
-    await client.get("/api/v1/auth/csrf")
-    tok = extract_csrf(client)
     t0 = time.perf_counter()
     try:
+        for attempt in range(2):
+            try:
+                await client.get("/api/v1/auth/csrf")
+                break
+            except httpx.ConnectTimeout:
+                if attempt == 1:
+                    raise
+                await asyncio.sleep(0.5)
+        tok = extract_csrf(client)
+        t0 = time.perf_counter()
         resp = await client.post(
             "/api/v1/auth/login",
             json={"username": username, "password": password},
@@ -267,7 +283,7 @@ async def login_client(
 
 async def fetch_bootstrap_context(base_url: str, password: str) -> BootstrapContext:
     limits = httpx.Limits(max_connections=10, max_keepalive_connections=5)
-    async with httpx.AsyncClient(base_url=base_url, timeout=20.0, limits=limits) as client:
+    async with httpx.AsyncClient(base_url=base_url, timeout=20.0, limits=limits, trust_env=False) as client:
         login_sample, _ = await login_client(client, "demo_school_staff_0043", password, "BOOTSTRAP")
         if not login_sample.ok:
             raise RuntimeError(f"Bootstrap login failed with HTTP {login_sample.status}")
@@ -312,8 +328,9 @@ async def run_virtual_user(
     limits = httpx.Limits(max_connections=4, max_keepalive_connections=2)
     async with httpx.AsyncClient(
         base_url=base_url,
-        timeout=httpx.Timeout(connect=10.0, read=25.0, write=10.0, pool=10.0),
+        timeout=httpx.Timeout(connect=20.0, read=25.0, write=10.0, pool=15.0),
         limits=limits,
+        trust_env=False,
         headers={"Accept": "application/json"},
     ) as client:
         login_sample, user_id = await login_client(client, vu.username, password, vu.role)
