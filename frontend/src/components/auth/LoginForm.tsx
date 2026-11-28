@@ -41,7 +41,7 @@ export const LoginForm: React.FC = () => {
       }
     } catch (err: unknown) {
       if (err instanceof ApiError) {
-        setAuthError(err.message || 'Tài khoản hoặc mật khẩu không chính xác.');
+        setAuthError(err.message || 'Tên đăng nhập hoặc mật khẩu không chính xác');
       } else {
         setAuthError('Không thể kết nối đến máy chủ xác thực. Vui lòng kiểm tra lại kết nối mạng.');
       }
@@ -80,21 +80,25 @@ export const LoginForm: React.FC = () => {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        {/* Username / Email */}
+        {/* Mã học sinh / Số điện thoại / Tên đăng nhập */}
         <div style={{ marginBottom: 18 }}>
-          <label style={{ display: 'block', fontWeight: 600, marginBottom: 6, color: '#173B5B', fontSize: '14px' }}>
-            Tên đăng nhập hoặc Email <span style={{ color: '#E02424' }}>*</span>
+          <label
+            htmlFor="login-identifier-input"
+            style={{ display: 'block', fontWeight: 600, marginBottom: 6, color: '#173B5B', fontSize: '14px' }}
+          >
+            Mã học sinh / Số điện thoại / Tên đăng nhập <span style={{ color: '#E02424' }}>*</span>
           </label>
           <Controller
             name="username"
             control={control}
-            rules={{ required: 'Vui lòng nhập tên đăng nhập hoặc email' }}
+            rules={{ required: 'Vui lòng nhập mã học sinh, số điện thoại hoặc tên đăng nhập' }}
             render={({ field }) => (
               <Input
                 {...field}
+                id="login-identifier-input"
                 size="large"
                 prefix={<User size={18} color="#64748B" />}
-                placeholder="Ví dụ: gv_toan hoặc admin"
+                placeholder="VD: DS-HS-0350, 0900033701 hoặc tên đăng nhập (gv_toan)"
                 status={errors.username ? 'error' : ''}
                 autoComplete="username"
               />
@@ -157,10 +161,17 @@ export const LoginForm: React.FC = () => {
         </Button>
       </form>
 
-      <div style={{ marginTop: 24, textAlign: 'center', fontSize: '13px', color: '#64748B' }}>
+      <div style={{ marginTop: 20, textAlign: 'center', fontSize: '13px', color: '#64748B' }}>
+        <span>Mới nhận mã kích hoạt từ nhà trường? </span>
+        <Link to="/kich-hoat-tai-khoan" style={{ color: '#0B57D0', fontWeight: 700 }}>
+          Kích hoạt tài khoản lần đầu
+        </Link>
+      </div>
+
+      <div style={{ marginTop: 10, textAlign: 'center', fontSize: '13px', color: '#64748B' }}>
         <span>Phụ huynh chưa có tài khoản? </span>
         <Link to="/dang-ky-phu-huynh" style={{ color: '#0B57D0', fontWeight: 700 }}>
-          Đăng ký tại đây
+          Đăng ký bằng SĐT tại đây
         </Link>
       </div>
 

@@ -300,6 +300,15 @@ export const DashboardLayout: React.FC = () => {
     'pho_hieu_truong',
     'giao_vu'
   );
+  // M13: Tài khoản HS & Phụ huynh + Cổng "Con tôi" (không đụng portalMenuAccess.ts)
+  const canViewMyChildren = hasRoleId('guardian', 'parent');
+  const canViewStudentParentAccounts = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'gv_chunhiem'
+  );
 
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
@@ -323,6 +332,12 @@ export const DashboardLayout: React.FC = () => {
   ];
 
   const moduleChildren: NonNullable<MenuProps['items']> = [
+    ...(canViewMyChildren
+      ? [{ key: '/portal/con-toi', icon: <UsersRound size={18} />, label: 'Con tôi' }]
+      : []),
+    ...(canViewStudentParentAccounts
+      ? [{ key: '/portal/tai-khoan-hs-ph', icon: <UserPlus size={18} />, label: 'Tài khoản HS & Phụ huynh' }]
+      : []),
     ...(access.canViewStudentProfiles
       ? [{ key: '/portal/ho-so-hoc-sinh', icon: <IdCard size={18} />, label: 'Hồ sơ học sinh' }]
       : []),
@@ -489,6 +504,8 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewCounseling ? ['/portal/tu-van-tam-ly'] : []),
     ...(canViewClubs ? ['/portal/cau-lac-bo'] : []),
     ...(canViewSdoReports ? ['/portal/bao-cao-so'] : []),
+    ...(canViewMyChildren ? ['/portal/con-toi'] : []),
+    ...(canViewStudentParentAccounts ? ['/portal/tai-khoan-hs-ph'] : []),
   ];
 
   const selectedMenuKey =
@@ -563,6 +580,8 @@ export const DashboardLayout: React.FC = () => {
     if (pathname === '/ho-so') return 'Hồ sơ cá nhân & Bảo mật';
     if (pathname.startsWith('/admin/nguoi-dung')) return 'Quản lý Người dùng & Quyền';
     if (pathname.startsWith('/admin/phong-ban')) return 'Phòng ban & Tổ chuyên môn';
+    if (pathname.startsWith('/portal/con-toi')) return 'Cổng theo dõi Con tôi';
+    if (pathname.startsWith('/portal/tai-khoan-hs-ph')) return 'Tài khoản HS & Phụ huynh';
     if (pathname.startsWith('/portal/ho-so-hoc-sinh')) return 'Hồ sơ học sinh';
     if (pathname.startsWith('/portal/ho-so-can-bo')) return 'Hồ sơ cán bộ';
     if (pathname.startsWith('/portal/to-chuyen-mon')) return 'Tổ chuyên môn & Sinh hoạt';

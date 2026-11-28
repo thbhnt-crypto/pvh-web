@@ -21,6 +21,7 @@ import { Metrics } from '../../components/common/Metrics';
 import { AsyncStateView } from '../../components/common/AsyncStateView';
 import { PrincipalOverview } from './PrincipalOverview';
 import { computePortalMenuAccess } from '../../features/ho-so/portalMenuAccess';
+import { ParentMyChildrenDashboard } from '../../features/tai-khoan-hs-ph/ParentMyChildrenDashboard';
 
 const ROLE_LABELS: Record<string, string> = {
   admin: 'Quản trị viên hệ thống',
@@ -124,8 +125,16 @@ function formatGrantScopeTarget(scopeType: string, scopeId: string): string {
 }
 
 export const PortalDashboardPage: React.FC = () => {
-  const { user } = useAuth();
+  const { user, hasAnyRole } = useAuth();
   const access = computePortalMenuAccess(user);
+  const isGuardian = hasAnyRole(['guardian', 'parent']);
+  const canManageStudentParentAccounts = hasAnyRole([
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'gv_chunhiem',
+  ]);
   const dashboard = useQuery({ queryKey: ['dashboard'], queryFn: () => reportingApi.dashboard() });
 
   const grantColumns: ColumnsType<Grant> = [
@@ -167,6 +176,7 @@ export const PortalDashboardPage: React.FC = () => {
         {dashboard.data && <Metrics values={dashboard.data.counts} />}
       </AsyncStateView>
       {user?.grants.some(g => ['principal', 'hieu_truong', 'pho_hieu_truong'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*') && <PrincipalOverview />}
+      {isGuardian && <ParentMyChildrenDashboard embedded />}
       {/* Welcome Card */}
       <Card
         style={{
@@ -260,6 +270,30 @@ export const PortalDashboardPage: React.FC = () => {
                   </div>
                   <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
                     Quản lý cơ cấu tổ chức, ban giám hiệu, tổ chuyên môn và gán thành viên trưởng/phó tổ.
+                  </p>
+                </Link>
+              </Card>
+            </Col>
+          )}
+
+          {canManageStudentParentAccounts && (
+            <Col xs={24} sm={12} lg={6}>
+              <Card
+                hoverable
+                style={{ borderRadius: 8, border: '1px solid #D9E1EA', height: '100%' }}
+                styles={{ body: { padding: 20 } }}
+              >
+                <Link to="/portal/tai-khoan-hs-ph" style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    <div style={{ padding: 10, borderRadius: 8, backgroundColor: '#EFF6FF', color: '#0B57D0' }}>
+                      <Users size={22} />
+                    </div>
+                    <span style={{ fontWeight: 600, fontSize: '15px', color: '#173B5B' }}>
+                      Tài khoản HS & Phụ huynh
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>
+                    Quản lý tài khoản Mã HS / SĐT phụ huynh, nhập Excel 17 cột, xác nhận liên kết và xuất bảng bàn giao GVCN.
                   </p>
                 </Link>
               </Card>
