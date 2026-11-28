@@ -144,10 +144,25 @@ public final class Tt22GradingDtos {
             String conductResult,
             String title,
             String promotionStatus,
+            Boolean requiresSummerConduct,
+            Boolean requiresRetest,
             Integer excusedAbsences,
             Integer unexcusedAbsences,
             String homeroomComment,
-            Instant lockedAt) {}
+            Instant lockedAt) {
+        public AnnualSummaryDto(
+                String learningResult,
+                String conductResult,
+                String title,
+                String promotionStatus,
+                Integer excusedAbsences,
+                Integer unexcusedAbsences,
+                String homeroomComment,
+                Instant lockedAt) {
+            this(learningResult, conductResult, title, promotionStatus, null, null,
+                    excusedAbsences, unexcusedAbsences, homeroomComment, lockedAt);
+        }
+    }
 
     public record SignoffDto(
             int revision,

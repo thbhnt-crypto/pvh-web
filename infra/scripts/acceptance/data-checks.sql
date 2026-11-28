@@ -174,7 +174,11 @@ qc06_library AS (
             OR (status = 'OVERDUE' AND (late_days <= 0 OR late_days <> (DATE '2026-11-28' - (due_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date)))
             OR (status = 'BORROWED' AND late_days <> 0)
         ) AS late_days_mismatches,
-        (SELECT count(*) FROM lib_media_cache) AS media_cache_rows
+        (SELECT count(*) FROM lib_media_cache) AS media_cache_rows,
+        (SELECT count(*) FROM dept_meeting_attendees dma JOIN dept_meetings dm ON dm.id = dma.meeting_id WHERE dm.status <> 'DONE') AS scheduled_meeting_attendees,
+        (SELECT min(cnt)::int FROM (SELECT count(*) AS cnt FROM departments d LEFT JOIN dept_meetings dm ON dm.department_id = d.id AND dm.status = 'DONE' AND dm.scheduled_at <= TIMESTAMPTZ '2026-11-28 23:59:59+07' WHERE d.type = 'ACADEMIC' AND d.is_active GROUP BY d.id) m) AS min_done_meetings_per_dept,
+        COALESCE((SELECT (value_json->>'oneSubjectAdjustmentGap')::int FROM grading_rules WHERE lower(rule_key) = 'learning_thresholds' ORDER BY effective_from DESC LIMIT 1), 2) AS one_subject_adjustment_gap,
+        (SELECT max(cnt)::int FROM (SELECT count(*) AS cnt FROM timetable_entries WHERE version_id IN (SELECT id FROM pub_tkb) AND teacher_id IS NOT NULL GROUP BY version_id, teacher_id, day_of_week) td) AS max_teacher_periods_per_day
 ),
 -- 5. Exam Bank VNHSGE Counts, MCQ & TF4 Auto-Grading, Score Sums & Official Score Isolation
 mcq_audit AS (
@@ -256,7 +260,7 @@ SELECT jsonb_build_object(
         AND (SELECT mismatches = 0 AND total_checked = 12096 FROM qc02_year)
         AND (SELECT combo_config_mismatches = 0 AND wrong_cd_columns = 0 AND standalone_chuyen_de_gradebooks = 0 FROM qc03_study_topics)
         AND (SELECT teacher_overlaps = 0 AND class_overlaps = 0 AND room_overlaps = 0 AND hard_violations = 0 AND quota_mismatches = 0 FROM qc05_tkb)
-        AND (SELECT duplicate_active_cards = 0 AND duplicate_open_copy_loans = 0 AND late_days_mismatches = 0 AND media_cache_rows = 0 FROM qc06_library)
+        AND (SELECT duplicate_active_cards = 0 AND duplicate_open_copy_loans = 0 AND late_days_mismatches = 0 AND media_cache_rows = 0 AND scheduled_meeting_attendees = 0 AND min_done_meetings_per_dept >= 6 AND one_subject_adjustment_gap = 2 FROM qc06_library)
         AND (SELECT total = 17054 FROM vnhsge_counts)
         AND (SELECT mcq_mismatches = 0 AND total_mcq_answers > 20000 FROM mcq_audit)
         AND (SELECT tf4_mismatches = 0 AND total_tf4_answers > 2000 FROM tf4_audit)

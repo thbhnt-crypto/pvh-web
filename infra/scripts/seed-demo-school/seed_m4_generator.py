@@ -124,20 +124,42 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
                 "reviewed_at": f"2026-09-{8 + p_idx:02d}T10:30:00+07:00" if sp[8] else None,
             })
 
+        # Điều 14 khoản 3 Thông tư 32/2020/TT-BGDĐT (Điều lệ trường THPT): tổ chuyên môn sinh hoạt ít nhất 01 lần trong 02 tuần.
+        # Từ 05/09/2026 đến 28/11/2026 (12 tuần HK1): 6 buổi DONE (2 tuần/lần, đủ biên bản + điểm danh) + 1 buổi SCHEDULED (05/12/2026, chưa có biên bản & chưa điểm danh).
         meeting_specs = [
             (1, "2026-09-12T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
-             f"Họp đầu năm học 2026–2027 ({dept_id})",
-             "Thống nhất quy chế chuyên môn, phân công giảng dạy và kế hoạch năm học.",
-             "100% thành viên biểu quyết thông qua phân phối chương trình và tiêu chí kiểm tra TX/GK/CK.",
+             f"Họp đầu năm học – Tuần 2 ({dept_id})",
+             "Thống nhất quy chế chuyên môn, phân công giảng dạy và kế hoạch giáo dục của tổ năm học 2026–2027.",
+             "100% thành viên biểu quyết thông qua phân phối chương trình, cụm chuyên đề lựa chọn và tiêu chí ĐĐGtx.",
              "DONE", deputy),
-            (2, "2026-10-17T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
-             f"Sinh hoạt chuyên môn tháng 10/2026 ({dept_id})",
-             "Duyệt ma trận đề kiểm tra giữa học kỳ I và dự giờ chuyên đề đổi mới phương pháp.",
-             "Tổ trưởng kết luận ma trận đề GK1, phân công phản biện chéo và thống nhất hướng dẫn chấm.",
+            (2, "2026-09-26T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
+             f"Sinh hoạt chuyên môn định kỳ – Tuần 4 ({dept_id})",
+             "Nghiên cứu bài học khối 10 CT GDPT 2018 và rà soát tiến độ nhập điểm thường xuyên đợt 1.",
+             "Thống nhất thiết kế hoạt động khởi động – vận dụng thực tiễn và phân công dạy minh họa tuần 5.",
              "DONE", m0),
-            (3, "2026-12-12T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
-             f"Sinh hoạt chuyên môn tháng 12/2026 ({dept_id})",
-             "Rà soát tiến độ chương trình học kỳ I và chuẩn bị đề kiểm tra cuối kỳ I.",
+            (3, "2026-10-10T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
+             f"Sinh hoạt chuyên môn định kỳ – Tuần 6 ({dept_id})",
+             "Xây dựng ma trận, bản đặc tả đề kiểm tra giữa học kỳ I cho 3 khối 10, 11, 12.",
+             "Tổ trưởng chốt ma trận đề GK1, phân công ra đề và phản biện chéo bảo mật trong tổ.",
+             "DONE", deputy),
+            (4, "2026-10-24T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
+             f"Sinh hoạt chuyên môn định kỳ – Tuần 8 ({dept_id})",
+             "Rút kinh nghiệm tiết dạy minh họa cụm chuyên đề học tập và chuẩn bị coi, chấm kiểm tra giữa kỳ I.",
+             "Góp ý hoàn thiện học liệu số dùng chung của tổ; thống nhất biểu điểm chi tiết phần tự luận GK1.",
+             "DONE", m0),
+            (5, "2026-11-07T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
+             f"Sinh hoạt chuyên môn định kỳ – Tuần 10 ({dept_id})",
+             "Phân tích phổ điểm giữa học kỳ I, lập danh sách phụ đạo học sinh cần hỗ trợ và phát động thao giảng 20/11.",
+             "Hoàn tất thống kê kết quả GK1; phân công giáo viên kèm cặp học sinh có điểm dưới 5,0.",
+             "DONE", deputy),
+            (6, "2026-11-21T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
+             f"Sinh hoạt chuyên môn định kỳ – Tuần 12 ({dept_id})",
+             "Tổng kết hội giảng chào mừng Ngày Nhà giáo Việt Nam 20/11 và duyệt ngân hàng câu hỏi ôn tập cuối kỳ I.",
+             "Biểu dương các tiết thao giảng đạt loại Tốt; duyệt bổ sung câu hỏi ôn tập lên ngân hàng đề của tổ.",
+             "DONE", m0),
+            (7, "2026-12-05T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",
+             f"Sinh hoạt chuyên môn định kỳ – Tuần 14 ({dept_id})",
+             "Rà soát tiến độ chương trình học kỳ I và thống nhất ma trận đề kiểm tra cuối học kỳ I.",
              None,
              "SCHEDULED", deputy),
         ]
@@ -154,19 +176,20 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
                 "secretary": sec,
                 "created_by": head,
             })
-            for mem_idx, mem in enumerate(members):
-                att = "PRESENT"
-                note = None
-                if m_no == 2 and mem_idx == len(members) - 1:
-                    att = "EXCUSED"
-                    note = "Tham gia tập huấn chuyên môn cụm trường THPT"
-                dept_attendees.append({
-                    "department_id": dept_id,
-                    "meeting_no": m_no,
-                    "username": mem["username"],
-                    "attendance": att,
-                    "note": note,
-                })
+            if m_status == "DONE":
+                for mem_idx, mem in enumerate(members):
+                    att = "PRESENT"
+                    note = None
+                    if m_no in (2, 5) and mem_idx == len(members) - 1:
+                        att = "EXCUSED"
+                        note = "Tham gia tập huấn chuyên môn cụm trường THPT"
+                    dept_attendees.append({
+                        "department_id": dept_id,
+                        "meeting_no": m_no,
+                        "username": mem["username"],
+                        "attendance": att,
+                        "note": note,
+                    })
 
     # 2. Physical Book Titles (300 = 219 SGK + 81 Reference/Literature) & Copies (1,000)
     book_titles = []
@@ -422,13 +445,22 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
             "notes": None,
         })
 
-    # 4b. 72 currently BORROWED loans (distinct copies DS-BC-0401..0472, distinct active cards 0..71)
+    # 4b. 72 currently BORROWED loans:
+    # - 36 SGK copies (DS-BC-0401..0436) borrowed for the whole school year -> due_at = 2027-05-31
+    # - 36 reference/literature copies (DS-BC-0761..0796) borrowed for 14 days -> due_at = b_date + 14 days
     for i in range(72):
         loan_no = len(loans) + 1
         c_no = active_student_cards[i]
-        b_date = date(2026, 11, 20) + timedelta(days=i % 7)
-        due_date = b_date + timedelta(days=14)  # 2026-12-04 .. 2026-12-10 (> 2026-11-28)
-        barcode = f"DS-BC-{401 + i:04d}"
+        if i < 36:
+            b_date = date(2026, 9, 8) + timedelta(days=i % 10)
+            due_date = date(2027, 5, 31)
+            barcode = f"DS-BC-{401 + i:04d}"
+            renew_c = 0
+        else:
+            b_date = date(2026, 11, 20) + timedelta(days=i % 7)
+            due_date = b_date + timedelta(days=14)  # 2026-12-04 .. 2026-12-10 (> 2026-11-28)
+            barcode = f"DS-BC-{761 + (i - 36):04d}"
+            renew_c = 1 if i % 10 == 0 else 0
         copy_by_barcode[barcode]["status"] = "BORROWED"
         loans.append({
             "loan_no": loan_no,
@@ -438,7 +470,7 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
             "borrowed_at": f"{b_date.isoformat()}T09:00:00+07:00",
             "due_at": f"{due_date.isoformat()}T16:30:00+07:00",
             "returned_at": None,
-            "renew_count": 1 if i % 10 == 0 else 0,
+            "renew_count": renew_c,
             "return_condition": None,
             "late_days": 0,
             "status": "BORROWED",
@@ -446,7 +478,7 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
             "notes": None,
         })
 
-    # 4c. 30 currently OVERDUE loans (distinct copies DS-BC-0501..0530, distinct cards: 6 locked + 24 active[100..123])
+    # 4c. 30 currently OVERDUE reference loans (distinct copies DS-BC-0801..0830, distinct cards: 6 locked + 24 active[100..123])
     overdue_cards = overdue_eligible_cards + active_student_cards[100:124]
     for i in range(30):
         loan_no = len(loans) + 1
@@ -455,7 +487,7 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
         due_date = b_date + timedelta(days=14)  # 2026-11-09 .. 2026-11-20 (< 2026-11-28)
         late = (anchor_today - due_date).days
         assert late > 0
-        barcode = f"DS-BC-{501 + i:04d}"
+        barcode = f"DS-BC-{801 + i:04d}"
         copy_by_barcode[barcode]["status"] = "BORROWED"
         loans.append({
             "loan_no": loan_no,
@@ -470,17 +502,17 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
             "late_days": late,
             "status": "OVERDUE",
             "handled_by": librarian,
-            "notes": "Quá hạn trả sách giáo khoa/tham khảo",
+            "notes": "Quá hạn trả sách tham khảo",
         })
 
-    # 4d. 8 LOST loans (distinct copies DS-BC-0601..0608)
+    # 4d. 8 LOST reference loans (distinct copies DS-BC-0851..0858)
     for i in range(8):
         loan_no = len(loans) + 1
         c_no = active_student_cards[150 + i]
         b_date = date(2026, 9, 25) + timedelta(days=i * 2)
         due_date = b_date + timedelta(days=14)
         late = (date(2026, 10, 28) - due_date).days
-        barcode = f"DS-BC-{601 + i:04d}"
+        barcode = f"DS-BC-{851 + i:04d}"
         copy_by_barcode[barcode]["status"] = "LOST"
         loans.append({
             "loan_no": loan_no,

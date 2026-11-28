@@ -247,6 +247,7 @@ public final class TranscriptHtmlRenderer {
             case "LEN_LOP" -> "Được lên lớp";
             case "REN_LUYEN_HE" -> "Rèn luyện trong hè";
             case "KIEM_TRA_LAI" -> "Kiểm tra, đánh giá lại";
+            case "REN_LUYEN_HE_VA_KIEM_TRA_LAI" -> "Rèn luyện trong hè và kiểm tra, đánh giá lại";
             case "O_LAI" -> "Không được lên lớp";
             default -> esc(promo);
         };

@@ -131,15 +131,25 @@ class DepartmentAndAffairsIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("APPROVED_BY_VP"));
 
-        // Họp tổ & biên bản + điểm danh -> Báo cáo tổ
+        // Họp tổ & biên bản + điểm danh -> Báo cáo tổ (buổi SCHEDULED chưa có điểm danh và chặn ghi biên bản sớm)
         String meetRes = mvc.perform(with(post("/api/v1/departments/TO_TOAN/meetings").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"scheduledAt":"2026-10-10T07:00:00Z","location":"Phòng Toán","title":"Họp tháng 10","agenda":"Thống nhất đề GK1","secretaryId":%d}
                                 """.formatted(teacherToan)), pHeadToan))
                 .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("SCHEDULED"))
+                .andExpect(jsonPath("$.data.attendees").isEmpty())
                 .andReturn().getResponse().getContentAsString();
         long meetingId = json.readTree(meetRes).get("data").get("id").asLong();
+
+        mvc.perform(with(put("/api/v1/departments/TO_TOAN/meetings/" + meetingId).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"version":0,"status":"SCHEDULED","attendees":[{"userId":%d,"attendance":"PRESENT"}]}
+                                """.formatted(headToan)), pTeacherToan))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("MEETING_NOT_HELD"));
 
         mvc.perform(with(put("/api/v1/departments/TO_TOAN/meetings/" + meetingId).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -148,7 +158,8 @@ class DepartmentAndAffairsIntegrationTest extends AbstractIntegrationTest {
                                  "attendees":[{"userId":%d,"attendance":"PRESENT"},{"userId":%d,"attendance":"EXCUSED","note":"Coi thi"}]}
                                 """.formatted(headToan, teacherToan)), pTeacherToan))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.status").value("DONE"));
+                .andExpect(jsonPath("$.data.status").value("DONE"))
+                .andExpect(jsonPath("$.data.attendees.length()").value(2));
 
         mvc.perform(with(get("/api/v1/departments/TO_TOAN/report").param("academicYearId", Long.toString(yearId)), pHeadToan))
                 .andExpect(status().isOk())

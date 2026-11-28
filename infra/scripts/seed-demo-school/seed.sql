@@ -473,22 +473,24 @@ ON CONFLICT(student_id, academic_year_id, revision) DO NOTHING;
 
 -- 3. Persist Timetable Constraints, Requirements, Unavailability & Solver Versions for 2026–2027 HK1 & HK2
 INSERT INTO timetable_constraints(term_id, constraint_key, params_json, is_hard, weight)
-SELECT t.id, dc.ckey, '{}'::jsonb, dc.is_hard, dc.weight
+SELECT t.id, dc.ckey, dc.pjson::jsonb, dc.is_hard, dc.weight
 FROM ds_term_map t
 CROSS JOIN (VALUES
-    ('CLASS_OVERLAP', true, 100),
-    ('TEACHER_OVERLAP', true, 100),
-    ('ROOM_OVERLAP', true, 100),
-    ('TEACHER_UNAVAILABLE', true, 100),
-    ('FIXED_PERIODS', true, 100),
-    ('MAX_PERIODS_PER_SESSION', true, 100),
-    ('SPLIT_TWO', false, 3),
-    ('DOUBLE_PERIOD', false, 3),
-    ('TEACHER_GAP', false, 2),
-    ('BALANCE_DAYS', false, 1)
-) AS dc(ckey, is_hard, weight)
+    ('CLASS_OVERLAP', '{}', true, 100),
+    ('TEACHER_OVERLAP', '{}', true, 100),
+    ('ROOM_OVERLAP', '{}', true, 100),
+    ('TEACHER_UNAVAILABLE', '{}', true, 100),
+    ('FIXED_PERIODS', '{}', true, 100),
+    ('MAX_PERIODS_PER_SESSION', '{}', true, 100),
+    ('SPLIT_TWO', '{}', false, 3),
+    ('DOUBLE_PERIOD', '{}', false, 3),
+    ('TEACHER_GAP', '{}', false, 2),
+    ('TEACHER_MAX_PER_DAY', '{"maxPerDay":7,"maxPerSession":5}', false, 2),
+    ('BALANCE_DAYS', '{}', false, 1)
+) AS dc(ckey, pjson, is_hard, weight)
 WHERE t.y = 2026
-ON CONFLICT(term_id, constraint_key) DO NOTHING;
+ON CONFLICT(term_id, constraint_key) DO UPDATE
+SET params_json = EXCLUDED.params_json, weight = EXCLUDED.weight;
 
 INSERT INTO timetable_requirements(term_id, class_id, subject_id, teacher_id, periods_per_week, prefer_double, room_type)
 SELECT ta.term_id, ta.class_id, ta.subject_id, ta.teacher_id,
@@ -543,10 +545,20 @@ SELECT nv.version_id, v.constraint_key, v.severity, v.detail_json::jsonb
 FROM ds_stage_tkb_violations v
 JOIN ds_new_tkb_versions nv ON nv.term_no = v.term_no;
 
--- 4. Ensure TT22 study-topic term rule in grading_rules (Part H)
+-- 4. Ensure TT22 study-topic term rule & Điều 9 khoản 3 single-subject adjustment (oneSubjectAdjustmentGap = 2)
 INSERT INTO grading_rules(rule_key, effective_from, value_json)
 VALUES ('chuyen_de_tx_terms', DATE '2021-09-05', '[1, 2]'::jsonb)
 ON CONFLICT (rule_key, effective_from) DO NOTHING;
+
+UPDATE grading_rules
+SET value_json = jsonb_set(value_json, '{oneSubjectAdjustmentGap}', '2'::jsonb)
+WHERE lower(rule_key) = 'learning_thresholds'
+  AND effective_from = DATE '2021-09-05'
+  AND COALESCE((value_json->>'oneSubjectAdjustmentGap')::int, 2) <> 2;
+
+INSERT INTO lib_settings (key, value_json, updated_at)
+VALUES ('circulation_policy', '{"sgkDueMode":"ACADEMIC_YEAR_END","studentCardExpiryMode":"ACADEMIC_YEAR_END"}'::jsonb, TIMESTAMPTZ '2026-11-28 00:00:00+07')
+ON CONFLICT (key) DO UPDATE SET value_json = EXCLUDED.value_json, updated_at = EXCLUDED.updated_at;
 
 -- 5. Persist M4 V33 Digital Library Catalogue (190 GDL books, 219 SGK, 8 OpenStax resources)
 INSERT INTO lib_categories (id, name, ordinal)

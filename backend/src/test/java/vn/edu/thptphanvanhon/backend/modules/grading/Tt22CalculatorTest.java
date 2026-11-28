@@ -78,15 +78,44 @@ class Tt22CalculatorTest {
     }
 
     @Test
-    void adjustsSingleSubjectDropAndAppliesConductAndPromotion() {
-        List<Result> results = new ArrayList<>();
+    void enforcesTt22Article9Clause3SingleSubjectAdjustmentAndCombinedSummerPromotion() {
+        // Ca 1 (Khoản 3 Điều 9 TT22/2021): Tốt -> Chưa đạt chỉ do 1 môn < 3.5 => nâng lên mức liền kề của Chưa đạt là Đạt
+        List<Result> totToChuaDat = new ArrayList<>();
         for (int i = 0; i < 6; i++) {
-            results.add(new Result(number("8.5"), null, true));
+            totToChuaDat.add(new Result(number("8.5"), null, true));
         }
-        results.add(new Result(number("3.0"), null, true));
-        assertThat(learning(results, LEARNING)).isEqualTo(Level.DAT);
-        results.add(new Result(number("3.0"), null, true));
-        assertThat(learning(results, LEARNING)).isEqualTo(Level.CHUA_DAT);
+        totToChuaDat.add(new Result(number("3.0"), null, true));
+        assertThat(learning(totToChuaDat, LEARNING)).isEqualTo(Level.DAT);
+
+        // Ca 2 (Khoản 3 Điều 9 TT22/2021): Tốt -> Đạt chỉ do 1 môn (4.0 thuộc [3.5, 5.0) hoặc 1 môn nhận xét Chưa đạt) => nâng lên Khá
+        List<Result> totToDatByScore = new ArrayList<>();
+        for (int i = 0; i < 6; i++) {
+            totToDatByScore.add(new Result(number("8.5"), null, true));
+        }
+        totToDatByScore.add(new Result(number("4.0"), null, true));
+        assertThat(learning(totToDatByScore, LEARNING)).isEqualTo(Level.KHA);
+
+        List<Result> totToDatByComment = new ArrayList<>();
+        for (int i = 0; i < 6; i++) {
+            totToDatByComment.add(new Result(number("8.5"), null, true));
+        }
+        totToDatByComment.add(new Result(null, Comment.CHUA_DAT, true));
+        assertThat(learning(totToDatByComment, LEARNING)).isEqualTo(Level.KHA);
+
+        // Ca 3 (Khoản 3 Điều 9 TT22/2021): Khá -> Chưa đạt chỉ do 1 môn < 3.5 => nâng lên Đạt
+        List<Result> khaToChuaDat = new ArrayList<>();
+        for (int i = 0; i < 6; i++) {
+            khaToChuaDat.add(new Result(number("7.0"), null, true));
+        }
+        khaToChuaDat.add(new Result(number("3.0"), null, true));
+        assertThat(learning(khaToChuaDat, LEARNING)).isEqualTo(Level.DAT);
+
+        // Ca 4: Tụt do 2 môn học => KHÔNG được điều chỉnh
+        totToChuaDat.add(new Result(number("3.0"), null, true));
+        assertThat(learning(totToChuaDat, LEARNING)).isEqualTo(Level.CHUA_DAT);
+        totToDatByScore.add(new Result(number("4.2"), null, true));
+        assertThat(learning(totToDatByScore, LEARNING)).isEqualTo(Level.DAT);
+
         assertThat(yearConduct(Level.CHUA_DAT, Level.TOT)).isEqualTo(Level.KHA);
         assertThat(yearConduct(Level.TOT, Level.DAT)).isEqualTo(Level.KHA);
         assertThat(yearConduct(Level.CHUA_DAT, Level.KHA)).isEqualTo(Level.DAT);
@@ -94,6 +123,8 @@ class Tt22CalculatorTest {
         assertThat(promotion(Level.TOT, Level.TOT, 46, PROMOTION)).isEqualTo(Promotion.O_LAI);
         assertThat(promotion(Level.TOT, Level.CHUA_DAT, 0, PROMOTION)).isEqualTo(Promotion.REN_LUYEN_HE);
         assertThat(promotion(Level.CHUA_DAT, Level.DAT, 0, PROMOTION)).isEqualTo(Promotion.KIEM_TRA_LAI);
+        // TT22 Điều 12–14: cả rèn luyện Chưa đạt và học tập Chưa đạt (nghỉ <= 45 buổi) -> vừa rèn luyện hè vừa kiểm tra lại
+        assertThat(promotion(Level.CHUA_DAT, Level.CHUA_DAT, 10, PROMOTION)).isEqualTo(Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI);
     }
 
     private static BigDecimal number(String value) {

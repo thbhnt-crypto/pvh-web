@@ -560,6 +560,7 @@ def cleanup_kt_artifacts(db: PsqlRunner) -> None:
         DELETE FROM document_access_rules WHERE document_id IN (SELECT id FROM documents WHERE title LIKE 'KT %');
         DELETE FROM document_revisions WHERE document_id IN (SELECT id FROM documents WHERE title LIKE 'KT %');
         DELETE FROM documents WHERE title LIKE 'KT %';
+        DELETE FROM stored_files WHERE original_name LIKE 'kt-%' OR original_name LIKE 'KT-%';
 
         DELETE FROM administrative_request_messages WHERE request_id IN (SELECT id FROM administrative_requests WHERE full_name LIKE 'KT %');
         DELETE FROM administrative_attachments WHERE request_id IN (SELECT id FROM administrative_requests WHERE full_name LIKE 'KT %');
@@ -1437,13 +1438,21 @@ def run_suite(base_url: str, db: PsqlRunner, out_dir: Path) -> int:
     mtg_id = (c1_hop.json().get("data") or {}).get("id")
     r.check_case("C1", c1_hop.status == 201 and mtg_id is not None, "R-TT", "POST", "/api/v1/departments/TO_TOAN/meetings", c1_hop, f"Tổ trưởng tạo lịch họp tổ chuyên môn (id={mtg_id}).")
     c2_hop = clients["R-TT"].request("POST", "/api/v1/departments/TO_TOAN/meetings", {"scheduledAt": "2026-12-15T08:00:00Z", "agenda": ""})
-    r.check_case("C2", c2_hop.status == 400, "R-TT", "POST", "/api/v1/departments/TO_TOAN/meetings", c2_hop, "Chặn tạo buổi họp thiếu nội dung chương trình họp (400).")
+    c2_hop_sched_att = clients["R-TT"].request("PUT", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}", {
+        "version": 0, "status": "SCHEDULED", "minutes": "Biên bản khi chưa họp"
+    })
+    r.check_case("C2", c2_hop.status == 400 and c2_hop_sched_att.status == 400, "R-TT", "POST/PUT", "/api/v1/departments/TO_TOAN/meetings", c2_hop,
+                 "Chặn tạo buổi họp thiếu chương trình (400) và chặn ghi biên bản/điểm danh khi buổi họp còn SCHEDULED (400 MEETING_NOT_HELD).")
     r.kad_case("C3", "Tổ chuyên môn có thể tổ chức nhiều phiên họp chuyên đề.")
     r1_hop = clients["R-TT"].request("GET", "/api/v1/departments/TO_TOAN/meetings")
     r2_hop = clients["R-TT"].request("GET", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}")
-    r.check_case("R1", r1_hop.status == 200 and len(r1_hop.json().get("data", [])) >= 2, "R-TT", "GET", "/api/v1/departments/TO_TOAN/meetings", r1_hop, "Xem danh sách sinh hoạt tổ chuyên môn.")
-    r.check_case("R2", r2_hop.status == 200 and len((r2_hop.json().get("data") or {}).get("attendees", [])) >= 5,
-                 "R-TT", "GET", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}", r2_hop, "Xem chi tiết biên bản và danh sách điểm danh giáo viên dự họp.")
+    done_hop_list = [m for m in (r1_hop.json().get("data") or []) if m.get("status") == "DONE"]
+    r.check_case("R1", r1_hop.status == 200 and len(done_hop_list) >= 6, "R-TT", "GET", "/api/v1/departments/TO_TOAN/meetings", r1_hop,
+                 "Xem danh sách sinh hoạt tổ chuyên môn (đủ >= 6 buổi DONE 2 tuần/lần theo TT32/2020 Điều 14.3).")
+    r.check_case("R2", r2_hop.status == 200 and len((r2_hop.json().get("data") or {}).get("attendees", [])) == 0
+                 and bool(done_hop_list) and len(done_hop_list[0].get("attendees", [])) >= 5,
+                 "R-TT", "GET", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}", r2_hop,
+                 "Buổi SCHEDULED chưa có điểm danh (0 dòng); buổi DONE có đủ biên bản và danh sách điểm danh giáo viên.")
     u1_hop = clients["R-TT"].request("PUT", f"/api/v1/departments/TO_TOAN/meetings/{mtg_id}", {
         "version": 0, "minutes": "100% giáo viên thống nhất cấu trúc đề thi.", "status": "DONE"
     })
@@ -2265,6 +2274,13 @@ def run_suite(base_url: str, db: PsqlRunner, out_dir: Path) -> int:
 
     print("[4/4] Cleaning up all kt_ / KT- records & writing evidence files ...")
     cleanup_kt_artifacts(db)
+    # Also remove any orphaned UUID files on disk not present in stored_files
+    live_ids = set(db.query_json("SELECT COALESCE(json_agg(id::text), '[]'::json) FROM stored_files") or [])
+    for up_root in [Path("data/uploads"), Path("backend/data/uploads")]:
+        if up_root.is_dir():
+            for f in up_root.iterdir():
+                if f.is_file() and f.name not in live_ids:
+                    f.unlink(missing_ok=True)
 
     api_dir = out_dir / "api"
     api_dir.mkdir(parents=True, exist_ok=True)

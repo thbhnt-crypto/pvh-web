@@ -252,5 +252,23 @@ class PortalModerationIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isBadRequest());
+
+        // LOI-BE-12 (AGY-GY-04): POST /api/v1/academic-years and /terms without isCurrent defaults to false (201 Created)
+        mockMvc.perform(post("/api/v1/academic-years")
+                        .with(authentication(gvuAuth))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"KT-NAM-NO-ISCURRENT\",\"startDate\":\"2029-09-05\",\"endDate\":\"2030-05-31\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.isCurrent").value(false));
+        Long ktYearId = jdbc.queryForObject("SELECT id FROM academic_years WHERE name = 'KT-NAM-NO-ISCURRENT'", Long.class);
+
+        mockMvc.perform(post("/api/v1/academic-years/" + ktYearId + "/terms")
+                        .with(authentication(gvuAuth))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"HK1 2029-2030\",\"termNumber\":1,\"startDate\":\"2029-09-05\",\"endDate\":\"2030-01-15\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.isCurrent").value(false));
     }
 }

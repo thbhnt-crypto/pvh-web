@@ -560,14 +560,7 @@ public class DepartmentWorkService {
                 """, Long.class, deptId, title, Timestamp.from(req.scheduledAt()),
                 nullableString(req.location(), 200), req.agenda().trim(), secretaryId, viewer.getId());
 
-        jdbc.update("""
-                INSERT INTO dept_meeting_attendees (meeting_id, user_id, attendance)
-                SELECT ?, dm.user_id, 'PRESENT'
-                FROM department_members dm
-                WHERE dm.department_id = ?
-                ON CONFLICT DO NOTHING
-                """, id, deptId);
-
+        // Buổi họp mới tạo ở trạng thái SCHEDULED (chưa diễn ra): chưa có biên bản và chưa điểm danh có mặt/vắng
         recordAudit(viewer, "DEPT_MEETING_CREATE", "DEPT_MEETING", String.valueOf(id), "{\"deptId\":\"" + deptId + "\"}");
         return loadMeeting(deptId, id);
     }
@@ -594,6 +587,16 @@ public class DepartmentWorkService {
         if (!MEETING_STATUSES.contains(status)) {
             throw badRequest("INVALID_MEETING_STATUS", "Trạng thái buổi họp không hợp lệ: " + status);
         }
+        if (!"DONE".equals(status)) {
+            if ((req.minutes() != null && !req.minutes().isBlank()) || req.minutesFileId() != null) {
+                throw badRequest("MEETING_NOT_HELD", "Buổi họp chưa diễn ra (" + status + ") không được ghi biên bản.");
+            }
+            if (req.attendees() != null && !req.attendees().isEmpty()) {
+                throw badRequest("MEETING_NOT_HELD", "Buổi họp chưa diễn ra (" + status + ") không được điểm danh có mặt/vắng.");
+            }
+            minutes = null;
+            minutesFileId = null;
+        }
         Long secretaryId = req.secretaryId() != null ? req.secretaryId() : current.secretaryId();
         if (secretaryId != null && !isUserInDept(secretaryId, deptId)) {
             throw badRequest("INVALID_SECRETARY", "Thư ký buổi họp phải là thành viên của tổ.");
@@ -610,7 +613,9 @@ public class DepartmentWorkService {
             throw versionConflict("Buổi họp đã được cập nhật ở phiên khác. Vui lòng tải lại.");
         }
 
-        if (req.attendees() != null) {
+        if (!"DONE".equals(status)) {
+            jdbc.update("DELETE FROM dept_meeting_attendees WHERE meeting_id = ?", meetingId);
+        } else if (req.attendees() != null) {
             for (var att : req.attendees()) {
                 String code = att.attendance().trim().toUpperCase(Locale.ROOT);
                 if (!ATTENDANCE_VALUES.contains(code)) {

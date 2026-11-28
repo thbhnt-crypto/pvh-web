@@ -41,8 +41,21 @@ public class TermDtos {
         @NotNull(message = "End date is required")
         private LocalDate endDate;
 
+        @Builder.Default
         @com.fasterxml.jackson.annotation.JsonProperty("isCurrent")
-        private boolean current;
+        private Boolean current = Boolean.FALSE;
+
+        public CreateTermRequest(String name, int termNumber, LocalDate startDate, LocalDate endDate, boolean current) {
+            this.name = name;
+            this.termNumber = termNumber;
+            this.startDate = startDate;
+            this.endDate = endDate;
+            this.current = current;
+        }
+
+        public boolean isCurrent() {
+            return Boolean.TRUE.equals(current);
+        }
     }
 
     @Data

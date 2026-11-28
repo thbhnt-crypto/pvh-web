@@ -478,6 +478,8 @@ public class SeedM3Engine {
                 int totalExc = abs1[0] + abs2[0];
                 int totalUnexc = abs1[1] + abs2[1];
                 Promotion promo = Tt22Calculator.promotion(annualLearn, annualCond, totalExc + totalUnexc, PROMOTION_RULES);
+                String dbPromo = promo == null ? "\\N"
+                        : (promo == Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI ? Promotion.REN_LUYEN_HE.name() : promo.name());
 
                 stuYearBuf.append(enr.student()).append('\t')
                         .append(cs.year()).append('\t')
@@ -487,7 +489,7 @@ public class SeedM3Engine {
                         .append(totalExc).append('\t').append(totalUnexc).append('\t')
                         .append(cmt2).append('\t')
                         .append(annualAward == null ? "\\N" : annualAward.name()).append('\t')
-                        .append(promo == null ? "\\N" : promo.name()).append('\t')
+                        .append(dbPromo).append('\t')
                         .append(yLockTs).append('\n');
 
                 signoffBuf.append(enr.student()).append('\t')
@@ -541,7 +543,8 @@ public class SeedM3Engine {
                 new Unavailable(teacherIndex.get(sampleTeacher1), new Slot(3, Session.MORNING, 4)),
                 new Unavailable(teacherIndex.get(sampleTeacher2), new Slot(5, Session.MORNING, 3))
         );
-        Map<String, Integer> weights = Map.of("SPLIT_TWO", 3, "DOUBLE_PERIOD", 3, "TEACHER_GAP", 2, "BALANCE_DAYS", 1);
+        Map<String, Integer> weights = Map.of(
+                "SPLIT_TWO", 3, "DOUBLE_PERIOD", 3, "TEACHER_GAP", 2, "TEACHER_MAX_PER_DAY", 2, "BALANCE_DAYS", 1);
 
         TimetableSolver solver = new TimetableSolver();
         Problem problem = new Problem(solverClasses, solverRooms, solverReqs, unavailable, List.of(), weights);
