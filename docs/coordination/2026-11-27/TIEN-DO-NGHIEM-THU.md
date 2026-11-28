@@ -1,6 +1,6 @@
 # Tiến độ theo tiêu chí Kế hoạch 3 (Claude cập nhật sau mỗi lần gộp mốc)
 
-Cập nhật: 2026-11-28 06:50 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
+Cập nhật: 2026-11-28 07:20 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
 
 Ký hiệu: ✅ đạt (đã kiểm trên master) · 🟡 một phần / đạt sơ bộ, còn phải kiểm khi nghiệm thu · 🔧 đang làm · ⬜ chưa bắt đầu.
 Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cuối (Kế hoạch 4), có ảnh minh chứng.
@@ -54,7 +54,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 |---|---|---|---|
 | TCM-01..04 | 🟡 | Backend đã gộp: 8 tổ đủ tổ trưởng/tổ phó, 0 GV 2 tổ, luồng duyệt + từ chối/gửi lại, tổ trưởng chỉ tổ mình (Claude kiểm 403). Giao diện đã gộp (AGY-M4), e2e trên 8080 đạt | nghiệm thu đợt 6 |
 | TV-01..06 | 🟡 | Backend đã gộp: 190/219/8, 300 đầu sách/1.000 bản, 562 thẻ, mượn/trả/quá hạn/late_days; HS không xuất sách tại quầy (403). Giao diện đã gộp (AGY-M4), e2e trên 8080 đạt | nghiệm thu đợt 6 |
-| NHD-01..06 | 🔧 | AGY-BE-M5 đang làm; nguồn VNHSGE đã kiểm: 17.054 câu, 9 môn, giấy phép nghiên cứu/học thuật kèm trích dẫn | AGY-BE-M5 |
+| NHD-01..06 | 🟡 | **Backend đã gộp** (AGY-BE-M5): 17.054 câu VNHSGE khớp nguồn từng môn (ghi nguồn + trích dẫn arXiv:2305.12199), ảnh không chép vào hệ thống; Claude kiểm chấm MCQ 24.864/24.864 đúng, tổng điểm 1.512/1.512 lượt khớp, 0 HS làm đề lớp khác, 0 điểm ôn tập trong sổ. Giao diện: AGY-M5 | AGY-M5 |
 
 ## Dữ liệu (DL)
 | Mã | Trạng thái | Ghi chú |
@@ -64,8 +64,11 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | DL-10..11 | ✅ | Bản chính: verify đạt; Claude kiểm độc lập 0 bản trùng lượt, 0 người 2 thẻ, late_days 311/311 khớp |
 
 ## Tóm tắt
-- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 36 (đã làm, còn giao diện AGY-M4 / e2e trên API thật / kiểm khi nghiệm thu) · 🔧 6 (NHD-01..06, AGY-BE-M5) · ⬜ 3 (TH-10, TH-11, DT-03).
+- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 42 (lõi đã gộp, còn giao diện ngân hàng đề AGY-M5 / chuyển hẳn thư viện / kiểm khi nghiệm thu) · ⬜ 3 (TH-10, TH-11, DT-03).
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
+
+## Dữ liệu bản chính (V35, 07:30)
+DL-01..18 đạt: 504 HS đang học, 336 đã tốt nghiệp, 52 cán bộ, 252 PH, 142.477 dòng điểm, 696 tiết TKB, 300 đầu sách/1.000 bản, 562 thẻ, 420 lượt mượn giấy, 600 lượt mượn số, 17.054 câu VNHSGE, 32 đề GV, 1.512 lượt làm bài.
 
 ## Lỗi phát hiện và đã sửa
 - **2026-11-28 04:05, cầu thư viện chặn POST qua 5173** (`d3b2e89`): từ lúc tích hợp, chat, đăng ký/đăng nhập, mượn sách và lưu vị trí đọc của `/thu-vien-so/` bị 403 khi mở qua 127.0.0.1:5173; các API GET vẫn chạy bình thường. Kiểm tra parity trước đó chỉ phủ GET nên không bắt được. Đã sửa và thử lại. **Đợt nghiệm thu phải thử cả thao tác POST** (chat, đăng ký, đăng nhập, mượn, lưu vị trí) qua 5173, không chỉ GET.
@@ -79,6 +82,9 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | Học liệu OpenStax (PDF) | `/resources/catalog` | **8** |
 | **Tổng** | | **417 đầu sách/tài liệu** (chưa tính tin tức thư viện) |
 Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy theo trang từ taphuan.nxbgd.vn khi đọc.
+
+## Lưu ý khi cài trên máy khác
+- Bộ dữ liệu VNHSGE để **ngoài repo** (`EXAMBANK_VNHSGE_DIR`, mặc định `C:/pvh-native/datasets/vnhsge`): máy mới phải tải từ github.com/Xdao85/VNHSGE theo `infra/scripts/import-vnhsge/README.md` — đưa vào hướng dẫn cài đặt ở đợt 6.
 
 ## Cần thầy cô xác nhận trước nghiệm thu
 1. Ngưỡng xếp loại học tập/rèn luyện, danh hiệu theo TT22 và thay đổi nếu có của Thông tư 89/2026.

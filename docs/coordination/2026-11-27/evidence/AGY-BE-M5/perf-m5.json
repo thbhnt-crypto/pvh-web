@@ -1,0 +1,10 @@
+{
+  "slaMs": 2000,
+  "matrixGenerate40QuestionsMs": 118.41,
+  "assignExamMs": 46.4,
+  "startAttempt40QuestionsMs": 36.36,
+  "submitAndAutoGrade40QuestionsMs": 57.44,
+  "statistics40QuestionsBy42StudentsMs": 24.63,
+  "statistics40QuestionsBy168StudentsMs": 31.21,
+  "allUnder2Seconds": true
+}

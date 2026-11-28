@@ -80,6 +80,9 @@ app:
     daily-job:
       enabled: ${LIBRARY_DAILY_JOB_ENABLED:true}
       cron: ${LIBRARY_DAILY_JOB_CRON:0 5 0 * * *}
+  exambank:
+    vnhsge-dir: ${EXAMBANK_VNHSGE_DIR:C:/pvh-native/datasets/vnhsge}
+    auto-import-on-startup: ${EXAMBANK_AUTO_IMPORT_ON_STARTUP:true}
   ai:
     endpoint: ${AI_SERVICE_URL:http://localhost:8000}
     ingestion-enabled: ${AI_INGESTION_ENABLED:false}

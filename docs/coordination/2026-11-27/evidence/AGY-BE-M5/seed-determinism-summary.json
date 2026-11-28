@@ -1,0 +1,27 @@
+{
+  "seedSummary": "demo-school: 504 học sinh đang học, 336 đã tốt nghiệp, 52 cán bộ, 252 tài khoản phụ huynh, 142477 dòng điểm, 696 tiết TKB, 300 đầu sách giấy (1000 bản), 562 thẻ thư viện, 420 lượt mượn sách giấy, 600 lượt mượn sách số, 17054 câu VNHSGE, 32 đề GV, 1512 lượt làm bài",
+  "checksPassedCount": 18,
+  "allChecksTrue": true,
+  "checks": {
+    "DL-01": true,
+    "DL-02": true,
+    "DL-03": true,
+    "DL-04": true,
+    "DL-05": true,
+    "DL-06": true,
+    "DL-07": true,
+    "DL-08": true,
+    "DL-09": true,
+    "DL-10": true,
+    "DL-11": true,
+    "DL-12": true,
+    "DL-13": true,
+    "DL-14": true,
+    "DL-15": true,
+    "DL-16": true,
+    "DL-17": true,
+    "DL-18": true
+  },
+  "canonicalTableCount": 51,
+  "twoRunsSha256Identical": true
+}

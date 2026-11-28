@@ -50,19 +50,14 @@ public class SeedM3Engine {
     };
 
     record ClassSpec(int year, String name, int grade, String session, String roomCode,
-                     String homeroomTeacher, String comboCode, List<SubjAssign> subjects) {
+                     String homeroomTeacher, String comboCode, Set<String> configuredStudyTopics,
+                     List<SubjAssign> subjects) {
         List<SubjAssign> gradedSubjects() {
             return subjects.stream().filter(s -> !"CHUYEN_DE".equals(s.subjectId())).toList();
         }
 
         Set<String> studyTopicSubjects() {
-            List<String> cd = subjects.stream()
-                    .filter(s -> !s.compulsory() && !"CHUYEN_DE".equals(s.subjectId()) && s.mode() == Mode.SCORE)
-                    .map(SubjAssign::subjectId)
-                    .sorted()
-                    .limit(3)
-                    .toList();
-            return new LinkedHashSet<>(cd);
+            return configuredStudyTopics;
         }
     }
 
@@ -111,7 +106,13 @@ public class SeedM3Engine {
                     String roomCode = parts[5];
                     String hr = parts[6];
                     String combo = parts[7];
-                    classMap.put(year + ":" + name, new ClassSpec(year, name, grade, session, roomCode, hr, combo, new ArrayList<>()));
+                    Set<String> cdSet = new LinkedHashSet<>();
+                    if (parts.length > 8 && !parts[8].isBlank()) {
+                        for (String tok : parts[8].split(",")) {
+                            if (!tok.isBlank()) cdSet.add(tok.strip());
+                        }
+                    }
+                    classMap.put(year + ":" + name, new ClassSpec(year, name, grade, session, roomCode, hr, combo, cdSet, new ArrayList<>()));
                 }
                 case "ASSIGN" -> {
                     String key = parts[1] + ":" + parts[2];

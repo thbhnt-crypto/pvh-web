@@ -1,0 +1,20 @@
+{
+  "sourceUrl": "https://github.com/Xdao85/VNHSGE",
+  "paperCitation": "Dao et al., VNHSGE: Vietnamese High School Graduation Examination Dataset for Large Language Models, arXiv:2305.12199 (2023)",
+  "rawJsonFilesCount": 406,
+  "rawJsonTotalBytes": 16846530,
+  "rawDatasetFigureFilesCount": 1061,
+  "rawDatasetFigureTotalBytes": 29799974,
+  "rawDatasetFigureTotalMiB": 28.42,
+  "serverUploadedDuplicateImageBytes": 0,
+  "imageStorageStrategy": "Lưu đường dẫn tương đối trong JSONB question_image_refs / answer_image_refs và stream trực tiếp từ EXAMBANK_VNHSGE_DIR qua GET /api/v1/exambank/questions/{id}/media/{slot}; 0 byte nhân bản vào data/uploads hay stored_files (theo tinh thần KH1 quyết định số 8).",
+  "dbRelationSizes": {
+    "qb_questions_bytes": 16654336,
+    "qb_options_bytes": 11706368,
+    "qb_exams_bytes": 147456,
+    "qb_attempts_bytes": 909312,
+    "qb_attempt_answers_bytes": 6176768,
+    "stored_files_vnhsge_count": 0,
+    "questions_with_figure_refs": 1058
+  }
+}
