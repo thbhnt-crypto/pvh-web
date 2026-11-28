@@ -61,7 +61,10 @@ V43 tuyển sinh · V44 kết chuyển năm học (nhật ký, ảnh chụp trư
 |---|---|---|
 | M10 | Mức 1: tuyển sinh + xếp lớp (kèm K1 thông tin tuyển sinh công khai, K2 bộ kết nối + máy chủ Sở giả lập); kết chuyển năm học | ~2,5 giờ |
 | M11 | Mức 1: kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | ~1,5 giờ |
-| M12 | Mức 2: thi đua nề nếp; văn thư + lịch công tác; nghỉ phép CB → dạy thay; họp PH | ~2 giờ |
-| M13 | Mức 3: đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo thống kê Sở | ~2 giờ |
+| M12 (gộp M13, bản gọn) | Mức 2 + Mức 3: thi đua nề nếp; văn thư + lịch công tác; nghỉ phép CB → dạy thay; họp PH; đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo thống kê Sở — **bản gọn** (mục 6) | ~2,5 giờ |
 | NT-6 | Nghiệm thu bổ sung: test, e2e, ảnh, quét vai trò, kiểm tra chéo, nạp lại sạch, cập nhật biên bản + báo cáo kỹ thuật + hướng dẫn rà soát | ~1 giờ |
 Mỗi mốc: hợp đồng API trong 15 phút đầu → Claude duyệt; kiểm tra chéo AGY ↔ AGY-BE; Claude kiểm nghiệp vụ độc lập bằng số liệu trước khi gộp.
+
+## 6. Điều chỉnh 28/11 16:30 — gộp M12 + M13 thành bản gọn
+Người dùng duyệt gộp để rút ~1,5–2 giờ. 8 phân hệ Mức 2 + Mức 3 làm trong **một mốc M12 (~2,5 giờ)**. Mỗi phân hệ **đủ chức năng chính, có dữ liệu, đúng phân quyền**, nhưng **ít màn hình phụ**: 1 trang chính (dải thẻ số + bảng + ngăn kéo chi tiết + hộp thoại tạo/sửa); migration gộp 1–2 tệp; dữ liệu giảm nhưng không trống; mỗi phân hệ 2–3 tiêu chí (bỏ tiêu chí màn hình phụ).
+Bỏ trong bản gọn (ghi vào báo cáo): cấu hình tiêu chí thi đua qua giao diện; duyệt nhiều bước (nghỉ phép chỉ PHT duyệt, tổ trưởng xem); tệp đính kèm thật (chỉ lưu tên tệp); tư vấn tập thể; hoạt động ngoại khóa theo khối; trang thống kê riêng. Phạm vi chi tiết: `coordination/2026-11-27/tasks/AGY-BE-M12.md`.
