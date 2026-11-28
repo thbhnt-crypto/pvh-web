@@ -1,5 +1,6 @@
 package vn.edu.thptphanvanhon.backend.modules.auth.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
@@ -9,9 +10,10 @@ import lombok.*;
 @AllArgsConstructor
 public class LoginRequest {
 
-    @NotBlank(message = "Username or email is required")
+    @JsonAlias({"identifier", "loginName"})
+    @NotBlank(message = "Vui lòng nhập mã học sinh, số điện thoại hoặc tên đăng nhập")
     private String username;
 
-    @NotBlank(message = "Password is required")
+    @NotBlank(message = "Vui lòng nhập mật khẩu")
     private String password;
 }

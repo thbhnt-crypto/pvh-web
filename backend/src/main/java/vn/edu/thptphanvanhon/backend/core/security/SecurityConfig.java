@@ -143,7 +143,11 @@ public class SecurityConfig {
                     "/api/v1/auth/register",
                     "/api/v1/auth/verify-email",
                     "/api/v1/auth/reset-password-request",
-                    "/api/v1/auth/reset-password"
+                    "/api/v1/auth/reset-password",
+                    "/api/v1/auth/activation-info",
+                    "/api/v1/auth/activate",
+                    "/api/v1/auth/parent-register/request-otp",
+                    "/api/v1/auth/parent-register/verify"
                 ).permitAll()
                 // All other business endpoints strictly require authentication
                 .anyRequest().authenticated()

@@ -219,9 +219,13 @@ class AdmissionIntegrationTest extends AbstractIntegrationTest {
                 Long.class,result.student())).isEqualTo(1);
         var guardian = role("guardian");
         jdbc.update("INSERT INTO guardians(user_id) VALUES (?)", guardian.getId());
+        Map<String, Object> stuInfo = jdbc.queryForMap("SELECT student_code, date_of_birth FROM students WHERE id=?", result.student());
         var request = mvc.perform(post("/api/v1/guardians/link-requests").with(user(guardian)).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(json.writeValueAsBytes(Map.of("studentId",result.student(),"relationship","MOTHER"))))
+                .content(json.writeValueAsBytes(Map.of(
+                        "studentCode", stuInfo.get("student_code").toString(),
+                        "studentDateOfBirth", stuInfo.get("date_of_birth").toString(),
+                        "relationship", "MOTHER"))))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.data.status").value("PENDING"));
         long linkId = json.readTree(request.andReturn().getResponse().getContentAsByteArray()).get("data").get("id").asLong();
         mvc.perform(post("/api/v1/guardians/verify-link").with(user(result.staff())).with(csrf())

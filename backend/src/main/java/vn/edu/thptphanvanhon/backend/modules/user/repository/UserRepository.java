@@ -29,7 +29,10 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
     Optional<User> findByUsernameOrEmail(@Param("identifier") String identifier);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT u FROM User u WHERE LOWER(u.username) = LOWER(:identifier) OR LOWER(u.email) = LOWER(:identifier)")
+    @Query("SELECT u FROM User u WHERE LOWER(u.username) = LOWER(:identifier) " +
+           "OR LOWER(u.email) = LOWER(:identifier) " +
+           "OR EXISTS (SELECT 1 FROM UserLoginAlias a WHERE a.userId = u.id AND LOWER(a.alias) = LOWER(:identifier)) " +
+           "OR EXISTS (SELECT 1 FROM Student s WHERE s.id = u.id AND LOWER(s.studentCode) = LOWER(:identifier))")
     Optional<User> findForAuthentication(@Param("identifier") String identifier);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

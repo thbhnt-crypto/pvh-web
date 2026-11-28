@@ -66,7 +66,8 @@ public class AuthService {
 
     @Transactional(noRollbackFor = LoginRejectedException.class)
     public AuthPrincipalDto login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
-        String identifier = request.getUsername().trim();
+        String identifier = vn.edu.thptphanvanhon.backend.modules.account.PhoneNormalizer
+                .normalizeForLoginLookup(request.getUsername());
         User user = userRepository.findForAuthentication(identifier)
                 .orElseThrow(LoginRejectedException::new);
 

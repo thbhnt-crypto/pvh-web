@@ -1,7 +1,7 @@
 -- Only reads synthetic rows in the reserved demo-school namespace + V33 library catalogue.
 WITH
 people AS (
-    SELECT * FROM users WHERE starts_with(username,'demo_school_') AND code='DS-'||username
+    SELECT * FROM users WHERE starts_with(code, 'DS-demo_school_') AND code NOT LIKE 'DS-demo_school_pending_ph_%'
 ),
 school_students AS (
     SELECT s.*,p.username,p.full_name FROM students s JOIN people p ON p.id=s.id
@@ -503,14 +503,14 @@ checks AS (
         )
         AND (SELECT count(*) FROM student_disciplines sd JOIN school_students st ON st.id=sd.student_id WHERE sd.status='REVOKED') >= 5
     UNION ALL SELECT 'DL-12', NOT EXISTS (
-        SELECT FROM people WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[1-3][0-9]{6}$'
+        SELECT FROM people WHERE email !~ '@demo\.example\.test$' OR phone !~ '^(000[1-3][0-9]{6}|09000[0-9]{5})$'
     ) AND NOT EXISTS (
         SELECT FROM school_students WHERE identity_number !~ '^0799999[0-9]{5}$'
     ) AND NOT EXISTS (
         SELECT FROM school_staff WHERE identity_number !~ '^0799998[0-9]{5}$'
     ) AND NOT EXISTS (
-        SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[34][0-9]{6}$'
-    ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=252
+        SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^09000[0-9]{5}$'
+    ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=504
     UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=77
     UNION ALL SELECT 'DL-14',
         -- Môn nhận xét (Điều 6 khoản 2 điểm a TT22): đúng 2 cột TX/HK, không có điểm số
@@ -940,8 +940,8 @@ checks AS (
             WHERE b1.status='CONFIRMED' AND b2.status='CONFIRMED'
         )
     UNION ALL SELECT 'DL-24',
-        -- Thông báo đa kênh V43 & Chuyên cần đầy đủ 2026-2027 (73 ngày học/lớp): 252 cấu hình PH (IN_APP luôn bật), 400 nhật ký đủ 5 sự kiện & 4 kênh, kênh ngoài không lộ chi tiết cá nhân
-        (SELECT count(*) FROM notification_preferences np JOIN people u ON u.id=np.user_id WHERE np.in_app_enabled = TRUE) = 252
+        -- Thông báo đa kênh V43 & Chuyên cần đầy đủ 2026-2027 (73 ngày học/lớp): 479 cấu hình PH (M13, IN_APP luôn bật), 400 nhật ký đủ 5 sự kiện & 4 kênh, kênh ngoài không lộ chi tiết cá nhân
+        (SELECT count(*) FROM notification_preferences np JOIN people u ON u.id=np.user_id WHERE np.in_app_enabled = TRUE) = 479
         AND (SELECT count(*) FROM multichannel_deliveries WHERE dedup_key LIKE 'DS-MC-%') = 400
         AND (SELECT count(DISTINCT event_type) FROM multichannel_deliveries WHERE dedup_key LIKE 'DS-MC-%') = 5
         AND (SELECT count(DISTINCT channel) FROM multichannel_deliveries WHERE dedup_key LIKE 'DS-MC-%') = 4

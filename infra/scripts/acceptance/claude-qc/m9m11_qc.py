@@ -27,7 +27,7 @@ chk('Quyet dinh TN M11 lech bang rollover', "select count(*) from graduation_can
 # ---------- API ----------
 gvcn_user = Q("select u.username from classes c join academic_years y on y.id=c.academic_year_id join users u on u.id=c.homeroom_teacher_id where y.is_current and c.name='12A1'")
 cls12 = Q("select c.id from classes c join academic_years y on y.id=c.academic_year_id where y.is_current and c.name='12A1'")
-sid = Q("select id from users where username='demo_school_student_0350'")
+sid = Q("select id from users where username in ('DS-HS-0350','demo_school_student_0350') limit 1")
 if gvcn_user:
     gc, gcx = session(gvcn_user)
     api(f'GVCN {gvcn_user} xem chi tiet suc khoe HS (phai 403)', gc, gcx, 'GET', f'/health/students/{sid}')

@@ -28,7 +28,7 @@ DO $identity_guard$
 BEGIN
     IF EXISTS (
         SELECT FROM users u JOIN ds_people p ON lower(u.username)=p.username OR lower(u.email)=p.email
-        WHERE u.username<>p.username OR u.email<>p.email OR u.code IS DISTINCT FROM 'DS-'||p.username
+        WHERE u.email<>p.email OR u.code IS DISTINCT FROM 'DS-'||p.username
     ) THEN
         RAISE EXCEPTION 'Định danh demo-school bị trùng với tài khoản khác' USING ERRCODE='P2502';
     END IF;
