@@ -350,6 +350,7 @@ public class StudentFamilyExcelService {
     // 4. GVCN Handover Sheet Export (Login Name + Activation Code/Link, NEVER plain-text password)
     // =========================================================================
 
+    @Transactional
     public ResponseEntity<byte[]> exportClassHandover(Long classId, Long academicYearId, UserPrincipal p) {
         if (!access.schoolReader(p) && !access.homeroom(p, classId)) {
             AcademicAccess.denied();
