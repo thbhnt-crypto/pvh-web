@@ -1,6 +1,142 @@
 {
-  "generatedAt": "2026-11-28T02:56:32.517Z",
+  "generatedAt": "2026-11-28T03:06:38.099Z",
   "totalImages": 471,
+  "videoDirectory": "../video",
+  "chaptersManifest": "../video/DEMO-chapters.json",
+  "videos": [
+    {
+      "step": 1,
+      "code": "DEMO-01",
+      "role": "Khách vãng lai",
+      "title": "Cổng thông tin nhà trường, Tin tự động, Hỏi đáp & Thư viện số mở",
+      "file": "DEMO-01.webm",
+      "durationSeconds": 20.3,
+      "sizeBytes": 9742656,
+      "relativePathFromEvidence": "../video/DEMO-01.webm",
+      "relativePathFromAcceptance": "video/DEMO-01.webm"
+    },
+    {
+      "step": 2,
+      "code": "DEMO-02",
+      "role": "Quản trị kỹ thuật (Admin)",
+      "title": "Quản lý tài khoản & Phân tách quyền: Admin kỹ thuật không đọc được điểm học sinh",
+      "file": "DEMO-02.webm",
+      "durationSeconds": 13.6,
+      "sizeBytes": 3831272,
+      "relativePathFromEvidence": "../video/DEMO-02.webm",
+      "relativePathFromAcceptance": "video/DEMO-02.webm"
+    },
+    {
+      "step": 3,
+      "code": "DEMO-03",
+      "role": "Hiệu trưởng",
+      "title": "Bảng điều khiển Ban Giám hiệu: Sĩ số 504 học sinh, Chuyên cần, Phổ điểm & Kế hoạch 8 tổ",
+      "file": "DEMO-03.webm",
+      "durationSeconds": 11.2,
+      "sizeBytes": 2621833,
+      "relativePathFromEvidence": "../video/DEMO-03.webm",
+      "relativePathFromAcceptance": "video/DEMO-03.webm"
+    },
+    {
+      "step": 4,
+      "code": "DEMO-04",
+      "role": "Giáo vụ",
+      "title": "Xếp Thời khóa biểu tự động cho 12 lớp (0 vi phạm cứng), khóa tiết & trình duyệt",
+      "file": "DEMO-04.webm",
+      "durationSeconds": 11.3,
+      "sizeBytes": 4479268,
+      "relativePathFromEvidence": "../video/DEMO-04.webm",
+      "relativePathFromAcceptance": "video/DEMO-04.webm"
+    },
+    {
+      "step": 5,
+      "code": "DEMO-05",
+      "role": "Giáo viên bộ môn",
+      "title": "Sổ điểm Thông tư 22: Nhập điểm đánh giá & điểm thi bù, tự động tính lại ĐTBmhk",
+      "file": "DEMO-05.webm",
+      "durationSeconds": 11.7,
+      "sizeBytes": 2848507,
+      "relativePathFromEvidence": "../video/DEMO-05.webm",
+      "relativePathFromAcceptance": "video/DEMO-05.webm"
+    },
+    {
+      "step": 6,
+      "code": "DEMO-06",
+      "role": "Giáo viên chủ nhiệm",
+      "title": "Tổng kết lớp, Chốt xếp loại Rèn luyện, Danh hiệu thi đua & Xem học bạ lớp chủ nhiệm",
+      "file": "DEMO-06.webm",
+      "durationSeconds": 11.3,
+      "sizeBytes": 4193324,
+      "relativePathFromEvidence": "../video/DEMO-06.webm",
+      "relativePathFromAcceptance": "video/DEMO-06.webm"
+    },
+    {
+      "step": 7,
+      "code": "DEMO-07",
+      "role": "Hiệu trưởng",
+      "title": "Học bạ THPT 3 năm (Khối 10–11–12), Ký duyệt số Hiệu trưởng & Xuất bản in A4 chuẩn mẫu",
+      "file": "DEMO-07.webm",
+      "durationSeconds": 10.6,
+      "sizeBytes": 4834372,
+      "relativePathFromEvidence": "../video/DEMO-07.webm",
+      "relativePathFromAcceptance": "video/DEMO-07.webm"
+    },
+    {
+      "step": 8,
+      "code": "DEMO-08",
+      "role": "Tổ trưởng chuyên môn",
+      "title": "Quản lý Tổ Toán: Kiểm duyệt Kế hoạch chuyên môn, Biên bản sinh hoạt tổ & Duyệt đề chia sẻ",
+      "file": "DEMO-08.webm",
+      "durationSeconds": 13.6,
+      "sizeBytes": 4834740,
+      "relativePathFromEvidence": "../video/DEMO-08.webm",
+      "relativePathFromAcceptance": "video/DEMO-08.webm"
+    },
+    {
+      "step": 9,
+      "code": "DEMO-09",
+      "role": "Học sinh",
+      "title": "Học sinh xem Thời khóa biểu, Sổ điểm cá nhân, Làm đề trắc nghiệm tự chấm & Đăng ký mượn sách",
+      "file": "DEMO-09.webm",
+      "durationSeconds": 18.3,
+      "sizeBytes": 6029870,
+      "relativePathFromEvidence": "../video/DEMO-09.webm",
+      "relativePathFromAcceptance": "video/DEMO-09.webm"
+    },
+    {
+      "step": 10,
+      "code": "DEMO-10",
+      "role": "Thủ thư",
+      "title": "Quầy Thủ thư: Duyệt yêu cầu mượn, Giao nhận sách, Theo dõi quá hạn & Khóa thẻ vi phạm",
+      "file": "DEMO-10.webm",
+      "durationSeconds": 17.1,
+      "sizeBytes": 3865379,
+      "relativePathFromEvidence": "../video/DEMO-10.webm",
+      "relativePathFromAcceptance": "video/DEMO-10.webm"
+    },
+    {
+      "step": 11,
+      "code": "DEMO-11",
+      "role": "Phụ huynh",
+      "title": "Phụ huynh theo dõi Điểm số, Chuyên cần, Thời khóa biểu của con & Gửi đơn xin phép trực tuyến",
+      "file": "DEMO-11.webm",
+      "durationSeconds": 14.7,
+      "sizeBytes": 4153276,
+      "relativePathFromEvidence": "../video/DEMO-11.webm",
+      "relativePathFromAcceptance": "video/DEMO-11.webm"
+    },
+    {
+      "step": 12,
+      "code": "DEMO-12",
+      "role": "Tổng kết nghiệm thu",
+      "title": "Đối chiếu số liệu CSDL \"Trường thật\" (V1–V35) & Kết quả Bộ kiểm thử toàn hệ thống",
+      "file": "DEMO-12.webm",
+      "durationSeconds": 6.8,
+      "sizeBytes": 1490941,
+      "relativePathFromEvidence": "../video/DEMO-12.webm",
+      "relativePathFromAcceptance": "video/DEMO-12.webm"
+    }
+  ],
   "subsystemsPopulated": [
     "CT",
     "DD",

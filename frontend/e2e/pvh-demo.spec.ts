@@ -5,7 +5,7 @@ import { libraryPath } from '../src/features/thu-vien/constants';
 
 const VIDEO_OUT_DIR =
   process.env.PVH_VIDEO_DIR ||
-  path.resolve(__dirname, '../../docs/acceptance/2026-11-28/video');
+  path.resolve(process.cwd(), '../docs/acceptance/2026-11-28/video');
 const TMP_VIDEO_DIR = path.join(VIDEO_OUT_DIR, '_raw');
 
 interface ChapterInfo {
