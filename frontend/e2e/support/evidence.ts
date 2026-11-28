@@ -78,6 +78,27 @@ export const ENTITY_TO_SUBSYSTEM_MAP: Record<string, AcceptanceSubsystem> = {
   PQ: 'QT',
   TCM: 'TC',
   NHD: 'NH',
+
+  // Mã tiêu chí Kế hoạch 5 & Kế hoạch 6
+  AI: 'TBA',
+  XX: 'DT',
+  SDB: 'TB',
+  KTT: 'KT',
+  YT: 'HS',
+  KTHU: 'HC',
+  CSVC: 'HC',
+  TBPH: 'TBA',
+  TS: 'HV',
+  KC: 'HV',
+  KTL: 'DT',
+  TN: 'DT',
+  TD: 'DN',
+  VT: 'HC',
+  NP: 'TC',
+  HP: 'TBA',
+  DG: 'TC',
+  TV2: 'HS',
+  CLB: 'DN',
 };
 
 /**

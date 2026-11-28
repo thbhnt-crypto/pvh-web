@@ -1,0 +1,350 @@
+import { apiClient } from '@/api/client';
+import { authApi } from '@/api/auth';
+import { ApiError } from '@/types/api';
+import type { Principal } from '@/types/auth';
+import type {
+  AiAnswerResponse,
+  AiRoleGroup,
+  AiSuggestionsResponse,
+  AiToolMode,
+} from './types';
+
+export const AI_PRIVACY_DISCLAIMER = 'Trợ lý chỉ dùng dữ liệu bạn được phép xem';
+export const AI_GEMINI_NOTICE = 'Trả lời do mô hình Gemini tạo, có thể chưa chính xác';
+
+export const AI_STATUS_LABELS: Record<string, string> = {
+  ANSWERED: 'Đã trả lời',
+  WELCOME: 'Xin chào',
+  CLARIFY: 'Gợi ý làm rõ câu hỏi',
+  AUTH_REQUIRED: 'Cần đăng nhập tài khoản trường',
+  FORBIDDEN_SCOPE: 'Ngoài phạm vi quyền được xem',
+  OUT_OF_SCOPE: 'Ngoài phạm vi nhà trường',
+  POLICY_REFUSAL: 'Từ chối theo quy định bảo mật',
+  INSUFFICIENT_EVIDENCE: 'Chưa tìm thấy văn bản phù hợp',
+  PERSONAL_TOOL_REQUIRED: 'Tra cứu dữ liệu cá nhân',
+};
+
+export const AI_ANSWER_MODE_LABELS: Record<string, string> = {
+  PERSONAL_DATA: 'Dữ liệu cá nhân theo quyền',
+  KNOWLEDGE_FTS: 'Tra cứu quy chế & bài viết trường',
+  KNOWLEDGE_RAG: 'Kho tri thức nhà trường',
+  LLM_GEMINI: 'Trợ lý thông minh (Gemini)',
+  LLM_GENERATED: 'Tổng hợp có nguồn kiểm chứng',
+  TEMPLATE_TOOL: 'Công cụ biên tập nhà trường',
+  DEMO_EXCERPT: 'Trích đoạn hướng dẫn nhà trường',
+  SEARCH: 'Trích đoạn tài liệu nhà trường',
+  POLICY: 'Quy tắc phân quyền & bảo mật',
+};
+
+export const AI_ROLE_GROUP_LABELS: Record<string, string> = {
+  GUEST: 'Khách công khai',
+  STUDENT: 'Học sinh',
+  GUARDIAN: 'Phụ huynh',
+  TEACHER: 'Giáo viên',
+  LIBRARIAN: 'Thủ thư',
+  REGISTRAR_BGH: 'Ban Giám hiệu / Giáo vụ',
+  STAFF: 'Cán bộ nhân viên',
+};
+
+const FRIENDLY_ERROR_BY_CODE: Record<string, string> = {
+  AI_UNAVAILABLE:
+    'Trợ lý đang tạm bận xử lý. Vui lòng thử lại sau giây lát hoặc chọn một câu hỏi gợi ý bên trên.',
+  AI_TOOL_FORBIDDEN:
+    'Công cụ này chỉ dành cho Ban Giám hiệu, Giáo vụ hoặc Văn phòng nhà trường.',
+  RATE_LIMITED:
+    'Bạn gửi câu hỏi quá nhanh. Vui lòng chờ ít giây rồi gửi tiếp.',
+  TOO_MANY_REQUESTS:
+    'Bạn gửi câu hỏi quá nhanh. Vui lòng chờ ít giây rồi gửi tiếp.',
+};
+
+function stripRawUpperCode(text: string): string {
+  return text
+    .replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s:;-]+|[\s:;-]+$/g, '')
+    .trim();
+}
+
+export function formatFriendlyAiError(err: unknown): string {
+  if (err instanceof ApiError) {
+    const combined = `${err.title ?? ''} ${err.detail ?? ''} ${err.message ?? ''}`;
+    for (const [code, msg] of Object.entries(FRIENDLY_ERROR_BY_CODE)) {
+      if (combined.includes(code)) {
+        return msg;
+      }
+    }
+    if (err.status === 401) {
+      return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để tra cứu dữ liệu cá nhân.';
+    }
+    if (err.status === 403) {
+      return 'Tài khoản hiện tại không có quyền thực hiện thao tác này.';
+    }
+    if (err.status === 429) {
+      return 'Bạn đang gửi yêu cầu quá nhanh. Vui lòng đợi vài giây rồi thử lại.';
+    }
+    if (err.status >= 500) {
+      return 'Hệ thống trợ lý đang bận xử lý. Vui lòng thử lại sau ít giây.';
+    }
+    const cleaned = stripRawUpperCode(err.detail || err.message || '');
+    if (cleaned.length >= 6) {
+      return cleaned;
+    }
+    return 'Chưa gửi được câu hỏi. Vui lòng kiểm tra nội dung và thử lại.';
+  }
+  if (err instanceof Error) {
+    const cleaned = stripRawUpperCode(err.message);
+    if (cleaned.length >= 6 && !/failed to fetch|networkerror/i.test(cleaned)) {
+      return cleaned;
+    }
+  }
+  return 'Không thể kết nối tới Trợ lý AI nhà trường. Vui lòng kiểm tra mạng và thử lại.';
+}
+
+export function resolveClientRoleProfile(
+  user: Principal | null | undefined,
+  publicView: boolean
+): { roleGroup: AiRoleGroup; roleLabel: string; suggestions: string[] } {
+  if (publicView || !user) {
+    return {
+      roleGroup: 'GUEST',
+      roleLabel: 'Khách công khai',
+      suggestions: [
+        'Thông tin tuyển sinh lớp 10 của trường như thế nào?',
+        'Địa chỉ và thông tin liên hệ Trường THPT Phan Văn Hớn?',
+        'Hướng dẫn tra cứu thư viện số và mượn sách của trường?',
+        'Thủ tục hành chính một cửa của nhà trường gồm những gì?',
+      ],
+    };
+  }
+
+  const roles = new Set((user.grants ?? []).map((g) => g.roleId));
+
+  if (
+    roles.has('principal') ||
+    roles.has('hieu_truong') ||
+    roles.has('pho_hieu_truong') ||
+    roles.has('giao_vu')
+  ) {
+    return {
+      roleGroup: 'REGISTRAR_BGH',
+      roleLabel: roles.has('giao_vu') ? 'Giáo vụ' : 'Ban Giám hiệu',
+      suggestions: [
+        'Tỉ lệ chuyên cần tuần này',
+        'Tổng quan sĩ số và thời khóa biểu toàn trường?',
+        'Tình hình khóa và công bố sổ điểm hiện nay?',
+        'Điều kiện xét danh hiệu Học sinh Giỏi và Xuất sắc theo Thông tư 22?',
+      ],
+    };
+  }
+
+  if (roles.has('thu_thu')) {
+    return {
+      roleGroup: 'LIBRARIAN',
+      roleLabel: 'Thủ thư',
+      suggestions: [
+        'Hiện có bao nhiêu lượt mượn sách quá hạn?',
+        'Có bao nhiêu yêu cầu mượn sách đang chờ duyệt?',
+        'Quy định mượn trả sách thư viện nhà trường như thế nào?',
+      ],
+    };
+  }
+
+  if (
+    roles.has('teacher') ||
+    roles.has('gv_bomon') ||
+    roles.has('gv_chunhiem') ||
+    roles.has('to_truong') ||
+    roles.has('to_pho')
+  ) {
+    return {
+      roleGroup: 'TEACHER',
+      roleLabel: roles.has('gv_chunhiem') ? 'Giáo viên chủ nhiệm' : 'Giáo viên',
+      suggestions: [
+        'Lịch dạy hôm nay',
+        'Lớp chủ nhiệm hôm nay ai vắng?',
+        'Sổ điểm nào của tôi chưa khóa hoặc chưa công bố?',
+        'Lịch dạy cả tuần của tôi thế nào?',
+      ],
+    };
+  }
+
+  if (roles.has('guardian')) {
+    return {
+      roleGroup: 'GUARDIAN',
+      roleLabel: 'Phụ huynh',
+      suggestions: [
+        'Hôm nay con tôi học những môn gì?',
+        'Điểm các môn đã công bố của con tôi?',
+        'Con tôi nghỉ bao nhiêu buổi từ đầu năm?',
+        'Sách thư viện con đang mượn khi nào hết hạn?',
+      ],
+    };
+  }
+
+  if (roles.has('student')) {
+    return {
+      roleGroup: 'STUDENT',
+      roleLabel: 'Học sinh',
+      suggestions: [
+        'Hôm nay em học gì?',
+        'Điểm Toán của em?',
+        'Sách em mượn khi nào hết hạn?',
+        'Em nghỉ bao nhiêu buổi từ đầu năm?',
+        'Điều kiện đạt Học sinh Xuất sắc theo Thông tư 22 là gì?',
+      ],
+    };
+  }
+
+  return {
+    roleGroup: 'STAFF',
+    roleLabel: 'Cán bộ nhân viên',
+    suggestions: [
+      'Nội quy và quy chế làm việc của nhà trường?',
+      'Hướng dẫn quy trình tiếp nhận hồ sơ một cửa?',
+      'Thông tin liên hệ các bộ phận trong trường?',
+    ],
+  };
+}
+
+export function normalizeCitationHref(rawUrl: string | null | undefined): string {
+  if (!rawUrl || !rawUrl.trim()) return '/';
+  const trimmed = rawUrl.trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/')) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+}
+
+export function formatTurnBadgeLabel(ans: AiAnswerResponse): { text: string; color: string } {
+  if (ans.refused) {
+    const statusText = (ans.status && AI_STATUS_LABELS[ans.status]) || 'Lưu ý phạm vi hỗ trợ';
+    return { text: statusText, color: 'orange' };
+  }
+  if (ans.answerMode && AI_ANSWER_MODE_LABELS[ans.answerMode]) {
+    const color =
+      ans.answerMode === 'PERSONAL_DATA'
+        ? 'green'
+        : ans.answerMode === 'LLM_GEMINI' || ans.answerMode === 'LLM_GENERATED'
+          ? 'purple'
+          : 'blue';
+    return { text: AI_ANSWER_MODE_LABELS[ans.answerMode], color };
+  }
+  if (ans.tier === 1) {
+    return { text: 'Dữ liệu cá nhân theo quyền', color: 'green' };
+  }
+  if (ans.tier === 3) {
+    return { text: 'Trợ lý thông minh (Gemini)', color: 'purple' };
+  }
+  return { text: 'Tra cứu có nguồn tham khảo', color: 'blue' };
+}
+
+export const schoolAiApi = {
+  async getSuggestions(
+    user: Principal | null | undefined,
+    publicView = false
+  ): Promise<AiSuggestionsResponse> {
+    const fallback = resolveClientRoleProfile(user, publicView);
+    try {
+      const endpoint = publicView || !user ? '/public/ai/suggestions' : '/ai/suggestions';
+      const data = await apiClient.get<Partial<AiSuggestionsResponse>>(endpoint);
+      const serverList = Array.isArray(data?.suggestions)
+        ? data.suggestions.filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+        : [];
+      // Giữ các câu gợi ý từ server và bổ sung gợi ý chuẩn của vai trò (không trùng)
+      const mergedSuggestions = Array.from(new Set([...serverList, ...fallback.suggestions])).slice(
+        0,
+        7
+      );
+      return {
+        roleGroup: data?.roleGroup || fallback.roleGroup,
+        roleLabel:
+          data?.roleLabel ||
+          (data?.roleGroup ? AI_ROLE_GROUP_LABELS[data.roleGroup] : undefined) ||
+          fallback.roleLabel,
+        disclaimer: data?.disclaimer || AI_PRIVACY_DISCLAIMER,
+        suggestions: mergedSuggestions.length > 0 ? mergedSuggestions : fallback.suggestions,
+        capabilities: data?.capabilities,
+        sessionTurns: Array.isArray(data?.sessionTurns) ? data.sessionTurns : [],
+      };
+    } catch {
+      return {
+        roleGroup: fallback.roleGroup,
+        roleLabel: fallback.roleLabel,
+        disclaimer: AI_PRIVACY_DISCLAIMER,
+        suggestions: fallback.suggestions,
+        sessionTurns: [],
+      };
+    }
+  },
+
+  async ask(
+    params: {
+      question: string;
+      studentId?: number | null;
+      resetSession?: boolean;
+      mode?: AiToolMode;
+    },
+    opts: { publicView?: boolean; isAuthenticated?: boolean } = {}
+  ): Promise<AiAnswerResponse> {
+    try {
+      await authApi.getCsrf();
+    } catch {
+      // Bỏ qua nếu prefetch CSRF lỗi tạm thời
+    }
+
+    const mode = params.mode ?? 'ask';
+    const usePublic = Boolean(opts.publicView || !opts.isAuthenticated);
+    const endpoint = usePublic ? `/public/ai/${mode}` : `/ai/${mode}`;
+
+    const body: Record<string, unknown> = {
+      question: params.question.trim(),
+    };
+    if (mode === 'ask') {
+      if (params.studentId != null) {
+        body.studentId = params.studentId;
+      }
+      if (params.resetSession) {
+        body.resetSession = true;
+      }
+    }
+
+    const raw = await apiClient.post<Partial<AiAnswerResponse>>(endpoint, body);
+    return {
+      receiptId: raw?.receiptId ?? null,
+      answer: typeof raw?.answer === 'string' ? raw.answer : '',
+      citations: Array.isArray(raw?.citations) ? raw.citations : [],
+      refused: Boolean(raw?.refused),
+      draft: Boolean(raw?.draft),
+      status: raw?.status,
+      answerMode: raw?.answerMode,
+      policyVersion: raw?.policyVersion,
+      tier: raw?.tier,
+      llmUsed:
+        typeof raw?.llmUsed === 'boolean'
+          ? raw.llmUsed
+          : raw?.answerMode === 'LLM_GEMINI' || raw?.answerMode === 'LLM_GENERATED',
+      llmModel: raw?.llmModel ?? null,
+      disclaimer: raw?.disclaimer || AI_PRIVACY_DISCLAIMER,
+      structuredData: raw?.structuredData ?? null,
+      suggestedQuestions: Array.isArray(raw?.suggestedQuestions) ? raw.suggestedQuestions : [],
+    };
+  },
+
+  async clearConversation(isAuthenticated: boolean): Promise<void> {
+    if (!isAuthenticated) return;
+    try {
+      await authApi.getCsrf();
+    } catch {
+      // ignore
+    }
+    try {
+      await apiClient.delete('/ai/conversation');
+    } catch {
+      // Nếu khách hoặc phiên hết hạn, chỉ xóa trên giao diện
+    }
+  },
+
+  async sendFeedback(receiptId: string, helpful: boolean): Promise<void> {
+    await apiClient.post('/ai/feedback', { receiptId, helpful });
+  },
+};
