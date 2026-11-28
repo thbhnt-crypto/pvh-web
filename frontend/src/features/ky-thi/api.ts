@@ -338,9 +338,9 @@ export function normalizeInvigilationDto(raw: unknown): ExamInvigilationDto {
   const r = isRecord(raw) ? raw : {};
   const subjectId = asNullableString(r.subjectId ?? r.subjectCode) ?? undefined;
   return {
-    id: asNumber(r.id ?? r.assignmentId, 0),
+    id: asNumber(r.id ?? r.assignmentId ?? r.examRoomId ?? r.roomId, 0),
     slotId: asNumber(r.slotId, 0),
-    examRoomId: asNumber(r.examRoomId ?? r.roomId, 0),
+    examRoomId: asNumber(r.examRoomId ?? r.roomId ?? r.id, 0),
     roomCode: asString(r.roomCode, asString(r.roomName, 'Phòng thi')),
     roomName: asString(r.roomName ?? r.roomCode, 'Phòng thi'),
     examDate: asString(r.examDate ?? r.date, ''),
@@ -642,9 +642,13 @@ export const examSessionApi = {
     await apiClient.delete<void>(EXAM_SESSION_ENDPOINTS.slotDetail(examId, slotId));
   },
 
-  async listRooms(examId: number, gradeLevel?: ExamGradeLevel): Promise<ExamRoomDto[]> {
+  async listRooms(
+    examId: number,
+    gradeLevel?: ExamGradeLevel,
+    slotId?: number
+  ): Promise<ExamRoomDto[]> {
     const raw = await apiClient.get<unknown>(EXAM_SESSION_ENDPOINTS.rooms(examId), {
-      params: { gradeLevel },
+      params: { gradeLevel, slotId },
     });
     return extractArray(raw, ['rooms', 'examRooms']).map(normalizeExamRoomDto);
   },

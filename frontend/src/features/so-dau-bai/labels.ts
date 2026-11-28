@@ -502,10 +502,20 @@ export function escapeHtml(raw: string | number | null | undefined): string {
 const RAW_ERROR_CODE_MAP: Record<string, string> = {
   WEEK_LOCKED:
     'Tuần học này đã được Giáo vụ / Ban Giám hiệu duyệt khóa. Vui lòng gửi yêu cầu mở khóa tuần để chỉnh sửa.',
+  WEEK_APPROVED_LOCKED:
+    'Tuần học này đã được Giáo vụ / Ban Giám hiệu duyệt khóa. Vui lòng gửi yêu cầu mở khóa tuần để chỉnh sửa.',
   LESSON_LOG_LOCKED:
     'Sổ đầu bài tuần này đã khóa duyệt. Vui lòng gửi yêu cầu mở khóa tuần trước khi cập nhật.',
   NOT_ASSIGNED_TEACHER:
     'Bạn chỉ được phép ghi và ký xác nhận đúng tiết học được phân công giảng dạy (hoặc dạy thay / dạy bù).',
+  LESSON_LOG_FORBIDDEN:
+    'Bạn chỉ được phép ghi và ký xác nhận đúng tiết học được phân công giảng dạy (hoặc dạy thay / dạy bù).',
+  SUBSTITUTE_TEACHER_CONFLICT:
+    'Giáo viên dạy thay đang có tiết giảng dạy khác trùng vào khung giờ này. Vui lòng chọn giáo viên khác.',
+  MAKEUP_SLOT_CONFLICT:
+    'Ô tiết dạy bù bị trùng lịch lớp, giáo viên hoặc phòng học. Vui lòng chọn khung giờ trống khác.',
+  STALE_VERSION:
+    'Dữ liệu tiết học vừa được cập nhật ở phiên khác. Vui lòng tải lại trước khi lưu.',
   FORBIDDEN:
     'Tài khoản hiện tại không có quyền thực hiện thao tác này trên Sổ đầu bài.',
   UNAUTHORIZED:

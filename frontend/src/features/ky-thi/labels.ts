@@ -328,9 +328,14 @@ const KNOWN_EXAM_CONFLICT_PATTERNS: Array<{ pattern: RegExp; message: string }> 
       'Xung đột lịch giảng dạy: Giáo viên có tiết dạy trên Thời khóa biểu trùng với khung giờ coi thi.',
   },
   {
-    pattern: /PROCTOR_SHIFT_CONFLICT|INVIGILATION_CONFLICT|PROCTOR_BUSY|trùng ca coi thi|phòng khác cùng ca/i,
+    pattern: /SCHEDULE_CONFLICT|trùng giờ thi|trùng lịch thi/i,
     message:
-      'Xung đột lịch coi thi: Giáo viên đã được phân công coi thi ở một phòng khác trong cùng ngày và ca thi.',
+      'Xung đột lịch thi: Khối lớp này đã có môn thi khác trùng vào cùng ngày và khung giờ thi.',
+  },
+  {
+    pattern: /PROCTOR_SHIFT_CONFLICT|INVIGILATION_CONFLICT|PROCTOR_BUSY|PROCTOR_CONFLICT|trùng ca coi thi|phòng khác cùng ca/i,
+    message:
+      'Xung đột phân công coi thi: Giáo viên dạy trùng môn khối này, trùng tiết Thời khóa biểu hoặc đã coi phòng khác cùng ca.',
   },
   {
     pattern: /DUPLICATE_PROCTOR|SAME_PROCTOR|cùng một giáo viên|2 giám thị trùng nhau/i,
@@ -348,7 +353,7 @@ const KNOWN_EXAM_CONFLICT_PATTERNS: Array<{ pattern: RegExp; message: string }> 
       'Số lượng phòng học khả dụng trong trường chưa đủ để xếp toàn bộ thí sinh theo mức trần mỗi phòng.',
   },
   {
-    pattern: /SEAT_OCCUPIED|중복|ghế đã có thí sinh/i,
+    pattern: /SEAT_OCCUPIED|SEAT_CONFLICT|중복|ghế đã có thí sinh/i,
     message:
       'Vị trí ghế đích đã có thí sinh ngồi. Vui lòng sử dụng thao tác đổi chỗ hai thí sinh hoặc chọn ghế trống.',
   },

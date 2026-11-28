@@ -46,6 +46,7 @@ export const LESSON_LOG_ENDPOINTS = {
   UPSERT_SLOT_ENTRY: '/lesson-logs/entries',
   SIGN_ENTRY: (entryId: number) => `/lesson-logs/entries/${entryId}/sign`,
   ASSIGN_SUBSTITUTE: (entryId: number) => `/lesson-logs/entries/${entryId}/substitute`,
+  CREATE_MAKEUP: '/lesson-logs/makeup',
   PPCT_SUGGESTIONS: '/lesson-logs/ppct',
   TEACHING_SCHEDULE: '/lesson-logs/teaching-schedule',
   APPROVE_WEEK: '/lesson-logs/week-approvals/approve',
@@ -679,6 +680,21 @@ export const lessonLogApi = {
       deliveryType: payload.deliveryType,
       reason: payload.reason,
     });
+    return normalizeLessonEntry(isRecord(raw) && isRecord(raw.entry) ? raw.entry : raw);
+  },
+
+  async createMakeupLesson(payload: {
+    classId: number;
+    lessonDate: string;
+    session: LessonSession;
+    periodNo: LessonPeriodNo;
+    subjectId: string;
+    actualTeacherId: number;
+    roomId?: number;
+    reason?: string;
+  }): Promise<LessonLogEntryDto> {
+    await ensureCsrfCookie();
+    const raw = await apiClient.post<unknown>(LESSON_LOG_ENDPOINTS.CREATE_MAKEUP, payload);
     return normalizeLessonEntry(isRecord(raw) && isRecord(raw.entry) ? raw.entry : raw);
   },
 

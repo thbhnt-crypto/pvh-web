@@ -91,7 +91,11 @@ export const ExamInvigilationPanel: React.FC<ExamInvigilationPanelProps> = ({
       if (values.proctor1Id && values.proctor1Id === values.proctor2Id) {
         throw new Error('SAME_PROCTOR');
       }
-      return examSessionApi.updateInvigilationProctors(exam.id, editingRow.id, values);
+      return examSessionApi.updateInvigilationProctors(
+        exam.id,
+        editingRow.examRoomId || editingRow.id,
+        values
+      );
     },
     onSuccess: () => {
       setModalError(null);
