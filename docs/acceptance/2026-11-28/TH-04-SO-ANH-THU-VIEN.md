@@ -1,0 +1,22 @@
+# Báo cáo đối chiếu ảnh Thư viện số React (`/thu-vien-so/*`) với Bản chuẩn (`TH-04` & `TH-09`)
+
+- **Ngày thực hiện:** 2026-11-28
+- **Thư mục ảnh chuẩn (Python cũ, 27/11):** `docs/baseline/2026-11-27/screens/` (26 ảnh: 13 trang × 2 cỡ `1440` & `390`)
+- **Thư mục ảnh chụp mới (React + Java V35, Node 8800 & Python 5180 đã tắt):** `docs/acceptance/2026-11-28/th-04-screens/` & `evidence/CT/TH-04_*`
+- **Kiểm toán mạng (`TH-09` / `TV-12`):** **0 request** tới `dlib.vn` hoặc `/thu-vien-so/assets/` trên toàn bộ 24 đường dẫn × 2 cỡ màn hình.
+
+| # | Đường dẫn | Cỡ 1440 (Chuẩn → Mới) | Cỡ 390 (Chuẩn → Mới) | Đánh giá | Lý do chi tiết (Khớp / Khác có chủ đích đã duyệt) |
+|---:|---|---|---|---|---|
+| 1 | `/thu-vien-so/`<br/>*(Trang chủ Thư viện số)* | `1440×3994` → `1440×3837` | `390×6609` → `390×9139` | **ĐẠT (Khớp bố cục + cải tiến có chủ đích)** | Giữ nguyên cấu trúc Hero, ô tìm kiếm nhanh, kệ sách mở GDL, kệ SGK 10–12 và tin tức; thay nút tài khoản riêng bằng SSO tài khoản trường và loại bỏ 100% tài nguyên dlib.vn. |
+| 2 | `/thu-vien-so/gioi-thieu`<br/>*(Giới thiệu Thư viện)* | `1440×2309` → `1440×2111` | `390×2752` → `390×2665` | **ĐẠT (Khớp nội dung & bố cục)** | Hiển thị đầy đủ sứ mệnh, số liệu kho học liệu mở (190 GDL, 219 SGK, 8 OpenStax) và sách giấy tại trường (300 đầu sách / 1.000 bản). |
+| 3 | `/thu-vien-so/huong-dan`<br/>*(Hướng dẫn bạn đọc)* | `1440×2422` → `1440×2484` | `390×3709` → `390×3937` | **ĐẠT (Khớp bố cục + cập nhật quy trình SSO)** | Cập nhật hướng dẫn đăng nhập một cửa bằng tài khoản trường và quy trình mượn sách giấy bằng thẻ bạn đọc mã vạch. |
+| 4 | `/thu-vien-so/huong-dan/cau-hoi-thuong-gap`<br/>*(Câu hỏi thường gặp (FAQ))* | `1440×1388` → `1440×1411` | `390×1545` → `390×1552` | **ĐẠT (Khớp bố cục)** | Đầy đủ danh sách câu hỏi giải đáp về tài khoản trường, thời hạn mượn 14 ngày và đọc trực tuyến. |
+| 5 | `/thu-vien-so/tra-cuu-truc-tuyen`<br/>*(Tra cứu trực tuyến)* | `1440×1675` → `1440×3700` | `390×3640` → `390×8400` | **ĐẠT (Khác có chủ đích theo KH1 & KH3 TV-01)** | Bổ sung khu vực "Sách giấy tại Thư viện trường" hiển thị số bản còn (available/total) và nút "Đăng ký mượn" bên cạnh 190 sách mở GDL từ API Java. |
+| 6 | `/thu-vien-so/sach-giao-khoa`<br/>*(Sách giáo khoa THPT (Khối 10–12))* | `1440×3144` → `1440×3064` | `390×4281` → `390×4277` | **ĐẠT (Khớp 219 cuốn: 139 bộ thống nhất + 80 bộ khác)** | Giữ nguyên bộ lọc Khối 10/11/12 và chuyển đổi Bộ thống nhất / Các bộ khác, tải dữ liệu qua API Java /api/v1/library/textbooks/catalog. |
+| 7 | `/thu-vien-so/sach-giao-khoa/939855181`<br/>*(Chi tiết SGK Ngữ văn 10, tập một (939855181))* | `1440×926` → `1440×980` | `390×1378` → `390×1350` | **ĐẠT (Khớp thông tin & nút Đọc sách)** | Hiển thị đúng ảnh bìa, thông tin xuất bản và liên kết mở trình đọc SGK theo trang qua Java. |
+| 8 | `/thu-vien-so/tai-lieu-thpt`<br/>*(Học liệu tham khảo THPT (OpenStax))* | `1440×1578` → `1440×1489` | `390×4164` → `390×3933` | **ĐẠT (Khớp đủ 8 tài liệu OpenStax)** | Hiển thị đủ 8 đầu sách khoa học tự nhiên & toán bằng tiếng Anh, bìa SVG/PNG phục vụ từ Java không cần resource-cache Python. |
+| 9 | `/thu-vien-so/app`<br/>*(Thẻ & Sách của tôi (/app))* | `1440×900` → `1440×980` | `390×844` → `390×923` | **ĐẠT (Khác có chủ đích theo KH3 TH-06 & TV-02)** | Hợp nhất trang "Sách của tôi" với Thẻ thư viện trường, phiếu yêu cầu mượn sách giấy, lượt đang mượn/quá hạn và tiến độ đọc sách số. |
+| 10 | `/thu-vien-so/app/login`<br/>*(Đăng nhập Thư viện (/app/login))* | `1440×900` → `1440×900` | `390×844` → `390×844` | **ĐẠT (Khác có chủ đích theo KH3 TH-06)** | Bỏ form đăng nhập SQLite riêng của thư viện cũ; tự động chuyển hướng sang cổng SSO nhà trường /login?redirect=%2Fthu-vien-so%2Fapp. |
+| 11 | `/thu-vien-so/quan-tri`<br/>*(Quản trị Thư viện (/quan-tri))* | `1440×900` → `1440×900` | `390×844` → `390×844` | **ĐẠT (Khác có chủ đích theo KH3 TH-07)** | Bỏ tài khoản admin riêng của thư viện Python cũ; chuyển hướng về /portal/thu-vien phân quyền cho vai trò thu_thu / BGH. |
+| 12 | `/thu-vien-so/danh-muc/tin-tuc-su-kien`<br/>*(Tin tức & Sự kiện Thư viện)* | `1440×4047` → `1440×4503` | `390×10137` → `390×10979` | **ĐẠT (Khớp cấu trúc; bài viết cập nhật theo thời gian thực)** | Dữ liệu tin giáo dục & thư viện lấy động từ API Java /api/v1/library/news (không cố định bài cũ ngày 27/11). |
+| 13 | `/thu-vien-so/hoat-dong-thu-vien`<br/>*(Hoạt động học tập & hướng nghiệp)* | `1440×2615` → `1440×2857` | `390×6665` → `390×7159` | **ĐẠT (Khớp cấu trúc)** | Hiển thị chuyên mục hoạt động học tập & hướng nghiệp từ API Java, không phát sinh request tới dlib.vn. |

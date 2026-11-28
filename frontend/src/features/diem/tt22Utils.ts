@@ -51,18 +51,22 @@ export const STUDENT_TITLE_COLORS: Record<NonNullable<StudentTitle>, string> = {
   HS_GIOI: 'geekblue',
 };
 
-export const PROMOTION_STATUS_LABELS: Record<NonNullable<PromotionStatus>, string> = {
+export const PROMOTION_STATUS_LABELS: Record<string, string> = {
   LEN_LOP: 'Được lên lớp',
   REN_LUYEN_HE: 'Rèn luyện trong hè',
   KIEM_TRA_LAI: 'Kiểm tra, đánh giá lại',
+  REN_LUYEN_HE_VA_KIEM_TRA_LAI: 'Rèn luyện trong hè và kiểm tra lại',
   O_LAI: 'Không được lên lớp',
+  O_LAI_LOP: 'Không được lên lớp',
 };
 
-export const PROMOTION_STATUS_COLORS: Record<NonNullable<PromotionStatus>, string> = {
+export const PROMOTION_STATUS_COLORS: Record<string, string> = {
   LEN_LOP: 'green',
   REN_LUYEN_HE: 'orange',
   KIEM_TRA_LAI: 'gold',
+  REN_LUYEN_HE_VA_KIEM_TRA_LAI: 'volcano',
   O_LAI: 'red',
+  O_LAI_LOP: 'red',
 };
 
 export const SIGNOFF_STATUS_LABELS: Record<SignoffStatus, string> = {
@@ -139,7 +143,7 @@ export function formatStudentTitle(title: StudentTitle | undefined): string {
 }
 
 export function formatPromotionStatus(status: PromotionStatus | undefined): string {
-  return status ? PROMOTION_STATUS_LABELS[status] : '—';
+  return status ? (PROMOTION_STATUS_LABELS[status] ?? status) : '—';
 }
 
 export function formatSignoffStatus(status: SignoffStatus | null | undefined): string {
