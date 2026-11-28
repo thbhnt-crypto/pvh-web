@@ -20,6 +20,12 @@ export default defineConfig({
     'pvh-m8-kythi.spec.ts',
     'pvh-m10-tuyensinh.spec.ts',
     'pvh-m10-ketchuyen.spec.ts',
+    'pvh-m9-yte.spec.ts',
+    'pvh-m9-khoanthu.spec.ts',
+    'pvh-m9-csvc.spec.ts',
+    'pvh-m9-thongbao.spec.ts',
+    'pvh-m11-kiemtralai.spec.ts',
+    'pvh-m11-totnghiep.spec.ts',
   ],
   timeout: 180000,
   expect: {
