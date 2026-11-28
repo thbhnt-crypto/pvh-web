@@ -35,6 +35,14 @@ async function withRolePage<T>(
   }
 }
 
+async function selectAntdOption(page: Page, ariaLabel: string, optionText: RegExp | string) {
+  await page.getByLabel(ariaLabel).first().click();
+  const dropdown = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)').last();
+  await expect(dropdown).toBeVisible();
+  await dropdown.locator('.ant-select-item-option').filter({ hasText: optionText }).first().click();
+  await page.waitForTimeout(350);
+}
+
 async function downloadToBuffer(download: Download): Promise<{ filename: string; buffer: Buffer }> {
   const suggested = download.suggestedFilename();
   const filePath = await download.path();
@@ -176,8 +184,10 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
           page,
           '/api/v1/library/physical/titles?q=%5BM7-E2E-&size=50'
         );
-        const items: Array<{ id: number; title: string }> =
-          listRes.body?.data?.items ?? listRes.body?.data?.data ?? listRes.body?.items ?? [];
+        const rawList = listRes.body?.data;
+        const items: Array<{ id: number; title: string }> = Array.isArray(rawList)
+          ? rawList
+          : (rawList?.items ?? rawList?.data ?? listRes.body?.items ?? []);
         const ids = new Set<number>([
           ...teardownState.createdTitleIds,
           ...items.map((it) => it.id),
@@ -210,20 +220,22 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         await expect(page.getByRole('button', { name: /Tải file mẫu/i })).toBeVisible();
         await expect(page.getByRole('button', { name: /Nhập từ Excel/i })).toBeVisible();
 
-        // Tìm sổ điểm đang mở trên giao diện bằng cách lắng nghe API hoặc tra phân công của GVBM
-        const yearsRes = await fetchJsonInPage(page, '/api/v1/academic/years');
+        // Tìm sổ điểm đang mở trên giao diện bằng cách tra phân công giảng dạy của GVBM
+        const meRes = await fetchJsonInPage(page, '/api/v1/auth/me');
+        const myUserId = meRes.body?.data?.id ?? meRes.body?.id;
+        const yearsRes = await fetchJsonInPage(page, '/api/v1/academic-years');
         const years: Array<{ id: number; isCurrent?: boolean }> = yearsRes.body?.data ?? [];
         const curYearId = years.find((y) => y.isCurrent)?.id ?? years[0]?.id;
         const termsRes = await fetchJsonInPage(
           page,
-          `/api/v1/academic/years/${curYearId}/terms`
+          `/api/v1/academic-years/${curYearId}/terms`
         );
         const terms: Array<{ id: number; termNumber: number; isCurrent?: boolean }> =
           termsRes.body?.data ?? [];
         const curTermId = terms.find((t) => t.isCurrent)?.id ?? terms[0]?.id;
         const assignRes = await fetchJsonInPage(
           page,
-          `/api/v1/academic/teaching-assignments?academicYearId=${curYearId}`
+          `/api/v1/teaching-assignments?academicYearId=${curYearId}&teacherId=${myUserId}`
         );
         const assignments: Array<{ classId: number; subjectId: string; termId?: number }> =
           assignRes.body?.data ?? [];
@@ -270,17 +282,18 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         }
         expect(targetBook, 'Phải tìm thấy ít nhất 1 sổ điểm OPEN của GVBM 0001').not.toBeNull();
 
-        // Đảm bảo UI đang mở đúng lớp/môn đó
-        const currentHeader = await page.locator('body').innerText();
-        if (!currentHeader.includes(`Lớp ${targetBook!.className}`)) {
-          await page.getByLabel('Lớp sổ điểm').click();
-          await page
-            .locator('.ant-select-item-option')
-            .filter({ hasText: new RegExp(`^${targetBook!.className}$`) })
-            .first()
-            .click();
-          await page.waitForTimeout(800);
+        // Đảm bảo UI đang mở đúng học kỳ, lớp và môn của targetBook
+        const targetTermObj = terms.find((t) => t.id === targetBook!.termId);
+        if (targetTermObj) {
+          await selectAntdOption(
+            page,
+            'Học kỳ sổ điểm',
+            new RegExp(`Học kỳ\\s*${targetTermObj.termNumber}|HK${targetTermObj.termNumber}`, 'i')
+          );
         }
+        await selectAntdOption(page, 'Lớp sổ điểm', new RegExp(`^${targetBook!.className}$`));
+        await selectAntdOption(page, 'Môn sổ điểm', /^Toán$/i);
+        await page.waitForTimeout(600);
 
         // Bấm "Xuất Excel" và đọc nội dung file .xlsx bằng code
         const [exportDl] = await Promise.all([
@@ -350,7 +363,7 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         );
 
         await page.getByRole('button', { name: /Nhập từ Excel/i }).click();
-        const modal = page.locator('.ant-modal').filter({ hasText: /Nhập điểm từ tệp Excel/i });
+        const modal = page.locator('.ant-modal').filter({ hasText: /Nhập điểm từ Excel/i });
         await expect(modal).toBeVisible();
 
         await modal.locator('input[type="file"]').setInputFiles(badScorePath);
@@ -454,60 +467,51 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
       'Demo@2026',
       { width: 1440, height: 900 },
       async (page) => {
-        const yearsRes = await fetchJsonInPage(page, '/api/v1/academic/years');
-        const curYearId =
-          (yearsRes.body?.data ?? []).find((y: { isCurrent?: boolean }) => y.isCurrent)?.id ??
-          yearsRes.body?.data?.[0]?.id;
-        const termsRes = await fetchJsonInPage(
-          page,
-          `/api/v1/academic/years/${curYearId}/terms`
-        );
-        const hk1Term = (termsRes.body?.data ?? []).find(
-          (t: { termNumber: number }) => t.termNumber === 1
-        );
-        const classesRes = await fetchJsonInPage(
-          page,
-          `/api/v1/academic/classes?academicYearId=${curYearId}&size=30`
-        );
-        const classItems: Array<{ id: number; name: string }> =
-          classesRes.body?.data?.items ?? classesRes.body?.data?.data ?? [];
+        const yearsRes = await fetchJsonInPage(page, '/api/v1/academic-years');
+        const allYears: Array<{ id: number; name: string; isCurrent?: boolean }> =
+          yearsRes.body?.data ?? [];
 
+        let lockedYearName: string | null = null;
         let lockedClassName: string | null = null;
-        for (const cls of classItems) {
-          const gb = await fetchJsonInPage(
-            page,
-            `/api/v1/grading/gradebooks/${cls.id}/TOAN?termId=${hk1Term?.id}`
+        for (const yr of allYears) {
+          const termsRes = await fetchJsonInPage(page, `/api/v1/academic-years/${yr.id}/terms`);
+          const hk1Term = (termsRes.body?.data ?? []).find(
+            (t: { termNumber: number }) => t.termNumber === 1
           );
-          const st = gb.body?.data?.status;
-          if (st === 'LOCKED' || st === 'PUBLISHED') {
-            lockedClassName = cls.name;
-            break;
+          if (!hk1Term) continue;
+          const classesRes = await fetchJsonInPage(
+            page,
+            `/api/v1/classes?academicYearId=${yr.id}&size=10`
+          );
+          const rawClasses = classesRes.body?.data;
+          const classItems: Array<{ id: number; name: string }> = Array.isArray(rawClasses)
+            ? rawClasses
+            : (rawClasses?.items ?? rawClasses?.data ?? []);
+
+          for (const cls of classItems.slice(0, 4)) {
+            const gb = await fetchJsonInPage(
+              page,
+              `/api/v1/grading/gradebooks/${cls.id}/TOAN?termId=${hk1Term.id}`
+            );
+            const st = gb.body?.data?.status;
+            if (st === 'LOCKED' || st === 'PUBLISHED') {
+              lockedYearName = yr.name;
+              lockedClassName = cls.name;
+              break;
+            }
           }
+          if (lockedClassName) break;
         }
 
-        if (lockedClassName) {
+        if (lockedClassName && lockedYearName) {
           await page.goto('/portal/so-diem', { waitUntil: 'domcontentloaded' });
           await expect(page.getByRole('button', { name: /Xuất Excel/i })).toBeVisible({
             timeout: 20000,
           });
-          await page.getByLabel('Học kỳ sổ điểm').click();
-          await page
-            .locator('.ant-select-item-option')
-            .filter({ hasText: /Học kỳ 1|HK1|Học kỳ I/i })
-            .first()
-            .click();
-          await page.getByLabel('Lớp sổ điểm').click();
-          await page
-            .locator('.ant-select-item-option')
-            .filter({ hasText: new RegExp(`^${lockedClassName}$`) })
-            .first()
-            .click();
-          await page.getByLabel('Môn sổ điểm').click();
-          await page
-            .locator('.ant-select-item-option')
-            .filter({ hasText: /^Toán$/ })
-            .first()
-            .click();
+          await selectAntdOption(page, 'Năm học sổ điểm', lockedYearName);
+          await selectAntdOption(page, 'Học kỳ sổ điểm', /Học kỳ 1|HK1|Học kỳ I/i);
+          await selectAntdOption(page, 'Lớp sổ điểm', new RegExp(`^${lockedClassName}$`));
+          await selectAntdOption(page, 'Môn sổ điểm', /^Toán$/);
 
           await expect(
             page.getByText(/Sổ đã khóa — ẩn Nhập từ Excel/i)
@@ -532,8 +536,9 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
       { width: 1440, height: 900 },
       async (page) => {
         await page.goto('/portal/thoi-khoa-bieu', { waitUntil: 'domcontentloaded' });
-        const modeSelect = page.getByLabel('Kiểu xuất Excel thời khóa biểu');
-        await expect(modeSelect).toBeVisible({ timeout: 20000 });
+        await expect(page.getByLabel('Kiểu xuất Excel thời khóa biểu').first()).toBeVisible({
+          timeout: 20000,
+        });
 
         // Kiểu 1: Xuất theo lớp (CLASS)
         const [classDl] = await Promise.all([
@@ -548,12 +553,7 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         expect(classSheetText).toMatch(/Thứ 2|Tiết/i);
 
         // Kiểu 2: Xuất theo giáo viên (TEACHER)
-        await modeSelect.click();
-        await page
-          .locator('.ant-select-item-option')
-          .filter({ hasText: 'Xuất theo giáo viên' })
-          .first()
-          .click();
+        await selectAntdOption(page, 'Kiểu xuất Excel thời khóa biểu', 'Xuất theo giáo viên');
         const [teacherDl] = await Promise.all([
           page.waitForEvent('download'),
           page.getByRole('button', { name: /^Xuất Excel$/i }).first().click(),
@@ -564,12 +564,7 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         expect(teacherWb.sheets.some((s) => /Tong hop GV/i.test(s.name))).toBe(true);
 
         // Kiểu 3: Tổng hợp toàn trường (SCHOOL)
-        await modeSelect.click();
-        await page
-          .locator('.ant-select-item-option')
-          .filter({ hasText: 'Tổng hợp toàn trường' })
-          .first()
-          .click();
+        await selectAntdOption(page, 'Kiểu xuất Excel thời khóa biểu', 'Tổng hợp toàn trường');
         const [schoolDl] = await Promise.all([
           page.waitForEvent('download'),
           page.getByRole('button', { name: /^Xuất Excel$/i }).first().click(),
@@ -629,8 +624,8 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         const tplWb = readXlsxWorkbook(tplFile.buffer);
         expect(tplWb.sheets.length).toBeGreaterThanOrEqual(2);
         const bookSheet = tplWb.getSheet('Danh muc sach') ?? tplWb.sheets[0];
-        const headerRowIdx = bookSheet.rows.findIndex((r) =>
-          r.some((c) => /Tên sách/i.test(c))
+        const headerRowIdx = bookSheet.rows.findIndex(
+          (r) => r.some((c) => c.trim() === 'STT') && r.some((c) => /Tên sách \(\*\)/i.test(c))
         );
         expect(headerRowIdx).toBeGreaterThanOrEqual(0);
         const firstDataRow = headerRowIdx + 2; // 1-based Excel row right after header
@@ -691,7 +686,7 @@ test.describe.serial('AGY-M7 — Nhập/Xuất Excel Sổ điểm, Tổng kết 
         await page.getByRole('button', { name: /Nhập danh mục sách từ Excel/i }).click();
         const modal = page
           .locator('.ant-modal')
-          .filter({ hasText: /Nhập danh mục sách giấy từ tệp Excel/i });
+          .filter({ hasText: /Nhập danh mục sách giấy từ Excel/i });
         await expect(modal).toBeVisible();
 
         await modal.locator('input[type="file"]').setInputFiles(booksXlsxPath);
