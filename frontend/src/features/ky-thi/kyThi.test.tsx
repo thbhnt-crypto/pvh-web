@@ -285,7 +285,7 @@ describe('AGY-M8 Track B — Kỳ thi tập trung (Xếp phòng, Sơ đồ 24 gh
       });
 
       const conflictAlerts = await screen.findAllByText(
-        /Giáo viên đang giảng dạy chính môn thi này ở cùng khối lớp nên không được coi thi phòng này/i,
+        /Giáo viên không được coi thi môn mình giảng dạy ở mọi khối/i,
         {},
         { timeout: 5000 }
       );

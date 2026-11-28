@@ -245,6 +245,7 @@ export interface SyncExamScoresPayload {
   classId?: number | null;
   subjectId: string;
   overwrite?: boolean;
+  makeupAttempt?: boolean;
   items: ExamScoreSyncItemPayload[];
 }
 

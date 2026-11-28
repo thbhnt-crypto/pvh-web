@@ -320,7 +320,12 @@ const KNOWN_EXAM_CONFLICT_PATTERNS: Array<{ pattern: RegExp; message: string }> 
   {
     pattern: /PROCTOR_TEACHES_SUBJECT|TEACHES_SAME_SUBJECT|SAME_SUBJECT|môn mình dạy|cùng môn|trùng môn dạy/i,
     message:
-      'Không thể phân công: Giáo viên đang giảng dạy chính môn thi này ở cùng khối lớp nên không được coi thi phòng này.',
+      'Không thể phân công: Giáo viên không được coi thi môn mình giảng dạy ở mọi khối và hai giám thị trong cùng một phòng không được dạy cùng một môn.',
+  },
+  {
+    pattern: /MAKEUP_NOT_ELIGIBLE|không đủ điều kiện thi bù|chưa có trạng thái vắng có phép/i,
+    message:
+      'Không thể ghi điểm thi bù lần 2: Học sinh chỉ đủ điều kiện thi bù khi lần 1 được ghi nhận vắng có phép theo quy chế.',
   },
   {
     pattern: /PROCTOR_TIMETABLE_CONFLICT|TIMETABLE_CONFLICT|trùng tiết|trùng lịch dạy|TKB/i,

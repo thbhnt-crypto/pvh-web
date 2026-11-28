@@ -800,8 +800,12 @@ export const examSessionApi = {
       const rec = isRecord(raw) ? raw : {};
       const differences = parseDifferences(rec);
       const requiresConfirmation =
-        Boolean(rec.requiresConfirmation ?? rec.needConfirm ?? rec.overwriteRequired) ||
-        (!payload.overwrite && differences.length > 0);
+        Boolean(
+          rec.requiresOverwriteConfirmation ??
+            rec.requiresConfirmation ??
+            rec.needConfirm ??
+            rec.overwriteRequired
+        ) || (!payload.overwrite && differences.length > 0);
       const rowsRaw = extractArray(rec.rows, ['rows']);
       return {
         syncedCount: requiresConfirmation
