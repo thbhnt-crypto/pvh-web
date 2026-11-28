@@ -1,0 +1,296 @@
+/**
+ * Kiểu dữ liệu hợp đồng M13 — Tài khoản Học sinh & Phụ huynh theo mô hình trường THPT thực tế.
+ * Khớp 100% docs/coordination/2026-11-27/contracts/TAI-KHOAN-HS-PH-API.md (v1.0).
+ */
+
+export type GuardianRelationship =
+  | 'FATHER'
+  | 'MOTHER'
+  | 'GUARDIAN'
+  | 'SPONSOR'
+  | 'GRANDPARENT'
+  | 'OTHER';
+
+export type GuardianLinkStatus = 'PENDING' | 'VERIFIED' | 'REJECTED';
+
+export type AccountActivationStatus = 'ACTIVE' | 'PENDING_ACTIVATION' | 'LOCKED';
+
+export interface ActivationInfoDto {
+  valid: boolean;
+  loginName?: string | null;
+  fullName?: string | null;
+  roleLabel?: string | null;
+  expiresAt?: string | null;
+}
+
+export interface ActivateAccountRequest {
+  code: string;
+  newPassword: string;
+}
+
+export interface ActivateAccountResponseDto {
+  activated: boolean;
+  loginName: string;
+}
+
+export interface ParentRegisterOtpRequest {
+  phone: string;
+}
+
+export interface ParentRegisterOtpResponseDto {
+  phone: string;
+  expiresInSeconds: number;
+  simulated: boolean;
+  simulatedOtp?: string | null;
+  note?: string | null;
+}
+
+export interface ParentRegisterVerifyRequest {
+  phone: string;
+  otp: string;
+  fullName: string;
+  email?: string;
+  password: string;
+  studentCode: string;
+  studentDateOfBirth: string;
+  relationship: GuardianRelationship;
+}
+
+export interface ParentRegisterVerifyResponseDto {
+  userId: number;
+  loginName: string;
+  linkId: number;
+  linkStatus: GuardianLinkStatus;
+  autoVerified: boolean;
+  message: string;
+}
+
+export interface GuardianLinkRequestPayload {
+  studentCode: string;
+  studentDateOfBirth: string;
+  relationship: GuardianRelationship;
+}
+
+export interface M13GuardianLinkDto {
+  id: number;
+  guardianId: number;
+  guardianUserId?: number | null;
+  guardianName: string;
+  guardianPhone?: string | null;
+  guardianEmail?: string | null;
+  studentId: number | null;
+  studentCode: string | null;
+  studentName: string | null;
+  classId?: number | null;
+  className?: string | null;
+  relationship: string;
+  status: GuardianLinkStatus | string;
+  source?: string | null;
+  inFamilyRecord?: boolean | null;
+  verifiedBy: number | null;
+  verifiedAt: string | null;
+  verificationNotes: string | null;
+  createdAt: string;
+}
+
+export interface FamilyMemberRowDto {
+  id?: number;
+  relation: string;
+  fullName: string;
+  phone?: string | null;
+  email?: string | null;
+  guardianUserId?: number | null;
+}
+
+export interface FamilyMemberInputDto {
+  fullName: string;
+  phone: string;
+  email?: string;
+}
+
+export interface StudentAccountRowDto {
+  studentId: number;
+  userId?: number | null;
+  studentCode: string;
+  loginName: string;
+  fullName: string;
+  lastName?: string | null;
+  middleName?: string | null;
+  firstName?: string | null;
+  dateOfBirth: string;
+  gender: string;
+  ethnicity?: string | null;
+  address?: string | null;
+  academicYearId: number | null;
+  classId: number | null;
+  className: string | null;
+  enrollmentStatus: string;
+  accountStatus: string;
+  activationStatus: AccountActivationStatus | string;
+  mustChangePassword: boolean;
+  familyMembers: FamilyMemberRowDto[];
+  verifiedGuardianCount: number;
+  pendingGuardianCount: number;
+}
+
+export interface UpsertStudentWithFamilyRequest {
+  studentCode?: string;
+  lastName: string;
+  middleName?: string;
+  firstName: string;
+  dateOfBirth: string;
+  gender: 'NAM' | 'NU';
+  ethnicity?: string;
+  address?: string;
+  academicYearId: number;
+  classId: number;
+  father?: FamilyMemberInputDto | null;
+  mother?: FamilyMemberInputDto | null;
+  otherGuardian?: FamilyMemberInputDto | null;
+  sendActivation?: boolean;
+}
+
+export interface GuardianChildRefDto {
+  linkId: number;
+  studentId: number;
+  studentCode: string;
+  studentName: string;
+  classId?: number | null;
+  className?: string | null;
+  relationship: string;
+  status: string;
+}
+
+export interface GuardianAccountRowDto {
+  userId: number;
+  guardianId: number;
+  loginName: string;
+  phone: string | null;
+  fullName: string;
+  email: string | null;
+  address?: string | null;
+  accountStatus: string;
+  activationStatus: AccountActivationStatus | string;
+  mustChangePassword: boolean;
+  children: GuardianChildRefDto[];
+}
+
+export interface UpsertGuardianAccountRequest {
+  fullName: string;
+  phone: string;
+  email?: string;
+  relationship?: GuardianRelationship;
+  address?: string;
+  sendActivation?: boolean;
+}
+
+export interface ManualGuardianLinkRequest {
+  guardianUserId: number;
+  studentId: number;
+  relationship: GuardianRelationship;
+  note?: string;
+}
+
+export interface ResendActivationResultDto {
+  userId: number;
+  loginName: string;
+  fullName: string;
+  activationCode: string;
+  activationUrl: string;
+  expiresAt: string;
+  channelsSent: string[];
+}
+
+export interface StudentFamilyImportPreviewRowDto {
+  rowNumber: number;
+  studentCode: string;
+  autoGeneratedCode: boolean;
+  fullName: string;
+  dateOfBirth: string;
+  gender: string;
+  action: 'CREATE' | 'UPDATE' | string;
+  fatherPhone?: string | null;
+  motherPhone?: string | null;
+  otherGuardianPhone?: string | null;
+  sharedSiblingPhones?: string[];
+  valid: boolean;
+  errors: string[];
+}
+
+export interface StudentFamilyImportPreviewDto {
+  previewToken: string;
+  academicYearId: number;
+  classId: number;
+  className: string;
+  valid: boolean;
+  canImport: boolean;
+  totalRows: number;
+  validRowCount: number;
+  errorRowCount: number;
+  newStudentsCount: number;
+  updatedStudentsCount: number;
+  newParentAccountsCount: number;
+  reusedParentAccountsCount: number;
+  siblingGroupsDetected: number;
+  fileErrors: string[];
+  rows: StudentFamilyImportPreviewRowDto[];
+}
+
+export interface StudentFamilyImportResultDto {
+  createdStudents: number;
+  updatedStudents: number;
+  createdParentAccounts: number;
+  reusedParentAccounts: number;
+  createdLinks: number;
+  activationTokensIssued: number;
+}
+
+export interface ChildSummaryDto {
+  studentId: number;
+  studentCode: string;
+  fullName: string;
+  dateOfBirth: string;
+  gender: string;
+  academicYearId: number;
+  classId: number | null;
+  className: string | null;
+  gradeLevel: number | null;
+  homeroomTeacherName: string | null;
+  relationship: string;
+}
+
+export interface ChildOverviewDto {
+  child: ChildSummaryDto;
+  currentTermId: number | null;
+  currentTermName: string | null;
+  grades: {
+    publishedSubjectsCount: number;
+    averageScore: number | null;
+    conductResult: string | null;
+    learningResult: string | null;
+  };
+  attendance: {
+    presentCount: number;
+    excusedAbsenceCount: number;
+    unexcusedAbsenceCount: number;
+    lateCount: number;
+    totalAbsenceCount: number;
+  };
+  exams: {
+    upcomingCount: number;
+    nextExamDate: string | null;
+    registrationNo: string | null;
+  };
+  fees: {
+    totalPayableVnd: number;
+    totalPaidVnd: number;
+    remainingVnd: number;
+    unpaidInvoicesCount: number;
+  };
+  leaveRequests: {
+    pendingCount: number;
+    approvedCount: number;
+    rejectedCount: number;
+  };
+  unreadNotificationsCount: number;
+}

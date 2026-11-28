@@ -33,7 +33,10 @@ const RegisterPage = React.lazy(() => import('./pages/auth/RegisterPage').then(m
 const ForgotPasswordPage = React.lazy(() => import('./pages/auth/ForgotPasswordPage').then(m => ({ default: m.ForgotPasswordPage })));
 const ResetPasswordPage = React.lazy(() => import('./pages/auth/ResetPasswordPage').then(m => ({ default: m.ResetPasswordPage })));
 const VerifyEmailPage = React.lazy(() => import('./pages/auth/VerifyEmailPage').then(m => ({ default: m.VerifyEmailPage })));
+const AccountActivationPage = React.lazy(() => import('./features/tai-khoan-hs-ph/AccountActivationPage').then(m => ({ default: m.AccountActivationPage })));
 const ForcedChangePasswordPage = React.lazy(() => import('./pages/auth/ForcedChangePasswordPage').then(m => ({ default: m.ForcedChangePasswordPage })));
+const ParentMyChildrenDashboard = React.lazy(() => import('./features/tai-khoan-hs-ph/ParentMyChildrenDashboard').then(m => ({ default: m.ParentMyChildrenDashboard })));
+const StudentParentAccountsRoutes = React.lazy(() => import('./features/tai-khoan-hs-ph/StudentParentAccountsRoutes').then(m => ({ default: m.StudentParentAccountsRoutes })));
 
 // Portal & Admin Pages
 const PortalDashboardPage = React.lazy(() => import('./pages/portal/PortalDashboardPage').then(m => ({ default: m.PortalDashboardPage })));
@@ -128,6 +131,7 @@ export const App: React.FC = () => {
               <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
               <Route path="/dat-lai-mat-khau" element={<ResetPasswordPage />} />
               <Route path="/xac-thuc-email" element={<VerifyEmailPage />} />
+              <Route path="/kich-hoat-tai-khoan" element={<AccountActivationPage />} />
 
               {/* Mandatory Password Change */}
               <Route
@@ -169,6 +173,8 @@ export const App: React.FC = () => {
                 />
 
                 {/* Implemented business workspaces */}
+                <Route path="/portal/con-toi" element={<ParentMyChildrenDashboard />} />
+                <Route path="/portal/tai-khoan-hs-ph/*" element={<StudentParentAccountsRoutes />} />
                 <Route path="/portal/ho-so-hoc-sinh/*" element={<StudentProfileRoutes />} />
                 <Route path="/portal/ho-so-can-bo/*" element={<StaffProfileRoutes />} />
                 <Route path="/portal/to-chuyen-mon" element={<SubjectDepartmentPage />} />

@@ -23,7 +23,7 @@ export const academicApi = {
     const body = new FormData(); body.set('file', file); body.set('academicYearId', String(year)); body.set('classId', String(classId)); body.set('mode', mode);
     return apiClient.post<CsvResult>('/students/import-csv', body);
   },
-  links: (mine: boolean, status = 'PENDING') => apiClient.get<GuardianLink[]>(mine ? '/guardians/my-links' : '/guardians/links', { params: mine ? undefined : { status } }),
-  requestLink: (studentId: number, relationship: string) => apiClient.post<GuardianLink>('/guardians/link-requests', { studentId, relationship }),
+  links: (mine: boolean, status = 'PENDING', classId?: number) => apiClient.get<GuardianLink[]>(mine ? '/guardians/my-links' : '/guardians/links', { params: mine ? undefined : { status, classId } }),
+  requestLink: (studentCode: string, studentDateOfBirth: string, relationship: string) => apiClient.post<GuardianLink>('/guardians/link-requests', { studentCode, studentDateOfBirth, relationship }),
   decideLink: (linkId: number, status: string, verificationNotes: string) => apiClient.post<GuardianLink>('/guardians/verify-link', { linkId, status, verificationNotes }),
 };

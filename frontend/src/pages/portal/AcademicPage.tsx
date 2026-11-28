@@ -414,32 +414,50 @@ function Students(context: Context) {
   );
 }
 
-function Guardians({ manage }: Pick<Context, 'manage'>) {
+function Guardians({ canVerify }: { canVerify: boolean }) {
   const [status, setStatus] = useState('PENDING');
   const [request, setRequest] = useState(false);
   const [decision, setDecision] = useState<GuardianLink | null>(null);
-  const data = useQuery({ queryKey: ['academic', 'links', manage, status], queryFn: () => api.links(!manage, status) });
+  const data = useQuery({ queryKey: ['academic', 'links', canVerify, status], queryFn: () => api.links(!canVerify, status) });
+  const maxDob = todayIso();
   return (
     <Card
-      title={manage ? 'Xác minh liên kết phụ huynh' : 'Liên kết với con'}
+      title={canVerify ? 'Xác nhận liên kết phụ huynh' : 'Liên kết với con'}
       extra={
-        manage ? (
+        canVerify ? (
           <Select
             value={status}
             onChange={setStatus}
-            options={Object.entries(GUARDIAN_STATUS_LABELS).map(([value, label]) => ({ value, label }))}
+            options={[
+              ...Object.entries(GUARDIAN_STATUS_LABELS).map(([value, label]) => ({ value, label })),
+              { value: 'ALL', label: 'Tất cả' },
+            ]}
           />
         ) : (
           <Button onClick={() => setRequest(true)}>Yêu cầu liên kết</Button>
         )
       }
     >
-      <Alert style={{ marginBottom: 16 }} type="info" showIcon message="Liên kết chỉ có hiệu lực sau khi cán bộ đối chiếu giấy tờ độc lập. Yêu cầu chưa xác minh không được mở dữ liệu học sinh." />
+      <Alert
+        style={{ marginBottom: 16 }}
+        type="info"
+        showIcon
+        message="Phụ huynh liên kết bằng Mã học sinh và Ngày sinh của con. Nếu SĐT chưa có trong hồ sơ gia đình, giáo viên chủ nhiệm hoặc Giáo vụ sẽ đối chiếu xác nhận trước khi mở dữ liệu học sinh."
+      />
       {errorView(data.error)}
-      <Table rowKey="id" dataSource={data.data} loading={data.isPending} scroll={{ x: 650 }} columns={[
-        { title: 'Phụ huynh', dataIndex: 'guardianName' },
-        { title: 'ID học sinh', dataIndex: 'studentId' },
+      <Table rowKey="id" dataSource={data.data} loading={data.isPending} scroll={{ x: 700 }} columns={[
+        {
+          title: 'Phụ huynh',
+          render: (_, r) => (
+            <div>
+              <div>{r.guardianName}</div>
+              {r.guardianPhone && <div style={{ fontSize: 12, color: '#64748B' }}>{r.guardianPhone}</div>}
+            </div>
+          ),
+        },
+        { title: 'Mã HS', render: (_, r) => r.studentCode ?? 'Chờ xác minh' },
         { title: 'Họ tên HS', render: (_, r) => r.studentName ?? 'Chờ xác minh' },
+        { title: 'Lớp', render: (_, r) => r.className ?? '—' },
         { title: 'Quan hệ', render: (_, r) => GUARDIAN_RELATIONSHIP_LABELS[r.relationship] ?? r.relationship },
         {
           title: 'Trạng thái',
@@ -450,12 +468,18 @@ function Guardians({ manage }: Pick<Context, 'manage'>) {
           ),
         },
         { title: 'Ghi chú', dataIndex: 'verificationNotes' },
-        ...(manage ? [{ title: '', render: (_: unknown, r: GuardianLink) => r.status !== 'REJECTED' && <Button size="small" onClick={() => setDecision(r)}>{r.status === 'VERIFIED' ? 'Thu hồi' : 'Xác minh'}</Button> }] : []),
+        ...(canVerify ? [{ title: '', render: (_: unknown, r: GuardianLink) => r.status !== 'REJECTED' && <Button size="small" onClick={() => setDecision(r)}>{r.status === 'VERIFIED' ? 'Thu hồi' : 'Xác minh'}</Button> }] : []),
       ]} />
       {request && (
-        <Editor<{ studentId: number; relationship: string }> title="Gửi yêu cầu liên kết" initial={{ relationship: 'MOTHER' }} close={() => setRequest(false)} save={v => api.requestLink(v.studentId, v.relationship)}>
-          {item('studentId', 'ID học sinh do nhà trường cung cấp', <InputNumber min={1} precision={0} style={{ width: '100%' }} />)}
-          {item('relationship', 'Quan hệ', <Select options={[{ value: 'FATHER', label: 'Cha' }, { value: 'MOTHER', label: 'Mẹ' }, { value: 'SPONSOR', label: 'Người bảo trợ' }, { value: 'OTHER', label: 'Khác' }]} />)}
+        <Editor<{ studentCode: string; studentDateOfBirth: string; relationship: string }>
+          title="Gửi yêu cầu liên kết con"
+          initial={{ relationship: 'MOTHER' }}
+          close={() => setRequest(false)}
+          save={v => api.requestLink(v.studentCode.trim().toUpperCase(), v.studentDateOfBirth, v.relationship)}
+        >
+          {item('studentCode', 'Mã học sinh', <Input maxLength={32} placeholder="Ví dụ: DS-HS-0350" />, true, true)}
+          {item('studentDateOfBirth', 'Ngày sinh học sinh', <Input type="date" max={maxDob} />)}
+          {item('relationship', 'Quan hệ', <Select options={[{ value: 'MOTHER', label: 'Mẹ' }, { value: 'FATHER', label: 'Cha' }, { value: 'GUARDIAN', label: 'Người giám hộ' }, { value: 'OTHER', label: 'Khác' }]} />)}
         </Editor>
       )}
       {decision && (
@@ -471,6 +495,7 @@ function Guardians({ manage }: Pick<Context, 'manage'>) {
 export function AcademicPage() {
   const { user, hasRole, hasAnyRole } = useAuth();
   const manage = !!user?.grants.some(g => ['principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
+  const canVerifyGuardian = manage || hasRole('gv_chunhiem');
   const academicStaff = manage || hasAnyRole(['teacher', 'gv_bomon', 'gv_chunhiem', 'to_truong', 'to_pho']);
   const years = useQuery({ queryKey: ['academic', 'years'], queryFn: api.years });
   const [selectedYear, setYear] = useState<number>();
@@ -496,7 +521,7 @@ export function AcademicPage() {
           { key: 'subjects', label: 'Môn học', children: <Subjects {...context} /> },
           { key: 'assignments', label: 'Phân công', children: <Assignments {...context} /> },
         ] : []),
-        ...(manage || hasRole('guardian') ? [{ key: 'guardians', label: 'Phụ huynh', children: <Guardians {...context} /> }] : []),
+        ...(canVerifyGuardian || hasRole('guardian') ? [{ key: 'guardians', label: 'Phụ huynh', children: <Guardians canVerify={canVerifyGuardian} /> }] : []),
       ]} />
     </Space>
   );
