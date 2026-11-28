@@ -6,7 +6,7 @@
 
 Quy ước kết quả: **ĐẠT** = có bằng chứng số liệu/test/log · **ĐẠT — chờ ảnh đợt 6** = chức năng đã kiểm bằng test/e2e/API, còn ảnh minh chứng theo KH4 mục 9 · **CHỜ ĐỢT 6** = phụ thuộc kết quả AGY-BE-M6/AGY-M6 · **CẦN THẦY CÔ** = hệ thống không tự quyết.
 
-Tổng hiện tại (61 tiêu chí): ĐẠT: 30 · CHỜ ĐỢT 6: 3 · ĐẠT — chờ ảnh đợt 6: 27 · CẦN THẦY CÔ: 1
+Tổng hiện tại (61 tiêu chí): ĐẠT: 30 · ĐẠT — chờ ảnh đợt 6: 26 · CHỜ ĐỢT 6: 4 · CẦN THẦY CÔ: 1
 
 ## 1. Tiêu chí chức năng và dữ liệu
 
@@ -46,7 +46,7 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 30 · CHỜ ĐỢT 6: 3 · ĐẠT �
 | TKB-05 | HS/PH thấy TKB lớp mình; GV thấy TKB cá nhân | **ĐẠT** | HS 0337 "TKB của tôi" 29 tiết (Claude gọi API); PH/GV (e2e) |
 | TCM-01 | 8 tổ có tổ trưởng, tổ phó, thành viên | **ĐẠT** | Claude SQL: 8 tổ, mỗi tổ 1 tổ trưởng + 1 tổ phó, 0 GV thuộc 2 tổ |
 | TCM-02 | Kế hoạch đi đủ luồng: nháp → tổ trưởng duyệt → PHT duyệt; bị từ chối thì quay về nháp kèm ghi chú | **ĐẠT — chờ ảnh đợt 6** | Nháp → tổ trưởng → PHT; từ chối có lý do → gửi lại (e2e NV-06 `pvh-m4.spec.ts`) |
-| TCM-03 | Tạo lịch họp, ghi biên bản, điểm danh người dự | **ĐẠT — chờ ảnh đợt 6** | Lịch họp, biên bản, điểm danh (seed 24 buổi/126 điểm danh; e2e) |
+| TCM-03 | Tạo lịch họp, ghi biên bản, điểm danh người dự | **CHỜ ĐỢT 6** | Biên bản 16/16 buổi đã họp; **lỗi: 42 điểm danh 'có mặt' ở buổi chưa họp (12/12)** + tần suất họp cần đối chiếu Điều lệ — AGY-BE-M6 Phần E sửa (`evidence-claude/KIEM-TRA-CLAUDE.md`) |
 | TCM-04 | Báo cáo chuyên môn tổng hợp đúng số kế hoạch, số buổi họp, số đề đã chia sẻ | **ĐẠT — chờ ảnh đợt 6** | Báo cáo tổ (Claude gọi `/departments/TO_TOAN/report` 200; có số đề đã chia sẻ) |
 | TV-01 | Tra cứu sách thấy số bản còn; đăng ký mượn → thủ thư duyệt → giao sách ghi ngày mượn và hạn trả | **ĐẠT — chờ ảnh đợt 6** | Tra cứu + số bản còn; đăng ký → duyệt → giao (e2e NV-05) |
 | TV-02 | Trả sách cập nhật trạng thái bản sách; trả quá hạn ghi đúng số ngày trễ | **ĐẠT** | Claude SQL: `late_days` đúng 311/311 lượt đã trả; trạng thái bản sách khớp lượt chưa trả (102 = 102) |
