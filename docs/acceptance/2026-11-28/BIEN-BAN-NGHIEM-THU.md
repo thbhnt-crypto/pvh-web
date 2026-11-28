@@ -1,6 +1,6 @@
 # Biên bản nghiệm thu (Claude lập, 28/11/2026)
 
-> **Trạng thái: KHÓA SỔ 10:35 (đã kiểm tra chéo ba bên).** Chỉ còn chờ video quay lại bằng dữ liệu trường thật (AGY, 11:15). AGY và AGY-BE rà ngược bản này (chỗ nào ghi ĐẠT mà bằng chứng chưa đủ, số liệu sai) — ghi vào `KIEM-TRA-CHEO-AGY.md` / `KIEM-TRA-CHEO-AGY-BE.md`. Claude cập nhật sau khi gộp AGY-BE-M6 + AGY-M6 và nhận kiểm tra chéo. Người dùng duyệt lúc 11:00.
+> **Trạng thái: KHÓA SỔ 11:00 (đã kiểm tra chéo ba bên, đã nạp lại dữ liệu sạch, DL-01..18 đạt trên bản chính).** Người dùng duyệt lúc 11:30.
 
 Đối chiếu: [KH3 — Nghiệm thu](../../implementation/KE-HOACH-3-NGHIEM-THU.md) mục 2, 3, 6 · [Tiến độ](../../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md) · [Hướng dẫn rà soát](HUONG-DAN-RA-SOAT.md) · [Báo cáo kỹ thuật](../../handover/BAO-CAO-KY-THUAT.md).
 
@@ -85,7 +85,7 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 60 · CẦN THẦY CÔ: 1
 | 5 | Báo cáo kỹ thuật | ĐẠT (đã sửa theo kiểm tra chéo AGY/AGY-BE) | `docs/handover/BAO-CAO-KY-THUAT.md` |
 | 6 | Sơ đồ (kiến trúc, ERD, 4 luồng) | ĐẠT — 7 sơ đồ Mermaid trong báo cáo kỹ thuật | như trên |
 | 7 | Slide thuyết trình | **KHÔNG LÀM** — người dùng quyết định bỏ (28/11) | — |
-| 8 | Video demo theo kịch bản 12 bước | ĐẠT bản 1 (12 đoạn, 160 giây, có chú thích); **đang quay lại bằng dữ liệu trường thật** (AGY, hạn 11:15) | `docs/acceptance/2026-11-28/video/` |
+| 8 | Video demo theo kịch bản 12 bước | ĐẠT — 12 đoạn, 164 giây, 1440×900, chú thích tiếng Việt, **quay bằng dữ liệu trường thật `demo_school_*`** sau các bản sửa cuối (Claude xem khung hình kiểm tra) | `docs/acceptance/2026-11-28/video/`, `gallery.html` |
 | 9 | Biên bản nghiệm thu | ĐẠT (file này) | `docs/acceptance/2026-11-28/` |
 | 10 | Hướng dẫn cài đặt + tài khoản demo | ĐẠT | `README.md`, `docs/nhom/CAI-DAT-CHO-NHOM.md` mục 0, `HUONG-DAN-RA-SOAT.md` |
 
@@ -106,3 +106,8 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 60 · CẦN THẦY CÔ: 1
 | Người lập | Người kiểm chéo | Người duyệt | Ngày |
 |---|---|---|---|
 | Claude (điều phối) | AGY, AGY-BE | (người dùng) | 28/11/2026 |
+
+## 5. Ghi chú khóa sổ (11:00)
+- Sau kiểm tra chéo đã sửa thêm: số liệu quầy thủ thư hiện 0 (LOI-BE-15), màu nhãn HĐTN trên lưới TKB, số ĐTB trong tài liệu (cập nhật 18.144 + 9.072 môn tính điểm, 0 lệch).
+- Bản chính trước khi bàn giao: gộp đủ các nhánh; backend 314/314, frontend 99/99; dọn toàn bộ bản ghi kiểm thử `kt_`/`KT-` do e2e để lại; nạp lại dữ liệu trường; `--verify` DL-01..18 đạt; Node 8800 / Python 5180 tắt.
+- Quyết định nghiệp vụ Claude chốt theo ủy quyền của người dùng (căn cứ văn bản gốc): giữ quy tắc điều chỉnh mức TT22 Điều 9.3; chuyên đề học tập tính 1 ĐĐGtx của môn (Điều 6.3); môn nhận xét 2 lần/HK (Điều 6.2.a); họp tổ ≥ 1 lần/2 tuần (TT32/2020 Điều 14.3); SGK mượn đến cuối năm học (thông lệ thư viện trường). Chi tiết + lý do: `GOP-Y-QUY-TRINH-NGHIEP-VU.md`.
