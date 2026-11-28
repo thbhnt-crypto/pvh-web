@@ -37,7 +37,8 @@ Nhánh: `agy/work` (gộp sạch `master` mới nhất `0dc6115`, 0 xung đột)
   - `TBA/AI-01_02_R-HS_1440_hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu.png`
   - `TBA/AI-02_01_R-HS_1440_hoc-sinh-hoi-diem-ban-khac-bi-tu-choi.png`
   - `TBA/AI-03_01_R-GV_1440_giao-vien-hoi-lich-day-hom-nay.png`
-  - `TBA/AI-04_01_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png`
+  - `TBA/AI-04_01_R-BGH_1440_bgh-bam-goi-y-pho-ket-qua-hoc-tap-ra-bang-so-lieu.png`
+  - `TBA/AI-04_02_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png`
   - `TBA/AI-05_01_R-KHACH_1440_khach-hoi-thong-tin-tuyen-sinh-lop-10.png`
   - `TBA/AI-06_01_R-BGH_1440_khong-khoa-api-tra-loi-tang-2-dieu-15-khong-nhan-gemini.png`
   - `UI/UI-08_01_R-HS_390_nut-noi-tro-ly-ai-di-dong-390px.png`
@@ -48,3 +49,10 @@ Nhánh: `agy/work` (gộp sạch `master` mới nhất `0dc6115`, 0 xung đột)
 - **Build (`tsc -b && vite build`)**: `npm run build` → **`EXIT 0`**.
 - **Vitest (`×2` liên tiếp)**: `npx vitest run` → **`Test Files 22 passed (22) | Tests 115 passed (115)`** cả 2 lượt (gồm kiểm thử `SafeAiMarkdown` chống XSS `<script>`/`<img onerror>` và không lộ `**`).
 - **Playwright E2E (`pvh-mai-assistant.spec.ts`)**: **`4 passed (36.2s)`** (kiểm chứng đủ `AI-01..AI-06` và `UI-08` `390×844` không tràn ngang, bao gồm `AI-06` chạy với khóa rỗng trả lời Điều 15 TT22 từ Tầng 2 có trích dẫn nguồn và không hiện nhãn Gemini).
+
+## 4. Cập nhật Vòng 2 (`MAI-R2` — theo chỉ đạo `15:46`)
+- **Bộ lọc khử LaTeX an toàn trong `SafeAiMarkdown.tsx`**: Bổ sung hàm `sanitizeLatexInText` bóc bỏ ký hiệu `$...$`, `$$...$$`, `\(...\)`, `\[...\]` và chuyển đổi các toán tử/ký hiệu LaTeX phổ biến (`\frac`, `\sqrt`, `\Delta`, `\ge`, `\le`, lũy thừa/chỉ số dưới) sang Unicode sạch, giữ nguyên các đoạn `` `mã nội tuyến` `` như `` `$HOME` `` và đảm bảo `0` `dangerouslySetInnerHTML`.
+- **Đồng bộ câu gợi ý theo vai trò (`api.ts`)**: Ưu tiên nguyên bản danh sách câu gợi ý đã kiểm định từ `/api/v1/ai/suggestions` theo đúng vai trò (`REGISTRAR_BGH`, `TEACHER`, `STUDENT`, `GUARDIAN`, `LIBRARIAN`, `STAFF`, `GUEST`).
+- **Chạy lại E2E trên backend `MAI-R2` (`master@279853c` trên `:8080`) & Chụp lại `AI-04`**:
+  - `npx playwright test --config=playwright.pvh.config.ts e2e/pvh-mai-assistant.spec.ts --project=msedge-desktop` → **PASS 100% (`44.7s`)**.
+  - BGH (`demo_school_staff_0043`) bấm trực tiếp câu gợi ý **`"Phổ kết quả học tập và danh hiệu năm học trước?"`** hiển thị đúng bảng/thẻ số liệu tổng kết năm học trước (không còn trả *"chưa có dữ liệu"*, không lộ `**` hay `$`), đã cập nhật minh chứng `AI-04_01_R-BGH_1440_bgh-bam-goi-y-pho-ket-qua-hoc-tap-ra-bang-so-lieu.png` và `AI-04_02_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png`.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T08:34:05.736Z",
+  "generatedAt": "2026-11-28T10:00:13.412Z",
   "totalImages": 477,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
@@ -5300,8 +5300,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T08:33:37.427Z",
-      "sha256": "b206ec11b979857757d9b16d1fdcaee0eb08417a77f82cf28f04e6a2bef097c8"
+      "timestamp": "2026-11-28T09:59:36.124Z",
+      "sha256": "23aa75cb6e04a66efcf5cfe710aa2e21a5a40eaaa43b5ff51c2c01d82f15c489"
     },
     {
       "caseCode": "AI-01",
@@ -5315,8 +5315,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T08:33:40.429Z",
-      "sha256": "0d3d35f57e559edf1c55a7838cc564e549a2f7cdaef919f2662bac3163b9853d"
+      "timestamp": "2026-11-28T09:59:39.255Z",
+      "sha256": "5c2f1515f834276bcb88730d98840ae1e542c2e357e49e3f876454bb91fca619"
     },
     {
       "caseCode": "AI-02",
@@ -5330,8 +5330,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T08:33:41.394Z",
-      "sha256": "c0993f47ad7c7e217a8157b002b294749e60732d37d34d6f63c7fd79eb15699b"
+      "timestamp": "2026-11-28T09:59:40.282Z",
+      "sha256": "fc342d318323f8d954c8e5f3bd273c6b05ffad0286580b7c2c3af1e5e9b07443"
     },
     {
       "caseCode": "AI-03",
@@ -5345,8 +5345,23 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T08:33:46.682Z",
-      "sha256": "461ab930d2843180062f7483ab3e62b234ef0d66008bb657cee4ab0cdc2f8c34"
+      "timestamp": "2026-11-28T09:59:45.442Z",
+      "sha256": "977f15a016bbce2153ad08a8b205e7a42d2662923beb4556b65b721be64f6475"
+    },
+    {
+      "caseCode": "AI-04",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TBA",
+      "fileName": "AI-04_01_R-BGH_1440_bgh-bam-goi-y-pho-ket-qua-hoc-tap-ra-bang-so-lieu.png",
+      "relativePath": "TBA/AI-04_01_R-BGH_1440_bgh-bam-goi-y-pho-ket-qua-hoc-tap-ra-bang-so-lieu.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T09:59:50.027Z",
+      "sha256": "56a6eaabaef030d10cce0a41e4905519b213b3780ee1cfe18743cc49d9ec167a"
     },
     {
       "caseCode": "AI-04",
@@ -5364,6 +5379,21 @@
       "sha256": "b565c0116c1e8ad218ccc9f8882ed880ebcfb9e614a54412eff17809076f92db"
     },
     {
+      "caseCode": "AI-04",
+      "step": 2,
+      "role": "R-BGH",
+      "subsystem": "TBA",
+      "fileName": "AI-04_02_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png",
+      "relativePath": "TBA/AI-04_02_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T09:59:55.719Z",
+      "sha256": "0710e81efb38a9279db2d6545fd068356e439229eada53b92a31148bc108beef"
+    },
+    {
       "caseCode": "AI-05",
       "step": 1,
       "role": "R-KHACH",
@@ -5375,8 +5405,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T08:33:55.491Z",
-      "sha256": "bf729396c39525ce888a8d88322f36bc4180aac95b036a549ed984eee80fd066"
+      "timestamp": "2026-11-28T10:00:06.914Z",
+      "sha256": "80d7eac7a580d6da8e7b0b3d591f3e7608d340b17b491f8bc5e2144347de4e73"
     },
     {
       "caseCode": "AI-06",
@@ -7580,7 +7610,7 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-28T08:33:58.846Z",
+      "timestamp": "2026-11-28T10:00:11.013Z",
       "sha256": "c0ef5f6a12f6e59d92f1cdf5dfca37aadf915aa11b56446559fdf63808ea8da5"
     },
     {
@@ -7595,8 +7625,8 @@
         "width": 390,
         "height": 844
       },
-      "timestamp": "2026-11-28T08:34:01.093Z",
-      "sha256": "42775e2777b602a530c9ee7d8d6b6ed1130157d7122eb0ae067d73d247d0b74a"
+      "timestamp": "2026-11-28T10:00:13.410Z",
+      "sha256": "d8b98a8b5818b39fc4e3abebf96d9c386fd41e30a30557dea5396543e5546fe0"
     }
   ]
 }
