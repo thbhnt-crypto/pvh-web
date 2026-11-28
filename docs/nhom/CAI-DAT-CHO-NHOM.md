@@ -2,13 +2,13 @@
 
 Bản gửi nhóm ngày 12/11/2026. Dùng mã Java/React/Python hiện hành, không cần Docker, Redis, XAMPP hoặc MySQL. Mỗi người chạy database riêng trên máy mình.
 
-> **Cập nhật 28/11/2026 — dùng cách cài mới dưới đây.** Các mục 1–9 phía sau là cách thủ công cũ (12/11), chỉ dùng khi script mới lỗi. Từ 28/11 bản chính chỉ còn Java + PostgreSQL + giao diện (không còn Node 8800 / Python 5180); dữ liệu demo là bộ `demo_school_*` (~500 HS, 3 năm học, CSDL V1–V35).
+> **Cập nhật 28/11/2026 — dùng cách cài mới dưới đây.** Các mục 1–9 phía sau là cách thủ công cũ (12/11), chỉ dùng khi script mới lỗi. Từ 28/11 bản chính chỉ còn Java + PostgreSQL + giao diện (không còn Node 8800 / Python 5180); dữ liệu demo là bộ trường thật (~504 HS đang học, 479 PH, 3 năm học, CSDL **Flyway V1–V50**, hỗ trợ đăng nhập mã HS `DS-HS-*` / SĐT phụ huynh `09000*` và bí danh cũ `demo_school_*`).
 
 ## 0. Cách cài mới (28/11/2026)
 
-**Điều kiện:** JDK 21+, Node.js 22+, Python 3.12, Git; giải nén bộ công cụ PostgreSQL 17 (pgvector) + Mailpit vào `C:\pvh-native\` (hoặc `D:\pvh-native\`).
+**Điều kiện:** JDK 23 (biên dịch target Java 21, đặt `$env:MAVEN_ARGS='-Dmaven.compiler.proc=full'`), Node.js 24, Python 3.12, Git; giải nén bộ công cụ PostgreSQL 17 (pgvector) + Mailpit vào `C:\pvh-native\` (hoặc `D:\pvh-native\`).
 
-**Cách A — cài mới từ đầu** (tự tạo `.env`, khởi tạo + tạo CSDL, tải bộ câu hỏi VNHSGE ra ngoài repo, chạy Flyway V1–V35, nạp dữ liệu trường, kiểm đăng nhập):
+**Cách A — cài mới từ đầu** (tự tạo `.env`, khởi tạo + tạo CSDL, tải bộ câu hỏi VNHSGE ra ngoài repo, chạy **Flyway V1–V50**, nạp dữ liệu trường, kiểm đăng nhập):
 ```powershell
 powershell -ExecutionPolicy Bypass -File infra/scripts/setup-new-machine.ps1 -Database thptphanvanhon_demo
 powershell -ExecutionPolicy Bypass -File infra/scripts/native-demo.ps1 -Action Start -SkipBuild
@@ -38,9 +38,9 @@ So SHA-256 với tệp đi kèm trước khi chạy restore. Kết quả phải 
 
 Mở http://127.0.0.1:5173 — trang chính `/`, thư viện số `/thu-vien-so/`, cổng nội bộ `/login`. Thư Mailpit: http://127.0.0.1:8025.
 
-**Tài khoản demo** (mật khẩu chung `Demo@2026`, dữ liệu giả lập): hiệu trưởng `demo_school_staff_0043`, phó hiệu trưởng `…0044`, giáo vụ `…0046`, GV chủ nhiệm/bộ môn/tổ trưởng Toán `…0001`, tổ phó `…0002`, văn phòng `…0047`, thủ thư `…0049`, kế toán `…0050`, y tế `…0051`, giám thị `…0052`, học sinh lớp 12 `demo_school_student_0337` (đến `…0840`), học sinh đã tốt nghiệp `…0001`, phụ huynh `demo_school_guardian_0337`, admin kỹ thuật `admin` / `Admin@123456`. Danh sách đầy đủ + việc nên kiểm: `docs/acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md`.
+**Tài khoản demo** (mật khẩu chung `Demo@2026`, dữ liệu giả lập — chi tiết đầy đủ xem [`docs/handover/DANH-SACH-TAI-KHOAN-DEMO.md`](../handover/DANH-SACH-TAI-KHOAN-DEMO.md)): hiệu trưởng `demo_school_staff_0043`, phó hiệu trưởng `…0044`, giáo vụ `…0046`, GV chủ nhiệm/bộ môn/tổ trưởng Toán `…0001`, tổ phó `…0002`, văn phòng `…0047`, thủ thư `…0049`, kế toán `…0050`, y tế `…0051`, giám thị `…0052`, học sinh lớp 12 `DS-HS-0337` (đến `DS-HS-0840`, bí danh cũ `demo_school_student_*`), học sinh đã tốt nghiệp `demo_school_student_0001`, phụ huynh 1 con `0900033701` / 2 con anh chị em `0900033901` (bí danh cũ `demo_school_guardian_*`), admin kỹ thuật `admin` / `Admin@123456`. Danh sách đầy đủ + việc nên kiểm: `docs/acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md`.
 
-**Nạp lại dữ liệu demo** (chỉ trên CSDL tên `*_demo`): đặt `SPRING_PROFILES_ACTIVE=demo`, rồi `py -3.12 -I infra/scripts/seed-demo-school/seed_demo_school.py --reset` và `--verify` (kỳ vọng DL-01..18 đều đạt).
+**Nạp lại dữ liệu demo** (chỉ trên CSDL tên `*_demo`): đặt `SPRING_PROFILES_ACTIVE=demo`, rồi `py -3.12 -I infra/scripts/seed-demo-school/seed_demo_school.py --reset` và `--verify` (kỳ vọng **56/56** tiêu chí DL + M10–M13 đều đạt).
 
 
 ## 1. Nhận và giải nén
