@@ -1,0 +1,453 @@
+{
+  "objectCode": "QUZ",
+  "objectName": "Trò chơi trắc nghiệm trực tiếp (Quiz)",
+  "subsystem": "HT",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "QUZ-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/games",
+      "httpStatus": 200,
+      "note": "Mở phòng Quiz trực tiếp PIN=PVH-X573U25D (roomId=6).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "pin": "PVH-X573U25D",
+          "status": "WAITING",
+          "host": true,
+          "currentIndex": -1,
+          "totalQuestions": 1,
+          "participantCount": 0,
+          "closesAt": null,
+          "question": null,
+          "answered": false,
+          "leaders": [],
+          "results": [],
+          "version": 0
+        }
+      }
+    },
+    "C2": {
+      "case": "QUZ-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/games",
+      "httpStatus": 400,
+      "note": "Chặn mở phòng Quiz rỗng / thời gian < 10s (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/teacher/games",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:48.052501600Z",
+        "errors": {
+          "questionIds": [
+            "must not be empty"
+          ],
+          "secondsPerQuestion": [
+            "must be greater than or equal to 10"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "QUZ-C3",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "POST",
+      "endpoint": "/api/v1/student/games/6/answer",
+      "httpStatus": 409,
+      "note": "Chặn học sinh gửi đáp án 2 lần cho cùng câu hỏi (409 ANSWER_ALREADY_SENT).",
+      "sample": {
+        "detail": "Đáp án đã được ghi nhận; không được nộp lại",
+        "instance": "/api/v1/student/games/6/answer",
+        "status": 409,
+        "title": "ANSWER_ALREADY_SENT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/answer_already_sent",
+        "timestamp": "2026-11-28T02:49:48.218440700Z",
+        "code": "ANSWER_ALREADY_SENT"
+      }
+    },
+    "R1": {
+      "case": "QUZ-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/teacher/games?page=1",
+      "httpStatus": 200,
+      "note": "Xem danh sách phòng Quiz của người tổ chức.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 6,
+            "pin": "PVH-X573U25D",
+            "status": "WAITING",
+            "host": true,
+            "currentIndex": -1,
+            "totalQuestions": 1,
+            "participantCount": 0,
+            "closesAt": null,
+            "question": null,
+            "answered": false,
+            "leaders": [],
+            "results": [],
+            "version": 0
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 20,
+          "totalElements": 1,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "QUZ-R2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 200,
+      "note": "Học sinh vào phòng bằng mã PIN và xem trạng thái phòng.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "pin": "PVH-X573U25D",
+          "status": "WAITING",
+          "host": false,
+          "currentIndex": -1,
+          "totalQuestions": 1,
+          "participantCount": 1,
+          "closesAt": null,
+          "question": null,
+          "answered": false,
+          "leaders": [],
+          "results": [],
+          "version": 1
+        }
+      }
+    },
+    "U1": {
+      "case": "QUZ-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/teacher/games/6/next",
+      "httpStatus": 200,
+      "note": "Chuyển câu hỏi và ghi nhận điểm trả lời trực tiếp.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "pin": "PVH-X573U25D",
+          "status": "QUESTION",
+          "host": true,
+          "currentIndex": 0,
+          "totalQuestions": 1,
+          "participantCount": 1,
+          "closesAt": "2026-11-28T02:50:18.168453700Z",
+          "question": {
+            "position": 0,
+            "question": "KT Quiz M6: Đạo hàm của x^2 là?",
+            "options": [
+              "2x",
+              "x",
+              "2",
+              "x^3"
+            ]
+          },
+          "answered": false,
+          "leaders": [
+            {
+              "studentId": 19109,
+              "name": "Phạm Minh Trí",
+              "correct": 0,
+              "answered": 0
+            }
+          ],
+          "results": [],
+          "version": 2
+        }
+      }
+    },
+    "U2": {
+      "case": "QUZ-U2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/teacher/games/6/cancel",
+      "httpStatus": 409,
+      "note": "Chặn điều khiển phòng Quiz sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/teacher/games/6/cancel",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:48.224092400Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "QUZ-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/teacher/games/6/cancel",
+      "httpStatus": 200,
+      "note": "Kết thúc / hủy phòng Quiz trực tiếp.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "pin": "PVH-X573U25D",
+          "status": "CANCELLED",
+          "host": true,
+          "currentIndex": 0,
+          "totalQuestions": 1,
+          "participantCount": 1,
+          "closesAt": null,
+          "question": null,
+          "answered": false,
+          "leaders": [
+            {
+              "studentId": 19109,
+              "name": "Phạm Minh Trí",
+              "correct": 1,
+              "answered": 1
+            }
+          ],
+          "results": [],
+          "version": 3
+        }
+      }
+    },
+    "D2": {
+      "case": "QUZ-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2 (ca áp dụng: C1,R1,D1,P1,P2): phòng Quiz không xóa cứng."
+    },
+    "P2": {
+      "case": "QUZ-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "note": "Xem phòng Quiz trực tiếp (chỉ host và học sinh đã tham gia): Quét đủ 14 vai trò (12 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/games/6",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/games/6",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

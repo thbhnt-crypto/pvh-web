@@ -1,0 +1,2986 @@
+{
+  "objectCode": "HBA",
+  "objectName": "Học bạ số, kết quả năm & ký duyệt",
+  "subsystem": "DT",
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "KAD": 4
+  },
+  "cases": {
+    "C1": {
+      "case": "HBA-C1",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2 (ca áp dụng: R1,R2,U1,P1,P2): học bạ được tổng hợp tự động từ điểm & rèn luyện."
+    },
+    "C2": {
+      "case": "HBA-C2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/1/sign",
+      "httpStatus": 400,
+      "note": "Chặn revision < 1 khi ký học bạ (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/grading/students/19109/transcript/1/sign",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:42.446136900Z",
+        "errors": {
+          "revision": [
+            "must be greater than or equal to 1"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "HBA-C3",
+      "result": "KAD",
+      "reason": "Mỗi học sinh × năm học có duy nhất một dòng ký học bạ theo revision."
+    },
+    "R1": {
+      "case": "HBA-R1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/grading/students/19109/results?academicYearId=1",
+      "httpStatus": 200,
+      "note": "Học sinh tra cứu kết quả học tập năm học (chỉ lộ điểm đã công bố).",
+      "sample": {
+        "success": true,
+        "data": {
+          "academicYearId": 1,
+          "academicYearName": "DEMO 2026–2027",
+          "classId": 665,
+          "className": "12A3",
+          "grade": 12,
+          "subjects": [
+            {
+              "subjectId": "ANH",
+              "subjectName": "Ngoại ngữ 1",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    7.5,
+                    7.5,
+                    null,
+                    null
+                  ],
+                  "gkScore": 7.7,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "GD_DIA_PHUONG",
+              "subjectName": "Nội dung giáo dục của địa phương",
+              "evaluationMode": "COMMENT",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "HDTN_HN",
+              "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+              "evaluationMode": "COMMENT",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "QPAN",
+              "subjectName": "Giáo dục quốc phòng và an ninh",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    7.5,
+                    null
+                  ],
+                  "gkScore": 6.8,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "SU",
+              "subjectName": "Lịch sử",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    6.8,
+                    6.6,
+                    null
+                  ],
+                  "gkScore": 7.5,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "THE_DUC",
+              "subjectName": "Giáo dục thể chất",
+              "evaluationMode": "COMMENT",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "TOAN",
+              "subjectName": "Toán",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    8.4,
+                    7.9,
+                    null,
+                    null
+                  ],
+                  "gkScore": 7.8,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "VAN",
+              "subjectName": "Ngữ văn",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    7.4,
+                    7.0,
+                    null,
+                    null,
+                    null
+                  ],
+                  "gkScore": 8.1,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "CONG_NGHE",
+              "subjectName": "Công nghệ",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    7.7,
+                    null,
+                    null
+                  ],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "DIA",
+              "subjectName": "Địa lí",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    7.0,
+                    null,
+                    null,
+                    null
+                  ],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "GDCD",
+              "subjectName": "Giáo dục kinh tế và pháp luật",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    7.6,
+                    null,
+                    null,
+                    null
+                  ],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            },
+            {
+              "subjectId": "TIN_HOC",
+              "subjectName": "Tin học",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [
+                    6.3,
+                    null,
+                    null
+                  ],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false,
+                  "published": false,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            }
+          ],
+          "terms": [
+            {
+              "termId": 1,
+              "termNumber": 1,
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": null,
+              "unexcusedAbsences": null,
+              "homeroomComment": null,
+              "version": 0,
+              "lockedAt": null
+            },
+            {
+              "termId": 9,
+              "termNumber": 2,
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": null,
+              "unexcusedAbsences": null,
+              "homeroomComment": null,
+              "version": 0,
+              "lockedAt": null
+            }
+          ],
+          "annual": {
+            "learningResult": null,
+            "conductResult": null,
+            "title": null,
+            "promotionStatus": null,
+            "requiresSummerConduct": null,
+            "requiresRetest": null,
+            "excusedAbsences": null,
+            "unexcusedAbsences": null,
+            "homeroomComment": null,
+            "lockedAt": null
+          },
+          "signoff": {
+            "revision": 1,
+            "status": "UNSIGNED",
+            "signedBy": null,
+            "signedByName": null,
+            "signedAt": null
+          },
+          "permissions": {
+            "canSign": false,
+            "canExport": true
+          }
+        }
+      }
+    },
+    "R2": {
+      "case": "HBA-R2",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "GET",
+      "endpoint": "/api/v1/grading/students/19109/transcript & /export",
+      "httpStatus": 200,
+      "note": "Phụ huynh xem học bạ 3 năm của con & Hiệu trưởng xuất HTML học bạ (+ ghi TRANSCRIPT_EXPORTED).",
+      "sample": {
+        "success": true,
+        "data": {
+          "student": {
+            "id": 19109,
+            "studentCode": "DS-HS-0421",
+            "moetStudentId": "7999900421",
+            "fullName": "Phạm Minh Trí",
+            "dateOfBirth": "2009-12-21"
+          },
+          "years": [
+            {
+              "academicYearId": 4,
+              "academicYearName": "DEMO-SCHOOL 2024–2025",
+              "classId": 633,
+              "className": "10A3",
+              "grade": 10,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 8.3,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.2,
+                        8.4,
+                        7.8,
+                        8.0
+                      ],
+                      "gkScore": 8.4,
+                      "ckScore": 8.4
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 8.6,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.5,
+                        8.4,
+                        9.3,
+                        8.0
+                      ],
+                      "gkScore": 8.1,
+                      "ckScore": 9.1
+                    }
+                  ],
+                  "year": {
+                    "average": 8.5,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": "DAT",
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": "DAT",
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 8.7,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        9.8,
+                        7.2
+                      ],
+                      "gkScore": 9.1,
+                      "ckScore": 8.6
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.8,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.9,
+                        7.3
+                      ],
+                      "gkScore": 6.5,
+                      "ckScore": 8.7
+                    }
+                  ],
+                  "year": {
+                    "average": 8.1,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 7.3,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.6,
+                        7.3,
+                        7.5
+                      ],
+                      "gkScore": 6.8,
+                      "ckScore": 7.8
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.4,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.5,
+                        6.2,
+                        7.0
+                      ],
+                      "gkScore": 8.4,
+                      "ckScore": 7.2
+                    }
+                  ],
+                  "year": {
+                    "average": 7.4,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": "CHUA_DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": "DAT",
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 8.2,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.6,
+                        9.7,
+                        8.2,
+                        8.9
+                      ],
+                      "gkScore": 6.0,
+                      "ckScore": 8.7
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.1,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.1,
+                        7.5,
+                        8.0,
+                        7.1
+                      ],
+                      "gkScore": 6.8,
+                      "ckScore": 6.9
+                    }
+                  ],
+                  "year": {
+                    "average": 7.5,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 8.0,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.1,
+                        8.1,
+                        7.4,
+                        7.4,
+                        8.1
+                      ],
+                      "gkScore": 8.4,
+                      "ckScore": 7.9
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.4,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.5,
+                        7.1,
+                        7.6,
+                        7.6,
+                        7.8
+                      ],
+                      "gkScore": 8.1,
+                      "ckScore": 7.0
+                    }
+                  ],
+                  "year": {
+                    "average": 7.6,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 6.8,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.8,
+                        6.8,
+                        6.4
+                      ],
+                      "gkScore": 6.5,
+                      "ckScore": 7.1
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 6.9,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.8,
+                        6.4,
+                        7.2
+                      ],
+                      "gkScore": 7.2,
+                      "ckScore": 6.8
+                    }
+                  ],
+                  "year": {
+                    "average": 6.9,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "DIA",
+                  "subjectName": "Địa lí",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 7.2,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.5,
+                        6.3,
+                        7.3,
+                        7.3
+                      ],
+                      "gkScore": 7.4,
+                      "ckScore": 7.5
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.5,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.6,
+                        6.6,
+                        9.4,
+                        6.5
+                      ],
+                      "gkScore": 8.4,
+                      "ckScore": 6.9
+                    }
+                  ],
+                  "year": {
+                    "average": 7.4,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "GDCD",
+                  "subjectName": "Giáo dục kinh tế và pháp luật",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 8.1,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.5,
+                        8.9,
+                        7.8,
+                        8.2
+                      ],
+                      "gkScore": 8.8,
+                      "ckScore": 7.9
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.7,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.7,
+                        6.8,
+                        7.8,
+                        6.9
+                      ],
+                      "gkScore": 9.1,
+                      "ckScore": 7.4
+                    }
+                  ],
+                  "year": {
+                    "average": 7.8,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 4,
+                      "termNumber": 1,
+                      "average": 7.6,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.2,
+                        7.6,
+                        7.0
+                      ],
+                      "gkScore": 8.0,
+                      "ckScore": 8.0
+                    },
+                    {
+                      "termId": 7,
+                      "termNumber": 2,
+                      "average": 7.2,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.8,
+                        7.5,
+                        6.9
+                      ],
+                      "gkScore": 7.4,
+                      "ckScore": 6.9
+                    }
+                  ],
+                  "year": {
+                    "average": 7.3,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                }
+              ],
+              "terms": [
+                {
+                  "termId": 4,
+                  "termNumber": 1,
+                  "learningResult": "DAT",
+                  "conductResult": "KHA",
+                  "title": null,
+                  "excusedAbsences": 0,
+                  "unexcusedAbsences": 0,
+                  "homeroomComment": "Có cố gắng trong học tập và rèn luyện, cần phân bổ thời gian ôn tập đều hơn.",
+                  "version": 0,
+                  "lockedAt": "2025-01-15T09:00:00Z"
+                },
+                {
+                  "termId": 7,
+                  "termNumber": 2,
+                  "learningResult": "KHA",
+                  "conductResult": "KHA",
+                  "title": null,
+                  "excusedAbsences": 0,
+                  "unexcusedAbsences": 0,
+                  "homeroomComment": "Chấp hành nội quy trường lớp, cần chủ động hơn ở các môn tự chọn.",
+                  "version": 0,
+                  "lockedAt": "2025-05-30T09:00:00Z"
+                }
+              ],
+              "annual": {
+                "learningResult": "KHA",
+                "conductResult": "KHA",
+                "title": null,
+                "promotionStatus": "LEN_LOP",
+                "requiresSummerConduct": false,
+                "requiresRetest": false,
+                "excusedAbsences": 0,
+                "unexcusedAbsences": 0,
+                "homeroomComment": "Chấp hành nội quy trường lớp, cần chủ động hơn ở các môn tự chọn.",
+                "lockedAt": "2025-05-30T09:00:00Z"
+              },
+              "signoff": {
+                "revision": 1,
+                "status": "SIGNED",
+                "signedBy": 18679,
+                "signedByName": "Đỗ Khánh Chi",
+                "signedAt": "2025-05-31T09:00:00Z"
+              },
+              "permissions": {
+                "canSign": false,
+                "canExport": true
+              }
+            },
+            {
+              "academicYearId": 5,
+              "academicYearName": "DEMO-SCHOOL 2025–2026",
+              "classId": 649,
+              "className": "11A3",
+              "grade": 11,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.7,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.6,
+                        8.7,
+                        6.5,
+                        7.3
+                      ],
+                      "gkScore": 9.0,
+                      "ckScore": 7.1
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.8,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        9.1,
+                        7.4,
+                        7.4,
+                        8.6
+                      ],
+                      "gkScore": 8.0,
+                      "ckScore": 7.2
+                    }
+                  ],
+                  "year": {
+                    "average": 7.8,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": "DAT",
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": "CHUA_DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": "DAT",
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 5.8,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.4,
+                        7.8
+                      ],
+                      "gkScore": 0.0,
+                      "ckScore": 8.1
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.2,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.3,
+                        8.0
+                      ],
+                      "gkScore": 7.4,
+                      "ckScore": 6.8
+                    }
+                  ],
+                  "year": {
+                    "average": 6.7,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.4,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.5,
+                        7.5,
+                        7.5
+                      ],
+                      "gkScore": 7.8,
+                      "ckScore": 6.8
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.5,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.6,
+                        7.2,
+                        6.0
+                      ],
+                      "gkScore": 7.5,
+                      "ckScore": 7.7
+                    }
+                  ],
+                  "year": {
+                    "average": 7.5,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": "DAT",
+                      "complete": true,
+                      "published": true,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": "DAT",
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.7,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.2,
+                        8.0,
+                        6.6,
+                        8.4
+                      ],
+                      "gkScore": 7.2,
+                      "ckScore": 8.1
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 8.3,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.6,
+                        7.6,
+                        7.7,
+                        8.4
+                      ],
+                      "gkScore": 8.0,
+                      "ckScore": 8.8
+                    }
+                  ],
+                  "year": {
+                    "average": 8.1,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.5,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.6,
+                        7.2,
+                        7.7,
+                        8.0,
+                        6.7
+                      ],
+                      "gkScore": 7.9,
+                      "ckScore": 7.5
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.2,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        8.1,
+                        7.1,
+                        6.0,
+                        7.1,
+                        7.4
+                      ],
+                      "gkScore": 6.6,
+                      "ckScore": 7.6
+                    }
+                  ],
+                  "year": {
+                    "average": 7.3,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.2,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        6.6,
+                        7.6,
+                        7.2
+                      ],
+                      "gkScore": 6.5,
+                      "ckScore": 7.6
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.3,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.8,
+                        7.2,
+                        7.0
+                      ],
+                      "gkScore": 6.7,
+                      "ckScore": 7.7
+                    }
+                  ],
+                  "year": {
+                    "average": 7.3,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "DIA",
+                  "subjectName": "Địa lí",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 6.8,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.4,
+                        7.0,
+                        6.1,
+                        6.5
+                      ],
+                      "gkScore": 6.9,
+                      "ckScore": 6.8
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.1,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.6,
+                        7.5,
+                        6.4,
+                        6.5
+                      ],
+                      "gkScore": 7.2,
+                      "ckScore": 7.3
+                    }
+                  ],
+                  "year": {
+                    "average": 7.0,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "GDCD",
+                  "subjectName": "Giáo dục kinh tế và pháp luật",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.3,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.2,
+                        6.7,
+                        7.2,
+                        7.6
+                      ],
+                      "gkScore": 6.9,
+                      "ckScore": 7.6
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.9,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.0,
+                        8.2,
+                        7.5,
+                        7.6
+                      ],
+                      "gkScore": 8.6,
+                      "ckScore": 7.8
+                    }
+                  ],
+                  "year": {
+                    "average": 7.7,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 5,
+                      "termNumber": 1,
+                      "average": 7.3,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.4,
+                        7.0,
+                        7.8
+                      ],
+                      "gkScore": 7.0,
+                      "ckScore": 7.5
+                    },
+                    {
+                      "termId": 8,
+                      "termNumber": 2,
+                      "average": 7.9,
+                      "commentValue": null,
+                      "complete": true,
+                      "published": true,
+                      "txScores": [
+                        7.7,
+                        7.4,
+                        7.4
+                      ],
+                      "gkScore": 7.7,
+                      "ckScore": 8.4
+                    }
+                  ],
+                  "year": {
+                    "average": 7.7,
+                    "commentValue": null,
+                    "complete": true
+                  }
+                }
+              ],
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "learningResult": "DAT",
+                  "conductResult": "KHA",
+                  "title": null,
+                  "excusedAbsences": 0,
+                  "unexcusedAbsences": 0,
+                  "homeroomComment": "Có cố gắng trong học tập và rèn luyện, cần phân bổ thời gian ôn tập đều hơn.",
+                  "version": 0,
+                  "lockedAt": "2026-01-15T09:00:00Z"
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "learningResult": "KHA",
+                  "conductResult": "DAT",
+                  "title": null,
+                  "excusedAbsences": 0,
+                  "unexcusedAbsences": 0,
+                  "homeroomComment": "Cần nâng cao tính chuyên cần và tập trung hơn trong giờ học trên lớp.",
+                  "version": 0,
+                  "lockedAt": "2026-05-30T09:00:00Z"
+                }
+              ],
+              "annual": {
+                "learningResult": "KHA",
+                "conductResult": "DAT",
+                "title": null,
+                "promotionStatus": "LEN_LOP",
+                "requiresSummerConduct": false,
+                "requiresRetest": false,
+                "excusedAbsences": 0,
+                "unexcusedAbsences": 0,
+                "homeroomComment": "Cần nâng cao tính chuyên cần và tập trung hơn trong giờ học trên lớp.",
+                "lockedAt": "2026-05-30T09:00:00Z"
+              },
+              "signoff": {
+                "revision": 1,
+                "status": "SIGNED",
+                "signedBy": 18679,
+                "signedByName": "Đỗ Khánh Chi",
+                "signedAt": "2026-05-31T09:00:00Z"
+              },
+              "permissions": {
+                "canSign": false,
+                "canExport": true
+              }
+            },
+            {
+              "academicYearId": 1,
+              "academicYearName": "DEMO 2026–2027",
+              "classId": 665,
+              "className": "12A3",
+              "grade": 12,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        7.5,
+                        7.5,
+                        null,
+                        null
+                      ],
+                      "gkScore": 7.7,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        7.5,
+                        null
+                      ],
+                      "gkScore": 6.8,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        6.8,
+                        6.6,
+                        null
+                      ],
+                      "gkScore": 7.5,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        8.4,
+                        7.9,
+                        null,
+                        null
+                      ],
+                      "gkScore": 7.8,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        7.4,
+                        7.0,
+                        null,
+                        null,
+                        null
+                      ],
+                      "gkScore": 8.1,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        7.7,
+                        null,
+                        null
+                      ],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "DIA",
+                  "subjectName": "Địa lí",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        7.0,
+                        null,
+                        null,
+                        null
+                      ],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "GDCD",
+                  "subjectName": "Giáo dục kinh tế và pháp luật",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        7.6,
+                        null,
+                        null,
+                        null
+                      ],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "terms": [
+                    {
+                      "termId": 1,
+                      "termNumber": 1,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [
+                        6.3,
+                        null,
+                        null
+                      ],
+                      "gkScore": null,
+                      "ckScore": null
+                    },
+                    {
+                      "termId": 9,
+                      "termNumber": 2,
+                      "average": null,
+                      "commentValue": null,
+                      "complete": false,
+                      "published": false,
+                      "txScores": [],
+                      "gkScore": null,
+                      "ckScore": null
+                    }
+                  ],
+                  "year": {
+                    "average": null,
+                    "commentValue": null,
+                    "complete": false
+                  }
+                }
+              ],
+              "terms": [
+                {
+                  "termId": 1,
+                  "termNumber": 1,
+                  "learningResult": null,
+                  "conductResult": null,
+                  "title": null,
+                  "excusedAbsences": null,
+                  "unexcusedAbsences": null,
+                  "homeroomComment": null,
+                  "version": 0,
+                  "lockedAt": null
+                },
+                {
+                  "termId": 9,
+                  "termNumber": 2,
+                  "learningResult": null,
+                  "conductResult": null,
+                  "title": null,
+                  "excusedAbsences": null,
+                  "unexcusedAbsences": null,
+                  "homeroomComment": null,
+                  "version": 0,
+                  "lockedAt": null
+                }
+              ],
+              "annual": {
+                "learningResult": null,
+                "conductResult": null,
+                "title": null,
+                "promotionStatus": null,
+                "requiresSummerConduct": null,
+                "requiresRetest": null,
+                "excusedAbsences": null,
+                "unexcusedAbsences": null,
+                "homeroomComment": null,
+                "lockedAt": null
+              },
+              "signoff": {
+                "revision": 1,
+                "status": "UNSIGNED",
+                "signedBy": null,
+                "signedByName": null,
+                "signedAt": null
+              },
+              "permissions": {
+                "canSign": false,
+                "canExport": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "U1": {
+      "case": "HBA-U1",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 200,
+      "note": "Mở khóa sổ tăng revision NEEDS_RESIGN -> Hiệu trưởng ký duyệt lại học bạ revision=2 (+ ghi TRANSCRIPT_SIGNED).",
+      "sample": {
+        "success": true,
+        "data": {
+          "academicYearId": 5,
+          "academicYearName": "DEMO-SCHOOL 2025–2026",
+          "classId": 649,
+          "className": "11A3",
+          "grade": 11,
+          "subjects": [
+            {
+              "subjectId": "ANH",
+              "subjectName": "Ngoại ngữ 1",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.7,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.6,
+                    8.7,
+                    6.5,
+                    7.3
+                  ],
+                  "gkScore": 9.0,
+                  "ckScore": 7.1
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.8,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    9.1,
+                    7.4,
+                    7.4,
+                    8.6
+                  ],
+                  "gkScore": 8.0,
+                  "ckScore": 7.2
+                }
+              ],
+              "year": {
+                "average": 7.8,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "GD_DIA_PHUONG",
+              "subjectName": "Nội dung giáo dục của địa phương",
+              "evaluationMode": "COMMENT",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": "DAT",
+                  "complete": true,
+                  "published": true,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": "DAT",
+                  "complete": true,
+                  "published": true,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": "DAT",
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "HDTN_HN",
+              "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+              "evaluationMode": "COMMENT",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": "CHUA_DAT",
+                  "complete": true,
+                  "published": true,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": "DAT",
+                  "complete": true,
+                  "published": true,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": "DAT",
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "QPAN",
+              "subjectName": "Giáo dục quốc phòng và an ninh",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 5.8,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    8.4,
+                    7.8
+                  ],
+                  "gkScore": 0.0,
+                  "ckScore": 8.1
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.2,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.3,
+                    8.0
+                  ],
+                  "gkScore": 7.4,
+                  "ckScore": 6.8
+                }
+              ],
+              "year": {
+                "average": 6.7,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "SU",
+              "subjectName": "Lịch sử",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.4,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    8.5,
+                    7.5,
+                    7.5
+                  ],
+                  "gkScore": 7.8,
+                  "ckScore": 6.8
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.5,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    8.6,
+                    7.2,
+                    6.0
+                  ],
+                  "gkScore": 7.5,
+                  "ckScore": 7.7
+                }
+              ],
+              "year": {
+                "average": 7.5,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "THE_DUC",
+              "subjectName": "Giáo dục thể chất",
+              "evaluationMode": "COMMENT",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": null,
+                  "commentValue": "DAT",
+                  "complete": true,
+                  "published": true,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": null,
+                  "commentValue": "DAT",
+                  "complete": true,
+                  "published": true,
+                  "txScores": [],
+                  "gkScore": null,
+                  "ckScore": null
+                }
+              ],
+              "year": {
+                "average": null,
+                "commentValue": "DAT",
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "TOAN",
+              "subjectName": "Toán",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.7,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.2,
+                    8.0,
+                    6.6,
+                    8.4
+                  ],
+                  "gkScore": 7.2,
+                  "ckScore": 8.1
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 8.3,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    8.6,
+                    7.6,
+                    7.7,
+                    8.4
+                  ],
+                  "gkScore": 8.0,
+                  "ckScore": 8.8
+                }
+              ],
+              "year": {
+                "average": 8.1,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "VAN",
+              "subjectName": "Ngữ văn",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.5,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    6.6,
+                    7.2,
+                    7.7,
+                    8.0,
+                    6.7
+                  ],
+                  "gkScore": 7.9,
+                  "ckScore": 7.5
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.2,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    8.1,
+                    7.1,
+                    6.0,
+                    7.1,
+                    7.4
+                  ],
+                  "gkScore": 6.6,
+                  "ckScore": 7.6
+                }
+              ],
+              "year": {
+                "average": 7.3,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "CONG_NGHE",
+              "subjectName": "Công nghệ",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.2,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    6.6,
+                    7.6,
+                    7.2
+                  ],
+                  "gkScore": 6.5,
+                  "ckScore": 7.6
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.3,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.8,
+                    7.2,
+                    7.0
+                  ],
+                  "gkScore": 6.7,
+                  "ckScore": 7.7
+                }
+              ],
+              "year": {
+                "average": 7.3,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "DIA",
+              "subjectName": "Địa lí",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 6.8,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.4,
+                    7.0,
+                    6.1,
+                    6.5
+                  ],
+                  "gkScore": 6.9,
+                  "ckScore": 6.8
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.1,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.6,
+                    7.5,
+                    6.4,
+                    6.5
+                  ],
+                  "gkScore": 7.2,
+                  "ckScore": 7.3
+                }
+              ],
+              "year": {
+                "average": 7.0,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "GDCD",
+              "subjectName": "Giáo dục kinh tế và pháp luật",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.3,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.2,
+                    6.7,
+                    7.2,
+                    7.6
+                  ],
+                  "gkScore": 6.9,
+                  "ckScore": 7.6
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.9,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.0,
+                    8.2,
+                    7.5,
+                    7.6
+                  ],
+                  "gkScore": 8.6,
+                  "ckScore": 7.8
+                }
+              ],
+              "year": {
+                "average": 7.7,
+                "commentValue": null,
+                "complete": true
+              }
+            },
+            {
+              "subjectId": "TIN_HOC",
+              "subjectName": "Tin học",
+              "evaluationMode": "SCORE",
+              "terms": [
+                {
+                  "termId": 5,
+                  "termNumber": 1,
+                  "average": 7.3,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.4,
+                    7.0,
+                    7.8
+                  ],
+                  "gkScore": 7.0,
+                  "ckScore": 7.5
+                },
+                {
+                  "termId": 8,
+                  "termNumber": 2,
+                  "average": 7.9,
+                  "commentValue": null,
+                  "complete": true,
+                  "published": true,
+                  "txScores": [
+                    7.7,
+                    7.4,
+                    7.4
+                  ],
+                  "gkScore": 7.7,
+                  "ckScore": 8.4
+                }
+              ],
+              "year": {
+                "average": 7.7,
+                "commentValue": null,
+                "complete": true
+              }
+            }
+          ],
+          "terms": [
+            {
+              "termId": 5,
+              "termNumber": 1,
+              "learningResult": "DAT",
+              "conductResult": "KHA",
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": "Có cố gắng trong học tập và rèn luyện, cần phân bổ thời gian ôn tập đều hơn.",
+              "version": 0,
+              "lockedAt": "2026-11-28T02:49:43.164728Z"
+            },
+            {
+              "termId": 8,
+              "termNumber": 2,
+              "learningResult": "KHA",
+              "conductResult": "DAT",
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": "Cần nâng cao tính chuyên cần và tập trung hơn trong giờ học trên lớp.",
+              "version": 0,
+              "lockedAt": "2026-05-30T09:00:00Z"
+            }
+          ],
+          "annual": {
+            "learningResult": "KHA",
+            "conductResult": "DAT",
+            "title": null,
+            "promotionStatus": "LEN_LOP",
+            "requiresSummerConduct": false,
+            "requiresRetest": false,
+            "excusedAbsences": 0,
+            "unexcusedAbsences": 0,
+            "homeroomComment": "Cần nâng cao tính chuyên cần và tập trung hơn trong giờ học trên lớp.",
+            "lockedAt": "2026-11-28T02:49:43.164728Z"
+          },
+          "signoff": {
+            "revision": 2,
+            "status": "SIGNED",
+            "signedBy": 18679,
+            "signedByName": "Đỗ Khánh Chi",
+            "signedAt": "2026-11-28T02:49:43.164728Z"
+          },
+          "permissions": {
+            "canSign": false,
+            "canExport": true
+          }
+        }
+      }
+    },
+    "U2": {
+      "case": "HBA-U2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 409,
+      "note": "Chặn ký học bạ sai revision (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Phiên bản học bạ (revision) không khớp",
+        "instance": "/api/v1/grading/students/19109/transcript/5/sign",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:43.123760500Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "HBA-D1",
+      "result": "KAD",
+      "reason": "Học bạ là hồ sơ pháp lý không xóa; mở khóa sổ tự động chuyển sang NEEDS_RESIGN."
+    },
+    "D2": {
+      "case": "HBA-D2",
+      "result": "KAD",
+      "reason": "Chặn ký khi còn sổ điểm OPEN hoặc chưa đủ 2 học kỳ (409 GRADEBOOK_NOT_LOCKED)."
+    },
+    "P2": {
+      "case": "HBA-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "note": "Ký số học bạ (chỉ Hiệu trưởng R-HT; R-PHT/R-GVU/R-AD đều 403): Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/students/19109/transcript/5/sign",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

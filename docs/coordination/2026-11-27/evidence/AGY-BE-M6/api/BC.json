@@ -1,0 +1,394 @@
+{
+  "objectCode": "BC",
+  "objectName": "Báo cáo BGH, thống kê & nhật ký kiểm toán",
+  "subsystem": "BC",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "BC-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/teachers/{id}/workload-target",
+      "httpStatus": 200,
+      "note": "Thiết lập định mức tiết dạy giáo viên cho năm học.",
+      "sample": {
+        "success": true
+      }
+    },
+    "C2": {
+      "case": "BC-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/teachers/{id}/workload-target",
+      "httpStatus": 400,
+      "note": "Chặn định mức tiết âm / số phút <= 0 (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/principal/teachers/18673/workload-target",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:51.634081900Z",
+        "errors": {
+          "minutesPerPeriod": [
+            "must be greater than or equal to 1"
+          ],
+          "targetPeriods": [
+            "must be greater than or equal to 0.0"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "BC-C3",
+      "result": "KAD",
+      "reason": "Định mức tiết dạy cập nhật theo khóa (teacher_id, academic_year_id)."
+    },
+    "R1": {
+      "case": "BC-R1",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 200,
+      "note": "BGH xem tổng quan điều hành & Giáo vụ xem báo cáo phổ điểm/xếp loại TT22.",
+      "sample": {
+        "success": true,
+        "data": {
+          "academicYearName": "DEMO 2026–2027",
+          "termName": "DEMO HK1",
+          "attendance": {
+            "counts": {
+              "UNEXCUSED_ABSENCE": 19,
+              "LATE": 35,
+              "EXCUSED_ABSENCE": 88,
+              "PRESENT": 2924
+            },
+            "recorded": 3066,
+            "presentRate": 96.5,
+            "scope": "Chỉ các lớp có quyền; tỷ lệ có mặt tính PRESENT + LATE trên các lượt đã ghi nhận"
+          },
+          "quality": {
+            "TOT": 94,
+            "KHA": 279,
+            "DAT": 125,
+            "CAN_CO_GANG": 6,
+            "CHUA_CO_DIEM": 41
+          },
+          "studentCount": 545,
+          "pendingArticleCount": 0,
+          "pendingArticles": []
+        }
+      }
+    },
+    "R2": {
+      "case": "BC-R2",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/audit-logs?action=SCORE_CHANGE_APPROVED&resourceType=GRADING",
+      "httpStatus": 200,
+      "note": "Admin xem nhật ký kiểm toán kỹ thuật nhưng bị ẩn hoàn toàn payload điểm học tập (payloadRestricted=true, PQ-04).",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 2116,
+            "occurredAt": "2026-11-28T02:49:41.555037Z",
+            "actorId": "18682",
+            "actorRole": "giao_vu",
+            "action": "SCORE_CHANGE_APPROVED",
+            "resourceType": "GRADING",
+            "resourceId": "14",
+            "status": "SUCCESS",
+            "clientIp": "127.0.0.1",
+            "payload": null,
+            "payloadRestricted": true
+          },
+          {
+            "id": 1597,
+            "occurredAt": "2026-11-28T01:39:55.407226Z",
+            "actorId": "17515",
+            "actorRole": "giao_vu",
+            "action": "SCORE_CHANGE_APPROVED",
+            "resourceType": "GRADING",
+            "resourceId": "13",
+            "status": "SUCCESS",
+            "clientIp": "127.0.0.1",
+            "payload": null,
+            "payloadRestricted": true
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 5,
+          "totalElements": 14,
+          "totalPages": 3
+        },
+        "_truncatedCount": 5
+      }
+    },
+    "U1": {
+      "case": "BC-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/teachers/{id}/workload-target",
+      "httpStatus": 200,
+      "note": "Cập nhật định mức tiết dạy giáo viên.",
+      "sample": {
+        "success": true
+      }
+    },
+    "U2": {
+      "case": "BC-U2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/teachers/{id}/workload-target",
+      "httpStatus": 409,
+      "note": "Chặn cập nhật định mức sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Định mức đã thay đổi. Tải lại báo cáo trước khi lưu.",
+        "instance": "/api/v1/principal/teachers/18673/workload-target",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:51.736938600Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "BC-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/principal/teachers/{id}/workload-target",
+      "httpStatus": 200,
+      "note": "Xóa định mức tiết dạy riêng về mặc định.",
+      "sample": {
+        "success": true
+      }
+    },
+    "D2": {
+      "case": "BC-D2",
+      "result": "KAD",
+      "reason": "Xóa định mức trả về định mức chuẩn của trường."
+    },
+    "P2": {
+      "case": "BC-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "note": "Tổng quan điều hành BGH (chỉ Hiệu trưởng/Phó hiệu trưởng; R-GVU & R-AD đều 403): Quét đủ 14 vai trò (12 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/principal/summary?termId=1",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/principal/summary?termId=1",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

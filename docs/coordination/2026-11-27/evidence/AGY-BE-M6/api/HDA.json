@@ -1,0 +1,406 @@
+{
+  "objectCode": "HDA",
+  "objectName": "Hỏi đáp công khai trang Liên hệ",
+  "subsystem": "CT",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "HDA-C1",
+      "result": "PASS",
+      "role": "R-KH",
+      "method": "POST",
+      "endpoint": "/api/v1/portal/questions",
+      "httpStatus": 201,
+      "note": "Khách giải mã chống spam & gửi câu hỏi Liên hệ thành công.",
+      "sample": {
+        "id": "c42810bf-ec4d-4d84-aad9-9d63522883b8"
+      }
+    },
+    "C2": {
+      "case": "HDA-C2",
+      "result": "PASS",
+      "role": "R-KH",
+      "method": "POST",
+      "endpoint": "/api/v1/portal/questions",
+      "httpStatus": 400,
+      "note": "Chặn thiếu trường / mã chống spam sai hoặc đã dùng (400).",
+      "sample": {
+        "error": "Điền đầy đủ các trường bắt buộc."
+      }
+    },
+    "C3": {
+      "case": "HDA-C3",
+      "result": "KAD",
+      "reason": "Mỗi challenge token chỉ dùng một lần (replay token trả 400)."
+    },
+    "R1": {
+      "case": "HDA-R1",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions",
+      "httpStatus": 200,
+      "note": "Văn phòng lọc danh sách câu hỏi công khai.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 3,
+            "createdAt": "2026-11-28T02:49:49.926039Z",
+            "fullName": "KT Phụ huynh hỏi đáp M6",
+            "address": "Xã Bà Điểm, Hóc Môn",
+            "email": "kt_hda@demo.example.test",
+            "phone": "0909888777",
+            "subject": "KT Hỏi lịch tuyển sinh lớp 10 M6",
+            "content": "Nhà trường cho hỏi thời gian nộp hồ sơ tuyển sinh?",
+            "status": "NEW",
+            "answeredBy": null,
+            "answeredByName": null,
+            "answer": null,
+            "answeredAt": null,
+            "version": 0
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 1,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "HDA-R2",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions/3",
+      "httpStatus": 200,
+      "note": "Xem chi tiết câu hỏi và thông tin người gửi.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 3,
+          "createdAt": "2026-11-28T02:49:49.926039Z",
+          "fullName": "KT Phụ huynh hỏi đáp M6",
+          "address": "Xã Bà Điểm, Hóc Môn",
+          "email": "kt_hda@demo.example.test",
+          "phone": "0909888777",
+          "subject": "KT Hỏi lịch tuyển sinh lớp 10 M6",
+          "content": "Nhà trường cho hỏi thời gian nộp hồ sơ tuyển sinh?",
+          "status": "NEW",
+          "answeredBy": null,
+          "answeredByName": null,
+          "answer": null,
+          "answeredAt": null,
+          "version": 0
+        }
+      }
+    },
+    "U1": {
+      "case": "HDA-U1",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/portal-questions/3/answer",
+      "httpStatus": 200,
+      "note": "Văn phòng trả lời câu hỏi (+ ghi PUBLIC_QUESTION_ANSWERED).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 3,
+          "createdAt": "2026-11-28T02:49:49.926039Z",
+          "fullName": "KT Phụ huynh hỏi đáp M6",
+          "address": "Xã Bà Điểm, Hóc Môn",
+          "email": "kt_hda@demo.example.test",
+          "phone": "0909888777",
+          "subject": "KT Hỏi lịch tuyển sinh lớp 10 M6",
+          "content": "Nhà trường cho hỏi thời gian nộp hồ sơ tuyển sinh?",
+          "status": "ANSWERED",
+          "answeredBy": 18683,
+          "answeredByName": "Nguyễn Hồng Vy",
+          "answer": "KT Văn phòng nhà trường phản hồi: Lịch tuyển sinh công bố tại chuyên mục Tuyển sinh lớp 10.",
+          "answeredAt": "2026-11-28T02:49:49.979307Z",
+          "version": 1
+        }
+      }
+    },
+    "U2": {
+      "case": "HDA-U2",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/portal-questions/3/answer",
+      "httpStatus": 409,
+      "note": "Chặn trả lời câu hỏi sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Câu hỏi đã được cập nhật bởi phiên khác. Vui lòng tải lại.",
+        "instance": "/api/v1/admin/portal-questions/3/answer",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:49.987285100Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "HDA-D1",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/portal-questions/3/spam",
+      "httpStatus": 200,
+      "note": "Đánh dấu câu hỏi rác (SPAM) và dọn sạch bản ghi kiểm thử.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 3,
+          "createdAt": "2026-11-28T02:49:49.926039Z",
+          "fullName": "KT Phụ huynh hỏi đáp M6",
+          "address": "Xã Bà Điểm, Hóc Môn",
+          "email": "kt_hda@demo.example.test",
+          "phone": "0909888777",
+          "subject": "KT Hỏi lịch tuyển sinh lớp 10 M6",
+          "content": "Nhà trường cho hỏi thời gian nộp hồ sơ tuyển sinh?",
+          "status": "SPAM",
+          "answeredBy": 18683,
+          "answeredByName": "Nguyễn Hồng Vy",
+          "answer": "KT Văn phòng nhà trường phản hồi: Lịch tuyển sinh công bố tại chuyên mục Tuyển sinh lớp 10.",
+          "answeredAt": "2026-11-28T02:49:49.979307Z",
+          "version": 2
+        }
+      }
+    },
+    "D2": {
+      "case": "HDA-D2",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "DELETE",
+      "endpoint": "/api/v1/admin/portal-questions/3",
+      "httpStatus": 409,
+      "note": "Chặn xóa cứng câu hỏi chưa đánh dấu SPAM (409 QUESTION_NOT_SPAM).",
+      "sample": {
+        "detail": "Chỉ được xóa vĩnh viễn câu hỏi đã đánh dấu SPAM; câu hỏi hợp lệ cần giữ lịch sử.",
+        "instance": "/api/v1/admin/portal-questions/3",
+        "status": 409,
+        "title": "QUESTION_NOT_SPAM",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/question_not_spam",
+        "timestamp": "2026-11-28T02:49:49.994849600Z",
+        "code": "QUESTION_NOT_SPAM"
+      }
+    },
+    "P2": {
+      "case": "HDA-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "note": "Xem dữ liệu cá nhân hộp hỏi đáp (chỉ Văn phòng & BGH theo V24): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/portal-questions?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

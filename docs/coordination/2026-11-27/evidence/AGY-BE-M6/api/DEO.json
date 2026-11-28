@@ -1,0 +1,1349 @@
+{
+  "objectCode": "DEO",
+  "objectName": "Đề ôn tập / kiểm tra & lượt làm bài",
+  "subsystem": "NH",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "DEO-C1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "POST",
+      "endpoint": "/api/v1/exambank/exams",
+      "httpStatus": 201,
+      "note": "GVBM tạo đề ôn tập 5 câu (examId=135).",
+      "sample": {
+        "success": true,
+        "data": {
+          "exam": {
+            "id": 135,
+            "version": 0,
+            "title": "KT Đề ôn tập GDCD M6",
+            "description": "Đề kiểm thử tự động M6",
+            "subjectId": "GDCD",
+            "subjectName": "Giáo dục kinh tế và pháp luật",
+            "grade": 12,
+            "termId": 1,
+            "examType": "PRACTICE",
+            "durationMin": 15,
+            "totalPoints": 10.0,
+            "questionCount": 5,
+            "visibility": "OWNER",
+            "status": "DRAFT",
+            "fileId": null,
+            "generatorSeed": null,
+            "ownerId": 18673,
+            "ownerName": "Hồ Thị Hương",
+            "departmentId": "TO_SU_DIA_KTPL",
+            "reviewNotes": null,
+            "assignedClassCount": 0,
+            "attemptCount": 0,
+            "createdAt": "2026-11-28T02:49:47.091184Z",
+            "updatedAt": "2026-11-28T02:49:47.091184Z"
+          },
+          "questions": [
+            {
+              "ordinal": 1,
+              "points": 2.0,
+              "question": {
+                "id": 401,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 81. Các cá nhân, tổ chức sử dụng đúng đắn các quyền của mình, làm những gì mà pháp luật\ncho phép làm là",
+                "options": [
+                  {
+                    "id": 1601,
+                    "label": "A",
+                    "content": "sử dụng pháp luật.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1602,
+                    "label": "B",
+                    "content": "tuân thủ pháp luật.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1603,
+                    "label": "C",
+                    "content": "thi hành pháp luật.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1604,
+                    "label": "D",
+                    "content": "áp dụng pháp luật.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "A",
+                "explanation": "Các cá nhân, tổ chức sử dụng đúng đắn các quyền của mình, làm những gì mà pháp luật cho phép làm là sử dụng pháp luật",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#1:MET_Civ_IE_2019_1",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 2,
+              "points": 2.0,
+              "question": {
+                "id": 402,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 82. Vi phạm hành chính là hành vi vi phạm pháp luật có mức độ nguy hiểm cho xã hội thấp\nhơn tội phạm, xâm phạm các",
+                "options": [
+                  {
+                    "id": 1605,
+                    "label": "A",
+                    "content": "thỏa ước lao động tập thể.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1606,
+                    "label": "B",
+                    "content": "kỹ năng giao lưu trực tuyến.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1607,
+                    "label": "C",
+                    "content": "quan hệ giao dịch dân sự.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1608,
+                    "label": "D",
+                    "content": "quy tắc quản lí nhà nước.",
+                    "isCorrect": true
+                  }
+                ],
+                "answerKey": "D",
+                "explanation": "Vi phạm hành chính là hành vi vi phạm pháp luật có mức độ nguy hiểm cho xã hội thấp hơn tội phạm, xâm phạm các quy tắc quản lí nhà nước",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#2:MET_Civ_IE_2019_2",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 3,
+              "points": 2.0,
+              "question": {
+                "id": 403,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 83. Theo quy định của pháp luật, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi",
+                "options": [
+                  {
+                    "id": 1609,
+                    "label": "A",
+                    "content": "khuyết điểm.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1610,
+                    "label": "B",
+                    "content": "hoạt động.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1611,
+                    "label": "C",
+                    "content": "tội phạm.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1612,
+                    "label": "D",
+                    "content": "hành vi.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "C",
+                "explanation": "Theo quy định của pháp luật, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#3:MET_Civ_IE_2019_3",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 4,
+              "points": 2.0,
+              "question": {
+                "id": 404,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 84. Theo quy định của pháp luật, lao động nữ được tạo điều kiện để thực hiện tốt chức năng làm mẹ là thể hiện nội dung quyền bình đẳng giữa",
+                "options": [
+                  {
+                    "id": 1613,
+                    "label": "A",
+                    "content": "người sử dụng lao động và đối tác.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1614,
+                    "label": "B",
+                    "content": "lao động nam và lao động nữ.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1615,
+                    "label": "C",
+                    "content": "lực lượng lao động và bên đại diện.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1616,
+                    "label": "D",
+                    "content": "nhà đầu tư và đội ngũ nhân công.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "B",
+                "explanation": "Theo quy định của pháp luật, lao động nữ được tạo điều kiện để thực hiện tốt chức năng làm mẹ là thể hiện nội dung quyền bình đẳng giữa lao động nam và lao động nữ.",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#4:MET_Civ_IE_2019_4",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 5,
+              "points": 2.0,
+              "question": {
+                "id": 405,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 85. Công dân báo cho cơ quan, tổ chức, cá nhân có thẩm quyền biết về hành vi vi phạm pháp luật của bất cứ cơ quan, tổ chức, cá nhân nào là thực hiện quyền",
+                "options": [
+                  {
+                    "id": 1617,
+                    "label": "A",
+                    "content": "khiếu nại.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1618,
+                    "label": "B",
+                    "content": "tố cáo.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1619,
+                    "label": "C",
+                    "content": "tố tụng.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1620,
+                    "label": "D",
+                    "content": "khiếu kiện.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "B",
+                "explanation": "Quyền của công dân báo cho cơ quan tổ chức cá nhân có thẩm quyền biết về một việc vi phạm pháp luật được gọi là tố cáo",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#5:MET_Civ_IE_2019_5",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            }
+          ],
+          "assignments": []
+        }
+      }
+    },
+    "C2": {
+      "case": "DEO-C2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "POST",
+      "endpoint": "/api/v1/exambank/exams",
+      "httpStatus": 400,
+      "note": "Chặn tạo đề không có câu hỏi và không có tệp đề (400).",
+      "sample": {
+        "detail": "Đề ôn tập phải có danh sách câu hỏi hoặc tệp đề (PDF/DOCX) đính kèm.",
+        "instance": "/api/v1/exambank/exams",
+        "status": 400,
+        "title": "EMPTY_EXAM",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/empty_exam",
+        "timestamp": "2026-11-28T02:49:47.138898300Z",
+        "code": "EMPTY_EXAM"
+      }
+    },
+    "C3": {
+      "case": "DEO-C3",
+      "result": "KAD",
+      "reason": "Cho phép tạo nhiều đề ôn tập cùng môn/khối."
+    },
+    "R1": {
+      "case": "DEO-R1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/exams?subjectId=TOAN&page=0&size=10",
+      "httpStatus": 200,
+      "note": "Lọc danh sách đề ôn tập theo môn.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 117,
+            "version": 0,
+            "title": "Đề nguồn Tổ Toán — Khảo sát chất lượng lớp 12 đợt 2",
+            "description": "Đề ôn tập môn TOAN khối 12 thuộc ngân hàng đề tổ TO_TOAN.",
+            "subjectId": "TOAN",
+            "subjectName": "Toán",
+            "grade": 12,
+            "termId": 1,
+            "examType": "MOCK",
+            "durationMin": 90,
+            "totalPoints": 10.0,
+            "questionCount": 30,
+            "visibility": "DEPARTMENT",
+            "status": "APPROVED",
+            "fileId": null,
+            "generatorSeed": 20261115,
+            "ownerId": 18639,
+            "ownerName": "Bùi Minh Thảo",
+            "departmentId": "TO_TOAN",
+            "reviewNotes": "Tổ trưởng chuyên môn đã thẩm định nội dung và ma trận đề.",
+            "assignedClassCount": 0,
+            "attemptCount": 0,
+            "createdAt": "2026-10-16T01:30:00Z",
+            "updatedAt": "2026-10-14T07:00:00Z"
+          },
+          {
+            "id": 115,
+            "version": 0,
+            "title": "Đề cương ôn tập Cuối học kỳ I Toán 12 (Đề mở luyện tập)",
+            "description": "Đề ôn tập môn TOAN khối 12 thuộc ngân hàng đề tổ TO_TOAN.",
+            "subjectId": "TOAN",
+            "subjectName": "Toán",
+            "grade": 12,
+            "termId": 1,
+            "examType": "FINAL",
+            "durationMin": 90,
+            "totalPoints": 10.0,
+            "questionCount": 26,
+            "visibility": "STUDENTS",
+            "status": "APPROVED",
+            "fileId": null,
+            "generatorSeed": 20261113,
+            "ownerId": 18637,
+            "ownerName": "Đỗ Ngọc Anh",
+            "departmentId": "TO_TOAN",
+            "reviewNotes": "Tổ trưởng chuyên môn đã thẩm định nội dung và ma trận đề.",
+            "assignedClassCount": 4,
+            "attemptCount": 0,
+            "createdAt": "2026-10-14T01:30:00Z",
+            "updatedAt": "2026-10-14T07:00:00Z"
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 10,
+          "totalElements": 4,
+          "totalPages": 1
+        },
+        "_truncatedCount": 4
+      }
+    },
+    "R2": {
+      "case": "DEO-R2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/exams/135",
+      "httpStatus": 200,
+      "note": "Xem chi tiết đề ôn tập 5 câu.",
+      "sample": {
+        "success": true,
+        "data": {
+          "exam": {
+            "id": 135,
+            "version": 0,
+            "title": "KT Đề ôn tập GDCD M6",
+            "description": "Đề kiểm thử tự động M6",
+            "subjectId": "GDCD",
+            "subjectName": "Giáo dục kinh tế và pháp luật",
+            "grade": 12,
+            "termId": 1,
+            "examType": "PRACTICE",
+            "durationMin": 15,
+            "totalPoints": 10.0,
+            "questionCount": 5,
+            "visibility": "OWNER",
+            "status": "DRAFT",
+            "fileId": null,
+            "generatorSeed": null,
+            "ownerId": 18673,
+            "ownerName": "Hồ Thị Hương",
+            "departmentId": "TO_SU_DIA_KTPL",
+            "reviewNotes": null,
+            "assignedClassCount": 0,
+            "attemptCount": 0,
+            "createdAt": "2026-11-28T02:49:47.091184Z",
+            "updatedAt": "2026-11-28T02:49:47.091184Z"
+          },
+          "questions": [
+            {
+              "ordinal": 1,
+              "points": 2.0,
+              "question": {
+                "id": 401,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 81. Các cá nhân, tổ chức sử dụng đúng đắn các quyền của mình, làm những gì mà pháp luật\ncho phép làm là",
+                "options": [
+                  {
+                    "id": 1601,
+                    "label": "A",
+                    "content": "sử dụng pháp luật.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1602,
+                    "label": "B",
+                    "content": "tuân thủ pháp luật.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1603,
+                    "label": "C",
+                    "content": "thi hành pháp luật.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1604,
+                    "label": "D",
+                    "content": "áp dụng pháp luật.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "A",
+                "explanation": "Các cá nhân, tổ chức sử dụng đúng đắn các quyền của mình, làm những gì mà pháp luật cho phép làm là sử dụng pháp luật",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#1:MET_Civ_IE_2019_1",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 2,
+              "points": 2.0,
+              "question": {
+                "id": 402,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 82. Vi phạm hành chính là hành vi vi phạm pháp luật có mức độ nguy hiểm cho xã hội thấp\nhơn tội phạm, xâm phạm các",
+                "options": [
+                  {
+                    "id": 1605,
+                    "label": "A",
+                    "content": "thỏa ước lao động tập thể.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1606,
+                    "label": "B",
+                    "content": "kỹ năng giao lưu trực tuyến.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1607,
+                    "label": "C",
+                    "content": "quan hệ giao dịch dân sự.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1608,
+                    "label": "D",
+                    "content": "quy tắc quản lí nhà nước.",
+                    "isCorrect": true
+                  }
+                ],
+                "answerKey": "D",
+                "explanation": "Vi phạm hành chính là hành vi vi phạm pháp luật có mức độ nguy hiểm cho xã hội thấp hơn tội phạm, xâm phạm các quy tắc quản lí nhà nước",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#2:MET_Civ_IE_2019_2",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 3,
+              "points": 2.0,
+              "question": {
+                "id": 403,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 83. Theo quy định của pháp luật, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi",
+                "options": [
+                  {
+                    "id": 1609,
+                    "label": "A",
+                    "content": "khuyết điểm.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1610,
+                    "label": "B",
+                    "content": "hoạt động.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1611,
+                    "label": "C",
+                    "content": "tội phạm.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1612,
+                    "label": "D",
+                    "content": "hành vi.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "C",
+                "explanation": "Theo quy định của pháp luật, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#3:MET_Civ_IE_2019_3",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 4,
+              "points": 2.0,
+              "question": {
+                "id": 404,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 84. Theo quy định của pháp luật, lao động nữ được tạo điều kiện để thực hiện tốt chức năng làm mẹ là thể hiện nội dung quyền bình đẳng giữa",
+                "options": [
+                  {
+                    "id": 1613,
+                    "label": "A",
+                    "content": "người sử dụng lao động và đối tác.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1614,
+                    "label": "B",
+                    "content": "lao động nam và lao động nữ.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1615,
+                    "label": "C",
+                    "content": "lực lượng lao động và bên đại diện.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1616,
+                    "label": "D",
+                    "content": "nhà đầu tư và đội ngũ nhân công.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "B",
+                "explanation": "Theo quy định của pháp luật, lao động nữ được tạo điều kiện để thực hiện tốt chức năng làm mẹ là thể hiện nội dung quyền bình đẳng giữa lao động nam và lao động nữ.",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#4:MET_Civ_IE_2019_4",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 5,
+              "points": 2.0,
+              "question": {
+                "id": 405,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 85. Công dân báo cho cơ quan, tổ chức, cá nhân có thẩm quyền biết về hành vi vi phạm pháp luật của bất cứ cơ quan, tổ chức, cá nhân nào là thực hiện quyền",
+                "options": [
+                  {
+                    "id": 1617,
+                    "label": "A",
+                    "content": "khiếu nại.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1618,
+                    "label": "B",
+                    "content": "tố cáo.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1619,
+                    "label": "C",
+                    "content": "tố tụng.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1620,
+                    "label": "D",
+                    "content": "khiếu kiện.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "B",
+                "explanation": "Quyền của công dân báo cho cơ quan tổ chức cá nhân có thẩm quyền biết về một việc vi phạm pháp luật được gọi là tố cáo",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#5:MET_Civ_IE_2019_5",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            }
+          ],
+          "assignments": []
+        }
+      }
+    },
+    "U1": {
+      "case": "DEO-U1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/exambank/exams/135",
+      "httpStatus": 200,
+      "note": "Sửa đề -> giao lớp -> Học sinh làm bài có giờ & nộp chấm tự động -> GV xem phổ điểm thống kê.",
+      "sample": {
+        "success": true,
+        "data": {
+          "exam": {
+            "id": 135,
+            "version": 1,
+            "title": "KT Đề ôn tập GDCD M6 Đã Sửa",
+            "description": null,
+            "subjectId": "GDCD",
+            "subjectName": "Giáo dục kinh tế và pháp luật",
+            "grade": 12,
+            "termId": 1,
+            "examType": "PRACTICE",
+            "durationMin": 20,
+            "totalPoints": 10.0,
+            "questionCount": 5,
+            "visibility": "OWNER",
+            "status": "DRAFT",
+            "fileId": null,
+            "generatorSeed": null,
+            "ownerId": 18673,
+            "ownerName": "Hồ Thị Hương",
+            "departmentId": "TO_SU_DIA_KTPL",
+            "reviewNotes": null,
+            "assignedClassCount": 0,
+            "attemptCount": 0,
+            "createdAt": "2026-11-28T02:49:47.091184Z",
+            "updatedAt": "2026-11-28T02:49:47.182430Z"
+          },
+          "questions": [
+            {
+              "ordinal": 1,
+              "points": 2.0,
+              "question": {
+                "id": 401,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 81. Các cá nhân, tổ chức sử dụng đúng đắn các quyền của mình, làm những gì mà pháp luật\ncho phép làm là",
+                "options": [
+                  {
+                    "id": 1601,
+                    "label": "A",
+                    "content": "sử dụng pháp luật.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1602,
+                    "label": "B",
+                    "content": "tuân thủ pháp luật.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1603,
+                    "label": "C",
+                    "content": "thi hành pháp luật.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1604,
+                    "label": "D",
+                    "content": "áp dụng pháp luật.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "A",
+                "explanation": "Các cá nhân, tổ chức sử dụng đúng đắn các quyền của mình, làm những gì mà pháp luật cho phép làm là sử dụng pháp luật",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#1:MET_Civ_IE_2019_1",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 2,
+              "points": 2.0,
+              "question": {
+                "id": 402,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 82. Vi phạm hành chính là hành vi vi phạm pháp luật có mức độ nguy hiểm cho xã hội thấp\nhơn tội phạm, xâm phạm các",
+                "options": [
+                  {
+                    "id": 1605,
+                    "label": "A",
+                    "content": "thỏa ước lao động tập thể.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1606,
+                    "label": "B",
+                    "content": "kỹ năng giao lưu trực tuyến.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1607,
+                    "label": "C",
+                    "content": "quan hệ giao dịch dân sự.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1608,
+                    "label": "D",
+                    "content": "quy tắc quản lí nhà nước.",
+                    "isCorrect": true
+                  }
+                ],
+                "answerKey": "D",
+                "explanation": "Vi phạm hành chính là hành vi vi phạm pháp luật có mức độ nguy hiểm cho xã hội thấp hơn tội phạm, xâm phạm các quy tắc quản lí nhà nước",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#2:MET_Civ_IE_2019_2",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 3,
+              "points": 2.0,
+              "question": {
+                "id": 403,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 83. Theo quy định của pháp luật, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi",
+                "options": [
+                  {
+                    "id": 1609,
+                    "label": "A",
+                    "content": "khuyết điểm.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1610,
+                    "label": "B",
+                    "content": "hoạt động.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1611,
+                    "label": "C",
+                    "content": "tội phạm.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1612,
+                    "label": "D",
+                    "content": "hành vi.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "C",
+                "explanation": "Theo quy định của pháp luật, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#3:MET_Civ_IE_2019_3",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 4,
+              "points": 2.0,
+              "question": {
+                "id": 404,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 84. Theo quy định của pháp luật, lao động nữ được tạo điều kiện để thực hiện tốt chức năng làm mẹ là thể hiện nội dung quyền bình đẳng giữa",
+                "options": [
+                  {
+                    "id": 1613,
+                    "label": "A",
+                    "content": "người sử dụng lao động và đối tác.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1614,
+                    "label": "B",
+                    "content": "lao động nam và lao động nữ.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1615,
+                    "label": "C",
+                    "content": "lực lượng lao động và bên đại diện.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1616,
+                    "label": "D",
+                    "content": "nhà đầu tư và đội ngũ nhân công.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "B",
+                "explanation": "Theo quy định của pháp luật, lao động nữ được tạo điều kiện để thực hiện tốt chức năng làm mẹ là thể hiện nội dung quyền bình đẳng giữa lao động nam và lao động nữ.",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#4:MET_Civ_IE_2019_4",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            },
+            {
+              "ordinal": 5,
+              "points": 2.0,
+              "question": {
+                "id": 405,
+                "version": 0,
+                "subjectId": "GDCD",
+                "subjectName": "Giáo dục kinh tế và pháp luật",
+                "grade": 12,
+                "topic": "Đề luyện thi THPT (MET_Civ_IE_2019)",
+                "type": "MCQ",
+                "content": "Câu 85. Công dân báo cho cơ quan, tổ chức, cá nhân có thẩm quyền biết về hành vi vi phạm pháp luật của bất cứ cơ quan, tổ chức, cá nhân nào là thực hiện quyền",
+                "options": [
+                  {
+                    "id": 1617,
+                    "label": "A",
+                    "content": "khiếu nại.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1618,
+                    "label": "B",
+                    "content": "tố cáo.",
+                    "isCorrect": true
+                  },
+                  {
+                    "id": 1619,
+                    "label": "C",
+                    "content": "tố tụng.",
+                    "isCorrect": false
+                  },
+                  {
+                    "id": 1620,
+                    "label": "D",
+                    "content": "khiếu kiện.",
+                    "isCorrect": false
+                  }
+                ],
+                "answerKey": "B",
+                "explanation": "Quyền của công dân báo cho cơ quan tổ chức cá nhân có thẩm quyền biết về một việc vi phạm pháp luật được gọi là tố cáo",
+                "difficulty": null,
+                "source": "VNHSGE",
+                "sourceRef": "eval/CivicEducation/MET_Civ_IE_2019#5:MET_Civ_IE_2019_5",
+                "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+                "hasQuestionImage": false,
+                "questionImageUrl": null,
+                "hasAnswerImage": false,
+                "answerImageUrl": null,
+                "mediaFileIds": [],
+                "ownerId": null,
+                "ownerName": "Nguồn học thuật VNHSGE",
+                "departmentId": "TO_SU_DIA_KTPL",
+                "status": "APPROVED",
+                "reviewNotes": null,
+                "createdAt": "2026-11-27T23:55:28.981796Z",
+                "updatedAt": "2026-11-27T23:55:28.981796Z"
+              }
+            }
+          ],
+          "assignments": []
+        }
+      }
+    },
+    "U2": {
+      "case": "DEO-U2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/exambank/exams/135",
+      "httpStatus": 409,
+      "note": "Chặn sửa đề sai version (409 DATA_CONFLICT).",
+      "sample": {
+        "detail": "Đề ôn tập đã được cập nhật ở phiên khác. Vui lòng tải lại.",
+        "instance": "/api/v1/exambank/exams/135",
+        "status": 409,
+        "title": "DATA_CONFLICT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/data_conflict",
+        "timestamp": "2026-11-28T02:49:47.196666800Z",
+        "code": "DATA_CONFLICT"
+      }
+    },
+    "D1": {
+      "case": "DEO-D1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "DELETE",
+      "endpoint": "/api/v1/exambank/exams/135",
+      "httpStatus": 204,
+      "note": "Xóa mềm đề ôn tập (deleted_at != null).",
+      "sample": null
+    },
+    "D2": {
+      "case": "DEO-D2",
+      "result": "KAD",
+      "reason": "Xóa đề là xóa mềm để giữ lịch sử lượt làm bài."
+    },
+    "P2": {
+      "case": "DEO-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "note": "Danh sách đề được giao làm bài (chỉ R-HS): Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/student/assignments",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/student/assignments",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

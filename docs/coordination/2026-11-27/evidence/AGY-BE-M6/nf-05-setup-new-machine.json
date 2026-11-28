@@ -1,0 +1,45 @@
+{
+    "testId":  "NF-05",
+    "freshSetup":  {
+                       "status":  "READY",
+                       "mode":  "FRESH_FLYWAY_AND_SEED",
+                       "database":  "thptphanvanhon_fresh_m6_demo",
+                       "pgPort":  55432,
+                       "pgDataInitialized":  false,
+                       "envPostgresDb":  "thptphanvanhon_fresh_m6_demo",
+                       "vnhsgeDir":  "C:/pvh-native/datasets/vnhsge",
+                       "verifiedLogin":  "demo_school_staff_0043",
+                       "loginStatus":  200,
+                       "meStatus":  200
+                   },
+    "preexistingEnvDbUpdatedOnFresh":  true,
+    "fromBackupSetup":  {
+                            "status":  "READY",
+                            "mode":  "RESTORED_FROM_BACKUP",
+                            "database":  "thptphanvanhon_clone_m6_demo",
+                            "pgPort":  55432,
+                            "pgDataInitialized":  false,
+                            "envPostgresDb":  "thptphanvanhon_clone_m6_demo",
+                            "vnhsgeDir":  "C:/pvh-native/datasets/vnhsge",
+                            "verifiedLogin":  "demo_school_staff_0043",
+                            "loginStatus":  200,
+                            "meStatus":  200
+                        },
+    "preexistingEnvDbUpdatedOnClone":  true,
+    "initdbBrandNewClusterSetup":  {
+                                       "status":  "READY",
+                                       "mode":  "FRESH_FLYWAY_AND_SEED",
+                                       "database":  "thptphanvanhon_initdb_m6_demo",
+                                       "pgPort":  55433,
+                                       "pgDataInitialized":  true,
+                                       "envPostgresDb":  "thptphanvanhon_initdb_m6_demo",
+                                       "vnhsgeDir":  "C:/pvh-native/datasets/vnhsge",
+                                       "verifiedLogin":  "demo_school_staff_0043",
+                                       "loginStatus":  200,
+                                       "meStatus":  200
+                                   },
+    "pgVersionExistedBeforeInitdb":  false,
+    "pgVersionCreatedByInitdb":  true,
+    "readmeDocumented":  true,
+    "passed":  true
+}

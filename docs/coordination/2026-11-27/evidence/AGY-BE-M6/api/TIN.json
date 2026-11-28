@@ -1,0 +1,404 @@
+{
+  "objectCode": "TIN",
+  "objectName": "Tin tức đồng bộ nguồn ngoài",
+  "subsystem": "CT",
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "KAD": 3
+  },
+  "cases": {
+    "C1": {
+      "case": "TIN-C1",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: tin lấy tự động do tiến trình đồng bộ nền (PortalNewsScheduler) thu thập từ 14 nguồn."
+    },
+    "C2": {
+      "case": "TIN-C2",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/external-news/1/visibility",
+      "httpStatus": 400,
+      "note": "Chặn ẩn tin không nhập lý do (400 INVALID_HIDE_REASON).",
+      "sample": {
+        "detail": "Vui lòng nhập lý do khi ẩn tin đồng bộ từ nguồn ngoài.",
+        "instance": "/api/v1/admin/external-news/1/visibility",
+        "status": 400,
+        "title": "INVALID_HIDE_REASON",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_hide_reason",
+        "timestamp": "2026-11-28T02:49:50.431670800Z",
+        "code": "INVALID_HIDE_REASON"
+      }
+    },
+    "C3": {
+      "case": "TIN-C3",
+      "result": "KAD",
+      "reason": "Upsert tự động theo khóa duy nhất external_url."
+    },
+    "R1": {
+      "case": "TIN-R1",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "GET",
+      "endpoint": "/api/v1/portal/home & /api/v1/admin/external-news",
+      "httpStatus": 200,
+      "note": "Khách đọc tin trang chủ & Văn phòng xem danh sách tin đồng bộ.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 171,
+            "sourceKey": "city",
+            "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+            "externalUrl": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2332026nd-cp-quy-dinh-ve-danh-gia-xep-loai-chat-luong-doi-voi-don/ct/41014/91176",
+            "title": "Nghị định số 233/2026/NĐ-CP Quy định về đánh giá, xếp loại chất lượng đối với đơn vị sự nghiệp công lập và viên chức - Phòng  Kiểm tra - Pháp chế",
+            "summary": null,
+            "publishedAt": "2026-11-25T09:15:00Z",
+            "listedDateText": "25/11/2026 16:15",
+            "coverUrl": "",
+            "hidden": false,
+            "hiddenBy": null,
+            "hiddenReason": null,
+            "version": 19
+          },
+          {
+            "id": 170,
+            "sourceKey": "city",
+            "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+            "externalUrl": "https://kiemtra-phapche.hcm.edu.vn/van-ban/nghi-dinh-so-2322026nd-cp-cua-chinh-phu-quy-dinh-ve-vi-tri-viec-lam-vien-chuc-p/ct/41014/91175",
+            "title": "Nghị định số 232/2026/NĐ-CP của Chính phủ: Quy định về vị trí việc làm viên chức - Phòng  Kiểm tra - Pháp chế",
+            "summary": null,
+            "publishedAt": "2026-11-25T09:08:00Z",
+            "listedDateText": "25/11/2026 16:08",
+            "coverUrl": "",
+            "hidden": false,
+            "hiddenBy": null,
+            "hiddenReason": null,
+            "version": 19
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 152,
+          "totalPages": 16
+        },
+        "_truncatedCount": 10
+      }
+    },
+    "R2": {
+      "case": "TIN-R2",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news/1",
+      "httpStatus": 200,
+      "note": "Xem chi tiết bản tin đồng bộ.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 1,
+          "sourceKey": "cityDocuments",
+          "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+          "externalUrl": "https://gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-giao-vien-co-so-giao-duc-thuong-xuyen/vbct/42236/87228",
+          "title": "Thông tư quy định chế độ làm việc đối với giáo viên cơ sở giáo dục thường xuyên",
+          "summary": null,
+          "publishedAt": "2026-03-30T02:33:00Z",
+          "listedDateText": "30/03/2026 09:33",
+          "coverUrl": "",
+          "hidden": false,
+          "hiddenBy": null,
+          "hiddenReason": null,
+          "version": 28
+        }
+      }
+    },
+    "U1": {
+      "case": "TIN-U1",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/external-news/1/visibility",
+      "httpStatus": 200,
+      "note": "Khôi phục hiển thị bản tin đồng bộ.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 1,
+          "sourceKey": "cityDocuments",
+          "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+          "externalUrl": "https://gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-giao-vien-co-so-giao-duc-thuong-xuyen/vbct/42236/87228",
+          "title": "Thông tư quy định chế độ làm việc đối với giáo viên cơ sở giáo dục thường xuyên",
+          "summary": null,
+          "publishedAt": "2026-03-30T02:33:00Z",
+          "listedDateText": "30/03/2026 09:33",
+          "coverUrl": "",
+          "hidden": false,
+          "hiddenBy": null,
+          "hiddenReason": null,
+          "version": 30
+        }
+      }
+    },
+    "U2": {
+      "case": "TIN-U2",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/external-news/1/visibility",
+      "httpStatus": 409,
+      "note": "Chặn đổi trạng thái ẩn/hiện sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Bản tin đã được cập nhật bởi phiên khác. Vui lòng tải lại.",
+        "instance": "/api/v1/admin/external-news/1/visibility",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:50.462235Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "TIN-D1",
+      "result": "PASS",
+      "role": "R-VP",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/external-news/1/visibility",
+      "httpStatus": 200,
+      "note": "Văn phòng ẩn tin đồng bộ khỏi trang công khai (+ ghi EXTERNAL_NEWS_HIDDEN).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 1,
+          "sourceKey": "cityDocuments",
+          "sourceName": "Sở GD&ĐT TP.HCM và các đơn vị trực thuộc",
+          "externalUrl": "https://gdthuongxuyen.hcm.edu.vn/van-ban/thong-tu-quy-dinh-che-do-lam-viec-doi-voi-giao-vien-co-so-giao-duc-thuong-xuyen/vbct/42236/87228",
+          "title": "Thông tư quy định chế độ làm việc đối với giáo viên cơ sở giáo dục thường xuyên",
+          "summary": null,
+          "publishedAt": "2026-03-30T02:33:00Z",
+          "listedDateText": "30/03/2026 09:33",
+          "coverUrl": "",
+          "hidden": true,
+          "hiddenBy": 18683,
+          "hiddenReason": "KT Ẩn bản tin trùng lặp kiểm thử M6",
+          "version": 29
+        }
+      }
+    },
+    "D2": {
+      "case": "TIN-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: tin đồng bộ chỉ ẩn (hidden=true), không xóa cứng để không bị tải lại ở lần sync sau."
+    },
+    "P2": {
+      "case": "TIN-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "note": "Quản trị ẩn/hiện tin nguồn ngoài: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/external-news?page=1&size=5",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

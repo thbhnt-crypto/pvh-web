@@ -1,0 +1,529 @@
+{
+  "objectCode": "USR",
+  "objectName": "Tài khoản người dùng",
+  "subsystem": "QT",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "USR-C1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "POST",
+      "endpoint": "/api/v1/admin/users",
+      "httpStatus": 201,
+      "note": "Tạo tài khoản kt_m6_usr_01 (id=19529).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19529,
+          "username": "kt_m6_usr_01",
+          "email": "kt_m6_usr_01@demo.example.test",
+          "fullName": "KT Người dùng M6",
+          "status": "ACTIVE",
+          "mustChangePassword": true,
+          "grants": [
+            {
+              "roleId": "guest",
+              "scopeType": "GLOBAL",
+              "scopeId": "*"
+            }
+          ],
+          "permissions": [],
+          "createdAt": "2026-11-28T02:49:35.245403400Z"
+        }
+      }
+    },
+    "C2": {
+      "case": "USR-C2",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "POST",
+      "endpoint": "/api/v1/admin/users",
+      "httpStatus": 400,
+      "note": "Bắt lỗi 400 đúng trường email/fullName/password.",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/admin/users",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:35.307223300Z",
+        "errors": {
+          "password": [
+            "Password must be at least 8 characters"
+          ],
+          "fullName": [
+            "Full name is required"
+          ],
+          "email": [
+            "Invalid email format"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "USR-C3",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "POST",
+      "endpoint": "/api/v1/admin/users",
+      "httpStatus": 409,
+      "note": "Từ chối tạo trùng username kt_m6_usr_01.",
+      "sample": {
+        "detail": "Tên đăng nhập đã tồn tại trên hệ thống",
+        "instance": "/api/v1/admin/users",
+        "status": 409,
+        "title": "DUPLICATE_USERNAME",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/duplicate_username",
+        "timestamp": "2026-11-28T02:49:35.342024900Z",
+        "code": "DUPLICATE_USERNAME"
+      }
+    },
+    "R1": {
+      "case": "USR-R1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users?page=1&size=10&q=demo_school_staff",
+      "httpStatus": 200,
+      "note": "Lọc & phân trang danh sách người dùng đúng (totalElements=52).",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 18637,
+            "username": "demo_school_staff_0001",
+            "email": "demo_school_staff_0001@demo.example.test",
+            "fullName": "Đỗ Ngọc Anh",
+            "status": "ACTIVE",
+            "mustChangePassword": false,
+            "grants": [
+              {
+                "roleId": "gv_bomon",
+                "scopeType": "SUBJECT",
+                "scopeId": "CHUYEN_DE"
+              },
+              {
+                "roleId": "gv_bomon",
+                "scopeType": "SUBJECT",
+                "scopeId": "HDTN_HN"
+              },
+              {
+                "roleId": "gv_bomon",
+                "scopeType": "SUBJECT",
+                "scopeId": "TOAN"
+              },
+              {
+                "roleId": "gv_chunhiem",
+                "scopeType": "CLASS",
+                "scopeId": "631"
+              },
+              {
+                "roleId": "teacher",
+                "scopeType": "GLOBAL",
+                "scopeId": "*"
+              },
+              {
+                "roleId": "to_truong",
+                "scopeType": "DEPARTMENT",
+                "scopeId": "TO_TOAN"
+              }
+            ],
+            "permissions": [
+              "STAFF_PROFILE_READ",
+              "EXAM_BANK_WRITE",
+              "EXAM_BANK_APPROVE",
+              "DEPT_PLAN_APPROVE",
+              "ATTENDANCE_READ",
+              "TRANSCRIPT_READ",
+              "CONDUCT_WRITE",
+              "DEPT_PLAN_WRITE",
+              "ATTENDANCE_WRITE",
+              "STUDENT_RECORD_READ"
+            ],
+            "createdAt": "2026-11-28T02:43:43.499469Z"
+          },
+          {
+            "id": 18638,
+            "username": "demo_school_staff_0002",
+            "email": "demo_school_staff_0002@demo.example.test",
+            "fullName": "Phan Gia Khang",
+            "status": "ACTIVE",
+            "mustChangePassword": false,
+            "grants": [
+              {
+                "roleId": "gv_bomon",
+                "scopeType": "SUBJECT",
+                "scopeId": "CHUYEN_DE"
+              },
+              {
+                "roleId": "gv_bomon",
+                "scopeType": "SUBJECT",
+                "scopeId": "HDTN_HN"
+              },
+              {
+                "roleId": "gv_bomon",
+                "scopeType": "SUBJECT",
+                "scopeId": "TOAN"
+              },
+              {
+                "roleId": "gv_chunhiem",
+                "scopeType": "CLASS",
+                "scopeId": "632"
+              },
+              {
+                "roleId": "teacher",
+                "scopeType": "GLOBAL",
+                "scopeId": "*"
+              },
+              {
+                "roleId": "to_pho",
+                "scopeType": "DEPARTMENT",
+                "scopeId": "TO_TOAN"
+              }
+            ],
+            "permissions": [
+              "STAFF_PROFILE_READ",
+              "EXAM_BANK_WRITE",
+              "ATTENDANCE_READ",
+              "TRANSCRIPT_READ",
+              "CONDUCT_WRITE",
+              "DEPT_PLAN_WRITE",
+              "ATTENDANCE_WRITE",
+              "STUDENT_RECORD_READ"
+            ],
+            "createdAt": "2026-11-28T02:43:43.499469Z"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 52,
+          "totalPages": 6
+        },
+        "_truncatedCount": 10
+      }
+    },
+    "R2": {
+      "case": "USR-R2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "GET",
+      "endpoint": "/api/v1/auth/me",
+      "httpStatus": 200,
+      "note": "Đọc thông tin chi tiết phiên tài khoản hiện hành.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 18679,
+          "username": "demo_school_staff_0043",
+          "email": "demo_school_staff_0043@demo.example.test",
+          "fullName": "Đỗ Khánh Chi",
+          "status": "ACTIVE",
+          "mustChangePassword": false,
+          "grants": [
+            {
+              "roleId": "hieu_truong",
+              "scopeType": "GLOBAL",
+              "scopeId": "*"
+            }
+          ],
+          "permissions": [
+            "STAFF_PROFILE_READ",
+            "STUDENT_RECORD_WRITE",
+            "ATTENDANCE_READ",
+            "TRANSCRIPT_READ",
+            "LIBRARY_CARD_MANAGE",
+            "REWARD_DISCIPLINE_WRITE",
+            "ATTENDANCE_WRITE",
+            "AI_CHAT",
+            "STAFF_PROFILE_WRITE",
+            "DEPT_WRITE",
+            "LIBRARY_CIRCULATION",
+            "DEPT_PLAN_APPROVE",
+            "DEPT_READ",
+            "USER_READ",
+            "ROLE_READ",
+            "STUDENT_RECORD_READ",
+            "TRANSCRIPT_SIGN"
+          ]
+        }
+      }
+    },
+    "U1": {
+      "case": "USR-U1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 200,
+      "note": "Cập nhật họ tên người dùng thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19529,
+          "username": "kt_m6_usr_01",
+          "email": "kt_m6_usr_01@demo.example.test",
+          "fullName": "KT Người dùng M6 Đã Sửa",
+          "status": "ACTIVE",
+          "mustChangePassword": true,
+          "grants": [
+            {
+              "roleId": "guest",
+              "scopeType": "GLOBAL",
+              "scopeId": "*"
+            }
+          ],
+          "permissions": [],
+          "createdAt": "2026-11-28T02:49:35.245403Z"
+        }
+      }
+    },
+    "U2": {
+      "case": "USR-U2",
+      "result": "KAD",
+      "reason": "PATCH /api/v1/admin/users/{id} tăng security_version nội bộ để thu hồi phiên, không nhận version từ client."
+    },
+    "D1": {
+      "case": "USR-D1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "DELETE",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 204,
+      "note": "Vô hiệu hóa mềm (status=DISABLED) tài khoản kiểm thử.",
+      "sample": null
+    },
+    "D2": {
+      "case": "USR-D2",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "DELETE",
+      "endpoint": "/api/v1/admin/users/1",
+      "httpStatus": 400,
+      "note": "Chặn quản trị viên tự vô hiệu hóa chính mình / admin cuối cùng.",
+      "sample": {
+        "detail": "Không thể tự xóa hoặc hạ quyền tài khoản quản trị của chính mình",
+        "instance": "/api/v1/admin/users/1",
+        "status": 400,
+        "title": "SELF_DELETION_REJECTED",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/self_deletion_rejected",
+        "timestamp": "2026-11-28T02:49:35.404807600Z",
+        "code": "SELF_DELETION_REJECTED"
+      }
+    },
+    "P2": {
+      "case": "USR-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "note": "Ghi tài khoản /admin/users: Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "ALLOWED",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PATCH",
+          "endpoint": "/api/v1/admin/users/19529",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "ALLOWED",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PATCH",
+      "endpoint": "/api/v1/admin/users/19529",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "objectCode": "TKB",
+  "objectName": "Phiên bản TKB, tiết học",
+  "subsystem": "TB",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "TKB-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/generate",
+      "httpStatus": 201,
+      "note": "Sinh tự động phiên bản TKB KT TKB Bản 1 (versionId=44, violationCount=0).",
+      "sample": {
+        "success": true,
+        "data": {
+          "versionId": 44,
+          "version": {
+            "id": 44,
+            "termId": 125,
+            "name": "KT TKB Bản 1",
+            "status": "DRAFT",
+            "version": 0,
+            "seed": 42,
+            "violationCount": 0,
+            "generatedAt": "2026-11-28T09:49:39.56443+07:00",
+            "submittedAt": null,
+            "approvedBy": null,
+            "approvedAt": null,
+            "publishedAt": null,
+            "permissions": {
+              "canEdit": true,
+              "canSubmit": true,
+              "canApprove": false,
+              "canPublish": false
+            }
+          },
+          "violations": []
+        }
+      }
+    },
+    "C2": {
+      "case": "TKB-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/generate",
+      "httpStatus": 400,
+      "note": "Chặn thiếu tên phiên bản TKB (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/timetable/generate",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:39.645592Z",
+        "errors": {
+          "name": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "TKB-C3",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: cho phép sinh nhiều phiên bản nháp để so sánh phương án xếp TKB."
+    },
+    "R1": {
+      "case": "TKB-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/timetable/versions?termId=1",
+      "httpStatus": 200,
+      "note": "Xem danh sách phiên bản TKB.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 42,
+            "termId": 1,
+            "name": "DS-TKB-HK1-2026",
+            "status": "PUBLISHED",
+            "version": 3,
+            "seed": 20261,
+            "violationCount": 9,
+            "generatedAt": "2026-09-01T08:00:00+07:00",
+            "submittedAt": "2026-09-01T09:00:00+07:00",
+            "approvedBy": 18680,
+            "approvedAt": "2026-09-01T14:00:00+07:00",
+            "publishedAt": "2026-09-02T08:00:00+07:00",
+            "permissions": {
+              "canEdit": false,
+              "canSubmit": false,
+              "canApprove": false,
+              "canPublish": false
+            }
+          }
+        ]
+      }
+    },
+    "R2": {
+      "case": "TKB-R2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/timetable/versions/44",
+      "httpStatus": 200,
+      "note": "Xem chi tiết lưới tiết học phiên bản TKB và TKB cá nhân học sinh.",
+      "sample": {
+        "success": true,
+        "data": {
+          "version": {
+            "id": 44,
+            "termId": 125,
+            "name": "KT TKB Bản 1",
+            "status": "DRAFT",
+            "version": 0,
+            "seed": 42,
+            "violationCount": 0,
+            "generatedAt": "2026-11-28T09:49:39.56443+07:00",
+            "submittedAt": null,
+            "approvedBy": null,
+            "approvedAt": null,
+            "publishedAt": null,
+            "permissions": {
+              "canEdit": true,
+              "canSubmit": true,
+              "canApprove": false,
+              "canPublish": false
+            }
+          },
+          "periods": [
+            {
+              "session": "MORNING",
+              "periodNo": 1,
+              "startTime": "07:00",
+              "endTime": "07:45"
+            },
+            {
+              "session": "MORNING",
+              "periodNo": 2,
+              "startTime": "07:50",
+              "endTime": "08:35"
+            },
+            {
+              "session": "MORNING",
+              "periodNo": 3,
+              "startTime": "08:50",
+              "endTime": "09:35"
+            },
+            {
+              "session": "MORNING",
+              "periodNo": 4,
+              "startTime": "09:40",
+              "endTime": "10:25"
+            },
+            {
+              "session": "MORNING",
+              "periodNo": 5,
+              "startTime": "10:30",
+              "endTime": "11:15"
+            },
+            {
+              "session": "AFTERNOON",
+              "periodNo": 1,
+              "startTime": "13:00",
+              "endTime": "13:45"
+            },
+            {
+              "session": "AFTERNOON",
+              "periodNo": 2,
+              "startTime": "13:50",
+              "endTime": "14:35"
+            },
+            {
+              "session": "AFTERNOON",
+              "periodNo": 3,
+              "startTime": "14:50",
+              "endTime": "15:35"
+            },
+            {
+              "session": "AFTERNOON",
+              "periodNo": 4,
+              "startTime": "15:40",
+              "endTime": "16:25"
+            },
+            {
+              "session": "AFTERNOON",
+              "periodNo": 5,
+              "startTime": "16:30",
+              "endTime": "17:15"
+            }
+          ],
+          "entries": [
+            {
+              "id": 9133,
+              "classId": 667,
+              "className": "KT-10A1",
+              "subjectId": "HDTN_HN",
+              "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+              "teacherId": 18670,
+              "teacherName": "Hồ Nhật Long",
+              "roomId": null,
+              "roomName": null,
+              "kind": "SALUTE",
+              "dayOfWeek": 1,
+              "session": "MORNING",
+              "periodNo": 1,
+              "isLocked": true
+            },
+            {
+              "id": 9134,
+              "classId": 667,
+              "className": "KT-10A1",
+              "subjectId": "GDCD",
+              "subjectName": "Giáo dục kinh tế và pháp luật",
+              "teacherId": 18673,
+              "teacherName": "Hồ Thị Hương",
+              "roomId": null,
+              "roomName": null,
+              "kind": "LESSON",
+              "dayOfWeek": 2,
+              "session": "MORNING",
+              "periodNo": 5,
+              "isLocked": false
+            },
+            {
+              "id": 9135,
+              "classId": 667,
+              "className": "KT-10A1",
+              "subjectId": "GDCD",
+              "subjectName": "Giáo dục kinh tế và pháp luật",
+              "teacherId": 18673,
+              "teacherName": "Hồ Thị Hương",
+              "roomId": null,
+              "roomName": null,
+              "kind": "LESSON",
+              "dayOfWeek": 4,
+              "session": "MORNING",
+              "periodNo": 2,
+              "isLocked": false
+            },
+            {
+              "id": 9136,
+              "classId": 667,
+              "className": "KT-10A1",
+              "subjectId": "HDTN_HN",
+              "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+              "teacherId": 18670,
+              "teacherName": "Hồ Nhật Long",
+              "roomId": null,
+              "roomName": null,
+              "kind": "HOMEROOM",
+              "dayOfWeek": 6,
+              "session": "MORNING",
+              "periodNo": 5,
+              "isLocked": true
+            }
+          ],
+          "violations": []
+        }
+      }
+    },
+    "U1": {
+      "case": "TKB-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/timetable/versions/44/entries/9134",
+      "httpStatus": 200,
+      "note": "Kéo thả / khóa tiết học trên bản nháp TKB thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "version": {
+            "id": 44,
+            "termId": 125,
+            "name": "KT TKB Bản 1",
+            "status": "DRAFT",
+            "version": 1,
+            "seed": 42,
+            "violationCount": 0,
+            "generatedAt": "2026-11-28T09:49:39.56443+07:00",
+            "submittedAt": null,
+            "approvedBy": null,
+            "approvedAt": null,
+            "publishedAt": null,
+            "permissions": {
+              "canEdit": true,
+              "canSubmit": true,
+              "canApprove": false,
+              "canPublish": false
+            }
+          },
+          "entry": {
+            "id": 9134,
+            "classId": 667,
+            "className": "KT-10A1",
+            "subjectId": "GDCD",
+            "subjectName": "Giáo dục kinh tế và pháp luật",
+            "teacherId": 18673,
+            "teacherName": "Hồ Thị Hương",
+            "roomId": null,
+            "roomName": null,
+            "kind": "LESSON",
+            "dayOfWeek": 2,
+            "session": "MORNING",
+            "periodNo": 1,
+            "isLocked": true
+          },
+          "violations": []
+        }
+      }
+    },
+    "U2": {
+      "case": "TKB-U2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/timetable/versions/44/entries/9134",
+      "httpStatus": 409,
+      "note": "Chặn chỉnh sửa TKB sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/timetable/versions/44/entries/9134",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:39.745804Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "TKB-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/publish",
+      "httpStatus": 200,
+      "note": "Trình -> R-PHT duyệt -> Công bố bản mới tự động chuyển bản cũ sang ARCHIVED.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 45,
+          "termId": 125,
+          "name": "KT TKB Bản 2",
+          "status": "PUBLISHED",
+          "version": 3,
+          "seed": 99,
+          "violationCount": 0,
+          "generatedAt": "2026-11-28T09:49:39.812751+07:00",
+          "submittedAt": "2026-11-28T09:49:39.830853+07:00",
+          "approvedBy": 18680,
+          "approvedAt": "2026-11-28T09:49:39.840959+07:00",
+          "publishedAt": "2026-11-28T09:49:39.851929+07:00",
+          "permissions": {
+            "canEdit": false,
+            "canSubmit": false,
+            "canApprove": false,
+            "canPublish": false
+          }
+        }
+      }
+    },
+    "D2": {
+      "case": "TKB-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: phiên bản TKB lưu trữ lịch sử (ARCHIVED), không xóa cứng."
+    },
+    "P2": {
+      "case": "TKB-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "note": "Duyệt TKB (chỉ R-HT và R-PHT chuyên môn): Quét đủ 14 vai trò (12 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/timetable/versions/45/approve",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/timetable/versions/45/approve",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "objectCode": "PCG",
+  "objectName": "Phân công giảng dạy",
+  "subsystem": "HV",
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "KAD": 4
+  },
+  "cases": {
+    "C1": {
+      "case": "PCG-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 201,
+      "note": "Phân công R-GVBM dạy GDCD lớp KT-10A1 (id=15981).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 15981,
+          "academicYearId": 69,
+          "termId": 125,
+          "classId": 667,
+          "className": "KT-10A1",
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "teacherId": 18673,
+          "teacherName": "Hồ Thị Hương"
+        }
+      }
+    },
+    "C2": {
+      "case": "PCG-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 400,
+      "note": "Chặn phân công tài khoản admin không có vai trò giáo viên (400).",
+      "sample": {
+        "detail": "Phải chọn tài khoản giáo viên đang hoạt động",
+        "instance": "/api/v1/teaching-assignments",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:38.110072900Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "C3": {
+      "case": "PCG-C3",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 400,
+      "note": "Chặn phân công trùng môn học trên cùng lớp và học kỳ.",
+      "sample": {
+        "detail": "Lớp đã có phân công môn học trong kỳ này",
+        "instance": "/api/v1/teaching-assignments",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:38.122185700Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "R1": {
+      "case": "PCG-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/teaching-assignments?academicYearId=1&classId=665",
+      "httpStatus": 200,
+      "note": "Lọc phân công giảng dạy theo năm học và lớp.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 15929,
+            "academicYearId": 1,
+            "termId": 1,
+            "classId": 665,
+            "className": "12A3",
+            "subjectId": "TOAN",
+            "subjectName": "Toán",
+            "teacherId": 18637,
+            "teacherName": "Đỗ Ngọc Anh"
+          },
+          {
+            "id": 15930,
+            "academicYearId": 1,
+            "termId": 9,
+            "classId": 665,
+            "className": "12A3",
+            "subjectId": "TOAN",
+            "subjectName": "Toán",
+            "teacherId": 18637,
+            "teacherName": "Đỗ Ngọc Anh"
+          }
+        ],
+        "_truncatedCount": 26
+      }
+    },
+    "R2": {
+      "case": "PCG-R2",
+      "result": "KAD",
+      "reason": "Bản ghi phân công giảng dạy hiển thị đầy đủ trong danh sách."
+    },
+    "U1": {
+      "case": "PCG-U1",
+      "result": "KAD",
+      "reason": "Thay đổi phân công thực hiện bằng xóa phân công cũ và tạo phân công mới."
+    },
+    "U2": {
+      "case": "PCG-U2",
+      "result": "KAD",
+      "reason": "Bảng teaching_assignments không dùng cột version."
+    },
+    "D1": {
+      "case": "PCG-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/teaching-assignments/15982",
+      "httpStatus": 204,
+      "note": "Xóa phân công giảng dạy kiểm thử (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "PCG-D2",
+      "result": "KAD",
+      "reason": "Xóa phân công giảng dạy là thao tác thu hồi phân công hợp lệ."
+    },
+    "P2": {
+      "case": "PCG-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "note": "Phân công giảng dạy: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teaching-assignments",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teaching-assignments",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "objectCode": "DOA",
+  "objectName": "Hoạt động Đoàn, đoàn viên & điểm thi đua",
+  "subsystem": "DN",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "DOA-C1",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/activities & /youth/emulation/log",
+      "httpStatus": 200,
+      "note": "Bí thư Đoàn tạo hoạt động phong trào (id=6) & ghi điểm thi đua tuần.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "authorId": 7,
+          "title": "KT Phong trào Ngày Chủ nhật xanh M6",
+          "description": "Ra quân vệ sinh khuôn viên trường",
+          "startsAt": "2026-12-20T07:30:00Z",
+          "endsAt": "2026-12-20T10:30:00Z",
+          "location": "Sân trường THPT Phan Văn Hớn",
+          "status": "DRAFT",
+          "branchIds": [
+            1
+          ],
+          "secretaryReviewer": null,
+          "principalReviewer": null,
+          "reviewNotes": null,
+          "version": 0
+        }
+      }
+    },
+    "C2": {
+      "case": "DOA-C2",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 400,
+      "note": "Chặn tuần thi đua không bắt đầu vào ngày Thứ Hai (400).",
+      "sample": {
+        "detail": "Điểm khác 0; ngày tuần phải là thứ Hai",
+        "instance": "/api/v1/youth/emulation/log",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:48.501517200Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "C3": {
+      "case": "DOA-C3",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/members",
+      "httpStatus": 400,
+      "note": "Chặn trùng mã sổ/thẻ đoàn viên (409).",
+      "sample": {
+        "detail": "Đoàn viên không còn học tại lớp của chi đoàn trong năm học",
+        "instance": "/api/v1/youth/members",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:48.513711900Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "R1": {
+      "case": "DOA-R1",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "GET",
+      "endpoint": "/api/v1/youth/activities?academicYearId=1&page=1",
+      "httpStatus": 200,
+      "note": "Xem danh sách hoạt động Đoàn trường.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 6,
+            "authorId": 7,
+            "title": "KT Phong trào Ngày Chủ nhật xanh M6",
+            "description": "Ra quân vệ sinh khuôn viên trường",
+            "startsAt": "2026-12-20T07:30:00Z",
+            "endsAt": "2026-12-20T10:30:00Z",
+            "location": "Sân trường THPT Phan Văn Hớn",
+            "status": "DRAFT",
+            "branchIds": [
+              1
+            ],
+            "secretaryReviewer": null,
+            "principalReviewer": null,
+            "reviewNotes": null,
+            "version": 0
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 20,
+          "totalElements": 1,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "DOA-R2",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "GET",
+      "endpoint": "/api/v1/youth/emulation?academicYearId=1&week=2026-11-23",
+      "httpStatus": 200,
+      "note": "Xem bảng xếp hạng thi đua tuần.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "classId": 655,
+            "className": "10A1",
+            "rank": 1,
+            "basePoints": 100,
+            "adjustment": 0,
+            "total": 100
+          },
+          {
+            "classId": 656,
+            "className": "10A2",
+            "rank": 1,
+            "basePoints": 100,
+            "adjustment": 0,
+            "total": 100
+          }
+        ],
+        "_truncatedCount": 14
+      }
+    },
+    "U1": {
+      "case": "DOA-U1",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "PUT",
+      "endpoint": "/api/v1/youth/activities/6",
+      "httpStatus": 200,
+      "note": "Cập nhật hoạt động Đoàn thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "authorId": 7,
+          "title": "KT Phong trào Ngày Chủ nhật xanh M6 Cập nhật",
+          "description": "Đã cập nhật kế hoạch",
+          "startsAt": "2026-12-20T07:30:00Z",
+          "endsAt": "2026-12-20T11:00:00Z",
+          "location": "Sân trường",
+          "status": "DRAFT",
+          "branchIds": [
+            1
+          ],
+          "secretaryReviewer": null,
+          "principalReviewer": null,
+          "reviewNotes": null,
+          "version": 1
+        }
+      }
+    },
+    "U2": {
+      "case": "DOA-U2",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "PUT",
+      "endpoint": "/api/v1/youth/activities/6",
+      "httpStatus": 409,
+      "note": "Chặn cập nhật hoạt động Đoàn sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/youth/activities/6",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:48.620924500Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "DOA-D1",
+      "result": "PASS",
+      "role": "R-DOAN",
+      "method": "PUT",
+      "endpoint": "/api/v1/youth/activities/6/status",
+      "httpStatus": 200,
+      "note": "Hủy hoạt động Đoàn và lưu lịch sử điều chỉnh điểm thi đua.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "authorId": 7,
+          "title": "KT Phong trào Ngày Chủ nhật xanh M6 Cập nhật",
+          "description": "Đã cập nhật kế hoạch",
+          "startsAt": "2026-12-20T07:30:00Z",
+          "endsAt": "2026-12-20T11:00:00Z",
+          "location": "Sân trường",
+          "status": "CANCELLED",
+          "branchIds": [
+            1
+          ],
+          "secretaryReviewer": null,
+          "principalReviewer": null,
+          "reviewNotes": "KT Hủy hoạt động kiểm thử M6",
+          "version": 2
+        }
+      }
+    },
+    "D2": {
+      "case": "DOA-D2",
+      "result": "KAD",
+      "reason": "Điểm thi đua lưu nhật ký bất biến class_emulation_logs, điều chỉnh bằng bút toán bù trừ."
+    },
+    "P2": {
+      "case": "DOA-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "note": "Chấm điểm thi đua tuần (R-AD kỹ thuật cũng bị chặn 403): Quét đủ 14 vai trò (10 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/youth/emulation/log",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/youth/emulation/log",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

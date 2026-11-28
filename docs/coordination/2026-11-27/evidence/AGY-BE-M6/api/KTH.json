@@ -1,0 +1,522 @@
+{
+  "objectCode": "KTH",
+  "objectName": "Khen thưởng / kỷ luật học sinh",
+  "subsystem": "KT",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "KTH-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19530/rewards & /disciplines",
+      "httpStatus": 201,
+      "note": "Tạo quyết định khen thưởng (id=959) và kỷ luật (id=155).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 959,
+          "version": 0,
+          "kind": "REWARD",
+          "type": "REWARD",
+          "studentId": 19530,
+          "academicYearId": 69,
+          "academicYearName": "KT 2098-2099 Đã Sửa",
+          "year": 2098,
+          "level": "TRUONG",
+          "title": "KT Học sinh tiêu biểu M6",
+          "content": null,
+          "reason": null,
+          "decisionNo": "KT-QD-01",
+          "decidedAt": "2026-11-20",
+          "date": "2026-11-20",
+          "effectiveDate": "2026-11-20",
+          "status": "APPROVED",
+          "proposedBy": 18682,
+          "proposedByName": "Huỳnh Hữu Bảo",
+          "decidedBy": 18682,
+          "decidedByName": "Huỳnh Hữu Bảo",
+          "reviewNotes": null
+        }
+      }
+    },
+    "C2": {
+      "case": "KTH-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19530/rewards",
+      "httpStatus": 400,
+      "note": "Bắt lỗi thiếu danh hiệu khen thưởng (400).",
+      "sample": {
+        "detail": "Tham số hoặc nội dung yêu cầu không hợp lệ",
+        "instance": "/api/v1/profiles/students/19530/rewards",
+        "status": 400,
+        "title": "Bad Request"
+      }
+    },
+    "C3": {
+      "case": "KTH-C3",
+      "result": "KAD",
+      "reason": "Một học sinh có thể nhận nhiều khen thưởng trong năm học."
+    },
+    "R1": {
+      "case": "KTH-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/profiles/students/19530/rewards",
+      "httpStatus": 200,
+      "note": "Xem danh sách khen thưởng trên tab hồ sơ.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 155,
+            "version": 0,
+            "kind": "DISCIPLINE",
+            "type": "DISCIPLINE",
+            "studentId": 19530,
+            "academicYearId": 69,
+            "academicYearName": "KT 2098-2099 Đã Sửa",
+            "year": 2098,
+            "form": "KHIEN_TRACH",
+            "title": "Khiển trách",
+            "reason": "KT Vi phạm nội quy thử nghiệm M6",
+            "decisionNo": "KT-KL-01",
+            "decidedAt": "2026-11-21",
+            "date": "2026-11-21",
+            "effectiveDate": "2026-11-21",
+            "status": "ACTIVE",
+            "revokedAt": null,
+            "revokeReason": null,
+            "revokedByName": null,
+            "proposedBy": 18682,
+            "proposedByName": "Huỳnh Hữu Bảo",
+            "decidedBy": 18682,
+            "decidedByName": "Huỳnh Hữu Bảo"
+          },
+          {
+            "id": 959,
+            "version": 0,
+            "kind": "REWARD",
+            "type": "REWARD",
+            "studentId": 19530,
+            "academicYearId": 69,
+            "academicYearName": "KT 2098-2099 Đã Sửa",
+            "year": 2098,
+            "level": "TRUONG",
+            "title": "KT Học sinh tiêu biểu M6",
+            "content": null,
+            "reason": null,
+            "decisionNo": "KT-QD-01",
+            "decidedAt": "2026-11-20",
+            "date": "2026-11-20",
+            "effectiveDate": "2026-11-20",
+            "status": "APPROVED",
+            "proposedBy": 18682,
+            "proposedByName": "Huỳnh Hữu Bảo",
+            "decidedBy": 18682,
+            "decidedByName": "Huỳnh Hữu Bảo",
+            "reviewNotes": null
+          }
+        ]
+      }
+    },
+    "R2": {
+      "case": "KTH-R2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/profiles/students/19530/affairs",
+      "httpStatus": 200,
+      "note": "Xem chi tiết khen thưởng, kỷ luật và quyền thao tác.",
+      "sample": {
+        "success": true,
+        "data": {
+          "studentId": 19530,
+          "rewards": [
+            {
+              "id": 959,
+              "version": 0,
+              "kind": "REWARD",
+              "type": "REWARD",
+              "studentId": 19530,
+              "academicYearId": 69,
+              "academicYearName": "KT 2098-2099 Đã Sửa",
+              "year": 2098,
+              "level": "TRUONG",
+              "title": "KT Học sinh tiêu biểu M6",
+              "content": null,
+              "reason": null,
+              "decisionNo": "KT-QD-01",
+              "decidedAt": "2026-11-20",
+              "date": "2026-11-20",
+              "effectiveDate": "2026-11-20",
+              "status": "APPROVED",
+              "proposedBy": 18682,
+              "proposedByName": "Huỳnh Hữu Bảo",
+              "decidedBy": 18682,
+              "decidedByName": "Huỳnh Hữu Bảo",
+              "reviewNotes": null
+            }
+          ],
+          "disciplines": [
+            {
+              "id": 155,
+              "version": 0,
+              "kind": "DISCIPLINE",
+              "type": "DISCIPLINE",
+              "studentId": 19530,
+              "academicYearId": 69,
+              "academicYearName": "KT 2098-2099 Đã Sửa",
+              "year": 2098,
+              "form": "KHIEN_TRACH",
+              "title": "Khiển trách",
+              "reason": "KT Vi phạm nội quy thử nghiệm M6",
+              "decisionNo": "KT-KL-01",
+              "decidedAt": "2026-11-21",
+              "date": "2026-11-21",
+              "effectiveDate": "2026-11-21",
+              "status": "ACTIVE",
+              "revokedAt": null,
+              "revokeReason": null,
+              "revokedByName": null,
+              "proposedBy": 18682,
+              "proposedByName": "Huỳnh Hữu Bảo",
+              "decidedBy": 18682,
+              "decidedByName": "Huỳnh Hữu Bảo"
+            }
+          ],
+          "permissions": {
+            "canPropose": true,
+            "canDecide": true,
+            "canRevoke": true
+          }
+        }
+      }
+    },
+    "U1": {
+      "case": "KTH-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/profiles/students/19530/rewards/959",
+      "httpStatus": 200,
+      "note": "Cập nhật quyết định khen thưởng thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 959,
+          "version": 1,
+          "kind": "REWARD",
+          "type": "REWARD",
+          "studentId": 19530,
+          "academicYearId": 69,
+          "academicYearName": "KT 2098-2099 Đã Sửa",
+          "year": 2098,
+          "level": "THANH_PHO",
+          "title": "KT Học sinh giỏi cấp TP M6",
+          "content": null,
+          "reason": null,
+          "decisionNo": null,
+          "decidedAt": "2026-11-20",
+          "date": "2026-11-20",
+          "effectiveDate": "2026-11-20",
+          "status": "APPROVED",
+          "proposedBy": 18682,
+          "proposedByName": "Huỳnh Hữu Bảo",
+          "decidedBy": 18682,
+          "decidedByName": "Huỳnh Hữu Bảo",
+          "reviewNotes": null
+        }
+      }
+    },
+    "U2": {
+      "case": "KTH-U2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/profiles/students/19530/rewards/959",
+      "httpStatus": 409,
+      "note": "Chặn cập nhật khen thưởng sai version (409 REWARD_VERSION_CONFLICT).",
+      "sample": {
+        "detail": "Bản ghi khen thưởng đã thay đổi. Vui lòng tải lại.",
+        "instance": "/api/v1/profiles/students/19530/rewards/959",
+        "status": 409,
+        "title": "REWARD_VERSION_CONFLICT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/reward_version_conflict",
+        "timestamp": "2026-11-28T02:49:43.715699200Z",
+        "code": "REWARD_VERSION_CONFLICT"
+      }
+    },
+    "D1": {
+      "case": "KTH-D1",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19530/disciplines/155/revoke",
+      "httpStatus": 200,
+      "note": "Thu hồi kỷ luật (giữ lịch sử REVOKED) và xóa khen thưởng kiểm thử.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 155,
+          "version": 1,
+          "kind": "DISCIPLINE",
+          "type": "DISCIPLINE",
+          "studentId": 19530,
+          "academicYearId": 69,
+          "academicYearName": "KT 2098-2099 Đã Sửa",
+          "year": 2098,
+          "form": "KHIEN_TRACH",
+          "title": "Khiển trách",
+          "reason": "KT Vi phạm nội quy thử nghiệm M6",
+          "decisionNo": "KT-KL-01",
+          "decidedAt": "2026-11-21",
+          "date": "2026-11-21",
+          "effectiveDate": "2026-11-21",
+          "status": "REVOKED",
+          "revokedAt": "2026-11-28",
+          "revokeReason": "KT Học sinh đã tiến bộ tốt",
+          "revokedByName": "Đỗ Khánh Chi",
+          "proposedBy": 18682,
+          "proposedByName": "Huỳnh Hữu Bảo",
+          "decidedBy": 18682,
+          "decidedByName": "Huỳnh Hữu Bảo"
+        }
+      }
+    },
+    "D2": {
+      "case": "KTH-D2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19530/disciplines/155/revoke",
+      "httpStatus": 409,
+      "note": "Chặn thu hồi lại kỷ luật đã ở trạng thái REVOKED.",
+      "sample": {
+        "detail": "Chỉ quyết định kỷ luật đang hiệu lực (ACTIVE) mới được thu hồi.",
+        "instance": "/api/v1/profiles/students/19530/disciplines/155/revoke",
+        "status": 409,
+        "title": "DISCIPLINE_NOT_ACTIVE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/discipline_not_active",
+        "timestamp": "2026-11-28T02:49:43.741278400Z",
+        "code": "DISCIPLINE_NOT_ACTIVE"
+      }
+    },
+    "P2": {
+      "case": "KTH-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "note": "Tạo khen thưởng (lớp 12A3 không phải lớp R-GVCN 12A2; R-GT không được tạo khen thưởng): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/profiles/students/19109/rewards",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/profiles/students/19109/rewards",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

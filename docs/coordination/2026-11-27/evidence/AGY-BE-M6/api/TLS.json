@@ -1,0 +1,466 @@
+{
+  "objectCode": "TLS",
+  "objectName": "Tài liệu số nội bộ & lưu trữ tệp",
+  "subsystem": "TV",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "TLS-C1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 201,
+      "note": "Thủ thư tải tệp PDF & tạo tài liệu số nội bộ (id=6).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "title": "KT Tài liệu ôn tập nội bộ M6",
+          "category": "TAI_LIEU_ON_TAP",
+          "description": "Tài liệu PDF có kiểm soát phạm vi truy cập",
+          "fileId": "d8518ec4-fa06-45a0-9556-1e878de78efe",
+          "authorId": 18685,
+          "status": "DRAFT",
+          "revision": 1,
+          "approvedRevision": null,
+          "publishedAt": null,
+          "expiresAt": null,
+          "rules": [
+            {
+              "scopeType": "AUTHENTICATED",
+              "scopeId": "*"
+            }
+          ],
+          "version": 0,
+          "reviewNotes": null
+        }
+      }
+    },
+    "C2": {
+      "case": "TLS-C2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 400,
+      "note": "Chặn thiếu quy tắc phân quyền rules / tiêu đề (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/documents",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:49.290534200Z",
+        "errors": {
+          "description": [
+            "must not be blank"
+          ],
+          "rules": [
+            "must not be empty"
+          ],
+          "category": [
+            "must not be blank"
+          ],
+          "title": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "TLS-C3",
+      "result": "KAD",
+      "reason": "Tài liệu số nội bộ định danh theo ID và lưu phiên bản qua document_revisions."
+    },
+    "R1": {
+      "case": "TLS-R1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/documents?q=KT...",
+      "httpStatus": 200,
+      "note": "Học sinh tìm thấy tài liệu phạm vi AUTHENTICATED.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 6,
+            "title": "KT Tài liệu ôn tập nội bộ M6 Cập nhật",
+            "category": "TAI_LIEU_ON_TAP",
+            "description": "Cập nhật mô tả",
+            "fileId": "d8518ec4-fa06-45a0-9556-1e878de78efe",
+            "authorId": 18685,
+            "status": "PUBLISHED",
+            "revision": 2,
+            "approvedRevision": 2,
+            "publishedAt": "2026-11-28T02:49:49.352812Z",
+            "expiresAt": null,
+            "rules": [
+              {
+                "scopeType": "AUTHENTICATED",
+                "scopeId": "*"
+              }
+            ],
+            "version": 3,
+            "reviewNotes": null
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 1,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "TLS-R2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/documents/6",
+      "httpStatus": 200,
+      "note": "Học sinh xem chi tiết tài liệu (200); Khách R-KH bị chặn (403).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "title": "KT Tài liệu ôn tập nội bộ M6 Cập nhật",
+          "category": "TAI_LIEU_ON_TAP",
+          "description": "Cập nhật mô tả",
+          "fileId": "d8518ec4-fa06-45a0-9556-1e878de78efe",
+          "authorId": 18685,
+          "status": "PUBLISHED",
+          "revision": 2,
+          "approvedRevision": 2,
+          "publishedAt": "2026-11-28T02:49:49.352812Z",
+          "expiresAt": null,
+          "rules": [
+            {
+              "scopeType": "AUTHENTICATED",
+              "scopeId": "*"
+            }
+          ],
+          "version": 3,
+          "reviewNotes": null
+        }
+      }
+    },
+    "U1": {
+      "case": "TLS-U1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "PUT",
+      "endpoint": "/api/v1/documents/6",
+      "httpStatus": 200,
+      "note": "Sửa nháp -> trình -> duyệt phát hành tài liệu.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "title": "KT Tài liệu ôn tập nội bộ M6 Cập nhật",
+          "category": "TAI_LIEU_ON_TAP",
+          "description": "Cập nhật mô tả",
+          "fileId": "d8518ec4-fa06-45a0-9556-1e878de78efe",
+          "authorId": 18685,
+          "status": "DRAFT",
+          "revision": 2,
+          "approvedRevision": null,
+          "publishedAt": null,
+          "expiresAt": null,
+          "rules": [
+            {
+              "scopeType": "AUTHENTICATED",
+              "scopeId": "*"
+            }
+          ],
+          "version": 1,
+          "reviewNotes": null
+        }
+      }
+    },
+    "U2": {
+      "case": "TLS-U2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "PUT",
+      "endpoint": "/api/v1/documents/6",
+      "httpStatus": 409,
+      "note": "Chặn sửa tài liệu sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/documents/6",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:49.331742900Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "TLS-D1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "PUT",
+      "endpoint": "/api/v1/documents/6/withdraw",
+      "httpStatus": 200,
+      "note": "Thu hồi tài liệu số nội bộ (WITHDRAWN).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "title": "KT Tài liệu ôn tập nội bộ M6 Cập nhật",
+          "category": "TAI_LIEU_ON_TAP",
+          "description": "Cập nhật mô tả",
+          "fileId": "d8518ec4-fa06-45a0-9556-1e878de78efe",
+          "authorId": 18685,
+          "status": "WITHDRAWN",
+          "revision": 2,
+          "approvedRevision": null,
+          "publishedAt": "2026-11-28T02:49:49.352812Z",
+          "expiresAt": null,
+          "rules": [
+            {
+              "scopeType": "AUTHENTICATED",
+              "scopeId": "*"
+            }
+          ],
+          "version": 4,
+          "reviewNotes": "KT Thu hồi tài liệu kiểm thử"
+        }
+      }
+    },
+    "D2": {
+      "case": "TLS-D2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "PUT",
+      "endpoint": "/api/v1/documents/6",
+      "httpStatus": 400,
+      "note": "Chặn sửa trực tiếp tài liệu đang PUBLISHED trước khi thu hồi.",
+      "sample": {
+        "detail": "Thu hồi trước khi sửa tài liệu",
+        "instance": "/api/v1/documents/6",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:49.422121200Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "P2": {
+      "case": "TLS-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "note": "Tạo tài liệu số nội bộ: Quét đủ 14 vai trò (10 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/documents",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/documents",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

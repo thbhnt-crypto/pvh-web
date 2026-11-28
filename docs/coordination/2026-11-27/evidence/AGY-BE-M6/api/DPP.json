@@ -1,0 +1,452 @@
+{
+  "objectCode": "DPP",
+  "objectName": "Đơn xin phép nghỉ / đi trễ",
+  "subsystem": "DD",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "DPP-C1",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "POST",
+      "endpoint": "/api/v1/leave-requests",
+      "httpStatus": 201,
+      "note": "Phụ huynh gửi đơn xin phép cho con đã xác minh (id=1874).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 1874,
+          "applicantId": 18427,
+          "studentId": 19109,
+          "studentName": "Phạm Minh Trí",
+          "classId": 665,
+          "requestType": "ABSENCE",
+          "fromDate": "2026-12-21",
+          "toDate": "2026-12-21",
+          "sessionType": "MORNING",
+          "reason": "KT Đơn xin phép M6 lần 1",
+          "status": "PENDING",
+          "reviewNotes": null,
+          "reviewerId": null,
+          "reviewedAt": null,
+          "attachmentIds": [],
+          "version": 0,
+          "history": []
+        }
+      }
+    },
+    "C2": {
+      "case": "DPP-C2",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "POST",
+      "endpoint": "/api/v1/leave-requests",
+      "httpStatus": 400,
+      "note": "Chặn đơn nghỉ > 31 ngày hoặc thiếu lý do (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/leave-requests",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:40.741658500Z",
+        "errors": {
+          "reason": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "DPP-C3",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: học sinh có thể gửi nhiều đơn xin phép theo từng buổi/đợt."
+    },
+    "R1": {
+      "case": "DPP-R1",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "GET",
+      "endpoint": "/api/v1/leave-requests?studentId=19109&page=1&size=10",
+      "httpStatus": 200,
+      "note": "Xem danh sách đơn xin phép của con.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 1874,
+            "applicantId": 18427,
+            "studentId": 19109,
+            "studentName": "Phạm Minh Trí",
+            "classId": 665,
+            "requestType": "ABSENCE",
+            "fromDate": "2026-12-21",
+            "toDate": "2026-12-21",
+            "sessionType": "MORNING",
+            "reason": "KT Đơn xin phép M6 lần 1",
+            "status": "PENDING",
+            "reviewNotes": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "attachmentIds": [],
+            "version": 0,
+            "history": []
+          },
+          {
+            "id": 1867,
+            "applicantId": 18427,
+            "studentId": 19109,
+            "studentName": "Phạm Minh Trí",
+            "classId": 665,
+            "requestType": "ABSENCE",
+            "fromDate": "2026-11-27",
+            "toDate": "2026-11-27",
+            "sessionType": "MORNING",
+            "reason": "Xin nghỉ khám sức khỏe định kỳ",
+            "status": "PENDING",
+            "reviewNotes": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "attachmentIds": [],
+            "version": 0,
+            "history": []
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 2,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "DPP-R2",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "GET",
+      "endpoint": "/api/v1/leave-requests/1874",
+      "httpStatus": 200,
+      "note": "Xem chi tiết đơn xin phép.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 1874,
+          "applicantId": 18427,
+          "studentId": 19109,
+          "studentName": "Phạm Minh Trí",
+          "classId": 665,
+          "requestType": "ABSENCE",
+          "fromDate": "2026-12-21",
+          "toDate": "2026-12-21",
+          "sessionType": "MORNING",
+          "reason": "KT Đơn xin phép M6 lần 1",
+          "status": "PENDING",
+          "reviewNotes": null,
+          "reviewerId": null,
+          "reviewedAt": null,
+          "attachmentIds": [],
+          "version": 0,
+          "history": []
+        }
+      }
+    },
+    "U1": {
+      "case": "DPP-U1",
+      "result": "PASS",
+      "role": "R-GT",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 200,
+      "note": "Duyệt đơn xin phép thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 1875,
+          "applicantId": 18427,
+          "studentId": 19109,
+          "studentName": "Phạm Minh Trí",
+          "classId": 665,
+          "requestType": "ABSENCE",
+          "fromDate": "2026-12-22",
+          "toDate": "2026-12-22",
+          "sessionType": "MORNING",
+          "reason": "KT Đơn xin phép M6 lần 2 duyệt",
+          "status": "APPROVED",
+          "reviewNotes": "KT Giám thị duyệt đơn hợp lệ",
+          "reviewerId": 18688,
+          "reviewedAt": "2026-11-28T02:49:40.833561400Z",
+          "attachmentIds": [],
+          "version": 1,
+          "history": [
+            {
+              "reviewerId": 18688,
+              "status": "APPROVED",
+              "notes": "KT Giám thị duyệt đơn hợp lệ",
+              "reviewedAt": "2026-11-28T02:49:40.833561400Z"
+            }
+          ]
+        }
+      }
+    },
+    "U2": {
+      "case": "DPP-U2",
+      "result": "PASS",
+      "role": "R-GT",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 409,
+      "note": "Từ chối duyệt đơn sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/leave-requests/1875/review",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:40.853621600Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "DPP-D1",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "DELETE",
+      "endpoint": "/api/v1/leave-requests/1874",
+      "httpStatus": 204,
+      "note": "Phụ huynh hủy đơn xin phép khi còn ở trạng thái PENDING (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "DPP-D2",
+      "result": "PASS",
+      "role": "R-PH",
+      "method": "DELETE",
+      "endpoint": "/api/v1/leave-requests/1875",
+      "httpStatus": 409,
+      "note": "Chặn hủy đơn xin phép sau khi đã được duyệt (409 LEAVE_ALREADY_REVIEWED).",
+      "sample": {
+        "detail": "Không thể hủy đơn xin phép đã được giáo viên/giám thị xử lý.",
+        "instance": "/api/v1/leave-requests/1875",
+        "status": 409,
+        "title": "LEAVE_ALREADY_REVIEWED",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/leave_already_reviewed",
+        "timestamp": "2026-11-28T02:49:40.861346Z",
+        "code": "LEAVE_ALREADY_REVIEWED"
+      }
+    },
+    "P2": {
+      "case": "DPP-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "note": "Duyệt đơn xin phép (lớp 12A1 không phải lớp R-GVCN 12A2): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/leave-requests/1875/review",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/leave-requests/1875/review",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "pq02_500IdSweeps": [
+    {
+      "role": "R-HS",
+      "endpointTemplate": "/api/v1/profiles/students/{id}",
+      "totalProbed": 500,
+      "expectedAllowedCount": 1,
+      "actual200Count": 1,
+      "actual403Count": 499,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-PH",
+      "endpointTemplate": "/api/v1/profiles/students/{id}",
+      "totalProbed": 500,
+      "expectedAllowedCount": 1,
+      "actual200Count": 1,
+      "actual403Count": 499,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-HS",
+      "endpointTemplate": "/api/v1/grading/students/{id}/results",
+      "totalProbed": 500,
+      "expectedAllowedCount": 1,
+      "actual200Count": 1,
+      "actual403Count": 499,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-PH",
+      "endpointTemplate": "/api/v1/grading/students/{id}/transcript",
+      "totalProbed": 500,
+      "expectedAllowedCount": 1,
+      "actual200Count": 1,
+      "actual403Count": 499,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-HS",
+      "endpointTemplate": "/api/v1/profiles/students/{id}/library",
+      "totalProbed": 500,
+      "expectedAllowedCount": 1,
+      "actual200Count": 1,
+      "actual403Count": 499,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-HS",
+      "endpointTemplate": "/api/v1/exambank/stats/students/{id}",
+      "totalProbed": 500,
+      "expectedAllowedCount": 1,
+      "actual200Count": 1,
+      "actual403Count": 499,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-HS",
+      "endpointTemplate": "/api/v1/library/cards/{id}",
+      "totalProbed": 500,
+      "expectedAllowedCount": 0,
+      "actual200Count": 0,
+      "actual403Count": 500,
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "role": "R-HS",
+      "endpointTemplate": "/api/v1/exambank/attempts/{id}",
+      "totalProbed": 500,
+      "expectedAllowedCount": 3,
+      "actual200Count": 3,
+      "actual403Count": 497,
+      "unexpected": [],
+      "passed": true
+    }
+  ],
+  "pq02_allSweepsPassed": true,
+  "pq02_teacherScope": {
+    "gvbmUnassignedClassStatus": 403,
+    "gvbmUnassignedSubjectStatus": 403,
+    "passed": true
+  },
+  "pq02_deptHeadScope": {
+    "other7DepartmentsStatuses": {
+      "TO_VAN": 403,
+      "TO_NGOAI_NGU": 403,
+      "TO_LY_CONG_NGHE": 403,
+      "TO_HOA_SINH": 403,
+      "TO_SU_DIA_KTPL": 403,
+      "TO_TIN_HOC": 403,
+      "TO_GDTC_GDQP": 403
+    },
+    "passed": true
+  },
+  "pq04_adminAcademicIsolation": {
+    "statuses": {
+      "studentProfilesList": 403,
+      "studentProfileDetail": 403,
+      "gradebook": 403,
+      "transcript": 403,
+      "academicReport": 403,
+      "examBank": 403
+    },
+    "auditPayloadMasked": true,
+    "passed": true
+  },
+  "pq06_auditLogs": {
+    "recentCountsByAction": {
+      "PROFILE_SENSITIVE_READ": 41,
+      "TT22_SCORES_SAVED": 9,
+      "SCORE_CHANGE_REQUESTED": 9,
+      "SCORE_CHANGE_APPROVED": 9,
+      "TRANSCRIPT_SIGNED": 8,
+      "TRANSCRIPT_EXPORTED": 9,
+      "LIBRARY_CARD_LOCK": 24,
+      "USER_ROLE_UPDATE": 37,
+      "PUBLIC_QUESTION_ANSWERED": 3,
+      "EXTERNAL_NEWS_HIDDEN": 6
+    },
+    "passed": true
+  },
+  "overallPassed": true
+}

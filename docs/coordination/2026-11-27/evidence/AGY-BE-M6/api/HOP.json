@@ -1,0 +1,442 @@
+{
+  "objectCode": "HOP",
+  "objectName": "Sinh hoạt tổ, biên bản họp tổ",
+  "subsystem": "TC",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "HOP-C1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 201,
+      "note": "Tổ trưởng tạo lịch họp tổ chuyên môn (id=231).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 231,
+          "version": 0,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "scheduledAt": "2026-12-15T08:00:00Z",
+          "location": "Phòng họp Tổ Toán",
+          "title": "KT Họp chuyên môn Tổ Toán M6",
+          "agenda": "Thống nhất ma trận đề cuối kỳ 1",
+          "minutes": null,
+          "minutesFileId": null,
+          "status": "SCHEDULED",
+          "secretaryId": null,
+          "secretaryName": null,
+          "presentCount": 0,
+          "totalAttendees": 0,
+          "attendees": []
+        }
+      }
+    },
+    "C2": {
+      "case": "HOP-C2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "POST/PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 400,
+      "note": "Chặn tạo buổi họp thiếu chương trình (400) và chặn ghi biên bản/điểm danh khi buổi họp còn SCHEDULED (400 MEETING_NOT_HELD).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/departments/TO_TOAN/meetings",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:44.432910800Z",
+        "errors": {
+          "agenda": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "HOP-C3",
+      "result": "KAD",
+      "reason": "Tổ chuyên môn có thể tổ chức nhiều phiên họp chuyên đề."
+    },
+    "R1": {
+      "case": "HOP-R1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "GET",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 200,
+      "note": "Xem danh sách sinh hoạt tổ chuyên môn (đủ >= 6 buổi DONE 2 tuần/lần theo TT32/2020 Điều 14.3).",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 231,
+            "version": 0,
+            "departmentId": "TO_TOAN",
+            "departmentName": "Tổ Toán",
+            "scheduledAt": "2026-12-15T08:00:00Z",
+            "location": "Phòng họp Tổ Toán",
+            "title": "KT Họp chuyên môn Tổ Toán M6",
+            "agenda": "Thống nhất ma trận đề cuối kỳ 1",
+            "minutes": null,
+            "minutesFileId": null,
+            "status": "SCHEDULED",
+            "secretaryId": null,
+            "secretaryName": null,
+            "presentCount": 0,
+            "totalAttendees": 0,
+            "attendees": []
+          },
+          {
+            "id": 223,
+            "version": 0,
+            "departmentId": "TO_TOAN",
+            "departmentName": "Tổ Toán",
+            "scheduledAt": "2026-12-05T07:00:00Z",
+            "location": "Phòng họp tổ 7",
+            "title": "Sinh hoạt chuyên môn định kỳ – Tuần 14 (TO_TOAN)",
+            "agenda": "Rà soát tiến độ chương trình học kỳ I và thống nhất ma trận đề kiểm tra cuối học kỳ I.",
+            "minutes": null,
+            "minutesFileId": null,
+            "status": "SCHEDULED",
+            "secretaryId": 18638,
+            "secretaryName": "Phan Gia Khang",
+            "presentCount": 0,
+            "totalAttendees": 0,
+            "attendees": []
+          }
+        ],
+        "_truncatedCount": 8
+      }
+    },
+    "R2": {
+      "case": "HOP-R2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "GET",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings/231",
+      "httpStatus": 200,
+      "note": "Buổi SCHEDULED chưa có điểm danh (0 dòng); buổi DONE có đủ biên bản và danh sách điểm danh giáo viên.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 231,
+          "version": 0,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "scheduledAt": "2026-12-15T08:00:00Z",
+          "location": "Phòng họp Tổ Toán",
+          "title": "KT Họp chuyên môn Tổ Toán M6",
+          "agenda": "Thống nhất ma trận đề cuối kỳ 1",
+          "minutes": null,
+          "minutesFileId": null,
+          "status": "SCHEDULED",
+          "secretaryId": null,
+          "secretaryName": null,
+          "presentCount": 0,
+          "totalAttendees": 0,
+          "attendees": []
+        }
+      }
+    },
+    "U1": {
+      "case": "HOP-U1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings/231",
+      "httpStatus": 200,
+      "note": "Cập nhật biên bản họp tổ chuyên môn.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 231,
+          "version": 1,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "scheduledAt": "2026-12-15T08:00:00Z",
+          "location": "Phòng họp Tổ Toán",
+          "title": "KT Họp chuyên môn Tổ Toán M6",
+          "agenda": "Thống nhất ma trận đề cuối kỳ 1",
+          "minutes": "100% giáo viên thống nhất cấu trúc đề thi.",
+          "minutesFileId": null,
+          "status": "DONE",
+          "secretaryId": null,
+          "secretaryName": null,
+          "presentCount": 0,
+          "totalAttendees": 0,
+          "attendees": []
+        }
+      }
+    },
+    "U2": {
+      "case": "HOP-U2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings/231",
+      "httpStatus": 409,
+      "note": "Chặn cập nhật biên bản sai version (409 DEPARTMENT_VERSION_CONFLICT).",
+      "sample": {
+        "detail": "Buổi họp đã được cập nhật ở phiên khác. Vui lòng tải lại.",
+        "instance": "/api/v1/departments/TO_TOAN/meetings/231",
+        "status": 409,
+        "title": "DEPARTMENT_VERSION_CONFLICT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/department_version_conflict",
+        "timestamp": "2026-11-28T02:49:44.501560900Z",
+        "code": "DEPARTMENT_VERSION_CONFLICT"
+      }
+    },
+    "D1": {
+      "case": "HOP-D1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings/231",
+      "httpStatus": 200,
+      "note": "Hủy buổi sinh hoạt tổ (status=CANCELLED).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 231,
+          "version": 2,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "scheduledAt": "2026-12-15T08:00:00Z",
+          "location": "Phòng họp Tổ Toán",
+          "title": "KT Họp chuyên môn Tổ Toán M6",
+          "agenda": "Thống nhất ma trận đề cuối kỳ 1",
+          "minutes": null,
+          "minutesFileId": null,
+          "status": "CANCELLED",
+          "secretaryId": null,
+          "secretaryName": null,
+          "presentCount": 0,
+          "totalAttendees": 0,
+          "attendees": []
+        }
+      }
+    },
+    "D2": {
+      "case": "HOP-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: buổi họp tổ chỉ chuyển trạng thái CANCELLED, giữ lịch sử."
+    },
+    "P2": {
+      "case": "HOP-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "note": "Triệu tập họp tổ TO_TOAN (chỉ Tổ trưởng/Tổ phó của tổ hoặc BGH): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/meetings",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

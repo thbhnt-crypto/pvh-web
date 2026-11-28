@@ -1,0 +1,699 @@
+{
+  "objectCode": "MUO",
+  "objectName": "Yêu cầu mượn, lượt mượn / trả sách",
+  "subsystem": "TV",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "MUO-C1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "POST",
+      "endpoint": "/api/v1/library/loan-requests",
+      "httpStatus": 201,
+      "note": "Học sinh gửi yêu cầu mượn sách (id=392).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 392,
+          "cardId": 4082,
+          "cardNo": "DS-TV-HS-0421",
+          "userId": 19109,
+          "fullName": "Phạm Minh Trí",
+          "titleId": 2107,
+          "bookTitle": "Ngữ văn 10, tập một",
+          "isbn": "978-604-0-10001-7",
+          "requestedAt": "2026-11-28T02:49:46.355240Z",
+          "status": "PENDING",
+          "reviewerId": null,
+          "reviewedAt": null,
+          "notes": "KT Đăng ký mượn sách M6"
+        }
+      }
+    },
+    "C2": {
+      "case": "MUO-C2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "POST",
+      "endpoint": "/api/v1/library/loan-requests",
+      "httpStatus": 400,
+      "note": "Chặn thiếu titleId bắt buộc (400).",
+      "sample": {
+        "detail": "Cần truyền mã đầu sách hợp lệ (titleId > 0).",
+        "instance": "/api/v1/library/loan-requests",
+        "status": 400,
+        "title": "INVALID_TITLE_ID",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_title_id",
+        "timestamp": "2026-11-28T02:49:46.367236800Z",
+        "code": "INVALID_TITLE_ID"
+      }
+    },
+    "C3": {
+      "case": "MUO-C3",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/circulation/checkout",
+      "httpStatus": 409,
+      "note": "Chặn cho mượn bản sách đang ở trạng thái BORROWED (uq_loans_one_open_per_copy).",
+      "sample": {
+        "detail": "Bản sách đang được mượn, đã mất hoặc đã thanh lý.",
+        "instance": "/api/v1/library/circulation/checkout",
+        "status": 409,
+        "title": "LIBRARY_COPY_UNAVAILABLE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/library_copy_unavailable",
+        "timestamp": "2026-11-28T02:49:46.437905200Z",
+        "code": "LIBRARY_COPY_UNAVAILABLE"
+      }
+    },
+    "R1": {
+      "case": "MUO-R1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loans?status=BORROWED&page=0&size=10",
+      "httpStatus": 200,
+      "note": "Thủ thư lọc danh sách phiếu đang mượn.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 3377,
+            "cardId": 4502,
+            "cardNo": "KT-TV-HS-M6",
+            "userId": 19530,
+            "fullName": "KT Học Sinh M6",
+            "copyId": 7995,
+            "barcode": "DS-BC-0990",
+            "titleId": 2403,
+            "bookTitle": "Chuyên đề nâng cao và vận dụng thực tiễn Sinh học 12",
+            "requestId": null,
+            "borrowedAt": "2026-11-28T02:49:46.410065Z",
+            "dueAt": "2026-12-12T02:49:46.410065Z",
+            "returnedAt": null,
+            "renewCount": 0,
+            "returnCondition": null,
+            "lateDays": 0,
+            "status": "BORROWED",
+            "notes": null
+          },
+          {
+            "id": 3335,
+            "cardId": 4079,
+            "cardNo": "DS-TV-HS-0418",
+            "userId": 19106,
+            "fullName": "Lý Thị Mai",
+            "copyId": 7799,
+            "barcode": "DS-BC-0794",
+            "titleId": 2338,
+            "bookTitle": "Tắt đèn",
+            "requestId": null,
+            "borrowedAt": "2026-11-26T02:00:00Z",
+            "dueAt": "2026-12-10T09:30:00Z",
+            "returnedAt": null,
+            "renewCount": 0,
+            "returnCondition": null,
+            "lateDays": 0,
+            "status": "BORROWED",
+            "notes": null
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 10,
+          "totalElements": 73,
+          "totalPages": 8
+        },
+        "_truncatedCount": 10
+      }
+    },
+    "R2": {
+      "case": "MUO-R2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/library/me/overview",
+      "httpStatus": 200,
+      "note": "Học sinh xem Sách & Thẻ của tôi.",
+      "sample": {
+        "success": true,
+        "data": {
+          "card": {
+            "id": 4082,
+            "version": 0,
+            "cardNo": "DS-TV-HS-0421",
+            "userId": 19109,
+            "fullName": "Phạm Minh Trí",
+            "userCode": "DS-demo_school_student_0421",
+            "className": "12A3",
+            "cardType": "STUDENT",
+            "status": "ACTIVE",
+            "issuedAt": "2026-09-05T01:00:00Z",
+            "expiresAt": "2027-08-31T16:59:59Z",
+            "lockedAt": null,
+            "lockedReason": null,
+            "replacedCardId": null,
+            "maxLoans": 3,
+            "loanDays": 14,
+            "activeLoansCount": 0,
+            "overdueLoansCount": 0
+          },
+          "rules": {
+            "cardType": "STUDENT",
+            "maxLoans": 3,
+            "loanDays": 14,
+            "maxRenewals": 1,
+            "renewalDays": 7,
+            "cardValidMonths": 12,
+            "sgkDueMode": "ACADEMIC_YEAR_END"
+          },
+          "activeLoans": [],
+          "loanHistory": [
+            {
+              "id": 3376,
+              "cardId": 4082,
+              "cardNo": "DS-TV-HS-0421",
+              "userId": 19109,
+              "fullName": "Phạm Minh Trí",
+              "copyId": 8006,
+              "barcode": "KT-BC-M6-001",
+              "titleId": 2407,
+              "bookTitle": "KT-SAC-M6 Tuyển tập Toán học",
+              "requestId": null,
+              "borrowedAt": "2026-11-28T02:49:45.782047Z",
+              "dueAt": "2026-12-12T02:49:45.782047Z",
+              "returnedAt": "2026-11-28T02:49:45.812483Z",
+              "renewCount": 0,
+              "returnCondition": "GOOD",
+              "lateDays": 0,
+              "status": "RETURNED",
+              "notes": "KT trả sách để thanh lý"
+            },
+            {
+              "id": 2980,
+              "cardId": 4082,
+              "cardNo": "DS-TV-HS-0421",
+              "userId": 19109,
+              "fullName": "Phạm Minh Trí",
+              "copyId": 7030,
+              "barcode": "DS-BC-0025",
+              "titleId": 2113,
+              "bookTitle": "Lịch sử 10",
+              "requestId": null,
+              "borrowedAt": "2025-11-26T01:30:00Z",
+              "dueAt": "2025-12-10T09:30:00Z",
+              "returnedAt": "2025-12-19T08:00:00Z",
+              "renewCount": 0,
+              "returnCondition": "GOOD",
+              "lateDays": 9,
+              "status": "RETURNED",
+              "notes": null
+            }
+          ],
+          "loanRequests": [
+            {
+              "id": 392,
+              "cardId": 4082,
+              "cardNo": "DS-TV-HS-0421",
+              "userId": 19109,
+              "fullName": "Phạm Minh Trí",
+              "titleId": 2107,
+              "bookTitle": "Ngữ văn 10, tập một",
+              "isbn": "978-604-0-10001-7",
+              "requestedAt": "2026-11-28T02:49:46.355240Z",
+              "status": "CANCELLED",
+              "reviewerId": null,
+              "reviewedAt": null,
+              "notes": "KT Đăng ký mượn sách M6"
+            }
+          ],
+          "digitalLoans": [
+            {
+              "id": 4430,
+              "bookId": 40,
+              "postId": 17609,
+              "title": "Bài học đầu tiên của Tintin",
+              "coverUrl": "/api/v1/library/library/books/17609/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244363-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+              "page": 3,
+              "borrowedAt": "2026-11-21T13:00:00Z",
+              "dueAt": "2026-12-05T13:00:00Z",
+              "returnedAt": null,
+              "status": "ACTIVE",
+              "progress": {
+                "targetKey": "17609",
+                "pageIndex": 3,
+                "location": "page:4",
+                "percent": 18.18,
+                "updatedAt": "2026-11-21T13:30:00Z"
+              }
+            },
+            {
+              "id": 4358,
+              "bookId": 7,
+              "postId": 17683,
+              "title": "Chiếc váy lễ hội",
+              "coverUrl": "/api/v1/library/library/books/17683/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244393-d05e2c60b94c428e076fbad0f2cc2778-coverImage.png",
+              "page": 4,
+              "borrowedAt": "2026-11-21T13:00:00Z",
+              "dueAt": "2026-12-05T13:00:00Z",
+              "returnedAt": null,
+              "status": "ACTIVE",
+              "progress": {
+                "targetKey": "17683",
+                "pageIndex": 4,
+                "location": "page:5",
+                "percent": 16.13,
+                "updatedAt": "2026-11-21T13:30:00Z"
+              }
+            },
+            {
+              "id": 4286,
+              "bookId": 165,
+              "postId": 17799,
+              "title": "Nào bắt tay",
+              "coverUrl": "/api/v1/library/library/books/17799/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244303-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+              "page": 0,
+              "borrowedAt": "2026-11-21T13:00:00Z",
+              "dueAt": "2026-12-05T13:00:00Z",
+              "returnedAt": null,
+              "status": "ACTIVE",
+              "progress": {
+                "targetKey": "17799",
+                "pageIndex": 0,
+                "location": "page:1",
+                "percent": 9.09,
+                "updatedAt": "2026-11-21T13:30:00Z"
+              }
+            },
+            {
+              "id": 4214,
+              "bookId": 133,
+              "postId": 21201,
+              "title": "Mưu trí của Thỏ nâu",
+              "coverUrl": "/api/v1/library/library/books/21201/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/06/coverImage-625a36dddbb4b.png",
+              "page": 11,
+              "borrowedAt": "2026-11-21T13:00:00Z",
+              "dueAt": "2026-12-05T13:00:00Z",
+              "returnedAt": null,
+              "status": "ACTIVE",
+              "progress": {
+                "targetKey": "21201",
+                "pageIndex": 11,
+                "location": "page:12",
+                "percent": 92.31,
+                "updatedAt": "2026-11-21T13:30:00Z"
+              }
+            },
+            {
+              "id": 4646,
+              "bookId": 137,
+              "postId": 21179,
+              "title": "Chú thú bông đặc biệt",
+              "coverUrl": "/api/v1/library/library/books/21179/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/06/coverImage-625a6ed113003.png",
+              "page": 5,
+              "borrowedAt": "2026-10-24T13:00:00Z",
+              "dueAt": "2026-11-07T13:00:00Z",
+              "returnedAt": "2026-10-30T12:00:00Z",
+              "status": "RETURNED",
+              "progress": {
+                "targetKey": "21179",
+                "pageIndex": 5,
+                "location": "page:6",
+                "percent": 37.5,
+                "updatedAt": "2026-10-24T13:30:00Z"
+              }
+            },
+            {
+              "id": 4790,
+              "bookId": 12,
+              "postId": 17625,
+              "title": "Bora và những người bạn cá heo",
+              "coverUrl": "/api/v1/library/library/books/17625/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244377-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+              "page": 0,
+              "borrowedAt": "2026-10-13T13:00:00Z",
+              "dueAt": "2026-10-27T13:00:00Z",
+              "returnedAt": "2026-10-27T13:00:00Z",
+              "status": "EXPIRED",
+              "progress": {
+                "targetKey": "17625",
+                "pageIndex": 0,
+                "location": "page:1",
+                "percent": 0.0,
+                "updatedAt": null
+              }
+            },
+            {
+              "id": 4718,
+              "bookId": 169,
+              "postId": 17863,
+              "title": "Sâu bướm nhỏ",
+              "coverUrl": "/api/v1/library/library/books/17863/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202203cover_image_99211648538149.png",
+              "page": 0,
+              "borrowedAt": "2026-10-11T13:00:00Z",
+              "dueAt": "2026-10-25T13:00:00Z",
+              "returnedAt": "2026-10-25T13:00:00Z",
+              "status": "EXPIRED",
+              "progress": {
+                "targetKey": "17863",
+                "pageIndex": 0,
+                "location": "page:1",
+                "percent": 0.0,
+                "updatedAt": null
+              }
+            },
+            {
+              "id": 4574,
+              "bookId": 104,
+              "postId": 17827,
+              "title": "Những chiếc bút chì màu",
+              "coverUrl": "/api/v1/library/library/books/17827/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads202203cover_image_99101648538387.jpg",
+              "page": 1,
+              "borrowedAt": "2026-10-02T13:00:00Z",
+              "dueAt": "2026-10-16T13:00:00Z",
+              "returnedAt": "2026-10-08T12:00:00Z",
+              "status": "RETURNED",
+              "progress": {
+                "targetKey": "17827",
+                "pageIndex": 1,
+                "location": "page:2",
+                "percent": 16.67,
+                "updatedAt": "2026-10-02T13:30:00Z"
+              }
+            },
+            {
+              "id": 4502,
+              "bookId": 72,
+              "postId": 17895,
+              "title": "Thu Ta Ở Nhà",
+              "coverUrl": "/api/v1/library/library/books/17895/cover",
+              "cover": "https://content.digitallibrary.io/wp-content/uploads/2022/04/httpsdigitallibrary.iowp-contentuploads20220244366-02a526e3718a8a48210b48220f03776d-coverImage.jpeg",
+              "page": 1,
+              "borrowedAt": "2026-09-10T13:00:00Z",
+              "dueAt": "2026-09-24T13:00:00Z",
+              "returnedAt": "2026-09-16T12:00:00Z",
+              "status": "RETURNED",
+              "progress": {
+                "targetKey": "17895",
+                "pageIndex": 1,
+                "location": "page:2",
+                "percent": 13.33,
+                "updatedAt": "2026-09-10T13:30:00Z"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "U1": {
+      "case": "MUO-U1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/loans/3377/renew & /circulation/return",
+      "httpStatus": 200,
+      "note": "Quầy thủ thư giao sách -> gia hạn -> nhận trả sách.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 3377,
+          "cardId": 4502,
+          "cardNo": "KT-TV-HS-M6",
+          "userId": 19530,
+          "fullName": "KT Học Sinh M6",
+          "copyId": 7995,
+          "barcode": "DS-BC-0990",
+          "titleId": 2403,
+          "bookTitle": "Chuyên đề nâng cao và vận dụng thực tiễn Sinh học 12",
+          "requestId": null,
+          "borrowedAt": "2026-11-28T02:49:46.410065Z",
+          "dueAt": "2026-12-19T02:49:46.410065Z",
+          "returnedAt": null,
+          "renewCount": 1,
+          "returnCondition": null,
+          "lateDays": 0,
+          "status": "BORROWED",
+          "notes": null
+        }
+      }
+    },
+    "U2": {
+      "case": "MUO-U2",
+      "result": "KAD",
+      "reason": "Mượn/trả dùng khóa SELECT FOR UPDATE + partial unique index."
+    },
+    "D1": {
+      "case": "MUO-D1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "POST",
+      "endpoint": "/api/v1/library/loan-requests/392/cancel",
+      "httpStatus": 200,
+      "note": "Học sinh hủy yêu cầu mượn sách khi chưa duyệt.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 392,
+          "cardId": 4082,
+          "cardNo": "DS-TV-HS-0421",
+          "userId": 19109,
+          "fullName": "Phạm Minh Trí",
+          "titleId": 2107,
+          "bookTitle": "Ngữ văn 10, tập một",
+          "isbn": "978-604-0-10001-7",
+          "requestedAt": "2026-11-28T02:49:46.355240Z",
+          "status": "CANCELLED",
+          "reviewerId": null,
+          "reviewedAt": null,
+          "notes": "KT Đăng ký mượn sách M6"
+        }
+      }
+    },
+    "D2": {
+      "case": "MUO-D2",
+      "result": "KAD",
+      "reason": "Phiếu mượn lưu lịch sử vĩnh viễn, không xóa."
+    },
+    "P2": {
+      "case": "MUO-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "note": "Quản lý yêu cầu mượn tại quầy thủ thư: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/library/loan-requests?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

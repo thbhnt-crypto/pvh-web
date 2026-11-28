@@ -1,0 +1,564 @@
+{
+  "command": ".\\\\mvnw.cmd package -DliveIntegration=true",
+  "suiteCount": 69,
+  "testsRun": 314,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "totalTimeSeconds": 261.113,
+  "passed": true,
+  "suites": [
+    {
+      "name": "vn.edu.thptphanvanhon.backend.AcademicAttendanceIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 143.418
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.AuditOutboxRollbackIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.454
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.AuditOutboxUnitTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.822
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.DatabaseSafetyGuardTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.067
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.DemoSeedConfigurationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.71
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.DemoSeedIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 37.501
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.FileStorageServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.559
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.GlobalExceptionHandlerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.409
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.HealthEndpointTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 12.85
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.JdbcSessionLiveIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 7.756
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.JdbcSessionRealHttpLiveIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 15.328
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.LearningQuizIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 1.545
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.LocalFileStorageIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 2.37
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.M02PostgresRedisIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.037
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.PublicCountersIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.09
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.PublicRateLimiterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.004
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.SafeFileUploadTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.122
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.SecurityFilterChainTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.815
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.ServiceContextTokenServiceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.212
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.SessionPrincipalSerializationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.006
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.core.security.ScopedAuthorizationServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.143
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.academic.AcademicAccessTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.599
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.academic.StudentCsvServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.01
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.academic.StudentResourceControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.243
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.administration.AdministrativeServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.574
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.ai.AiServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.254
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.ai.KnowledgeDispatchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.129
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.ai.PersonalToolsSecurityTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.275
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.ai.ResearchServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.016
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.attendance.AttendanceServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.685
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.auth.AuthControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.313
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.auth.AuthServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 1.362
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.content.ContentServiceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.487
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.department.DepartmentAndAffairsIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 3.115
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.exambank.ExamBankIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 4.861
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.exambank.ExamGradingEngineTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.004
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.grading.GradeCalculationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.006
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.grading.ScoreEvidenceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.433
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.grading.Tt22CalculatorTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.129
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.grading.Tt22GradingIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 2.651
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.grading.V28LegacyUpgradeIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 2.297
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.learning.LearningServiceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.481
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.learning.QuizServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.512
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.library.DigitalLibraryIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 2.657
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.library.DigitalLibraryLiveUpstreamIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 1.344
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.library.LibraryServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.604
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.library.PhysicalLibraryIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.406
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.notification.DeliveryTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.387
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.notification.NotificationDispatcherTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.121
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.organization.DepartmentControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.219
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.organization.DepartmentServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.02
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.organization.PublicLeadershipTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.149
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.LibraryNewsReaderTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.163
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.NewsSourceHttpClientTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.598
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.OfficialNewsParserTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.382
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.OfficialNewsReaderTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.012
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.OfficialNewsSectionsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.013
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.PortalControllerTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.516
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.PortalModerationIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.373
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.PortalNewsStoreIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 2.346
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.portal.PortalQuestionsIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 2.458
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.profile.ProfileIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.5
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.reporting.ReportServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.366
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.reporting.TeacherWorkloadTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.008
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.timetable.TimetableIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 1.16
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.timetable.TimetableSolverTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.239
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.user.AdminUserControllerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.196
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.user.UserServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.148
+    },
+    {
+      "name": "vn.edu.thptphanvanhon.backend.modules.youth.YouthServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 1.074
+    }
+  ]
+}

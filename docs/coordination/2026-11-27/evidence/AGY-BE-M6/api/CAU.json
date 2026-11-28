@@ -1,0 +1,608 @@
+{
+  "objectCode": "CAU",
+  "objectName": "Câu hỏi ngân hàng đề",
+  "subsystem": "NH",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "CAU-C1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "POST",
+      "endpoint": "/api/v1/exambank/questions",
+      "httpStatus": 201,
+      "note": "GVBM tạo câu hỏi trắc nghiệm mới (id=17380).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 17380,
+          "version": 0,
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "grade": 12,
+          "topic": "Pháp luật và đời sống",
+          "type": "MCQ",
+          "content": "KT Câu hỏi M6: Công dân bình đẳng trước pháp luật nghĩa là gì?",
+          "options": [
+            {
+              "id": 68937,
+              "label": "A",
+              "content": "Mọi công dân đều có quyền và nghĩa vụ theo quy định pháp luật",
+              "isCorrect": true
+            },
+            {
+              "id": 68938,
+              "label": "B",
+              "content": "Mọi người nộp thuế như nhau",
+              "isCorrect": false
+            },
+            {
+              "id": 68939,
+              "label": "C",
+              "content": "Chỉ người thành niên có quyền",
+              "isCorrect": false
+            },
+            {
+              "id": 68940,
+              "label": "D",
+              "content": "Tùy theo nghề nghiệp",
+              "isCorrect": false
+            }
+          ],
+          "answerKey": "A",
+          "explanation": "Theo Hiến pháp 2013.",
+          "difficulty": "TH",
+          "source": "TEACHER",
+          "sourceRef": null,
+          "sourceCitation": null,
+          "hasQuestionImage": false,
+          "questionImageUrl": null,
+          "hasAnswerImage": false,
+          "answerImageUrl": null,
+          "mediaFileIds": [],
+          "ownerId": 18673,
+          "ownerName": "Hồ Thị Hương",
+          "departmentId": "TO_SU_DIA_KTPL",
+          "status": "DRAFT",
+          "reviewNotes": null,
+          "createdAt": "2026-11-28T02:49:46.715260Z",
+          "updatedAt": "2026-11-28T02:49:46.715260Z"
+        }
+      }
+    },
+    "C2": {
+      "case": "CAU-C2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "POST",
+      "endpoint": "/api/v1/exambank/questions",
+      "httpStatus": 400,
+      "note": "Chặn môn CHUYEN_DE và câu MCQ thiếu phương án (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/exambank/questions",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:46.739412100Z",
+        "errors": {
+          "content": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "CAU-C3",
+      "result": "KAD",
+      "reason": "Ngân hàng câu hỏi cho phép nhiều biến thể câu hỏi cùng chủ đề."
+    },
+    "R1": {
+      "case": "CAU-R1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?subjectId=GDCD&source=VNHSGE&page=0&size=10",
+      "httpStatus": 200,
+      "note": "Lọc câu hỏi VNHSGE theo môn GDCD và phân trang.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 8204,
+            "version": 0,
+            "subjectId": "GDCD",
+            "subjectName": "Giáo dục kinh tế và pháp luật",
+            "grade": 12,
+            "topic": "Đề luyện thi THPT (MET_Civ_2022_304)",
+            "type": "MCQ",
+            "content": "CÂU 40:Địa bàn X có ông V là trưởng công an xã; anh M là công an xã; anh D, vợ chồng anh B và chị H. là người dân. Nhận được tin báo chị H tổ chức đánh bạc tại nhà, ông V cử anh M đến nhà chị H để kiểm tra. Vì chị H kiên quyết không thừa nhận nên anh M đã lớn tiếng xúc phạm chị đồng thời báo cáo tình hình với ông V. Ngay sau đó, ông V trực tiếp đến nhà chị Hyêu cầu chị về trụ sở để lấy lời khai. Vào thời điểm đó, anh D đã chứng kiến và quay video toàn bộ sự việc. Vốn có mâu thuẫn với chị H, anh D đăng công khai đoạn video đó lên mạng xã hội. Vì có rất nhiều bình luận tiêu cực về mình dưới bài đăng của anh D, chị H đến gặp và yêu cầu anh D gỡ bài đăng trên. Do anh D không đồng ý nên hai bên xảy ra xô xát, anhDvô ý làm chị H bị ngã gãy tay. Biết anh M đã đến nhà và xúc phạm vợ mình, anh B đã tìm gặp anh M yêu cầu anh công khai xin lỗi nhưng bị anh M đẩy ngã gây chấn thương. Những ai sau đây vừa vi phạm quyền được pháp luật bảo hộ vệ danh dự, nhân phẩm vừa vi phạm quyền được pháp luật bảo hộ về tính mạng, sức khỏe của công dân?",
+            "options": [
+              {
+                "id": 32693,
+                "label": "A",
+                "content": "Anh D và anh M.",
+                "isCorrect": true
+              },
+              {
+                "id": 32694,
+                "label": "B",
+                "content": "Anh M và anh B.",
+                "isCorrect": false
+              },
+              {
+                "id": 32695,
+                "label": "C",
+                "content": "Anh D và ông V.",
+                "isCorrect": false
+              },
+              {
+                "id": 32696,
+                "label": "D",
+                "content": "Anh M và ông V.",
+                "isCorrect": false
+              }
+            ],
+            "answerKey": "A",
+            "explanation": "Chọn đáp án A\nTrong trường hợp trên, Anh D và anh M vừa vi phạm quyền được pháp luật bảo hộ vệ danh dự, nhân phẩm vừa vi phạm quyền được pháp luật bảo hộ về tính mạng, sức khỏe của công dân.",
+            "difficulty": null,
+            "source": "VNHSGE",
+            "sourceRef": "train/CivicEducation/MET_Civ_2022_304#40:MET_Civ_2022_304_40",
+            "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+            "hasQuestionImage": false,
+            "questionImageUrl": null,
+            "hasAnswerImage": false,
+            "answerImageUrl": null,
+            "mediaFileIds": [],
+            "ownerId": null,
+            "ownerName": "Nguồn học thuật VNHSGE",
+            "departmentId": "TO_SU_DIA_KTPL",
+            "status": "APPROVED",
+            "reviewNotes": null,
+            "createdAt": "2026-11-27T23:55:30.312663Z",
+            "updatedAt": "2026-11-27T23:55:30.312663Z"
+          },
+          {
+            "id": 8203,
+            "version": 0,
+            "subjectId": "GDCD",
+            "subjectName": "Giáo dục kinh tế và pháp luật",
+            "grade": 12,
+            "topic": "Đề luyện thi THPT (MET_Civ_2022_304)",
+            "type": "MCQ",
+            "content": "CÂU 39:Ông B là giám đốc; anh H và anh A là nhân viên cùng làm việc tại doanh nghiệp nhà nước X. Khi bị anh A cung cấp bằng chứng về việc mình đã tuyển dụng chị C vào vị trí kế toán dù chị chưa đáp ứng đủ điều kiện theo quy định, ông B đã chỉ đạo chị C ngụy tạo tình huống để vu không anh A mắc sai phạm trong công việc. Dựa vào đó, ông B thực hiện quy trình và ra quyết định kỉ luật buộc thôi việc đối với anh A. Nhân cơ hội này, chị C cố ý thanh toán không đủ các khoản phụ cấp cho anh Á. Vì có quan hệ họ hàng và được anh A kể lại sự việc, anh H gửi đơn tới ông P là cán bộ có thẩm quyền đề nghị ông xem xét và giải quyết sự việc cho anh A. Do đã nhận 20 triệu đồng của ông B nên ông P hủy đơn của anh H. Được anh H thông tin về việc làm của ông P, anh A bí mật tung tin đồn thất thiệt khiến uy tín của ông P bị ảnh hưởng nghiêm trọng. Hành vi của những ai sau đây không phải là đối tượng có thể vừa bị khiếu nại vừa bị tố cáo?",
+            "options": [
+              {
+                "id": 32689,
+                "label": "A",
+                "content": "Ông B, ông P và chị C.",
+                "isCorrect": false
+              },
+              {
+                "id": 32690,
+                "label": "B",
+                "content": "Ông P, anh H và ông B.",
+                "isCorrect": false
+              },
+              {
+                "id": 32691,
+                "label": "C",
+                "content": "Anh H, anh A và ông P.",
+                "isCorrect": true
+              },
+              {
+                "id": 32692,
+                "label": "D",
+                "content": "Anh H, chị C và anh A.",
+                "isCorrect": false
+              }
+            ],
+            "answerKey": "C",
+            "explanation": "Chọn đáp án C\nTrong trường hợp trên, anh H, anh A và ông P không phải là đối tượng có thể vừa bị khiếu nại vừa bị tố cáo",
+            "difficulty": null,
+            "source": "VNHSGE",
+            "sourceRef": "train/CivicEducation/MET_Civ_2022_304#39:MET_Civ_2022_304_39",
+            "sourceCitation": "VNHSGE (Dao et al., arXiv:2305.12199)",
+            "hasQuestionImage": false,
+            "questionImageUrl": null,
+            "hasAnswerImage": false,
+            "answerImageUrl": null,
+            "mediaFileIds": [],
+            "ownerId": null,
+            "ownerName": "Nguồn học thuật VNHSGE",
+            "departmentId": "TO_SU_DIA_KTPL",
+            "status": "APPROVED",
+            "reviewNotes": null,
+            "createdAt": "2026-11-27T23:55:30.312663Z",
+            "updatedAt": "2026-11-27T23:55:30.312663Z"
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 10,
+          "totalElements": 1997,
+          "totalPages": 200
+        },
+        "_truncatedCount": 10
+      }
+    },
+    "R2": {
+      "case": "CAU-R2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions/17380",
+      "httpStatus": 200,
+      "note": "Xem chi tiết câu hỏi và đáp án.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 17380,
+          "version": 0,
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "grade": 12,
+          "topic": "Pháp luật và đời sống",
+          "type": "MCQ",
+          "content": "KT Câu hỏi M6: Công dân bình đẳng trước pháp luật nghĩa là gì?",
+          "options": [
+            {
+              "id": 68937,
+              "label": "A",
+              "content": "Mọi công dân đều có quyền và nghĩa vụ theo quy định pháp luật",
+              "isCorrect": true
+            },
+            {
+              "id": 68938,
+              "label": "B",
+              "content": "Mọi người nộp thuế như nhau",
+              "isCorrect": false
+            },
+            {
+              "id": 68939,
+              "label": "C",
+              "content": "Chỉ người thành niên có quyền",
+              "isCorrect": false
+            },
+            {
+              "id": 68940,
+              "label": "D",
+              "content": "Tùy theo nghề nghiệp",
+              "isCorrect": false
+            }
+          ],
+          "answerKey": "A",
+          "explanation": "Theo Hiến pháp 2013.",
+          "difficulty": "TH",
+          "source": "TEACHER",
+          "sourceRef": null,
+          "sourceCitation": null,
+          "hasQuestionImage": false,
+          "questionImageUrl": null,
+          "hasAnswerImage": false,
+          "answerImageUrl": null,
+          "mediaFileIds": [],
+          "ownerId": 18673,
+          "ownerName": "Hồ Thị Hương",
+          "departmentId": "TO_SU_DIA_KTPL",
+          "status": "DRAFT",
+          "reviewNotes": null,
+          "createdAt": "2026-11-28T02:49:46.715260Z",
+          "updatedAt": "2026-11-28T02:49:46.715260Z"
+        }
+      }
+    },
+    "U1": {
+      "case": "CAU-U1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/exambank/questions/17380",
+      "httpStatus": 200,
+      "note": "Sửa câu hỏi tự tạo -> chia sẻ -> duyệt thành công; chặn GV sửa câu chuẩn VNHSGE (403).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 17380,
+          "version": 1,
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "grade": 12,
+          "topic": "Hiến pháp",
+          "type": "MCQ",
+          "content": "KT Câu hỏi M6 Đã cập nhật nội dung",
+          "options": [
+            {
+              "id": 68941,
+              "label": "A",
+              "content": "Phương án đúng",
+              "isCorrect": true
+            },
+            {
+              "id": 68942,
+              "label": "B",
+              "content": "Phương án nhiễu 1",
+              "isCorrect": false
+            },
+            {
+              "id": 68943,
+              "label": "C",
+              "content": "Phương án nhiễu 2",
+              "isCorrect": false
+            },
+            {
+              "id": 68944,
+              "label": "D",
+              "content": "Phương án nhiễu 3",
+              "isCorrect": false
+            }
+          ],
+          "answerKey": "A",
+          "explanation": null,
+          "difficulty": "VD",
+          "source": "TEACHER",
+          "sourceRef": null,
+          "sourceCitation": null,
+          "hasQuestionImage": false,
+          "questionImageUrl": null,
+          "hasAnswerImage": false,
+          "answerImageUrl": null,
+          "mediaFileIds": [],
+          "ownerId": 18673,
+          "ownerName": "Hồ Thị Hương",
+          "departmentId": "TO_SU_DIA_KTPL",
+          "status": "DRAFT",
+          "reviewNotes": null,
+          "createdAt": "2026-11-28T02:49:46.715260Z",
+          "updatedAt": "2026-11-28T02:49:46.800120Z"
+        }
+      }
+    },
+    "U2": {
+      "case": "CAU-U2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/exambank/questions/17380",
+      "httpStatus": 409,
+      "note": "Chặn sửa câu hỏi sai version (409 DATA_CONFLICT).",
+      "sample": {
+        "detail": "Câu hỏi đã được thay đổi ở phiên khác. Vui lòng tải lại.",
+        "instance": "/api/v1/exambank/questions/17380",
+        "status": 409,
+        "title": "DATA_CONFLICT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/data_conflict",
+        "timestamp": "2026-11-28T02:49:46.823613200Z",
+        "code": "DATA_CONFLICT"
+      }
+    },
+    "D1": {
+      "case": "CAU-D1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "DELETE",
+      "endpoint": "/api/v1/exambank/questions/17380",
+      "httpStatus": 204,
+      "note": "Xóa mềm câu hỏi (deleted_at != null).",
+      "sample": null
+    },
+    "D2": {
+      "case": "CAU-D2",
+      "result": "KAD",
+      "reason": "Xóa câu hỏi là xóa mềm (deleted_at) nên đề cũ đã tham chiếu vẫn bảo toàn dữ liệu."
+    },
+    "P2": {
+      "case": "CAU-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "note": "Truy cập ngân hàng câu hỏi (R-AD, R-VP, R-THU, R-DOAN, R-GT, R-HS, R-PH bị chặn 403): Quét đủ 14 vai trò (8 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/exambank/questions?page=0&size=5",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

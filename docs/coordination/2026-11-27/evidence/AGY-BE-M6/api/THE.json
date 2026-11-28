@@ -1,0 +1,437 @@
+{
+  "objectCode": "THE",
+  "objectName": "Thẻ thư viện",
+  "subsystem": "TV",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "THE-C1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards",
+      "httpStatus": 201,
+      "note": "Thủ thư cấp thẻ thư viện KT-TV-HS-M6 (cardId=4502).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 4502,
+          "version": 0,
+          "cardNo": "KT-TV-HS-M6",
+          "userId": 19530,
+          "fullName": "KT Học Sinh M6",
+          "userCode": null,
+          "className": "KT-10A1",
+          "cardType": "STUDENT",
+          "status": "ACTIVE",
+          "issuedAt": "2026-11-28T02:49:46.000659Z",
+          "expiresAt": "2027-11-28T02:49:46.000659Z",
+          "lockedAt": null,
+          "lockedReason": null,
+          "replacedCardId": null,
+          "maxLoans": 3,
+          "loanDays": 14,
+          "activeLoansCount": 0,
+          "overdueLoansCount": 0
+        }
+      }
+    },
+    "C2": {
+      "case": "THE-C2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards",
+      "httpStatus": 400,
+      "note": "Chặn cấp thẻ thiếu userId (400).",
+      "sample": {
+        "detail": "Cần truyền userId người được cấp thẻ.",
+        "instance": "/api/v1/library/cards",
+        "status": 400,
+        "title": "USER_ID_REQUIRED",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/user_id_required",
+        "timestamp": "2026-11-28T02:49:46.028096700Z",
+        "code": "USER_ID_REQUIRED"
+      }
+    },
+    "C3": {
+      "case": "THE-C3",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards",
+      "httpStatus": 409,
+      "note": "Chặn cấp trùng thẻ đang hoạt động cho cùng người đọc (409 LIBRARY_CARD_ALREADY_EXISTS).",
+      "sample": {
+        "detail": "Người dùng này đã có thẻ thư viện hiệu lực; hãy dùng chức năng gia hạn hoặc cấp lại thẻ.",
+        "instance": "/api/v1/library/cards",
+        "status": 409,
+        "title": "LIBRARY_CARD_ALREADY_EXISTS",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/library_card_already_exists",
+        "timestamp": "2026-11-28T02:49:46.043150200Z",
+        "code": "LIBRARY_CARD_ALREADY_EXISTS"
+      }
+    },
+    "R1": {
+      "case": "THE-R1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "GET",
+      "endpoint": "/api/v1/library/cards?q=KT-TV-HS-M6",
+      "httpStatus": 200,
+      "note": "Tìm kiếm & phân trang danh sách thẻ thư viện.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 4502,
+            "version": 0,
+            "cardNo": "KT-TV-HS-M6",
+            "userId": 19530,
+            "fullName": "KT Học Sinh M6",
+            "userCode": null,
+            "className": "KT-10A1",
+            "cardType": "STUDENT",
+            "status": "ACTIVE",
+            "issuedAt": "2026-11-28T02:49:46.000659Z",
+            "expiresAt": "2027-11-28T02:49:46.000659Z",
+            "lockedAt": null,
+            "lockedReason": null,
+            "replacedCardId": null,
+            "maxLoans": 3,
+            "loanDays": 14,
+            "activeLoansCount": 0,
+            "overdueLoansCount": 0
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 10,
+          "totalElements": 1,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "THE-R2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "GET",
+      "endpoint": "/api/v1/library/cards/4502",
+      "httpStatus": 200,
+      "note": "Xem chi tiết thẻ thư viện.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 4502,
+          "version": 0,
+          "cardNo": "KT-TV-HS-M6",
+          "userId": 19530,
+          "fullName": "KT Học Sinh M6",
+          "userCode": null,
+          "className": "KT-10A1",
+          "cardType": "STUDENT",
+          "status": "ACTIVE",
+          "issuedAt": "2026-11-28T02:49:46.000659Z",
+          "expiresAt": "2027-11-28T02:49:46.000659Z",
+          "lockedAt": null,
+          "lockedReason": null,
+          "replacedCardId": null,
+          "maxLoans": 3,
+          "loanDays": 14,
+          "activeLoansCount": 0,
+          "overdueLoansCount": 0,
+          "activeLoans": [],
+          "loanHistory": []
+        }
+      }
+    },
+    "U1": {
+      "case": "THE-U1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/renew",
+      "httpStatus": 200,
+      "note": "Gia hạn thẻ thư viện thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 4502,
+          "version": 1,
+          "cardNo": "KT-TV-HS-M6",
+          "userId": 19530,
+          "fullName": "KT Học Sinh M6",
+          "userCode": null,
+          "className": "KT-10A1",
+          "cardType": "STUDENT",
+          "status": "ACTIVE",
+          "issuedAt": "2026-11-28T02:49:46.000659Z",
+          "expiresAt": "2028-11-28T02:49:46.000659Z",
+          "lockedAt": null,
+          "lockedReason": null,
+          "replacedCardId": null,
+          "maxLoans": 3,
+          "loanDays": 14,
+          "activeLoansCount": 0,
+          "overdueLoansCount": 0
+        }
+      }
+    },
+    "U2": {
+      "case": "THE-U2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: thao tác thẻ dùng khóa dòng DB, không truyền version từ client."
+    },
+    "D1": {
+      "case": "THE-D1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 200,
+      "note": "Khóa thẻ thư viện (+ ghi LIBRARY_CARD_LOCK trong audit_logs).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 4502,
+          "version": 2,
+          "cardNo": "KT-TV-HS-M6",
+          "userId": 19530,
+          "fullName": "KT Học Sinh M6",
+          "userCode": null,
+          "className": "KT-10A1",
+          "cardType": "STUDENT",
+          "status": "LOCKED",
+          "issuedAt": "2026-11-28T02:49:46.000659Z",
+          "expiresAt": "2028-11-28T02:49:46.000659Z",
+          "lockedAt": "2026-11-28T02:49:46.132024Z",
+          "lockedReason": "KT Khóa thẻ kiểm thử M6",
+          "replacedCardId": null,
+          "maxLoans": 3,
+          "loanDays": 14,
+          "activeLoansCount": 0,
+          "overdueLoansCount": 0
+        }
+      }
+    },
+    "D2": {
+      "case": "THE-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2 (ca áp dụng: C1,C2,C3,R1,R2,U1,D1,P1,P2): thẻ chỉ khóa hoặc cấp lại REPLACED."
+    },
+    "P2": {
+      "case": "THE-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "note": "Khóa thẻ thư viện (R-GVU chỉ được đọc, không được khóa): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/cards/4502/lock",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/cards/4502/lock",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

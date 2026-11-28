@@ -1,0 +1,405 @@
+{
+  "objectCode": "ROL",
+  "objectName": "Gán vai trò + phạm vi",
+  "subsystem": "QT",
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "KAD": 4
+  },
+  "cases": {
+    "C1": {
+      "case": "ROL-C1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/users/19529/role",
+      "httpStatus": 200,
+      "note": "Gán tổ hợp vai trò + phạm vi môn học cho tài khoản kiểm thử.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19529,
+          "username": "kt_m6_usr_01",
+          "email": "kt_m6_usr_01@demo.example.test",
+          "fullName": "KT Check P2",
+          "status": "DISABLED",
+          "mustChangePassword": true,
+          "grants": [
+            {
+              "roleId": "teacher",
+              "scopeType": "GLOBAL",
+              "scopeId": "*"
+            },
+            {
+              "roleId": "gv_bomon",
+              "scopeType": "SUBJECT",
+              "scopeId": "TOAN"
+            }
+          ],
+          "permissions": [
+            "STAFF_PROFILE_READ",
+            "EXAM_BANK_WRITE",
+            "DEPT_PLAN_WRITE",
+            "STUDENT_RECORD_READ"
+          ],
+          "createdAt": "2026-11-28T02:49:35.245403Z"
+        }
+      }
+    },
+    "C2": {
+      "case": "ROL-C2",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/users/19529/role",
+      "httpStatus": 400,
+      "note": "Chặn gán sai phạm vi (hieu_truong phải GLOBAL/*).",
+      "sample": {
+        "detail": "Vai trò quản lý toàn trường phải có phạm vi GLOBAL",
+        "instance": "/api/v1/admin/users/19529/role",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:35.839712Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "C3": {
+      "case": "ROL-C3",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: PUT /role thay thế tập quyền nguyên tử (idempotent), không áp dụng trùng khóa C3."
+    },
+    "R1": {
+      "case": "ROL-R1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "GET",
+      "endpoint": "/api/v1/roles",
+      "httpStatus": 200,
+      "note": "Liệt kê danh mục vai trò & quyền hệ thống.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": "admin",
+            "name": "Quản trị viên kỹ thuật",
+            "permissions": [
+              "USER_WRITE",
+              "DEPT_READ",
+              "USER_DELETE",
+              "ROLE_WRITE",
+              "USER_READ",
+              "ROLE_READ",
+              "DEPT_WRITE"
+            ]
+          },
+          {
+            "id": "principal",
+            "name": "Ban Giám Hiệu",
+            "permissions": [
+              "ATTENDANCE_WRITE",
+              "REWARD_DISCIPLINE_WRITE",
+              "LIBRARY_CIRCULATION",
+              "STAFF_PROFILE_READ",
+              "STUDENT_RECORD_READ",
+              "ROLE_READ",
+              "DEPT_READ",
+              "STUDENT_RECORD_WRITE",
+              "AI_CHAT",
+              "TRANSCRIPT_READ",
+              "DEPT_PLAN_APPROVE",
+              "USER_READ",
+              "ATTENDANCE_READ",
+              "LIBRARY_CARD_MANAGE",
+              "DEPT_WRITE"
+            ]
+          }
+        ],
+        "_truncatedCount": 19
+      }
+    },
+    "R2": {
+      "case": "ROL-R2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2 (ca áp dụng: C1,C2,R1,U1,D1,P1,P2): xem trực tiếp qua danh sách vai trò và grants của người dùng."
+    },
+    "U1": {
+      "case": "ROL-U1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/users/19529/role",
+      "httpStatus": 200,
+      "note": "Đổi vai trò sang van_phong và tăng security_version + ghi USER_ROLE_UPDATE.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19529,
+          "username": "kt_m6_usr_01",
+          "email": "kt_m6_usr_01@demo.example.test",
+          "fullName": "KT Check P2",
+          "status": "DISABLED",
+          "mustChangePassword": true,
+          "grants": [
+            {
+              "roleId": "van_phong",
+              "scopeType": "GLOBAL",
+              "scopeId": "*"
+            }
+          ],
+          "permissions": [],
+          "createdAt": "2026-11-28T02:49:35.245403Z"
+        }
+      }
+    },
+    "U2": {
+      "case": "ROL-U2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: khóa bi quan roleRepository.lockForAdministration(), không dùng version client."
+    },
+    "D1": {
+      "case": "ROL-D1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "PUT",
+      "endpoint": "/api/v1/admin/users/19529/role",
+      "httpStatus": 200,
+      "note": "Thu hồi vai trò nghiệp vụ về guest.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19529,
+          "username": "kt_m6_usr_01",
+          "email": "kt_m6_usr_01@demo.example.test",
+          "fullName": "KT Check P2",
+          "status": "DISABLED",
+          "mustChangePassword": true,
+          "grants": [
+            {
+              "roleId": "guest",
+              "scopeType": "GLOBAL",
+              "scopeId": "*"
+            }
+          ],
+          "permissions": [],
+          "createdAt": "2026-11-28T02:49:35.245403Z"
+        }
+      }
+    },
+    "D2": {
+      "case": "ROL-D2",
+      "result": "KAD",
+      "reason": "Chặn hạ quyền admin cuối cùng đã kiểm ở roleRepository.lockForAdministration(); KH4 mục 4.2 đánh dấu KAD."
+    },
+    "P2": {
+      "case": "ROL-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "note": "Quản trị phân quyền: Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "ALLOWED",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "GET",
+          "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "ALLOWED",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "GET",
+      "endpoint": "/api/v1/admin/users/grant-targets?scopeType=DEPARTMENT",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

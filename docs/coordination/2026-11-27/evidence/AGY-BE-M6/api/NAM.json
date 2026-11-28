@@ -1,0 +1,362 @@
+{
+  "objectCode": "NAM",
+  "objectName": "Năm học, học kỳ",
+  "subsystem": "HV",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "NAM-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/academic-years",
+      "httpStatus": 201,
+      "note": "Tạo năm học KT 2098-2099 (id=69) và học kỳ KT HK1 (id=125).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 69,
+          "name": "KT 2098-2099",
+          "startDate": "2098-09-01",
+          "endDate": "2099-05-31",
+          "isCurrent": false
+        }
+      }
+    },
+    "C2": {
+      "case": "NAM-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/academic-years",
+      "httpStatus": 400,
+      "note": "Chặn ngày bắt đầu sau ngày kết thúc (400).",
+      "sample": {
+        "detail": "Ngày bắt đầu phải trước ngày kết thúc",
+        "instance": "/api/v1/academic-years",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:36.701881800Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "C3": {
+      "case": "NAM-C3",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/academic-years/69/terms",
+      "httpStatus": 400,
+      "note": "Chặn tạo học kỳ chồng lấn khoảng ngày / trùng kỳ.",
+      "sample": {
+        "detail": "Các học kỳ không được chồng lấn ngày",
+        "instance": "/api/v1/academic-years/69/terms",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:36.714583400Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "R1": {
+      "case": "NAM-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/academic-years",
+      "httpStatus": 200,
+      "note": "Xem danh sách năm học (3 năm chuẩn).",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 1,
+            "name": "DEMO 2026–2027",
+            "startDate": "2026-09-01",
+            "endDate": "2027-05-31",
+            "isCurrent": true
+          },
+          {
+            "id": 5,
+            "name": "DEMO-SCHOOL 2025–2026",
+            "startDate": "2025-09-05",
+            "endDate": "2026-05-31",
+            "isCurrent": false
+          }
+        ],
+        "_truncatedCount": 3
+      }
+    },
+    "R2": {
+      "case": "NAM-R2",
+      "result": "KAD",
+      "reason": "Danh sách /academic-years và /terms trả đầy đủ trường chi tiết của từng năm học/học kỳ."
+    },
+    "U1": {
+      "case": "NAM-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 200,
+      "note": "Cập nhật thông tin năm học thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 69,
+          "name": "KT 2098-2099 Đã Sửa",
+          "startDate": "2098-09-01",
+          "endDate": "2099-06-15",
+          "isCurrent": false
+        }
+      }
+    },
+    "U2": {
+      "case": "NAM-U2",
+      "result": "KAD",
+      "reason": "Bảng academic_years/terms không dùng cột version."
+    },
+    "D1": {
+      "case": "NAM-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/academic-years/70",
+      "httpStatus": 204,
+      "note": "Xóa năm học rỗng chưa phát sinh dữ liệu (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "NAM-D2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/academic-years/1",
+      "httpStatus": 409,
+      "note": "Chặn xóa năm học đang có dữ liệu học vụ (409 ACADEMIC_YEAR_IN_USE).",
+      "sample": {
+        "detail": "Không thể xóa năm học đang kích hoạt hiện hành.",
+        "instance": "/api/v1/academic-years/1",
+        "status": 409,
+        "title": "ACADEMIC_YEAR_IN_USE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/academic_year_in_use",
+        "timestamp": "2026-11-28T02:49:36.743311Z",
+        "code": "ACADEMIC_YEAR_IN_USE"
+      }
+    },
+    "P2": {
+      "case": "NAM-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "note": "Quản lý năm học: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/academic-years/69",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic-years/69",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,493 @@
+{
+  "objectCode": "SAC",
+  "objectName": "Đầu sách giấy, bản sách & thư viện số",
+  "subsystem": "TV",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "SAC-C1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 201,
+      "note": "Thủ thư nhập đầu sách KT-SAC-M6 kèm bản sách KT-BC-M6-001 (titleId=2407).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 2407,
+          "version": 0,
+          "externalId": null,
+          "isbn": null,
+          "title": "KT-SAC-M6 Tuyển tập Toán học",
+          "authors": "Nguyễn Văn Kiểm Thử",
+          "publisher": "NXB Giáo dục",
+          "publishYear": 2025,
+          "category": "THAM_KHAO",
+          "subjectId": "TOAN",
+          "grade": 12,
+          "shelfLocation": "K-M6-01",
+          "coverUrl": null,
+          "description": null,
+          "totalCopies": 1,
+          "availableCopies": 1,
+          "borrowedCopies": 0,
+          "reservedCopies": 0,
+          "lostOrRetiredCopies": 0,
+          "deletedAt": null,
+          "copies": [
+            {
+              "id": 8006,
+              "barcode": "KT-BC-M6-001",
+              "acquiredAt": "2026-11-28",
+              "source": "MUA",
+              "condition": "NEW",
+              "status": "AVAILABLE",
+              "retiredAt": null,
+              "version": 0
+            }
+          ]
+        }
+      }
+    },
+    "C2": {
+      "case": "SAC-C2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 400,
+      "note": "Chặn thiếu tên đầu sách (400).",
+      "sample": {
+        "detail": "Tên đầu sách không được để trống.",
+        "instance": "/api/v1/library/physical/titles",
+        "status": 400,
+        "title": "MISSING_REQUIRED_FIELD",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/missing_required_field",
+        "timestamp": "2026-11-28T02:49:45.733775600Z",
+        "code": "MISSING_REQUIRED_FIELD"
+      }
+    },
+    "C3": {
+      "case": "SAC-C3",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles/2407/copies",
+      "httpStatus": 409,
+      "note": "Chặn thêm trùng mã vạch bản sách KT-BC-M6-001 (409).",
+      "sample": {
+        "detail": "Mã vạch bản sách đã tồn tại: KT-BC-M6-001",
+        "instance": "/api/v1/library/physical/titles/2407/copies",
+        "status": 409,
+        "title": "DUPLICATE_BARCODE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/duplicate_barcode",
+        "timestamp": "2026-11-28T02:49:45.739849100Z",
+        "code": "DUPLICATE_BARCODE"
+      }
+    },
+    "R1": {
+      "case": "SAC-R1",
+      "result": "PASS",
+      "role": "R-KH",
+      "method": "GET",
+      "endpoint": "/api/v1/library/physical/titles & /library/search",
+      "httpStatus": 200,
+      "note": "Khách tra cứu công khai danh mục đầu sách giấy và kho sách số.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 2110,
+            "version": 0,
+            "externalId": "DS-BT-0004",
+            "isbn": "978-604-0-10004-8",
+            "title": "Toán 10, tập một",
+            "authors": "Hội đồng biên soạn SGK CT 2018",
+            "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+            "publishYear": 2025,
+            "category": "SGK",
+            "subjectId": "TOAN",
+            "grade": 10,
+            "shelfLocation": "Kệ SGK-10-T1",
+            "coverUrl": "https://cdn3.olm.vn/upload/img/0413/img_2026-04-13_69dc931d127d4.jpg",
+            "description": "Bộ SGK thống nhất – Lớp 10 (Toán).",
+            "totalCopies": 4,
+            "availableCopies": 4,
+            "borrowedCopies": 0,
+            "reservedCopies": 0,
+            "lostOrRetiredCopies": 0,
+            "deletedAt": null
+          },
+          {
+            "id": 2111,
+            "version": 0,
+            "externalId": "DS-BT-0005",
+            "isbn": "978-604-0-10005-5",
+            "title": "Toán 10, tập hai",
+            "authors": "Hội đồng biên soạn SGK CT 2018",
+            "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+            "publishYear": 2026,
+            "category": "SGK",
+            "subjectId": "TOAN",
+            "grade": 10,
+            "shelfLocation": "Kệ SGK-10-T1",
+            "coverUrl": "https://cdn3.olm.vn/upload/img/0413/img_2026-04-13_69dc9436cd2e0.jpg",
+            "description": "Bộ SGK thống nhất – Lớp 10 (Toán).",
+            "totalCopies": 4,
+            "availableCopies": 4,
+            "borrowedCopies": 0,
+            "reservedCopies": 0,
+            "lostOrRetiredCopies": 0,
+            "deletedAt": null
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 5,
+          "totalElements": 24,
+          "totalPages": 5
+        },
+        "_truncatedCount": 5
+      }
+    },
+    "R2": {
+      "case": "SAC-R2",
+      "result": "PASS",
+      "role": "R-KH",
+      "method": "GET",
+      "endpoint": "/api/v1/library/physical/titles/2407",
+      "httpStatus": 200,
+      "note": "Xem chi tiết đầu sách và danh sách bản sách (copies).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 2407,
+          "version": 0,
+          "externalId": null,
+          "isbn": null,
+          "title": "KT-SAC-M6 Tuyển tập Toán học",
+          "authors": "Nguyễn Văn Kiểm Thử",
+          "publisher": "NXB Giáo dục",
+          "publishYear": 2025,
+          "category": "THAM_KHAO",
+          "subjectId": "TOAN",
+          "grade": 12,
+          "shelfLocation": "K-M6-01",
+          "coverUrl": null,
+          "description": null,
+          "totalCopies": 1,
+          "availableCopies": 1,
+          "borrowedCopies": 0,
+          "reservedCopies": 0,
+          "lostOrRetiredCopies": 0,
+          "deletedAt": null,
+          "copies": [
+            {
+              "id": 8006,
+              "barcode": "KT-BC-M6-001",
+              "acquiredAt": "2026-11-28",
+              "source": "MUA",
+              "condition": "NEW",
+              "status": "AVAILABLE",
+              "retiredAt": null,
+              "version": 0
+            }
+          ]
+        }
+      }
+    },
+    "U1": {
+      "case": "SAC-U1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "PUT",
+      "endpoint": "/api/v1/library/physical/titles/2407",
+      "httpStatus": 200,
+      "note": "Cập nhật vị trí kệ sách.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 2407,
+          "version": 1,
+          "externalId": null,
+          "isbn": null,
+          "title": "KT-SAC-M6 Tuyển tập Toán học",
+          "authors": "Nguyễn Văn Kiểm Thử",
+          "publisher": "NXB Giáo dục",
+          "publishYear": 2025,
+          "category": "THAM_KHAO",
+          "subjectId": "TOAN",
+          "grade": 12,
+          "shelfLocation": "K-M6-02",
+          "coverUrl": null,
+          "description": null,
+          "totalCopies": 1,
+          "availableCopies": 1,
+          "borrowedCopies": 0,
+          "reservedCopies": 0,
+          "lostOrRetiredCopies": 0,
+          "deletedAt": null,
+          "copies": [
+            {
+              "id": 8006,
+              "barcode": "KT-BC-M6-001",
+              "acquiredAt": "2026-11-28",
+              "source": "MUA",
+              "condition": "NEW",
+              "status": "AVAILABLE",
+              "retiredAt": null,
+              "version": 0
+            }
+          ]
+        }
+      }
+    },
+    "U2": {
+      "case": "SAC-U2",
+      "result": "KAD",
+      "reason": "PUT /physical/titles tăng version phía DB, không yêu cầu version trong thân request."
+    },
+    "D1": {
+      "case": "SAC-D1",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/library/physical/titles/2407",
+      "httpStatus": 204,
+      "note": "Thanh lý (xóa mềm deleted_at) đầu sách sau khi đã trả đủ bản sách (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "SAC-D2",
+      "result": "PASS",
+      "role": "R-THU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/library/physical/titles/2407",
+      "httpStatus": 409,
+      "note": "Chặn thanh lý đầu sách khi còn bản sách đang cho mượn (409 BOOK_TITLE_HAS_BORROWED_COPIES).",
+      "sample": {
+        "detail": "Không thể xóa đầu sách đang có bản sách được mượn.",
+        "instance": "/api/v1/library/physical/titles/2407",
+        "status": 409,
+        "title": "BOOK_TITLE_HAS_BORROWED_COPIES",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/book_title_has_borrowed_copies",
+        "timestamp": "2026-11-28T02:49:45.794478100Z",
+        "code": "BOOK_TITLE_HAS_BORROWED_COPIES"
+      }
+    },
+    "P2": {
+      "case": "SAC-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "note": "Quản trị kho sách giấy: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/library/physical/titles",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/library/physical/titles",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "objectCode": "COT",
+  "objectName": "Cột điểm TT22, điểm số, đề xuất sửa điểm",
+  "subsystem": "DT",
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "KAD": 3
+  },
+  "cases": {
+    "C1": {
+      "case": "COT-C1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "POST",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/initialize",
+      "httpStatus": 200,
+      "note": "Khởi tạo các cột điểm TT22 (TX/GK/CK) cho lớp KT-10A1 môn GDCD (5 cột).",
+      "sample": {
+        "success": true,
+        "data": {
+          "classId": 667,
+          "className": "KT-10A1",
+          "termId": 125,
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "evaluationMode": "SCORE",
+          "periodsPerYear": 70,
+          "txCount": 3,
+          "status": "OPEN",
+          "version": 0,
+          "lockedAt": null,
+          "publishedAt": null,
+          "columns": [
+            {
+              "assessmentId": 43847,
+              "key": "TX1",
+              "kind": "TX",
+              "ordinal": 1,
+              "title": "TX1",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43848,
+              "key": "TX2",
+              "kind": "TX",
+              "ordinal": 2,
+              "title": "TX2",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43849,
+              "key": "TX3",
+              "kind": "TX",
+              "ordinal": 3,
+              "title": "TX3",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43850,
+              "key": "GK",
+              "kind": "MIDTERM",
+              "ordinal": 1,
+              "title": "Giữa kỳ",
+              "scheduledDate": null,
+              "maxAttempts": 2,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43851,
+              "key": "CK",
+              "kind": "FINAL",
+              "ordinal": 1,
+              "title": "Cuối kỳ",
+              "scheduledDate": null,
+              "maxAttempts": 2,
+              "studyTopic": false
+            }
+          ],
+          "students": [
+            {
+              "studentId": 19530,
+              "studentCode": "KT-M6-HS01",
+              "fullName": "KT Học Sinh M6",
+              "scores": [],
+              "result": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            }
+          ],
+          "permissions": {
+            "canInitialize": false,
+            "canEditScores": true,
+            "canLock": false,
+            "canReopen": false,
+            "canPublish": false
+          }
+        }
+      }
+    },
+    "C2": {
+      "case": "COT-C2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 400,
+      "note": "Chặn nhập điểm vượt thang 0..10 (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/grading/gradebooks/667/GDCD/scores",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:41.230010600Z",
+        "errors": {
+          "scores[0].value": [
+            "must be less than or equal to 10"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "COT-C3",
+      "result": "KAD",
+      "reason": "Khởi tạo cột điểm TT22 là idempotent (không sinh cột trùng)."
+    },
+    "R1": {
+      "case": "COT-R1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "GET",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD?termId=125",
+      "httpStatus": 200,
+      "note": "Đọc bảng điểm lớp được phân công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "classId": 667,
+          "className": "KT-10A1",
+          "termId": 125,
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "evaluationMode": "SCORE",
+          "periodsPerYear": 70,
+          "txCount": 3,
+          "status": "OPEN",
+          "version": 0,
+          "lockedAt": null,
+          "publishedAt": null,
+          "columns": [
+            {
+              "assessmentId": 43847,
+              "key": "TX1",
+              "kind": "TX",
+              "ordinal": 1,
+              "title": "TX1",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43848,
+              "key": "TX2",
+              "kind": "TX",
+              "ordinal": 2,
+              "title": "TX2",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43849,
+              "key": "TX3",
+              "kind": "TX",
+              "ordinal": 3,
+              "title": "TX3",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43850,
+              "key": "GK",
+              "kind": "MIDTERM",
+              "ordinal": 1,
+              "title": "Giữa kỳ",
+              "scheduledDate": null,
+              "maxAttempts": 2,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43851,
+              "key": "CK",
+              "kind": "FINAL",
+              "ordinal": 1,
+              "title": "Cuối kỳ",
+              "scheduledDate": null,
+              "maxAttempts": 2,
+              "studyTopic": false
+            }
+          ],
+          "students": [
+            {
+              "studentId": 19530,
+              "studentCode": "KT-M6-HS01",
+              "fullName": "KT Học Sinh M6",
+              "scores": [],
+              "result": {
+                "average": null,
+                "commentValue": null,
+                "complete": false
+              }
+            }
+          ],
+          "permissions": {
+            "canInitialize": false,
+            "canEditScores": true,
+            "canLock": false,
+            "canReopen": false,
+            "canPublish": false
+          }
+        }
+      }
+    },
+    "R2": {
+      "case": "COT-R2",
+      "result": "KAD",
+      "reason": "Sổ điểm trả trọn vẹn ma trận học sinh × cột điểm và ĐTBmhk trong API gradebooks."
+    },
+    "U1": {
+      "case": "COT-U1",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 200,
+      "note": "GVBM lưu điểm TT22 -> Giáo vụ khóa sổ -> GVBM gửi yêu cầu sửa điểm -> Giáo vụ duyệt (có audit).",
+      "sample": {
+        "success": true,
+        "data": {
+          "classId": 667,
+          "className": "KT-10A1",
+          "termId": 125,
+          "subjectId": "GDCD",
+          "subjectName": "Giáo dục kinh tế và pháp luật",
+          "evaluationMode": "SCORE",
+          "periodsPerYear": 70,
+          "txCount": 3,
+          "status": "OPEN",
+          "version": 1,
+          "lockedAt": null,
+          "publishedAt": null,
+          "columns": [
+            {
+              "assessmentId": 43847,
+              "key": "TX1",
+              "kind": "TX",
+              "ordinal": 1,
+              "title": "TX1",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43848,
+              "key": "TX2",
+              "kind": "TX",
+              "ordinal": 2,
+              "title": "TX2",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43849,
+              "key": "TX3",
+              "kind": "TX",
+              "ordinal": 3,
+              "title": "TX3",
+              "scheduledDate": null,
+              "maxAttempts": 1,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43850,
+              "key": "GK",
+              "kind": "MIDTERM",
+              "ordinal": 1,
+              "title": "Giữa kỳ",
+              "scheduledDate": null,
+              "maxAttempts": 2,
+              "studyTopic": false
+            },
+            {
+              "assessmentId": 43851,
+              "key": "CK",
+              "kind": "FINAL",
+              "ordinal": 1,
+              "title": "Cuối kỳ",
+              "scheduledDate": null,
+              "maxAttempts": 2,
+              "studyTopic": false
+            }
+          ],
+          "students": [
+            {
+              "studentId": 19530,
+              "studentCode": "KT-M6-HS01",
+              "fullName": "KT Học Sinh M6",
+              "scores": [
+                {
+                  "scoreId": 1735862,
+                  "assessmentId": 43847,
+                  "attempt": 1,
+                  "value": 8.5,
+                  "absenceType": "NONE",
+                  "absenceReason": null,
+                  "commentValue": null,
+                  "version": 0
+                },
+                {
+                  "scoreId": 1735863,
+                  "assessmentId": 43848,
+                  "attempt": 1,
+                  "value": 8.5,
+                  "absenceType": "NONE",
+                  "absenceReason": null,
+                  "commentValue": null,
+                  "version": 0
+                },
+                {
+                  "scoreId": 1735864,
+                  "assessmentId": 43849,
+                  "attempt": 1,
+                  "value": 8.5,
+                  "absenceType": "NONE",
+                  "absenceReason": null,
+                  "commentValue": null,
+                  "version": 0
+                },
+                {
+                  "scoreId": 1735865,
+                  "assessmentId": 43850,
+                  "attempt": 1,
+                  "value": 8.5,
+                  "absenceType": "NONE",
+                  "absenceReason": null,
+                  "commentValue": null,
+                  "version": 0
+                },
+                {
+                  "scoreId": 1735866,
+                  "assessmentId": 43851,
+                  "attempt": 1,
+                  "value": 8.5,
+                  "absenceType": "NONE",
+                  "absenceReason": null,
+                  "commentValue": null,
+                  "version": 0
+                }
+              ],
+              "result": {
+                "average": 8.5,
+                "commentValue": null,
+                "complete": true
+              }
+            }
+          ],
+          "permissions": {
+            "canInitialize": false,
+            "canEditScores": true,
+            "canLock": false,
+            "canReopen": false,
+            "canPublish": false
+          }
+        }
+      }
+    },
+    "U2": {
+      "case": "COT-U2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 409,
+      "note": "Từ chối lưu sổ điểm sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/grading/gradebooks/667/GDCD/scores",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:41.345714800Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "COT-D1",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: cột điểm chính khóa không xóa, sau khóa sổ phải đi qua quy trình đề xuất sửa điểm."
+    },
+    "D2": {
+      "case": "COT-D2",
+      "result": "PASS",
+      "role": "R-GVBM",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 409,
+      "note": "Chặn sửa trực tiếp sổ điểm sau khi đã khóa sổ (bắt buộc tạo score-change-request).",
+      "sample": {
+        "detail": "Sổ điểm đã khóa hoặc công bố, không thể lưu trực tiếp",
+        "instance": "/api/v1/grading/gradebooks/667/GDCD/scores",
+        "status": 409,
+        "title": "GRADEBOOK_LOCKED",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/gradebook_locked",
+        "timestamp": "2026-11-28T02:49:41.412064600Z",
+        "code": "GRADEBOOK_LOCKED"
+      }
+    },
+    "P2": {
+      "case": "COT-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "note": "Nhập điểm sổ điểm lớp-môn (chỉ GVBM được phân công; BGH/GVU/AD đều 403): Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/gradebooks/667/GDCD/scores",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

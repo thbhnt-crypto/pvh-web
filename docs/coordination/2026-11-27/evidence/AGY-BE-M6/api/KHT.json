@@ -1,0 +1,515 @@
+{
+  "objectCode": "KHT",
+  "objectName": "Kế hoạch tổ chuyên môn",
+  "subsystem": "TC",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "KHT-C1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans",
+      "httpStatus": 201,
+      "note": "Tổ trưởng lập kế hoạch tổ chuyên môn (id=523).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 523,
+          "version": 0,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "academicYearId": 1,
+          "academicYearName": "DEMO 2026–2027",
+          "planType": "TEACHING",
+          "period": "MONTH",
+          "periodValue": "2026-12",
+          "title": "KT Kế hoạch Tổ Toán tháng 12 M6",
+          "content": "Nội dung kế hoạch kiểm thử M6",
+          "fileId": null,
+          "status": "DRAFT",
+          "authorId": 18637,
+          "authorName": "Đỗ Ngọc Anh",
+          "headReviewerId": null,
+          "headReviewerName": null,
+          "headReviewedAt": null,
+          "reviewerId": null,
+          "reviewerName": null,
+          "reviewedAt": null,
+          "reviewNotes": null,
+          "progressPercent": 10,
+          "createdAt": "2026-11-28T02:49:44.008666Z",
+          "updatedAt": "2026-11-28T02:49:44.008666Z"
+        }
+      }
+    },
+    "C2": {
+      "case": "KHT-C2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans",
+      "httpStatus": 400,
+      "note": "Bắt lỗi thiếu tiêu đề / nội dung kế hoạch tổ (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/departments/TO_TOAN/plans",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:44.047386500Z",
+        "errors": {
+          "title": [
+            "must not be blank"
+          ],
+          "periodValue": [
+            "must not be blank"
+          ],
+          "content": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "KHT-C3",
+      "result": "KAD",
+      "reason": "Một tổ chuyên môn có thể lập nhiều bản kế hoạch theo tuần/tháng/chuyên đề."
+    },
+    "R1": {
+      "case": "KHT-R1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "GET",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans?academicYearId=1",
+      "httpStatus": 200,
+      "note": "Xem danh sách kế hoạch tổ TO_TOAN.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 523,
+            "version": 0,
+            "departmentId": "TO_TOAN",
+            "departmentName": "Tổ Toán",
+            "academicYearId": 1,
+            "academicYearName": "DEMO 2026–2027",
+            "planType": "TEACHING",
+            "period": "MONTH",
+            "periodValue": "2026-12",
+            "title": "KT Kế hoạch Tổ Toán tháng 12 M6",
+            "content": "Nội dung kế hoạch kiểm thử M6",
+            "fileId": null,
+            "status": "DRAFT",
+            "authorId": 18637,
+            "authorName": "Đỗ Ngọc Anh",
+            "headReviewerId": null,
+            "headReviewerName": null,
+            "headReviewedAt": null,
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "progressPercent": 10,
+            "createdAt": "2026-11-28T02:49:44.008666Z",
+            "updatedAt": "2026-11-28T02:49:44.008666Z"
+          },
+          {
+            "id": 513,
+            "version": 2,
+            "departmentId": "TO_TOAN",
+            "departmentName": "Tổ Toán",
+            "academicYearId": 1,
+            "academicYearName": "DEMO 2026–2027",
+            "planType": "TEACHING",
+            "period": "MONTH",
+            "periodValue": "2027-01",
+            "title": "Kế hoạch chuyên môn tháng 01/2027 (TO_TOAN)",
+            "content": "Sơ kết học kỳ I và triển khai phân phối chương trình học kỳ II.",
+            "fileId": null,
+            "status": "REJECTED",
+            "authorId": 18639,
+            "authorName": "Bùi Minh Thảo",
+            "headReviewerId": null,
+            "headReviewerName": null,
+            "headReviewedAt": null,
+            "reviewerId": 18637,
+            "reviewerName": "Đỗ Ngọc Anh",
+            "reviewedAt": "2026-09-15T03:30:00Z",
+            "reviewNotes": "Cần bổ sung danh sách học sinh cần hỗ trợ và lịch thi bù cuối kỳ I",
+            "progressPercent": 15,
+            "createdAt": "2026-09-12T01:00:00Z",
+            "updatedAt": "2026-09-15T03:30:00Z"
+          }
+        ],
+        "_truncatedCount": 9
+      }
+    },
+    "R2": {
+      "case": "KHT-R2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "GET",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans/523",
+      "httpStatus": 200,
+      "note": "Xem chi tiết kế hoạch tổ.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 523,
+          "version": 0,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "academicYearId": 1,
+          "academicYearName": "DEMO 2026–2027",
+          "planType": "TEACHING",
+          "period": "MONTH",
+          "periodValue": "2026-12",
+          "title": "KT Kế hoạch Tổ Toán tháng 12 M6",
+          "content": "Nội dung kế hoạch kiểm thử M6",
+          "fileId": null,
+          "status": "DRAFT",
+          "authorId": 18637,
+          "authorName": "Đỗ Ngọc Anh",
+          "headReviewerId": null,
+          "headReviewerName": null,
+          "headReviewedAt": null,
+          "reviewerId": null,
+          "reviewerName": null,
+          "reviewedAt": null,
+          "reviewNotes": null,
+          "progressPercent": 10,
+          "createdAt": "2026-11-28T02:49:44.008666Z",
+          "updatedAt": "2026-11-28T02:49:44.008666Z"
+        }
+      }
+    },
+    "U1": {
+      "case": "KHT-U1",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans/523",
+      "httpStatus": 200,
+      "note": "Cập nhật kế hoạch -> trình -> BGH duyệt hai cấp thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 523,
+          "version": 1,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "academicYearId": 1,
+          "academicYearName": "DEMO 2026–2027",
+          "planType": "TEACHING",
+          "period": "MONTH",
+          "periodValue": "2026-12",
+          "title": "KT Kế hoạch Tổ Toán tháng 12 Cập nhật",
+          "content": "Đã bổ sung phân phối chương trình",
+          "fileId": null,
+          "status": "DRAFT",
+          "authorId": 18637,
+          "authorName": "Đỗ Ngọc Anh",
+          "headReviewerId": null,
+          "headReviewerName": null,
+          "headReviewedAt": null,
+          "reviewerId": null,
+          "reviewerName": null,
+          "reviewedAt": null,
+          "reviewNotes": null,
+          "progressPercent": 25,
+          "createdAt": "2026-11-28T02:49:44.008666Z",
+          "updatedAt": "2026-11-28T02:49:44.108998Z"
+        }
+      }
+    },
+    "U2": {
+      "case": "KHT-U2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans/523",
+      "httpStatus": 409,
+      "note": "Chặn cập nhật kế hoạch tổ sai version (409 DEPARTMENT_VERSION_CONFLICT).",
+      "sample": {
+        "detail": "Kế hoạch đã thay đổi ở phiên khác. Vui lòng tải lại.",
+        "instance": "/api/v1/departments/TO_TOAN/plans/523",
+        "status": 409,
+        "title": "DEPARTMENT_VERSION_CONFLICT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/department_version_conflict",
+        "timestamp": "2026-11-28T02:49:44.131265600Z",
+        "code": "DEPARTMENT_VERSION_CONFLICT"
+      }
+    },
+    "D1": {
+      "case": "KHT-D1",
+      "result": "PASS",
+      "role": "R-PHT",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans/523/review",
+      "httpStatus": 200,
+      "note": "Từ chối kế hoạch trả về trạng thái nháp REJECTED để sửa lại.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 523,
+          "version": 3,
+          "departmentId": "TO_TOAN",
+          "departmentName": "Tổ Toán",
+          "academicYearId": 1,
+          "academicYearName": "DEMO 2026–2027",
+          "planType": "TEACHING",
+          "period": "MONTH",
+          "periodValue": "2026-12",
+          "title": "KT Kế hoạch Tổ Toán tháng 12 Cập nhật",
+          "content": "Đã bổ sung phân phối chương trình",
+          "fileId": null,
+          "status": "REJECTED",
+          "authorId": 18637,
+          "authorName": "Đỗ Ngọc Anh",
+          "headReviewerId": null,
+          "headReviewerName": null,
+          "headReviewedAt": null,
+          "reviewerId": 18680,
+          "reviewerName": "Võ Hoàng Nam",
+          "reviewedAt": "2026-11-28T02:49:44.167747Z",
+          "reviewNotes": "KT PHT yêu cầu bổ sung minh chứng",
+          "progressPercent": 25,
+          "createdAt": "2026-11-28T02:49:44.008666Z",
+          "updatedAt": "2026-11-28T02:49:44.166849Z"
+        }
+      }
+    },
+    "D2": {
+      "case": "KHT-D2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/TO_TOAN/plans/523",
+      "httpStatus": 409,
+      "note": "Chặn sửa nội dung kế hoạch sau khi đã trình/duyệt (409 PLAN_LOCKED_FOR_EDIT).",
+      "sample": {
+        "detail": "Chỉ được sửa nội dung kế hoạch ở trạng thái Nháp (DRAFT) hoặc Bị từ chối (REJECTED); sau khi gửi chỉ được cập nhật tiến độ %.",
+        "instance": "/api/v1/departments/TO_TOAN/plans/523",
+        "status": 409,
+        "title": "PLAN_LOCKED_FOR_EDIT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/plan_locked_for_edit",
+        "timestamp": "2026-11-28T02:49:44.210664500Z",
+        "code": "PLAN_LOCKED_FOR_EDIT"
+      }
+    },
+    "P2": {
+      "case": "KHT-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "note": "Lập kế hoạch tổ TO_VAN (R-TT của TO_TOAN, R-GVBM GDCD, R-GVU, R-AD đều 403): Quét đủ 14 vai trò (12 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments/TO_VAN/plans",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments/TO_VAN/plans",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "objectCode": "BTA",
+  "objectName": "Bài tập về nhà, bài nộp & chấm bài",
+  "subsystem": "HT",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "BTA-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 201,
+      "note": "Giao bài tập mới cho lớp 12 (id=7).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 7,
+          "classId": 665,
+          "className": "12A3",
+          "termId": 1,
+          "subjectId": "TOAN",
+          "subjectName": "Toán",
+          "title": "KT Bài tập về nhà Toán M6",
+          "instructions": "Giải bài tập 1..5 trang 42",
+          "dueAt": "2026-12-03T02:49:47.524341Z",
+          "fileId": null,
+          "cancelled": false,
+          "teacherId": 18682,
+          "studentCount": 42,
+          "submittedCount": 0,
+          "gradedCount": 0,
+          "mySubmission": null,
+          "version": 0
+        }
+      }
+    },
+    "C2": {
+      "case": "BTA-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 400,
+      "note": "Chặn hạn nộp trong quá khứ và thiếu tiêu đề (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/teacher/assignments",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:47.594755400Z",
+        "errors": {
+          "instructions": [
+            "must not be blank"
+          ],
+          "title": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "BTA-C3",
+      "result": "KAD",
+      "reason": "Cho phép giao nhiều bài tập trong cùng học kỳ."
+    },
+    "R1": {
+      "case": "BTA-R1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/student/assignments?page=1&size=10",
+      "httpStatus": 200,
+      "note": "Học sinh xem danh sách bài tập của lớp mình.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 7,
+            "classId": 665,
+            "className": "12A3",
+            "termId": 1,
+            "subjectId": "TOAN",
+            "subjectName": "Toán",
+            "title": "KT Bài tập về nhà Toán M6",
+            "instructions": "Giải bài tập 1..5 trang 42",
+            "dueAt": "2026-12-03T02:49:47.524341Z",
+            "fileId": null,
+            "cancelled": false,
+            "teacherId": 18682,
+            "studentCount": 0,
+            "submittedCount": 0,
+            "gradedCount": 0,
+            "mySubmission": null,
+            "version": 0
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 1,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "BTA-R2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/teacher/assignments/7",
+      "httpStatus": 200,
+      "note": "Xem chi tiết đề bài tập.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 7,
+          "classId": 665,
+          "className": "12A3",
+          "termId": 1,
+          "subjectId": "TOAN",
+          "subjectName": "Toán",
+          "title": "KT Bài tập về nhà Toán M6",
+          "instructions": "Giải bài tập 1..5 trang 42",
+          "dueAt": "2026-12-03T02:49:47.524341Z",
+          "fileId": null,
+          "cancelled": false,
+          "teacherId": 18682,
+          "studentCount": 0,
+          "submittedCount": 0,
+          "gradedCount": 0,
+          "mySubmission": null,
+          "version": 0
+        }
+      }
+    },
+    "U1": {
+      "case": "BTA-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/teacher/submissions/6/grade",
+      "httpStatus": 200,
+      "note": "Học sinh nộp bài -> Giáo viên chấm điểm & nhận xét thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 6,
+          "assignmentId": 7,
+          "studentId": 19109,
+          "studentName": "Phạm Minh Trí",
+          "studentCode": "DS-HS-0421",
+          "answer": "Bài giải chi tiết của học sinh M6",
+          "fileId": null,
+          "submittedAt": "2026-11-28T02:49:47.672922Z",
+          "grade": 9.5,
+          "feedback": "KT Lời giải rõ ràng, chính xác",
+          "gradedAt": "2026-11-28T02:49:47.700337600Z",
+          "version": 1
+        }
+      }
+    },
+    "U2": {
+      "case": "BTA-U2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/teacher/submissions/6/grade",
+      "httpStatus": 409,
+      "note": "Chặn chấm điểm bài nộp sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/teacher/submissions/6/grade",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:47.718426400Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "BTA-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/teacher/assignments/7/cancel",
+      "httpStatus": 200,
+      "note": "Thu hồi bài tập (cancelled=true).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 7,
+          "classId": 665,
+          "className": "12A3",
+          "termId": 1,
+          "subjectId": "TOAN",
+          "subjectName": "Toán",
+          "title": "KT Bài tập về nhà Toán M6",
+          "instructions": "Giải bài tập 1..5 trang 42",
+          "dueAt": "2026-12-03T02:49:47.524341Z",
+          "fileId": null,
+          "cancelled": true,
+          "teacherId": 18682,
+          "studentCount": 42,
+          "submittedCount": 1,
+          "gradedCount": 1,
+          "mySubmission": null,
+          "version": 1
+        }
+      }
+    },
+    "D2": {
+      "case": "BTA-D2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "POST",
+      "endpoint": "/api/v1/student/assignments/7/submit",
+      "httpStatus": 400,
+      "note": "Chặn học sinh ghi đè bài nộp sau khi giáo viên đã chấm điểm.",
+      "sample": {
+        "detail": "Bài đã chấm không được thay thế",
+        "instance": "/api/v1/student/assignments/7/submit",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:47.742661100Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "P2": {
+      "case": "BTA-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "note": "Giao bài tập môn GDCD lớp KT-10A1 (chỉ GVBM được phân công + BGH/GVU; R-TT, R-GVCN, AD, VP, THU, HS, PH bị chặn 403): Quét đủ 14 vai trò (10 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/teacher/assignments",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/assignments",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

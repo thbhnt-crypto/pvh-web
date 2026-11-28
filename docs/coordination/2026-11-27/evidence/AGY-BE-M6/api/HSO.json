@@ -1,0 +1,549 @@
+{
+  "objectCode": "HSO",
+  "objectName": "Hồ sơ học sinh (+ gia đình, lịch sử)",
+  "subsystem": "HS",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "HSO-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 201,
+      "note": "Tạo mới hồ sơ học sinh KT-M6-HS01 (id=19530).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19530,
+          "userId": 19530,
+          "studentCode": "KT-M6-HS01",
+          "fullName": "KT Học Sinh M6",
+          "dateOfBirth": "2010-05-15",
+          "gender": "NAM",
+          "ethnicity": "Kinh",
+          "birthPlace": null,
+          "address": null,
+          "enrollmentYear": 2026,
+          "identityNumber": "079210999888",
+          "academicYearId": 69,
+          "classId": 667,
+          "className": "KT-10A1",
+          "status": "STUDYING"
+        }
+      }
+    },
+    "C2": {
+      "case": "HSO-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 400,
+      "note": "Chặn ngày sinh tương lai & thiếu họ tên (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/students",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:38.891876800Z",
+        "errors": {
+          "fullName": [
+            "must not be blank"
+          ],
+          "dateOfBirth": [
+            "must be a past date"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "HSO-C3",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 400,
+      "note": "Chặn tạo trùng mã học sinh KT-M6-HS01.",
+      "sample": {
+        "detail": "Mã học sinh đã tồn tại",
+        "instance": "/api/v1/students",
+        "status": 400,
+        "title": "INVALID_ACADEMIC_DATA",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_academic_data",
+        "timestamp": "2026-11-28T02:49:38.900183300Z",
+        "code": "INVALID_ACADEMIC_DATA"
+      }
+    },
+    "R1": {
+      "case": "HSO-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/profiles/students?grade=12&page=0&size=10",
+      "httpStatus": 200,
+      "note": "Giáo vụ lọc danh sách HS khối 12; Học sinh chỉ thấy đúng 1 hồ sơ của chính mình.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 19023,
+            "studentCode": "DS-HS-0335",
+            "moetStudentId": "7999900335",
+            "fullName": "Huỳnh Hữu An",
+            "gender": "MALE",
+            "dateOfBirth": "2008-11-12",
+            "className": "12A4",
+            "classId": 654,
+            "status": "GRADUATED",
+            "photoUrl": null
+          },
+          {
+            "id": 18705,
+            "studentCode": "DS-HS-0017",
+            "moetStudentId": "7999900017",
+            "fullName": "Huỳnh Nhật An",
+            "gender": "MALE",
+            "dateOfBirth": "2007-06-07",
+            "className": "12A1",
+            "classId": 639,
+            "status": "GRADUATED",
+            "photoUrl": null
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 10,
+          "totalElements": 545,
+          "totalPages": 55
+        },
+        "_truncatedCount": 10
+      }
+    },
+    "R2": {
+      "case": "HSO-R2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/profiles/students/19109",
+      "httpStatus": 200,
+      "note": "Đọc chi tiết hồ sơ HS: Giáo vụ thấy sensitive (+ ghi PROFILE_SENSITIVE_READ), HS bị ẩn sensitive & che CCCD, GVBM chỉ thấy bản cơ bản.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19109,
+          "studentCode": "DS-HS-0421",
+          "moetStudentId": "7999900421",
+          "version": 0,
+          "identity": {
+            "lastName": "Phạm",
+            "middleName": "Minh",
+            "firstName": "Trí",
+            "fullName": "Phạm Minh Trí",
+            "gender": "MALE",
+            "dateOfBirth": "2009-12-21",
+            "birthPlace": "TP. Hồ Chí Minh",
+            "ethnicity": "Kinh",
+            "religion": "Không",
+            "nationality": "Việt Nam",
+            "hometown": "Xã Hóc Môn, TP.HCM",
+            "identityNumber": "079999900421",
+            "photoUrl": null
+          },
+          "contact": {
+            "permanentAddress": "Xã Hóc Môn, TP.HCM",
+            "currentAddress": "Xã Hóc Môn, TP.HCM",
+            "phone": "0002000421",
+            "personalEmail": "demo_school_student_0421@demo.example.test"
+          },
+          "schooling": {
+            "enrollmentYear": 2024,
+            "currentClass": {
+              "id": 665,
+              "name": "12A3",
+              "homeroomTeacher": "Đỗ Ngọc Thảo"
+            },
+            "combination": null,
+            "previousSchool": "THCS Mô Phỏng",
+            "admissionScore": 35.93,
+            "admissionMethod": "THI_TUYEN",
+            "youthUnionJoinedAt": "2025-03-26",
+            "status": "STUDYING",
+            "history": [
+              {
+                "effectiveDate": "2026-09-05",
+                "fromStatus": "STUDYING",
+                "toStatus": "STUDYING",
+                "fromClass": "11A3",
+                "toClass": "12A3",
+                "decisionNo": "DS-HS-2026",
+                "reason": "Lên lớp"
+              },
+              {
+                "effectiveDate": "2025-09-05",
+                "fromStatus": "STUDYING",
+                "toStatus": "STUDYING",
+                "fromClass": "10A3",
+                "toClass": "11A3",
+                "decisionNo": "DS-HS-2025",
+                "reason": "Lên lớp"
+              },
+              {
+                "effectiveDate": "2024-09-05",
+                "fromStatus": null,
+                "toStatus": "STUDYING",
+                "fromClass": null,
+                "toClass": "10A3",
+                "decisionNo": "DS-HS-2024",
+                "reason": "Nhập học lớp 10"
+              }
+            ]
+          },
+          "family": [
+            {
+              "id": 24362,
+              "relation": "MOTHER",
+              "fullName": "Bùi Hồng Linh",
+              "birthYear": 1985,
+              "occupation": "Nhân viên",
+              "workplace": null,
+              "phone": "0003000421",
+              "email": "demo_school_guardian_0421@demo.example.test",
+              "isPrimaryContact": true,
+              "hasAccount": true
+            },
+            {
+              "id": 24361,
+              "relation": "FATHER",
+              "fullName": "Phạm Đức Nam",
+              "birthYear": 1982,
+              "occupation": "Kỹ thuật viên",
+              "workplace": null,
+              "phone": "0004000842",
+              "email": "demo_school_parent_0842@demo.example.test",
+              "isPrimaryContact": false,
+              "hasAccount": false
+            }
+          ],
+          "sensitive": {
+            "policyFlags": [],
+            "healthInsuranceNo": "DS-BHYT-0421",
+            "notesPrivate": null
+          },
+          "permissions": {
+            "canEditContact": true,
+            "canEditSchooling": true,
+            "canViewSensitive": true
+          }
+        }
+      }
+    },
+    "U1": {
+      "case": "HSO-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/profiles/students/19530/contact",
+      "httpStatus": 200,
+      "note": "Cập nhật liên lạc hồ sơ HS, version tăng từ 0 lên 1.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 19530,
+          "studentCode": "KT-M6-HS01",
+          "moetStudentId": null,
+          "version": 1,
+          "identity": {
+            "lastName": null,
+            "middleName": null,
+            "firstName": null,
+            "fullName": "KT Học Sinh M6",
+            "gender": "MALE",
+            "dateOfBirth": "2010-05-15",
+            "birthPlace": null,
+            "ethnicity": "Kinh",
+            "religion": "Không",
+            "nationality": "Việt Nam",
+            "hometown": null,
+            "identityNumber": "079210999888",
+            "photoUrl": null
+          },
+          "contact": {
+            "permanentAddress": "123 Phan Văn Hớn, Hóc Môn",
+            "currentAddress": "123 Phan Văn Hớn",
+            "phone": "0909111222",
+            "personalEmail": "kt_m6_hs01@demo.example.test"
+          },
+          "schooling": {
+            "enrollmentYear": 2026,
+            "currentClass": {
+              "id": 667,
+              "name": "KT-10A1",
+              "homeroomTeacher": "Hồ Nhật Long"
+            },
+            "combination": null,
+            "previousSchool": null,
+            "admissionScore": null,
+            "admissionMethod": null,
+            "youthUnionJoinedAt": null,
+            "status": "STUDYING",
+            "history": []
+          },
+          "family": [],
+          "sensitive": {
+            "policyFlags": [],
+            "healthInsuranceNo": null,
+            "notesPrivate": null
+          },
+          "permissions": {
+            "canEditContact": true,
+            "canEditSchooling": true,
+            "canViewSensitive": true
+          }
+        }
+      }
+    },
+    "U2": {
+      "case": "HSO-U2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/profiles/students/19530/contact",
+      "httpStatus": 409,
+      "note": "Từ chối sửa xung đột sai version (409 PROFILE_VERSION_CONFLICT).",
+      "sample": {
+        "detail": "Hồ sơ đã được cập nhật. Vui lòng tải lại trước khi chỉnh sửa.",
+        "instance": "/api/v1/profiles/students/19530/contact",
+        "status": 409,
+        "title": "PROFILE_VERSION_CONFLICT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/profile_version_conflict",
+        "timestamp": "2026-11-28T02:49:38.962425700Z",
+        "code": "PROFILE_VERSION_CONFLICT"
+      }
+    },
+    "D1": {
+      "case": "HSO-D1",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: hồ sơ học sinh không xóa, chỉ chuyển trạng thái (STUDYING -> TRANSFERRED/GRADUATED)."
+    },
+    "D2": {
+      "case": "HSO-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: không có API xóa hồ sơ học sinh."
+    },
+    "P2": {
+      "case": "HSO-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "note": "Tạo hồ sơ học sinh (PQ-04 admin 403): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/students",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/students",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

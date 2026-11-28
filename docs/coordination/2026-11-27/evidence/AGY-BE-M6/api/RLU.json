@@ -1,0 +1,5114 @@
+{
+  "objectCode": "RLU",
+  "objectName": "Rèn luyện, nhận xét GVCN",
+  "subsystem": "DT",
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "KAD": 4
+  },
+  "cases": {
+    "C1": {
+      "case": "RLU-C1",
+      "result": "PASS",
+      "role": "R-GVCN",
+      "method": "POST",
+      "endpoint": "/api/v1/teacher/comments",
+      "httpStatus": 200,
+      "note": "GVCN thêm nhận xét rèn luyện định kỳ cho học sinh lớp chủ nhiệm (id=9).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 9,
+          "studentId": 19067,
+          "studentName": "Lý Văn Trí",
+          "classId": 664,
+          "termId": 1,
+          "authorId": 18670,
+          "category": "CONDUCT",
+          "content": "KT Nhận xét rèn luyện định kỳ M6",
+          "visibleToStudent": true,
+          "updatedAt": "2026-11-28T02:49:41.934031700Z",
+          "version": 0
+        }
+      }
+    },
+    "C2": {
+      "case": "RLU-C2",
+      "result": "PASS",
+      "role": "R-GVCN",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 400,
+      "note": "Chặn mức xếp loại rèn luyện ngoài {TOT, KHA, DAT, CHUA_DAT} (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/grading/classes/664/conduct/19067",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:41.964409Z",
+        "errors": {
+          "conductResult": [
+            "must match \"TOT|KHA|DAT|CHUA_DAT\""
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "RLU-C3",
+      "result": "KAD",
+      "reason": "Kết quả rèn luyện cập nhật theo khóa (student_id, term_id)."
+    },
+    "R1": {
+      "case": "RLU-R1",
+      "result": "PASS",
+      "role": "R-GVCN",
+      "method": "GET",
+      "endpoint": "/api/v1/grading/classes/664/results?termId=1",
+      "httpStatus": 200,
+      "note": "GVCN xem bảng tổng hợp học tập & rèn luyện lớp chủ nhiệm.",
+      "sample": {
+        "success": true,
+        "data": {
+          "classId": 664,
+          "className": "12A2",
+          "termId": 1,
+          "termNumber": 1,
+          "academicYearId": 1,
+          "academicYearName": "DEMO 2026–2027",
+          "canEditConduct": true,
+          "students": [
+            {
+              "studentId": 19099,
+              "studentCode": "DS-HS-0411",
+              "fullName": "Hồ Nhật An",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 1,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19081,
+              "studentCode": "DS-HS-0393",
+              "fullName": "Đỗ Đức An",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19092,
+              "studentCode": "DS-HS-0404",
+              "fullName": "Bùi Bảo Anh",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19104,
+              "studentCode": "DS-HS-0416",
+              "fullName": "Lê Ngọc Anh",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 1,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19077,
+              "studentCode": "DS-HS-0389",
+              "fullName": "Đặng Đức Bảo",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19107,
+              "studentCode": "DS-HS-0419",
+              "fullName": "Hồ Hữu Duy",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19101,
+              "studentCode": "DS-HS-0413",
+              "fullName": "Đặng Gia Duy",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19097,
+              "studentCode": "DS-HS-0409",
+              "fullName": "Lê Minh Hiếu",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 1,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19087,
+              "studentCode": "DS-HS-0399",
+              "fullName": "Phạm Hữu Hiếu",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19103,
+              "studentCode": "DS-HS-0415",
+              "fullName": "Võ Văn Hiếu",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19080,
+              "studentCode": "DS-HS-0392",
+              "fullName": "Bùi Thị Hà",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19090,
+              "studentCode": "DS-HS-0402",
+              "fullName": "Hồ Thanh Hà",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 1,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19096,
+              "studentCode": "DS-HS-0408",
+              "fullName": "Phan Ngọc Hà",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19100,
+              "studentCode": "DS-HS-0412",
+              "fullName": "Đặng Hồng Hân",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19079,
+              "studentCode": "DS-HS-0391",
+              "fullName": "Hồ Hữu Hùng",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19069,
+              "studentCode": "DS-HS-0381",
+              "fullName": "Mai Đức Hùng",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19074,
+              "studentCode": "DS-HS-0386",
+              "fullName": "Hồ Thanh Hương",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19093,
+              "studentCode": "DS-HS-0405",
+              "fullName": "Bùi Gia Hải",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19083,
+              "studentCode": "DS-HS-0395",
+              "fullName": "Mai Nhật Khang",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 1,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19073,
+              "studentCode": "DS-HS-0385",
+              "fullName": "Phạm Hữu Khang",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 1,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19085,
+              "studentCode": "DS-HS-0397",
+              "fullName": "Đỗ Văn Khang",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19088,
+              "studentCode": "DS-HS-0400",
+              "fullName": "Huỳnh Khánh Linh",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19084,
+              "studentCode": "DS-HS-0396",
+              "fullName": "Phạm Thanh Linh",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19108,
+              "studentCode": "DS-HS-0420",
+              "fullName": "Phạm Bảo Linh",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19089,
+              "studentCode": "DS-HS-0401",
+              "fullName": "Hồ Văn Long",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 1,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19095,
+              "studentCode": "DS-HS-0407",
+              "fullName": "Lê Minh Long",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19071,
+              "studentCode": "DS-HS-0383",
+              "fullName": "Phan Hoàng Long",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19075,
+              "studentCode": "DS-HS-0387",
+              "fullName": "Võ Văn Long",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19078,
+              "studentCode": "DS-HS-0390",
+              "fullName": "Lý Minh Mai",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19106,
+              "studentCode": "DS-HS-0418",
+              "fullName": "Lý Thị Mai",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19076,
+              "studentCode": "DS-HS-0388",
+              "fullName": "Nguyễn Hồng Mai",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19086,
+              "studentCode": "DS-HS-0398",
+              "fullName": "Lê Khánh My",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19070,
+              "studentCode": "DS-HS-0382",
+              "fullName": "Mai Hồng My",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19082,
+              "studentCode": "DS-HS-0394",
+              "fullName": "Phan Thanh My",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19068,
+              "studentCode": "DS-HS-0380",
+              "fullName": "Võ Khánh My",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19091,
+              "studentCode": "DS-HS-0403",
+              "fullName": "Mai Văn Phúc",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19072,
+              "studentCode": "DS-HS-0384",
+              "fullName": "Mai Ngọc Thảo",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19098,
+              "studentCode": "DS-HS-0410",
+              "fullName": "Lý Hồng Trâm",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19067,
+              "studentCode": "DS-HS-0379",
+              "fullName": "Lý Văn Trí",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19105,
+              "studentCode": "DS-HS-0417",
+              "fullName": "Nguyễn Hoàng Trí",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19094,
+              "studentCode": "DS-HS-0406",
+              "fullName": "Lý Thanh Vy",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            },
+            {
+              "studentId": 19102,
+              "studentCode": "DS-HS-0414",
+              "fullName": "Đỗ Thị Vy",
+              "learningResult": null,
+              "conductResult": null,
+              "title": null,
+              "excusedAbsences": 0,
+              "unexcusedAbsences": 0,
+              "homeroomComment": null,
+              "lockedAt": null,
+              "version": 0,
+              "subjects": [
+                {
+                  "subjectId": "ANH",
+                  "subjectName": "Ngoại ngữ 1",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "GD_DIA_PHUONG",
+                  "subjectName": "Nội dung giáo dục của địa phương",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HDTN_HN",
+                  "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "QPAN",
+                  "subjectName": "Giáo dục quốc phòng và an ninh",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "SU",
+                  "subjectName": "Lịch sử",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "THE_DUC",
+                  "subjectName": "Giáo dục thể chất",
+                  "evaluationMode": "COMMENT",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TOAN",
+                  "subjectName": "Toán",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "VAN",
+                  "subjectName": "Ngữ văn",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "CONG_NGHE",
+                  "subjectName": "Công nghệ",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "HOA",
+                  "subjectName": "Hoá học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "LY",
+                  "subjectName": "Vật lí",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                },
+                {
+                  "subjectId": "TIN_HOC",
+                  "subjectName": "Tin học",
+                  "evaluationMode": "SCORE",
+                  "average": null,
+                  "commentValue": null,
+                  "complete": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "R2": {
+      "case": "RLU-R2",
+      "result": "KAD",
+      "reason": "Chi tiết rèn luyện và nhận xét của từng học sinh hiển thị trong danh sách lớp và /teacher/comments."
+    },
+    "U1": {
+      "case": "RLU-U1",
+      "result": "PASS",
+      "role": "R-GVCN",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 200,
+      "note": "GVCN chốt kết quả rèn luyện học kỳ (+ ghi CONDUCT_SAVED).",
+      "sample": {
+        "success": true,
+        "data": {
+          "studentId": 19067,
+          "studentCode": "DS-HS-0379",
+          "fullName": "Lý Văn Trí",
+          "learningResult": null,
+          "conductResult": "TOT",
+          "title": null,
+          "excusedAbsences": 0,
+          "unexcusedAbsences": 0,
+          "homeroomComment": "KT Nhận xét rèn luyện học kỳ M6",
+          "lockedAt": null,
+          "version": 1,
+          "subjects": [
+            {
+              "subjectId": "ANH",
+              "subjectName": "Ngoại ngữ 1",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "GD_DIA_PHUONG",
+              "subjectName": "Nội dung giáo dục của địa phương",
+              "evaluationMode": "COMMENT",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "HDTN_HN",
+              "subjectName": "Hoạt động trải nghiệm, hướng nghiệp",
+              "evaluationMode": "COMMENT",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "QPAN",
+              "subjectName": "Giáo dục quốc phòng và an ninh",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "SU",
+              "subjectName": "Lịch sử",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "THE_DUC",
+              "subjectName": "Giáo dục thể chất",
+              "evaluationMode": "COMMENT",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "TOAN",
+              "subjectName": "Toán",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "VAN",
+              "subjectName": "Ngữ văn",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "CONG_NGHE",
+              "subjectName": "Công nghệ",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "HOA",
+              "subjectName": "Hoá học",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "LY",
+              "subjectName": "Vật lí",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            },
+            {
+              "subjectId": "TIN_HOC",
+              "subjectName": "Tin học",
+              "evaluationMode": "SCORE",
+              "average": null,
+              "commentValue": null,
+              "complete": false
+            }
+          ]
+        }
+      }
+    },
+    "U2": {
+      "case": "RLU-U2",
+      "result": "PASS",
+      "role": "R-GVCN",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 409,
+      "note": "Chặn cập nhật rèn luyện sai version (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại trước khi lưu.",
+        "instance": "/api/v1/grading/classes/664/conduct/19067",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:42.080423Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "RLU-D1",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: kết quả rèn luyện không xóa."
+    },
+    "D2": {
+      "case": "RLU-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: kết quả rèn luyện không xóa."
+    },
+    "P2": {
+      "case": "RLU-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "note": "Chốt rèn luyện lớp chủ nhiệm (chỉ đúng R-GVCN của lớp): Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 409,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 409,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/grading/classes/664/conduct/19067",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

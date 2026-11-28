@@ -1,0 +1,381 @@
+{
+  "objectCode": "LOP",
+  "objectName": "Lớp học, sĩ số",
+  "subsystem": "HV",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "LOP-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/classes",
+      "httpStatus": 201,
+      "note": "Tạo lớp KT-10A1 (id=667).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 667,
+          "academicYearId": 69,
+          "name": "KT-10A1",
+          "gradeLevel": 10,
+          "homeroomTeacherId": 18670,
+          "homeroomTeacherName": "Hồ Nhật Long",
+          "roomNumber": "P.101",
+          "studentCount": 0
+        }
+      }
+    },
+    "C2": {
+      "case": "LOP-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/classes",
+      "httpStatus": 400,
+      "note": "Chặn khối lớp ngoài 10..12 (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/classes",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:37.151050900Z",
+        "errors": {
+          "gradeLevel": [
+            "Grade level must be 10, 11, or 12"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "LOP-C3",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/classes",
+      "httpStatus": 409,
+      "note": "Chặn tạo trùng tên lớp trong cùng năm học (409).",
+      "sample": {
+        "detail": "Dữ liệu trùng lặp hoặc đã được thay đổi. Vui lòng tải lại và kiểm tra.",
+        "instance": "/api/v1/classes",
+        "status": 409,
+        "title": "DATA_CONFLICT"
+      }
+    },
+    "R1": {
+      "case": "LOP-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/classes?academicYearId=1&gradeLevel=12&page=1&size=5",
+      "httpStatus": 200,
+      "note": "Lọc và phân trang danh sách lớp khối 12.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 663,
+            "academicYearId": 1,
+            "name": "12A1",
+            "gradeLevel": 12,
+            "homeroomTeacherId": 18669,
+            "homeroomTeacherName": "Nguyễn Hồng Thảo",
+            "roomNumber": "DS-R09",
+            "studentCount": 42
+          },
+          {
+            "id": 664,
+            "academicYearId": 1,
+            "name": "12A2",
+            "gradeLevel": 12,
+            "homeroomTeacherId": 18670,
+            "homeroomTeacherName": "Hồ Nhật Long",
+            "roomNumber": "DS-R10",
+            "studentCount": 42
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 5,
+          "totalElements": 6,
+          "totalPages": 2
+        },
+        "_truncatedCount": 5
+      }
+    },
+    "R2": {
+      "case": "LOP-R2",
+      "result": "KAD",
+      "reason": "Thông tin chi tiết lớp và sĩ số nằm trực tiếp trong danh sách /api/v1/classes."
+    },
+    "U1": {
+      "case": "LOP-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 200,
+      "note": "Cập nhật phòng học lớp KT-10A1.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 667,
+          "academicYearId": 69,
+          "name": "KT-10A1",
+          "gradeLevel": 10,
+          "homeroomTeacherId": 18670,
+          "homeroomTeacherName": "Hồ Nhật Long",
+          "roomNumber": "P.102",
+          "studentCount": 0
+        }
+      }
+    },
+    "U2": {
+      "case": "LOP-U2",
+      "result": "KAD",
+      "reason": "Bảng classes không dùng cột version."
+    },
+    "D1": {
+      "case": "LOP-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/classes/669",
+      "httpStatus": 204,
+      "note": "Xóa lớp kiểm thử rỗng chưa có học sinh (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "LOP-D2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/classes/665",
+      "httpStatus": 409,
+      "note": "Chặn xóa lớp đang có học sinh theo học (409 CLASS_IN_USE).",
+      "sample": {
+        "detail": "Không thể xóa lớp học đang có học sinh hoặc dữ liệu giảng dạy.",
+        "instance": "/api/v1/classes/665",
+        "status": 409,
+        "title": "CLASS_IN_USE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/class_in_use",
+        "timestamp": "2026-11-28T02:49:37.248043300Z",
+        "code": "CLASS_IN_USE"
+      }
+    },
+    "P2": {
+      "case": "LOP-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "note": "Quản lý lớp học: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/classes/667",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/classes/667",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

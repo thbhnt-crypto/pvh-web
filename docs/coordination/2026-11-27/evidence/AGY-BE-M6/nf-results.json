@@ -1,0 +1,216 @@
+{
+  "baseUrl": "http://127.0.0.1:8180",
+  "database": "thptphanvanhon_codex",
+  "generatedAt": "2026-11-28T09:53:41+0700",
+  "NF_01_performance": {
+    "singlePageBenchmarks": {
+      "transcript_3yr": {
+        "endpoint": "/api/v1/grading/students/13/transcript",
+        "runsMs": [
+          66.32,
+          75.12,
+          75.09,
+          22.18,
+          64.49
+        ],
+        "medianMs": 66.32,
+        "p95Ms": 75.12,
+        "all200": true,
+        "passed": true
+      },
+      "gradebook_class_42hs": {
+        "endpoint": "/api/v1/grading/gradebooks/663/TOAN?termId=1",
+        "runsMs": [
+          21.64,
+          20.31,
+          20.09,
+          21.85,
+          19.46
+        ],
+        "medianMs": 20.31,
+        "p95Ms": 21.85,
+        "all200": true,
+        "passed": true
+      },
+      "bgh_executive_summary": {
+        "endpoint": "/api/v1/principal/summary?termId=1",
+        "runsMs": [
+          96.72,
+          63.11,
+          80.95,
+          74.86,
+          92.06
+        ],
+        "medianMs": 80.95,
+        "p95Ms": 96.72,
+        "all200": true,
+        "passed": true
+      },
+      "bgh_academic_report": {
+        "endpoint": "/api/v1/reports/academic?termId=1",
+        "runsMs": [
+          133.49,
+          153.81,
+          226.03,
+          236.48,
+          135.34
+        ],
+        "medianMs": 153.81,
+        "p95Ms": 236.48,
+        "all200": true,
+        "passed": true
+      },
+      "library_catalog_search": {
+        "endpoint": "/api/v1/library/physical/titles?q=To%C3%A1n&page=0&size=20",
+        "runsMs": [
+          9.25,
+          9.52,
+          31.45,
+          9.65,
+          11.21
+        ],
+        "medianMs": 9.65,
+        "p95Ms": 31.45,
+        "all200": true,
+        "passed": true
+      },
+      "exambank_statistics_42hs": {
+        "endpoint": "/api/v1/exambank/exams/103/statistics",
+        "runsMs": [
+          69.75,
+          28.16,
+          47.09,
+          58.65,
+          28.18
+        ],
+        "medianMs": 47.09,
+        "p95Ms": 69.75,
+        "all200": true,
+        "passed": true
+      }
+    },
+    "concurrentLoad50Users2Min": {
+      "concurrentUsers": 50,
+      "durationSeconds": 120.0,
+      "totalRequests": 18457,
+      "throughputRps": 153.81,
+      "statusCounts": {
+        "200": 18457
+      },
+      "errors5xx": 0,
+      "medianMs": 15.94,
+      "p95Ms": 51.09,
+      "p99Ms": 122.48,
+      "maxMs": 941.01,
+      "passed": true
+    },
+    "passed": true
+  },
+  "NF_02_security": {
+    "csrfMissingTokenBlocked403": {
+      "status": 403,
+      "passed": true
+    },
+    "xssJsonContentTypeAndNoSniff": {
+      "createStatus": 201,
+      "contentType": "application/json",
+      "xContentTypeOptions": "nosniff",
+      "passed": true
+    },
+    "uploadValidation": {
+      "exeBlockedStatus": 400,
+      "spoofedPdfMagicBytesBlockedStatus": 400,
+      "oversized26MbBlockedStatus": 413,
+      "passed": true
+    },
+    "securityHeaders": {
+      "xContentTypeOptions": "nosniff",
+      "xFrameOptions": "DENY",
+      "cacheControl": "no-store",
+      "passed": true
+    },
+    "publicRateLimiting429": {
+      "libraryChatStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        429
+      ],
+      "portalChallengeHit429": true,
+      "libraryChatHit429": true,
+      "passed": true
+    },
+    "ssrfHostAllowlist": {
+      "metadataIpStatus": 400,
+      "externalEvilHostStatus": 400,
+      "loopbackInternalPortStatus": 400,
+      "passed": true
+    },
+    "unpredictableTrackingCodes": {
+      "sampleLengths": [
+        51,
+        51,
+        51
+      ],
+      "allMatch192BitHex": true,
+      "sequentialGuessStatus": 404,
+      "random48HexGuessStatus": 404,
+      "plaintextStoredInDbCount": 0,
+      "passed": true
+    },
+    "passed": true
+  },
+  "NF_03_sessionInvalidation": {
+    "passwordChangeInvalidatesOtherSession": {
+      "beforeStatus": 200,
+      "changePasswordStatus": 204,
+      "oldSessionStatusAfterChange": 401,
+      "oldSessionBody": "{\"detail\":\"Phiên đăng nhập đã hết hiệu lực do quyền hạn hoặc trạng thái tài khoản thay đổi. Vui lòng đăng nhập lại.\",\"status\":401,\"title\":\"SESSION_INVALIDATED\",\"type\":\"https://thpt-phanvanhon.edu.vn/e",
+      "passed": true
+    },
+    "roleRevocationInvalidatesActiveSession": {
+      "beforeStatus": 200,
+      "revokeRoleStatus": 200,
+      "oldSessionStatusAfterRevoke": 401,
+      "oldSessionBody": "{\"detail\":\"Phiên đăng nhập đã hết hiệu lực do quyền hạn hoặc trạng thái tài khoản thay đổi. Vui lòng đăng nhập lại.\",\"status\":401,\"title\":\"SESSION_INVALIDATED\",\"type\":\"https://thpt-phanvanhon.edu.vn/e",
+      "passed": true
+    },
+    "passed": true
+  },
+  "NF_06_externalSourceOutage": {
+    "portalNewsOutageFallback": {
+      "homeStatus": 200,
+      "homeLatencyMs": 447.3,
+      "categoryStatus": 200,
+      "categoryCachedFlag": true,
+      "categoryArticlesCount": 42,
+      "libraryNewsStatus": 200,
+      "libraryNewsFailuresReported": 3,
+      "passed": true
+    },
+    "thirdPartyBookUpstreamFailure502": {
+      "resourceSlug": "algebra-and-trigonometry-2e",
+      "httpStatus": 502,
+      "latencyMs": 706.9,
+      "errorCode": null,
+      "vietnameseMessage": "Nguồn tài liệu PDF OpenStax đang gián đoạn hoặc trả sai định dạng.",
+      "catalogHealthyAfterStatus": 200,
+      "catalogHealthyAfterMs": 38.45,
+      "passed": true
+    },
+    "passed": true
+  },
+  "overallPassed": true
+}

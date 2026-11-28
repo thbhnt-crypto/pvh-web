@@ -1,0 +1,17 @@
+{
+    "testId":  "NF-04",
+    "sourceDatabase":  "thptphanvanhon_codex",
+    "restoredDatabase":  "thptphanvanhon_restore_m6_demo",
+    "dumpSizeBytes":  6709018,
+    "dumpSha256":  "0F733F82B074F27281D5592F40BD42EC6C81AC96D49A224E8FB45FBFCFB4840E",
+    "rowCountsSha256Match":  true,
+    "storedFilesMetadataMatch":  true,
+    "objectsCount":  1,
+    "uploadedFileId":  "a7a1d858-31fe-4cf6-bf66-a6dad3351b36",
+    "originalFileSha256":  "b7a019b295cc9bc5116501cdbe04f090c2936ed3dffb9087d0ce06780dc19654",
+    "downloadedRestoredSha256":  "b7a019b295cc9bc5116501cdbe04f090c2936ed3dffb9087d0ce06780dc19654",
+    "downloadedFileSha256Match":  true,
+    "loginStatusOnRestoredDb":  200,
+    "transcriptYearsOnRestoredDb":  3,
+    "passed":  true
+}

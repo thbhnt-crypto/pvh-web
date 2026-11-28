@@ -1,0 +1,321 @@
+{
+  "objectCode": "TBA",
+  "objectName": "Thông báo nội bộ",
+  "subsystem": "TBA",
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "KAD": 6
+  },
+  "cases": {
+    "C1": {
+      "case": "TBA-C1",
+      "result": "KAD",
+      "reason": "Thông báo hộp thư chuông sinh tự động qua Outbox/NotificationDispatcher khi công bố bài ANNOUNCEMENT, giao bài, duyệt đơn, khóa điểm."
+    },
+    "C2": {
+      "case": "TBA-C2",
+      "result": "KAD",
+      "reason": "Phát hành/thu hồi thông báo toàn trường đã kiểm ở đối tượng BAI (channel=ANNOUNCEMENT)."
+    },
+    "C3": {
+      "case": "TBA-C3",
+      "result": "KAD",
+      "reason": "Outbox đảm bảo idempotent theo sự kiện."
+    },
+    "R1": {
+      "case": "TBA-R1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/notifications?page=1&size=10",
+      "httpStatus": 200,
+      "note": "Người dùng xem danh sách thông báo cá nhân có phân trang.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 2060,
+            "eventId": "a2b088ff-9419-4b88-8f03-a37d41977c8d",
+            "recipientId": 19109,
+            "title": "Có cột điểm mới được công bố",
+            "body": "Vui lòng mở phân hệ tương ứng để xem thông tin theo quyền của tài khoản.",
+            "targetPath": "/portal/so-diem",
+            "createdAt": "2026-11-28T02:49:46.375777Z",
+            "readAt": null
+          },
+          {
+            "id": 2040,
+            "eventId": "d34b870e-7f6a-4a43-9fed-afbff04192c1",
+            "recipientId": 19109,
+            "title": "Đơn xin phép đã có kết quả xử lý",
+            "body": "Vui lòng mở phân hệ tương ứng để xem thông tin theo quyền của tài khoản.",
+            "targetPath": "/portal/diem-danh",
+            "createdAt": "2026-11-28T02:49:41.268542Z",
+            "readAt": null
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "size": 10,
+          "totalElements": 2,
+          "totalPages": 1
+        }
+      }
+    },
+    "R2": {
+      "case": "TBA-R2",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "GET",
+      "endpoint": "/api/v1/notifications/unread-count",
+      "httpStatus": 200,
+      "note": "Đếm số thông báo chưa đọc.",
+      "sample": {
+        "success": true,
+        "data": {
+          "count": 2
+        }
+      }
+    },
+    "U1": {
+      "case": "TBA-U1",
+      "result": "PASS",
+      "role": "R-HS",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/read-all",
+      "httpStatus": 200,
+      "note": "Đánh dấu đã đọc thông báo.",
+      "sample": {
+        "success": true,
+        "data": {
+          "updated": 2
+        }
+      }
+    },
+    "U2": {
+      "case": "TBA-U2",
+      "result": "KAD",
+      "reason": "Đánh dấu đã đọc là thao tác idempotent trên hộp thư người nhận."
+    },
+    "D1": {
+      "case": "TBA-D1",
+      "result": "KAD",
+      "reason": "Thu hồi thông báo phát hành thực hiện qua PUT /admin/articles/{id}/withdraw (đã PASS ở BAI-D1)."
+    },
+    "D2": {
+      "case": "TBA-D2",
+      "result": "KAD",
+      "reason": "Hộp thư thông báo cá nhân không xóa cứng."
+    },
+    "P2": {
+      "case": "TBA-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "note": "Đọc thông báo của người nhận khác (12 vai trò khác bị chặn 403 NOTIFICATION_FORBIDDEN, R-KH 401): Quét đủ 14 vai trò (13 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 200,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/notifications/2107/read",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 200,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/2107/read",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

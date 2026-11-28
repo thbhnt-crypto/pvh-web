@@ -1,0 +1,493 @@
+{
+  "objectCode": "DEP",
+  "objectName": "Phòng ban / tổ chuyên môn",
+  "subsystem": "QT",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "KAD": 1
+  },
+  "cases": {
+    "C1": {
+      "case": "DEP-C1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 201,
+      "note": "Tạo mới tổ chuyên môn KT_M6_DEP.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": "KT_M6_DEP",
+          "code": "KT_M6_DEP",
+          "name": "Tổ Kiểm thử M6",
+          "type": "ACADEMIC",
+          "description": "Phòng ban kiểm thử tự động"
+        }
+      }
+    },
+    "C2": {
+      "case": "DEP-C2",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 400,
+      "note": "Bắt lỗi thiếu mã/tên phòng ban (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/departments",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:36.251132100Z",
+        "errors": {
+          "code": [
+            "Department code is required"
+          ],
+          "name": [
+            "Department name is required"
+          ],
+          "id": [
+            "Department id is required"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "DEP-C3",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 409,
+      "note": "Từ chối tạo trùng mã phòng ban KT_M6_DEP (409).",
+      "sample": {
+        "detail": "Mã định danh phòng ban đã tồn tại: KT_M6_DEP",
+        "instance": "/api/v1/departments",
+        "status": 409,
+        "title": "DUPLICATE_DEPARTMENT_ID",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/duplicate_department_id",
+        "timestamp": "2026-11-28T02:49:36.277042200Z",
+        "code": "DUPLICATE_DEPARTMENT_ID"
+      }
+    },
+    "R1": {
+      "case": "DEP-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/departments?type=ACADEMIC",
+      "httpStatus": 200,
+      "note": "Lọc danh sách 8 tổ chuyên môn.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": "TO_GDTC_GDQP",
+            "code": "TO_GDTC_GDQP",
+            "name": "Tổ GDTC – GDQP-AN",
+            "type": "ACADEMIC",
+            "leaderId": 18674,
+            "leaderName": "Trần Gia Hiếu",
+            "memberCount": 5
+          },
+          {
+            "id": "TO_HOA_SINH",
+            "code": "TO_HOA_SINH",
+            "name": "Tổ Hóa – Sinh",
+            "type": "ACADEMIC",
+            "leaderId": 18662,
+            "leaderName": "Hồ Minh Quân",
+            "memberCount": 6
+          }
+        ],
+        "_truncatedCount": 8
+      }
+    },
+    "R2": {
+      "case": "DEP-R2",
+      "result": "PASS",
+      "role": "R-TT",
+      "method": "GET",
+      "endpoint": "/api/v1/departments/TO_TOAN",
+      "httpStatus": 200,
+      "note": "Tổ trưởng đọc đúng tổ TO_TOAN (200) và bị chặn tổ khác TO_VAN (403).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": "TO_TOAN",
+          "code": "TO_TOAN",
+          "name": "Tổ Toán",
+          "type": "ACADEMIC",
+          "description": null,
+          "contactEmail": null,
+          "contactPhone": null,
+          "memberCount": 7,
+          "head": {
+            "userId": 18637,
+            "staffCode": "DS-CB-001",
+            "fullName": "Đỗ Ngọc Anh"
+          },
+          "deputies": [
+            {
+              "userId": 18638,
+              "staffCode": "DS-CB-002",
+              "fullName": "Phan Gia Khang"
+            }
+          ],
+          "members": [
+            {
+              "userId": 18637,
+              "staffCode": "DS-CB-001",
+              "fullName": "Đỗ Ngọc Anh",
+              "email": "demo_school_staff_0001@demo.example.test",
+              "phone": "0001000001",
+              "position": "TO_TRUONG",
+              "mainSubjectId": "TOAN",
+              "mainSubjectName": "Toán",
+              "roleInDept": "HEAD"
+            },
+            {
+              "userId": 18638,
+              "staffCode": "DS-CB-002",
+              "fullName": "Phan Gia Khang",
+              "email": "demo_school_staff_0002@demo.example.test",
+              "phone": "00•••••002",
+              "position": "TO_PHO",
+              "mainSubjectId": "TOAN",
+              "mainSubjectName": "Toán",
+              "roleInDept": "DEPUTY"
+            },
+            {
+              "userId": 18640,
+              "staffCode": "DS-CB-004",
+              "fullName": "Bùi Gia Đạt",
+              "email": "demo_school_staff_0004@demo.example.test",
+              "phone": "00•••••004",
+              "position": "GIAO_VIEN",
+              "mainSubjectId": "TOAN",
+              "mainSubjectName": "Toán",
+              "roleInDept": "MEMBER"
+            },
+            {
+              "userId": 18639,
+              "staffCode": "DS-CB-003",
+              "fullName": "Bùi Minh Thảo",
+              "email": "demo_school_staff_0003@demo.example.test",
+              "phone": "00•••••003",
+              "position": "GIAO_VIEN",
+              "mainSubjectId": "TOAN",
+              "mainSubjectName": "Toán",
+              "roleInDept": "MEMBER"
+            },
+            {
+              "userId": 9,
+              "staffCode": null,
+              "fullName": "DEMO — gv_bomon",
+              "email": "gv_bomon@demo.example.test",
+              "phone": null,
+              "position": null,
+              "mainSubjectId": null,
+              "mainSubjectName": null,
+              "roleInDept": "MEMBER"
+            },
+            {
+              "userId": 18642,
+              "staffCode": "DS-CB-006",
+              "fullName": "Lê Văn Khang",
+              "email": "demo_school_staff_0006@demo.example.test",
+              "phone": "00•••••006",
+              "position": "GIAO_VIEN",
+              "mainSubjectId": "TOAN",
+              "mainSubjectName": "Toán",
+              "roleInDept": "MEMBER"
+            },
+            {
+              "userId": 18641,
+              "staffCode": "DS-CB-005",
+              "fullName": "Mai Bảo Hương",
+              "email": "demo_school_staff_0005@demo.example.test",
+              "phone": "00•••••005",
+              "position": "GIAO_VIEN",
+              "mainSubjectId": "TOAN",
+              "mainSubjectName": "Toán",
+              "roleInDept": "MEMBER"
+            }
+          ],
+          "permissions": {
+            "canEditInfo": true,
+            "canManageMembers": false,
+            "canCreatePlan": true,
+            "canReviewPlanAsHead": true,
+            "canReviewPlanAsVp": false,
+            "canManageMeetings": true
+          }
+        }
+      }
+    },
+    "U1": {
+      "case": "DEP-U1",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "PUT",
+      "endpoint": "/api/v1/departments/KT_M6_DEP",
+      "httpStatus": 200,
+      "note": "Cập nhật thông tin tổ chuyên môn thành công.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": "KT_M6_DEP",
+          "code": "KT_M6_DEP",
+          "name": "Tổ Kiểm thử M6 Cập nhật",
+          "type": "ACADEMIC",
+          "memberCount": 0,
+          "description": "Đã sửa bởi Hiệu trưởng"
+        }
+      }
+    },
+    "U2": {
+      "case": "DEP-U2",
+      "result": "KAD",
+      "reason": "Bảng departments là danh mục tổ chức không dùng cột version (xung đột version áp ở kế hoạch tổ KHT và biên bản HOP)."
+    },
+    "D1": {
+      "case": "DEP-D1",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "DELETE",
+      "endpoint": "/api/v1/departments/KT_M6_DEP",
+      "httpStatus": 204,
+      "note": "Xóa phòng ban kiểm thử rỗng KT_M6_DEP (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "DEP-D2",
+      "result": "PASS",
+      "role": "R-AD",
+      "method": "DELETE",
+      "endpoint": "/api/v1/departments/TO_TOAN",
+      "httpStatus": 409,
+      "note": "Chặn xóa tổ chuyên môn đang có giáo viên và môn học (409 DEPARTMENT_IN_USE).",
+      "sample": {
+        "detail": "Không thể xóa phòng ban/tổ chuyên môn đang có thành viên hoặc dữ liệu liên kết: TO_TOAN",
+        "instance": "/api/v1/departments/TO_TOAN",
+        "status": 409,
+        "title": "DEPARTMENT_IN_USE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/department_in_use",
+        "timestamp": "2026-11-28T02:49:36.309912100Z",
+        "code": "DEPARTMENT_IN_USE"
+      }
+    },
+    "P2": {
+      "case": "DEP-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "note": "Tạo phòng ban (sửa quyền DEPT_WRITE): Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/departments",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/departments",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

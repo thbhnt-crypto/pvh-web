@@ -1,0 +1,9 @@
+{
+  "criterion": "TH-10",
+  "ref": "HEAD",
+  "archiveSizeBytes": 509253699,
+  "totalTrackedFiles": 2254,
+  "suspiciousCount": 0,
+  "passed": true,
+  "suspiciousFiles": []
+}

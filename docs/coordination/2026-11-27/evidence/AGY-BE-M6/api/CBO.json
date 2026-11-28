@@ -1,0 +1,517 @@
+{
+  "objectCode": "CBO",
+  "objectName": "Hồ sơ cán bộ (+ thẻ lãnh đạo công khai)",
+  "subsystem": "HS",
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "KAD": 4
+  },
+  "cases": {
+    "C1": {
+      "case": "CBO-C1",
+      "result": "KAD",
+      "reason": "Theo hợp đồng PROFILE-API.md: hồ sơ cán bộ đồng bộ từ tài khoản nhân sự & phân công tổ, không mở POST tạo rời."
+    },
+    "C2": {
+      "case": "CBO-C2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 400,
+      "note": "Bắt lỗi thiếu trường bắt buộc trên thẻ hồ sơ công khai BGH (400).",
+      "sample": {
+        "detail": "Dữ liệu yêu cầu không hợp lệ",
+        "instance": "/api/v1/principal/public-profile",
+        "status": 400,
+        "title": "VALIDATION_ERROR",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/validation-error",
+        "timestamp": "2026-11-28T02:49:39.251094600Z",
+        "errors": {
+          "displayName": [
+            "must not be blank"
+          ],
+          "title": [
+            "must not be blank"
+          ]
+        }
+      }
+    },
+    "C3": {
+      "case": "CBO-C3",
+      "result": "KAD",
+      "reason": "Hồ sơ cán bộ gắn 1-1 với user_id nên không áp dụng tạo trùng."
+    },
+    "R1": {
+      "case": "CBO-R1",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "GET",
+      "endpoint": "/api/v1/profiles/staff?page=0&size=10",
+      "httpStatus": 200,
+      "note": "BGH xem toàn bộ hồ sơ cán bộ; GVBM chỉ thấy đúng 1 dòng hồ sơ của chính mình.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "userId": 18676,
+            "staffCode": "DS-CB-040",
+            "fullName": "Huỳnh Hữu An",
+            "position": "GIAO_VIEN",
+            "department": {
+              "id": "TO_GDTC_GDQP",
+              "name": "Tổ GDTC – GDQP-AN"
+            },
+            "mainSubject": "Giáo dục thể chất",
+            "photoUrl": null
+          },
+          {
+            "userId": 18647,
+            "staffCode": "DS-CB-011",
+            "fullName": "Mai Hồng Anh",
+            "position": "GIAO_VIEN",
+            "department": {
+              "id": "TO_VAN",
+              "name": "Tổ Ngữ văn"
+            },
+            "mainSubject": "Ngữ văn",
+            "photoUrl": null
+          }
+        ],
+        "meta": {
+          "page": 0,
+          "size": 10,
+          "totalElements": 52,
+          "totalPages": 6
+        },
+        "_truncatedCount": 10
+      }
+    },
+    "R2": {
+      "case": "CBO-R2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "GET",
+      "endpoint": "/api/v1/profiles/staff/18637",
+      "httpStatus": 200,
+      "note": "Hiệu trưởng đọc chi tiết cán bộ (+ ghi PROFILE_SENSITIVE_READ); GVBM đọc cán bộ khác bị chặn 403.",
+      "sample": {
+        "success": true,
+        "data": {
+          "userId": 18637,
+          "staffCode": "DS-CB-001",
+          "identity": {
+            "fullName": "Đỗ Ngọc Anh",
+            "gender": "FEMALE",
+            "dateOfBirth": "1976-08-03",
+            "ethnicity": "Kinh",
+            "hometown": "Phường Trung Mỹ Tây, TP.HCM",
+            "identityNumber": "079999800001",
+            "photoUrl": null
+          },
+          "contact": {
+            "phone": "0001000001",
+            "email": "demo_school_staff_0001@demo.example.test",
+            "currentAddress": "Phường Trung Mỹ Tây, TP.HCM"
+          },
+          "job": {
+            "position": "TO_TRUONG",
+            "department": {
+              "id": "TO_TOAN",
+              "name": "Tổ Toán",
+              "roleInDept": "HEAD"
+            },
+            "mainSubject": "Toán",
+            "employmentType": "BIEN_CHE",
+            "professionalRank": "HANG_III",
+            "joinedSectorAt": "1999-09-01",
+            "joinedSchoolAt": "2024-08-15"
+          },
+          "qualifications": {
+            "degree": "CU_NHAN",
+            "major": "Toán",
+            "trainingInstitution": "Cơ sở đào tạo mô phỏng",
+            "politicalTheory": "TRUNG_CAP",
+            "partyJoinedAt": null,
+            "foreignLanguageCert": "B2",
+            "itCert": "CNTT cơ bản"
+          },
+          "workHistory": [
+            {
+              "fromDate": "1999-09-01",
+              "toDate": "2024-08-14",
+              "unit": "THPT Mô Phỏng",
+              "position": "Giáo viên"
+            }
+          ],
+          "rewards": [],
+          "teaching": [
+            {
+              "className": "11A1",
+              "subject": "Toán",
+              "termName": "DEMO HK1"
+            },
+            {
+              "className": "12A3",
+              "subject": "Chuyên đề học tập",
+              "termName": "DEMO HK1"
+            },
+            {
+              "className": "12A3",
+              "subject": "Toán",
+              "termName": "DEMO HK1"
+            },
+            {
+              "className": "11A1",
+              "subject": "Toán",
+              "termName": "HK2 2026–2027"
+            },
+            {
+              "className": "12A3",
+              "subject": "Chuyên đề học tập",
+              "termName": "HK2 2026–2027"
+            },
+            {
+              "className": "12A3",
+              "subject": "Toán",
+              "termName": "HK2 2026–2027"
+            },
+            {
+              "className": "11A2",
+              "subject": "Toán",
+              "termName": "HK1 2025–2026"
+            },
+            {
+              "className": "12A4",
+              "subject": "Chuyên đề học tập",
+              "termName": "HK1 2025–2026"
+            },
+            {
+              "className": "12A4",
+              "subject": "Toán",
+              "termName": "HK1 2025–2026"
+            },
+            {
+              "className": "11A2",
+              "subject": "Toán",
+              "termName": "HK2 2025–2026"
+            },
+            {
+              "className": "12A4",
+              "subject": "Chuyên đề học tập",
+              "termName": "HK2 2025–2026"
+            },
+            {
+              "className": "12A4",
+              "subject": "Toán",
+              "termName": "HK2 2025–2026"
+            },
+            {
+              "className": "10A1",
+              "subject": "Chuyên đề học tập",
+              "termName": "HK1 2024–2025"
+            },
+            {
+              "className": "10A1",
+              "subject": "Hoạt động trải nghiệm, hướng nghiệp",
+              "termName": "HK1 2024–2025"
+            },
+            {
+              "className": "10A1",
+              "subject": "Toán",
+              "termName": "HK1 2024–2025"
+            },
+            {
+              "className": "11A3",
+              "subject": "Toán",
+              "termName": "HK1 2024–2025"
+            },
+            {
+              "className": "10A1",
+              "subject": "Chuyên đề học tập",
+              "termName": "HK2 2024–2025"
+            },
+            {
+              "className": "10A1",
+              "subject": "Hoạt động trải nghiệm, hướng nghiệp",
+              "termName": "HK2 2024–2025"
+            },
+            {
+              "className": "10A1",
+              "subject": "Toán",
+              "termName": "HK2 2024–2025"
+            },
+            {
+              "className": "11A3",
+              "subject": "Toán",
+              "termName": "HK2 2024–2025"
+            }
+          ],
+          "permissions": {
+            "canEdit": true,
+            "canViewSensitive": true
+          }
+        }
+      }
+    },
+    "U1": {
+      "case": "CBO-U1",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 200,
+      "note": "Cập nhật thẻ hồ sơ lãnh đạo, version=1.",
+      "sample": {
+        "success": true,
+        "data": {
+          "displayName": "Đỗ Khánh Chi",
+          "title": "Hiệu trưởng",
+          "publicEmail": "hieutruong@demo.example.test",
+          "publicPhone": null,
+          "officeHours": "Thứ Hai - Thứ Sáu (08:00 - 11:00)",
+          "published": false,
+          "version": 1
+        }
+      }
+    },
+    "U2": {
+      "case": "CBO-U2",
+      "result": "PASS",
+      "role": "R-HT",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 409,
+      "note": "Từ chối cập nhật sai version trên hồ sơ lãnh đạo (409 STALE_VERSION).",
+      "sample": {
+        "detail": "Hồ sơ công vụ đã thay đổi. Tải lại trước khi lưu.",
+        "instance": "/api/v1/principal/public-profile",
+        "status": 409,
+        "title": "STALE_VERSION",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/stale_version",
+        "timestamp": "2026-11-28T02:49:39.318243100Z",
+        "code": "STALE_VERSION"
+      }
+    },
+    "D1": {
+      "case": "CBO-D1",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: hồ sơ cán bộ không xóa."
+    },
+    "D2": {
+      "case": "CBO-D2",
+      "result": "KAD",
+      "reason": "Theo KH4 mục 4.2: hồ sơ cán bộ không xóa."
+    },
+    "P2": {
+      "case": "CBO-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "note": "Cập nhật thẻ lãnh đạo BGH: Quét đủ 14 vai trò (12 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "PUT",
+          "endpoint": "/api/v1/principal/public-profile",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "PUT",
+      "endpoint": "/api/v1/principal/public-profile",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}

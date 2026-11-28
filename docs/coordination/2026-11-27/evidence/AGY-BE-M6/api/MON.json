@@ -1,0 +1,402 @@
+{
+  "objectCode": "MON",
+  "objectName": "Môn học, tổ hợp môn & chuyên đề",
+  "subsystem": "HV",
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "KAD": 2
+  },
+  "cases": {
+    "C1": {
+      "case": "MON-C1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects & /academic/subject-combinations",
+      "httpStatus": 201,
+      "note": "Tạo môn KT_M6_MON và tổ hợp KT_KHTN (id=153).",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 153,
+          "academicYearId": 69,
+          "code": "KT_KHTN",
+          "name": "Tổ hợp KT M6",
+          "electiveSubjects": [
+            "HOA",
+            "LY",
+            "SINH",
+            "TIN_HOC"
+          ],
+          "studyTopicSubjects": [
+            "TOAN",
+            "LY",
+            "HOA"
+          ]
+        }
+      }
+    },
+    "C2": {
+      "case": "MON-C2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/academic/subject-combinations",
+      "httpStatus": 400,
+      "note": "Chặn chọn khác 3 môn chuyên đề học tập theo Điều 6 TT22 (400).",
+      "sample": {
+        "detail": "Theo CT 2018 và Điều 6 Thông tư 22, mỗi tổ hợp lựa chọn đúng 3 môn học có cụm chuyên đề học tập.",
+        "instance": "/api/v1/academic/subject-combinations",
+        "status": 400,
+        "title": "INVALID_STUDY_TOPICS_COUNT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/invalid_study_topics_count",
+        "timestamp": "2026-11-28T02:49:37.654736300Z",
+        "code": "INVALID_STUDY_TOPICS_COUNT"
+      }
+    },
+    "C3": {
+      "case": "MON-C3",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 409,
+      "note": "Chặn tạo trùng mã môn học TOAN (409 DUPLICATE_SUBJECT).",
+      "sample": {
+        "detail": "Mã môn học đã tồn tại: TOAN",
+        "instance": "/api/v1/subjects",
+        "status": 409,
+        "title": "DUPLICATE_SUBJECT",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/duplicate_subject",
+        "timestamp": "2026-11-28T02:49:37.678509100Z",
+        "code": "DUPLICATE_SUBJECT"
+      }
+    },
+    "R1": {
+      "case": "MON-R1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "GET",
+      "endpoint": "/api/v1/subjects & /academic/subject-combinations",
+      "httpStatus": 200,
+      "note": "Xem danh mục môn học CT 2018 & các tổ hợp môn tự chọn + cụm chuyên đề.",
+      "sample": {
+        "success": true,
+        "data": [
+          {
+            "id": 149,
+            "academicYearId": 1,
+            "code": "DS-KHTN-1",
+            "name": "Tổ hợp KHTN 1 (Lí – Hóa – Sinh – Tin)",
+            "electiveSubjects": [
+              "HOA",
+              "LY",
+              "SINH",
+              "TIN_HOC"
+            ],
+            "studyTopicSubjects": [
+              "TOAN",
+              "LY",
+              "HOA"
+            ]
+          },
+          {
+            "id": 150,
+            "academicYearId": 1,
+            "code": "DS-KHTN-2",
+            "name": "Tổ hợp KHTN 2 (Lí – Hóa – Tin – Công nghệ)",
+            "electiveSubjects": [
+              "CONG_NGHE",
+              "HOA",
+              "LY",
+              "TIN_HOC"
+            ],
+            "studyTopicSubjects": [
+              "TOAN",
+              "LY",
+              "HOA"
+            ]
+          }
+        ],
+        "_truncatedCount": 4
+      }
+    },
+    "R2": {
+      "case": "MON-R2",
+      "result": "KAD",
+      "reason": "Danh mục môn học và tổ hợp môn trả đầy đủ chi tiết trong API danh sách."
+    },
+    "U1": {
+      "case": "MON-U1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "PUT",
+      "endpoint": "/api/v1/academic/subject-combinations/153/study-topics",
+      "httpStatus": 200,
+      "note": "Cập nhật 3 môn cụm chuyên đề học tập cho tổ hợp.",
+      "sample": {
+        "success": true,
+        "data": {
+          "id": 153,
+          "academicYearId": 69,
+          "code": "KT_KHTN",
+          "name": "Tổ hợp KT M6",
+          "electiveSubjects": [
+            "HOA",
+            "LY",
+            "SINH",
+            "TIN_HOC"
+          ],
+          "studyTopicSubjects": [
+            "LY",
+            "HOA",
+            "SINH"
+          ]
+        }
+      }
+    },
+    "U2": {
+      "case": "MON-U2",
+      "result": "KAD",
+      "reason": "Danh mục môn/tổ hợp không dùng cột version."
+    },
+    "D1": {
+      "case": "MON-D1",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/subjects/KT_M6_MON",
+      "httpStatus": 204,
+      "note": "Xóa môn học và tổ hợp kiểm thử chưa tham chiếu (204).",
+      "sample": null
+    },
+    "D2": {
+      "case": "MON-D2",
+      "result": "PASS",
+      "role": "R-GVU",
+      "method": "DELETE",
+      "endpoint": "/api/v1/subjects/TOAN",
+      "httpStatus": 409,
+      "note": "Chặn xóa môn học và tổ hợp đang được sử dụng (409 SUBJECT_IN_USE / COMBINATION_IN_USE).",
+      "sample": {
+        "detail": "Không thể xóa môn học đang được sử dụng trong chương trình hoặc dữ liệu điểm/đề.",
+        "instance": "/api/v1/subjects/TOAN",
+        "status": 409,
+        "title": "SUBJECT_IN_USE",
+        "type": "https://thpt-phanvanhon.edu.vn/errors/subject_in_use",
+        "timestamp": "2026-11-28T02:49:37.728264100Z",
+        "code": "SUBJECT_IN_USE"
+      }
+    },
+    "P2": {
+      "case": "MON-P2",
+      "result": "PASS",
+      "role": "14-VAI-TRO",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "note": "Quản lý môn học: Quét đủ 14 vai trò (11 vai trò không có quyền bị chặn 401/403, 0 rò rỉ dữ liệu).",
+      "sample": {
+        "R-KH": {
+          "mode": "DENIED_UNAUTH",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 401,
+          "passed": true
+        },
+        "R-AD": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-PHT": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-GVU": {
+          "mode": "ALLOWED",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 400,
+          "passed": true
+        },
+        "R-VP": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-TT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVCN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GVBM": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-THU": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-DOAN": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-GT": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-HS": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        },
+        "R-PH": {
+          "mode": "DENIED_403",
+          "method": "POST",
+          "endpoint": "/api/v1/subjects",
+          "httpStatus": 403,
+          "passed": true
+        }
+      }
+    }
+  },
+  "roleSweep": {
+    "R-KH": {
+      "mode": "DENIED_UNAUTH",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 401,
+      "passed": true
+    },
+    "R-AD": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-PHT": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-GVU": {
+      "mode": "ALLOWED",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 400,
+      "passed": true
+    },
+    "R-VP": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-TT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVCN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GVBM": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-THU": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-DOAN": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-GT": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-HS": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    },
+    "R-PH": {
+      "mode": "DENIED_403",
+      "method": "POST",
+      "endpoint": "/api/v1/subjects",
+      "httpStatus": 403,
+      "passed": true
+    }
+  }
+}
