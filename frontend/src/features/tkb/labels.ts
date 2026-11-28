@@ -107,6 +107,7 @@ export const CONSTRAINT_KEY_LABELS: Record<string, string> = {
   DAILY_BALANCE: 'Cân bằng số tiết mỗi ngày',
   BALANCE_DAYS: 'Cân bằng số tiết mỗi ngày',
   MAX_CONSECUTIVE_TEACHER: 'Giới hạn số tiết dạy liên tiếp của giáo viên',
+  TEACHER_MAX_PER_DAY: 'Giáo viên vượt số tiết tối đa mỗi ngày / mỗi buổi',
   HEAVY_SUBJECT_MORNING: 'Ưu tiên môn tự nhiên / chính khóa đầu buổi',
   CLASS_OVERLAP: 'Trùng lịch học của lớp',
   TEACHER_OVERLAP: 'Trùng lịch giảng dạy của giáo viên',
@@ -175,7 +176,7 @@ export const SUBJECT_COLORS: Record<string, string> = {
   CONG_NGHE: 'processing',
   THE_DUC: 'success',
   QPAN: 'red',
-  HDTN_HN: 'amber',
+  HDTN_HN: 'gold',
   GD_DIA_PHUONG: 'default',
   CHUYEN_DE: 'blue',
 };
