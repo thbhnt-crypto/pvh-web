@@ -853,11 +853,32 @@ public class PhysicalLibraryService {
         int pendingRequests = OptionalInt("SELECT count(*) FROM loan_requests WHERE status = 'PENDING'");
         int overdueLoans = OptionalInt("SELECT count(*) FROM loans WHERE status = 'OVERDUE' OR (status = 'BORROWED' AND due_at < CURRENT_TIMESTAMP)");
 
+        int activeTitles = ((Number) copyCounts.get("active_titles")).intValue();
+        int totalCopies = ((Number) copyCounts.get("total_copies")).intValue();
+        int availableCopies = ((Number) copyCounts.get("available_copies")).intValue();
+        int borrowedCopies = ((Number) copyCounts.get("borrowed_copies")).intValue();
+        int lostOrRetiredCopies = ((Number) copyCounts.get("lost_copies")).intValue()
+                + ((Number) copyCounts.get("retired_copies")).intValue();
+        int activeCards = ((Number) cardCounts.get("active_cards")).intValue();
+        int lockedCards = ((Number) cardCounts.get("locked_cards")).intValue();
+        int expiredCards = ((Number) cardCounts.get("expired_cards")).intValue();
+
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("physical", copyCounts);
         out.put("cards", cardCounts);
         out.put("pendingRequests", pendingRequests);
         out.put("overdueLoans", overdueLoans);
+        out.put("physicalTitlesCount", activeTitles);
+        out.put("totalTitles", activeTitles);
+        out.put("totalCopies", totalCopies);
+        out.put("availableCopies", availableCopies);
+        out.put("borrowedCopies", borrowedCopies);
+        out.put("lostOrRetiredCopies", lostOrRetiredCopies);
+        out.put("activeCardsCount", activeCards);
+        out.put("lockedCardsCount", lockedCards);
+        out.put("expiredCardsCount", expiredCards);
+        out.put("pendingRequestsCount", pendingRequests);
+        out.put("overdueLoansCount", overdueLoans);
         out.put("digitalStatus", digitalLibrary.status());
         return out;
     }

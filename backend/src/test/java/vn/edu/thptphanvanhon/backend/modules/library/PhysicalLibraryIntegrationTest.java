@@ -247,6 +247,15 @@ class PhysicalLibraryIntegrationTest extends AbstractIntegrationTest {
                 .andReturn().getResponse().getContentAsString();
         String sgkDueAt = json.readTree(sgkLoanRes).get("data").get("dueAt").asText();
         assertThat(sgkDueAt).startsWith("2027-05-31");
+
+        // 9. Dashboard Thủ thư trả đồng thời cấu trúc lồng và các trường phẳng camelCase cho LibrarianCirculationPanel
+        mvc.perform(with(get("/api/v1/library/admin/dashboard"), pLib))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.totalCopies").isNumber())
+                .andExpect(jsonPath("$.data.availableCopies").isNumber())
+                .andExpect(jsonPath("$.data.borrowedCopies").isNumber())
+                .andExpect(jsonPath("$.data.pendingRequestsCount").isNumber())
+                .andExpect(jsonPath("$.data.overdueLoansCount").isNumber());
     }
 
     private long createUser(String username) {
