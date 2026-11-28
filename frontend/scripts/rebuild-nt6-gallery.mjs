@@ -110,11 +110,11 @@ function main() {
     )
     .replace(
       /<p>Trường THPT Phan Văn Hớn[\s\S]*?<\/p>/,
-      '<p>Trường THPT Phan Văn Hớn · Chạy trực tiếp trên bản chính <code>http://127.0.0.1:5173 → 8080</code> (Flyway V1–V49 · TT15/2026 &amp; TT22/TT89/2026) · Xem qua <code>/nghiem-thu/</code> hoặc mở tệp tĩnh</p>'
+      '<p>Trường THPT Phan Văn Hớn · Chạy trực tiếp trên bản chính <code>http://127.0.0.1:5173 → 8080</code> (Flyway V1–V50 · KH1–KH6 + M13 · TT15/2026 &amp; TT22/TT89/2026) · Xem qua <code>/nghiem-thu/</code> hoặc mở tệp tĩnh</p>'
     )
     .replace(
       /<h2>Video Demo[\s\S]*?<\/h2>/,
-      `<h2>Video Demo ${videos.length} bước nghiệm thu (KH3 + NT-6 KH5/KH6 · 1440×900 WebM, có chú thích tiếng Việt)</h2>`
+      `<h2>Video Demo ${videos.length} bước nghiệm thu (KH3 + NT-6 KH5/KH6 + M13 16 vai trò · 1440×900 WebM, có chú thích tiếng Việt)</h2>`
     )
     .replace(
       /placeholder="Tìm theo mã ca[^"]*"/,
