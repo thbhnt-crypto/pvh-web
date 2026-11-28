@@ -46,6 +46,7 @@ public class AcademicService {
     private final AuditService audit;
     private final OutboxService outbox;
     private final JdbcTemplate jdbc;
+    private final jakarta.persistence.EntityManager entityManager;
 
     public List<TeacherOption> teachers(UserPrincipal p) { access.manage(p); return users.findAcademicTeachers().stream().map(u -> new TeacherOption(u.getId(),u.getFullName())).toList(); }
 
@@ -286,7 +287,7 @@ public class AcademicService {
         var s=Student.builder().user(u).studentCode(r.studentCode()).dateOfBirth(r.dateOfBirth()).gender(r.gender()).ethnicity(r.ethnicity()==null||r.ethnicity().isBlank()?"Kinh":r.ethnicity())
             .birthPlace(r.birthPlace()).address(r.address()).enrollmentYear(r.enrollmentYear()).identityNumber(blankNull(r.identityNumber())).build();
         students.saveAndFlush(s);
-        if (r.classId()!=null) { var e=enroll(s,new EnrollmentInput(r.academicYearId(),r.classId(),"STUDYING")); s.getEnrollments().add(e); }
+        if (r.classId()!=null) { var e=enroll(s,new EnrollmentInput(r.academicYearId(),r.classId(),"STUDYING"),p.getId()); s.getEnrollments().add(e); }
         event(p,"STUDENT_CREATED",s.getId()); return studentDto(s,r.academicYearId());
     }
     static String blankNull(String s) { return s==null||s.isBlank()?null:s.trim(); }
@@ -295,15 +296,119 @@ public class AcademicService {
         s.setDateOfBirth(r.dateOfBirth()); s.setGender(r.gender()); s.setEthnicity(r.ethnicity()==null?"Kinh":r.ethnicity()); s.setBirthPlace(r.birthPlace());
         s.setAddress(r.address()); s.setIdentityNumber(blankNull(r.identityNumber())); s.setUpdatedAt(Instant.now()); event(p,"STUDENT_UPDATED",id); return studentDto(s,null);
     }
-    private Enrollment enroll(Student s,EnrollmentInput r) {
-        var c=required(classes.findById(r.classId())); if(!c.getAcademicYear().getId().equals(r.academicYearId())) throw invalid("Lớp không thuộc năm học được chọn");
-        var e=enrollments.findByStudentIdAndAcademicYearId(s.getId(),r.academicYearId()).orElseGet(() -> Enrollment.builder().student(s).academicYear(c.getAcademicYear()).build());
-        e.setClassEntity(c); e.setStatus(r.status()); e.setUpdatedAt(Instant.now()); return enrollments.saveAndFlush(e);
+    private static final Set<String> HISTORY_STATUSES = Set.of("STUDYING","RESERVED","TRANSFERRED_OUT","DROPPED","GRADUATED");
+    private static String normalizeHistoryStatus(String raw) {
+        if (raw == null) return null;
+        String up = raw.trim().toUpperCase(Locale.ROOT);
+        if ("TRANSFERRED".equals(up)) return "TRANSFERRED_OUT";
+        return HISTORY_STATUSES.contains(up) ? up : null;
+    }
+    private Enrollment enroll(Student s,EnrollmentInput r,Long actorId) {
+        var c=required(classes.findById(r.classId()));
+        if(!c.getAcademicYear().getId().equals(r.academicYearId())) throw invalid("Lớp không thuộc năm học được chọn");
+        var existingOpt=enrollments.findByStudentIdAndAcademicYearId(s.getId(),r.academicYearId());
+        Long oldClassId=existingOpt.map(x -> x.getClassEntity().getId()).orElse(null);
+        String oldStatus=existingOpt.map(Enrollment::getStatus).orElse(null);
+        if (existingOpt.isPresent() && !Objects.equals(oldClassId, c.getId())
+                && existingOpt.get().getClassEntity().getGradeLevel() != c.getGradeLevel()) {
+            throw invalid("Không thể chuyển lớp khác khối trong cùng một năm học");
+        }
+        var e=existingOpt.orElseGet(() -> Enrollment.builder().student(s).academicYear(c.getAcademicYear()).build());
+        e.setClassEntity(c); e.setStatus(r.status()); e.setUpdatedAt(Instant.now());
+        var saved=enrollments.saveAndFlush(e);
+
+        if (oldClassId != null && !Objects.equals(oldClassId, c.getId())) {
+            migrateStudentClassAcademicData(s.getId(), r.academicYearId(), oldClassId, c.getId());
+        }
+        String histTo = normalizeHistoryStatus(r.status());
+        String histFrom = normalizeHistoryStatus(oldStatus);
+        if (histTo != null && (existingOpt.isEmpty() || !Objects.equals(oldClassId, c.getId()) || !Objects.equals(oldStatus, r.status()))) {
+            String reason = existingOpt.isEmpty() ? "Xếp lớp năm học"
+                    : (!Objects.equals(oldClassId, c.getId()) ? "Chuyển lớp giữa kỳ trong năm học" : "Cập nhật trạng thái học vụ");
+            jdbc.update("""
+                    INSERT INTO student_status_history (student_id, from_status, to_status, from_class_id, to_class_id, effective_date, reason, actor_id)
+                    VALUES (?, ?, ?, ?, ?, CURRENT_DATE, ?, ?)
+                    """, s.getId(), histFrom, histTo, oldClassId, c.getId(), reason, actorId);
+            jdbc.update("UPDATE students SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", histTo, s.getId());
+        }
+        return saved;
+    }
+    private void migrateStudentClassAcademicData(Long studentId, Long academicYearId, Long oldClassId, Long newClassId) {
+        // 1. Chuyển class_id của tổng hợp học kỳ và cả năm sang lớp mới để GVCN lớp mới nhập tiếp hạnh kiểm / nhận xét
+        jdbc.update("""
+                UPDATE student_term_results
+                SET class_id = ?
+                WHERE student_id = ? AND term_id IN (SELECT id FROM terms WHERE academic_year_id = ?)
+                """, newClassId, studentId, academicYearId);
+        jdbc.update("""
+                UPDATE student_year_results
+                SET class_id = ?
+                WHERE student_id = ? AND academic_year_id = ?
+                """, newClassId, studentId, academicYearId);
+
+        // 2. Bảo toàn điểm thành phần của các môn chung giữa lớp cũ và lớp mới (khởi tạo cột tương ứng ở lớp mới nếu chưa có)
+        List<Map<String, Object>> oldScores = jdbc.queryForList("""
+                SELECT sc.id AS score_id, a.term_id, a.subject_id, a.title, a.assessment_type, a.legacy_assessment_type,
+                       a.ordinal, a.scheduled_date, a.is_published
+                FROM scores sc
+                JOIN assessments a ON a.id = sc.assessment_id
+                JOIN terms t ON t.id = a.term_id
+                WHERE sc.student_id = ? AND a.class_id = ? AND t.academic_year_id = ?
+                  AND (
+                      EXISTS (SELECT 1 FROM teaching_assignments ta WHERE ta.class_id = ? AND ta.subject_id = a.subject_id AND (ta.term_id = a.term_id OR ta.term_id IS NULL))
+                      OR EXISTS (SELECT 1 FROM assessments na WHERE na.class_id = ? AND na.term_id = a.term_id AND na.subject_id = a.subject_id)
+                      OR EXISTS (SELECT 1 FROM subjects sb WHERE sb.id = a.subject_id AND sb.is_compulsory = TRUE)
+                  )
+                ORDER BY sc.id ASC
+                """, studentId, oldClassId, academicYearId, newClassId, newClassId);
+
+        for (Map<String, Object> row : oldScores) {
+            long scoreId = ((Number) row.get("score_id")).longValue();
+            long termId = ((Number) row.get("term_id")).longValue();
+            String subjectId = String.valueOf(row.get("subject_id"));
+            String aType = String.valueOf(row.get("assessment_type"));
+            short ordinal = ((Number) row.get("ordinal")).shortValue();
+
+            jdbc.update("""
+                    INSERT INTO gradebooks (class_id, term_id, subject_id, status, version)
+                    VALUES (?, ?, ?, 'OPEN', 0)
+                    ON CONFLICT (class_id, term_id, subject_id) DO NOTHING
+                    """, newClassId, termId, subjectId);
+
+            List<Long> targetIds = jdbc.queryForList("""
+                    SELECT id FROM assessments
+                    WHERE class_id = ? AND term_id = ? AND subject_id = ? AND assessment_type = ? AND ordinal = ?
+                    ORDER BY id ASC LIMIT 1
+                    """, Long.class, newClassId, termId, subjectId, aType, ordinal);
+            Long targetAssessmentId;
+            if (!targetIds.isEmpty()) {
+                targetAssessmentId = targetIds.getFirst();
+            } else {
+                targetAssessmentId = jdbc.queryForObject("""
+                        INSERT INTO assessments (class_id, term_id, subject_id, title, assessment_type, legacy_assessment_type, ordinal, scheduled_date, is_published)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, FALSE)
+                        RETURNING id
+                        """, Long.class, newClassId, termId, subjectId,
+                        String.valueOf(row.get("title")), aType, row.get("legacy_assessment_type"),
+                        ordinal, row.get("scheduled_date"));
+            }
+
+            Integer conflictInNew = jdbc.queryForObject("""
+                    SELECT count(*) FROM scores s2
+                    WHERE s2.assessment_id = ? AND s2.student_id = ?
+                      AND s2.attempt = (SELECT attempt FROM scores WHERE id = ?)
+                    """, Integer.class, targetAssessmentId, studentId, scoreId);
+            if (conflictInNew == null || conflictInNew == 0) {
+                jdbc.update("UPDATE scores SET assessment_id = ?, version = version + 1 WHERE id = ?", targetAssessmentId, scoreId);
+            }
+        }
+        entityManager.flush();
+        entityManager.clear();
     }
     @Transactional public EnrollmentDto enrollStudent(Long id,EnrollmentInput r,UserPrincipal p) {
         access.manage(p); var student=required(students.findForUpdate(id));
         String before=enrollments.findByStudentIdAndAcademicYearId(id,r.academicYearId()).map(AcademicService::enrollmentSnapshot).orElse("null");
-        var e=enroll(student,r);
+        var e=enroll(student,r,p.getId());
         audit.record(p.getId().toString(),"USER","STUDENT_ENROLLED","ACADEMIC",id.toString(),null,null,
             "{\"before\":"+before+",\"after\":"+enrollmentSnapshot(e)+"}","SUCCESS");
         outbox.publishEvent("STUDENT_ENROLLED","ACADEMIC",id.toString(),"{}");

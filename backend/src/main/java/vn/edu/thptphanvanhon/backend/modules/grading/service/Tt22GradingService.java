@@ -797,7 +797,10 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         List<SubjectMeta> termSubjects = loadClassSubjectsForTerm(schoolClass, changedTerm);
         List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass, yearTerms);
 
-        Map<Long, int[]> termAbsences = loadAbsencesByStudent(schoolClass.getId(), changedTerm.getStartDate(), changedTerm.getEndDate(), studentIds);
+        Map<Long, int[]> termAbsences = loadAbsencesByStudent(year.getId(), changedTerm.getStartDate(), changedTerm.getEndDate(), studentIds);
+        Map<Long, int[]> yearAbsences = (hk1 != null && hk2 != null)
+                ? loadAbsencesByStudent(year.getId(), year.getStartDate(), year.getEndDate(), studentIds)
+                : Map.of();
 
         for (Long studentId : studentIds) {
             Map<String, StoredSubjectResult> termSubjMap = loadStudentSubjectTermResults(studentId, changedTerm.getId());
@@ -860,10 +863,13 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 Level annualConduct = Tt22Calculator.yearConduct(c1, c2);
                 Award annualAward = Tt22Calculator.award(annualLearning, annualConduct, annualSubjResults, rules.awards());
 
-                int exc = (s1 != null && s1.excusedAbsences() != null ? s1.excusedAbsences() : 0)
-                        + (s2 != null && s2.excusedAbsences() != null ? s2.excusedAbsences() : 0);
-                int unexc = (s1 != null && s1.unexcusedAbsences() != null ? s1.unexcusedAbsences() : 0)
-                        + (s2 != null && s2.unexcusedAbsences() != null ? s2.unexcusedAbsences() : 0);
+                int[] yearAbs = yearAbsences.get(studentId);
+                int exc = yearAbs != null ? yearAbs[0]
+                        : ((s1 != null && s1.excusedAbsences() != null ? s1.excusedAbsences() : 0)
+                        + (s2 != null && s2.excusedAbsences() != null ? s2.excusedAbsences() : 0));
+                int unexc = yearAbs != null ? yearAbs[1]
+                        : ((s1 != null && s1.unexcusedAbsences() != null ? s1.unexcusedAbsences() : 0)
+                        + (s2 != null && s2.unexcusedAbsences() != null ? s2.unexcusedAbsences() : 0));
                 Promotion promo = Tt22Calculator.promotion(annualLearning, annualConduct, exc + unexc, rules.promotion());
                 String dbPromo = promo == null ? null
                         : (promo == Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI ? Promotion.REN_LUYEN_HE.name() : promo.name());
@@ -932,7 +938,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
 
         Map<Long, StoredTermSummary> summaries = loadClassTermSummaries(classId, termId);
         Map<Long, Map<String, StoredSubjectResult>> subjectResultsByStudent = loadBulkSubjectTermResults(termId, studentIds);
-        Map<Long, int[]> absences = loadAbsencesByStudent(classId, term.getStartDate(), term.getEndDate(), studentIds);
+        Map<Long, int[]> absences = loadAbsencesByStudent(schoolClass.getAcademicYear().getId(), term.getStartDate(), term.getEndDate(), studentIds);
 
         boolean canEditConduct = access.homeroom(p, classId);
 
@@ -941,6 +947,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
             StoredTermSummary sum = summaries.get(st.id());
             Map<String, StoredSubjectResult> sMap = subjectResultsByStudent.getOrDefault(st.id(), Map.of());
             int[] abs = absences.getOrDefault(st.id(), new int[]{0, 0});
+            boolean termLocked = sum != null && sum.lockedAt() != null;
 
             List<ClassSubjectSummaryDto> subjDtos = classSubjects.stream().map(m -> {
                 StoredSubjectResult sr = sMap.get(m.id());
@@ -954,8 +961,8 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                     sum == null ? null : sum.learningResult(),
                     sum == null ? null : sum.conductResult(),
                     sum == null ? null : sum.title(),
-                    sum != null && sum.excusedAbsences() != null ? sum.excusedAbsences() : abs[0],
-                    sum != null && sum.unexcusedAbsences() != null ? sum.unexcusedAbsences() : abs[1],
+                    termLocked && sum.excusedAbsences() != null ? sum.excusedAbsences() : abs[0],
+                    termLocked && sum.unexcusedAbsences() != null ? sum.unexcusedAbsences() : abs[1],
                     sum == null ? null : sum.homeroomComment(),
                     sum == null ? null : sum.lockedAt(),
                     sum == null ? 0L : sum.version(),
@@ -997,7 +1004,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
 
         String trimmedComment = input.homeroomComment() == null || input.homeroomComment().isBlank()
                 ? null : input.homeroomComment().trim();
-        Map<Long, int[]> absMap = loadAbsencesByStudent(classId, term.getStartDate(), term.getEndDate(), Set.of(studentId));
+        Map<Long, int[]> absMap = loadAbsencesByStudent(schoolClass.getAcademicYear().getId(), term.getStartDate(), term.getEndDate(), Set.of(studentId));
         int[] abs = absMap.getOrDefault(studentId, new int[]{0, 0});
 
         if (existing == null) {
@@ -1010,9 +1017,9 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         } else {
             int updated = jdbc.update("""
                     UPDATE student_term_results
-                    SET conduct_result = ?, homeroom_comment = ?, version = version + 1
+                    SET class_id = ?, conduct_result = ?, homeroom_comment = ?, version = version + 1
                     WHERE student_id = ? AND term_id = ? AND version = ?
-                    """, input.conductResult(), trimmedComment, studentId, term.getId(), currentVer);
+                    """, classId, input.conductResult(), trimmedComment, studentId, term.getId(), currentVer);
             if (updated != 1) {
                 throw new AppException(HttpStatus.CONFLICT, "STALE_VERSION", "Dữ liệu rèn luyện đã được người khác cập nhật");
             }
@@ -1283,7 +1290,8 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                            s.id, s.attempt, s.value, s.absence_type, s.comment_value
                     FROM scores s
                     JOIN assessments a ON a.id = s.assessment_id
-                    WHERE s.student_id = :studentId AND a.class_id = :classId AND a.term_id IN (:termIds)
+                    WHERE s.student_id = :studentId AND a.term_id IN (:termIds)
+                    ORDER BY (a.class_id = :classId) ASC, s.id ASC
                     """, new MapSqlParameterSource()
                             .addValue("studentId", student.getId())
                             .addValue("classId", schoolClass.getId())
@@ -1291,8 +1299,10 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                     (rs) -> {
                         long tId = rs.getLong(1);
                         String subId = rs.getString(2);
+                        termsWithAssessments.add(tId + ":" + subId);
                         if (rs.getBoolean(5)) {
                             publishedLegacySubjectTerms.add(tId + ":" + subId);
+                            publishedSlots.add(new SlotKey(tId, subId, rs.getString(3), rs.getInt(4)));
                         }
                         Score sc = Score.builder()
                                 .id(rs.getLong(6))
@@ -1417,9 +1427,14 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                         t.getId(), t.getTermNumber(), null, null, null, null, null, null,
                         ts == null ? 0L : ts.version(), null));
             } else {
+                int[] liveTermAbs = ts.lockedAt() != null ? null
+                        : loadAbsencesByStudent(year.getId(), t.getStartDate(), t.getEndDate(), Set.of(student.getId()))
+                        .getOrDefault(student.getId(), new int[]{0, 0});
                 termSummaryDtos.add(new TermSummaryDto(
                         t.getId(), t.getTermNumber(), ts.learningResult(), ts.conductResult(), ts.title(),
-                        ts.excusedAbsences(), ts.unexcusedAbsences(), ts.homeroomComment(), ts.version(), ts.lockedAt()));
+                        liveTermAbs != null ? liveTermAbs[0] : ts.excusedAbsences(),
+                        liveTermAbs != null ? liveTermAbs[1] : ts.unexcusedAbsences(),
+                        ts.homeroomComment(), ts.version(), ts.lockedAt()));
             }
         }
 
@@ -1428,8 +1443,21 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         if (annualRow == null || (publishedOnly && !allYearSubjectsPublished)) {
             annualDto = new AnnualSummaryDto(null, null, null, null, null, null, null, null, null, null);
         } else {
+            int[] liveYearAbs = annualRow.lockedAt() != null ? null
+                    : loadAbsencesByStudent(year.getId(), year.getStartDate(), year.getEndDate(), Set.of(student.getId()))
+                    .getOrDefault(student.getId(), new int[]{0, 0});
+            Integer effExcused = liveYearAbs != null ? liveYearAbs[0] : annualRow.excusedAbsences();
+            Integer effUnexcused = liveYearAbs != null ? liveYearAbs[1] : annualRow.unexcusedAbsences();
             String effPromo = annualRow.promotionStatus();
-            if ("REN_LUYEN_HE".equals(effPromo)
+            if (annualRow.lockedAt() == null && annualRow.learningResult() != null && annualRow.conductResult() != null) {
+                int totalAbs = (effExcused == null ? 0 : effExcused) + (effUnexcused == null ? 0 : effUnexcused);
+                Promotion livePromo = Tt22Calculator.promotion(
+                        Level.valueOf(annualRow.learningResult()),
+                        Level.valueOf(annualRow.conductResult()),
+                        totalAbs,
+                        rulesFor(year.getEndDate()).promotion());
+                effPromo = livePromo == null ? null : livePromo.name();
+            } else if ("REN_LUYEN_HE".equals(effPromo)
                     && "CHUA_DAT".equals(annualRow.learningResult())
                     && "CHUA_DAT".equals(annualRow.conductResult())) {
                 effPromo = Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI.name();
@@ -1441,7 +1469,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
             annualDto = new AnnualSummaryDto(
                     annualRow.learningResult(), annualRow.conductResult(), annualRow.title(),
                     effPromo, summerConduct, retest,
-                    annualRow.excusedAbsences(), annualRow.unexcusedAbsences(),
+                    effExcused, effUnexcused,
                     annualRow.homeroomComment(), annualRow.lockedAt());
         }
 
@@ -1596,23 +1624,32 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 studentId, academicYearId);
     }
 
-    private Map<Long, int[]> loadAbsencesByStudent(Long classId, LocalDate from, LocalDate to, Set<Long> studentIds) {
+    private Map<Long, int[]> loadAbsencesByStudent(Long academicYearId, LocalDate from, LocalDate to, Set<Long> studentIds) {
         if (studentIds.isEmpty()) {
             return Map.of();
         }
         Map<Long, int[]> map = new HashMap<>();
         namedJdbc.query("""
-                SELECT r.student_id,
-                       count(*) FILTER (WHERE r.status = 'EXCUSED_ABSENCE') AS excused,
-                       count(*) FILTER (WHERE r.status = 'UNEXCUSED_ABSENCE') AS unexcused
-                FROM attendance_records r
-                JOIN attendance_sessions s ON s.id = r.session_id
-                WHERE s.class_id = :classId
-                  AND s.session_date BETWEEN :fromDate AND :toDate
-                  AND r.student_id IN (:studentIds)
-                GROUP BY r.student_id
+                SELECT d.student_id,
+                       count(*) FILTER (WHERE d.day_status = 'EXCUSED_ABSENCE') AS excused,
+                       count(*) FILTER (WHERE d.day_status = 'UNEXCUSED_ABSENCE') AS unexcused
+                FROM (
+                    SELECT r.student_id,
+                           s.session_date,
+                           CASE WHEN bool_or(r.status = 'UNEXCUSED_ABSENCE') THEN 'UNEXCUSED_ABSENCE'
+                                ELSE 'EXCUSED_ABSENCE' END AS day_status
+                    FROM attendance_records r
+                    JOIN attendance_sessions s ON s.id = r.session_id
+                    JOIN classes c ON c.id = s.class_id
+                    WHERE c.academic_year_id = :academicYearId
+                      AND s.session_date BETWEEN :fromDate AND :toDate
+                      AND r.student_id IN (:studentIds)
+                      AND r.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE')
+                    GROUP BY r.student_id, s.session_date
+                ) d
+                GROUP BY d.student_id
                 """, new MapSqlParameterSource()
-                        .addValue("classId", classId)
+                        .addValue("academicYearId", academicYearId)
                         .addValue("fromDate", from)
                         .addValue("toDate", to)
                         .addValue("studentIds", studentIds),
