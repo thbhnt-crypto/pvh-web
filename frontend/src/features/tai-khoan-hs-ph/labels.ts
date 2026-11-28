@@ -48,9 +48,11 @@ export const LINK_STATUS_COLORS: Record<string, string> = {
 };
 
 export const LINK_SOURCE_LABELS: Record<string, string> = {
+  AUTO_FAMILY_RECORD: 'Hồ sơ gia đình',
   FAMILY_RECORD: 'Hồ sơ gia đình',
   EXCEL_IMPORT: 'Nhập Excel hàng loạt',
   PHONE_REGISTRATION: 'Phụ huynh tự đăng ký',
+  MANUAL_STAFF: 'Giáo vụ gắn thủ công',
   MANUAL: 'Giáo vụ gắn thủ công',
   SELF_REQUEST: 'Phụ huynh gửi yêu cầu',
 };
