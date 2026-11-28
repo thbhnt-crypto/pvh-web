@@ -13,7 +13,7 @@
 | Hạng mục | Lệnh / Phạm vi đo | Kết quả thực đo | Bằng chứng lưu trữ |
 |---|---|---|---|
 | **Backend Unit + Live Integration** | `mvnw test -DliveIntegration=true` trên DB trống riêng (`V1–V50`) | **`383 / 383` ĐẠT** (`0` lỗi, `0` bỏ qua; gồm `5/5` ca tích hợp M13 đọc thật file `mau-nhap-hoc-sinh-gia-dinh.xlsx` 40 dòng) | `reports/M13-REPORT.md` |
-| **Frontend Unit + Lint + Build** | `npx vitest run`, `npm run lint`, `npm run build` | **`182 / 182` ĐẠT** (`34/34` tệp, gồm `7` test M13); `oxlint` **`0` lỗi / `0` cảnh báo** (`421` tệp); `tsc -b && vite build` đạt **`3.784` modules** | `reports/M13-REPORT.md`, `BIEN-BAN-NGHIEM-THU.md` |
+| **Frontend Unit + Lint + Build** | `npx vitest run`, `npm run lint`, `npm run build` | **`182 / 182` ĐẠT** (`34/34` tệp, gồm `7` test M13); `oxlint` **`0` lỗi** (`0` cảnh báo trên tệp mới/M13; `13` cảnh báo nền có sẵn trên `421` tệp); `tsc -b && vite build` đạt **`3.784` modules** | `reports/M13-REPORT.md`, `BIEN-BAN-NGHIEM-THU.md` |
 | **Playwright E2E trình duyệt** | KH1–KH4 (Edge `34/34` + Chrome `13/13`) + **KH5, KH6 & M13** (`15` kịch bản, `--workers=1`) | **`54 / 54` ca E2E KH5+KH6+M13 ĐẠT** (`50/50` KH5–KH6 + **`4/4` M13** `27,3s`; `0` lỗi, `0` tràn ngang `1440`/`390`, `0` rác DB) | `reports/NT-6-UI-EVIDENCE-REPORT.md`, `reports/M13-REPORT.md` |
 | **Dữ liệu mô phỏng 2 vòng (`V50`)** | `seed_demo_school.py --reset` + `--verify` liên tiếp **2 vòng** trên `thptphanvanhon_demo` | **Vòng 1: `56/56` PASS · Vòng 2: `56/56` PASS** (`EXACT_FULL_JSON_EQUAL = True`, `77/77` bảng nền + `M10`/`M11`/`M12A`/`M12B`/`M13` trùng 100% SHA-256; `M13 = 5ed7caaff376fa2fe6f0acec615ec8373ed4bd6bff3df2d03731523932593a18`; `0` rác `KT-`) | `evidence/M13/m13-seed-two-round.json`, `evidence/NT-6/claude-qc-final-summary.md` |
 | **Kiểm thử CSDL NT-6 Phần B** | Clean `V1→V49`, nâng cấp `V35→V49`, `435` FK (V49) → `438` FK (V50), `35` quy tắc nghiệp vụ, `39` `EXPLAIN (ANALYZE, BUFFERS)`, `pg_dump`/`pg_restore` | Clean `48/48` (`3,20 s`) + `V50` (`t`); nâng cấp bảo toàn `138/138` bảng V35 (`0` mất dòng); **`0/435` FK mồ côi**; **`35/35` quy tắc `0` vi phạm**; **`39/39` EXPLAIN max `4,942 ms`** (`< 200 ms`); backup/restore `196/196` bảng khớp 100% | `reports/NT-6-DB-REPORT.md`, `evidence/NT-6/db/` |
@@ -64,7 +64,7 @@
 > **Địa chỉ truy cập duy nhất sau khi khởi động (`native-demo.ps1 -Action Start -SkipBuild`):**
 > - **Cổng trường công khai:** `http://127.0.0.1:5173/` · **Thư viện số:** `http://127.0.0.1:5173/thu-vien-so/` · **Đăng nhập nội bộ:** `http://127.0.0.1:5173/login`
 > - **Kích hoạt tài khoản lần đầu:** `http://127.0.0.1:5173/kich-hoat-tai-khoan` · **Phụ huynh tự đăng ký OTP:** `http://127.0.0.1:5173/dang-ky-phu-huynh`
-> - **Thư viện ảnh & 17 video minh chứng nghiệm thu:** `http://127.0.0.1:5173/nghiem-thu/` · **Hộp thư mô phỏng Mailpit:** `http://127.0.0.1:8025/`
+> - **Thư viện ảnh & 18 video minh chứng nghiệm thu (gồm `DEMO-18` 16 quyền đăng nhập):** `http://127.0.0.1:5173/nghiem-thu/` · **Hộp thư mô phỏng Mailpit:** `http://127.0.0.1:8025/`
 > - **Mật khẩu demo chung:** `Demo@2026` (riêng `admin` kỹ thuật dùng `Admin@123456`). Xem đủ 16 vai trò và cặp anh/chị em tại `TAI-KHOAN-DEMO.md` và chi tiết từng bước + 20 ảnh minh họa tại `HUONG-DAN-SU-DUNG.pdf`.
 
 | Vai trò | Tài khoản demo mẫu (M13 / bí danh cũ) | Đường dẫn chính | Các thao tác nghiệp vụ chính | Giới hạn quyền & Lưu ý bảo mật |
