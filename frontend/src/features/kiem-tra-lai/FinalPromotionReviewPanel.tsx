@@ -116,7 +116,7 @@ export const FinalPromotionReviewPanel: React.FC<FinalPromotionReviewPanelProps>
     setPreviewError(null);
     setModalError(null);
     form.setFieldsValue({
-      reason: `Chốt xét lại kết quả sau kỳ nghỉ hè năm học ${academicYearName} theo Điều 12, 13, 14 Thông tư 22/2021/TT-BGDĐT.`,
+      reason: `Chốt xét lại kết quả sau kỳ nghỉ hè năm học ${academicYearName} theo Điều 12–14 Thông tư 22/2021/TT-BGDĐT (sửa đổi bởi Thông tư 89/2026/TT-BGDĐT, hiệu lực 01/12/2026).`,
     });
     if (access.canPreviewFinalize) {
       previewMutation.mutate(item);

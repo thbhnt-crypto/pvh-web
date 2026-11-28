@@ -727,13 +727,13 @@ test.describe('Phần G — Video Demo 12 bước dữ liệu trường thật 5
     );
 
     // =========================================================================
-    // BƯỚC 8: TỔ TRƯỞNG TOÁN (demo_school_staff_0001) — Kế hoạch tổ, 6 biên bản họp TT32 & Duyệt đề chia sẻ
+    // BƯỚC 8: TỔ TRƯỞNG TOÁN (demo_school_staff_0001) — Kế hoạch tổ, 6 biên bản họp TT15/2026 & Duyệt đề chia sẻ
     // =========================================================================
     await recordStepSegment(
       browser,
       8,
       'Tổ trưởng Tổ Toán (Đỗ Ngọc Anh)',
-      'Quản lý Tổ Toán: Kế hoạch chuyên môn, 6 Biên bản họp định kỳ (TT32) & Duyệt đề GV chia sẻ',
+      'Quản lý Tổ Toán: Kế hoạch chuyên môn, 6 Biên bản họp định kỳ (TT15/2026) & Duyệt đề GV chia sẻ',
       async (page) => {
         await loginSmooth(
           page,
@@ -756,7 +756,7 @@ test.describe('Phần G — Video Demo 12 bước dữ liệu trường thật 5
         await expect(page.getByText('Chưa điểm danh').first()).toBeVisible({ timeout: 15000 });
         await caption(
           page,
-          '6 buổi họp đã hoàn thành đủ biên bản (2 tuần/lần theo TT32 Điều 14.3) & buổi sắp tới gắn nhãn Chưa điểm danh',
+          '6 buổi họp đã hoàn thành đủ biên bản (2 tuần/lần theo khoản 3 Điều 13 Thông tư 15/2026/TT-BGDĐT) & buổi sắp tới gắn nhãn Chưa điểm danh',
           1600,
         );
 
@@ -1078,7 +1078,7 @@ test.describe('Phần G — Video Demo 12 bước dữ liệu trường thật 5
                 <tr><th>Hạng mục kiểm tra nghiệm thu</th><th>Phạm vi đối chiếu độc lập</th><th>Kết quả</th></tr>
               </thead>
               <tbody>
-                <tr><td>Kiểm tra dữ liệu SQL (<code>verify-demo-school.sql</code>)</td><td>DL-01 → DL-18 (Hồ sơ, Điểm TT22, TKB, Họp tổ TT32, Thư viện, PII = 0)</td><td class="pass">18/18 ĐẠT</td></tr>
+                <tr><td>Kiểm tra dữ liệu SQL (<code>verify-demo-school.sql</code>)</td><td>DL-01 → DL-18 (Hồ sơ, Điểm TT22, TKB, Họp tổ TT15/2026, Thư viện, PII = 0)</td><td class="pass">18/18 ĐẠT</td></tr>
                 <tr><td>Kiểm thử Backend &amp; Tải 50 người dùng đồng thời</td><td>314/314 JUnit + Live Suite · 14 vai trò (260 PASS) · p95 = 51,09 ms (0 lỗi 5xx)</td><td class="pass">314/314 PASS</td></tr>
                 <tr><td>Kiểm thử Frontend Unit (Vitest ×2) &amp; Build</td><td>TypeScript strict, ESLint 0 lỗi, 99/99 unit tests</td><td class="pass">99/99 PASS</td></tr>
                 <tr><td>Kiểm thử E2E Trình duyệt (Playwright Edge + Chrome)</td><td>12 bước Video trường thật, 32/32 CRUD, mọi trang 1440 &amp; 390, 470+ ảnh minh chứng</td><td class="pass">HOÀN TẤT</td></tr>

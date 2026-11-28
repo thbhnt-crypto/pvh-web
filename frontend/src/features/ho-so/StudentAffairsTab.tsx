@@ -660,7 +660,7 @@ export const StudentAffairsTab: React.FC<StudentAffairsTabProps> = ({
           </Form.Item>
           <Form.Item
             name="form"
-            label="Hình thức xử lý kỷ luật (Thông tư 32/2020/TT-BGDĐT)"
+            label="Hình thức xử lý kỷ luật (Thông tư 15/2026/TT-BGDĐT)"
             rules={[{ required: true, message: 'Chọn hình thức kỷ luật' }]}
           >
             <Select

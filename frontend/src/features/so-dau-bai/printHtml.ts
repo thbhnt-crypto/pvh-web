@@ -17,7 +17,7 @@ export interface BuildTeachingSchedulePrintParams {
 }
 
 /**
- * Kết xuất HTML bản in A4 khổ ngang chuẩn hồ sơ chuyên môn nhà trường (Thông tư 32/2020/TT-BGDĐT).
+ * Kết xuất HTML bản in A4 khổ ngang chuẩn hồ sơ chuyên môn nhà trường (Thông tư 15/2026/TT-BGDĐT).
  * Mọi giá trị động đều đi qua `escapeHtml(...)` để triệt tiêu 100% nguy cơ XSS trong `<iframe srcDoc>`.
  */
 export function buildTeachingSchedulePrintHtml(params: BuildTeachingSchedulePrintParams): string {

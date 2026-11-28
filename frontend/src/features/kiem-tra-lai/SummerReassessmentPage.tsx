@@ -183,7 +183,7 @@ const PersonalLookupView: React.FC<{
             showIcon
             icon={<CheckCircle2 size={18} />}
             message="Học sinh không thuộc diện kiểm tra lại hoặc rèn luyện trong kỳ nghỉ hè"
-            description={`Năm học ${academicYearName}, học sinh ${studentName} không có hồ sơ kiểm tra lại hay rèn luyện hè theo Điều 12–14 Thông tư 22/2021/TT-BGDĐT.`}
+            description={`Năm học ${academicYearName}, học sinh ${studentName} không có hồ sơ kiểm tra lại hay rèn luyện hè theo Điều 12–14 Thông tư 22/2021/TT-BGDĐT (sửa đổi bởi Thông tư 89/2026/TT-BGDĐT, hiệu lực từ 01/12/2026).`}
           />
         ) : (
           <Space direction="vertical" size="middle" style={{ width: '100%' }}>
@@ -426,7 +426,7 @@ export const SummerReassessmentPage: React.FC = () => {
         <UnifiedAccessResult
           status="403"
           title="403 — Không có quyền truy cập"
-          subTitle="Phân hệ Kiểm tra lại & Rèn luyện trong hè (Điều 13–14 Thông tư 22) chỉ dành cho Ban Giám hiệu, Giáo vụ, Giáo viên chủ nhiệm, Giáo viên bộ môn, Học sinh và Phụ huynh."
+          subTitle="Phân hệ Kiểm tra lại & Rèn luyện trong hè (Điều 12–14 Thông tư 22/2021/TT-BGDĐT, sửa đổi bởi Thông tư 89/2026/TT-BGDĐT hiệu lực 01/12/2026) chỉ dành cho Ban Giám hiệu, Giáo vụ, Giáo viên chủ nhiệm, Giáo viên bộ môn, Học sinh và Phụ huynh."
         />
       </div>
     );

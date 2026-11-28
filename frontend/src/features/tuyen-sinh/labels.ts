@@ -9,7 +9,7 @@ import type {
   SyncExecutionStatus,
 } from './types';
 
-/** Trần sĩ số mỗi lớp THPT theo Điều lệ trường (TT32/2020) & điều kiện duyệt #3 */
+/** Trần sĩ số mỗi lớp THPT theo khoản 3 Điều 16 Điều lệ trường (Thông tư 15/2026/TT-BGDĐT) & điều kiện duyệt #3 */
 export const MAX_CLASS_SIZE = 45;
 
 /** Độ lệch sĩ số tối đa giữa các lớp theo hợp đồng M10 */

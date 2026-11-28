@@ -397,7 +397,7 @@ export const ReExamScoreEntryPanel: React.FC<ReExamScoreEntryPanelProps> = ({
       <Alert
         type="info"
         showIcon
-        message="Quy tắc nhập điểm kiểm tra lại & thay thế kết quả môn học (Điều 14 Thông tư 22/2021)"
+        message="Quy tắc nhập điểm kiểm tra lại & thay thế kết quả môn học (Điều 14 Thông tư 22/2021/TT-BGDĐT, sửa đổi bởi Thông tư 89/2026/TT-BGDĐT, hiệu lực 01/12/2026)"
         description={TT22_ARTICLE_14_CITATION}
       />
 
