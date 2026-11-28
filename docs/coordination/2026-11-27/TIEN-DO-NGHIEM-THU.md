@@ -91,13 +91,14 @@ Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy th
 2. Bảng tính tay 5 HS mẫu (DT-03).
 3. Cột ĐĐGtx của **cụm chuyên đề học tập** đặt ở học kỳ nào (mặc định cả HK1 và HK2; đổi được trong `grading_rules`).
 
-## KH5 + KH6 (cập nhật 28/11 17:25)
+## KH5 + KH6 (cập nhật 28/11 17:45)
 | Mốc | Nội dung | Giao diện (AGY) | Backend/dữ liệu (AGY-BE) | Claude QC | Trạng thái |
 |---|---|---|---|---|---|
 | M7 | Nhập/xuất Excel + DT-03 | ✅ 111/111 | ✅ 322/322 | ✅ khứ hồi, 409, nạp lại DL-01..18 | **XONG 14:08** |
 | MAI | Trợ lý AI 3 tầng + Gemini | ✅ 115/115 | ✅ 325/325 (MAI-R2) | ✅ 36 câu/7 vai trò đạt; 3 việc nhỏ không chặn | **XONG 17:25** |
 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | 🟡 AGY bắt đầu 15:46 | ⬜ sau MAI-R2 | ⬜ | hạn 18:15 |
 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | ⬜ | ⬜ | ⬜ | hạn 19:00 |
-| M10–M11 | KH6 Mức 1: tuyển sinh + xếp lớp, kết chuyển năm, kiểm tra lại/rèn luyện hè, tốt nghiệp | ⬜ | ⬜ | ⬜ | theo KH6 |
+| M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2), kết chuyển năm | 🟡 AGY làm trước UI từ 17:42 | ✅ Codex 340/340 (chưa gộp, chờ M8) | 🟡 QC sơ bộ đạt, 1 lỗi reset | song song |
+| M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | ⬜ | 🟡 Codex bắt đầu 17:45 | ⬜ | song song |
 | M12 gọn | KH6 Mức 2+3 (8 phân hệ, gộp M13, bản gọn) | ⬜ | ⬜ | ⬜ | ~2,5 giờ |
 | NT-6 | Ảnh minh chứng lại + kiểm thử CSDL | ⬜ | ⬜ | ⬜ | sau M12 gọn |

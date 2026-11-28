@@ -674,7 +674,15 @@ public class PersonalToolsService {
             return Optional.of(answerStudentLibrary(targetStudentId, stuLabel, viewer));
         }
 
-        // (6) Đề ôn tập / bài kiểm tra trực tuyến được giao
+        // (6) Kỳ thi tập trung / Số báo danh / Phòng thi
+        if (AiTextUtils.containsAny(norm,
+                "so bao danh", "phong thi", "lich thi tap trung", "lich thi cuoi ky", "lich thi giua ky", "the du thi")
+                && !AiTextUtils.containsAny(norm, "trac nghiem", "truc tuyen", "ngan hang de")) {
+            recordPersonalReadAudit(viewer, "STUDENT_CENTRALIZED_EXAMS", targetStudentId);
+            return Optional.of(answerStudentCentralizedExam(targetStudentId, stuLabel, curTerm, viewer));
+        }
+
+        // (7) Đề ôn tập / bài kiểm tra trực tuyến được giao
         if (AiTextUtils.containsAny(norm,
                 "de on tap", "bai tap", "de thi", "ngan hang de", "de duoc giao", "trac nghiem", "kiem tra truc tuyen")) {
             recordPersonalReadAudit(viewer, "STUDENT_EXAMS", targetStudentId);
@@ -1179,6 +1187,18 @@ public class PersonalToolsService {
             return Optional.of(answerTeacherDepartmentPlans(curYear, viewer));
         }
 
+        // (5) Lịch coi thi tập trung của giáo viên
+        if (AiTextUtils.containsAny(norm, "lich coi thi", "ca coi thi", "phan cong coi thi", "coi thi tap trung")) {
+            recordPersonalReadAudit(viewer, "TEACHER_PROCTORING", null);
+            return Optional.of(answerTeacherProctoring(curTerm, viewer));
+        }
+
+        // (6) Sổ đầu bài cá nhân chưa ghi / chưa ký
+        if (AiTextUtils.containsAny(norm, "so dau bai", "tiet chua ghi", "tiet chua ky", "lich bao giang")) {
+            recordPersonalReadAudit(viewer, "TEACHER_LESSON_LOGS", null);
+            return Optional.of(answerTeacherLessonLogs(curTerm, viewer));
+        }
+
         return Optional.empty();
     }
 
@@ -1615,6 +1635,120 @@ public class PersonalToolsService {
         return Optional.of(personalAnswer(msg, table, viewer));
     }
 
+    private AiService.Answer answerStudentCentralizedExam(
+            Long studentId, String stuLabel, Term curTerm, UserPrincipal viewer) {
+        if (curTerm == null) {
+            return personalAnswer("Hiện chưa có học kỳ đang hoạt động để tra cứu kỳ thi tập trung.", null, viewer);
+        }
+        List<Map<String, Object>> sessions = jdbc.queryForList("""
+                SELECT es.id, es.name, es.exam_type, es.status, er.registration_no
+                FROM exam_registrations er
+                JOIN exam_sessions es ON es.id = er.session_id
+                WHERE er.student_id = ? AND es.term_id = ? AND es.status <> 'DRAFT'
+                ORDER BY es.start_date DESC, es.id DESC
+                LIMIT 1
+                """, studentId, curTerm.getId());
+        if (sessions.isEmpty()) {
+            return personalAnswer("Hiện chưa có lịch thi tập trung hoặc số báo danh của **" + stuLabel + "** trong học kỳ này.", null, viewer);
+        }
+        long sessionId = ((Number) sessions.getFirst().get("id")).longValue();
+        String sessionName = String.valueOf(sessions.getFirst().get("name"));
+        String sbd = String.valueOf(sessions.getFirst().get("registration_no"));
+
+        List<Map<String, Object>> slots = jdbc.queryForList("""
+                SELECT s.name AS subject_name, sch.exam_date, sch.start_time, sch.end_time,
+                       rm.name AS room_name, ec.seat_col, ec.seat_row, ec.seat_no
+                FROM exam_candidates ec
+                JOIN exam_schedules sch ON sch.id = ec.schedule_id
+                JOIN subjects s ON s.id = sch.subject_id
+                JOIN exam_rooms er ON er.id = ec.exam_room_id
+                JOIN rooms rm ON rm.id = er.room_id
+                WHERE ec.session_id = ? AND ec.student_id = ?
+                ORDER BY sch.exam_date ASC, sch.start_time ASC
+                """, sessionId, studentId);
+
+        List<List<String>> rows = new ArrayList<>();
+        StringBuilder sb = new StringBuilder();
+        sb.append("Thông tin dự thi **").append(sessionName).append("** của **").append(stuLabel)
+                .append("** — Số báo danh: **`").append(sbd).append("`** (**").append(slots.size()).append(" môn thi**):\n");
+        for (Map<String, Object> sl : slots) {
+            String dateStr = AiTextUtils.formatVnDateObj(sl.get("exam_date"));
+            String timeStr = String.valueOf(sl.get("start_time")).substring(0, 5) + " - " + String.valueOf(sl.get("end_time")).substring(0, 5);
+            String seatStr = "D" + sl.get("seat_col") + "-B" + sl.get("seat_row") + " (Ghế " + sl.get("seat_no") + ")";
+            rows.add(List.of(String.valueOf(sl.get("subject_name")), dateStr, timeStr, String.valueOf(sl.get("room_name")), seatStr));
+            if (rows.size() <= 5) {
+                sb.append("• **").append(sl.get("subject_name")).append("**: ngày **").append(dateStr)
+                        .append("** (").append(timeStr).append(") — ").append(sl.get("room_name"))
+                        .append(", vị trí **").append(seatStr).append("**\n");
+            }
+        }
+        AiService.StructuredData table = rows.isEmpty() ? null : new AiService.StructuredData(
+                "TABLE", sessionName + " — SBD " + sbd,
+                List.of("Môn thi", "Ngày thi", "Giờ thi", "Phòng thi", "Vị trí ghế"), rows, List.of());
+        return personalAnswer(sb.toString().trim(), table, viewer);
+    }
+
+    private AiService.Answer answerTeacherProctoring(Term curTerm, UserPrincipal viewer) {
+        if (curTerm == null) {
+            return personalAnswer("Hiện chưa có học kỳ đang hoạt động để tra cứu lịch coi thi.", null, viewer);
+        }
+        List<Map<String, Object>> duties = jdbc.queryForList("""
+                SELECT es.name AS session_name, sch.exam_date, sch.start_time, sch.end_time,
+                       sch.grade, s.name AS subject_name, rm.name AS room_name, erp.proctor_slot
+                FROM exam_room_proctors erp
+                JOIN exam_rooms er ON er.id = erp.exam_room_id
+                JOIN exam_schedules sch ON sch.id = er.schedule_id
+                JOIN exam_sessions es ON es.id = er.session_id
+                JOIN subjects s ON s.id = sch.subject_id
+                JOIN rooms rm ON rm.id = er.room_id
+                WHERE erp.teacher_id = ? AND es.term_id = ?
+                ORDER BY sch.exam_date DESC, sch.start_time ASC
+                LIMIT 20
+                """, viewer.getId(), curTerm.getId());
+        if (duties.isEmpty()) {
+            return personalAnswer("Thầy/cô hiện chưa có phân công coi thi tập trung nào trong học kỳ này.", null, viewer);
+        }
+        List<List<String>> rows = new ArrayList<>();
+        for (Map<String, Object> d : duties) {
+            String dateStr = AiTextUtils.formatVnDateObj(d.get("exam_date"));
+            String timeStr = String.valueOf(d.get("start_time")).substring(0, 5) + " - " + String.valueOf(d.get("end_time")).substring(0, 5);
+            String roleStr = ((Number) d.get("proctor_slot")).intValue() == 1 ? "Giám thị 1" : "Giám thị 2";
+            rows.add(List.of(String.valueOf(d.get("session_name")), dateStr, timeStr,
+                    String.valueOf(d.get("room_name")), d.get("subject_name") + " (Khối " + d.get("grade") + ")", roleStr));
+        }
+        String msg = "Thầy/cô có **" + duties.size() + " ca coi thi tập trung** được phân công trong học kỳ hiện tại.";
+        var table = new AiService.StructuredData(
+                "TABLE", "Phân công coi thi tập trung của giáo viên",
+                List.of("Kỳ thi", "Ngày thi", "Khung giờ", "Phòng thi", "Môn / Khối", "Vai trò"), rows, List.of());
+        return personalAnswer(msg, table, viewer);
+    }
+
+    private AiService.Answer answerTeacherLessonLogs(Term curTerm, UserPrincipal viewer) {
+        if (curTerm == null) {
+            return personalAnswer("Hiện chưa có học kỳ đang hoạt động để tra cứu sổ đầu bài.", null, viewer);
+        }
+        Map<String, Object> counts = jdbc.queryForMap("""
+                SELECT count(*) AS total_cnt,
+                       count(*) FILTER (WHERE status = 'SIGNED') AS signed_cnt,
+                       count(*) FILTER (WHERE status = 'RECORDED') AS recorded_cnt,
+                       count(*) FILTER (WHERE status = 'PENDING') AS pending_cnt
+                FROM lesson_logs
+                WHERE term_id = ? AND COALESCE(actual_teacher_id, scheduled_teacher_id) = ?
+                """, curTerm.getId(), viewer.getId());
+        int total = ((Number) counts.get("total_cnt")).intValue();
+        int signed = ((Number) counts.get("signed_cnt")).intValue();
+        int recorded = ((Number) counts.get("recorded_cnt")).intValue();
+        int pending = ((Number) counts.get("pending_cnt")).intValue();
+        String msg = "Tổng hợp Sổ đầu bài điện tử của thầy/cô trong học kỳ hiện tại: tổng **" + total + " tiết**, đã ký **"
+                + signed + " tiết**, đã ghi chưa ký **" + recorded + " tiết**, chưa ghi bài **" + pending + " tiết**.";
+        var metrics = new AiService.StructuredData("METRICS", "Tiến độ Sổ đầu bài cá nhân", List.of(), List.of(), List.of(
+                new AiService.MetricItem("Tổng số tiết", total + " tiết", null),
+                new AiService.MetricItem("Đã ký sổ", signed + " tiết", null),
+                new AiService.MetricItem("Đã ghi (chưa ký)", recorded + " tiết", null),
+                new AiService.MetricItem("Chưa ghi bài", pending + " tiết", null)));
+        return personalAnswer(msg, metrics, viewer);
+    }
+
     // --- 1D. Thủ thư ---
 
     private AiService.Answer answerLibrarianOverview(UserPrincipal viewer) {
@@ -1686,7 +1820,7 @@ public class PersonalToolsService {
     private static boolean isPersonalOrSchoolLiveIntent(String norm) {
         return AiTextUtils.containsAny(norm,
                 "cua em", "cua toi", "cua con", "em hoc", "con toi", "lop chu nhiem", "lich day",
-                "tiet day", "day tiet", "toi day",
+                "tiet day", "day tiet", "toi day", "lich coi thi", "ca coi thi", "so dau bai", "so bao danh", "phong thi",
                 "sach em", "sach dang muon", "khi nao het han", "han tra", "nghi bao nhieu", "vang bao nhieu",
                 "de on tap", "de duoc giao", "ti le chuyen can", "si so", "pho hoc luc", "pho ket qua", "so diem",
                 "ke hoach to", "yeu cau cho duyet", "hom nay", "ngay mai", "hoc ba nam truoc", "hoc ba nam hoc truoc",

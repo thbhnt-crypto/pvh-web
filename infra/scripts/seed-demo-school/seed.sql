@@ -1214,6 +1214,1267 @@ JOIN qb_questions q ON q.source = sans.q_source AND q.source_ref = sans.q_source
 LEFT JOIN ds_user_map gu ON gu.username = sans.graded_by
 ON CONFLICT (attempt_id, question_id) DO NOTHING;
 
+-- 11A. Persist M8 V36 PPCT (linked to lib_textbooks thong-nhat), 13 Lesson Log Weeks, Lesson Logs, Period Absences & Unlock Requests
+INSERT INTO curriculum_lessons (subject_id, grade, term_number, lesson_no, chapter_title, lesson_title, notes)
+SELECT
+    s.id,
+    g.grade::smallint,
+    t.term_no::smallint,
+    n.seq::smallint,
+    LEFT(
+        'Chủ đề ' || (((n.seq - 1) / 6) + 1) || ' — '
+        || COALESCE(tb.title, s.name || ' ' || g.grade),
+        200
+    ),
+    LEFT(
+        'Tiết ' || n.seq || ': ' || COALESCE(tb.title, s.name || ' lớp ' || g.grade)
+        || ' — Bài ' || (((n.seq - 1) % 6) + 1)
+        || ' (minh họa — cần tổ chuyên môn cập nhật PPCT)',
+        300
+    ),
+    CASE
+        WHEN tb.title IS NOT NULL THEN LEFT('Theo đầu sách thư viện: ' || tb.title || ' (' || tb.publisher || ') — minh họa, cần tổ chuyên môn cập nhật PPCT.', 500)
+        ELSE 'Tên bài minh họa — cần tổ chuyên môn cập nhật PPCT.'
+    END
+FROM subjects s
+CROSS JOIN (VALUES (10), (11), (12)) AS g(grade)
+CROSS JOIN (VALUES (1), (2)) AS t(term_no)
+LEFT JOIN LATERAL (
+    SELECT lt.title, lt.publisher
+    FROM lib_textbooks lt
+    WHERE lt.subject_id = s.id
+      AND lt.grade = g.grade
+      AND lt.series = 'thong-nhat'
+    ORDER BY lt.ordinal ASC, lt.id ASC
+    LIMIT 1
+) tb ON TRUE
+CROSS JOIN LATERAL generate_series(1, GREATEST(18, COALESCE(s.periods_per_week, 2) * 18)) AS n(seq)
+WHERE s.id <> 'CHUYEN_DE'
+ON CONFLICT (subject_id, grade, term_number, lesson_no) DO UPDATE SET
+    chapter_title = EXCLUDED.chapter_title,
+    lesson_title = EXCLUDED.lesson_title,
+    notes = EXCLUDED.notes
+WHERE curriculum_lessons.chapter_title IS DISTINCT FROM EXCLUDED.chapter_title
+   OR curriculum_lessons.lesson_title IS DISTINCT FROM EXCLUDED.lesson_title
+   OR curriculum_lessons.notes IS DISTINCT FROM EXCLUDED.notes;
+
+CREATE TEMP TABLE m8_target_classes ON COMMIT DROP AS
+SELECT
+    (row_number() OVER (ORDER BY c.name COLLATE "C") - 1)::int AS cls_idx,
+    c.id AS class_id,
+    c.name AS class_name,
+    c.grade_level,
+    c.session AS class_session,
+    c.room_id,
+    c.academic_year_id,
+    t.id AS term_id
+FROM classes c
+JOIN academic_years ay ON ay.id = c.academic_year_id
+JOIN terms t ON t.academic_year_id = ay.id AND t.term_number = 1
+WHERE extract(year FROM ay.start_date)::int = 2026
+  AND c.room_number ~ '^DS-R(0[1-9]|1[0-2])$'
+  AND c.name ~ '^(10|11|12)A[1-4]$';
+CREATE UNIQUE INDEX ON m8_target_classes(class_id);
+
+-- 13 ISO weeks per class (156 rows): Week 1 = Sat 2026-09-05; Weeks 2..13 = 2026-09-07..2026-11-28
+INSERT INTO lesson_log_weeks (
+    class_id, term_id, week_number, week_start, week_end, status,
+    homeroom_note, approved_by, approved_at, review_notes,
+    reopened_by, reopened_at, reopen_reason, version
+)
+SELECT
+    tc.class_id,
+    tc.term_id,
+    w.wk::smallint,
+    CASE WHEN w.wk = 1 THEN DATE '2026-09-05' ELSE DATE '2026-09-07' + ((w.wk - 2) * 7) END,
+    CASE WHEN w.wk = 1 THEN DATE '2026-09-05' ELSE DATE '2026-09-07' + ((w.wk - 2) * 7) + 5 END,
+    CASE WHEN w.wk <= 11 THEN 'APPROVED' ELSE 'OPEN' END,
+    CASE
+        WHEN w.wk <= 12 THEN 'Sĩ số và nề nếp học tập lớp ' || tc.class_name || ' tuần ' || w.wk || ' ổn định, thực hiện nghiêm nội quy.'
+        ELSE NULL
+    END,
+    CASE WHEN w.wk <= 11 THEN (
+        SELECT u.id
+        FROM users u
+        JOIN staff_profiles sp ON sp.user_id = u.id
+        WHERE sp.staff_code LIKE 'DS-CB-%' AND sp.position = 'PHO_HIEU_TRUONG'
+        ORDER BY u.username COLLATE "C"
+        LIMIT 1
+    ) END,
+    CASE WHEN w.wk <= 11 THEN (
+        ((CASE WHEN w.wk = 1 THEN DATE '2026-09-05' ELSE DATE '2026-09-07' + ((w.wk - 2) * 7) + 5 END + 2)::timestamp + time '09:00')
+        AT TIME ZONE 'Asia/Ho_Chi_Minh'
+    ) END,
+    CASE WHEN w.wk <= 11 THEN 'Đủ chữ ký giáo viên bộ môn và nhận xét nề nếp tuần ' || w.wk || '.' END,
+    NULL,
+    NULL,
+    NULL,
+    CASE WHEN w.wk <= 11 THEN 1 ELSE 0 END
+FROM m8_target_classes tc
+CROSS JOIN generate_series(1, 13) AS w(wk)
+ORDER BY tc.class_name COLLATE "C", w.wk
+ON CONFLICT (class_id, term_id, week_number) DO UPDATE SET
+    week_start = EXCLUDED.week_start,
+    week_end = EXCLUDED.week_end,
+    status = EXCLUDED.status,
+    homeroom_note = EXCLUDED.homeroom_note,
+    approved_by = EXCLUDED.approved_by,
+    approved_at = EXCLUDED.approved_at,
+    review_notes = EXCLUDED.review_notes,
+    reopened_by = NULL,
+    reopened_at = NULL,
+    reopen_reason = NULL,
+    version = EXCLUDED.version;
+
+CREATE TEMP TABLE m8_stage_logs (
+    term_id bigint NOT NULL,
+    class_id bigint NOT NULL,
+    class_name varchar(32) NOT NULL,
+    grade_level int NOT NULL,
+    week_id bigint NOT NULL,
+    week_number smallint NOT NULL,
+    week_start date NOT NULL,
+    lesson_date date NOT NULL,
+    day_of_week smallint NOT NULL,
+    session varchar(10) NOT NULL,
+    period_no smallint NOT NULL,
+    timetable_entry_id bigint,
+    subject_id varchar(32) NOT NULL,
+    kind varchar(12) NOT NULL,
+    lesson_mode varchar(16) NOT NULL,
+    scheduled_teacher_id bigint,
+    actual_teacher_id bigint,
+    room_id bigint,
+    substitute_reason varchar(500),
+    status varchar(16) NOT NULL,
+    PRIMARY KEY (class_id, lesson_date, session, period_no)
+) ON COMMIT DROP;
+
+-- Base 4,235 regular slots (59 on Sat 2026-09-05 + 12 full weeks * 12 classes * 29 periods = 4,176)
+INSERT INTO m8_stage_logs (
+    term_id, class_id, class_name, grade_level, week_id, week_number, week_start,
+    lesson_date, day_of_week, session, period_no, timetable_entry_id, subject_id,
+    kind, lesson_mode, scheduled_teacher_id, actual_teacher_id, room_id,
+    substitute_reason, status
+)
+SELECT
+    tc.term_id,
+    tc.class_id,
+    tc.class_name,
+    tc.grade_level,
+    w.id,
+    w.week_number,
+    w.week_start,
+    (date_trunc('week', w.week_start)::date + (te.day_of_week - 1)),
+    te.day_of_week,
+    te.session,
+    te.period_no,
+    te.id,
+    te.subject_id,
+    te.kind,
+    'REGULAR',
+    te.teacher_id,
+    te.teacher_id,
+    te.room_id,
+    NULL,
+    'SIGNED'
+FROM m8_target_classes tc
+JOIN lesson_log_weeks w ON w.class_id = tc.class_id AND w.term_id = tc.term_id AND w.week_number BETWEEN 1 AND 13
+JOIN timetable_versions tv ON tv.term_id = tc.term_id AND tv.name = 'DS-TKB-HK1-2026' AND tv.status = 'PUBLISHED'
+JOIN timetable_entries te ON te.version_id = tv.id AND te.class_id = tc.class_id
+WHERE (date_trunc('week', w.week_start)::date + (te.day_of_week - 1)) BETWEEN w.week_start AND w.week_end;
+
+-- Add 12 deterministic MAKEUP slots in free period 5 (1 per class across Weeks 3..12, 12 distinct dates)
+INSERT INTO m8_stage_logs (
+    term_id, class_id, class_name, grade_level, week_id, week_number, week_start,
+    lesson_date, day_of_week, session, period_no, timetable_entry_id, subject_id,
+    kind, lesson_mode, scheduled_teacher_id, actual_teacher_id, room_id,
+    substitute_reason, status
+)
+SELECT
+    mk.term_id,
+    mk.class_id,
+    mk.class_name,
+    mk.grade_level,
+    mk.week_id,
+    mk.week_number,
+    mk.week_start,
+    mk.lesson_date,
+    mk.day_of_week,
+    mk.session,
+    5::smallint,
+    NULL,
+    mk.subject_id,
+    'LESSON',
+    'MAKEUP',
+    NULL,
+    mk.teacher_id,
+    mk.room_id,
+    'Dạy bù tiết nghỉ công tác chuyên môn theo kế hoạch tổ bộ môn',
+    'SIGNED'
+FROM m8_target_classes tc
+CROSS JOIN LATERAL (
+    SELECT
+        tc.term_id,
+        tc.class_id,
+        tc.class_name,
+        tc.grade_level,
+        w.id AS week_id,
+        w.week_number,
+        w.week_start,
+        (w.week_start + (d.dow - 1)) AS lesson_date,
+        d.dow::smallint AS day_of_week,
+        sess.session,
+        ta.subject_id,
+        ta.teacher_id,
+        tc.room_id
+    FROM lesson_log_weeks w
+    CROSS JOIN generate_series(1, 5) AS d(dow)
+    CROSS JOIN (VALUES ('MORNING'), ('AFTERNOON')) AS sess(session)
+    JOIN teaching_assignments ta
+      ON ta.class_id = tc.class_id
+     AND ta.term_id = tc.term_id
+     AND ta.subject_id NOT IN ('CHUYEN_DE', 'HDTN_HN')
+    WHERE w.class_id = tc.class_id
+      AND w.term_id = tc.term_id
+      AND w.week_number = (3 + (tc.cls_idx % 10))
+      AND ((tc.cls_idx < 10 AND d.dow IN (1, 2, 3)) OR (tc.cls_idx >= 10 AND d.dow IN (4, 5)))
+      AND NOT EXISTS (
+          SELECT 1 FROM m8_stage_logs sl
+          WHERE sl.lesson_date = (w.week_start + (d.dow - 1))
+            AND sl.session = sess.session
+            AND sl.period_no = 5
+            AND (sl.class_id = tc.class_id OR sl.actual_teacher_id = ta.teacher_id OR sl.room_id = tc.room_id)
+      )
+      AND NOT EXISTS (
+          SELECT 1 FROM teacher_unavailability tu
+          WHERE tu.term_id = tc.term_id
+            AND tu.teacher_id = ta.teacher_id
+            AND tu.day_of_week = d.dow
+            AND tu.session = sess.session
+            AND tu.period_no = 5
+      )
+    ORDER BY
+        (sess.session = tc.class_session) DESC,
+        md5('M8-MAKEUP:' || tc.class_name || ':' || d.dow::text || ':' || sess.session || ':' || ta.subject_id) COLLATE "C"
+    LIMIT 1
+) mk;
+
+-- Mark 16 deterministic PENDING unrecorded slots in Week 13 (12 on Sat 28/11 + 4 on Fri 27/11)
+WITH pending_sat AS (
+    SELECT class_id, lesson_date, session, period_no
+    FROM (
+        SELECT
+            sl.class_id, sl.lesson_date, sl.session, sl.period_no,
+            row_number() OVER (
+                PARTITION BY sl.class_id
+                ORDER BY (sl.period_no = 4) DESC,
+                         md5('M8-PEND28:' || sl.class_name || ':' || sl.session || ':' || sl.period_no::text) COLLATE "C"
+            ) AS rn
+        FROM m8_stage_logs sl
+        WHERE sl.lesson_date = DATE '2026-11-28'
+          AND sl.kind = 'LESSON'
+          AND sl.lesson_mode = 'REGULAR'
+    ) x
+    WHERE x.rn = 1
+),
+pending_fri AS (
+    SELECT class_id, lesson_date, session, period_no
+    FROM (
+        SELECT
+            sl.class_id, sl.lesson_date, sl.session, sl.period_no,
+            row_number() OVER (
+                ORDER BY (sl.period_no >= 4) DESC,
+                         md5('M8-PEND27:' || sl.class_name || ':' || sl.session || ':' || sl.period_no::text) COLLATE "C"
+            ) AS rn
+        FROM m8_stage_logs sl
+        WHERE sl.lesson_date = DATE '2026-11-27'
+          AND sl.kind = 'LESSON'
+          AND sl.lesson_mode = 'REGULAR'
+    ) x
+    WHERE x.rn <= 4
+),
+all_pending AS (
+    SELECT * FROM pending_sat
+    UNION ALL
+    SELECT * FROM pending_fri
+)
+UPDATE m8_stage_logs sl
+SET status = 'PENDING'
+FROM all_pending ap
+WHERE sl.class_id = ap.class_id
+  AND sl.lesson_date = ap.lesson_date
+  AND sl.session = ap.session
+  AND sl.period_no = ap.period_no;
+
+-- Mark 12 deterministic RECORDED (recorded, unsigned) slots in Week 13 (2026-11-27..28, 1 per class)
+WITH recorded_pick AS (
+    SELECT class_id, lesson_date, session, period_no
+    FROM (
+        SELECT
+            sl.class_id, sl.lesson_date, sl.session, sl.period_no,
+            row_number() OVER (
+                PARTITION BY sl.class_id
+                ORDER BY (sl.lesson_date = DATE '2026-11-28') DESC,
+                         (sl.period_no = 3) DESC,
+                         md5('M8-REC13:' || sl.class_name || ':' || sl.lesson_date::text || ':' || sl.session || ':' || sl.period_no::text) COLLATE "C"
+            ) AS rn
+        FROM m8_stage_logs sl
+        WHERE sl.week_number = 13
+          AND sl.lesson_date IN (DATE '2026-11-27', DATE '2026-11-28')
+          AND sl.kind = 'LESSON'
+          AND sl.lesson_mode = 'REGULAR'
+          AND sl.status = 'SIGNED'
+    ) x
+    WHERE x.rn = 1
+)
+UPDATE m8_stage_logs sl
+SET status = 'RECORDED'
+FROM recorded_pick rp
+WHERE sl.class_id = rp.class_id
+  AND sl.lesson_date = rp.lesson_date
+  AND sl.session = rp.session
+  AND sl.period_no = rp.period_no;
+
+-- Assign 36 deterministic SUBSTITUTE slots (3 unique time-slots per week across Weeks 2..13) to free same-dept teachers
+WITH sub_candidates AS (
+    SELECT DISTINCT ON (sl.week_number, sl.lesson_date, sl.session, sl.period_no)
+        sl.week_number,
+        sl.class_id,
+        sl.class_name,
+        sl.lesson_date,
+        sl.session,
+        sl.period_no,
+        cand.sub_teacher_id,
+        cand.sub_username
+    FROM m8_stage_logs sl
+    JOIN staff_profiles sched_sp ON sched_sp.user_id = sl.scheduled_teacher_id
+    JOIN LATERAL (
+        SELECT sp.user_id AS sub_teacher_id, u.username AS sub_username
+        FROM staff_profiles sp
+        JOIN users u ON u.id = sp.user_id
+        WHERE sp.staff_code LIKE 'DS-CB-%'
+          AND sp.main_subject_id IS NOT NULL
+          AND sp.department_id = sched_sp.department_id
+          AND sp.user_id <> sl.scheduled_teacher_id
+          AND NOT EXISTS (
+              SELECT 1 FROM m8_stage_logs busy
+              WHERE busy.lesson_date = sl.lesson_date
+                AND busy.session = sl.session
+                AND busy.period_no = sl.period_no
+                AND (busy.actual_teacher_id = sp.user_id OR busy.scheduled_teacher_id = sp.user_id)
+          )
+          AND NOT EXISTS (
+              SELECT 1 FROM teacher_unavailability tu
+              WHERE tu.term_id = sl.term_id
+                AND tu.teacher_id = sp.user_id
+                AND tu.day_of_week = sl.day_of_week
+                AND tu.session = sl.session
+                AND tu.period_no = sl.period_no
+          )
+        ORDER BY
+            (sp.main_subject_id = sl.subject_id) DESC,
+            md5('M8-SUB-TEA:' || sl.class_name || ':' || sl.lesson_date::text || ':' || u.username) COLLATE "C"
+        LIMIT 1
+    ) cand ON TRUE
+    WHERE sl.week_number BETWEEN 2 AND 13
+      AND sl.kind = 'LESSON'
+      AND sl.lesson_mode = 'REGULAR'
+      AND sl.status = 'SIGNED'
+      AND sl.subject_id <> 'CHUYEN_DE'
+      AND sl.lesson_date < DATE '2026-11-27'
+    ORDER BY
+        sl.week_number,
+        sl.lesson_date,
+        sl.session,
+        sl.period_no,
+        md5('M8-SUB-CLS:' || sl.class_name || ':' || sl.lesson_date::text || ':' || sl.period_no::text) COLLATE "C"
+),
+chosen_subs AS (
+    SELECT *
+    FROM (
+        SELECT
+            sc.*,
+            row_number() OVER (
+                PARTITION BY sc.week_number
+                ORDER BY md5('M8-SUB-PICK:' || sc.lesson_date::text || ':' || sc.session || ':' || sc.period_no::text) COLLATE "C"
+            ) AS wk_rn
+        FROM sub_candidates sc
+    ) ranked
+    WHERE ranked.wk_rn <= 3
+)
+UPDATE m8_stage_logs sl
+SET lesson_mode = 'SUBSTITUTE',
+    actual_teacher_id = cs.sub_teacher_id,
+    substitute_reason = CASE (cs.wk_rn % 3)
+        WHEN 1 THEN 'GV đi công tác coi thi / bồi dưỡng chuyên môn cụm trường'
+        WHEN 2 THEN 'GV nghỉ phép việc gia đình có đơn được Ban Giám hiệu duyệt'
+        ELSE 'GV tham gia hội thảo chuyên đề cấp Thành phố'
+    END
+FROM chosen_subs cs
+WHERE sl.class_id = cs.class_id
+  AND sl.lesson_date = cs.lesson_date
+  AND sl.session = cs.session
+  AND sl.period_no = cs.period_no;
+
+-- Remove stale lesson_logs rows of target classes if re-running without --reset, then upsert all 4,247 rows
+DELETE FROM lesson_logs ll
+USING m8_target_classes tc
+WHERE ll.class_id = tc.class_id
+  AND NOT EXISTS (
+      SELECT 1 FROM m8_stage_logs sl
+      WHERE sl.class_id = ll.class_id
+        AND sl.lesson_date = ll.lesson_date
+        AND sl.session = ll.session
+        AND sl.period_no = ll.period_no
+  );
+
+WITH numbered_logs AS (
+    SELECT
+        sl.*,
+        row_number() OVER (
+            PARTITION BY sl.class_id, sl.subject_id
+            ORDER BY sl.lesson_date, CASE sl.session WHEN 'MORNING' THEN 1 ELSE 2 END, sl.period_no
+        )::smallint AS ppct_no,
+        (('x0' || substr(md5('M8-RATE:' || sl.class_name || ':' || sl.lesson_date::text || ':' || sl.session || ':' || sl.period_no::text), 1, 5))::bit(24)::int % 200) AS rate_bucket
+    FROM m8_stage_logs sl
+),
+enriched_logs AS (
+    SELECT
+        nl.*,
+        CASE
+            WHEN nl.kind = 'SALUTE' THEN 'HĐTN - Sinh hoạt dưới cờ tuần ' || nl.week_number || ': Chủ điểm thanh niên học đường'
+            WHEN nl.kind = 'HOMEROOM' THEN 'HĐTN - Sinh hoạt lớp tuần ' || nl.week_number || ': Sơ kết thi đua & phương hướng tuần tới'
+            WHEN nl.subject_id = 'CHUYEN_DE' THEN 'Chuyên đề học tập lớp ' || nl.class_name || ' — Tiết ' || nl.ppct_no
+            ELSE COALESCE(cl.lesson_title, 'Tiết ' || nl.ppct_no || ': ' || s.name || ' lớp ' || nl.grade_level)
+        END AS resolved_title,
+        CASE
+            WHEN nl.kind = 'SALUTE' THEN 'Hệ thống âm thanh, cờ Tổ quốc, tài liệu sinh hoạt dưới cờ'
+            WHEN nl.kind = 'HOMEROOM' THEN 'Sổ đầu bài điện tử, bảng tổng hợp thi đua tuần'
+            WHEN nl.subject_id = 'TIN_HOC' THEN 'Phòng máy tính, máy chiếu, học liệu thực hành'
+            WHEN nl.subject_id IN ('LY', 'HOA', 'SINH') THEN 'Máy chiếu, phiếu học tập, bộ học liệu trực quan KHTN'
+            WHEN nl.subject_id IN ('THE_DUC', 'QPAN') THEN 'Còi, đồng hồ bấm giờ, dụng cụ tập luyện sân bãi'
+            ELSE 'SGK, kế hoạch bài dạy, máy chiếu, phiếu học tập'
+        END AS resolved_aids,
+        CASE
+            WHEN nl.status = 'PENDING' THEN NULL
+            WHEN nl.rate_bucket < 164 THEN 'A'
+            WHEN nl.rate_bucket < 194 THEN 'B'
+            WHEN nl.rate_bucket < 199 THEN 'C'
+            ELSE 'D'
+        END AS resolved_rating,
+        ((nl.week_start::timestamp + time '06:30') AT TIME ZONE 'Asia/Ho_Chi_Minh') AS created_ts,
+        CASE
+            WHEN nl.status = 'RECORDED' THEN ((nl.lesson_date + tp.end_time) AT TIME ZONE 'Asia/Ho_Chi_Minh')
+            WHEN nl.status = 'SIGNED' THEN ((nl.lesson_date + tp.end_time) AT TIME ZONE 'Asia/Ho_Chi_Minh') + interval '2 minutes'
+            ELSE NULL
+        END AS action_ts
+    FROM numbered_logs nl
+    JOIN subjects s ON s.id = nl.subject_id
+    JOIN timetable_periods tp ON tp.session = nl.session AND tp.period_no = nl.period_no
+    LEFT JOIN curriculum_lessons cl
+      ON cl.subject_id = nl.subject_id
+     AND cl.grade = nl.grade_level
+     AND cl.term_number = 1
+     AND cl.lesson_no = nl.ppct_no
+)
+INSERT INTO lesson_logs (
+    term_id, class_id, week_id, lesson_date, day_of_week, session, period_no,
+    timetable_entry_id, subject_id, kind, lesson_mode, scheduled_teacher_id,
+    actual_teacher_id, room_id, ppct_lesson_no, planned_title, teaching_aids,
+    lesson_title, comment, rating, absent_count, substitute_reason,
+    status, signed_by, signed_at, version, created_at, updated_at
+)
+SELECT
+    el.term_id,
+    el.class_id,
+    el.week_id,
+    el.lesson_date,
+    el.day_of_week,
+    el.session,
+    el.period_no,
+    el.timetable_entry_id,
+    el.subject_id,
+    el.kind,
+    el.lesson_mode,
+    el.scheduled_teacher_id,
+    el.actual_teacher_id,
+    el.room_id,
+    el.ppct_no,
+    el.resolved_title,
+    el.resolved_aids,
+    CASE WHEN el.status IN ('RECORDED', 'SIGNED') THEN el.resolved_title ELSE NULL END,
+    CASE
+        WHEN el.status = 'PENDING' THEN NULL
+        WHEN el.resolved_rating = 'A' THEN (
+            CASE (el.rate_bucket % 3)
+                WHEN 0 THEN 'Lớp học tập nghiêm túc, hăng hái phát biểu xây dựng bài.'
+                WHEN 1 THEN 'Học sinh chuẩn bị bài chu đáo, nắm vững kiến thức trọng tâm.'
+                ELSE 'Tập thể lớp tích cực thảo luận nhóm, hoàn thành tốt bài luyện tập.'
+            END
+        )
+        WHEN el.resolved_rating = 'B' THEN 'Đa số học sinh chú ý nghe giảng, cần chủ động hơn ở phần vận dụng.'
+        WHEN el.resolved_rating = 'C' THEN 'Đầu giờ lớp còn ồn, giáo viên đã nhắc nhở ổn định trật tự.'
+        ELSE 'Một số học sinh chưa chuẩn bị bài cũ, cần chấn chỉnh nề nếp học tập.'
+    END,
+    el.resolved_rating,
+    0,
+    el.substitute_reason,
+    el.status,
+    CASE WHEN el.status = 'SIGNED' THEN el.actual_teacher_id ELSE NULL END,
+    CASE WHEN el.status = 'SIGNED' THEN el.action_ts ELSE NULL END,
+    CASE WHEN el.status = 'SIGNED' THEN 1 ELSE 0 END,
+    el.created_ts,
+    COALESCE(el.action_ts, el.created_ts)
+FROM enriched_logs el
+ORDER BY el.class_name COLLATE "C", el.lesson_date, el.session, el.period_no
+ON CONFLICT (class_id, lesson_date, session, period_no) DO UPDATE SET
+    term_id = EXCLUDED.term_id,
+    week_id = EXCLUDED.week_id,
+    day_of_week = EXCLUDED.day_of_week,
+    timetable_entry_id = EXCLUDED.timetable_entry_id,
+    subject_id = EXCLUDED.subject_id,
+    kind = EXCLUDED.kind,
+    lesson_mode = EXCLUDED.lesson_mode,
+    scheduled_teacher_id = EXCLUDED.scheduled_teacher_id,
+    actual_teacher_id = EXCLUDED.actual_teacher_id,
+    room_id = EXCLUDED.room_id,
+    ppct_lesson_no = EXCLUDED.ppct_lesson_no,
+    planned_title = EXCLUDED.planned_title,
+    teaching_aids = EXCLUDED.teaching_aids,
+    lesson_title = EXCLUDED.lesson_title,
+    comment = EXCLUDED.comment,
+    rating = EXCLUDED.rating,
+    absent_count = 0,
+    substitute_reason = EXCLUDED.substitute_reason,
+    status = EXCLUDED.status,
+    signed_by = EXCLUDED.signed_by,
+    signed_at = EXCLUDED.signed_at,
+    version = EXCLUDED.version,
+    created_at = EXCLUDED.created_at,
+    updated_at = EXCLUDED.updated_at;
+
+-- Populate lesson_log_absences + lesson_log_synced_session_absences (NEVER modify attendance_sessions / attendance_records)
+DELETE FROM lesson_log_absences lla
+USING lesson_logs ll, m8_target_classes tc
+WHERE lla.lesson_log_id = ll.id AND ll.class_id = tc.class_id;
+
+DELETE FROM lesson_log_synced_session_absences sa
+USING attendance_sessions ats, m8_target_classes tc
+WHERE sa.session_id = ats.id AND ats.class_id = tc.class_id;
+
+INSERT INTO lesson_log_absences (lesson_log_id, student_id, absence_status, reason)
+SELECT
+    ll.id,
+    ar.student_id,
+    ar.status,
+    LEFT(ar.reason, 500)
+FROM lesson_logs ll
+JOIN m8_target_classes tc ON tc.class_id = ll.class_id
+JOIN attendance_sessions ats
+  ON ats.class_id = ll.class_id
+ AND ats.session_date = ll.lesson_date
+ AND ats.session_type = ll.session
+JOIN attendance_records ar
+  ON ar.session_id = ats.id
+ AND ar.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE')
+WHERE ll.status <> 'PENDING'
+ORDER BY ll.id, ar.student_id
+ON CONFLICT (lesson_log_id, student_id) DO UPDATE SET
+    absence_status = EXCLUDED.absence_status,
+    reason = EXCLUDED.reason;
+
+INSERT INTO lesson_log_synced_session_absences (session_id, student_id, synced_at)
+SELECT DISTINCT
+    ats.id,
+    ar.student_id,
+    ((ats.session_date::timestamp + time '11:30') AT TIME ZONE 'Asia/Ho_Chi_Minh')
+FROM attendance_sessions ats
+JOIN m8_target_classes tc ON tc.class_id = ats.class_id
+JOIN attendance_records ar
+  ON ar.session_id = ats.id
+ AND ar.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE')
+WHERE EXISTS (
+    SELECT 1 FROM lesson_logs ll
+    WHERE ll.class_id = ats.class_id
+      AND ll.lesson_date = ats.session_date
+      AND ll.session = ats.session_type
+      AND ll.status <> 'PENDING'
+)
+ON CONFLICT (session_id, student_id) DO UPDATE SET
+    synced_at = EXCLUDED.synced_at;
+
+-- 12 deterministic single-period absences in Week 12 (does NOT create attendance_records session absences)
+INSERT INTO lesson_log_absences (lesson_log_id, student_id, absence_status, reason)
+SELECT
+    pick.lesson_log_id,
+    pick.student_id,
+    'EXCUSED_ABSENCE',
+    'Học sinh xuống phòng Y tế kiểm tra sức khỏe đầu tiết'
+FROM m8_target_classes tc
+CROSS JOIN LATERAL (
+    SELECT
+        ll.id AS lesson_log_id,
+        stu.student_id
+    FROM lesson_logs ll
+    JOIN lesson_log_weeks w ON w.id = ll.week_id
+    JOIN LATERAL (
+        SELECT e.student_id, u.username
+        FROM enrollments e
+        JOIN users u ON u.id = e.student_id
+        WHERE e.class_id = tc.class_id
+          AND e.status = 'STUDYING'
+          AND NOT EXISTS (
+              SELECT 1
+              FROM attendance_sessions ats
+              JOIN attendance_records ar ON ar.session_id = ats.id
+              WHERE ats.class_id = tc.class_id
+                AND ats.session_date = ll.lesson_date
+                AND ats.session_type = ll.session
+                AND ar.student_id = e.student_id
+                AND ar.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE')
+          )
+          AND NOT EXISTS (
+              SELECT 1
+              FROM lesson_log_absences lla
+              JOIN lesson_logs ll_ex ON ll_ex.id = lla.lesson_log_id
+              WHERE ll_ex.class_id = tc.class_id
+                AND ll_ex.lesson_date = ll.lesson_date
+                AND ll_ex.session = ll.session
+                AND lla.student_id = e.student_id
+          )
+        ORDER BY md5('M8-SP-ABS-STU:' || tc.class_name || ':' || u.username) COLLATE "C"
+        LIMIT 1
+    ) stu ON TRUE
+    WHERE ll.class_id = tc.class_id
+      AND w.week_number = 12
+      AND ll.day_of_week BETWEEN 1 AND 5
+      AND ll.kind = 'LESSON'
+      AND ll.status IN ('RECORDED', 'SIGNED')
+      AND (
+          SELECT count(*)
+          FROM lesson_logs ll2
+          WHERE ll2.class_id = ll.class_id
+            AND ll2.lesson_date = ll.lesson_date
+            AND ll2.session = ll.session
+            AND ll2.status IN ('RECORDED', 'SIGNED')
+      ) >= 3
+    ORDER BY md5('M8-SP-ABS-SLOT:' || tc.class_name || ':' || ll.lesson_date::text || ':' || ll.session || ':' || ll.period_no::text) COLLATE "C"
+    LIMIT 1
+) pick
+ON CONFLICT (lesson_log_id, student_id) DO UPDATE SET
+    absence_status = EXCLUDED.absence_status,
+    reason = EXCLUDED.reason;
+
+UPDATE lesson_logs ll
+SET absent_count = COALESCE((
+    SELECT count(*)::smallint
+    FROM lesson_log_absences lla
+    WHERE lla.lesson_log_id = ll.id
+), 0)
+WHERE ll.class_id IN (SELECT class_id FROM m8_target_classes);
+
+-- Seed 3 deterministic unlock requests on APPROVED weeks (2 PENDING, 1 REJECTED)
+DELETE FROM lesson_log_unlock_requests ur
+USING lesson_log_weeks w, m8_target_classes tc
+WHERE ur.week_id = w.id AND w.class_id = tc.class_id;
+
+WITH unlock_specs(spec_ord, class_name, week_no, req_status, reason, review_notes, created_ts, reviewed_ts) AS (
+    VALUES
+    (1, '10A4', 9, 'PENDING',
+     'Bổ sung ghi chú học sinh nộp bổ sung giấy xác nhận khám bệnh của bệnh viện.',
+     NULL,
+     TIMESTAMPTZ '2026-11-26 10:15:00+07', NULL::timestamptz),
+    (2, '12A4', 10, 'PENDING',
+     'Cập nhật bổ sung tên thiết bị thí nghiệm trực quan sử dụng trong tiết dạy.',
+     NULL,
+     TIMESTAMPTZ '2026-11-27 14:20:00+07', NULL::timestamptz),
+    (3, '11A4', 8, 'REJECTED',
+     'Xin điều chỉnh nhận xét tiết học sau khi đã chốt sổ thi đua tháng 10.',
+     'Sổ thi đua tháng 10 đã khóa báo cáo Ban Giám hiệu, giữ nguyên bản ghi gốc.',
+     TIMESTAMPTZ '2026-11-10 08:30:00+07', TIMESTAMPTZ '2026-11-10 15:00:00+07')
+)
+INSERT INTO lesson_log_unlock_requests (
+    week_id, lesson_log_id, requester_id, reason, status,
+    reviewer_id, review_notes, reviewed_at, version, created_at
+)
+SELECT
+    w.id,
+    picked.id,
+    picked.actual_teacher_id,
+    us.reason,
+    us.req_status,
+    CASE WHEN us.req_status = 'REJECTED' THEN (
+        SELECT urs.user_id
+        FROM user_role_scopes urs
+        JOIN staff_profiles sp ON sp.user_id = urs.user_id
+        JOIN users u ON u.id = urs.user_id
+        WHERE sp.staff_code LIKE 'DS-CB-%' AND urs.role_id = 'giao_vu'
+        ORDER BY u.username COLLATE "C"
+        LIMIT 1
+    ) END,
+    us.review_notes,
+    us.reviewed_ts,
+    CASE WHEN us.req_status = 'PENDING' THEN 0 ELSE 1 END,
+    us.created_ts
+FROM unlock_specs us
+JOIN m8_target_classes tc ON tc.class_name = us.class_name
+JOIN lesson_log_weeks w ON w.class_id = tc.class_id AND w.term_id = tc.term_id AND w.week_number = us.week_no
+JOIN LATERAL (
+    SELECT ll.id, ll.actual_teacher_id
+    FROM lesson_logs ll
+    WHERE ll.week_id = w.id AND ll.kind = 'LESSON' AND ll.actual_teacher_id IS NOT NULL
+    ORDER BY ll.lesson_date, ll.period_no
+    LIMIT 1
+) picked ON TRUE
+ORDER BY us.spec_ord;
+
+-- 11B. Persist M8 V37 Centralized Exam Sessions (DS-KT-GK1-2026 COMPLETED & DS-KT-CK1-2026 PLANNED)
+INSERT INTO exam_sessions (
+    code, name, exam_type, academic_year_id, term_id, start_date, end_date,
+    max_students_per_room, status, notes, created_by, version, created_at, updated_at
+)
+SELECT
+    v.code,
+    v.name,
+    v.exam_type,
+    yr.academic_year_id,
+    yr.term_id,
+    v.start_date,
+    v.end_date,
+    24,
+    v.status,
+    v.notes,
+    (
+        SELECT urs.user_id
+        FROM user_role_scopes urs
+        JOIN staff_profiles sp ON sp.user_id = urs.user_id
+        JOIN users u ON u.id = urs.user_id
+        WHERE sp.staff_code LIKE 'DS-CB-%' AND urs.role_id = 'giao_vu'
+        ORDER BY u.username COLLATE "C"
+        LIMIT 1
+    ),
+    v.ver,
+    v.created_ts,
+    v.updated_ts
+FROM (
+    SELECT DISTINCT academic_year_id, term_id FROM m8_target_classes
+) yr
+CROSS JOIN (VALUES
+    ('DS-KT-GK1-2026', 'Kiểm tra Giữa kỳ I năm học 2026–2027', 'MIDTERM',
+     DATE '2026-11-02', DATE '2026-11-07', 'COMPLETED',
+     'Kỳ kiểm tra tập trung Giữa kỳ I toàn trường — đã hoàn tất chấm và đồng bộ sổ điểm TT22.',
+     3, TIMESTAMPTZ '2026-10-20 08:00:00+07', TIMESTAMPTZ '2026-11-12 16:00:00+07'),
+    ('DS-KT-CK1-2026', 'Kiểm tra Cuối kỳ I năm học 2026–2027', 'FINAL',
+     DATE '2026-12-21', DATE '2026-12-26', 'PLANNED',
+     'Kỳ kiểm tra tập trung Cuối kỳ I toàn trường — đã lập kế hoạch, xếp phòng, sơ đồ chỗ ngồi và phân công giám thị (chưa thi).',
+     2, TIMESTAMPTZ '2026-11-25 08:00:00+07', TIMESTAMPTZ '2026-11-28 09:00:00+07')
+) AS v(code, name, exam_type, start_date, end_date, status, notes, ver, created_ts, updated_ts)
+ORDER BY v.code COLLATE "C"
+ON CONFLICT (code) DO UPDATE SET
+    name = EXCLUDED.name,
+    exam_type = EXCLUDED.exam_type,
+    academic_year_id = EXCLUDED.academic_year_id,
+    term_id = EXCLUDED.term_id,
+    start_date = EXCLUDED.start_date,
+    end_date = EXCLUDED.end_date,
+    max_students_per_room = EXCLUDED.max_students_per_room,
+    status = EXCLUDED.status,
+    notes = EXCLUDED.notes,
+    created_by = EXCLUDED.created_by,
+    version = EXCLUDED.version,
+    created_at = EXCLUDED.created_at,
+    updated_at = EXCLUDED.updated_at;
+
+-- Clear dependent children of DS-KT-GK1-2026 & DS-KT-CK1-2026 so repeat runs rebuild cleanly
+DELETE FROM exam_room_proctors
+WHERE exam_room_id IN (
+    SELECT er.id FROM exam_rooms er
+    JOIN exam_sessions es ON es.id = er.session_id
+    WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+);
+DELETE FROM exam_candidates
+WHERE session_id IN (SELECT id FROM exam_sessions WHERE code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026'));
+DELETE FROM exam_rooms
+WHERE session_id IN (SELECT id FROM exam_sessions WHERE code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026'));
+DELETE FROM exam_registrations
+WHERE session_id IN (SELECT id FROM exam_sessions WHERE code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026'));
+DELETE FROM exam_schedules
+WHERE session_id IN (SELECT id FROM exam_sessions WHERE code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026'));
+
+-- 24 schedules per session (8 written subjects * 3 grades across 6 days * 4 shifts = strictly 1 grade per shift)
+WITH subj_specs(subj_ord, subject_id, duration_min) AS (
+    VALUES
+    (0, 'TOAN', 90),
+    (1, 'VAN', 90),
+    (2, 'ANH', 60),
+    (3, 'SU', 45),
+    (4, 'LY', 45),
+    (5, 'HOA', 45),
+    (6, 'DIA', 45),
+    (7, 'GDCD', 45)
+),
+grade_specs(grade_ord, grade) AS (
+    VALUES (0, 12), (1, 11), (2, 10)
+),
+slot_grid AS (
+    SELECT
+        (ss.subj_ord * 3 + gs.grade_ord) AS slot_idx,
+        gs.grade::smallint AS grade,
+        ss.subject_id,
+        ss.duration_min::smallint AS duration_min,
+        ((ss.subj_ord * 3 + gs.grade_ord) / 4) AS day_offset,
+        CASE ((ss.subj_ord * 3 + gs.grade_ord) % 4)
+            WHEN 0 THEN 'MORNING_1'
+            WHEN 1 THEN 'MORNING_2'
+            WHEN 2 THEN 'AFTERNOON_1'
+            ELSE 'AFTERNOON_2'
+        END AS shift
+    FROM subj_specs ss
+    CROSS JOIN grade_specs gs
+)
+INSERT INTO exam_schedules (
+    session_id, grade, subject_id, exam_date, shift, start_time, end_time, duration_min, version
+)
+SELECT
+    es.id,
+    sg.grade,
+    sg.subject_id,
+    es.start_date + sg.day_offset,
+    sg.shift,
+    CASE sg.shift
+        WHEN 'MORNING_1' THEN (CASE sg.duration_min WHEN 90 THEN TIME '07:00' WHEN 60 THEN TIME '07:15' ELSE TIME '07:30' END)
+        WHEN 'MORNING_2' THEN (CASE sg.duration_min WHEN 90 THEN TIME '09:00' WHEN 60 THEN TIME '09:15' ELSE TIME '09:30' END)
+        WHEN 'AFTERNOON_1' THEN (CASE sg.duration_min WHEN 90 THEN TIME '13:00' WHEN 60 THEN TIME '13:15' ELSE TIME '13:30' END)
+        ELSE (CASE sg.duration_min WHEN 90 THEN TIME '15:00' WHEN 60 THEN TIME '15:15' ELSE TIME '15:30' END)
+    END AS start_time,
+    CASE sg.shift
+        WHEN 'MORNING_1' THEN (CASE sg.duration_min WHEN 90 THEN TIME '08:30' ELSE TIME '08:15' END)
+        WHEN 'MORNING_2' THEN (CASE sg.duration_min WHEN 90 THEN TIME '10:30' ELSE TIME '10:15' END)
+        WHEN 'AFTERNOON_1' THEN (CASE sg.duration_min WHEN 90 THEN TIME '14:30' ELSE TIME '14:15' END)
+        ELSE (CASE sg.duration_min WHEN 90 THEN TIME '16:30' ELSE TIME '16:15' END)
+    END AS end_time,
+    sg.duration_min,
+    0
+FROM exam_sessions es
+CROSS JOIN slot_grid sg
+WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+ORDER BY es.id, sg.slot_idx;
+
+-- Deterministic OS-independent Vietnamese alphabetical registration numbers (100001..100168, 110001..110168, 120001..120168)
+WITH student_vn_keys AS (
+    SELECT
+        e.student_id,
+        tc.class_id,
+        tc.grade_level::smallint AS grade,
+        st.student_code,
+        translate(
+            replace(replace(replace(replace(replace(replace(replace(lower(COALESCE(st.first_name, '')),
+                'đ', 'd~'),
+                'ă', 'a{'), 'ằ', 'a{'), 'ắ', 'a{'), 'ẳ', 'a{'), 'ẵ', 'a{'), 'ặ', 'a{'),
+            'àáảãạâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ',
+            'aaaaaaaaaaaeeeeeeeeeeeiiiiioooooooooooooooooouuuuuuuuuuuyyyyy'
+        ) AS vn_first,
+        translate(
+            replace(lower(COALESCE(st.last_name, '')), 'đ', 'd~'),
+            'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ',
+            'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiioooooooooooooooooouuuuuuuuuuuyyyyy'
+        ) AS vn_last,
+        translate(
+            replace(lower(COALESCE(st.middle_name, '')), 'đ', 'd~'),
+            'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ',
+            'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiioooooooooooooooooouuuuuuuuuuuyyyyy'
+        ) AS vn_mid
+    FROM enrollments e
+    JOIN m8_target_classes tc ON tc.class_id = e.class_id
+    JOIN students st ON st.id = e.student_id
+    WHERE e.status = 'STUDYING'
+),
+ranked_regs AS (
+    SELECT
+        svk.student_id,
+        svk.class_id,
+        svk.grade,
+        svk.grade::text || lpad((
+            row_number() OVER (
+                PARTITION BY svk.grade
+                ORDER BY svk.vn_first COLLATE "C", svk.vn_last COLLATE "C", svk.vn_mid COLLATE "C", svk.student_code COLLATE "C"
+            )
+        )::text, 4, '0') AS registration_no
+    FROM student_vn_keys svk
+)
+INSERT INTO exam_registrations (session_id, student_id, class_id, grade, registration_no)
+SELECT
+    es.id,
+    rr.student_id,
+    rr.class_id,
+    rr.grade,
+    rr.registration_no
+FROM exam_sessions es
+CROSS JOIN ranked_regs rr
+WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+ORDER BY es.id, rr.grade, rr.registration_no COLLATE "C";
+
+-- Arrange exam_rooms (<= 24 students/room from the 12 DS-P* classrooms, max 7 rooms/shift)
+WITH ds_classrooms AS (
+    SELECT
+        row_number() OVER (ORDER BY r.code COLLATE "C")::smallint AS room_order,
+        r.id AS room_id,
+        r.code AS room_code,
+        r.name AS room_name
+    FROM rooms r
+    WHERE r.code LIKE 'DS-P%' AND r.type = 'CLASSROOM'
+),
+schedule_counts AS (
+    SELECT
+        sch.id AS schedule_id,
+        sch.session_id,
+        ((count(er.student_id) + 23) / 24)::int AS needed_rooms
+    FROM exam_schedules sch
+    JOIN exam_sessions es ON es.id = sch.session_id
+    JOIN exam_registrations er ON er.session_id = sch.session_id AND er.grade = sch.grade
+    JOIN teaching_assignments ta
+      ON ta.class_id = er.class_id
+     AND ta.term_id = es.term_id
+     AND ta.subject_id = sch.subject_id
+    WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+    GROUP BY sch.id, sch.session_id
+)
+INSERT INTO exam_rooms (
+    session_id, schedule_id, room_id, room_order, room_label, max_capacity, seat_cols, seat_rows, version
+)
+SELECT
+    sc.session_id,
+    sc.schedule_id,
+    dc.room_id,
+    dc.room_order,
+    'Phòng thi ' || lpad(dc.room_order::text, 2, '0') || ' (' || dc.room_name || ')',
+    24,
+    4,
+    6,
+    0
+FROM schedule_counts sc
+JOIN ds_classrooms dc ON dc.room_order <= sc.needed_rooms
+ORDER BY sc.schedule_id, dc.room_order;
+
+-- Populate exam_candidates (4x6 seating B01..B24; GK1 copied 1-to-1 from scores MIDTERM attempt=1; CK1 score_value = NULL)
+WITH ranked_candidates AS (
+    SELECT
+        es.code AS session_code,
+        es.term_id,
+        sch.session_id,
+        sch.id AS schedule_id,
+        sch.subject_id,
+        er.student_id,
+        er.class_id,
+        er.registration_no,
+        row_number() OVER (
+            PARTITION BY sch.id
+            ORDER BY er.registration_no COLLATE "C"
+        )::int AS cand_rn
+    FROM exam_schedules sch
+    JOIN exam_sessions es ON es.id = sch.session_id
+    JOIN exam_registrations er ON er.session_id = sch.session_id AND er.grade = sch.grade
+    JOIN teaching_assignments ta
+      ON ta.class_id = er.class_id
+     AND ta.term_id = es.term_id
+     AND ta.subject_id = sch.subject_id
+    WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+),
+seated_candidates AS (
+    SELECT
+        rc.*,
+        (((rc.cand_rn - 1) / 24) + 1)::smallint AS room_order,
+        (((rc.cand_rn - 1) % 24) + 1)::smallint AS seat_no,
+        (((((rc.cand_rn - 1) % 24)) / 4) + 1)::smallint AS seat_row,
+        (((((rc.cand_rn - 1) % 24)) % 4) + 1)::smallint AS seat_col,
+        'B' || lpad((((rc.cand_rn - 1) % 24) + 1)::text, 2, '0') AS seat_label
+    FROM ranked_candidates rc
+)
+INSERT INTO exam_candidates (
+    session_id, schedule_id, exam_room_id, student_id, class_id, registration_no,
+    seat_no, seat_row, seat_col, seat_label,
+    attendance_status, absence_reason, score_value, comment_value,
+    makeup_needed, synced_to_gradebook, synced_at, entered_by, entered_at, version
+)
+SELECT
+    sc.session_id,
+    sc.schedule_id,
+    rm_er.id,
+    sc.student_id,
+    sc.class_id,
+    sc.registration_no,
+    sc.seat_no,
+    sc.seat_row,
+    sc.seat_col,
+    sc.seat_label,
+    CASE
+        WHEN sc.session_code = 'DS-KT-GK1-2026' THEN (
+            CASE gk_sc.absence_type
+                WHEN 'EXCUSED' THEN 'EXCUSED'
+                WHEN 'UNEXCUSED' THEN 'UNEXCUSED'
+                ELSE 'PRESENT'
+            END
+        )
+        ELSE 'PRESENT'
+    END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN gk_sc.absence_reason ELSE NULL END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN gk_sc.value ELSE NULL END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN gk_sc.comment_value ELSE NULL END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN (gk_sc.absence_type = 'EXCUSED') ELSE FALSE END,
+    (sc.session_code = 'DS-KT-GK1-2026'),
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN TIMESTAMPTZ '2026-11-12 16:00:00+07' ELSE NULL END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN gk_sc.entered_by ELSE NULL END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN gk_sc.entered_at ELSE NULL END,
+    CASE WHEN sc.session_code = 'DS-KT-GK1-2026' THEN 1 ELSE 0 END
+FROM seated_candidates sc
+JOIN exam_rooms rm_er ON rm_er.schedule_id = sc.schedule_id AND rm_er.room_order = sc.room_order
+LEFT JOIN assessments gk_a
+  ON sc.session_code = 'DS-KT-GK1-2026'
+ AND gk_a.class_id = sc.class_id
+ AND gk_a.term_id = sc.term_id
+ AND gk_a.subject_id = sc.subject_id
+ AND gk_a.assessment_type = 'MIDTERM'
+ AND gk_a.ordinal = 1
+LEFT JOIN scores gk_sc
+  ON gk_sc.assessment_id = gk_a.id
+ AND gk_sc.student_id = sc.student_id
+ AND gk_sc.attempt = 1
+ORDER BY sc.schedule_id, sc.seat_no, rm_er.room_order;
+
+-- Assign 2 distinct proctors/room via deterministic load-balanced recursive solver:
+--   (1) All-grade subject exclusion (main_subject_id + ALL grades in teaching_assignments)
+--   (2) 2 proctors in the same room NEVER share main_subject_id OR ANY teaching_assignments.subject_id
+--   (3) 0 TKB / teacher_unavailability / lesson_logs / shift overlap
+--   (4) Globally balanced duty count across all 42 academic teachers (min=6, max=7; max-min = 1)
+WITH RECURSIVE proctor_pool AS (
+    SELECT
+        sp.user_id AS teacher_id,
+        u.username,
+        sp.main_subject_id,
+        CASE
+            WHEN EXISTS (
+                SELECT 1 FROM teaching_assignments ta JOIN classes c ON c.id = ta.class_id
+                WHERE c.academic_year_id = (SELECT academic_year_id FROM m8_target_classes LIMIT 1)
+                  AND ta.teacher_id = sp.user_id AND ta.subject_id = 'CHUYEN_DE'
+            ) THEN '1_CD'
+            WHEN sp.main_subject_id IN ('CONG_NGHE', 'HOA', 'SINH', 'SU', 'DIA', 'GDCD')
+                 OR EXISTS (
+                     SELECT 1 FROM teaching_assignments ta JOIN classes c ON c.id = ta.class_id
+                     WHERE c.academic_year_id = (SELECT academic_year_id FROM m8_target_classes LIMIT 1)
+                       AND ta.teacher_id = sp.user_id AND ta.subject_id IN ('HDTN_HN', 'GD_DIA_PHUONG', 'CONG_NGHE')
+                 )
+            THEN '2_HR_GD_CN'
+            ELSE '3_' || sp.main_subject_id
+        END AS conflict_class
+    FROM staff_profiles sp
+    JOIN users u ON u.id = sp.user_id
+    WHERE sp.staff_code LIKE 'DS-CB-%'
+      AND sp.main_subject_id IS NOT NULL
+),
+schedule_elig AS (
+    SELECT
+        es.id AS session_id,
+        es.code AS session_code,
+        es.academic_year_id,
+        es.term_id,
+        sch.id AS schedule_id,
+        sch.grade,
+        sch.subject_id,
+        sch.exam_date,
+        sch.shift,
+        extract(isodow FROM sch.exam_date)::smallint AS dow,
+        CASE WHEN sch.shift LIKE 'MORNING%' THEN 'MORNING' ELSE 'AFTERNOON' END AS shift_session,
+        sch.start_time,
+        sch.end_time,
+        (SELECT count(*)::int FROM exam_rooms er WHERE er.schedule_id = sch.id) AS room_count,
+        pp.teacher_id,
+        pp.username,
+        pp.main_subject_id,
+        pp.conflict_class,
+        EXISTS (
+            SELECT 1 FROM timetable_entries te JOIN timetable_versions tv ON tv.id = te.version_id
+            WHERE tv.term_id = es.term_id AND tv.status = 'PUBLISHED'
+              AND te.teacher_id = pp.teacher_id
+              AND te.day_of_week = extract(isodow FROM sch.exam_date)::smallint
+              AND te.session = (CASE WHEN sch.shift LIKE 'MORNING%' THEN 'MORNING' ELSE 'AFTERNOON' END)
+        ) AS busy_any_period_in_session
+    FROM exam_schedules sch
+    JOIN exam_sessions es ON es.id = sch.session_id
+    CROSS JOIN proctor_pool pp
+    WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+      AND pp.main_subject_id <> sch.subject_id
+      AND NOT EXISTS (
+          SELECT 1
+          FROM teaching_assignments ta
+          JOIN classes c ON c.id = ta.class_id
+          WHERE c.academic_year_id = es.academic_year_id
+            AND ta.subject_id = sch.subject_id
+            AND ta.teacher_id = pp.teacher_id
+      )
+      AND NOT EXISTS (
+          SELECT 1
+          FROM timetable_entries te
+          JOIN timetable_versions tv ON tv.id = te.version_id
+          JOIN timetable_periods tp ON tp.session = te.session AND tp.period_no = te.period_no
+          WHERE tv.term_id = es.term_id
+            AND tv.status = 'PUBLISHED'
+            AND te.teacher_id = pp.teacher_id
+            AND te.day_of_week = extract(isodow FROM sch.exam_date)::smallint
+            AND te.session = (CASE WHEN sch.shift LIKE 'MORNING%' THEN 'MORNING' ELSE 'AFTERNOON' END)
+            AND tp.start_time <= sch.end_time
+            AND tp.end_time >= sch.start_time
+      )
+      AND NOT EXISTS (
+          SELECT 1
+          FROM teacher_unavailability tu
+          JOIN timetable_periods tp ON tp.session = tu.session AND tp.period_no = tu.period_no
+          WHERE tu.term_id = es.term_id
+            AND tu.teacher_id = pp.teacher_id
+            AND tu.day_of_week = extract(isodow FROM sch.exam_date)::smallint
+            AND tu.session = (CASE WHEN sch.shift LIKE 'MORNING%' THEN 'MORNING' ELSE 'AFTERNOON' END)
+            AND tp.start_time <= sch.end_time
+            AND tp.end_time >= sch.start_time
+      )
+      AND NOT EXISTS (
+          SELECT 1
+          FROM lesson_logs ll
+          JOIN timetable_periods tp ON tp.session = ll.session AND tp.period_no = ll.period_no
+          WHERE ll.lesson_date = sch.exam_date
+            AND ll.session = (CASE WHEN sch.shift LIKE 'MORNING%' THEN 'MORNING' ELSE 'AFTERNOON' END)
+            AND (ll.actual_teacher_id = pp.teacher_id OR ll.scheduled_teacher_id = pp.teacher_id)
+            AND tp.start_time <= sch.end_time
+            AND tp.end_time >= sch.start_time
+      )
+),
+teacher_elig_counts AS (
+    SELECT session_id, teacher_id, count(*)::int AS teacher_avail_cnt
+    FROM schedule_elig
+    GROUP BY session_id, teacher_id
+),
+ordered_schedules AS (
+    SELECT DISTINCT
+        se.session_id,
+        se.session_code,
+        se.schedule_id,
+        se.exam_date,
+        se.start_time,
+        se.grade,
+        se.subject_id,
+        se.room_count,
+        count(*) OVER (PARTITION BY se.schedule_id)::int AS sched_avail_cnt
+    FROM schedule_elig se
+),
+ranked_schedules AS (
+    SELECT
+        os.*,
+        row_number() OVER (
+            PARTITION BY os.session_id
+            ORDER BY os.sched_avail_cnt ASC, os.exam_date, os.start_time, os.grade DESC, os.subject_id COLLATE "C"
+        )::int AS step_no
+    FROM ordered_schedules os
+),
+init_loads AS (
+    SELECT jsonb_object_agg(pp.teacher_id::text, 0) AS loads
+    FROM proctor_pool pp
+),
+proctor_allocation AS (
+    SELECT
+        es.id AS session_id,
+        0::int AS step_no,
+        il.loads AS loads,
+        '[]'::jsonb AS step_pairs
+    FROM exam_sessions es
+    CROSS JOIN init_loads il
+    WHERE es.code IN ('DS-KT-GK1-2026', 'DS-KT-CK1-2026')
+
+    UNION ALL
+
+    SELECT
+        pa.session_id,
+        rs.step_no,
+        nxt.new_loads,
+        nxt.pairs_json
+    FROM proctor_allocation pa
+    JOIN ranked_schedules rs
+      ON rs.session_id = pa.session_id
+     AND rs.step_no = pa.step_no + 1
+    CROSS JOIN LATERAL (
+        WITH capped_elig AS (
+            SELECT
+                se.*,
+                tec.teacher_avail_cnt,
+                row_number() OVER (
+                    PARTITION BY se.conflict_class
+                    ORDER BY
+                        (pa.loads ->> se.teacher_id::text)::int ASC,
+                        tec.teacher_avail_cnt ASC,
+                        se.busy_any_period_in_session ASC,
+                        md5('M8-PROCTOR:' || rs.session_code || ':' || rs.step_no::text || ':' || se.username) COLLATE "C" ASC
+                )::int AS class_rn
+            FROM schedule_elig se
+            JOIN teacher_elig_counts tec ON tec.session_id = se.session_id AND tec.teacher_id = se.teacher_id
+            WHERE se.schedule_id = rs.schedule_id
+        ),
+        picked AS (
+            SELECT
+                ce.teacher_id,
+                ce.username,
+                ce.conflict_class
+            FROM capped_elig ce
+            WHERE ce.class_rn <= rs.room_count
+            ORDER BY
+                (pa.loads ->> ce.teacher_id::text)::int ASC,
+                ce.teacher_avail_cnt ASC,
+                ce.busy_any_period_in_session ASC,
+                md5('M8-PROCTOR:' || rs.session_code || ':' || rs.step_no::text || ':' || ce.username) COLLATE "C" ASC
+            LIMIT (2 * rs.room_count)
+        ),
+        paired AS (
+            SELECT
+                p.teacher_id,
+                row_number() OVER (
+                    ORDER BY p.conflict_class COLLATE "C", p.username COLLATE "C"
+                )::int AS sym_rn
+            FROM picked p
+        )
+        SELECT
+            (
+                SELECT jsonb_object_agg(
+                    pp.teacher_id::text,
+                    (pa.loads ->> pp.teacher_id::text)::int
+                    + (CASE WHEN EXISTS (SELECT 1 FROM paired pr WHERE pr.teacher_id = pp.teacher_id) THEN 1 ELSE 0 END)
+                )
+                FROM proctor_pool pp
+            ) AS new_loads,
+            (
+                SELECT COALESCE(jsonb_agg(
+                    jsonb_build_object(
+                        'exam_room_id', er.id,
+                        'proctor_slot', CASE WHEN pr.sym_rn <= rs.room_count THEN 1 ELSE 2 END,
+                        'teacher_id', pr.teacher_id
+                    )
+                    ORDER BY er.room_order, CASE WHEN pr.sym_rn <= rs.room_count THEN 1 ELSE 2 END
+                ), '[]'::jsonb)
+                FROM paired pr
+                JOIN exam_rooms er
+                  ON er.schedule_id = rs.schedule_id
+                 AND er.room_order = (CASE WHEN pr.sym_rn <= rs.room_count THEN pr.sym_rn ELSE pr.sym_rn - rs.room_count END)::smallint
+            ) AS pairs_json
+    ) nxt
+)
+INSERT INTO exam_room_proctors (exam_room_id, proctor_slot, teacher_id, is_manual, notes)
+SELECT
+    (elem ->> 'exam_room_id')::bigint,
+    (elem ->> 'proctor_slot')::smallint,
+    (elem ->> 'teacher_id')::bigint,
+    FALSE,
+    NULL
+FROM proctor_allocation pa
+CROSS JOIN LATERAL jsonb_array_elements(pa.step_pairs) AS elem
+WHERE pa.step_no > 0
+ORDER BY (elem ->> 'exam_room_id')::bigint, (elem ->> 'proctor_slot')::smallint;
+
 -- MAI: Hỏi đáp Quy chế & Hướng dẫn cổng trường cho Trợ lý AI (trích dẫn đúng điều/khoản văn bản gốc)
 INSERT INTO content_posts (
     author_id, category_id, channel, title, slug, summary, content,

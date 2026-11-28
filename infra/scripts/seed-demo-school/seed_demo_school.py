@@ -405,7 +405,11 @@ def main():
             )
             reset = (HERE / "reset.sql").read_text(encoding="utf-8") if args.reset else ""
             sql = "BEGIN;\n" + guard + "\nSELECT pg_advisory_xact_lock(96125027);\n" + seed + "\nCOMMIT;\n"
-            sql = sql.replace("{{reset}}", reset)
+            sql = (
+                sql.replace("{{reset}}", (HERE / "reset_m10.sql").read_text(encoding="utf-8") + "\n" + reset if args.reset else "")
+                .removesuffix("\nCOMMIT;\n")
+                + "\n" + (HERE / "seed_m10.sql").read_text(encoding="utf-8") + "\nCOMMIT;\n"
+            )
     except ValueError as failure:
         print(str(failure), file=sys.stderr)
         return 2
