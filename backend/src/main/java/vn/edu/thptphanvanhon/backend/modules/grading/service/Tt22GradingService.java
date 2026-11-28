@@ -837,6 +837,8 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                 int unexc = (s1 != null && s1.unexcusedAbsences() != null ? s1.unexcusedAbsences() : 0)
                         + (s2 != null && s2.unexcusedAbsences() != null ? s2.unexcusedAbsences() : 0);
                 Promotion promo = Tt22Calculator.promotion(annualLearning, annualConduct, exc + unexc, rules.promotion());
+                String dbPromo = promo == null ? null
+                        : (promo == Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI ? Promotion.REN_LUYEN_HE.name() : promo.name());
                 String annualComment = s2 != null && s2.homeroomComment() != null ? s2.homeroomComment()
                         : (s1 != null ? s1.homeroomComment() : null);
 
@@ -859,7 +861,7 @@ public class Tt22GradingService implements GradeChangeCallbacks {
                         annualConduct == null ? null : annualConduct.name(),
                         exc, unexc, annualComment,
                         annualAward == null ? null : annualAward.name(),
-                        promo == null ? null : promo.name());
+                        dbPromo);
             }
 
             if (checkResign && actor != null) {
@@ -1395,11 +1397,22 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         StoredAnnualSummary annualRow = loadStudentYearSummary(student.getId(), year.getId());
         AnnualSummaryDto annualDto;
         if (annualRow == null || (publishedOnly && !allYearSubjectsPublished)) {
-            annualDto = new AnnualSummaryDto(null, null, null, null, null, null, null, null);
+            annualDto = new AnnualSummaryDto(null, null, null, null, null, null, null, null, null, null);
         } else {
+            String effPromo = annualRow.promotionStatus();
+            if ("REN_LUYEN_HE".equals(effPromo)
+                    && "CHUA_DAT".equals(annualRow.learningResult())
+                    && "CHUA_DAT".equals(annualRow.conductResult())) {
+                effPromo = Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI.name();
+            }
+            Boolean summerConduct = effPromo == null ? null
+                    : ("REN_LUYEN_HE".equals(effPromo) || "REN_LUYEN_HE_VA_KIEM_TRA_LAI".equals(effPromo));
+            Boolean retest = effPromo == null ? null
+                    : ("KIEM_TRA_LAI".equals(effPromo) || "REN_LUYEN_HE_VA_KIEM_TRA_LAI".equals(effPromo));
             annualDto = new AnnualSummaryDto(
                     annualRow.learningResult(), annualRow.conductResult(), annualRow.title(),
-                    annualRow.promotionStatus(), annualRow.excusedAbsences(), annualRow.unexcusedAbsences(),
+                    effPromo, summerConduct, retest,
+                    annualRow.excusedAbsences(), annualRow.unexcusedAbsences(),
                     annualRow.homeroomComment(), annualRow.lockedAt());
         }
 

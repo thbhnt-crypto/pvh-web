@@ -196,6 +196,20 @@ public class AttendanceService {
         audit.recordChange(p.getId().toString(),"USER","LEAVE_"+input.status(),"ATTENDANCE",id.toString(),before,Map.of("status",l.getStatus(),"studentId",l.getStudentId(),"classId",l.getClassId(),"reviewNotes",l.getReviewNotes()));
         outbox.publishEvent("LEAVE_"+input.status(),"ATTENDANCE",id.toString(),"{}"); return dto(l);
     }
+    @Transactional public void cancelLeave(Long id, UserPrincipal p) {
+        var l = required(leaves.findById(id));
+        if (!Objects.equals(l.getApplicantId(), p.getId()) && !access.personalStudents(p).contains(l.getStudentId())) {
+            AcademicAccess.denied();
+        }
+        if (!"PENDING".equals(l.getStatus())) {
+            throw new AppException(HttpStatus.CONFLICT, "LEAVE_ALREADY_REVIEWED",
+                    "Không thể hủy đơn xin phép đã được giáo viên/giám thị xử lý.");
+        }
+        l.getAttachmentIds().clear();
+        leaves.delete(l);
+        leaves.flush();
+        event(p, "LEAVE_CANCELLED", id);
+    }
     public void attachmentAccess(UUID id,UserPrincipal p) {
         boolean allowed=leaves.findByAttachment(id).stream().anyMatch(l -> canReadLeave(l,p));
         if(!allowed) AcademicAccess.denied();

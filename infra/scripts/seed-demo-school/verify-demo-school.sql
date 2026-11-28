@@ -420,6 +420,20 @@ checks AS (
         )
         AND (SELECT count(DISTINCT dp.department_id) FROM dept_plans dp JOIN departments d ON d.id=dp.department_id WHERE d.type='ACADEMIC')=8
         AND (SELECT count(DISTINCT dm.department_id) FROM dept_meetings dm JOIN departments d ON d.id=dm.department_id WHERE d.type='ACADEMIC')=8
+        AND NOT EXISTS (
+            SELECT FROM dept_meeting_attendees dma
+            JOIN dept_meetings dm ON dm.id=dma.meeting_id
+            WHERE dm.status <> 'DONE'
+        )
+        AND NOT EXISTS (
+            SELECT FROM dept_meetings dm
+            WHERE dm.status='SCHEDULED' AND dm.minutes IS NOT NULL
+        )
+        AND NOT EXISTS (
+            SELECT d.id FROM departments d
+            WHERE d.type='ACADEMIC' AND d.is_active
+              AND (SELECT count(*) FROM dept_meetings dm WHERE dm.department_id=d.id AND dm.status='DONE' AND dm.scheduled_at <= TIMESTAMPTZ '2026-11-28 23:59:59+07') < 6
+        )
         AND (SELECT count(*) FROM student_disciplines sd JOIN school_students st ON st.id=sd.student_id WHERE sd.status='REVOKED') >= 5
     UNION ALL SELECT 'DL-12', NOT EXISTS (
         SELECT FROM people WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[1-3][0-9]{6}$'

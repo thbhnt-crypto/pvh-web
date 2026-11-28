@@ -104,11 +104,53 @@ DELETE FROM leave_request_attachments WHERE leave_request_id IN (
 );
 DELETE FROM leave_requests WHERE class_id IN (SELECT id FROM ds_old_classes);
 
-DELETE FROM timetable_versions WHERE name LIKE 'DS-TKB-%' OR id IN (
-    SELECT DISTINCT version_id FROM timetable_entries WHERE class_id IN (SELECT id FROM ds_old_classes)
+DELETE FROM timetable_versions WHERE name LIKE 'DS-TKB-%' OR approved_by IN (SELECT id FROM ds_old_users) OR id IN (
+    SELECT DISTINCT version_id FROM timetable_entries WHERE class_id IN (SELECT id FROM ds_old_classes) OR teacher_id IN (SELECT id FROM ds_old_users)
 );
-DELETE FROM timetable_requirements WHERE class_id IN (SELECT id FROM ds_old_classes);
+DELETE FROM timetable_requirements WHERE class_id IN (SELECT id FROM ds_old_classes) OR teacher_id IN (SELECT id FROM ds_old_users);
 DELETE FROM teacher_unavailability WHERE teacher_id IN (SELECT id FROM ds_old_users);
+
+-- Dọn các bản ghi phát sinh từ kiểm thử CRUD / E2E dùng tài khoản demo_school_* (FK không ON DELETE CASCADE)
+UPDATE external_news_items SET hidden = FALSE, hidden_by = NULL, hidden_reason = NULL WHERE hidden_by IN (SELECT id FROM ds_old_users);
+UPDATE public_questions SET answered_by = NULL WHERE answered_by IN (SELECT id FROM ds_old_users);
+DELETE FROM administrative_request_messages WHERE actor_id IN (SELECT id FROM ds_old_users) OR assigned_to IN (SELECT id FROM ds_old_users)
+    OR request_id IN (SELECT id FROM administrative_requests WHERE assigned_to IN (SELECT id FROM ds_old_users));
+UPDATE administrative_requests SET assigned_to = NULL WHERE assigned_to IN (SELECT id FROM ds_old_users);
+DELETE FROM content_approval_actions WHERE actor_id IN (SELECT id FROM ds_old_users)
+    OR post_id IN (SELECT id FROM content_posts WHERE author_id IN (SELECT id FROM ds_old_users));
+DELETE FROM content_revisions WHERE actor_id IN (SELECT id FROM ds_old_users)
+    OR post_id IN (SELECT id FROM content_posts WHERE author_id IN (SELECT id FROM ds_old_users));
+DELETE FROM content_posts WHERE author_id IN (SELECT id FROM ds_old_users);
+DELETE FROM document_revisions WHERE actor_id IN (SELECT id FROM ds_old_users)
+    OR document_id IN (SELECT id FROM documents WHERE author_id IN (SELECT id FROM ds_old_users));
+UPDATE documents SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM documents WHERE author_id IN (SELECT id FROM ds_old_users);
+DELETE FROM public_leadership_profiles WHERE user_id IN (SELECT id FROM ds_old_users);
+DELETE FROM school_achievements WHERE author_id IN (SELECT id FROM ds_old_users);
+DELETE FROM honor_nominees WHERE student_id IN (SELECT id FROM ds_old_users)
+    OR period_id IN (SELECT id FROM honor_periods WHERE author_id IN (SELECT id FROM ds_old_users));
+UPDATE honor_periods SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM honor_periods WHERE author_id IN (SELECT id FROM ds_old_users);
+DELETE FROM youth_activity_attendance WHERE actor_id IN (SELECT id FROM ds_old_users)
+    OR activity_id IN (SELECT id FROM youth_activities WHERE author_id IN (SELECT id FROM ds_old_users));
+UPDATE youth_activities SET secretary_reviewer = NULL WHERE secretary_reviewer IN (SELECT id FROM ds_old_users);
+UPDATE youth_activities SET principal_reviewer = NULL WHERE principal_reviewer IN (SELECT id FROM ds_old_users);
+DELETE FROM youth_activities WHERE author_id IN (SELECT id FROM ds_old_users);
+DELETE FROM youth_emulation_logs WHERE class_id IN (SELECT id FROM ds_old_classes) OR actor_id IN (SELECT id FROM ds_old_users);
+DELETE FROM youth_members WHERE student_id IN (SELECT id FROM ds_old_users)
+    OR branch_id IN (SELECT id FROM youth_branches WHERE class_id IN (SELECT id FROM ds_old_classes) OR secretary_id IN (SELECT id FROM ds_old_users));
+DELETE FROM youth_branches WHERE class_id IN (SELECT id FROM ds_old_classes) OR secretary_id IN (SELECT id FROM ds_old_users);
+DELETE FROM score_change_requests WHERE requester_id IN (SELECT id FROM ds_old_users) OR reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM transcript_signoffs WHERE signed_by IN (SELECT id FROM ds_old_users);
+DELETE FROM attendance_changes WHERE actor_id IN (SELECT id FROM ds_old_users);
+DELETE FROM leave_reviews WHERE reviewer_id IN (SELECT id FROM ds_old_users)
+    OR leave_request_id IN (SELECT id FROM leave_requests WHERE student_id IN (SELECT id FROM ds_old_users) OR applicant_id IN (SELECT id FROM ds_old_users) OR reviewer_id IN (SELECT id FROM ds_old_users));
+DELETE FROM leave_requests WHERE student_id IN (SELECT id FROM ds_old_users) OR applicant_id IN (SELECT id FROM ds_old_users) OR reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM ai_answer_receipts WHERE user_id IN (SELECT id FROM ds_old_users);
+UPDATE ai_feedback SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM ai_feedback WHERE user_id IN (SELECT id FROM ds_old_users);
+UPDATE knowledge_sources SET approved_by = NULL WHERE approved_by IN (SELECT id FROM ds_old_users);
+UPDATE departments SET leader_id = NULL WHERE leader_id IN (SELECT id FROM ds_old_users);
 
 DELETE FROM student_subject_choices WHERE student_id IN (SELECT id FROM ds_old_users);
 DELETE FROM classes WHERE id IN (SELECT id FROM ds_old_classes);

@@ -25,10 +25,11 @@ function Initialize-BackupEnvironment([string]$EnvFile) {
 }
 
 function Get-BackupTool([string]$Name) {
-    if ($script:BackupPgBin) {
-        $path = Join-Path $script:BackupPgBin ($Name + '.exe')
-        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing PostgreSQL tool: $Name in NATIVE_PG_BIN." }
-        return (Resolve-Path -LiteralPath $path).Path
+    foreach ($dir in @($script:BackupPgBin, 'C:/pvh-native/postgres17/pgsql/bin', 'D:/pvh-native/postgres17/pgsql/bin')) {
+        if ($dir) {
+            $path = Join-Path $dir ($Name + '.exe')
+            if (Test-Path -LiteralPath $path -PathType Leaf) { return (Resolve-Path -LiteralPath $path).Path }
+        }
     }
     $command = Get-Command $Name -CommandType Application -ErrorAction SilentlyContinue
     if (-not $command) { throw "Missing PostgreSQL tool: $Name. Set NATIVE_PG_BIN or PATH." }
@@ -107,13 +108,20 @@ function Get-BackupDatabaseState([string]$Database) {
     return @{ storedFilesJson = $metadata; storedFilesSha256 = (Get-BackupTextHash $metadata); rowCountsJson = $counts; rowCountsSha256 = (Get-BackupTextHash $counts) }
 }
 
+function Expand-BackupArray($Value) {
+    if ($null -eq $Value) { return @() }
+    if ($Value -is [System.Array]) { return $Value }
+    return @($Value)
+}
+
 function Get-BackupLocalObjects([string]$Root, [string]$MetadataJson) {
     if (-not (Test-Path -LiteralPath $Root -PathType Container)) { throw 'The local upload root does not exist.' }
     $null = Get-BackupPath $Root
-    $metadata = @($MetadataJson | ConvertFrom-Json)
+    $metadata = Expand-BackupArray ($MetadataJson | ConvertFrom-Json)
     $referenced = @{}
     foreach ($entry in $metadata) {
-        if ($entry.bucket_name -ne 'local' -or $entry.id -cne $entry.object_key -or $entry.id -notmatch '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') { throw 'Database contains unsupported storage metadata; local UUID objects are required.' }
+        if ($null -eq $entry) { continue }
+        if ($entry.bucket_name -ne 'local' -or [string]$entry.id -cne [string]$entry.object_key -or [string]$entry.id -notmatch '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') { throw 'Database contains unsupported storage metadata; local UUID objects are required.' }
         if ($referenced.ContainsKey([string]$entry.id)) { throw 'Duplicate stored-file metadata.' }
         $referenced[[string]$entry.id] = $entry
     }
@@ -130,8 +138,8 @@ function Get-BackupLocalObjects([string]$Root, [string]$MetadataJson) {
 }
 
 function Assert-BackupObjects([string]$Root, $Manifest) {
-    $actual = @(Get-BackupLocalObjects $Root ([string]$Manifest.database.storedFilesJson))
-    $expected = @($Manifest.files)
+    $actual = @(Expand-BackupArray (Get-BackupLocalObjects $Root ([string]$Manifest.database.storedFilesJson)))
+    $expected = @(Expand-BackupArray $Manifest.files)
     if ($actual.Count -ne $expected.Count) { throw 'Local object count differs from the manifest.' }
     $seen = @{}
     foreach ($entry in $expected) {

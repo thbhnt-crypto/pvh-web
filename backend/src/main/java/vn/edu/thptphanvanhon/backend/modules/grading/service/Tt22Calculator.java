@@ -23,7 +23,7 @@ public final class Tt22Calculator {
 
     public enum Award { HS_XUAT_SAC, HS_GIOI }
 
-    public enum Promotion { LEN_LOP, REN_LUYEN_HE, KIEM_TRA_LAI, O_LAI }
+    public enum Promotion { LEN_LOP, REN_LUYEN_HE, KIEM_TRA_LAI, REN_LUYEN_HE_VA_KIEM_TRA_LAI, O_LAI }
 
     public record Attempt(BigDecimal score, Comment comment, Absence absence) {
     }
@@ -121,15 +121,17 @@ public final class Tt22Calculator {
             return null;
         }
         Level ordinary = classify(subjects, rules);
-        // Restore one subject hypothetically to see if it is the only reason for a drop of two or more levels.
-        for (int index = 0; index < subjects.size() && ordinary.ordinal() < Level.KHA.ordinal(); index++) {
-            var revised = new ArrayList<>(subjects);
-            revised.set(index, subjects.get(index).comment() == null
-                    ? new Result(BigDecimal.TEN, null, true) : new Result(null, Comment.DAT, true));
-            Level possible = classify(revised, rules);
-            if (possible.ordinal() >= Level.KHA.ordinal()
-                    && possible.ordinal() - ordinary.ordinal() >= rules.oneSubjectAdjustmentGap()) {
-                return Level.values()[ordinary.ordinal() + 1];
+        // TT22/2021 Điều 9 khoản 2 không có quy tắc chiếu cố 1 môn (của TT58/2011 cũ); chỉ bật nếu cấu hình oneSubjectAdjustmentGap > 0.
+        if (rules.oneSubjectAdjustmentGap() > 0) {
+            for (int index = 0; index < subjects.size() && ordinary.ordinal() < Level.KHA.ordinal(); index++) {
+                var revised = new ArrayList<>(subjects);
+                revised.set(index, subjects.get(index).comment() == null
+                        ? new Result(BigDecimal.TEN, null, true) : new Result(null, Comment.DAT, true));
+                Level possible = classify(revised, rules);
+                if (possible.ordinal() >= Level.KHA.ordinal()
+                        && possible.ordinal() - ordinary.ordinal() >= rules.oneSubjectAdjustmentGap()) {
+                    return Level.values()[ordinary.ordinal() + 1];
+                }
             }
         }
         return ordinary;
@@ -181,6 +183,9 @@ public final class Tt22Calculator {
         }
         if (absences > rules.maxAbsences()) {
             return Promotion.O_LAI;
+        }
+        if (conduct == Level.CHUA_DAT && learning == Level.CHUA_DAT) {
+            return Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI;
         }
         if (conduct == Level.CHUA_DAT) {
             return Promotion.REN_LUYEN_HE;

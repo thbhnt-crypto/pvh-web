@@ -43,6 +43,14 @@ public class GradingRules {
                     VALUES ('chuyen_de_tx_terms', '2021-09-05', '[1, 2]'::jsonb)
                     ON CONFLICT (rule_key, effective_from) DO NOTHING
                     """);
+            // Khoản 3 Điều 9 Thông tư 22/2021/TT-BGDĐT: tụt >= 2 mức chỉ do duy nhất 01 môn (so với Tốt/Khá) -> nâng lên mức liền kề (gap = 2)
+            jdbc.update("""
+                    UPDATE grading_rules
+                    SET value_json = jsonb_set(value_json, '{oneSubjectAdjustmentGap}', '2'::jsonb)
+                    WHERE lower(rule_key) = 'learning_thresholds'
+                      AND effective_from = DATE '2021-09-05'
+                      AND COALESCE((value_json->>'oneSubjectAdjustmentGap')::int, 2) <> 2
+                    """);
         } catch (Exception ignored) {
         }
     }

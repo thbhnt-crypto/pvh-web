@@ -488,6 +488,9 @@ public class PhysicalLibraryService {
 
     @Transactional
     public Map<String, Object> createLoanRequest(UserPrincipal viewer, long titleId, String notes) {
+        if (titleId <= 0) {
+            throw badRequest("INVALID_TITLE_ID", "Cần truyền mã đầu sách hợp lệ (titleId > 0).");
+        }
         Map<String, Object> card = requireUsableCardForUser(viewer.getId());
         long cardId = ((Number) card.get("id")).longValue();
         ensureUnderLoanLimit(viewer.getId(), (String) card.get("card_type"));
@@ -600,7 +603,7 @@ public class PhysicalLibraryService {
         Map<String, Object> rules = ensureUnderLoanLimit(userId, cardType);
 
         List<Map<String, Object>> copies = jdbc.queryForList("""
-                SELECT bc.*, bt.deleted_at AS title_deleted_at
+                SELECT bc.*, bt.deleted_at AS title_deleted_at, bt.category AS title_category
                 FROM book_copies bc
                 JOIN book_titles bt ON bt.id = bc.title_id
                 WHERE upper(bc.barcode) = upper(?)
@@ -642,7 +645,7 @@ public class PhysicalLibraryService {
 
         int loanDays = ((Number) rules.get("loanDays")).intValue();
         Instant borrowedAt = borrowedAtOverride != null ? borrowedAtOverride : Instant.now();
-        Instant dueAt = borrowedAt.plus(loanDays, ChronoUnit.DAYS);
+        Instant dueAt = resolveDueAt(borrowedAt, loanDays, (String) copy.get("title_category"), String.valueOf(rules.get("sgkDueMode")));
 
         Long loanId = jdbc.queryForObject("""
                 INSERT INTO loans (card_id, copy_id, request_id, borrowed_at, due_at, status, handled_by)
@@ -1223,6 +1226,7 @@ public class PhysicalLibraryService {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM library_rules WHERE card_type = ?", cardType);
         Map<String, Object> r = rows.isEmpty() ? Map.of("card_type", cardType, "max_loans", 3, "loan_days", 14,
                 "max_renewals", 1, "renewal_days", 7, "card_valid_months", 12) : rows.getFirst();
+        String sgkDueMode = loadSgkDueMode();
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("cardType", r.get("card_type"));
         out.put("maxLoans", ((Number) r.get("max_loans")).intValue());
@@ -1230,7 +1234,42 @@ public class PhysicalLibraryService {
         out.put("maxRenewals", ((Number) r.get("max_renewals")).intValue());
         out.put("renewalDays", ((Number) r.get("renewal_days")).intValue());
         out.put("cardValidMonths", ((Number) r.get("card_valid_months")).intValue());
+        out.put("sgkDueMode", sgkDueMode);
         return out;
+    }
+
+    private String loadSgkDueMode() {
+        List<String> vals = jdbc.queryForList(
+                "SELECT value_json->>'sgkDueMode' FROM lib_settings WHERE key = 'circulation_policy'", String.class);
+        if (!vals.isEmpty() && vals.getFirst() != null && !vals.getFirst().isBlank()) {
+            return vals.getFirst().trim().toUpperCase(Locale.ROOT);
+        }
+        return "ACADEMIC_YEAR_END";
+    }
+
+    private Instant resolveDueAt(Instant borrowedAt, int loanDays, String category, String sgkDueMode) {
+        Instant standardDue = borrowedAt.plus(loanDays, ChronoUnit.DAYS);
+        if (!"SGK".equalsIgnoreCase(category) || !"ACADEMIC_YEAR_END".equalsIgnoreCase(sgkDueMode)) {
+            return standardDue;
+        }
+        LocalDate borrowDate = borrowedAt.atZone(VN_ZONE).toLocalDate();
+        List<java.sql.Date> endDates = jdbc.queryForList("""
+                SELECT end_date FROM academic_years
+                WHERE start_date <= ? AND end_date >= ?
+                ORDER BY is_current DESC, end_date DESC LIMIT 1
+                """, java.sql.Date.class, java.sql.Date.valueOf(borrowDate), java.sql.Date.valueOf(borrowDate));
+        if (endDates.isEmpty()) {
+            endDates = jdbc.queryForList(
+                    "SELECT end_date FROM academic_years WHERE is_current ORDER BY end_date DESC LIMIT 1",
+                    java.sql.Date.class);
+        }
+        if (!endDates.isEmpty() && endDates.getFirst() != null) {
+            Instant yearEndDue = endDates.getFirst().toLocalDate().atTime(16, 30).atZone(VN_ZONE).toInstant();
+            if (yearEndDue.isAfter(standardDue)) {
+                return yearEndDue;
+            }
+        }
+        return standardDue;
     }
 
     private String inferCardType(long userId) {

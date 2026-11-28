@@ -45,19 +45,20 @@ public class TimetableService {
     private static final TypeReference<Map<String, Object>> MAP_TYPE = new TypeReference<>() {};
 
     private static final List<DefaultConstraint> DEFAULT_CONSTRAINTS = List.of(
-            new DefaultConstraint("CLASS_OVERLAP", true, 100),
-            new DefaultConstraint("TEACHER_OVERLAP", true, 100),
-            new DefaultConstraint("ROOM_OVERLAP", true, 100),
-            new DefaultConstraint("TEACHER_UNAVAILABLE", true, 100),
-            new DefaultConstraint("FIXED_PERIODS", true, 100),
-            new DefaultConstraint("MAX_PERIODS_PER_SESSION", true, 100),
-            new DefaultConstraint("SPLIT_TWO", false, 3),
-            new DefaultConstraint("DOUBLE_PERIOD", false, 3),
-            new DefaultConstraint("TEACHER_GAP", false, 2),
-            new DefaultConstraint("BALANCE_DAYS", false, 1)
+            new DefaultConstraint("CLASS_OVERLAP", true, 100, "{}"),
+            new DefaultConstraint("TEACHER_OVERLAP", true, 100, "{}"),
+            new DefaultConstraint("ROOM_OVERLAP", true, 100, "{}"),
+            new DefaultConstraint("TEACHER_UNAVAILABLE", true, 100, "{}"),
+            new DefaultConstraint("FIXED_PERIODS", true, 100, "{}"),
+            new DefaultConstraint("MAX_PERIODS_PER_SESSION", true, 100, "{}"),
+            new DefaultConstraint("SPLIT_TWO", false, 3, "{}"),
+            new DefaultConstraint("DOUBLE_PERIOD", false, 3, "{}"),
+            new DefaultConstraint("TEACHER_GAP", false, 2, "{}"),
+            new DefaultConstraint("TEACHER_MAX_PER_DAY", false, 2, "{\"maxPerDay\":7,\"maxPerSession\":5}"),
+            new DefaultConstraint("BALANCE_DAYS", false, 1, "{}")
     );
 
-    private record DefaultConstraint(String key, boolean isHard, int weight) {}
+    private record DefaultConstraint(String key, boolean isHard, int weight, String paramsJson) {}
 
     private record VersionRow(
             Long id, Long termId, String name, String status, long version, int seed, int violationCount,
@@ -153,9 +154,9 @@ public class TimetableService {
         for (DefaultConstraint dc : DEFAULT_CONSTRAINTS) {
             jdbc.update("""
                     INSERT INTO timetable_constraints (term_id, constraint_key, params_json, is_hard, weight)
-                    VALUES (?, ?, '{}'::jsonb, ?, ?)
+                    VALUES (?, ?, ?::jsonb, ?, ?)
                     ON CONFLICT (term_id, constraint_key) DO NOTHING
-                    """, termId, dc.key(), dc.isHard(), dc.weight());
+                    """, termId, dc.key(), dc.paramsJson(), dc.isHard(), dc.weight());
         }
     }
 
@@ -777,15 +778,21 @@ public class TimetableService {
                 rs.getLong(1), new Slot(rs.getInt(2), Session.valueOf(rs.getString(3)), rs.getInt(4))), termId));
 
         Map<String, Integer> weights = new LinkedHashMap<>();
+        Map<String, Map<String, Object>> constraintParams = new LinkedHashMap<>();
         jdbc.query("""
-                SELECT constraint_key, weight
+                SELECT constraint_key, weight, params_json::text
                 FROM timetable_constraints
                 WHERE term_id = ? AND NOT is_hard
                 """, (rs) -> {
-            weights.put(rs.getString(1), rs.getInt(2));
+            String cKey = rs.getString(1);
+            weights.put(cKey, rs.getInt(2));
+            String rawParams = rs.getString(3);
+            if (rawParams != null && !rawParams.isBlank()) {
+                constraintParams.put(cKey, JSON.readValue(rawParams, MAP_TYPE));
+            }
         }, termId);
 
-        return new Problem(classrooms, rooms, requirements, unavailable, locked, weights);
+        return new Problem(classrooms, rooms, requirements, unavailable, locked, weights, constraintParams);
     }
 
     private void persistViolations(Long versionId, List<Violation> violations) {
@@ -821,6 +828,7 @@ public class TimetableService {
             case "SPLIT_TWO" -> "Môn hai tiết được xếp cùng ngày";
             case "DOUBLE_PERIOD" -> "Môn ưu tiên tiết đôi chưa có tiết liền";
             case "TEACHER_GAP" -> "Giáo viên có tiết trống trong buổi";
+            case "TEACHER_MAX_PER_DAY" -> "Giáo viên vượt số tiết khuyến nghị trong ngày/buổi";
             case "BALANCE_DAYS" -> "Số tiết chênh lệch giữa các ngày";
             case "WEEKLY_PERIODS" -> "Số tiết không khớp yêu cầu";
             default -> "Vi phạm ràng buộc " + key;

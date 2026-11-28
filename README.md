@@ -41,6 +41,32 @@ $env:MAVEN_OPTS='-Xmx384m'
 
 Các integration test opt-in không được tính là pass khi skip. Không có dữ liệu nghiên cứu/model đã duyệt thì tính năng định tuyến báo chưa sẵn sàng. LLM mặc định tắt.
 
+## Cài đặt tự động trên máy mới & Sao lưu / Khôi phục (không cần sửa tay)
+
+Yêu cầu trên máy Windows sạch: **JDK 21+**, **Node.js 22/24+**, **Python 3.12**, **Git**, cùng bộ chạy cục bộ **PostgreSQL 17 (`pgvector`)** và **Mailpit** giải nén tại `C:\pvh-native\` (hoặc `D:\pvh-native\`).
+
+### Cách 1 — Khởi tạo mới từ đầu (tự `initdb` nếu chưa có `data/`, tạo DB, chạy Flyway V1–V35, tải VNHSGE, sinh dữ liệu ~500 HS)
+```powershell
+powershell -ExecutionPolicy Bypass -File infra/scripts/setup-new-machine.ps1 -Database thptphanvanhon_demo
+powershell -ExecutionPolicy Bypass -File infra/scripts/native-demo.ps1 -Action Start -SkipBuild
+```
+Script tự phát hiện đường dẫn PostgreSQL/Mailpit và đồng bộ `POSTGRES_DB` vào `.env`, tự chạy `initdb` (UTF-8, cổng `55432`) khi gói công cụ mới giải nén chưa có thư mục `postgres17\data`, tải bộ câu hỏi học thuật `VNHSGE` (`17.054` câu / 9 môn) ra thư mục ngoài repo (`C:\pvh-native\datasets\vnhsge`), chạy toàn bộ migration `V1–V35`, sinh dữ liệu trường thật (`DL-01..18`) và kiểm tra đăng nhập tự động (`demo_school_*` / `Demo@2026`).
+
+### Cách 2 — Mang nguyên dữ liệu từ máy này sang máy khác (Sao lưu & Khôi phục)
+- **Trên máy nguồn (tạo gói sao lưu gồm `database.dump`, thư mục tệp đính kèm `objects/` và `manifest.json` chứa SHA-256 từng bảng/tệp; thêm `-Online` nếu backend đang chạy):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File infra/scripts/backup.ps1 -OutputDirectory .backups/ban-chuan -Online
+  ```
+- **Trên máy người nhận — Cách A (cài đặt tự động + khôi phục trọn gói trên máy sạch):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File infra/scripts/setup-new-machine.ps1 -Database thptphanvanhon_demo -FromBackup .backups/ban-chuan
+  powershell -ExecutionPolicy Bypass -File infra/scripts/native-demo.ps1 -Action Start -SkipBuild
+  ```
+- **Trên máy người nhận — Cách B (chỉ khôi phục trực tiếp vào một CSDL đích và đối chiếu SHA-256 số dòng + tệp):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File infra/scripts/restore.ps1 -BackupDir .backups/ban-chuan -TargetDatabase thptphanvanhon_demo -Force
+  ```
+
 ## Tài liệu
 
 - [Cài đặt bản gửi nhóm trên Windows](docs/nhom/CAI-DAT-CHO-NHOM.md)

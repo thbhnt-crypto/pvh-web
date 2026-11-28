@@ -13,12 +13,12 @@ import java.util.stream.IntStream;
 
 public final class TimetableSolver {
     private static final int SEARCH_LIMIT = 80_000;
-    private static final int LOCAL_MOVES = 300;
+    private static final int LOCAL_MOVES = 600;
     private static final String ACTIVITIES = "HDTN_HN";
     private static final Comparator<Slot> SLOT_ORDER = Comparator.comparingInt(Slot::day).thenComparing(Slot::session)
             .thenComparingInt(Slot::period);
     private static final Comparator<Entry> ENTRY_ORDER = Comparator.comparingLong(Entry::classId).thenComparing(Entry::slot, SLOT_ORDER);
-    private static final List<String> SOFT_KEYS = List.of("SPLIT_TWO", "DOUBLE_PERIOD", "TEACHER_GAP", "BALANCE_DAYS");
+    private static final List<String> SOFT_KEYS = List.of("SPLIT_TWO", "DOUBLE_PERIOD", "TEACHER_GAP", "BALANCE_DAYS", "TEACHER_MAX_PER_DAY");
 
     public enum Session { MORNING, AFTERNOON }
 
@@ -63,7 +63,12 @@ public final class TimetableSolver {
     }
 
     public record Problem(List<Classroom> classrooms, List<Room> rooms, List<Requirement> requirements,
-                          Set<Unavailable> unavailable, List<Entry> locked, Map<String, Integer> weights) {
+                          Set<Unavailable> unavailable, List<Entry> locked, Map<String, Integer> weights,
+                          Map<String, Map<String, Object>> constraintParams) {
+        public Problem(List<Classroom> classrooms, List<Room> rooms, List<Requirement> requirements,
+                       Set<Unavailable> unavailable, List<Entry> locked, Map<String, Integer> weights) {
+            this(classrooms, rooms, requirements, unavailable, locked, weights, Map.of());
+        }
     }
 
     public record Solution(List<Entry> entries, List<Violation> violations) {
@@ -224,7 +229,7 @@ public final class TimetableSolver {
         });
         record TeacherDay(long teacherId, int day, Session session) {
         }
-        entries.stream().filter(entry -> entry.teacherId() != null)
+                entries.stream().filter(entry -> entry.teacherId() != null)
                 .collect(Collectors.groupingBy(entry -> new TeacherDay(entry.teacherId(), entry.slot().day(), entry.slot().session()),
                         LinkedHashMap::new, Collectors.toList())).forEach((key, values) -> {
                     int first = values.stream().mapToInt(entry -> entry.slot().period()).min().orElseThrow();
@@ -233,6 +238,24 @@ public final class TimetableSolver {
                     if (gaps > 0) {
                         result.add(soft("TEACHER_GAP", "Giáo viên có tiết trống trong buổi",
                                 Map.of("teacherId", key.teacherId(), "dayOfWeek", key.day(), "session", key.session(), "gaps", gaps)));
+                    }
+                    int maxSession = school.maxTeacherPeriodsPerSession();
+                    if (values.size() > maxSession) {
+                        result.add(soft("TEACHER_MAX_PER_DAY", "Giáo viên dạy quá " + maxSession + " tiết trong buổi",
+                                Map.of("teacherId", key.teacherId(), "dayOfWeek", key.day(), "session", key.session(),
+                                        "periods", values.size(), "maxPerSession", maxSession)));
+                    }
+                });
+        record TeacherWholeDay(long teacherId, int day) {
+        }
+        int maxPerDay = school.maxTeacherPeriodsPerDay();
+        entries.stream().filter(entry -> entry.teacherId() != null)
+                .collect(Collectors.groupingBy(entry -> new TeacherWholeDay(entry.teacherId(), entry.slot().day()),
+                        LinkedHashMap::new, Collectors.toList())).forEach((key, values) -> {
+                    if (values.size() > maxPerDay) {
+                        result.add(soft("TEACHER_MAX_PER_DAY", "Giáo viên dạy quá " + maxPerDay + " tiết trong ngày",
+                                Map.of("teacherId", key.teacherId(), "dayOfWeek", key.day(),
+                                        "periods", values.size(), "maxPerDay", maxPerDay)));
                     }
                 });
         entries.stream().collect(Collectors.groupingBy(Entry::classId, LinkedHashMap::new, Collectors.toList()))
@@ -392,6 +415,22 @@ public final class TimetableSolver {
         int weight(String key) {
             return input.weights().getOrDefault(key, SOFT_KEYS.contains(key) ? 1 : 0);
         }
+
+        int maxTeacherPeriodsPerDay() {
+            Map<String, Object> p = input.constraintParams() == null ? null : input.constraintParams().get("TEACHER_MAX_PER_DAY");
+            if (p != null && p.get("maxPerDay") instanceof Number n && n.intValue() > 0) {
+                return n.intValue();
+            }
+            return 7;
+        }
+
+        int maxTeacherPeriodsPerSession() {
+            Map<String, Object> p = input.constraintParams() == null ? null : input.constraintParams().get("TEACHER_MAX_PER_DAY");
+            if (p != null && p.get("maxPerSession") instanceof Number n && n.intValue() > 0) {
+                return n.intValue();
+            }
+            return 5;
+        }
     }
 
     private static class Search {
@@ -456,6 +495,7 @@ public final class TimetableSolver {
 
         private int penalty(Requirement unit, Slot slot) {
             int value = 0;
+            int teacherSameDay = 0;
             for (Entry entry : state.entries) {
                 if (entry.slot().day() == slot.day() && unit.classId() == entry.classId()) {
                     value += state.school.weight("BALANCE_DAYS");
@@ -468,9 +508,18 @@ public final class TimetableSolver {
                         }
                     }
                 }
-                if (Objects.equals(entry.teacherId(), unit.teacherId()) && consecutive(entry.slot(), slot)) {
-                    value -= 2 * state.school.weight("TEACHER_GAP");
+                if (Objects.equals(entry.teacherId(), unit.teacherId())) {
+                    if (entry.slot().day() == slot.day()) {
+                        teacherSameDay++;
+                    }
+                    if (consecutive(entry.slot(), slot)) {
+                        value -= 2 * state.school.weight("TEACHER_GAP");
+                    }
                 }
+            }
+            int maxPerDay = state.school.maxTeacherPeriodsPerDay();
+            if (teacherSameDay >= maxPerDay) {
+                value += 8 * state.school.weight("TEACHER_MAX_PER_DAY") * (teacherSameDay - maxPerDay + 1);
             }
             return value;
         }

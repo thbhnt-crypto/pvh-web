@@ -224,6 +224,29 @@ class PhysicalLibraryIntegrationTest extends AbstractIntegrationTest {
         mvc.perform(with(get("/api/v1/profiles/students/" + student1 + "/library"), pStudent1))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.length()").value(4));
+
+        // 8. Quy định mượn SGK theo năm học: mượn đầu sách category='SGK' ngày 2026-10-05 -> hạn trả cuối năm học 2027-05-31
+        mvc.perform(with(post("/api/v1/library/physical/titles").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"externalId":"M4-TEST-SGK-01","title":"SGK Toán 12 Tập 1","authors":"Bộ GD&ĐT",
+                                 "publisher":"NXB Giáo dục","publishYear":2025,"category":"SGK","grade":12,
+                                 "initialCopies":[{"barcode":"M4-SGK-BC-01","source":"MUA","condition":"NEW"}]}
+                                """), pLib))
+                .andExpect(status().isCreated());
+        long student3 = createUser("m4_phys_hs3");
+        jdbc.update("INSERT INTO students(id,student_code,date_of_birth,gender,enrollment_year) VALUES (?,'M4-PHS-3','2009-06-20','NAM',2024)", student3);
+        mvc.perform(with(post("/api/v1/library/cards").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"userId\":" + student3 + ",\"cardNo\":\"M4-CARD-HS3\"}"), pLib))
+                .andExpect(status().isCreated());
+        String sgkLoanRes = mvc.perform(with(post("/api/v1/library/circulation/checkout").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cardNo\":\"M4-CARD-HS3\",\"barcode\":\"M4-SGK-BC-01\",\"borrowedAt\":\"2026-10-05\"}"), pLib))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        String sgkDueAt = json.readTree(sgkLoanRes).get("data").get("dueAt").asText();
+        assertThat(sgkDueAt).startsWith("2027-05-31");
     }
 
     private long createUser(String username) {

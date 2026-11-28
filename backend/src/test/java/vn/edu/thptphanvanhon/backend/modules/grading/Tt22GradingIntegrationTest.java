@@ -346,6 +346,34 @@ class Tt22GradingIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
                 .andReturn().getResponse().getContentAsString();
         assertThat(html).contains("HỌC BẠ TRUNG HỌC PHỔ THÔNG", "HS1-" + tag, "ĐĐGtx", "Phiên bản 2");
+
+        // 11. TT22 Điều 9.3 + Điều 12–14: stu2 có 2 môn ĐTBmcn < 3.5 (tụt do 2 môn -> không điều chỉnh, học tập CHUA_DAT)
+        //     đồng thời rèn luyện cả năm CHUA_DAT -> promotionStatus = REN_LUYEN_HE_VA_KIEM_TRA_LAI + cờ riêng + HTML học bạ
+        jdbc.update("UPDATE subject_term_results SET avg_score = 1.5 WHERE student_id = ? AND subject_id IN ('TOAN', 'VAN') AND term_id = ?", stu2Id, t2);
+        mvc.perform(put("/api/v1/grading/classes/{c}/conduct/{s}", c12, stu2Id)
+                        .with(user(pGvcn)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + ",\"version\":0,\"conductResult\":\"CHUA_DAT\",\"homeroomComment\":\"Cần chấn chỉnh chuyên cần\"}"))
+                .andExpect(status().isOk());
+        mvc.perform(put("/api/v1/grading/classes/{c}/conduct/{s}", c12, stu2Id)
+                        .with(user(pGvcn)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t2 + ",\"version\":0,\"conductResult\":\"CHUA_DAT\",\"homeroomComment\":\"Phải rèn luyện hè và thi lại\"}"))
+                .andExpect(status().isOk());
+
+        JsonNode stu2Year = JSON.readTree(mvc.perform(get("/api/v1/grading/students/{s}/results", stu2Id)
+                        .param("academicYearId", y3.toString()).with(user(pHt)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals("CHUA_DAT", stu2Year.get("annual").get("learningResult").asText());
+        assertEquals("CHUA_DAT", stu2Year.get("annual").get("conductResult").asText());
+        assertEquals("REN_LUYEN_HE_VA_KIEM_TRA_LAI", stu2Year.get("annual").get("promotionStatus").asText());
+        assertThat(stu2Year.get("annual").get("requiresSummerConduct").asBoolean()).isTrue();
+        assertThat(stu2Year.get("annual").get("requiresRetest").asBoolean()).isTrue();
+
+        String stu2Html = mvc.perform(get("/api/v1/grading/students/{s}/transcript/export", stu2Id).with(user(pHt)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(stu2Html).contains("Rèn luyện trong hè và kiểm tra, đánh giá lại");
     }
 
     @Test

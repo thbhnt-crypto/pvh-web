@@ -50,7 +50,8 @@ public class ExamBankService {
     private static final Set<String> DIFFICULTIES = Set.of("NB", "TH", "VD", "VDC");
     private static final Set<String> EXAM_TYPES = Set.of("QUIZ15", "MIDTERM", "FINAL", "MOCK", "PRACTICE");
     private static final Set<String> STAFF_ACADEMIC_ROLES = Set.of(
-            "teacher", "to_truong", "to_pho", "giao_vu", "hieu_truong", "pho_hieu_truong", "principal"
+            "teacher", "gv_bomon", "gv_chunhiem", "to_truong", "to_pho",
+            "giao_vu", "hieu_truong", "pho_hieu_truong", "principal"
     );
     private static final Set<String> LEADERSHIP_ROLES = Set.of(
             "hieu_truong", "pho_hieu_truong", "principal"

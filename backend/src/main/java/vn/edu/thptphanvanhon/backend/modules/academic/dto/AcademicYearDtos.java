@@ -35,8 +35,13 @@ public class AcademicYearDtos {
         @NotNull(message = "End date is required")
         private LocalDate endDate;
 
+        @Builder.Default
         @com.fasterxml.jackson.annotation.JsonProperty("isCurrent")
-        private boolean current;
+        private Boolean current = Boolean.FALSE;
+
+        public boolean isCurrent() {
+            return Boolean.TRUE.equals(current);
+        }
     }
 
     @Data
