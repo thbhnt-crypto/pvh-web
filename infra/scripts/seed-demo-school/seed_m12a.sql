@@ -1,4 +1,4 @@
--- M12A Deterministic Demo School Seed (V46: Emulation, Correspondence & Work Calendar, Staff Leave & Substitutions, Parent Meetings)
+-- M12A Deterministic Demo School Seed (V49: Emulation, Correspondence & Work Calendar, Staff Leave & Substitutions, Parent Meetings)
 -- Runs inside seed_demo_school.py's transaction after seed.sql, seed_m10.sql, seed_m9.sql, seed_m11.sql.
 -- Strictly deterministic: ZERO now(), CURRENT_TIMESTAMP, or random().
 

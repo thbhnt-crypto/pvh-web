@@ -1,4 +1,4 @@
--- V46: Vận hành nhà trường Phần A (AGY-BE-M12A)
+-- V49: Vận hành nhà trường Phần A (AGY-BE-M12A)
 -- Gồm 4 phân hệ: 2.1 Thi đua nề nếp lớp, 2.2 Văn thư & Lịch công tác tuần,
 -- 2.3 Nghỉ phép giáo viên -> Dạy thay, 2.4 Họp phụ huynh.
 
