@@ -178,7 +178,7 @@ export const SubjectDepartmentPage: React.FC = () => {
             Quản lý Tổ chuyên môn &amp; Sinh hoạt sư phạm
           </Typography.Title>
           <Typography.Text type="secondary">
-            Quản lý thành viên 8 Tổ chuyên môn, phân công giảng dạy, duyệt kế hoạch 2 cấp (Tổ trưởng → BGH), biên bản họp tổ và thống kê chất lượng bộ môn.
+            Quản lý thành viên 8 Tổ chuyên môn, phân công giảng dạy, duyệt kế hoạch 2 cấp (Tổ trưởng → BGH), biên bản sinh hoạt định kỳ (khoản 3 Điều 13 Thông tư 15/2026/TT-BGDĐT) và thống kê chất lượng bộ môn.
           </Typography.Text>
         </div>
 

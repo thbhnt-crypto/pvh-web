@@ -28,7 +28,7 @@ export {
 };
 
 export const TT22_SUMMER_LEGAL_TITLE =
-  'Căn cứ pháp lý: Điều 12, Điều 13, Điều 14 Thông tư 22/2021/TT-BGDĐT & Điều 18–19 Thông tư 89/2026/TT-BGDĐT (hiệu lực từ 01/12/2026)';
+  'Căn cứ pháp lý: Điều 12, Điều 13, Điều 14 Thông tư 22/2021/TT-BGDĐT (sửa đổi bởi Thông tư 89/2026/TT-BGDĐT, hiệu lực từ 01/12/2026)';
 
 export const TT22_ARTICLE_13_CITATION =
   'Điều 13 (Rèn luyện trong kỳ nghỉ hè): Học sinh có kết quả rèn luyện cả năm mức Chưa đạt (nghỉ không quá 45 buổi) phải rèn luyện trong kỳ nghỉ hè; mức Đạt sau hè cần xác nhận của cha mẹ học sinh và đánh giá của Giáo viên chủ nhiệm / Hiệu trưởng.';

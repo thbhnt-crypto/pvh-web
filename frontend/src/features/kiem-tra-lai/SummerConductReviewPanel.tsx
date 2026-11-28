@@ -200,7 +200,7 @@ export const SummerConductReviewPanel: React.FC<SummerConductReviewPanelProps> =
       <Alert
         type="info"
         showIcon
-        message="Theo dõi & Đánh giá lại rèn luyện trong kỳ nghỉ hè (Điều 13 Thông tư 22/2021)"
+        message="Theo dõi & Đánh giá lại rèn luyện trong kỳ nghỉ hè (Điều 13 Thông tư 22/2021/TT-BGDĐT, sửa đổi bởi Thông tư 89/2026/TT-BGDĐT, hiệu lực 01/12/2026)"
         description={TT22_ARTICLE_13_CITATION}
       />
 

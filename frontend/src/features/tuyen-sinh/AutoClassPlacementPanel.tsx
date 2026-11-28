@@ -161,7 +161,7 @@ export const AutoClassPlacementPanel: React.FC<AutoClassPlacementPanelProps> = (
     ...(oversizedClasses.length > 0
       ? oversizedClasses.map((c) => ({
           code: 'CLASS_OVER_45',
-          message: `Lớp ${c.className} hiện có ${c.size} HS, vượt trần ${MAX_CLASS_SIZE} HS/lớp (Điều lệ trường TT32/2020 — thông lệ cần trường xác nhận).`,
+          message: `Lớp ${c.className} hiện có ${c.size} HS, vượt trần ${MAX_CLASS_SIZE} HS/lớp (khoản 3 Điều 16 Điều lệ trường Thông tư 15/2026/TT-BGDĐT).`,
           count: c.size,
         }))
       : []),
