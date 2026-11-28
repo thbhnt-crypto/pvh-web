@@ -1,7 +1,8 @@
 import { defineConfig, type Plugin } from 'vitest/config';
+import type { ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
@@ -70,18 +71,56 @@ function serveSchoolSite(req: IncomingMessage, res: ServerResponse, next: () => 
   res.end(req.method === 'HEAD' ? undefined : readFileSync(file));
 }
 
+// Minh chứng nghiệm thu (ảnh, video, gallery) xem qua web: /nghiem-thu/* → docs/acceptance/2026-11-28/*.
+// Chỉ phục vụ tệp trong thư mục đó (chặn thoát thư mục), hỗ trợ Range để tua video.
+const acceptanceDir = resolve(fileURLToPath(new URL('../docs/acceptance/2026-11-28', import.meta.url)));
+const acceptanceMime: Record<string, string> = { ...schoolMime, '.webm': 'video/webm', '.mp4': 'video/mp4', '.md': 'text/markdown; charset=utf-8' };
+
+function serveAcceptance(req: IncomingMessage, res: ServerResponse, next: () => void) {
+  if (!['GET', 'HEAD'].includes(req.method || 'GET')) return next();
+  const raw = (req.url || '/').split('?')[0].split('#')[0];
+  if (!raw.startsWith('/nghiem-thu')) return next();
+  if (raw === '/nghiem-thu' || raw === '/nghiem-thu/') { res.statusCode = 302; res.setHeader('Location', '/nghiem-thu/gallery.html'); res.end(); return; }
+  let decoded: string;
+  try { decoded = decodeURIComponent(raw.slice('/nghiem-thu'.length)); } catch { return next(); }
+  const file = normalize(join(acceptanceDir, decoded));
+  const type = acceptanceMime[extname(file).toLowerCase()];
+  if (!file.startsWith(acceptanceDir + sep) || !type || !existsSync(file) || !statSync(file).isFile()) return next();
+  const size = statSync(file).size;
+  res.setHeader('Content-Type', type);
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'no-cache');
+  const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ''));
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) { res.statusCode = 416; res.setHeader('Content-Range', `bytes */${size}`); res.end(); return; }
+    res.statusCode = 206;
+    res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+    res.setHeader('Content-Length', String(end - start + 1));
+    if (req.method === 'HEAD') { res.end(); return; }
+    createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+  res.statusCode = 200;
+  res.setHeader('Content-Length', String(size));
+  if (req.method === 'HEAD') { res.end(); return; }
+  createReadStream(file).pipe(res);
+}
+
 function schoolSiteStatic(): Plugin {
   return {
     name: 'pvh-school-site-static',
-    configureServer(server) { if (!legacySchoolSite) server.middlewares.use(serveSchoolSite); },
-    configurePreviewServer(server) { if (!legacySchoolSite) server.middlewares.use(serveSchoolSite); },
+    configureServer(server) { server.middlewares.use(serveAcceptance); if (!legacySchoolSite) server.middlewares.use(serveSchoolSite); },
+    configurePreviewServer(server) { server.middlewares.use(serveAcceptance); if (!legacySchoolSite) server.middlewares.use(serveSchoolSite); },
   };
 }
 
 // API của trang chính HTML (bản Node cũ ở /api/*) → backend Java /api/v1/portal/* (CODEX-M1, khớp 35/35).
 // Đặt PORTAL_API=node để quay về bản Node khi cần đối chiếu.
 const portalApiToJava = process.env.PORTAL_API !== 'node';
-const portalApi = portalApiToJava
+const portalApi: Record<string, ProxyOptions> = portalApiToJava
   ? {
       '^/api/(home|category|article|search|service|document|source-photo|questions)(/|\\?|$)': {
         target: backend,
@@ -91,7 +130,7 @@ const portalApi = portalApiToJava
     }
   : {};
 
-const legacyProxy = legacySchoolSite
+const legacyProxy: Record<string, ProxyOptions> = legacySchoolSite
   ? {
       // Chỉ dùng khi SCHOOL_SITE=node: mọi đường dẫn không phải React đi sang Node 8800 (giữ Host).
       '^/(?!api/v1|actuator).*': {
