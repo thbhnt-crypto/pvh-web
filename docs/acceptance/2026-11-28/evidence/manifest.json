@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T15:32:34.668Z",
+  "generatedAt": "2026-11-28T16:05:47.668Z",
   "totalImages": 622,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
@@ -190,6 +190,17 @@
       "sizeBytes": 5344421,
       "relativePathFromEvidence": "../video/DEMO-17.webm",
       "relativePathFromAcceptance": "video/DEMO-17.webm"
+    },
+    {
+      "step": 18,
+      "code": "DEMO-18",
+      "role": "Toàn bộ 16 nhóm quyền nội bộ (M13)",
+      "title": "Tổng quan màn hình đăng nhập thống nhất & giao diện menu thực tế của đủ 16 nhóm quyền (HS Mã HS, PH SĐT 2 con, GVBM, GVCN, Tổ trưởng/Tư vấn, Tổ phó, Giáo vụ, BGH, Văn phòng, Kế toán, Y tế, Thủ thư, Giám thị, Đoàn trường, Admin kỹ thuật)",
+      "file": "DEMO-18.webm",
+      "durationSeconds": 107.7,
+      "sizeBytes": 27620382,
+      "relativePathFromEvidence": "../video/DEMO-18.webm",
+      "relativePathFromAcceptance": "video/DEMO-18.webm"
     }
   ],
   "subsystemsPopulated": [
