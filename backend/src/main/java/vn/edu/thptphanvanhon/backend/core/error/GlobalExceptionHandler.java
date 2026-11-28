@@ -1,6 +1,8 @@
 package vn.edu.thptphanvanhon.backend.core.error;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
@@ -32,6 +34,7 @@ import java.util.Map;
  * Centralized exception handler producing RFC 7807 Problem Details for HTTP APIs.
  * Complies strictly with M02 shared error contract.
  */
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -157,14 +160,23 @@ public class GlobalExceptionHandler {
     }
 
     public ResponseEntity<ProblemDetail> handleGenericException(Exception ex) {
-        return handleGenericException(ex, null);
+        return handleGenericException(ex, null, null);
+    }
+
+    public ResponseEntity<ProblemDetail> handleGenericException(Exception ex, HttpServletResponse response) {
+        return handleGenericException(ex, null, response);
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ProblemDetail> handleGenericException(Exception ex, HttpServletResponse response) {
+    public ResponseEntity<ProblemDetail> handleGenericException(
+            Exception ex, HttpServletRequest request, HttpServletResponse response) {
         if (isClientDisconnect(ex) || (response != null && response.isCommitted())) {
             return null;
         }
+        String method = request != null ? request.getMethod() : "?";
+        String path = request != null ? request.getRequestURI() : "?";
+        log.error("Unhandled exception [{}] on {} {} -> 500 INTERNAL_SERVER_ERROR",
+                ex.getClass().getName(), method, path, ex);
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR,
                 "An unexpected server error occurred");
         problem.setType(URI.create("https://thpt-phanvanhon.edu.vn/errors/internal-error"));
