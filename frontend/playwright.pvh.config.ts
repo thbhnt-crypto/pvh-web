@@ -31,6 +31,7 @@ export default defineConfig({
     'pvh-nt6-demo-videos.spec.ts',
     'pvh-m13-taikhoan.spec.ts',
     'pvh-demo-all-roles-login.spec.ts',
+    'pvh-demo-m9-m13-videos.spec.ts',
   ],
   timeout: 180000,
   expect: {

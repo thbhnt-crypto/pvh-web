@@ -19,7 +19,7 @@
 | **Kiểm thử CSDL NT-6 Phần B** | Clean `V1→V49`, nâng cấp `V35→V49`, `435` FK (V49) → `438` FK (V50), `35` quy tắc nghiệp vụ, `39` `EXPLAIN (ANALYZE, BUFFERS)`, `pg_dump`/`pg_restore` | Clean `48/48` (`3,20 s`) + `V50` (`t`); nâng cấp bảo toàn `138/138` bảng V35 (`0` mất dòng); **`0/435` FK mồ côi**; **`35/35` quy tắc `0` vi phạm**; **`39/39` EXPLAIN max `4,942 ms`** (`< 200 ms`); backup/restore `196/196` bảng khớp 100% | `reports/NT-6-DB-REPORT.md`, `evidence/NT-6/db/` |
 | **Thử tải 50 người × 5 phút & Log chậm** | `run_nt6_load_50users.py --duration 300 --concurrency 50` + `log_min_duration_statement=500ms` | **`35.211 / 35.211` HTTP `2xx` (`100,00%`, `0,00%` lỗi, `0` 4xx, `0` 5xx, `0` lỗi mạng, `117,18 req/s`)** · **`p50 = 7,78 ms` · `p95 = 21,26 ms`** (`< 2.000 ms`) · `p99 = 42,02 ms` · **`0` slow query `>= 500 ms`** · **`0` lỗi PG / `0` deadlock / `0` lỗi BE** (đã tắt lại `log_min_duration_statement = -1`) | `evidence/NT-6/db/load-50users.md`, `slow-query-log-audit.json` |
 | **6 kịch bản QC độc lập (`claude-qc/`)** | Chạy chốt cả `6/6` script (`excel_roundtrip`, `excel_modify`, `ai_qc`, `m8m10_qc`, `m9m11_qc`, `m12_qc`) trên V50 live qua bí danh `demo_school_*` | **`6 / 6` mã thoát `0`, `0` lỗi nghiệp vụ** (`excel_roundtrip` hash giữ nguyên `4f241dce`, `excel_modify` + chống lặp `409`, `ai_qc` `36/36` câu, `m8m10_qc` `33` mục, `m9m11_qc` `28` mục, `m12_qc` `22` mục + xác minh `6/6` truy vấn tên cột thật UTF-8 = `0` vi phạm) | `evidence/NT-6/claude-qc-final-summary.md` |
-| **Minh chứng ảnh & video `/nghiem-thu/`** | `http://127.0.0.1:5173/nghiem-thu/` (`gallery.html`, `ui-matrix.md`, `manifest.json`) | **`622` ảnh minh chứng** (`501` máy tính `1440×900` + `121` di động `390×844`, `19` thư mục phân hệ, `0` thiếu/mồ côi) + **`18` video demo WebM (`DEMO-01..18`, `373,3 giây`)**, gồm **`DEMO-18.webm` (`107,7 giây`) quay đủ 16 nhóm quyền đăng nhập** · `393/393` liên kết hợp lệ (`0` gãy) | `docs/acceptance/2026-11-28/gallery.html`, `video/DEMO-18.webm`, `video/DEMO-18-roles-menus.json` |
+| **Minh chứng ảnh & video `/nghiem-thu/`** | `http://127.0.0.1:5173/nghiem-thu/` (`gallery.html`, `ui-matrix.md`, `manifest.json`) | **`622` ảnh minh chứng** (`501` máy tính `1440×900` + `121` di động `390×844`, `19` thư mục phân hệ, `0` thiếu/mồ côi) + **`22` video demo WebM (`DEMO-01..22`, `524,6 giây`)**, phủ đủ 100% KH1–KH6, 16 quyền đăng nhập (`DEMO-18`) và trọn bộ M9/M11/M12/M13 (`DEMO-19..22`) · `393/393` liên kết hợp lệ (`0` gãy) | `docs/acceptance/2026-11-28/gallery.html`, `video/DEMO-18..22.webm`, `video/DEMO-18-roles-menus.json` |
 | **Rà soát pháp lý hiện hành** | Đối chiếu toàn bộ văn bản đến mốc `28/11/2026` (BE + FE + Trợ lý AI + Báo cáo) | **100% chuẩn hóa** `TT15/2026` (thay `TT32/2020`), `TT22/2021` sửa đổi bởi `TT89/2026`, `NQ 217/2025/QH15` + `NĐ 238/2025/NĐ-CP` (học phí `0 đ`), `TT24/2024 + TT13/2026 + TT10/2026`, `TT30/2026`, `TT18/2025`, `TT03/25-2024` (`0` còn sót `TT32/2020` hay `NĐ 81/2021`) | `reports/NT-6-QUY-CHE-REPORT.md` |
 
 ---
@@ -52,10 +52,10 @@
 1. `pvh-data-bundle-20261128-2250.zip` + `SHA256SUMS.txt` (gói dữ liệu V50/M13 + mã kiểm toàn vẹn)
 2. `HUONG-DAN-CAI-DAT.md` & **`HUONG-DAN-CAI-DAT.pdf`** (`1,68 MB`, đầy đủ 11 mục + ảnh)
 3. `HUONG-DAN-SU-DUNG.md` & **`HUONG-DAN-SU-DUNG.pdf`** (`6,60 MB`, đầy đủ 16 vai trò, KH1–KH6 + M13 + AI 3 tầng + 20 ảnh minh chứng)
-4. `TAI-KHOAN-DEMO.md` (bản độc lập danh sách toàn bộ tài khoản demo M13 + bí danh cũ, mật khẩu `Demo@2026`, `0` khóa/mật khẩu thật)
+4. `TAI-KHOAN-DEMO.md` + **`DANH-SACH-TAI-KHOAN-DEMO.xlsx`** (`5` sheet đủ `1.386` tài khoản trường mô phỏng) + **`TAI-KHOAN-DEMO-TRONG-TAM-THEO-VAI-TRO.xlsx`** (`1` sheet gọn `23` dòng test đủ 100% mọi vai trò & ca biên; `0` khóa/mật khẩu thật)
 5. `BAO-CAO-CUOI.md` (báo cáo này — kèm Bảng Hướng dẫn Sử dụng nhanh & bảng mốc thời gian video 16 quyền bên dưới)
 6. `BIEN-BAN-NGHIEM-THU.md` & `BAO-CAO-KY-THUAT.md` (bản sao đầy đủ đã khóa số liệu V50/M13)
-7. **`DEMO-18-dang-nhap-16-vai-tro.webm`** (`27,6 MB`, `107,7 giây`, `1440×900`) & `DEMO-18-roles-menus.json` — video quay trọn màn hình `/login` và từng màn hình + menu sidebar của đủ **16 nhóm quyền** sau khi đăng nhập (cũng xem trực tuyến ngay tại `http://127.0.0.1:5173/nghiem-thu/` mục **DEMO-18**)
+7. **Bộ video bổ sung theo yêu cầu:** `DEMO-18-dang-nhap-16-vai-tro.webm` (`107,7s`), `DEMO-18-roles-menus.json`, **`DEMO-19.webm`** (M9 · `38,4s`), **`DEMO-20.webm`** (M11 · `27,4s`), **`DEMO-21.webm`** (M12 8 phân hệ · `44,4s`), **`DEMO-22.webm`** (M13 Tài khoản HS/PH + Excel 17 cột · `41,1s`) — đều xem trực tuyến ngay tại `http://127.0.0.1:5173/nghiem-thu/` (`22` video)
 8. **`DT-03-TINH-TAY-5-HS.xlsx`** — bảng tính tay 5 học sinh mẫu đối chiếu Thông tư 22/2021 sẵn gửi thầy cô ký xác nhận
 
 ---
@@ -65,7 +65,7 @@
 > **Địa chỉ truy cập duy nhất sau khi khởi động (`native-demo.ps1 -Action Start -SkipBuild`):**
 > - **Cổng trường công khai:** `http://127.0.0.1:5173/` · **Thư viện số:** `http://127.0.0.1:5173/thu-vien-so/` · **Đăng nhập nội bộ:** `http://127.0.0.1:5173/login`
 > - **Kích hoạt tài khoản lần đầu:** `http://127.0.0.1:5173/kich-hoat-tai-khoan` · **Phụ huynh tự đăng ký OTP:** `http://127.0.0.1:5173/dang-ky-phu-huynh`
-> - **Thư viện ảnh & 18 video minh chứng nghiệm thu (gồm `DEMO-18` 16 quyền đăng nhập):** `http://127.0.0.1:5173/nghiem-thu/` · **Hộp thư mô phỏng Mailpit:** `http://127.0.0.1:8025/`
+> - **Thư viện ảnh & 22 video minh chứng nghiệm thu (gồm `DEMO-18` 16 quyền + `DEMO-19..22` M9/M11/M12/M13):** `http://127.0.0.1:5173/nghiem-thu/` · **Hộp thư mô phỏng Mailpit:** `http://127.0.0.1:8025/`
 > - **Mật khẩu demo chung:** `Demo@2026` (riêng `admin` kỹ thuật dùng `Admin@123456`). Xem đủ 16 vai trò và cặp anh/chị em tại `TAI-KHOAN-DEMO.md` và chi tiết từng bước + 20 ảnh minh họa tại `HUONG-DAN-SU-DUNG.pdf`.
 
 | Vai trò | Tài khoản demo mẫu (M13 / bí danh cũ) | Đường dẫn chính | Các thao tác nghiệp vụ chính | Giới hạn quyền & Lưu ý bảo mật |

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-28T16:05:46.633Z",
+  "generatedAt": "2026-11-28T16:54:24.129Z",
   "baseUrl": "http://127.0.0.1:5173",
   "viewport": "1440x900",
   "dataset": "demo_school_* (V1–V50 · KH1–KH6 + M13 hoàn chỉnh)",
-  "totalSteps": 18,
-  "totalDurationSeconds": 373.3,
+  "totalSteps": 22,
+  "totalDurationSeconds": 524.6,
   "chapters": [
     {
       "step": 1,
@@ -167,6 +167,42 @@
       "file": "DEMO-18.webm",
       "durationSeconds": 107.7,
       "sizeBytes": 27620382
+    },
+    {
+      "step": 19,
+      "code": "DEMO-19",
+      "role": "Y tế · GVCN · Kế toán · Văn phòng · Phụ huynh",
+      "title": "KH5 M9: Y tế học đường bảo mật (TTLT 13/2016), Khoản thu miễn học phí 0đ (NQ 217/2025), CSVC 400 thiết bị & Thông báo đa kênh",
+      "file": "DEMO-19.webm",
+      "durationSeconds": 38.4,
+      "sizeBytes": 12924233
+    },
+    {
+      "step": 20,
+      "code": "DEMO-20",
+      "role": "Hiệu trưởng · Giáo vụ · Học sinh 12A1",
+      "title": "KH6 M11: Kiểm tra lại & Rèn luyện hè (Điều 12–14 TT22 sửa đổi bởi TT89/2026) và Thi/Xét công nhận Tốt nghiệp THPT (TT24/2024, TT13/2026)",
+      "file": "DEMO-20.webm",
+      "durationSeconds": 27.4,
+      "sizeBytes": 10674495
+    },
+    {
+      "step": 21,
+      "code": "DEMO-21",
+      "role": "Giám thị · Văn phòng · GVCN · Tư vấn tâm lý · Hiệu trưởng",
+      "title": "KH6 M12 gọn (8 phân hệ vận hành): Thi đua nề nếp, Văn thư & Lịch tuần, Nghỉ phép/Dạy thay, Họp PH, Đánh giá GV/BDTX, Tư vấn tâm lý (TT18/2025), CLB & Báo cáo Sở",
+      "file": "DEMO-21.webm",
+      "durationSeconds": 44.4,
+      "sizeBytes": 13891758
+    },
+    {
+      "step": 22,
+      "code": "DEMO-22",
+      "role": "Khách · Phụ huynh 2 con · GVCN 12A1 · Giáo vụ",
+      "title": "M13 (V50): Kích hoạt tài khoản 1 lần không mật khẩu thô, Tự đăng ký PH bằng OTP, Cổng Con tôi đổi 2 con anh/chị em, GVCN duyệt/bàn giao & Giáo vụ xem trước Excel 17 cột (40 HS)",
+      "file": "DEMO-22.webm",
+      "durationSeconds": 41.1,
+      "sizeBytes": 11907973
     }
   ]
 }

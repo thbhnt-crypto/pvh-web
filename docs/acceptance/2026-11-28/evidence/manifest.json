@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T16:05:47.668Z",
+  "generatedAt": "2026-11-28T16:54:25.725Z",
   "totalImages": 622,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
@@ -201,6 +201,50 @@
       "sizeBytes": 27620382,
       "relativePathFromEvidence": "../video/DEMO-18.webm",
       "relativePathFromAcceptance": "video/DEMO-18.webm"
+    },
+    {
+      "step": 19,
+      "code": "DEMO-19",
+      "role": "Y tế · GVCN · Kế toán · Văn phòng · Phụ huynh",
+      "title": "KH5 M9: Y tế học đường bảo mật (TTLT 13/2016), Khoản thu miễn học phí 0đ (NQ 217/2025), CSVC 400 thiết bị & Thông báo đa kênh",
+      "file": "DEMO-19.webm",
+      "durationSeconds": 38.4,
+      "sizeBytes": 12924233,
+      "relativePathFromEvidence": "../video/DEMO-19.webm",
+      "relativePathFromAcceptance": "video/DEMO-19.webm"
+    },
+    {
+      "step": 20,
+      "code": "DEMO-20",
+      "role": "Hiệu trưởng · Giáo vụ · Học sinh 12A1",
+      "title": "KH6 M11: Kiểm tra lại & Rèn luyện hè (Điều 12–14 TT22 sửa đổi bởi TT89/2026) và Thi/Xét công nhận Tốt nghiệp THPT (TT24/2024, TT13/2026)",
+      "file": "DEMO-20.webm",
+      "durationSeconds": 27.4,
+      "sizeBytes": 10674495,
+      "relativePathFromEvidence": "../video/DEMO-20.webm",
+      "relativePathFromAcceptance": "video/DEMO-20.webm"
+    },
+    {
+      "step": 21,
+      "code": "DEMO-21",
+      "role": "Giám thị · Văn phòng · GVCN · Tư vấn tâm lý · Hiệu trưởng",
+      "title": "KH6 M12 gọn (8 phân hệ vận hành): Thi đua nề nếp, Văn thư & Lịch tuần, Nghỉ phép/Dạy thay, Họp PH, Đánh giá GV/BDTX, Tư vấn tâm lý (TT18/2025), CLB & Báo cáo Sở",
+      "file": "DEMO-21.webm",
+      "durationSeconds": 44.4,
+      "sizeBytes": 13891758,
+      "relativePathFromEvidence": "../video/DEMO-21.webm",
+      "relativePathFromAcceptance": "video/DEMO-21.webm"
+    },
+    {
+      "step": 22,
+      "code": "DEMO-22",
+      "role": "Khách · Phụ huynh 2 con · GVCN 12A1 · Giáo vụ",
+      "title": "M13 (V50): Kích hoạt tài khoản 1 lần không mật khẩu thô, Tự đăng ký PH bằng OTP, Cổng Con tôi đổi 2 con anh/chị em, GVCN duyệt/bàn giao & Giáo vụ xem trước Excel 17 cột (40 HS)",
+      "file": "DEMO-22.webm",
+      "durationSeconds": 41.1,
+      "sizeBytes": 11907973,
+      "relativePathFromEvidence": "../video/DEMO-22.webm",
+      "relativePathFromAcceptance": "video/DEMO-22.webm"
     }
   ],
   "subsystemsPopulated": [
