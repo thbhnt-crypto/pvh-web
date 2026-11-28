@@ -15,6 +15,7 @@ export default defineConfig({
     'pvh-m6-postmerge.spec.ts',
     'pvh-vong2.spec.ts',
     'pvh-m7-excel.spec.ts',
+    'pvh-mai-assistant.spec.ts',
   ],
   timeout: 180000,
   expect: {
