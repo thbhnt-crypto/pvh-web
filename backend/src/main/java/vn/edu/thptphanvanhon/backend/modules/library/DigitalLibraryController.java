@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 import vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter;
 import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
@@ -179,7 +180,7 @@ public class DigitalLibraryController {
 
     @PostMapping("/chat")
     public ResponseEntity<Map<String, Object>> chat(HttpServletRequest request) {
-        rateLimiter.check("library-chat", String.valueOf(request.getRemoteAddr()), 15, 600);
+        rateLimiter.check("library-chat", ClientIpResolver.resolve(request), 15, 600);
         if (request.getContentLengthLong() > 4096L) {
             throw new DigitalLibraryException(413, "Dữ liệu quá dài.");
         }

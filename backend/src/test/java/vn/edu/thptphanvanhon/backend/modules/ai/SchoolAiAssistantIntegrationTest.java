@@ -25,6 +25,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -299,11 +300,11 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
 
         JsonNode q7 = askAs(pStu1, stuCookies, "Sách em đang mượn khi nào hết hạn?");
         assertThat(q7.get("answerMode").asText()).isEqualTo("PERSONAL_DATA");
-        assertThat(q7.get("answer").asText()).contains("Chuyên đề Giải tích 12").contains("2026-12-10");
+        assertThat(q7.get("answer").asText()).contains("Chuyên đề Giải tích 12").contains("10/12/2026");
 
         JsonNode q8 = askAs(pStu1, stuCookies, "Lớp em có đề ôn tập nào được giao?");
         assertThat(q8.get("answerMode").asText()).isEqualTo("PERSONAL_DATA");
-        assertThat(q8.get("answer").asText()).contains("Đề ôn tập Hàm số lớp 12").contains("2026-12-20");
+        assertThat(q8.get("answer").asText()).contains("Đề ôn tập Hàm số lớp 12").contains("20/12/2026");
 
         // Kiểm tra lịch sử hội thoại phiên có lưu vào SPRING_SESSION và xóa được
         mvc.perform(get("/api/v1/ai/suggestions").with(user(pStu1)).cookie(stuCookies.get()))
@@ -665,5 +666,490 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
         } finally {
             mockServer.stop(0);
         }
+    }
+
+    @Test
+    void maiRound2AllTenFixesAndEveryRoleSuggestionVerified() throws Exception {
+        String tag = UUID.randomUUID().toString().replace("-", "").substring(0, 6).toUpperCase();
+
+        jdbc.update("UPDATE academic_years SET is_current = false WHERE is_current = true");
+        jdbc.update("UPDATE terms SET is_current = false WHERE is_current = true");
+
+        Long priorYearId = jdbc.queryForObject(
+                "INSERT INTO academic_years(name,start_date,end_date,is_current) VALUES (?,'2025-09-05','2026-05-31',false) RETURNING id",
+                Long.class, "DEMO-SCHOOL 2025–2026-" + tag);
+        Long priorHk1 = jdbc.queryForObject(
+                "INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date,is_current) VALUES (?,'HK1',1,'2025-09-05','2026-01-15',false) RETURNING id",
+                Long.class, priorYearId);
+        Long priorHk2 = jdbc.queryForObject(
+                "INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date,is_current) VALUES (?,'HK2',2,'2026-01-16','2026-05-31',false) RETURNING id",
+                Long.class, priorYearId);
+
+        Long curYearId = jdbc.queryForObject(
+                "INSERT INTO academic_years(name,start_date,end_date,is_current) VALUES (?,'2026-09-05','2027-05-31',true) RETURNING id",
+                Long.class, "DEMO 2026–2027-" + tag);
+        Long curHk1 = jdbc.queryForObject(
+                "INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date,is_current) VALUES (?,'DEMO HK1',1,'2026-09-05','2027-01-15',true) RETURNING id",
+                Long.class, curYearId);
+
+        Long htId = createUserWithGrant("r2_ht", "hieu_truong", "GLOBAL", "*", "Trần Hiệu Trưởng");
+        Long gvuId = createUserWithGrant("r2_gvu", "giao_vu", "GLOBAL", "*", "Nguyễn Giáo Vụ");
+        Long libId = createUserWithGrant("r2_lib", "thu_thu", "GLOBAL", "*", "Lê Thủ Thư");
+        Long staffId = createUserWithGrant("r2_vp", "van_phong", "GLOBAL", "*", "Phạm Văn Phòng");
+
+        // GV1 (như staff_0001): dạy 11A1 năm trước nhưng KHÔNG dạy 12A1 năm nay!
+        Long gvOtherClassId = createUserWithGrant("r2_gv_other", "gv_bomon", "SUBJECT", "TOAN", "GV Không Dạy 12A1");
+        // GV2: chỉ dạy bộ môn Toán tại 12A1 năm nay (KHÔNG phải GVCN)
+        Long gvSubject12A1Id = createUserWithGrant("r2_gv_subj", "gv_bomon", "SUBJECT", "TOAN", "GV Toán Bộ Môn 12A1");
+        // GV3: GVCN 12A1 + Tổ trưởng Toán (dùng để kiểm thử toàn bộ câu gợi ý vai trò TEACHER)
+        Long gvFullId = createUserWithGrant("r2_gv_full", "to_truong", "DEPARTMENT", "TO_TOAN", "GV Chủ Nhiệm Tổ Trưởng");
+        jdbc.update("INSERT INTO user_role_scopes(user_id, role_id, scope_type, scope_id) VALUES (?, 'gv_bomon', 'SUBJECT', 'VAN')", gvFullId);
+
+        Long roomId = jdbc.queryForObject(
+                "INSERT INTO rooms(code,name,type,capacity) VALUES (?, 'Phòng B101', 'CLASSROOM', 48) RETURNING id",
+                Long.class, "R2-RM-" + tag);
+        Long class11A1Prior = jdbc.queryForObject(
+                "INSERT INTO classes(academic_year_id,name,grade_level,session,room_id,homeroom_teacher_id) VALUES (?,'11A1',11,'MORNING',?,?) RETURNING id",
+                Long.class, priorYearId, roomId, gvOtherClassId);
+        Long class11A2Cur = jdbc.queryForObject(
+                "INSERT INTO classes(academic_year_id,name,grade_level,session,room_id,homeroom_teacher_id) VALUES (?,'11A2',11,'MORNING',?,?) RETURNING id",
+                Long.class, curYearId, roomId, gvOtherClassId);
+        Long class12A1Cur = jdbc.queryForObject(
+                "INSERT INTO classes(academic_year_id,name,grade_level,session,room_id,homeroom_teacher_id) VALUES (?,'12A1',12,'MORNING',?,?) RETURNING id",
+                Long.class, curYearId, roomId, gvFullId);
+        jdbc.update("INSERT INTO user_role_scopes(user_id, role_id, scope_type, scope_id) VALUES (?, 'gv_chunhiem', 'CLASS', ?)",
+                gvFullId, class12A1Cur.toString());
+
+        // Học sinh 0350 giả lập: năm nay học 12A1 có 0 buổi nghỉ, nhưng năm trước 11A1 có 1 buổi EXCUSED_ABSENCE ngày 28/09/2025; thẻ thư viện EXPIRED 2026-08-31
+        Long stu350Id = createUserWithGrant("r2_hs350", "student", "SELF", "self", "Trần Minh Hương");
+        String code350 = "DS-HS-8350";
+        // Học sinh 0337 giả lập: năm nay có 1 buổi LATE + 1 buổi EXCUSED_ABSENCE cùng ngày + 1 đơn phép PENDING ngày 27/11/2026
+        Long stu337Id = createUserWithGrant("r2_hs337", "student", "SELF", "self", "Đỗ Đức Bảo");
+        String code337 = "DS-HS-8337";
+
+        jdbc.update("""
+                INSERT INTO students(id,student_code,date_of_birth,gender,enrollment_year,first_name,last_name)
+                VALUES (?,?, '2009-03-12','NU',2024,'Hương','Trần'),
+                       (?,?, '2009-07-19','NAM',2024,'Bảo','Đỗ')
+                """, stu350Id, code350, stu337Id, code337);
+        jdbc.update("""
+                INSERT INTO enrollments(student_id,class_id,academic_year_id,status)
+                VALUES (?,?,?,'STUDYING'), (?,?,?,'STUDYING'), (?,?,?,'STUDYING')
+                """, stu350Id, class11A1Prior, priorYearId,
+                stu350Id, class12A1Cur, curYearId,
+                stu337Id, class12A1Cur, curYearId);
+
+        Long ph337Id = createUserWithGrant("r2_ph337", "guardian", "GLOBAL", "*", "Phụ Huynh Đức Bảo");
+        Long g337 = jdbc.queryForObject("INSERT INTO guardians(user_id,relationship) VALUES (?,'FATHER') RETURNING id", Long.class, ph337Id);
+        jdbc.update("INSERT INTO guardian_student_links(guardian_id,student_id,status,relationship,verified_by,verified_at) VALUES (?,?,'VERIFIED','FATHER',?,now())",
+                g337, stu337Id, htId);
+
+        // GV1 dạy 11A1 năm trước và 11A2 năm nay (KHÔNG dạy 12A1 năm nay!)
+        jdbc.update("""
+                INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id)
+                VALUES (?,?,?,'TOAN',?), (?,?,?,'TOAN',?), (?,?,?,'TOAN',?), (?,?,?,'VAN',?)
+                """, priorYearId, priorHk1, class11A1Prior, gvOtherClassId,
+                curYearId, curHk1, class11A2Cur, gvOtherClassId,
+                curYearId, curHk1, class12A1Cur, gvSubject12A1Id,
+                curYearId, curHk1, class12A1Cur, gvFullId);
+
+        // TKB công bố: cố tình chèn lộn xộn Thứ Sáu -> Thứ Hai -> Thứ Năm và GV1 KHÔNG có tiết vào ngày hôm nay để kiểm tra mục 6 & 7
+        Long tkbId = jdbc.queryForObject(
+                "INSERT INTO timetable_versions(term_id,name,status,generator_seed,version,violation_count,published_at) VALUES (?,'DS-TKB-R2','PUBLISHED',1,1,0,now()) RETURNING id",
+                Long.class, curHk1);
+        int todayDow = LocalDate.now(AiTextUtils.VN_ZONE).getDayOfWeek().getValue();
+        int otherDow1 = todayDow == 5 ? 4 : 5; // Thứ Sáu (hoặc Thứ Năm nếu hôm nay là Thứ Sáu)
+        int otherDow2 = todayDow == 1 ? 2 : 1; // Thứ Hai (hoặc Thứ Ba nếu hôm nay là Thứ Hai)
+        int otherDow3 = todayDow == 3 ? 2 : 3; // Thứ Tư
+        jdbc.update("""
+                INSERT INTO timetable_entries(version_id,class_id,day_of_week,session,period_no,subject_id,teacher_id,room_id,kind,is_locked)
+                VALUES (?, ?, ?, 'AFTERNOON', 3, 'TOAN', ?, ?, 'LESSON', false),
+                       (?, ?, ?, 'MORNING',   2, 'TOAN', ?, ?, 'LESSON', false),
+                       (?, ?, ?, 'MORNING',   1, 'TOAN', ?, ?, 'LESSON', false),
+                       (?, ?, ?, 'MORNING',   1, 'VAN',  ?, ?, 'LESSON', false),
+                       (?, ?, ?, 'MORNING',   2, 'TOAN', ?, ?, 'LESSON', false)
+                """,
+                tkbId, class11A2Cur, otherDow1, gvOtherClassId, roomId,
+                tkbId, class11A2Cur, otherDow2, gvOtherClassId, roomId,
+                tkbId, class11A2Cur, otherDow3, gvOtherClassId, roomId,
+                tkbId, class12A1Cur, (todayDow == 7 ? 1 : todayDow), gvFullId, roomId,
+                tkbId, class12A1Cur, (todayDow == 7 ? 1 : todayDow), gvSubject12A1Id, roomId);
+
+        // Điểm đã công bố cho 12A1 (Toán 9.0, Văn 8.5) + tổng kết năm trước cho 350 & 337
+        jdbc.update("INSERT INTO gradebooks(class_id,term_id,subject_id,status,version,published_at) VALUES (?,?,'TOAN','PUBLISHED',2,now()),(?,?,'VAN','PUBLISHED',2,now())",
+                class12A1Cur, curHk1, class12A1Cur, curHk1);
+        Long asmtToan = jdbc.queryForObject("INSERT INTO assessments(class_id,term_id,subject_id,title,assessment_type,ordinal,is_published) VALUES (?,?,'TOAN','TX1','TX',1,true) RETURNING id",
+                Long.class, class12A1Cur, curHk1);
+        Long asmtVan = jdbc.queryForObject("INSERT INTO assessments(class_id,term_id,subject_id,title,assessment_type,ordinal,is_published) VALUES (?,?,'VAN','TX1','TX',1,true) RETURNING id",
+                Long.class, class12A1Cur, curHk1);
+        jdbc.update("INSERT INTO scores(assessment_id,student_id,attempt,value,absence_type) VALUES (?,?,1,9.0,'NONE'),(?,?,1,8.5,'NONE'),(?,?,1,8.0,'NONE'),(?,?,1,7.5,'NONE')",
+                asmtToan, stu350Id, asmtVan, stu350Id, asmtToan, stu337Id, asmtVan, stu337Id);
+        jdbc.update("INSERT INTO subject_term_results(student_id,subject_id,term_id,avg_score,is_complete) VALUES (?,'TOAN',?,9.0,true),(?,'VAN',?,8.5,true),(?,'TOAN',?,8.0,true),(?,'VAN',?,7.5,true)",
+                stu350Id, curHk1, stu350Id, curHk1, stu337Id, curHk1, stu337Id, curHk1);
+
+        jdbc.update("INSERT INTO gradebooks(class_id,term_id,subject_id,status,version,published_at) VALUES (?,?,'TOAN','PUBLISHED',1,now()),(?,?,'TOAN','PUBLISHED',1,now())",
+                class11A1Prior, priorHk1, class11A1Prior, priorHk2);
+        jdbc.update("INSERT INTO subject_year_results(student_id,subject_id,academic_year_id,avg_score,is_complete) VALUES (?,'TOAN',?,9.1,true),(?,'TOAN',?,8.4,true)",
+                stu350Id, priorYearId, stu337Id, priorYearId);
+        jdbc.update("""
+                INSERT INTO student_year_results(student_id,academic_year_id,class_id,learning_result,conduct_result,excused_absences,unexcused_absences,title,promotion_status)
+                VALUES (?,?,?,'TOT','TOT',1,0,'HS_XUAT_SAC','LEN_LOP'),
+                       (?,?,?,'KHA','TOT',0,0,NULL,'LEN_LOP')
+                """, stu350Id, priorYearId, class11A1Prior, stu337Id, priorYearId, class11A1Prior);
+
+        // Chuyên cần:
+        // - stu350: năm trước (28/09/2025) có 1 EXCUSED_ABSENCE; năm nay (26/11/2026) PRESENT
+        // - stu337: năm nay (26/11/2026) buổi Sáng EXCUSED_ABSENCE + buổi Chiều LATE + 1 đơn phép PENDING ngày 27/11/2026
+        Long priorAtt = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,'2025-09-28','MORNING') RETURNING id",
+                Long.class, class11A1Prior);
+        jdbc.update("INSERT INTO attendance_records(session_id,student_id,status,reason) VALUES (?,?,'EXCUSED_ABSENCE','Nghỉ ốm có phép')",
+                priorAtt, stu350Id);
+
+        Long curAttM = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,'2026-11-26','MORNING') RETURNING id",
+                Long.class, class12A1Cur);
+        Long curAttA = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,'2026-11-26','AFTERNOON') RETURNING id",
+                Long.class, class12A1Cur);
+        jdbc.update("""
+                INSERT INTO attendance_records(session_id,student_id,status) VALUES
+                (?, ?, 'PRESENT'), (?, ?, 'EXCUSED_ABSENCE'),
+                (?, ?, 'PRESENT'), (?, ?, 'LATE')
+                """, curAttM, stu350Id, curAttM, stu337Id, curAttA, stu350Id, curAttA, stu337Id);
+
+        jdbc.update("""
+                INSERT INTO leave_requests(student_id,class_id,applicant_id,request_type,from_date,to_date,session_type,reason,status)
+                VALUES (?, ?, ?, 'ABSENCE', '2026-11-27', '2026-11-27', 'MORNING', 'Khám sức khỏe định kỳ', 'PENDING')
+                """, stu337Id, class12A1Cur, ph337Id);
+
+        // Thẻ thư viện EXPIRED hạn 2026-08-31 cho stu350 + kế hoạch tổ chờ duyệt + đề ôn tập
+        jdbc.update("""
+                INSERT INTO library_cards(card_no,user_id,card_type,status,issued_at,expires_at,issued_by)
+                VALUES (?, ?, 'STUDENT', 'EXPIRED', TIMESTAMP '2025-09-05 08:00:00', TIMESTAMP '2026-08-31 17:00:00', ?)
+                """, "R2-CARD-350-" + tag, stu350Id, libId);
+        jdbc.update("INSERT INTO department_members(department_id,user_id,role_in_dept) VALUES ('TO_TOAN',?,'HEAD') ON CONFLICT (department_id,user_id) DO UPDATE SET role_in_dept='HEAD'", gvFullId);
+        jdbc.update("""
+                INSERT INTO dept_plans(department_id,academic_year_id,plan_type,period,period_value,title,content,status,progress_percent,author_id)
+                VALUES ('TO_TOAN',?,'TEACHING','MONTH','2026-11','Kế hoạch ôn tập HK1','Nội dung','SUBMITTED',50,?)
+                """, curYearId, gvFullId);
+
+        knowledgeSearch.seedRegulationArticlesIfPossible();
+
+        UserPrincipal pHt = principalOf(htId);
+        UserPrincipal pGvu = principalOf(gvuId);
+        UserPrincipal pLib = principalOf(libId);
+        UserPrincipal pStaff = principalOf(staffId);
+        UserPrincipal pGvOther = principalOf(gvOtherClassId);
+        UserPrincipal pGvSubj = principalOf(gvSubject12A1Id);
+        UserPrincipal pGvFull = principalOf(gvFullId);
+        UserPrincipal pStu350 = principalOf(stu350Id);
+        UserPrincipal pStu337 = principalOf(stu337Id);
+        UserPrincipal pPh337 = principalOf(ph337Id);
+
+        // =====================================================================
+        // MỤC 1 & MỤC 10a: Chặn tuyệt đối gửi mã HS / tên HS / PII sang Gemini + khử LaTeX
+        // =====================================================================
+        AtomicInteger r2GeminiCalls = new AtomicInteger(0);
+        HttpServer r2MockLlm = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        r2MockLlm.createContext("/", ex -> {
+            r2GeminiCalls.incrementAndGet();
+            byte[] body = """
+                    {"candidates":[{"finishReason":"STOP","content":{"parts":[
+                      {"text":"Phương trình $x^2 - 5x + 6 = 0$ có biệt thức $$\\\\Delta = b^2 - 4ac \\\\geq 0$$ và nghiệm $\\\\sqrt{\\\\Delta}$."}
+                    ]}}]}
+                    """.getBytes(StandardCharsets.UTF_8);
+            ex.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
+            ex.sendResponseHeaders(200, body.length);
+            ex.getResponseBody().write(body);
+            ex.close();
+        });
+        r2MockLlm.start();
+        try {
+            GeminiLlmClient liveMockClient = new GeminiLlmClient(
+                    mapper, "gemini", "test-key", "gemini-4-hydrogen", "http://127.0.0.1:" + r2MockLlm.getAddress().getPort(),
+                    "", "claude-sonnet-4-5", "https://api.anthropic.com",
+                    "", "gpt-4.1-mini", "https://api.openai.com", false, 500);
+            AiService aiLive = new AiService(
+                    gateway, guard, jdbc, mapper,
+                    new vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess(null, null, null, null, null),
+                    policy, personalTools, knowledgeSearch, liveMockClient);
+
+            // (1a) GV không dạy 12A1 hỏi "Điểm của học sinh DS-HS-8350" -> FORBIDDEN_SCOPE ở Tầng 1, 0 gọi Gemini!
+            AiService.Answer leakCheck1 = aiLive.ask("Điểm của học sinh " + code350, "ASK", pGvOther);
+            assertThat(leakCheck1.status()).isEqualTo("FORBIDDEN_SCOPE");
+            assertThat(leakCheck1.refused()).isTrue();
+            assertThat(leakCheck1.llmUsed()).isFalse();
+            assertThat(r2GeminiCalls.get()).isZero();
+
+            // (1b) GV hỏi bằng họ tên HS ngoài lớp mình dạy ("Điểm của học sinh Trần Minh Hương") -> FORBIDDEN_SCOPE, 0 gọi Gemini!
+            AiService.Answer leakCheckName = aiLive.ask("Điểm của học sinh Trần Minh Hương", "ASK", pGvOther);
+            assertThat(leakCheckName.status()).isEqualTo("FORBIDDEN_SCOPE");
+            assertThat(r2GeminiCalls.get()).isZero();
+
+            // (1c) GV bộ môn Toán dạy 12A1 hỏi "Điểm của học sinh DS-HS-8350" -> trả đúng môn Toán (9.0) ở Tầng 1, KHÔNG lộ môn Văn (8.5), 0 gọi Gemini!
+            AiService.Answer scopedTeacherAns = aiLive.ask("Điểm của học sinh " + code350, "ASK", pGvSubj);
+            assertThat(scopedTeacherAns.status()).isEqualTo("ANSWERED");
+            assertThat(scopedTeacherAns.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(scopedTeacherAns.answer()).contains("9.0").doesNotContain("8.5");
+            assertThat(r2GeminiCalls.get()).isZero();
+
+            // GV bộ môn Toán cố hỏi môn Văn của HS đó -> FORBIDDEN_SCOPE!
+            AiService.Answer crossSubjAns = aiLive.ask("Điểm Văn của học sinh " + code350, "ASK", pGvSubj);
+            assertThat(crossSubjAns.status()).isEqualTo("FORBIDDEN_SCOPE");
+            assertThat(r2GeminiCalls.get()).isZero();
+
+            // (1d) Bộ lọc PII chung trước khi gọi Gemini: câu giải bài chứa mã HS / mã CB / SĐT / email -> KHÔNG gọi Gemini!
+            aiLive.ask("Giải thích phương trình cho mã HS DS-HS-0350", "ASK", pStu350);
+            aiLive.ask("Giải thích định lý đạo hàm gửi về email hs@school.edu.vn", "ASK", pStu350);
+            aiLive.ask("Giải thích định lý đạo hàm liên hệ 0901234567", "ASK", pStu350);
+            aiLive.ask("Giải thích định lý đạo hàm của cán bộ DS-CB-0001", "ASK", pStu350);
+            assertThat(r2GeminiCalls.get()).isZero();
+
+            // (10a) Câu giải bài hợp lệ không chứa PII -> gọi Gemini và tự động khử sạch LaTeX sang Unicode!
+            AiService.Answer cleanMath = aiLive.ask("Giải thích định lý nghiệm phương trình bậc hai", "ASK", pStu350);
+            assertThat(r2GeminiCalls.get()).isEqualTo(1);
+            assertThat(cleanMath.answerMode()).isEqualTo("LLM_GEMINI");
+            assertThat(cleanMath.answer())
+                    .contains("x²")
+                    .contains("Δ")
+                    .contains("≥")
+                    .contains("√")
+                    .doesNotContain("$")
+                    .doesNotContain("\\Delta")
+                    .doesNotContain("\\geq");
+        } finally {
+            r2MockLlm.stop(0);
+        }
+
+        // =====================================================================
+        // MỤC 2 & MỤC 3: Đếm đúng 1 hit/câu + lấy IP thật từ X-Forwarded-For sau proxy nội bộ
+        // =====================================================================
+        String forwardedGuestIp1 = "198.51.100.21";
+        String forwardedGuestIp2 = "198.51.100.22";
+        String hashGuest1 = vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter.digest(forwardedGuestIp1);
+        String hashGuest2 = vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter.digest(forwardedGuestIp2);
+        String hashStuAuth = vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter.digest("u:" + stu350Id);
+        jdbc.update("DELETE FROM public_rate_limits WHERE client_hash IN (?, ?, ?)", hashGuest1, hashGuest2, hashStuAuth);
+
+        for (int i = 1; i <= 6; i++) {
+            mvc.perform(post("/api/v1/public/ai/ask").with(csrf())
+                            .with(req -> { req.setRemoteAddr("127.0.0.1"); return req; })
+                            .header("X-Forwarded-For", forwardedGuestIp1)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"question\":\"Địa chỉ trường THPT Phan Văn Hớn?\"}"))
+                    .andExpect(status().isOk());
+        }
+        Long guestHitsAfter6 = jdbc.queryForObject(
+                "SELECT hits FROM public_rate_limits WHERE operation='ai-ask-public' AND client_hash=?",
+                Long.class, hashGuest1);
+        assertThat(guestHitsAfter6).isEqualTo(6L); // Đúng 6 hits cho 6 câu (không đếm đôi thành 12!)
+
+        // Khách thứ 2 đi qua cùng proxy 127.0.0.1 nhưng X-Forwarded-For khác -> xô riêng hits = 1
+        mvc.perform(post("/api/v1/public/ai/ask").with(csrf())
+                        .with(req -> { req.setRemoteAddr("127.0.0.1"); return req; })
+                        .header("X-Forwarded-For", forwardedGuestIp2)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"Địa chỉ trường THPT Phan Văn Hớn?\"}"))
+                .andExpect(status().isOk());
+        Long guest2Hits = jdbc.queryForObject(
+                "SELECT hits FROM public_rate_limits WHERE operation='ai-ask-public' AND client_hash=?",
+                Long.class, hashGuest2);
+        assertThat(guest2Hits).isEqualTo(1L);
+
+        // Chống giả mạo: kết nối trực tiếp từ IP công khai giả mạo X-Forwarded-For -> không tin header giả!
+        assertThat(vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver.resolve(
+                 buildMockReq("203.0.113.77", "1.1.1.1"))).isEqualTo("203.0.113.77");
+        assertThat(vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver.resolve(
+                buildMockReq("127.0.0.1", "8.8.8.8, 198.51.100.99, 10.0.0.1"))).isEqualTo("198.51.100.99");
+
+        // Retry trùng X-Request-Id chỉ tính 1 lần duy nhất
+        String idempReqId = "req-idemp-" + tag;
+        for (int r = 0; r < 2; r++) {
+            mvc.perform(post("/api/v1/public/ai/ask").with(csrf())
+                            .with(req -> { req.setRemoteAddr("127.0.0.1"); return req; })
+                            .header("X-Forwarded-For", forwardedGuestIp2)
+                            .header("X-Request-Id", idempReqId)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"question\":\"Địa chỉ trường THPT Phan Văn Hớn?\"}"))
+                    .andExpect(status().isOk());
+        }
+        Long guest2HitsAfterIdemp = jdbc.queryForObject(
+                "SELECT hits FROM public_rate_limits WHERE operation='ai-ask-public' AND client_hash=?",
+                Long.class, hashGuest2);
+        assertThat(guest2HitsAfterIdemp).isEqualTo(2L); // 1 từ trước + 1 cho cặp trùng X-Request-Id
+
+        // 12 câu HS đăng nhập -> hits = 12 (không đếm đôi thành 24!)
+        for (int i = 1; i <= 12; i++) {
+            askAs(pStu350, null, "Hôm nay em học gì?");
+        }
+        Long stuHitsAfter12 = jdbc.queryForObject(
+                "SELECT hits FROM public_rate_limits WHERE operation='ai-ask-auth' AND client_hash=?",
+                Long.class, hashStuAuth);
+        assertThat(stuHitsAfter12).isEqualTo(12L);
+
+        // =====================================================================
+        // MỤC 4: Chuyên cần HS/PH đối chiếu đúng năm hiện tại + lịch sử attendance_records + LATE + đơn phép
+        // =====================================================================
+        JsonNode att350 = askAs(pStu350, null, "em nghi bao nhieu buoi tu dau nam");
+        assertThat(att350.get("answerMode").asString("")).isEqualTo("PERSONAL_DATA");
+        assertThat(att350.get("answer").asString(""))
+                .contains("0 buổi")
+                .contains("1 buổi vắng có phép")
+                .contains("28/09/2025");
+
+        JsonNode att337 = askAs(pPh337, null, "Con tôi nghỉ bao nhiêu buổi từ đầu năm?");
+        assertThat(att337.get("answerMode").asString("")).isEqualTo("PERSONAL_DATA");
+        assertThat(att337.get("answer").asString(""))
+                .contains("1 buổi") // EXCUSED_ABSENCE ngày 26/11/2026
+                .contains("Số buổi đi học trễ: **1 buổi**") // LATE cùng ngày không bị nuốt!
+                .contains("1 đơn đang chờ giáo viên duyệt")
+                .contains("27/11/2026");
+
+        JsonNode diemDanhIntent = askAs(pStu337, null, "Tình hình điểm danh của em thế nào?");
+        assertThat(diemDanhIntent.get("answer").asString("")).contains("chuyên cần");
+
+        // =====================================================================
+        // MỤC 6 & MỤC 7: "hôm nay tôi dạy tiết nào" (Thứ Bảy / ngày không có tiết) & sắp xếp thứ tự tuần
+        // =====================================================================
+        if (todayDow != 7) {
+            JsonNode gvNoPeriodToday = askAs(pGvOther, null, "hôm nay tôi dạy tiết nào");
+            assertThat(gvNoPeriodToday.get("answerMode").asString("")).isEqualTo("PERSONAL_DATA");
+            assertThat(gvNoPeriodToday.get("answer").asString("")).contains("không có tiết");
+        }
+        JsonNode gvHasPeriodToday = askAs(pGvFull, null, "hôm nay tôi dạy tiết nào");
+        assertThat(gvHasPeriodToday.get("answerMode").asString("")).isEqualTo("PERSONAL_DATA");
+        assertThat(gvHasPeriodToday.get("answer").asString("")).contains("12A1");
+
+        JsonNode gvWeekSorted = askAs(pGvOther, null, "Lịch dạy cả tuần của tôi thế nào?");
+        assertThat(gvWeekSorted.get("answerMode").asString("")).isEqualTo("PERSONAL_DATA");
+        JsonNode weekRows = gvWeekSorted.get("structuredData").get("rows");
+        assertThat(weekRows.size()).isEqualTo(3);
+        List<Integer> sortedDays = List.of(otherDow1, otherDow2, otherDow3).stream().sorted().toList();
+        assertThat(weekRows.get(0).get(0).asString("")).isEqualTo(AiTextUtils.vietnameseDayLabel(sortedDays.get(0)));
+        assertThat(weekRows.get(1).get(0).asString("")).isEqualTo(AiTextUtils.vietnameseDayLabel(sortedDays.get(1)));
+        assertThat(weekRows.get(2).get(0).asString("")).isEqualTo(AiTextUtils.vietnameseDayLabel(sortedDays.get(2)));
+
+        // =====================================================================
+        // MỤC 8: Câu nối tiếp "Thế ngày mai thì sao?" sau lượt bị từ chối -> CLARIFY (không trả tin lạc đề)
+        // =====================================================================
+        AtomicReference<jakarta.servlet.http.Cookie[]> followUpCookies = new AtomicReference<>();
+        JsonNode refusedTurn = askAs(pStu337, followUpCookies, "Cho xem điểm của bạn mã " + code350);
+        assertThat(refusedTurn.get("status").asString("")).isEqualTo("FORBIDDEN_SCOPE");
+
+        JsonNode afterRefused = askAs(pStu337, followUpCookies, "Thế ngày mai thì sao?");
+        assertThat(afterRefused.get("status").asString("")).isEqualTo("CLARIFY");
+        assertThat(afterRefused.get("refused").asBoolean()).isTrue();
+
+        // Không có lịch sử hội thoại trước đó hỏi thẳng "Thế ngày mai thì sao?" -> CLARIFY
+        JsonNode coldFollowUp = askAs(pStu337, null, "Thế ngày mai thì sao?");
+        assertThat(coldFollowUp.get("status").asString("")).isEqualTo("CLARIFY");
+
+        // =====================================================================
+        // MỤC 9: "Nghỉ học bao nhiêu buổi thì phải ở lại lớp?" -> Quy chế Điều 12–13 TT22 + 1 dòng số buổi của HS
+        // =====================================================================
+        JsonNode stayBackRule = askAs(pStu337, null, "Nghỉ học bao nhiêu buổi thì phải ở lại lớp?");
+        assertThat(stayBackRule.get("status").asString("")).isEqualTo("ANSWERED");
+        assertThat(stayBackRule.get("answerMode").asString("")).isEqualTo("KNOWLEDGE_FTS");
+        assertThat(stayBackRule.get("citations")).isNotEmpty();
+        assertThat(stayBackRule.get("answer").asString(""))
+                .contains("45 buổi")
+                .contains("Điều 12")
+                .contains("1/45 buổi");
+
+        // =====================================================================
+        // MỤC 10b & 10c: Bỏ mã thô EXPIRED / SUBMITTED / OPEN + ngày dd/MM/yyyy + bỏ "trong bộ DEMO"
+        // =====================================================================
+        JsonNode libExpiredCard = askAs(pStu350, null, "Sách em mượn khi nào hết hạn?");
+        assertThat(libExpiredCard.get("answer").asString(""))
+                .contains("Hết hạn ngày 31/08/2026")
+                .doesNotContain("EXPIRED")
+                .doesNotContain("2026-08-31");
+
+        JsonNode outScopeClean = askAs(pStu350, null, "Hướng dẫn cách nấu phở bò tại nhà");
+        assertThat(outScopeClean.get("status").asString("")).isEqualTo("OUT_OF_SCOPE");
+        assertThat(outScopeClean.get("answer").asString("")).doesNotContainIgnoringCase("DEMO");
+
+        // =====================================================================
+        // MỤC 5 (BẮT BUỘC): Duyệt TẤT CẢ câu gợi ý của MỌI vai trò (cả Backend lẫn Frontend fallback = 55 câu)
+        // =====================================================================
+        record RoleSuggestionSuite(String label, UserPrincipal principal, List<String> frontendExtraSuggestions, Set<String> regulationPrompts) {}
+
+        List<RoleSuggestionSuite> suites = List.of(
+                new RoleSuggestionSuite("GUEST", null, List.of(
+                        "Thông tin tuyển sinh lớp 10 của trường như thế nào?",
+                        "Địa chỉ và thông tin liên hệ Trường THPT Phan Văn Hớn?",
+                        "Hướng dẫn tra cứu thư viện số và mượn sách của trường?",
+                        "Thủ tục hành chính một cửa của nhà trường gồm những gì?"
+                ), Set.of("*")),
+                new RoleSuggestionSuite("REGISTRAR_BGH", pHt, List.of(
+                        "Tỉ lệ chuyên cần tuần này",
+                        "Tổng quan sĩ số và thời khóa biểu toàn trường?",
+                        "Tình hình khóa và công bố sổ điểm hiện nay?",
+                        "Điều kiện xét danh hiệu Học sinh Giỏi và Xuất sắc theo Thông tư 22?"
+                ), Set.of("Điều kiện xét danh hiệu Học sinh Giỏi và Xuất sắc theo Thông tư 22?")),
+                new RoleSuggestionSuite("LIBRARIAN", pLib, List.of(
+                        "Hiện có bao nhiêu lượt mượn sách quá hạn?",
+                        "Có bao nhiêu yêu cầu mượn sách đang chờ duyệt?",
+                        "Quy định mượn trả sách thư viện nhà trường như thế nào?"
+                ), Set.of(
+                        "Quy định thời hạn mượn và gia hạn sách giáo khoa?",
+                        "Quy định mượn trả sách thư viện nhà trường như thế nào?"
+                )),
+                new RoleSuggestionSuite("TEACHER", pGvFull, List.of(
+                        "Lịch dạy hôm nay",
+                        "Lớp chủ nhiệm hôm nay ai vắng?",
+                        "Sổ điểm nào của tôi chưa khóa hoặc chưa công bố?",
+                        "Lịch dạy cả tuần của tôi thế nào?"
+                ), Set.of("Quy định nhập điểm thi bù lần 2 theo Thông tư 22?")),
+                new RoleSuggestionSuite("GUARDIAN", pPh337, List.of(
+                        "Hôm nay con tôi học những môn gì?",
+                        "Điểm các môn đã công bố của con tôi?",
+                        "Con tôi nghỉ bao nhiêu buổi từ đầu năm?",
+                        "Sách thư viện con đang mượn khi nào hết hạn?"
+                ), Set.of()),
+                new RoleSuggestionSuite("STUDENT", pStu337, List.of(
+                        "Hôm nay em học gì?",
+                        "Điểm Toán của em?",
+                        "Sách em mượn khi nào hết hạn?",
+                        "Em nghỉ bao nhiêu buổi từ đầu năm?",
+                        "Điều kiện đạt Học sinh Xuất sắc theo Thông tư 22 là gì?"
+                ), Set.of("Điều kiện đạt Học sinh Xuất sắc theo Thông tư 22 là gì?")),
+                new RoleSuggestionSuite("STAFF", pStaff, List.of(
+                        "Nội quy và quy chế làm việc của nhà trường?",
+                        "Hướng dẫn quy trình tiếp nhận hồ sơ một cửa?",
+                        "Thông tin liên hệ các bộ phận trong trường?"
+                ), Set.of("*"))
+        );
+
+        for (RoleSuggestionSuite suite : suites) {
+            // Dọn bộ đếm tần suất trước mỗi nhóm vai trò để vòng duyệt toàn bộ gợi ý không chạm ngưỡng 10/30 rpm
+            jdbc.update("DELETE FROM public_rate_limits");
+            List<String> backendSuggestions = AiTextUtils.profileFor(suite.principal()).suggestions();
+            java.util.LinkedHashSet<String> allRolePrompts = new java.util.LinkedHashSet<>(backendSuggestions);
+            allRolePrompts.addAll(suite.frontendExtraSuggestions());
+
+            for (String prompt : allRolePrompts) {
+                JsonNode ans = askAs(suite.principal(), null, prompt);
+                String desc = "[" + suite.label() + "] " + prompt;
+                assertThat(ans.get("status").asString("")).as(desc).isEqualTo("ANSWERED");
+                assertThat(ans.get("refused").asBoolean()).as(desc).isFalse();
+
+                boolean expectRegulation = suite.regulationPrompts().contains("*") || suite.regulationPrompts().contains(prompt);
+                if (expectRegulation) {
+                    assertThat(ans.get("answerMode").asString("")).as(desc).isEqualTo("KNOWLEDGE_FTS");
+                    assertThat(ans.get("citations")).as(desc).isNotEmpty();
+                } else {
+                    assertThat(ans.get("answerMode").asString("")).as(desc).isEqualTo("PERSONAL_DATA");
+                    assertThat(ans.get("tier").asInt()).as(desc).isEqualTo(1);
+                }
+            }
+        }
+    }
+
+    private static org.springframework.mock.web.MockHttpServletRequest buildMockReq(String remoteAddr, String xff) {
+        var req = new org.springframework.mock.web.MockHttpServletRequest();
+        req.setRemoteAddr(remoteAddr);
+        if (xff != null) {
+            req.addHeader("X-Forwarded-For", xff);
+        }
+        return req;
     }
 }

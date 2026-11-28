@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.data.domain.Page;
 import vn.edu.thptphanvanhon.backend.core.common.*;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 import vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
 import vn.edu.thptphanvanhon.backend.modules.reporting.service.*;
@@ -27,5 +28,5 @@ public class ReportController {
  @DeleteMapping("/principal/teachers/{id}/workload-target") public ApiResponse<Void> clearTarget(@PathVariable Long id,@RequestParam Long academicYearId,@RequestParam long version,Authentication a) { workload.clear(id,academicYearId,version,access.principal(a)); return ApiResponse.ok(null); }
  @GetMapping("/admin/audit-logs") public ApiResponse<List<AuditDto>> audit(@RequestParam(required=false) String action,@RequestParam(required=false) String resourceType,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="20") int size,Authentication a) { return page(reports.audit(action,resourceType,page,size,access.principal(a))); }
  @GetMapping("/public/site-stats") public ApiResponse<SiteStatisticsService.Statistics> statistics() { return ApiResponse.ok(stats.stats()); }
- @PostMapping("/public/site-stats/hit") public ApiResponse<Void> hit(HttpServletRequest request) { limiter.check("site-hit",request.getRemoteAddr(),120,3600); stats.hit(request.getRemoteAddr(),Objects.toString(request.getHeader("User-Agent"),"").substring(0,Math.min(255,Objects.toString(request.getHeader("User-Agent"),"").length()))); return ApiResponse.ok(null); }
+ @PostMapping("/public/site-stats/hit") public ApiResponse<Void> hit(HttpServletRequest request) { String ip=ClientIpResolver.resolve(request); limiter.check("site-hit",ip,120,3600); stats.hit(ip,Objects.toString(request.getHeader("User-Agent"),"").substring(0,Math.min(255,Objects.toString(request.getHeader("User-Agent"),"").length()))); return ApiResponse.ok(null); }
 }

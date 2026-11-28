@@ -12,6 +12,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
 import vn.edu.thptphanvanhon.backend.core.error.AppException;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 import vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter;
 import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
@@ -92,7 +93,7 @@ public class AiController {
 
     @PostMapping("/public/ai/search")
     public ApiResponse<AiService.Answer> publicSearch(@Valid @RequestBody Question q, HttpServletRequest r) {
-        limiter.check("ai-search-public", r.getRemoteAddr(), PUBLIC_RPM_PER_IP, WINDOW_SECONDS);
+        limiter.check("ai-search-public", ClientIpResolver.resolve(r), PUBLIC_RPM_PER_IP, WINDOW_SECONDS);
         return ApiResponse.ok(ai.search(q.question(), null));
     }
 
@@ -112,7 +113,7 @@ public class AiController {
 
     @PostMapping("/public/ai/ask")
     public ApiResponse<AiService.Answer> publicAsk(@Valid @RequestBody Question q, Authentication a, HttpServletRequest r) {
-        limiter.check("ai-ask-public", r.getRemoteAddr(), PUBLIC_RPM_PER_IP, WINDOW_SECONDS);
+        limiter.check("ai-ask-public", ClientIpResolver.resolve(r), PUBLIC_RPM_PER_IP, WINDOW_SECONDS);
         boolean loggedIn = principal(a) != null;
         return ApiResponse.ok(ai.askPublic(q.question(), q.studentId(), loggedIn));
     }

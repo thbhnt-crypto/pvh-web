@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.data.domain.Page;
 import vn.edu.thptphanvanhon.backend.core.common.*;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 import vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
 import vn.edu.thptphanvanhon.backend.modules.learning.service.*;
@@ -34,7 +35,7 @@ public class LearningController {
  @PostMapping("/teacher/games") public ApiResponse<RoomDto> createRoom(@Valid @RequestBody RoomInput r,Authentication a) { return ApiResponse.created(quiz.create(r,access.principal(a))); }
  @GetMapping("/teacher/games") public ApiResponse<List<RoomDto>> rooms(@RequestParam(defaultValue="1") int page,Authentication a) { return page(quiz.mine(page,access.principal(a))); }
  @GetMapping("/games/{id}") public ApiResponse<RoomDto> room(@PathVariable Long id,Authentication a) { return ApiResponse.ok(quiz.read(id,access.principal(a))); }
- @PostMapping("/student/games/join") public ApiResponse<RoomDto> join(@Valid @RequestBody JoinInput r,Authentication a,HttpServletRequest request) { var p=access.principal(a); limiter.check("quiz-join-"+p.getId(),request.getRemoteAddr(),20,600); return ApiResponse.ok(quiz.join(r.pin(),p)); }
+ @PostMapping("/student/games/join") public ApiResponse<RoomDto> join(@Valid @RequestBody JoinInput r,Authentication a,HttpServletRequest request) { var p=access.principal(a); limiter.check("quiz-join-"+p.getId(),ClientIpResolver.resolve(request),20,600); return ApiResponse.ok(quiz.join(r.pin(),p)); }
  @PutMapping("/teacher/games/{id}/next") public ApiResponse<RoomDto> next(@PathVariable Long id,@Valid @RequestBody TransitionInput r,Authentication a) { return ApiResponse.ok(quiz.advance(id,r.version(),false,access.principal(a))); }
  @PutMapping("/teacher/games/{id}/cancel") public ApiResponse<RoomDto> cancelRoom(@PathVariable Long id,@Valid @RequestBody TransitionInput r,Authentication a) { return ApiResponse.ok(quiz.advance(id,r.version(),true,access.principal(a))); }
  @PostMapping("/student/games/{id}/answer") public ApiResponse<RoomDto> answer(@PathVariable Long id,@Valid @RequestBody AnswerInput r,Authentication a) { return ApiResponse.ok(quiz.answer(id,r,access.principal(a))); }

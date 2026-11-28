@@ -22,13 +22,12 @@ import java.util.*;
  * tương thích thêm Anthropic Claude và OpenAI).
  *
  * Bảo mật & độ tin cậy:
+ * - Bộ lọc PII bắt buộc trước mọi lệnh gọi: nếu câu hỏi chứa mã HS, mã CB, số điện thoại, CCCD hoặc email
+ *   thì chặn tuyệt đối không gọi ra ngoài.
  * - Trong profile `test` (khi không truyền `-DliveLlm=true` và không trỏ tới máy chủ giả `127.0.0.1`/`localhost`),
  *   tự động khóa rỗng toàn bộ API key để kiểm thử thường KHÔNG BAO GIỜ gọi mạng thật dù máy có biến môi trường User.
- * - Chỉ cho phép gọi tới danh sách host được duyệt (`generativelanguage.googleapis.com`, `api.anthropic.com`,
- *   `api.openai.com`; riêng `127.0.0.1`/`localhost` phục vụ máy chủ giả lập trong kiểm thử).
- * - Khóa Gemini gửi qua header `x-goog-api-key` — TUYỆT ĐỐI không gắn khóa vào URL hay log.
- * - `maxOutputTokens = 2560` (đủ cho cả thinking tokens của `gemini-4-hydrogen` và câu trả lời đầy đủ);
- *   kiểm tra `finishReason`: nếu `MAX_TOKENS`, `SAFETY`, rỗng hoặc khác `STOP` thì KHÔNG trả nửa câu mà rơi êm về Tầng 2.
+ * - Yêu cầu mô hình không dùng cú pháp LaTeX (`$...$`, `$$...$$`, `\frac`, `\Delta`) mà viết ký hiệu Unicode trực tiếp
+ *   (`x²`, `Δ`, `√`, `≥`, `≤`), kèm bộ làm sạch đầu ra `sanitizePlainDisplay`.
  */
 @Slf4j
 @Component
@@ -41,6 +40,9 @@ public class GeminiLlmClient {
     );
 
     private static final int DEFAULT_MAX_OUTPUT_TOKENS = 2560;
+    private static final String NO_LATEX_RULE =
+            "ĐỊNH DẠNG BẮT BUỘC: TUYỆT ĐỐI KHÔNG dùng cú pháp LaTeX ($...$, $$...$$, \\(...\\), \\[...\\], \\frac, \\Delta, \\sqrt, \\times, \\geq, \\leq). "
+            + "Hãy viết ký hiệu toán học/khoa học trực tiếp bằng ký tự Unicode (ví dụ: x², x³, Δ, √, ≥, ≤, ≠, ×, ÷, π) và trình bày bằng các gạch đầu dòng đơn giản, rõ ràng.";
 
     public record LlmOutcome(Optional<String> text, boolean dailyLimitReached, String model) {}
 
@@ -115,7 +117,6 @@ public class GeminiLlmClient {
         boolean isLocalMock = isLoopbackUrl(this.geminiBaseUrl) || isLoopbackUrl(this.anthropicBaseUrl) || isLoopbackUrl(this.openaiBaseUrl);
 
         if (isTestProfile && !liveLlmAllowed && !isLocalMock) {
-            // Chặn tuyệt đối Surefire kế thừa GEMINI_API_KEY / OPENAI_API_KEY từ môi trường máy trong test thường
             this.geminiApiKey = "";
             this.anthropicApiKey = "";
             this.openaiApiKey = "";
@@ -174,6 +175,10 @@ public class GeminiLlmClient {
         if (!isConfigured() || hits == null || hits.isEmpty()) {
             return new LlmOutcome(Optional.empty(), false, activeModel());
         }
+        if (AiTextUtils.containsSensitiveIdentifier(question)) {
+            log.warn("Blocked LLM synthesis because question contains sensitive identifier");
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
         StringBuilder ctx = new StringBuilder();
         for (int i = 0; i < hits.size(); i++) {
             var h = hits.get(i);
@@ -184,11 +189,11 @@ public class GeminiLlmClient {
                 Bạn là Trợ lý AI chính thức của Trường THPT Phan Văn Hớn (TP. Hồ Chí Minh).
                 Chỉ sử dụng đúng thông tin trong phần NGỮ CẢNH QUY CHẾ & BÀI VIẾT CÔNG KHAI dưới đây để trả lời ngắn gọn, trọn vẹn câu văn, rõ ràng bằng tiếng Việt chuẩn mực sư phạm.
                 Không tự bịa đặt số liệu hay quy định ngoài ngữ cảnh. KHÔNG tự viết dòng "(Nguồn: ...)" ở cuối câu trả lời vì giao diện đã tự động hiển thị danh sách trích dẫn nguồn bên dưới.
-                """;
+                """ + NO_LATEX_RULE;
         String userPrompt = "NGỮ CẢNH:\n" + ctx + "\nCÂU HỎI CỦA NGƯỜI DÙNG:\n" + question;
         LlmOutcome out = invokeActiveProvider(systemPrompt, userPrompt);
         if (out.text().isPresent()) {
-            String cleaned = stripTrailingManualSourceLine(out.text().get());
+            String cleaned = sanitizePlainDisplay(stripTrailingManualSourceLine(out.text().get()));
             return cleaned.isBlank()
                     ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
                     : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
@@ -200,22 +205,45 @@ public class GeminiLlmClient {
         if (!isConfigured()) {
             return new LlmOutcome(Optional.empty(), false, activeModel());
         }
+        if (AiTextUtils.containsSensitiveIdentifier(question)) {
+            log.warn("Blocked LLM study tutor because question contains sensitive identifier");
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
         String systemPrompt = """
                 Bạn là Trợ lý học tập THPT của Trường THPT Phan Văn Hớn (Chương trình GDPT 2018).
                 Hãy hướng dẫn phương pháp giải bài, giải thích khái niệm khoa học/văn học/ngoại ngữ hoặc hỗ trợ dịch thuật học đường ngắn gọn, trọn vẹn câu văn, dễ hiểu bằng tiếng Việt.
                 Từ chối lịch sự mọi nội dung không phù hợp môi trường giáo dục phổ thông. Không suy đoán điểm số hay hồ sơ cá nhân, và tuyệt đối không bịa đặt trích dẫn nguồn văn bản giả.
-                """;
-        return invokeActiveProvider(systemPrompt, question);
+                """ + NO_LATEX_RULE;
+        LlmOutcome out = invokeActiveProvider(systemPrompt, question);
+        if (out.text().isPresent()) {
+            String cleaned = sanitizePlainDisplay(out.text().get());
+            return cleaned.isBlank()
+                    ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
+                    : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
+        }
+        return out;
     }
 
     public LlmOutcome summarizeOrDraft(String mode, String inputText) {
         if (!isConfigured()) {
             return new LlmOutcome(Optional.empty(), false, activeModel());
         }
-        String systemPrompt = "SUMMARIZE".equals(mode)
-                ? "Bạn là thư ký hành chính Trường THPT Phan Văn Hớn. Hãy tóm tắt văn bản sau thành các gạch đầu dòng ngắn gọn, chính xác bằng tiếng Việt, không thêm thông tin ngoài văn bản."
-                : "Bạn là cán bộ văn phòng Trường THPT Phan Văn Hớn. Hãy soạn dự thảo thông báo chính thức của nhà trường (có quốc hiệu, tiêu đề, nội dung trọng tâm, nơi nhận) bằng tiếng Việt trang trọng dựa trên yêu cầu sau.";
-        return invokeActiveProvider(systemPrompt, inputText);
+        if (AiTextUtils.containsSensitiveIdentifier(inputText)) {
+            log.warn("Blocked LLM summarizeOrDraft because input contains sensitive identifier");
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
+        String systemPrompt = ("SUMMARIZE".equals(mode)
+                ? "Bạn là thư ký hành chính Trường THPT Phan Văn Hớn. Hãy tóm tắt văn bản sau thành các gạch đầu dòng ngắn gọn, chính xác bằng tiếng Việt, không thêm thông tin ngoài văn bản.\n"
+                : "Bạn là cán bộ văn phòng Trường THPT Phan Văn Hớn. Hãy soạn dự thảo thông báo chính thức của nhà trường (có quốc hiệu, tiêu đề, nội dung trọng tâm, nơi nhận) bằng tiếng Việt trang trọng dựa trên yêu cầu sau.\n")
+                + NO_LATEX_RULE;
+        LlmOutcome out = invokeActiveProvider(systemPrompt, inputText);
+        if (out.text().isPresent()) {
+            String cleaned = sanitizePlainDisplay(out.text().get());
+            return cleaned.isBlank()
+                    ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
+                    : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
+        }
+        return out;
     }
 
     private boolean tryAcquireDailySlot() {
@@ -397,6 +425,49 @@ public class GeminiLlmClient {
     static String stripTrailingManualSourceLine(String raw) {
         if (raw == null) return "";
         return raw.replaceAll("(?is)\\n*\\s*\\*{0,2}\\(?\\s*nguồn\\s*:[^\\n]*$", "").trim();
+    }
+
+    static String sanitizePlainDisplay(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "";
+        }
+        String s = raw
+                .replace("$$", "")
+                .replace("\\[", "")
+                .replace("\\]", "")
+                .replace("\\(", "")
+                .replace("\\)", "");
+        s = s.replaceAll("\\\\frac\\s*\\{([^}]*)\\}\\s*\\{([^}]*)\\}", "($1)/($2)")
+                .replaceAll("\\\\sqrt\\s*\\{([^}]*)\\}", "√($1)")
+                .replaceAll("\\\\text\\s*\\{([^}]*)\\}", "$1")
+                .replace("\\Delta", "Δ")
+                .replace("\\delta", "δ")
+                .replace("\\alpha", "α")
+                .replace("\\beta", "β")
+                .replace("\\gamma", "γ")
+                .replace("\\pi", "π")
+                .replace("\\sqrt", "√")
+                .replace("\\times", "×")
+                .replace("\\cdot", "·")
+                .replace("\\div", "÷")
+                .replace("\\pm", "±")
+                .replace("\\geq", "≥")
+                .replace("\\ge", "≥")
+                .replace("\\leq", "≤")
+                .replace("\\le", "≤")
+                .replace("\\neq", "≠")
+                .replace("\\ne", "≠")
+                .replace("\\approx", "≈")
+                .replace("\\rightarrow", "→")
+                .replace("\\Rightarrow", "⇒");
+        s = s.replaceAll("\\$([^$\\n]{1,120})\\$", "$1");
+        s = s.replaceAll("([A-Za-z0-9)])\\^2\\b", "$1²")
+                .replaceAll("([A-Za-z0-9)])\\^3\\b", "$1³")
+                .replaceAll("([A-Za-z0-9)])\\^\\{2\\}", "$1²")
+                .replaceAll("([A-Za-z0-9)])\\^\\{3\\}", "$1³")
+                .replaceAll("_\\{1\\}", "₁")
+                .replaceAll("_\\{2\\}", "₂");
+        return s.trim();
     }
 
     static void assertAllowedHost(URI uri) {

@@ -279,11 +279,33 @@ public class AiService {
         }
 
         // 2 & 3. TẦNG 2 (Quy chế/Kho tri thức) + TẦNG 3 (Gemini học tập chung cho người đã đăng nhập)
-        return answerTier2And3(question, norm, mode, p, false);
+        Answer ans = answerTier2And3(question, norm, mode, p, false);
+        if (!ans.refused() && "ANSWERED".equals(ans.status()) && personalTools.isAbsenceLimitRegulationQuestion(norm)) {
+            Optional<String> personalNote = personalTools.buildOneLinePersonalAbsenceNote(p);
+            if (personalNote.isPresent()) {
+                return new Answer(
+                        ans.receiptId(),
+                        ans.answer() + "\n\n" + personalNote.get(),
+                        ans.citations(),
+                        ans.refused(),
+                        ans.draft(),
+                        ans.status(),
+                        ans.answerMode(),
+                        ans.policyVersion(),
+                        ans.tier(),
+                        ans.llmUsed(),
+                        ans.llmModel(),
+                        ans.disclaimer(),
+                        ans.structuredData(),
+                        ans.suggestedQuestions());
+            }
+        }
+        return ans;
     }
 
     private Answer answerTier2And3(String question, String norm, String mode, UserPrincipal p, boolean publicChannel) {
         UserPrincipal effectiveViewer = publicChannel ? null : p;
+        boolean containsPii = AiTextUtils.containsSensitiveIdentifier(question);
 
         // Ưu tiên kiểm tra câu hỏi giải bài / dịch thuật / ôn tập học tập chung trước Tầng 2
         // để khách tuyệt đối không dùng chùa hạn mức Gemini và học sinh đã đăng nhập vào thẳng chế độ Trợ giảng.
@@ -306,7 +328,7 @@ public class AiService {
                         AiTextUtils.profileFor(null).suggestions());
             }
             boolean hitDailyLimit = false;
-            if (llmClient != null && llmClient.isConfigured()) {
+            if (!containsPii && llmClient != null && llmClient.isConfigured()) {
                 GeminiLlmClient.LlmOutcome tutorOut = llmClient.answerAcademicStudyQuestion(question);
                 if (tutorOut.text().isPresent()) {
                     UUID receipt = UUID.randomUUID();
@@ -321,7 +343,7 @@ public class AiService {
             String studyFallback = "Đây là câu hỏi ôn tập kiến thức môn học. "
                     + (hitDailyLimit
                     ? "Hệ thống đã chạm trần gọi mô hình Gemini trong ngày nên tạm dừng sinh lời giải tự động."
-                    : "Hiện khóa mô hình ngôn ngữ mở rộng (`GEMINI_API_KEY`) đang để trống nên trợ lý ưu tiên tra cứu dữ liệu nhà trường và quy chế.")
+                    : "Hiện khóa mô hình ngôn ngữ mở rộng đang để trống nên trợ lý ưu tiên tra cứu dữ liệu nhà trường và quy chế.")
                     + "\nBạn có thể mở **Thư viện số** (`/thu-vien-so`) hoặc **Ngân hàng đề trực tuyến** (`/portal/ngan-hang-de`) để xem tài liệu chuyên đề và luyện tập câu hỏi có lời giải chi tiết.";
             return new Answer(
                     null,
@@ -336,7 +358,7 @@ public class AiService {
             List<Citation> citations = hits.stream().map(SchoolKnowledgeSearchService.KnowledgeHit::toCitation).toList();
             boolean allPublic = hits.stream().allMatch(SchoolKnowledgeSearchService.KnowledgeHit::isPublic);
             boolean hitDailyLimit = false;
-            if (llmClient != null && llmClient.isConfigured() && allPublic) {
+            if (!containsPii && llmClient != null && llmClient.isConfigured() && allPublic) {
                 GeminiLlmClient.LlmOutcome llmOut = llmClient.synthesizeGroundedKnowledge(question, hits);
                 if (llmOut.text().isPresent()) {
                     UUID receipt = effectiveViewer == null ? null : UUID.randomUUID();
@@ -526,7 +548,7 @@ public class AiService {
                 String excerpt = guard.demoExcerpt(c);
                 guard.revalidate(contexts, p);
                 var citation = new Citation(c.chunkId(), c.sourceId(), c.revision(), c.title(), "/api/v1/public/knowledge/" + c.sourceId() + "/open");
-                return new Answer(null, "Theo hướng dẫn DEMO (không phải quy định chính thức):\n\n" + excerpt, List.of(citation), false, false, "ANSWERED", "DEMO_EXCERPT", policy.version());
+                return new Answer(null, "Theo tài liệu hướng dẫn nhà trường:\n\n" + excerpt, List.of(citation), false, false, "ANSWERED", "DEMO_EXCERPT", policy.version());
             }
         }
         var generated = ai.call("generate", Map.of("question", question, "mode", mode, "contexts", contexts), subject,

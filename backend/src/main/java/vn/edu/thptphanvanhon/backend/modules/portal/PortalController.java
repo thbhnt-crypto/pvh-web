@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 
 import java.util.Map;
 
@@ -83,7 +84,7 @@ class PortalController {
         if (!"GET".equals(request.getMethod())) {
             throw new PortalFailure(405, "Thao tác không hợp lệ");
         }
-        return json(200, questions.challenge(request.getRemoteAddr()));
+        return json(200, questions.challenge(ClientIpResolver.resolve(request)));
     }
 
     @RequestMapping("/questions")

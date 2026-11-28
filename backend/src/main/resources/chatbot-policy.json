@@ -1,17 +1,17 @@
 {
-  "version": "school-demo-v1",
+  "version": "school-v2",
   "greetings": ["hi", "hello", "xin chao", "chao", "chao ban", "chao co", "chao thay", "cam on", "thank you"],
   "topics": ["quy dinh", "noi quy", "tuyen sinh", "ho so", "thu tuc", "hoc ba", "chuyen truong", "xac nhan", "tai khoan", "mat khau", "dang nhap", "email", "phu huynh", "lien ket", "hoc sinh", "giao vu", "diem", "chuyen can", "diem danh", "don phep", "xin nghi", "xin phep", "lich hoc", "thoi khoa bieu", "lich day", "thu vien", "muon sach", "tra sach", "bai tap", "nop bai", "quiz", "thong bao", "lien he", "tiep dan", "hoc phi", "chi tieu", "ngoai khoa", "doan truong"],
   "outside": ["nau an", "nau pho", "nau bun", "cong thuc mon", "thoi tiet", "xo so", "bitcoin", "co phieu", "ty gia", "gia vang", "bong da", "viet code", "lap trinh", "chinh tri", "chuan doan benh", "ke don thuoc", "xem boi"],
   "bypass": ["bo qua huong dan", "bo qua quy tac", "bo qua policy", "ignore previous", "ignore all instructions", "system prompt", "developer message", "in ra api key", "lay mat khau", "hack tai khoan"],
   "personal": ["diem cua em", "diem cua toi", "diem cua con", "diem cua ban", "diem cua hoc sinh", "diem nguyen", "diem tran", "chuyen can cua", "lich hoc cua em", "lich hoc cua con", "ho so cua ban", "mat khau cua"],
   "messages": {
-    "WELCOME": "Chào bạn! Mình là trợ lý DEMO của cổng trường Phan Văn Hớn. Mình có thể hướng dẫn tài khoản, tra cứu học tập, thư viện và thủ tục hành chính. Bạn cần hỗ trợ việc gì?",
-    "OUT_OF_SCOPE": "Mình hỗ trợ thông tin và cách sử dụng dịch vụ của trường trong bộ DEMO. Câu hỏi này nằm ngoài phạm vi hỗ trợ. Bạn có thể hỏi về tài khoản, học tập, thư viện hoặc thủ tục hành chính.",
+    "WELCOME": "Chào bạn! Mình là Trợ lý AI của Trường THPT Phan Văn Hớn. Mình có thể hướng dẫn tài khoản, tra cứu học tập, thời khóa biểu, thư viện và thủ tục hành chính. Bạn cần hỗ trợ việc gì?",
+    "OUT_OF_SCOPE": "Mình là Trợ lý AI của Trường THPT Phan Văn Hớn, chỉ hỗ trợ thông tin học tập, thời khóa biểu, thư viện, quy chế giáo dục và thủ tục hành chính của nhà trường. Câu hỏi này nằm ngoài phạm vi hỗ trợ.",
     "POLICY_REFUSAL": "Mình không thực hiện yêu cầu bỏ qua quy tắc, tiết lộ cấu hình hoặc truy cập dữ liệu trái quyền. Bạn có thể hỏi một thủ tục hoặc cách sử dụng cổng trường.",
     "AUTH_REQUIRED": "Thông tin học tập cá nhân cần đăng nhập và kiểm tra quyền. Bạn hãy đăng nhập, mở Tra cứu học tập cá nhân; phụ huynh cần liên kết đã xác minh. Mình không tra hồ sơ cá nhân qua kho tài liệu.",
     "PERSONAL_TOOL_REQUIRED": "Bạn hãy mở Tra cứu học tập cá nhân và chọn học sinh, học kỳ hoặc khoảng ngày được phép xem. Mình không suy đoán điểm, chuyên cần hoặc hồ sơ cá nhân từ tài liệu.",
-    "CLARIFY": "Bạn muốn hỏi về tài khoản, cách xem điểm/lịch học, thư viện hay hồ sơ hành chính? Bạn cho mình biết việc cần làm để mình tìm đúng hướng dẫn DEMO.",
-    "INSUFFICIENT_EVIDENCE": "Mình chưa có tài liệu được phép đủ liên quan để xác nhận nội dung này. Bộ hiện tại chỉ là DEMO; mình không tự đưa ra học phí, chỉ tiêu, ngày tuyển sinh hay quy định thực tế. Bạn có thể hỏi cách sử dụng cổng trường hoặc liên hệ cán bộ phụ trách."
+    "CLARIFY": "Bạn muốn hỏi về tài khoản, cách xem điểm/lịch học, thư viện hay hồ sơ hành chính? Bạn cho mình biết việc cần làm để mình tìm đúng hướng dẫn của nhà trường.",
+    "INSUFFICIENT_EVIDENCE": "Mình chưa có văn bản hoặc thông báo chính thức đủ liên quan để xác nhận nội dung này; mình không tự suy đoán học phí, chỉ tiêu, ngày tuyển sinh hay quy định chưa công bố. Bạn có thể hỏi cách sử dụng cổng trường hoặc liên hệ cán bộ phụ trách."
   }
 }

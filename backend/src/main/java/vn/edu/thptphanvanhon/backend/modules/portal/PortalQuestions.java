@@ -10,6 +10,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import vn.edu.thptphanvanhon.backend.core.error.AppException;
+import vn.edu.thptphanvanhon.backend.core.security.ClientIpResolver;
 import vn.edu.thptphanvanhon.backend.core.security.PublicRateLimiter;
 
 import java.io.IOException;
@@ -73,7 +74,8 @@ class PortalQuestions {
                 || !contentType.startsWith("application/json") || "cross-site".equals(request.getHeader("Sec-Fetch-Site"))) {
             throw new PortalFailure(403, "Yêu cầu gửi câu hỏi không hợp lệ.");
         }
-        rate("portal-question-submit", request.getRemoteAddr(), SUBMITS_PER_WINDOW);
+        String clientIp = ClientIpResolver.resolve(request);
+        rate("portal-question-submit", clientIp, SUBMITS_PER_WINDOW);
         JsonNode input = read(request);
         Map<String, String> values = new LinkedHashMap<>();
         LIMITS.forEach((name, maximum) -> {
@@ -93,7 +95,7 @@ class PortalQuestions {
             throw new PortalFailure(400, "Kiểm tra lại email hoặc số điện thoại.");
         }
         String token = values.get("token");
-        String clientHash = PublicRateLimiter.digest(request.getRemoteAddr());
+        String clientHash = PublicRateLimiter.digest(clientIp);
         transaction.executeWithoutResult(status -> {
             int consumed = jdbc.update("""
                     DELETE FROM public_question_challenges

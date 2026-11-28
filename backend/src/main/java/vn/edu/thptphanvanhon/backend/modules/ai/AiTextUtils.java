@@ -4,18 +4,110 @@ import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
 import vn.edu.thptphanvanhon.backend.modules.user.dto.GrantDto;
 
 import java.text.Normalizer;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class AiTextUtils {
     public static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+    public static final DateTimeFormatter VN_DATE_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    public static final DateTimeFormatter VN_SHORT_DATE_FMT = DateTimeFormatter.ofPattern("dd/MM");
     public static final String DISCLAIMER = "Trợ lý chỉ dùng dữ liệu bạn được phép xem";
+
+    public static final Pattern STUDENT_CODE_PATTERN = Pattern.compile(
+            "\\b(DS-HS-\\d{2,8}|DEMO-HS-(?:\\d{2,6}|OTHER)|HS-?\\d{3,10})\\b",
+            Pattern.CASE_INSENSITIVE);
+    public static final Pattern STAFF_CODE_PATTERN = Pattern.compile(
+            "\\b(DS-CB-\\d{2,8}|DEMO-CB-\\d{2,8}|CB-?\\d{3,10}|GV-?\\d{3,10})\\b",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern EXPLICIT_MA_HS_PATTERN = Pattern.compile(
+            "\\bma\\s+(?:hoc\\s+sinh|hs)\\s*:?\\s*([a-z0-9\\-]{3,20})\\b",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern PHONE_PATTERN = Pattern.compile("(?<!\\d)(?:\\+?84|0)\\d{8,10}(?!\\d)");
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
+    private static final Pattern CCCD_PATTERN = Pattern.compile("(?<!\\d)\\d{12}(?!\\d)");
 
     private AiTextUtils() {}
 
     public record RoleProfile(String roleGroup, String roleLabel, List<String> suggestions) {}
+
+    public static String formatVnDate(LocalDate d) {
+        return d == null ? "—" : d.format(VN_DATE_FMT);
+    }
+
+    public static String formatVnDateObj(Object raw) {
+        if (raw == null) {
+            return "—";
+        }
+        if (raw instanceof LocalDate ld) {
+            return ld.format(VN_DATE_FMT);
+        }
+        if (raw instanceof java.sql.Date sd) {
+            return sd.toLocalDate().format(VN_DATE_FMT);
+        }
+        String s = String.valueOf(raw).trim();
+        if (s.isEmpty() || "null".equalsIgnoreCase(s)) {
+            return "—";
+        }
+        if (s.length() >= 10 && s.charAt(4) == '-' && s.charAt(7) == '-') {
+            try {
+                return LocalDate.parse(s.substring(0, 10)).format(VN_DATE_FMT);
+            } catch (Exception ignored) {
+                // fall through
+            }
+        }
+        return s;
+    }
+
+    public static String cleanAcademicDisplayName(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "";
+        }
+        String cleaned = raw.trim()
+                .replaceFirst("(?i)^DEMO-SCHOOL\\s+", "")
+                .replaceFirst("(?i)^DEMO\\s+", "")
+                .trim();
+        return cleaned.isEmpty() ? raw.trim() : cleaned;
+    }
+
+    public static String extractStudentCode(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        Matcher m = STUDENT_CODE_PATTERN.matcher(raw);
+        if (m.find()) {
+            return m.group(1).toUpperCase(Locale.ROOT);
+        }
+        String norm = normalizeAscii(raw);
+        Matcher m2 = EXPLICIT_MA_HS_PATTERN.matcher(norm);
+        if (m2.find()) {
+            return m2.group(1).toUpperCase(Locale.ROOT);
+        }
+        return null;
+    }
+
+    /**
+     * Bộ lọc bảo mật chung trước khi gọi mô hình ngôn ngữ bên ngoài (Gemini/Claude/OpenAI):
+     * chặn tuyệt đối nếu văn bản chứa mã học sinh, mã cán bộ, số điện thoại, CCCD 12 số hoặc địa chỉ email.
+     */
+    public static boolean containsSensitiveIdentifier(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return false;
+        }
+        if (STUDENT_CODE_PATTERN.matcher(raw).find()
+                || STAFF_CODE_PATTERN.matcher(raw).find()
+                || PHONE_PATTERN.matcher(raw).find()
+                || EMAIL_PATTERN.matcher(raw).find()
+                || CCCD_PATTERN.matcher(raw).find()) {
+            return true;
+        }
+        String norm = normalizeAscii(raw);
+        return EXPLICIT_MA_HS_PATTERN.matcher(norm).find()
+                || containsAny(norm, "ma can bo", "ma giao vien", "so cccd", "can cuoc cong dan");
+    }
 
     public static String normalizeAscii(String raw) {
         if (raw == null || raw.isBlank()) {
@@ -28,7 +120,6 @@ public final class AiTextUtils {
                 .replaceAll("[^a-z0-9\\-]+", " ")
                 .trim()
                 .replaceAll("\\s+", " ");
-        // Mở rộng các từ viết tắt phổ biến trong trường học
         String padded = " " + ascii + " ";
         padded = padded
                 .replace(" tkb ", " thoi khoa bieu ")
@@ -80,8 +171,13 @@ public final class AiTextUtils {
 
     /**
      * Trả về 1..6 (Thứ 2..Thứ 7), 7 (Chủ nhật), hoặc null nếu hỏi cả tuần.
+     * Nếu câu hỏi vừa nêu "hôm nay" vừa nêu "cả tuần" (ví dụ "Lịch dạy hôm nay và cả tuần của tôi thế nào?"),
+     * trả về null để hiển thị đầy đủ cả tuần (hàm gọi sẽ nêu thêm dòng tổng hợp hôm nay).
      */
     public static Integer resolveTargetDayOfWeek(String normText, LocalDate todayVn) {
+        if (containsAny(normText, "ca tuan", "trong tuan", "nguyen tuan")) {
+            return null;
+        }
         if (containsAny(normText, "hom nay", "chieu nay", "sang nay")) {
             return todayVn.getDayOfWeek().getValue();
         }
