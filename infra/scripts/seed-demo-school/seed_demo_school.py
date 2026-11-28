@@ -408,7 +408,9 @@ def main():
             sql = (
                 sql.replace("{{reset}}", (HERE / "reset_m10.sql").read_text(encoding="utf-8") + "\n" + reset if args.reset else "")
                 .removesuffix("\nCOMMIT;\n")
-                + "\n" + (HERE / "seed_m10.sql").read_text(encoding="utf-8") + "\nCOMMIT;\n"
+                + "\n" + (HERE / "seed_m10.sql").read_text(encoding="utf-8")
+                + "\n" + (HERE / "seed_m9.sql").read_text(encoding="utf-8")
+                + "\nCOMMIT;\n"
             )
     except ValueError as failure:
         print(str(failure), file=sys.stderr)

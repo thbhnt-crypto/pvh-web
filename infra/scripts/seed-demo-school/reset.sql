@@ -23,6 +23,65 @@ BEGIN
 END
 $reset_guard$;
 
+-- M9 cleanup (health, simulated fees, facilities & multichannel notifications)
+DELETE FROM multichannel_deliveries
+WHERE dedup_key LIKE 'DS-MC-%'
+   OR recipient_user_id IN (SELECT id FROM ds_old_users)
+   OR student_id IN (SELECT id FROM ds_old_users);
+DELETE FROM notification_preferences WHERE user_id IN (SELECT id FROM ds_old_users);
+
+DELETE FROM facility_inventory_items
+WHERE inventory_id IN (
+    SELECT id FROM facility_inventories
+    WHERE code LIKE 'DS-KK-%' OR conducted_by IN (SELECT id FROM ds_old_users)
+) OR asset_id IN (SELECT id FROM facility_assets WHERE asset_code LIKE 'DS-TB-%');
+DELETE FROM facility_inventories
+WHERE code LIKE 'DS-KK-%' OR conducted_by IN (SELECT id FROM ds_old_users);
+DELETE FROM facility_maintenance_tickets
+WHERE ticket_code LIKE 'DS-BH-%'
+   OR reported_by IN (SELECT id FROM ds_old_users)
+   OR assigned_to IN (SELECT id FROM ds_old_users)
+   OR asset_id IN (SELECT id FROM facility_assets WHERE asset_code LIKE 'DS-TB-%')
+   OR room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%');
+DELETE FROM facility_bookings
+WHERE booked_by IN (SELECT id FROM ds_old_users)
+   OR class_id IN (SELECT id FROM ds_old_classes)
+   OR room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%')
+   OR asset_id IN (SELECT id FROM facility_assets WHERE asset_code LIKE 'DS-TB-%');
+DELETE FROM facility_assets
+WHERE asset_code LIKE 'DS-TB-%'
+   OR room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%');
+
+DELETE FROM fee_invoice_items
+WHERE invoice_id IN (
+    SELECT id FROM fee_invoices
+    WHERE student_id IN (SELECT id FROM ds_old_users)
+       OR class_id IN (SELECT id FROM ds_old_classes)
+       OR invoice_no LIKE 'DS-PT-%'
+) OR category_id IN (SELECT id FROM fee_categories WHERE code LIKE 'DS-%');
+DELETE FROM fee_invoices
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR class_id IN (SELECT id FROM ds_old_classes)
+   OR invoice_no LIKE 'DS-PT-%';
+DELETE FROM student_fee_exemptions
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR approved_by IN (SELECT id FROM ds_old_users);
+DELETE FROM fee_categories
+WHERE code LIKE 'DS-%'
+   OR created_by IN (SELECT id FROM ds_old_users);
+
+DELETE FROM medical_room_visits
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR class_id IN (SELECT id FROM ds_old_classes)
+   OR handled_by IN (SELECT id FROM ds_old_users);
+DELETE FROM health_checkups
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR recorded_by IN (SELECT id FROM ds_old_users);
+DELETE FROM student_health_profiles
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR updated_by IN (SELECT id FROM ds_old_users)
+   OR insurance_card_no LIKE 'DS-BHYT-%';
+
 -- M8 cleanup (centralized exam sessions, seating, proctoring, lesson logs, synced absences & unlock requests)
 UPDATE exam_candidates SET entered_by = NULL WHERE entered_by IN (SELECT id FROM ds_old_users);
 DELETE FROM exam_room_proctors

@@ -331,6 +331,34 @@ canonical AS (
         FROM exam_candidates ec JOIN exam_sessions es ON es.id=ec.session_id
         JOIN exam_schedules sch ON sch.id=ec.schedule_id JOIN exam_rooms rm_er ON rm_er.id=ec.exam_room_id
         JOIN school_students st ON st.id=ec.student_id JOIN school_classes c ON c.id=ec.class_id WHERE es.code LIKE 'DS-KT-%'
+    UNION ALL SELECT 'student_health_profiles', jsonb_build_array(st.username,hp.blood_type,hp.height_cm,hp.weight_kg,hp.bmi,hp.bmi_category,hp.vision_left,hp.vision_right,hp.has_myopia,hp.allergies,hp.chronic_conditions,hp.insurance_card_no,hp.insurance_valid_to)::text
+        FROM student_health_profiles hp JOIN school_students st ON st.id=hp.student_id WHERE hp.insurance_card_no LIKE 'DS-BHYT-%'
+    UNION ALL SELECT 'health_checkups', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,hc.checkup_date,hc.height_cm,hc.weight_kg,hc.bmi,hc.bmi_category,hc.has_myopia,hc.conclusion)::text
+        FROM health_checkups hc JOIN school_students st ON st.id=hc.student_id JOIN academic_years ay ON ay.id=hc.academic_year_id
+    UNION ALL SELECT 'medical_room_visits', jsonb_build_array(st.username,c.name,v.visit_time,v.symptoms,v.temperature_c,v.notified_guardian,v.sent_home,v.status)::text
+        FROM medical_room_visits v JOIN school_students st ON st.id=v.student_id LEFT JOIN school_classes c ON c.id=v.class_id
+    UNION ALL SELECT 'fee_categories', jsonb_build_array(extract(year FROM ay.start_date)::int,fc.code,fc.name,fc.fee_group,fc.amount_vnd,fc.due_date,fc.is_mandatory,fc.is_illustrative,fc.status)::text
+        FROM fee_categories fc JOIN academic_years ay ON ay.id=fc.academic_year_id WHERE fc.code LIKE 'DS-%'
+    UNION ALL SELECT 'student_fee_exemptions', jsonb_build_array(st.username,extract(year FROM ay.start_date)::int,ex.exemption_type,ex.discount_percent,ex.decision_no)::text
+        FROM student_fee_exemptions ex JOIN school_students st ON st.id=ex.student_id JOIN academic_years ay ON ay.id=ex.academic_year_id
+    UNION ALL SELECT 'fee_invoices', jsonb_build_array(fi.invoice_no,st.username,c.name,fi.total_amount_vnd,fi.discount_amount_vnd,fi.payable_amount_vnd,fi.paid_amount_vnd,fi.due_date,fi.status,fi.payment_method)::text
+        FROM fee_invoices fi JOIN school_students st ON st.id=fi.student_id JOIN school_classes c ON c.id=fi.class_id WHERE fi.invoice_no LIKE 'DS-PT-%'
+    UNION ALL SELECT 'fee_invoice_items', jsonb_build_array(fi.invoice_no,fc.code,fii.original_amount_vnd,fii.discount_amount_vnd,fii.payable_amount_vnd)::text
+        FROM fee_invoice_items fii JOIN fee_invoices fi ON fi.id=fii.invoice_id JOIN fee_categories fc ON fc.id=fii.category_id WHERE fi.invoice_no LIKE 'DS-PT-%'
+    UNION ALL SELECT 'facility_assets', jsonb_build_array(fa.asset_code,fa.name,fa.category,r.code,fa.quantity,fa.year_in_use,fa.unit_value_vnd,fa.condition_status,fa.bookable)::text
+        FROM facility_assets fa LEFT JOIN rooms r ON r.id=fa.room_id WHERE fa.asset_code LIKE 'DS-TB-%'
+    UNION ALL SELECT 'facility_bookings', jsonb_build_array(r.code,fb.booking_date,fb.session,fb.start_period,fb.end_period,c.name,u.username,fb.status)::text
+        FROM facility_bookings fb LEFT JOIN rooms r ON r.id=fb.room_id LEFT JOIN school_classes c ON c.id=fb.class_id JOIN people u ON u.id=fb.booked_by
+    UNION ALL SELECT 'facility_maintenance_tickets', jsonb_build_array(mt.ticket_code,r.code,fa.asset_code,mt.priority,mt.status,rep.username,asg.username)::text
+        FROM facility_maintenance_tickets mt LEFT JOIN rooms r ON r.id=mt.room_id LEFT JOIN facility_assets fa ON fa.id=mt.asset_id JOIN people rep ON rep.id=mt.reported_by LEFT JOIN people asg ON asg.id=mt.assigned_to WHERE mt.ticket_code LIKE 'DS-BH-%'
+    UNION ALL SELECT 'facility_inventories', jsonb_build_array(fi.code,extract(year FROM ay.start_date)::int,fi.inventory_date,fi.status,u.username)::text
+        FROM facility_inventories fi JOIN academic_years ay ON ay.id=fi.academic_year_id LEFT JOIN people u ON u.id=fi.conducted_by WHERE fi.code LIKE 'DS-KK-%'
+    UNION ALL SELECT 'facility_inventory_items', jsonb_build_array(fi.code,fa.asset_code,ii.expected_qty,ii.actual_qty,ii.observed_condition)::text
+        FROM facility_inventory_items ii JOIN facility_inventories fi ON fi.id=ii.inventory_id JOIN facility_assets fa ON fa.id=ii.asset_id WHERE fi.code LIKE 'DS-KK-%'
+    UNION ALL SELECT 'notification_preferences', jsonb_build_array(u.username,np.in_app_enabled,np.email_enabled,np.sms_enabled,np.zalo_enabled,np.notify_grades,np.notify_attendance,np.notify_library,np.notify_fees,np.notify_health)::text
+        FROM notification_preferences np JOIN people u ON u.id=np.user_id
+    UNION ALL SELECT 'multichannel_deliveries', jsonb_build_array(d.dedup_key,d.event_type,st.username,ru.username,d.channel,d.status,d.simulated,d.created_at,d.read_at)::text
+        FROM multichannel_deliveries d LEFT JOIN school_students st ON st.id=d.student_id JOIN people ru ON ru.id=d.recipient_user_id WHERE d.dedup_key LIKE 'DS-MC-%'
 ),
 checks AS (
     SELECT 'DL-01' AS code,
@@ -483,7 +511,7 @@ checks AS (
     ) AND NOT EXISTS (
         SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[34][0-9]{6}$'
     ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=252
-    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=63
+    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=77
     UNION ALL SELECT 'DL-14',
         -- Môn nhận xét (Điều 6 khoản 2 điểm a TT22): đúng 2 cột TX/HK, không có điểm số
         NOT EXISTS (
@@ -859,6 +887,74 @@ checks AS (
                       GROUP BY sp.user_id
                   ) loads
               ) > 1
+        )
+    UNION ALL SELECT 'DL-21',
+        -- Y tế học đường V40: 504 hồ sơ sức khỏe BHYT giả lập (DS-BHYT-*), 504 lượt khám định kỳ đầu năm, 300 lượt phòng y tế, BMI khớp công thức
+        (SELECT count(*) FROM student_health_profiles hp JOIN school_students st ON st.id=hp.student_id WHERE hp.insurance_card_no LIKE 'DS-BHYT-%') = 504
+        AND (SELECT count(*) FROM health_checkups hc JOIN school_students st ON st.id=hc.student_id) = 504
+        AND (SELECT count(*) FROM medical_room_visits v JOIN school_students st ON st.id=v.student_id) = 300
+        AND NOT EXISTS (
+            SELECT FROM student_health_profiles hp JOIN school_students st ON st.id=hp.student_id
+            WHERE hp.bmi IS NULL OR hp.bmi <> round(hp.weight_kg / ((hp.height_cm / 100.0) * (hp.height_cm / 100.0)), 1)
+        )
+    UNION ALL SELECT 'DL-22',
+        -- Khoản thu mô phỏng V41: học phí công lập = 0đ (miễn theo NQ 217/2025/QH15), 4 danh mục minh họa, 45 hỗ trợ/miễn giảm BHYT/dịch vụ, 504 phiếu thu đủ 5 trạng thái
+        (SELECT count(*) FROM fee_categories WHERE code LIKE 'DS-%' AND is_illustrative = TRUE) = 4
+        AND EXISTS (SELECT FROM fee_categories WHERE code = 'DS-HP-2026' AND fee_group = 'TUITION' AND amount_vnd = 0)
+        AND (SELECT count(*) FROM student_fee_exemptions ex JOIN school_students st ON st.id=ex.student_id) = 45
+        AND (SELECT count(*) FROM fee_invoices WHERE invoice_no LIKE 'DS-PT-%') = 504
+        AND (SELECT count(DISTINCT status) FROM fee_invoices WHERE invoice_no LIKE 'DS-PT-%') = 5
+        AND NOT EXISTS (
+            SELECT FROM fee_invoices fi
+            WHERE fi.invoice_no LIKE 'DS-PT-%'
+              AND (fi.paid_amount_vnd > fi.payable_amount_vnd
+                   OR fi.payable_amount_vnd <> (SELECT COALESCE(sum(i.payable_amount_vnd), 0) FROM fee_invoice_items i WHERE i.invoice_id = fi.id))
+        )
+    UNION ALL SELECT 'DL-23',
+        -- Cơ sở vật chất V42: 400 tài sản, 150 đặt phòng (0 trùng TKB PUBLISHED, 0 trùng exam_rooms, 0 trùng nhau), 40 báo hỏng, 2 đợt kiểm kê
+        (SELECT count(*) FROM facility_assets WHERE asset_code LIKE 'DS-TB-%') = 400
+        AND (SELECT count(*) FROM facility_bookings fb JOIN people u ON u.id=fb.booked_by) = 150
+        AND (SELECT count(*) FROM facility_maintenance_tickets WHERE ticket_code LIKE 'DS-BH-%') = 40
+        AND (SELECT count(*) FROM facility_inventories WHERE code LIKE 'DS-KK-%') = 2
+        AND NOT EXISTS (
+            SELECT FROM facility_bookings fb
+            JOIN timetable_entries te ON te.room_id=fb.room_id AND te.day_of_week=extract(isodow FROM fb.booking_date)::smallint
+                AND te.session=fb.session AND te.period_no BETWEEN fb.start_period AND fb.end_period
+            JOIN timetable_versions tv ON tv.id=te.version_id AND tv.status='PUBLISHED'
+            JOIN terms t ON t.id=tv.term_id AND fb.booking_date BETWEEN t.start_date AND t.end_date
+            WHERE fb.status <> 'CANCELLED'
+        )
+        AND NOT EXISTS (
+            SELECT FROM facility_bookings fb
+            JOIN exam_rooms er ON er.room_id=fb.room_id
+            JOIN exam_schedules sch ON sch.id=er.schedule_id AND sch.exam_date=fb.booking_date
+                AND sch.shift LIKE (CASE WHEN fb.session='MORNING' THEN 'MORNING%' ELSE 'AFTERNOON%' END)
+            JOIN exam_sessions es ON es.id=er.session_id AND es.status <> 'CANCELLED'
+            WHERE fb.status <> 'CANCELLED'
+        )
+        AND NOT EXISTS (
+            SELECT FROM facility_bookings b1
+            JOIN facility_bookings b2 ON b1.id < b2.id AND b1.room_id=b2.room_id
+                AND b1.booking_date=b2.booking_date AND b1.session=b2.session
+                AND b1.start_period <= b2.end_period AND b1.end_period >= b2.start_period
+            WHERE b1.status='CONFIRMED' AND b2.status='CONFIRMED'
+        )
+    UNION ALL SELECT 'DL-24',
+        -- Thông báo đa kênh V43 & Chuyên cần đầy đủ 2026-2027 (73 ngày học/lớp): 252 cấu hình PH (IN_APP luôn bật), 400 nhật ký đủ 5 sự kiện & 4 kênh, kênh ngoài không lộ chi tiết cá nhân
+        (SELECT count(*) FROM notification_preferences np JOIN people u ON u.id=np.user_id WHERE np.in_app_enabled = TRUE) = 252
+        AND (SELECT count(*) FROM multichannel_deliveries WHERE dedup_key LIKE 'DS-MC-%') = 400
+        AND (SELECT count(DISTINCT event_type) FROM multichannel_deliveries WHERE dedup_key LIKE 'DS-MC-%') = 5
+        AND (SELECT count(DISTINCT channel) FROM multichannel_deliveries WHERE dedup_key LIKE 'DS-MC-%') = 4
+        AND NOT EXISTS (
+            SELECT FROM multichannel_deliveries d
+            WHERE d.dedup_key LIKE 'DS-MC-%'
+              AND d.channel IN ('EMAIL', 'SMS_SIMULATED', 'ZALO_SIMULATED')
+              AND d.body NOT LIKE '%đăng nhập Cổng nội bộ%'
+        )
+        AND NOT EXISTS (
+            SELECT FROM school_classes c
+            WHERE c.year = 2026
+              AND (SELECT count(*) FROM attendance_sessions s WHERE s.class_id=c.id AND s.session_date BETWEEN DATE '2026-09-05' AND DATE '2026-11-28') < 73
         )
 )
 SELECT jsonb_build_object(

@@ -474,7 +474,7 @@ public class PersonalToolsService {
                 return Optional.of(forbiddenScopeAnswer(viewer));
             }
             recordPersonalReadAudit(viewer, "STUDENT_ATTENDANCE", targetStudentId);
-            return Optional.of(answerStudentAttendance(targetStudentId, stuLabel, curYear, viewer));
+            return Optional.of(answerStudentAttendance(norm, targetStudentId, stuLabel, curYear, viewer));
         }
 
         if (AiTextUtils.containsAny(norm, "sach", "muon sach", "het han", "han tra", "the thu vien")) {
@@ -645,10 +645,12 @@ public class PersonalToolsService {
             return Optional.of(answerStudentTimetable(norm, targetStudentId, stuLabel, curTerm, viewer));
         }
 
-        // (2) Học bạ / kết quả năm học trước
+        // (2) Học bạ / kết quả năm học trước (không chiếm câu hỏi chuyên cần / số buổi vắng năm học trước)
         if (AiTextUtils.containsAny(norm,
                 "hoc ba", "nam truoc", "nam hoc truoc", "nam ngoai", "2025-2026", "2024-2025", "2025 2026", "2024 2025",
-                "xep loai nam truoc", "danh hieu nam truoc")) {
+                "xep loai nam truoc", "danh hieu nam truoc")
+                && !AiTextUtils.containsAny(norm,
+                "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh", "di tre")) {
             recordPersonalReadAudit(viewer, "STUDENT_TRANSCRIPT", targetStudentId);
             return Optional.of(answerStudentTranscript(targetStudentId, stuLabel, viewer));
         }
@@ -657,7 +659,7 @@ public class PersonalToolsService {
         if (AiTextUtils.containsAny(norm,
                 "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh", "di tre")) {
             recordPersonalReadAudit(viewer, "STUDENT_ATTENDANCE", targetStudentId);
-            return Optional.of(answerStudentAttendance(targetStudentId, stuLabel, curYear, viewer));
+            return Optional.of(answerStudentAttendance(norm, targetStudentId, stuLabel, curYear, viewer));
         }
 
         // (4) Điểm số & ĐTB các môn đã công bố
@@ -901,10 +903,109 @@ public class PersonalToolsService {
                 """, yearId, studentId);
     }
 
-    private AiService.Answer answerStudentAttendance(Long studentId, String stuLabel, AcademicYear curYear, UserPrincipal viewer) {
+    private AiService.Answer answerStudentAttendance(String norm, Long studentId, String stuLabel, AcademicYear curYear, UserPrincipal viewer) {
         if (curYear == null) {
             return personalAnswer("Hiện chưa có năm học hiện hành để tra cứu chuyên cần.", null, viewer);
         }
+
+        // Nếu người dùng hỏi đích danh chuyên cần / số buổi vắng của năm học trước (hoặc 2025-2026 / 2024-2025)
+        if (AiTextUtils.containsAny(norm,
+                "nam truoc", "nam hoc truoc", "nam ngoai", "2025-2026", "2024-2025", "2025 2026", "2024 2025")) {
+            List<Map<String, Object>> priorEnrollments = jdbc.queryForList("""
+                    SELECT ay.id AS year_id, ay.name AS year_name, c.name AS class_name,
+                           extract(year FROM ay.start_date)::int AS start_year
+                    FROM enrollments e
+                    JOIN classes c ON c.id = e.class_id
+                    JOIN academic_years ay ON ay.id = e.academic_year_id
+                    WHERE e.student_id = ? AND ay.id <> ?
+                    ORDER BY ay.start_date DESC
+                    """, studentId, curYear.getId());
+            if (priorEnrollments.isEmpty()) {
+                String curYearLabel = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
+                return personalAnswer("Học sinh **" + stuLabel
+                        + "** chưa có dữ liệu theo học tại trường trong năm học trước (ví dụ mới nhập học khối 10 trong năm học **"
+                        + curYearLabel + "**).", null, viewer);
+            }
+            Map<String, Object> chosen = priorEnrollments.getFirst();
+            if (AiTextUtils.containsAny(norm, "2024-2025", "2024 2025")) {
+                chosen = priorEnrollments.stream()
+                        .filter(m -> ((Number) m.get("start_year")).intValue() == 2024)
+                        .findFirst().orElse(chosen);
+            } else if (AiTextUtils.containsAny(norm, "2025-2026", "2025 2026")) {
+                chosen = priorEnrollments.stream()
+                        .filter(m -> ((Number) m.get("start_year")).intValue() == 2025)
+                        .findFirst().orElse(chosen);
+            }
+            Long priorYearId = ((Number) chosen.get("year_id")).longValue();
+            String priorYearLabel = AiTextUtils.cleanAcademicDisplayName(String.valueOf(chosen.get("year_name")));
+            String priorClassName = String.valueOf(chosen.get("class_name"));
+
+            Map<String, Object> priorDayCounts = queryDayAbsenceCounts(priorYearId, studentId);
+            int pExc = ((Number) priorDayCounts.get("excused")).intValue();
+            int pUnexc = ((Number) priorDayCounts.get("unexcused")).intValue();
+
+            // Đối chiếu student_year_results (tổng kết năm học trước) nếu có
+            List<Map<String, Object>> yrRes = jdbc.queryForList("""
+                    SELECT excused_absences, unexcused_absences
+                    FROM student_year_results
+                    WHERE student_id = ? AND academic_year_id = ?
+                    LIMIT 1
+                    """, studentId, priorYearId);
+            if (!yrRes.isEmpty()) {
+                int yrExc = yrRes.getFirst().get("excused_absences") == null ? 0 : ((Number) yrRes.getFirst().get("excused_absences")).intValue();
+                int yrUnexc = yrRes.getFirst().get("unexcused_absences") == null ? 0 : ((Number) yrRes.getFirst().get("unexcused_absences")).intValue();
+                pExc = Math.max(pExc, yrExc);
+                pUnexc = Math.max(pUnexc, yrUnexc);
+            }
+            int pTotal = pExc + pUnexc;
+
+            Map<String, Object> priorSess = jdbc.queryForMap("""
+                    SELECT count(*) AS total_sessions,
+                           count(*) FILTER (WHERE r.status = 'LATE') AS late_sessions
+                    FROM attendance_records r
+                    JOIN attendance_sessions s ON s.id = r.session_id
+                    JOIN classes c ON c.id = s.class_id
+                    WHERE c.academic_year_id = ? AND r.student_id = ?
+                    """, priorYearId, studentId);
+            int pLate = ((Number) priorSess.get("late_sessions")).intValue();
+
+            List<List<String>> priorRows = jdbc.query("""
+                    SELECT c.name AS class_name, s.session_date, s.session_type, r.status, COALESCE(r.reason, '')
+                    FROM attendance_records r
+                    JOIN attendance_sessions s ON s.id = r.session_id
+                    JOIN classes c ON c.id = s.class_id
+                    WHERE c.academic_year_id = ? AND r.student_id = ?
+                      AND r.status IN ('EXCUSED_ABSENCE', 'UNEXCUSED_ABSENCE', 'LATE')
+                    ORDER BY s.session_date DESC, s.id DESC
+                    LIMIT 10
+                    """, (rs, i) -> List.of(
+                    AiTextUtils.formatVnDate(rs.getDate(2).toLocalDate()),
+                    "AFTERNOON".equals(rs.getString(3)) ? "Chiều" : "Sáng",
+                    rs.getString(1),
+                    labelAttendanceStatus(rs.getString(4)),
+                    rs.getString(5).isBlank() ? "—" : rs.getString(5)), priorYearId, studentId);
+
+            StringBuilder psb = new StringBuilder();
+            psb.append("Tình hình chuyên cần năm học trước **").append(priorYearLabel)
+                    .append("** (Lớp **").append(priorClassName).append("**) của **").append(stuLabel).append("**:\n")
+                    .append("• Tổng số buổi nghỉ học (theo Điều 12 Thông tư 22): **").append(pTotal)
+                    .append(" buổi** (Nghỉ có phép: **").append(pExc)
+                    .append(" buổi**, Nghỉ không phép: **").append(pUnexc).append(" buổi**)\n")
+                    .append("• Số buổi đi học trễ: **").append(pLate).append(" buổi**\n")
+                    .append("• So với ngưỡng xét lên lớp Thông tư 22 (tối đa 45 buổi/năm học): **")
+                    .append(pTotal <= 45 ? "Đảm bảo chuyên cần" : "Vượt ngưỡng 45 buổi").append("**.");
+
+            AiService.StructuredData pData = priorRows.isEmpty()
+                    ? new AiService.StructuredData("METRICS", "Chuyên cần năm học " + priorYearLabel, List.of(), List.of(), List.of(
+                            new AiService.MetricItem("Tổng buổi nghỉ", pTotal + " buổi", null),
+                            new AiService.MetricItem("Nghỉ có phép", pExc + " buổi", null),
+                            new AiService.MetricItem("Nghỉ không phép", pUnexc + " buổi", null),
+                            new AiService.MetricItem("Đi trễ", pLate + " buổi", null)))
+                    : new AiService.StructuredData("TABLE", "Chi tiết buổi vắng / đi trễ năm học " + priorYearLabel,
+                            List.of("Ngày", "Buổi", "Lớp", "Trạng thái", "Ghi chú"), priorRows, List.of());
+            return personalAnswer(psb.toString(), pData, viewer);
+        }
+
         String curYearLabel = AiTextUtils.cleanAcademicDisplayName(curYear.getName());
 
         Map<String, Object> dayCounts = queryDayAbsenceCounts(curYear.getId(), studentId);

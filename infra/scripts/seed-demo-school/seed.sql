@@ -365,6 +365,48 @@ JOIN ds_att_session_map m ON m.seq = r.session_seq
 JOIN ds_user_map u ON u.username = r.student
 ON CONFLICT(session_id, student_id) DO NOTHING;
 
+-- 1b. Enrich full school-day attendance sessions for current year 2026-2027 (05/09..28/11/2026, Mon-Sat = 73 days/class)
+-- Deterministic and idempotent; existing SeedM3Engine rows stay untouched via ON CONFLICT DO NOTHING,
+-- and M8 lesson_log_absences sync (below) will automatically mirror every session absence.
+INSERT INTO attendance_sessions(class_id, session_date, session_type, is_locked, updated_at)
+SELECT c.id,
+       d::date,
+       c.session,
+       (d::date < DATE '2026-11-27'),
+       ((d::date::timestamp + time '17:00') AT TIME ZONE 'Asia/Ho_Chi_Minh')
+FROM ds_class_map cm
+JOIN classes c ON c.id = cm.id
+CROSS JOIN generate_series(DATE '2026-09-05', DATE '2026-11-28', interval '1 day') AS d
+WHERE cm.year = 2026
+  AND extract(isodow FROM d) BETWEEN 1 AND 6
+ORDER BY c.id, d::date
+ON CONFLICT(class_id, session_date, session_type) DO NOTHING;
+
+INSERT INTO attendance_records(session_id, student_id, status, reason)
+SELECT s.id,
+       e.student_id,
+       CASE
+           WHEN s.session_date <= DATE '2026-11-26' AND h.bucket < 9 THEN 'EXCUSED_ABSENCE'
+           WHEN s.session_date <= DATE '2026-11-26' AND h.bucket < 12 THEN 'UNEXCUSED_ABSENCE'
+           WHEN s.session_date <= DATE '2026-11-26' AND h.bucket < 17 THEN 'LATE'
+           ELSE 'PRESENT'
+       END,
+       CASE
+           WHEN s.session_date <= DATE '2026-11-26' AND h.bucket < 9 THEN 'Nghỉ học có đơn xin phép của phụ huynh'
+           WHEN s.session_date <= DATE '2026-11-26' AND h.bucket < 12 THEN 'Nghỉ học không phép'
+           WHEN s.session_date <= DATE '2026-11-26' AND h.bucket < 17 THEN 'Đi học muộn đầu buổi'
+           ELSE NULL
+       END
+FROM attendance_sessions s
+JOIN ds_class_map cm ON cm.id = s.class_id AND cm.year = 2026
+JOIN enrollments e ON e.class_id = s.class_id AND e.status = 'STUDYING'
+JOIN users u ON u.id = e.student_id
+CROSS JOIN LATERAL (
+    SELECT abs(('x' || substr(md5('DS-ATT-2026:' || cm.name || ':' || s.session_date::text || ':' || u.username), 1, 8))::bit(32)::int) % 1000 AS bucket
+) h
+WHERE s.session_date BETWEEN DATE '2026-09-05' AND DATE '2026-11-28'
+ON CONFLICT(session_id, student_id) DO NOTHING;
+
 INSERT INTO leave_requests(
     student_id, class_id, applicant_id, request_type, from_date, to_date, session_type,
     reason, status, review_notes, reviewer_id, reviewed_at, created_at
