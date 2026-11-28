@@ -714,19 +714,35 @@ public class ExamBankService {
     public List<ExamAssignmentDto> assignExamToClasses(UserPrincipal viewer, long examId, AssignExamRequest req) {
         requireStaffAcademic(viewer);
         ExamSummaryDto exam = loadExamSummaryOr404(examId);
+        if (exam.questionCount() <= 0) {
+            throw badRequest("EMPTY_EXAM_QUESTIONS", "Đề ôn tập chưa có câu hỏi nào nên không thể giao bài trực tuyến cho lớp.");
+        }
+        Instant now = Instant.now();
         if (!req.closeAt().isAfter(req.openAt())) {
             throw badRequest("INVALID_WINDOW", "Thời điểm đóng đề (closeAt) phải sau thời điểm mở đề (openAt).");
+        }
+        if (!req.closeAt().isAfter(now)) {
+            throw badRequest("ASSIGNMENT_WINDOW_CLOSED", "Thời điểm đóng đề (closeAt) đã qua, không thể giao đợt bài đã đóng.");
         }
         int maxAtt = req.maxAttempts() == null ? 1 : req.maxAttempts();
         boolean shufQ = req.shuffleQuestions() == null || req.shuffleQuestions();
         boolean shufO = req.shuffleOptions() == null || req.shuffleOptions();
 
         for (Long classId : req.classIds()) {
-            Integer classCnt = jdbc.queryForObject("SELECT count(*) FROM classes WHERE id = ?", Integer.class, classId);
-            if (classCnt == null || classCnt == 0) {
+            List<Map<String, Object>> classRows = jdbc.queryForList("""
+                    SELECT c.id, c.grade_level, ay.end_date, ay.is_current
+                    FROM classes c
+                    JOIN academic_years ay ON ay.id = c.academic_year_id
+                    WHERE c.id = ?
+                    """, classId);
+            if (classRows.isEmpty()) {
                 throw notFound("CLASS_NOT_FOUND", "Không tìm thấy lớp học id=" + classId);
             }
-            if (!isLeadershipOrGiaoVu(viewer) && !Objects.equals(exam.ownerId(), viewer.getId()) && !teachesClass(viewer.getId(), classId)) {
+            java.sql.Date endDate = (java.sql.Date) classRows.getFirst().get("end_date");
+            if (endDate != null && endDate.toLocalDate().isBefore(java.time.LocalDate.now())) {
+                throw conflict("CLASS_CLOSED", "Lớp học thuộc năm học đã kết thúc/đóng sổ, không thể giao đề mới.");
+            }
+            if (!isLeadershipOrGiaoVu(viewer) && !teachesClass(viewer.getId(), classId)) {
                 throw forbidden("Bạn không được phân công giảng dạy lớp này để giao đề.");
             }
             jdbc.update("""
@@ -831,10 +847,13 @@ public class ExamBankService {
     @Transactional
     public AttemptDetailDto startOrResumeAttempt(UserPrincipal viewer, long assignmentId) {
         Long studentId = requireStudentSelf(viewer);
+        // Khóa dòng học sinh để tuần tự hóa 2 tab mở cùng một lượt làm bài đồng thời
+        jdbc.queryForList("SELECT id FROM students WHERE id = ? FOR UPDATE", Long.class, studentId);
         expireOverdueAttemptsForStudent(studentId);
 
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT a.*, e.duration_min, e.deleted_at AS exam_deleted
+                SELECT a.*, e.duration_min, e.deleted_at AS exam_deleted,
+                       (SELECT count(*) FROM qb_exam_questions eq WHERE eq.exam_id = e.id) AS q_cnt
                 FROM qb_exam_assignments a
                 JOIN qb_exams e ON e.id = a.exam_id
                 WHERE a.id = ?
@@ -847,6 +866,7 @@ public class ExamBankService {
         long examId = ((Number) asg.get("exam_id")).longValue();
         int durationMin = ((Number) asg.get("duration_min")).intValue();
         int maxAttempts = ((Number) asg.get("max_attempts")).intValue();
+        int qCnt = ((Number) asg.get("q_cnt")).intValue();
         Instant openAt = ((Timestamp) asg.get("open_at")).toInstant();
         Instant closeAt = ((Timestamp) asg.get("close_at")).toInstant();
 
@@ -856,22 +876,33 @@ public class ExamBankService {
         if (enrolled == null || enrolled == 0) {
             throw forbidden("Đề ôn tập này được giao cho lớp khác, bạn không có quyền làm bài.");
         }
-
-        // Resume active non-expired attempt if present
-        List<Long> inProgress = jdbc.queryForList("""
-                SELECT id FROM qb_attempts
-                WHERE exam_id = ? AND student_id = ? AND status = 'IN_PROGRESS'
-                ORDER BY id DESC LIMIT 1
-                """, Long.class, examId, studentId);
-        if (!inProgress.isEmpty()) {
-            return buildAttemptDetail(inProgress.getFirst(), false);
+        if (qCnt <= 0) {
+            throw conflict("EMPTY_EXAM_QUESTIONS", "Đề ôn tập chưa có câu hỏi nào để làm bài.");
         }
 
         Instant now = Instant.now();
+
+        // Resume active non-expired attempt if present (finalize if assignment was closed early)
+        List<Map<String, Object>> inProgress = jdbc.queryForList("""
+                SELECT id, expires_at FROM qb_attempts
+                WHERE exam_id = ? AND student_id = ? AND status = 'IN_PROGRESS'
+                ORDER BY id DESC LIMIT 1 FOR UPDATE
+                """, examId, studentId);
+        if (!inProgress.isEmpty()) {
+            long activeId = ((Number) inProgress.getFirst().get("id")).longValue();
+            Instant attExpires = ((Timestamp) inProgress.getFirst().get("expires_at")).toInstant();
+            Instant effDeadline = closeAt.isBefore(attExpires) ? closeAt : attExpires;
+            if (now.isAfter(effDeadline)) {
+                finalizeAndGradeAttempt(activeId, effDeadline);
+            } else {
+                return buildAttemptDetail(activeId, false);
+            }
+        }
+
         if (now.isBefore(openAt)) {
             throw conflict("ASSIGNMENT_NOT_OPEN_YET", "Đề ôn tập chưa tới giờ mở làm bài.");
         }
-        if (now.isAfter(closeAt)) {
+        if (!now.isBefore(closeAt)) {
             throw conflict("ASSIGNMENT_CLOSED", "Đề ôn tập đã hết hạn đóng bài.");
         }
 
@@ -907,15 +938,15 @@ public class ExamBankService {
 
     @Transactional
     public AttemptDetailDto getAttempt(UserPrincipal viewer, long attemptId) {
-        Map<String, Object> att = loadAttemptRowOr404(attemptId);
+        Map<String, Object> att = loadAttemptRowForUpdateOr404(attemptId);
         long studentId = ((Number) att.get("student_id")).longValue();
         verifyAttemptReadAccess(viewer, studentId);
 
         boolean autoSubmitted = false;
         if ("IN_PROGRESS".equals(att.get("status"))) {
-            Instant expiresAt = ((Timestamp) att.get("expires_at")).toInstant();
-            if (Instant.now().isAfter(expiresAt)) {
-                finalizeAndGradeAttempt(attemptId, expiresAt);
+            Instant effDeadline = effectiveAttemptDeadline(att);
+            if (Instant.now().isAfter(effDeadline)) {
+                finalizeAndGradeAttempt(attemptId, effDeadline);
                 autoSubmitted = true;
             }
         }
@@ -925,17 +956,17 @@ public class ExamBankService {
     @Transactional
     public AttemptDetailDto saveDraftAnswers(UserPrincipal viewer, long attemptId, SaveAnswersRequest req) {
         Long studentId = requireStudentSelf(viewer);
-        Map<String, Object> att = loadAttemptRowOr404(attemptId);
+        Map<String, Object> att = loadAttemptRowForUpdateOr404(attemptId);
         if (((Number) att.get("student_id")).longValue() != studentId) {
             throw forbidden("Bạn không thể lưu bài làm của học sinh khác.");
         }
         if (!"IN_PROGRESS".equals(att.get("status"))) {
             throw conflict("ATTEMPT_ALREADY_SUBMITTED", "Bài làm đã nộp, không thể chỉnh sửa đáp án.");
         }
-        Instant expiresAt = ((Timestamp) att.get("expires_at")).toInstant();
-        if (Instant.now().isAfter(expiresAt)) {
+        Instant effDeadline = effectiveAttemptDeadline(att);
+        if (Instant.now().isAfter(effDeadline)) {
             // Hết giờ phía server: tự động nộp với các đáp án đã lưu trước đó, bỏ qua dữ liệu gửi trễ
-            finalizeAndGradeAttempt(attemptId, expiresAt);
+            finalizeAndGradeAttempt(attemptId, effDeadline);
             return buildAttemptDetail(attemptId, true);
         }
 
@@ -946,7 +977,7 @@ public class ExamBankService {
     @Transactional
     public AttemptDetailDto submitAttempt(UserPrincipal viewer, long attemptId, SaveAnswersRequest req) {
         Long studentId = requireStudentSelf(viewer);
-        Map<String, Object> att = loadAttemptRowOr404(attemptId);
+        Map<String, Object> att = loadAttemptRowForUpdateOr404(attemptId);
         if (((Number) att.get("student_id")).longValue() != studentId) {
             throw forbidden("Bạn không thể nộp bài làm của học sinh khác.");
         }
@@ -955,19 +986,22 @@ public class ExamBankService {
         }
 
         Instant now = Instant.now();
-        Instant expiresAt = ((Timestamp) att.get("expires_at")).toInstant();
-        boolean timedOut = now.isAfter(expiresAt);
-        if (!timedOut && req != null && req.answers() != null && !req.answers().isEmpty()) {
+        Instant effDeadline = effectiveAttemptDeadline(att);
+        // Dung sai trễ mạng 2 giây khi học sinh bấm Nộp đúng giây 00:00 hết giờ
+        boolean withinSubmitGrace = !now.isAfter(effDeadline.plusSeconds(2));
+        boolean timedOut = now.isAfter(effDeadline);
+        if (withinSubmitGrace && req != null && req.answers() != null && !req.answers().isEmpty()) {
             upsertDraftAnswers(attemptId, req.answers());
         }
-        finalizeAndGradeAttempt(attemptId, timedOut ? expiresAt : now);
-        return buildAttemptDetail(attemptId, timedOut);
+        finalizeAndGradeAttempt(attemptId, timedOut ? effDeadline : now);
+        return buildAttemptDetail(attemptId, timedOut && !withinSubmitGrace);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public List<AttemptSummaryRowDto> listExamAttempts(UserPrincipal viewer, long examId, Long classId, String status) {
         requireStaffAcademic(viewer);
         loadExamSummaryOr404(examId);
+        expireOverdueAttemptsForExam(examId);
         StringBuilder sql = new StringBuilder("""
                 SELECT att.id AS attempt_id, att.exam_id, att.student_id, st.student_code, u.full_name AS student_name,
                        asg.class_id, c.name AS class_name, att.attempt_no, att.started_at, att.submitted_at,
@@ -997,9 +1031,15 @@ public class ExamBankService {
     @Transactional
     public AttemptDetailDto gradeEssayAttempt(UserPrincipal viewer, long attemptId, GradeAttemptRequest req) {
         requireStaffAcademic(viewer);
-        Map<String, Object> att = loadAttemptRowOr404(attemptId);
+        Map<String, Object> att = loadAttemptRowForUpdateOr404(attemptId);
         if ("IN_PROGRESS".equals(att.get("status"))) {
-            throw conflict("ATTEMPT_STILL_IN_PROGRESS", "Học sinh chưa nộp bài, chưa thể chấm tự luận.");
+            Instant effDeadline = effectiveAttemptDeadline(att);
+            if (Instant.now().isAfter(effDeadline)) {
+                finalizeAndGradeAttempt(attemptId, effDeadline);
+                att = loadAttemptRowForUpdateOr404(attemptId);
+            } else {
+                throw conflict("ATTEMPT_STILL_IN_PROGRESS", "Học sinh chưa nộp bài, chưa thể chấm tự luận.");
+            }
         }
         long examId = ((Number) att.get("exam_id")).longValue();
         Map<Long, BigDecimal> maxPtsByQ = new LinkedHashMap<>();
@@ -1038,10 +1078,11 @@ public class ExamBankService {
     // 4. STATISTICS & STUDENT PRACTICE PROGRESS (NHD-05)
     // =========================================================================
 
-    @Transactional(readOnly = true)
+    @Transactional
     public ExamStatisticsDto getExamStatistics(UserPrincipal viewer, long examId, Long classId) {
         requireStaffAcademic(viewer);
         ExamSummaryDto exam = loadExamSummaryOr404(examId);
+        expireOverdueAttemptsForExam(examId);
 
         StringBuilder attSql = new StringBuilder("""
                 SELECT att.id, att.status, COALESCE(att.final_score, att.auto_score) AS eff_score
@@ -1277,21 +1318,64 @@ public class ExamBankService {
 
     private void expireOverdueAttemptsForStudent(long studentId) {
         List<Map<String, Object>> overdue = jdbc.queryForList("""
-                SELECT id, expires_at FROM qb_attempts
-                WHERE student_id = ? AND status = 'IN_PROGRESS' AND expires_at < now()
+                SELECT att.id, LEAST(att.expires_at, COALESCE(asg.close_at, att.expires_at)) AS eff_exp
+                FROM qb_attempts att
+                LEFT JOIN qb_exam_assignments asg ON asg.id = att.assignment_id
+                WHERE att.student_id = ? AND att.status = 'IN_PROGRESS'
+                  AND LEAST(att.expires_at, COALESCE(asg.close_at, att.expires_at)) < now()
+                FOR UPDATE OF att
                 """, studentId);
         for (Map<String, Object> r : overdue) {
-            finalizeAndGradeAttempt(((Number) r.get("id")).longValue(), ((Timestamp) r.get("expires_at")).toInstant());
+            finalizeAndGradeAttempt(((Number) r.get("id")).longValue(), ((Timestamp) r.get("eff_exp")).toInstant());
         }
+    }
+
+    private void expireOverdueAttemptsForExam(long examId) {
+        List<Map<String, Object>> overdue = jdbc.queryForList("""
+                SELECT att.id, LEAST(att.expires_at, COALESCE(asg.close_at, att.expires_at)) AS eff_exp
+                FROM qb_attempts att
+                LEFT JOIN qb_exam_assignments asg ON asg.id = att.assignment_id
+                WHERE att.exam_id = ? AND att.status = 'IN_PROGRESS'
+                  AND LEAST(att.expires_at, COALESCE(asg.close_at, att.expires_at)) < now()
+                FOR UPDATE OF att
+                """, examId);
+        for (Map<String, Object> r : overdue) {
+            finalizeAndGradeAttempt(((Number) r.get("id")).longValue(), ((Timestamp) r.get("eff_exp")).toInstant());
+        }
+    }
+
+    private Instant effectiveAttemptDeadline(Map<String, Object> att) {
+        Instant expiresAt = ((Timestamp) att.get("expires_at")).toInstant();
+        if (att.get("assignment_id") == null) {
+            return expiresAt;
+        }
+        List<Timestamp> closeTs = jdbc.queryForList(
+                "SELECT close_at FROM qb_exam_assignments WHERE id = ?",
+                Timestamp.class, ((Number) att.get("assignment_id")).longValue());
+        if (!closeTs.isEmpty() && closeTs.getFirst() != null) {
+            Instant closeAt = closeTs.getFirst().toInstant();
+            if (closeAt.isBefore(expiresAt)) {
+                return closeAt;
+            }
+        }
+        return expiresAt;
     }
 
     private void upsertDraftAnswers(long attemptId, List<AnswerItemInput> answers) {
         if (answers == null || answers.isEmpty()) return;
+        Map<Long, AnswerItemInput> dedup = new LinkedHashMap<>();
+        for (AnswerItemInput item : answers) {
+            if (item != null && item.questionId() != null) {
+                dedup.put(item.questionId(), item);
+            }
+        }
+        List<AnswerItemInput> ordered = new ArrayList<>(dedup.values());
+        ordered.sort(Comparator.comparingLong(AnswerItemInput::questionId));
         jdbc.batchUpdate("""
                 UPDATE qb_attempt_answers
                 SET answer = ?
                 WHERE attempt_id = ? AND question_id = ?
-                """, answers, answers.size(), (PreparedStatement ps, AnswerItemInput item) -> {
+                """, ordered, ordered.size(), (PreparedStatement ps, AnswerItemInput item) -> {
             if (item.answer() == null) ps.setNull(1, Types.VARCHAR); else ps.setString(1, item.answer());
             ps.setLong(2, attemptId);
             ps.setLong(3, item.questionId());
@@ -1805,6 +1889,14 @@ public class ExamBankService {
 
     private Map<String, Object> loadAttemptRowOr404(long attemptId) {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM qb_attempts WHERE id = ?", attemptId);
+        if (rows.isEmpty()) {
+            throw notFound("ATTEMPT_NOT_FOUND", "Không tìm thấy lượt làm bài.");
+        }
+        return rows.getFirst();
+    }
+
+    private Map<String, Object> loadAttemptRowForUpdateOr404(long attemptId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM qb_attempts WHERE id = ? FOR UPDATE", attemptId);
         if (rows.isEmpty()) {
             throw notFound("ATTEMPT_NOT_FOUND", "Không tìm thấy lượt làm bài.");
         }

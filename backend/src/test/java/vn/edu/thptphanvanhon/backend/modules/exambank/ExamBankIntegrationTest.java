@@ -380,6 +380,101 @@ class ExamBankIntegrationTest extends AbstractIntegrationTest {
         int officialAssessmentsAfter = jdbc.queryForObject("SELECT count(*) FROM assessments", Integer.class);
         assertThat(officialScoresAfter).isEqualTo(officialScoresBefore);
         assertThat(officialAssessmentsAfter).isEqualTo(officialAssessmentsBefore);
+
+        // 10. Vòng 2 ca biên Ngân hàng đề:
+        // (a) Đề không có câu hỏi (chỉ đính kèm file_id) -> chặn giao bài trực tuyến cho lớp (400 EMPTY_EXAM_QUESTIONS)
+        java.util.UUID dummyFileId = jdbc.queryForObject("""
+                INSERT INTO stored_files(id, created_at, file_name, original_name, content_type, file_size, bucket_name, object_key, uploaded_by, is_public)
+                VALUES (gen_random_uuid(), CURRENT_TIMESTAMP, 'de-on.pdf', 'de-on.pdf', 'application/pdf', 128, 'local', 'dummy/de-on.pdf', ?, FALSE)
+                RETURNING id
+                """, java.util.UUID.class, String.valueOf(teacherMathId));
+        String emptyQExamStr = mvc.perform(with(post("/api/v1/exambank/exams").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "title", "Đề PDF không câu hỏi",
+                                "subjectId", "TOAN",
+                                "grade", 12,
+                                "examType", "PRACTICE",
+                                "durationMin", 30,
+                                "fileId", dummyFileId.toString(),
+                                "questions", List.of()
+                        ))), pTeacherMath))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        long emptyQExamId = json.readTree(emptyQExamStr).get("data").get("exam").get("id").asLong();
+
+        mvc.perform(with(post("/api/v1/exambank/exams/" + emptyQExamId + "/assignments").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "classIds", List.of(class12A1),
+                                "openAt", now.minusSeconds(60).toString(),
+                                "closeAt", now.plusSeconds(3600).toString(),
+                                "maxAttempts", 1
+                        ))), pTeacherMath))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("EMPTY_EXAM_QUESTIONS"));
+
+        // (b) Giao đề với cửa sổ đã đóng (closeAt <= now) -> 400 ASSIGNMENT_WINDOW_CLOSED; giao đề cho lớp thuộc năm học đã kết thúc -> 409 CLASS_CLOSED
+        mvc.perform(with(post("/api/v1/exambank/exams/" + examId + "/assignments").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "classIds", List.of(class12A1),
+                                "openAt", now.minusSeconds(3600).toString(),
+                                "closeAt", now.minusSeconds(10).toString(),
+                                "maxAttempts", 1
+                        ))), pTeacherMath))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("ASSIGNMENT_WINDOW_CLOSED"));
+
+        long closedYearId = jdbc.queryForObject("""
+                INSERT INTO academic_years(name, start_date, end_date, is_current)
+                VALUES ('M5-CLOSED-2024', DATE '2024-09-05', DATE '2025-05-31', FALSE) RETURNING id
+                """, Long.class);
+        long closedClassId = jdbc.queryForObject("""
+                INSERT INTO classes(academic_year_id, name, grade_level, homeroom_teacher_id, student_count)
+                VALUES (?, '12A9-CLOSED', 12, ?, 1) RETURNING id
+                """, Long.class, closedYearId, teacherMathId);
+        mvc.perform(with(post("/api/v1/exambank/exams/" + examId + "/assignments").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "classIds", List.of(closedClassId),
+                                "openAt", now.minusSeconds(60).toString(),
+                                "closeAt", now.plusSeconds(3600).toString(),
+                                "maxAttempts", 1
+                        ))), pTeacherMath))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("CLASS_CLOSED"));
+
+        // (c) Nộp đúng giây hết giờ (expires_at vừa qua 1 giây) vẫn ghi nhận đáp án cuối cùng; và 2 tab mở cùng 1 lượt trả cùng attemptId
+        jdbc.update("UPDATE qb_exam_assignments SET max_attempts = 4 WHERE id = ?", assignmentId);
+        String tab1Str = mvc.perform(with(post("/api/v1/exambank/assignments/" + assignmentId + "/attempts").with(csrf()), pStudent12A1))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        String tab2Str = mvc.perform(with(post("/api/v1/exambank/assignments/" + assignmentId + "/attempts").with(csrf()), pStudent12A1))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        long tab1AttemptId = json.readTree(tab1Str).get("data").get("attemptId").asLong();
+        long tab2AttemptId = json.readTree(tab2Str).get("data").get("attemptId").asLong();
+        assertThat(tab2AttemptId).isEqualTo(tab1AttemptId);
+
+        // Đặt expires_at vừa qua đúng 1 giây (nằm trong ngưỡng dung sai 2s khi bấm Nộp đúng 00:00)
+        jdbc.update("UPDATE qb_attempts SET expires_at = ? WHERE id = ?",
+                Timestamp.from(Instant.now().minusSeconds(1)), tab1AttemptId);
+        mvc.perform(with(post("/api/v1/exambank/attempts/" + tab1AttemptId + "/submit").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("answers", List.of(
+                                Map.of("questionId", mcqId, "answer", "A"),
+                                Map.of("questionId", saId, "answer", "9,0")
+                        )))), pStudent12A1))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.autoScore").value(2.0));
+
+        // Tab thứ 2 bấm nộp lại cùng lượt -> 409 ATTEMPT_ALREADY_SUBMITTED
+        mvc.perform(with(post("/api/v1/exambank/attempts/" + tab1AttemptId + "/submit").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("answers", List.of()))), pStudent12A1))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("ATTEMPT_ALREADY_SUBMITTED"));
     }
 
     private long insertUser(String username, String fullName) {
