@@ -1,4 +1,4 @@
-"""Create the synthetic M2+M3+M4 school dataset on an explicitly guarded local demo database."""
+"""Create the synthetic M2+M3+M4+M5 school dataset on an explicitly guarded local demo database."""
 import argparse
 import json
 import os
@@ -11,8 +11,13 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+IMPORT_VNHSGE_DIR = HERE.parent / "import-vnhsge"
+for _p in (str(HERE), str(IMPORT_VNHSGE_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+from import_vnhsge import import_via_psql, parse_vnhsge_dataset  # noqa: E402
 from seed_m4_generator import build_m4_data  # noqa: E402
+from seed_m5_generator import build_m5_copy_sql  # noqa: E402
 REPO_ROOT = HERE.parent.parent.parent
 SEED = 27112026
 YEARS = (2024, 2025, 2026)
@@ -64,10 +69,14 @@ CURRICULUM_META = {
 
 COMPULSORY_SUBJECTS = ["TOAN", "VAN", "ANH", "SU", "THE_DUC", "QPAN", "HDTN_HN", "GD_DIA_PHUONG"]
 COMBINATIONS = [
-    {"code": "DS-KHTN-1", "name": "Tổ hợp KHTN 1 (Lí – Hóa – Sinh – Tin)", "subjects": ["LY", "HOA", "SINH", "TIN_HOC"]},
-    {"code": "DS-KHTN-2", "name": "Tổ hợp KHTN 2 (Lí – Hóa – Tin – Công nghệ)", "subjects": ["LY", "HOA", "TIN_HOC", "CONG_NGHE"]},
-    {"code": "DS-KHXH-1", "name": "Tổ hợp KHXH 1 (Địa – GDKT&PL – Tin – Công nghệ)", "subjects": ["DIA", "GDCD", "TIN_HOC", "CONG_NGHE"]},
-    {"code": "DS-KHXH-2", "name": "Tổ hợp KHXH 2 (Lí – Địa – GDKT&PL – Sinh)", "subjects": ["LY", "DIA", "GDCD", "SINH"]},
+    {"code": "DS-KHTN-1", "name": "Tổ hợp KHTN 1 (Lí – Hóa – Sinh – Tin)",
+     "subjects": ["LY", "HOA", "SINH", "TIN_HOC"], "study_topics": ["TOAN", "LY", "HOA"]},
+    {"code": "DS-KHTN-2", "name": "Tổ hợp KHTN 2 (Lí – Hóa – Tin – Công nghệ)",
+     "subjects": ["LY", "HOA", "TIN_HOC", "CONG_NGHE"], "study_topics": ["TOAN", "LY", "HOA"]},
+    {"code": "DS-KHXH-1", "name": "Tổ hợp KHXH 1 (Địa – GDKT&PL – Tin – Công nghệ)",
+     "subjects": ["DIA", "GDCD", "TIN_HOC", "CONG_NGHE"], "study_topics": ["VAN", "DIA", "GDCD"]},
+    {"code": "DS-KHXH-2", "name": "Tổ hợp KHXH 2 (Lí – Địa – GDKT&PL – Sinh)",
+     "subjects": ["LY", "DIA", "GDCD", "SINH"], "study_topics": ["VAN", "SU", "DIA"]},
 ]
 
 
@@ -198,7 +207,7 @@ def school_data():
             classes.append({
                 "year": year, "name": name, "grade": grade, "teacher": homeroom,
                 "number": position + 1, "session": session, "room_code": room_code,
-                "combination_code": combo["code"],
+                "combination_code": combo["code"], "study_topics": combo["study_topics"],
             })
             class_subjects = COMPULSORY_SUBJECTS + combo["subjects"] + ["CHUYEN_DE"]
             for subject in class_subjects:
@@ -290,7 +299,7 @@ def run_m3_engine(classpath, payload):
     for cls in payload["classes"]:
         lines.append(
             f"CLASS\t{cls['year']}\t{cls['name']}\t{cls['grade']}\t{cls['session']}\t"
-            f"{cls['room_code']}\t{cls['teacher']}\t{cls['combination_code']}"
+            f"{cls['room_code']}\t{cls['teacher']}\t{cls['combination_code']}\t{','.join(cls['study_topics'])}"
         )
     for assign in payload["assignments"]:
         mode, ppy, ppw, pref_double = CURRICULUM_META[assign["subject"]]
@@ -341,6 +350,7 @@ def main():
     parser.add_argument("--port", type=int, default=int(os.environ.get("POSTGRES_PORT", "5432")))
     parser.add_argument("--user", default=os.environ.get("POSTGRES_USER", "postgres"))
     parser.add_argument("--psql", default=os.environ.get("PVH_PSQL", "psql"))
+    parser.add_argument("--vnhsge-dir", default=os.environ.get("EXAMBANK_VNHSGE_DIR", r"C:\pvh-native\datasets\vnhsge"))
     parser.add_argument("--reset", action="store_true")
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
@@ -351,21 +361,48 @@ def main():
         psql = validated_connection(args)
         if not psql:
             raise ValueError("Không tìm thấy psql; chỉ định --psql.")
+        args.psql = psql
         verify = (HERE / "verify-demo-school.sql").read_text(encoding="utf-8")
         guard = (HERE / "guard.sql").read_text(encoding="utf-8").replace("{{database}}", sql_literal(args.database))
         if args.verify:
             sql = "BEGIN READ ONLY;\n" + guard + "\n" + verify + "\nCOMMIT;\n"
         else:
+            vnhsge_path = Path(args.vnhsge_dir)
+            if not (vnhsge_path / "Dataset" / "VNHSGE-V" / "JSON format").is_dir():
+                raise ValueError(f"Không tìm thấy bộ dữ liệu VNHSGE tại: {vnhsge_path}")
+            # Ensure 17,054 VNHSGE catalog questions exist before seeding exams/attempts
+            chk_env = os.environ.copy()
+            chk_env["PGCLIENTENCODING"] = "UTF8"
+            if "PGPASSWORD" not in chk_env and "POSTGRES_PASSWORD" in chk_env:
+                chk_env["PGPASSWORD"] = chk_env["POSTGRES_PASSWORD"]
+            cnt_res = subprocess.run(
+                [psql, "-X", "-w", "-q", "-A", "-t", "--set=ON_ERROR_STOP=1",
+                 "--host", args.host, "--port", str(args.port), "--username", args.user, "--dbname", args.database,
+                 "-c", "BEGIN READ ONLY;\n" + guard + "\nSELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND deleted_at IS NULL;\nCOMMIT;"],
+                capture_output=True, env=chk_env, timeout=30, check=False,
+            )
+            if cnt_res.returncode == 0:
+                lines_out = [ln.strip() for ln in cnt_res.stdout.decode("utf-8", errors="replace").splitlines() if ln.strip().isdigit()]
+                if not lines_out or int(lines_out[-1]) < 17054:
+                    vnhsge_qs, _ = parse_vnhsge_dataset(vnhsge_path)
+                    import_via_psql(vnhsge_qs, args)
+
             classpath, temp_holder = ensure_java_engine_classpath()
             bcrypt = resolve_bcrypt_hash(classpath)
             payload = school_data()
             m3_copy = run_m3_engine(classpath, payload)
+            m5_copy, _ = build_m5_copy_sql(payload, vnhsge_path, SEED)
             public_payload = {k: v for k, v in payload.items() if not k.startswith("_")}
             public_payload["m4"] = build_m4_data(payload, REPO_ROOT, SEED)
             seed = (HERE / "seed.sql").read_text(encoding="utf-8")
             supplied = sql_literal(bcrypt)
             data = sql_literal(json.dumps(public_payload, ensure_ascii=False, separators=(",", ":")))
-            seed = seed.replace("{{payload}}", data).replace("{{bcrypt}}", supplied).replace("{{m3_copy}}", m3_copy)
+            seed = (
+                seed.replace("{{payload}}", data)
+                .replace("{{bcrypt}}", supplied)
+                .replace("{{m3_copy}}", m3_copy)
+                .replace("{{m5_copy}}", m5_copy)
+            )
             reset = (HERE / "reset.sql").read_text(encoding="utf-8") if args.reset else ""
             sql = "BEGIN;\n" + guard + "\nSELECT pg_advisory_xact_lock(96125027);\n" + seed + "\nCOMMIT;\n"
             sql = sql.replace("{{reset}}", reset)

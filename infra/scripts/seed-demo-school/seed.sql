@@ -110,6 +110,16 @@ JOIN LATERAL jsonb_to_recordset((SELECT data->'combinations' FROM ds_input)) AS 
 CROSS JOIN LATERAL jsonb_array_elements_text(x.subjects) AS sub(value)
 ON CONFLICT(combination_id,subject_id) DO NOTHING;
 
+DELETE FROM subject_combination_study_topics
+WHERE combination_id IN (SELECT id FROM ds_combo_map);
+
+INSERT INTO subject_combination_study_topics(combination_id,subject_id,ordinal)
+SELECT cm.id,st.subject_id,st.ord::smallint
+FROM ds_combo_map cm
+JOIN LATERAL jsonb_to_recordset((SELECT data->'combinations' FROM ds_input)) AS x(code text,study_topics jsonb) ON x.code=cm.code
+CROSS JOIN LATERAL jsonb_array_elements_text(x.study_topics) WITH ORDINALITY AS st(subject_id,ord)
+ORDER BY cm.id,st.ord;
+
 INSERT INTO classes(academic_year_id,name,grade_level,homeroom_teacher_id,room_number,student_count,combination_id,session,room_id)
 SELECT y.id,c.name,c.grade,u.id,'DS-R'||lpad(c.number::text,2,'0'),42,cm.id,c.session,rm.id
 FROM ds_classes c
@@ -1020,6 +1030,178 @@ ON CONFLICT (user_id, book_id) DO UPDATE SET
     percent = EXCLUDED.percent,
     updated_at = EXCLUDED.updated_at;
 
+-- 10. Persist M5 V35 Exam Bank (80 teacher questions, 32 exams, Grade 12 assignments, 1,512 attempts)
+CREATE TEMP TABLE ds_stage_qb_questions(
+    source_ref text PRIMARY KEY, subject_id text, grade smallint, topic text, type text, difficulty text,
+    content text, answer_key text, explanation text, owner text, department_id text, status text,
+    reviewer text, reviewed_at timestamptz, review_notes text
+) ON COMMIT DROP;
+CREATE TEMP TABLE ds_stage_qb_options(
+    source_ref text, ordinal smallint, label text, content text, is_correct boolean
+) ON COMMIT DROP;
+CREATE TEMP TABLE ds_stage_qb_exams(
+    external_code text PRIMARY KEY, title text, description text, subject_id text, grade smallint,
+    exam_type text, duration_min int, total_points numeric(5,2), visibility text, status text,
+    generator_seed bigint, owner text, department_id text, reviewer text, reviewed_at timestamptz,
+    review_notes text, created_at timestamptz
+) ON COMMIT DROP;
+CREATE TEMP TABLE ds_stage_qb_exam_questions(
+    external_code text, q_source text, q_source_ref text, ordinal smallint, points numeric(5,2)
+) ON COMMIT DROP;
+CREATE TEMP TABLE ds_stage_qb_assignments(
+    external_code text, class_name text, open_at timestamptz, close_at timestamptz,
+    max_attempts smallint, assigned_by text
+) ON COMMIT DROP;
+CREATE TEMP TABLE ds_stage_qb_attempts(
+    seq int PRIMARY KEY, external_code text, class_name text, student text, attempt_no smallint,
+    started_at timestamptz, expires_at timestamptz, submitted_at timestamptz, shuffle_seed bigint,
+    auto_score numeric(5,2), manual_score numeric(5,2), final_score numeric(5,2), status text
+) ON COMMIT DROP;
+CREATE TEMP TABLE ds_stage_qb_answers(
+    att_seq int, q_source text, q_source_ref text, answer text, is_correct boolean,
+    score numeric(5,2), teacher_comment text, graded_by text, graded_at timestamptz
+) ON COMMIT DROP;
+
+{{m5_copy}}
+
+INSERT INTO qb_questions (
+    subject_id, grade, topic, type, difficulty, content, answer_key, explanation,
+    source, source_ref, owner_id, department_id, status, reviewer_id, reviewed_at, review_notes,
+    created_at, updated_at
+)
+SELECT
+    sq.subject_id, sq.grade, sq.topic, sq.type, sq.difficulty, sq.content, sq.answer_key, sq.explanation,
+    'TEACHER', sq.source_ref, ou.id, sq.department_id, sq.status, ru.id, sq.reviewed_at, sq.review_notes,
+    TIMESTAMPTZ '2026-10-10 08:00:00+07', COALESCE(sq.reviewed_at, TIMESTAMPTZ '2026-10-10 08:00:00+07')
+FROM ds_stage_qb_questions sq
+JOIN ds_user_map ou ON ou.username = sq.owner
+LEFT JOIN ds_user_map ru ON ru.username = sq.reviewer
+ORDER BY sq.source_ref
+ON CONFLICT (source, source_ref) WHERE source_ref IS NOT NULL
+DO UPDATE SET
+    subject_id = EXCLUDED.subject_id,
+    grade = EXCLUDED.grade,
+    topic = EXCLUDED.topic,
+    type = EXCLUDED.type,
+    difficulty = EXCLUDED.difficulty,
+    content = EXCLUDED.content,
+    answer_key = EXCLUDED.answer_key,
+    explanation = EXCLUDED.explanation,
+    owner_id = EXCLUDED.owner_id,
+    department_id = EXCLUDED.department_id,
+    status = EXCLUDED.status,
+    reviewer_id = EXCLUDED.reviewer_id,
+    reviewed_at = EXCLUDED.reviewed_at,
+    review_notes = EXCLUDED.review_notes,
+    deleted_at = NULL;
+
+DELETE FROM qb_options o
+USING qb_questions q, ds_stage_qb_questions sq
+WHERE o.question_id = q.id AND q.source = 'TEACHER' AND q.source_ref = sq.source_ref;
+
+INSERT INTO qb_options (question_id, ordinal, label, content, is_correct)
+SELECT q.id, so.ordinal, so.label, so.content, so.is_correct
+FROM ds_stage_qb_options so
+JOIN qb_questions q ON q.source = 'TEACHER' AND q.source_ref = so.source_ref
+ORDER BY q.id, so.ordinal;
+
+INSERT INTO qb_exams (
+    external_code, title, description, subject_id, grade, term_id, exam_type, duration_min,
+    total_points, visibility, status, generator_seed, owner_id, department_id,
+    reviewer_id, reviewed_at, review_notes, created_at, updated_at
+)
+SELECT
+    se.external_code, se.title, se.description, se.subject_id, se.grade, tm.id,
+    se.exam_type, se.duration_min, se.total_points, se.visibility, se.status,
+    se.generator_seed, ou.id, se.department_id, ru.id, se.reviewed_at, se.review_notes,
+    se.created_at, COALESCE(se.reviewed_at, se.created_at)
+FROM ds_stage_qb_exams se
+JOIN ds_term_map tm ON tm.y = 2026 AND tm.term_number = 1
+JOIN ds_user_map ou ON ou.username = se.owner
+LEFT JOIN ds_user_map ru ON ru.username = se.reviewer
+ORDER BY se.external_code
+ON CONFLICT (external_code) DO UPDATE SET
+    title = EXCLUDED.title,
+    description = EXCLUDED.description,
+    subject_id = EXCLUDED.subject_id,
+    grade = EXCLUDED.grade,
+    term_id = EXCLUDED.term_id,
+    exam_type = EXCLUDED.exam_type,
+    duration_min = EXCLUDED.duration_min,
+    total_points = EXCLUDED.total_points,
+    visibility = EXCLUDED.visibility,
+    status = EXCLUDED.status,
+    generator_seed = EXCLUDED.generator_seed,
+    owner_id = EXCLUDED.owner_id,
+    department_id = EXCLUDED.department_id,
+    reviewer_id = EXCLUDED.reviewer_id,
+    reviewed_at = EXCLUDED.reviewed_at,
+    review_notes = EXCLUDED.review_notes,
+    deleted_at = NULL;
+
+CREATE TEMP TABLE ds_exam_map ON COMMIT DROP AS
+SELECT external_code, id FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%';
+CREATE UNIQUE INDEX ON ds_exam_map(external_code);
+
+DELETE FROM qb_exam_questions WHERE exam_id IN (SELECT id FROM ds_exam_map);
+
+INSERT INTO qb_exam_questions (exam_id, question_id, ordinal, points)
+SELECT em.id, q.id, seq_q.ordinal, seq_q.points
+FROM ds_stage_qb_exam_questions seq_q
+JOIN ds_exam_map em ON em.external_code = seq_q.external_code
+JOIN qb_questions q ON q.source = seq_q.q_source AND q.source_ref = seq_q.q_source_ref
+ORDER BY em.id, seq_q.ordinal;
+
+INSERT INTO qb_exam_assignments (
+    exam_id, class_id, open_at, close_at, max_attempts, shuffle_questions, shuffle_options, assigned_by, created_at
+)
+SELECT
+    em.id, cm.id, sa.open_at, sa.close_at, sa.max_attempts, TRUE, TRUE, au.id, sa.open_at - interval '1 day'
+FROM ds_stage_qb_assignments sa
+JOIN ds_exam_map em ON em.external_code = sa.external_code
+JOIN ds_class_map cm ON cm.year = 2026 AND cm.name = sa.class_name
+JOIN ds_user_map au ON au.username = sa.assigned_by
+ORDER BY em.id, cm.id
+ON CONFLICT (exam_id, class_id) DO UPDATE SET
+    open_at = EXCLUDED.open_at,
+    close_at = EXCLUDED.close_at,
+    max_attempts = EXCLUDED.max_attempts,
+    assigned_by = EXCLUDED.assigned_by;
+
+INSERT INTO qb_attempts (
+    exam_id, assignment_id, student_id, attempt_no, started_at, expires_at, submitted_at,
+    shuffle_seed, auto_score, manual_score, final_score, status
+)
+SELECT
+    em.id, asg.id, stu.id, satt.attempt_no, satt.started_at, satt.expires_at, satt.submitted_at,
+    satt.shuffle_seed, satt.auto_score, satt.manual_score, satt.final_score, satt.status
+FROM ds_stage_qb_attempts satt
+JOIN ds_exam_map em ON em.external_code = satt.external_code
+JOIN ds_class_map cm ON cm.year = 2026 AND cm.name = satt.class_name
+JOIN qb_exam_assignments asg ON asg.exam_id = em.id AND asg.class_id = cm.id
+JOIN ds_user_map stu ON stu.username = satt.student
+ORDER BY satt.seq
+ON CONFLICT (exam_id, student_id, attempt_no) DO NOTHING;
+
+CREATE TEMP TABLE ds_attempt_map ON COMMIT DROP AS
+SELECT satt.seq, att.id
+FROM ds_stage_qb_attempts satt
+JOIN ds_exam_map em ON em.external_code = satt.external_code
+JOIN ds_user_map stu ON stu.username = satt.student
+JOIN qb_attempts att ON att.exam_id = em.id AND att.student_id = stu.id AND att.attempt_no = satt.attempt_no;
+CREATE UNIQUE INDEX ON ds_attempt_map(seq);
+
+INSERT INTO qb_attempt_answers (
+    attempt_id, question_id, answer, is_correct, score, teacher_comment, graded_by, graded_at
+)
+SELECT
+    am.id, q.id, sans.answer, sans.is_correct, sans.score, sans.teacher_comment, gu.id, sans.graded_at
+FROM ds_stage_qb_answers sans
+JOIN ds_attempt_map am ON am.seq = sans.att_seq
+JOIN qb_questions q ON q.source = sans.q_source AND q.source_ref = sans.q_source_ref
+LEFT JOIN ds_user_map gu ON gu.username = sans.graded_by
+ON CONFLICT (attempt_id, question_id) DO NOTHING;
+
 SELECT 'demo-school: '||(SELECT count(*) FROM ds_students WHERE status='STUDYING')||' học sinh đang học, '
     ||(SELECT count(*) FROM ds_students WHERE status='GRADUATED')||' đã tốt nghiệp, '
     ||(SELECT count(*) FROM ds_staff)||' cán bộ, '
@@ -1030,4 +1212,7 @@ SELECT 'demo-school: '||(SELECT count(*) FROM ds_students WHERE status='STUDYING
     ||(SELECT count(*) FROM book_copies WHERE barcode LIKE 'DS-BC-%')||' bản), '
     ||(SELECT count(*) FROM library_cards WHERE card_no LIKE 'DS-TV-%')||' thẻ thư viện, '
     ||(SELECT count(*) FROM loans l JOIN ds_card_map cm ON cm.id=l.card_id)||' lượt mượn sách giấy, '
-    ||(SELECT count(*) FROM lib_digital_loans dl JOIN ds_user_map u ON u.id=dl.user_id)||' lượt mượn sách số';
+    ||(SELECT count(*) FROM lib_digital_loans dl JOIN ds_user_map u ON u.id=dl.user_id)||' lượt mượn sách số, '
+    ||(SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND deleted_at IS NULL)||' câu VNHSGE, '
+    ||(SELECT count(*) FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' AND deleted_at IS NULL)||' đề GV, '
+    ||(SELECT count(*) FROM qb_attempts att JOIN ds_exam_map em ON em.id=att.exam_id)||' lượt làm bài';

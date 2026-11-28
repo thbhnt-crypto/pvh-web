@@ -23,6 +23,31 @@ BEGIN
 END
 $reset_guard$;
 
+-- M5 cleanup (exam bank attempts, assignments, exams, synthetic/demo-user questions, study-topic config)
+UPDATE qb_attempt_answers SET graded_by = NULL WHERE graded_by IN (SELECT id FROM ds_old_users);
+DELETE FROM qb_attempt_answers WHERE attempt_id IN (
+    SELECT id FROM qb_attempts
+    WHERE student_id IN (SELECT id FROM ds_old_users)
+       OR exam_id IN (SELECT id FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' OR owner_id IN (SELECT id FROM ds_old_users))
+) OR question_id IN (
+    SELECT id FROM qb_questions WHERE source_ref LIKE 'DS-Q-%' OR owner_id IN (SELECT id FROM ds_old_users)
+);
+DELETE FROM qb_attempts
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR exam_id IN (SELECT id FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' OR owner_id IN (SELECT id FROM ds_old_users));
+DELETE FROM qb_exam_assignments
+WHERE class_id IN (SELECT id FROM ds_old_classes)
+   OR assigned_by IN (SELECT id FROM ds_old_users)
+   OR exam_id IN (SELECT id FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' OR owner_id IN (SELECT id FROM ds_old_users));
+UPDATE qb_exams SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' OR owner_id IN (SELECT id FROM ds_old_users);
+UPDATE qb_questions SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM qb_questions WHERE source_ref LIKE 'DS-Q-%' OR owner_id IN (SELECT id FROM ds_old_users);
+UPDATE qb_questions SET deleted_at = NULL WHERE source = 'VNHSGE' AND deleted_at IS NOT NULL;
+DELETE FROM subject_combination_study_topics WHERE combination_id IN (
+    SELECT id FROM subject_combinations WHERE code LIKE 'DS-%'
+);
+
 -- M4 cleanup (library, student affairs, department plans & meetings)
 DELETE FROM loans WHERE card_id IN (SELECT id FROM library_cards WHERE user_id IN (SELECT id FROM ds_old_users))
     OR copy_id IN (SELECT id FROM book_copies WHERE barcode LIKE 'DS-BC-%');

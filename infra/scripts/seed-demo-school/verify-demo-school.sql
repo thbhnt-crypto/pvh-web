@@ -68,16 +68,9 @@ cd_terms_cfg AS (
     ) AS term_arr
 ),
 class_cd_subjects AS (
-    SELECT c.id AS class_id, sub.subject_id
+    SELECT c.id AS class_id, scst.subject_id
     FROM school_classes c
-    CROSS JOIN LATERAL (
-        SELECT sci.subject_id
-        FROM subject_combination_items sci
-        JOIN subjects s ON s.id = sci.subject_id
-        WHERE sci.combination_id = c.combination_id AND s.evaluation_mode = 'SCORE'
-        ORDER BY sci.subject_id ASC
-        LIMIT 3
-    ) sub
+    JOIN subject_combination_study_topics scst ON scst.combination_id = c.combination_id
 ),
 active_gradebook_slots AS (
     SELECT ta.class_id, ta.term_id, ta.subject_id, c.year, t.term_number
@@ -283,6 +276,22 @@ canonical AS (
         FROM lib_digital_loans dl JOIN people p ON p.id=dl.user_id JOIN lib_books lb ON lb.id=dl.book_id
     UNION ALL SELECT 'lib_reading_progress', jsonb_build_array(p.username,lb.post_id,rp.page_index,rp.location,rp.percent,rp.updated_at)::text
         FROM lib_reading_progress rp JOIN people p ON p.id=rp.user_id JOIN lib_books lb ON lb.id=rp.book_id
+    UNION ALL SELECT 'subject_combination_study_topics', jsonb_build_array(extract(year FROM ay.start_date)::int,sc.code,scst.ordinal,scst.subject_id)::text
+        FROM subject_combination_study_topics scst JOIN subject_combinations sc ON sc.id=scst.combination_id
+        JOIN academic_years ay ON ay.id=sc.academic_year_id WHERE sc.code LIKE 'DS-%'
+    UNION ALL SELECT 'qb_questions_vnhsge', jsonb_build_array(subject_id,count(*),count(*) FILTER (WHERE status='APPROVED'))::text
+        FROM qb_questions WHERE source='VNHSGE' AND deleted_at IS NULL GROUP BY subject_id
+    UNION ALL SELECT 'qb_questions_teacher', jsonb_build_array(q.source_ref,q.subject_id,q.grade,q.type,q.difficulty,q.status,q.department_id,u.username)::text
+        FROM qb_questions q JOIN people u ON u.id=q.owner_id WHERE q.source_ref LIKE 'DS-Q-%' AND q.deleted_at IS NULL
+    UNION ALL SELECT 'qb_exams', jsonb_build_array(e.external_code,e.subject_id,e.grade,e.exam_type,e.duration_min,e.total_points,e.visibility,e.status,e.department_id,u.username,(SELECT count(*) FROM qb_exam_questions eq WHERE eq.exam_id=e.id))::text
+        FROM qb_exams e JOIN people u ON u.id=e.owner_id WHERE e.external_code LIKE 'DS-EXAM-%' AND e.deleted_at IS NULL
+    UNION ALL SELECT 'qb_exam_assignments', jsonb_build_array(e.external_code,c.year,c.name,a.open_at,a.close_at,a.max_attempts)::text
+        FROM qb_exam_assignments a JOIN qb_exams e ON e.id=a.exam_id JOIN school_classes c ON c.id=a.class_id WHERE e.external_code LIKE 'DS-EXAM-%'
+    UNION ALL SELECT 'qb_attempts', jsonb_build_array(e.external_code,st.username,att.attempt_no,att.auto_score,att.manual_score,att.final_score,att.status)::text
+        FROM qb_attempts att JOIN qb_exams e ON e.id=att.exam_id JOIN school_students st ON st.id=att.student_id WHERE e.external_code LIKE 'DS-EXAM-%'
+    UNION ALL SELECT 'qb_attempt_answers', jsonb_build_array(e.external_code,st.username,att.attempt_no,q.source,q.source_ref,ans.answer,ans.is_correct,ans.score)::text
+        FROM qb_attempt_answers ans JOIN qb_attempts att ON att.id=ans.attempt_id JOIN qb_exams e ON e.id=att.exam_id
+        JOIN school_students st ON st.id=att.student_id JOIN qb_questions q ON q.id=ans.question_id WHERE e.external_code LIKE 'DS-EXAM-%'
 ),
 checks AS (
     SELECT 'DL-01' AS code,
@@ -421,7 +430,7 @@ checks AS (
     ) AND NOT EXISTS (
         SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[34][0-9]{6}$'
     ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=252
-    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=44
+    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=51
     UNION ALL SELECT 'DL-14',
         -- Môn nhận xét (Điều 6 khoản 2 điểm a TT22): đúng 2 cột TX/HK, không có điểm số
         NOT EXISTS (
@@ -463,6 +472,43 @@ checks AS (
         AND NOT EXISTS (SELECT FROM student_year_results r JOIN school_classes c ON c.id=r.class_id WHERE c.year=2026)
         AND NOT EXISTS (SELECT FROM transcript_signoffs sg JOIN school_students s ON s.id=sg.student_id JOIN academic_years ay ON ay.id=sg.academic_year_id WHERE ay.is_current)
         AND NOT EXISTS (SELECT FROM attendance_sessions s JOIN school_classes c ON c.id=s.class_id WHERE c.year=2026 AND s.session_date > DATE '2026-11-28')
+    UNION ALL SELECT 'DL-17',
+        -- Ngân hàng đề V35 (NHD-01..06): 17.054 câu VNHSGE khớp nguồn 9 môn 100%, >=30 đề GV đủ trạng thái, >=1.500 lượt làm bài (có cả tự luận đã chấm & chờ chấm), điểm ôn tập không ghi vào assessments/scores
+        (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND deleted_at IS NULL) = 17054
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='TOAN' AND deleted_at IS NULL) = 2550
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='ANH' AND deleted_at IS NULL) = 2500
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='LY' AND deleted_at IS NULL) = 2000
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='SU' AND deleted_at IS NULL) = 2000
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='DIA' AND deleted_at IS NULL) = 2000
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='GDCD' AND deleted_at IS NULL) = 1997
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='SINH' AND deleted_at IS NULL) = 1990
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='HOA' AND deleted_at IS NULL) = 1987
+        AND (SELECT count(*) FROM qb_questions WHERE source='VNHSGE' AND subject_id='VAN' AND deleted_at IS NULL) = 30
+        AND (SELECT count(*) FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' AND deleted_at IS NULL) = 32
+        AND (SELECT count(DISTINCT status) FROM qb_exams WHERE external_code LIKE 'DS-EXAM-%' AND deleted_at IS NULL) = 3
+        AND (SELECT count(*) FROM qb_attempts att JOIN qb_exams e ON e.id=att.exam_id WHERE e.external_code LIKE 'DS-EXAM-%') = 1512
+        AND (SELECT count(*) FROM qb_attempts att JOIN qb_exams e ON e.id=att.exam_id WHERE e.external_code LIKE 'DS-EXAM-%' AND att.status='GRADED') > 1400
+        AND (SELECT count(*) FROM qb_attempts att JOIN qb_exams e ON e.id=att.exam_id WHERE e.external_code LIKE 'DS-EXAM-%' AND att.status='SUBMITTED') >= 80
+        AND (SELECT count(*) FROM qb_exam_questions eq JOIN qb_exams e ON e.id=eq.exam_id WHERE e.external_code='DS-EXAM-001') = 40
+        AND NOT EXISTS (SELECT FROM assessments a JOIN school_classes c ON c.id=a.class_id WHERE a.assessment_type NOT IN ('TX','MIDTERM','FINAL'))
+    UNION ALL SELECT 'DL-18',
+        -- Cấu hình 3 môn chuyên đề học tập từng tổ hợp (QC đợt 4): đọc từ subject_combination_study_topics thay vì xếp chữ cái
+        NOT EXISTS (
+            SELECT FROM subject_combinations sc
+            WHERE sc.code LIKE 'DS-%'
+              AND (SELECT array_agg(scst.subject_id ORDER BY scst.ordinal) FROM subject_combination_study_topics scst WHERE scst.combination_id=sc.id)
+                  IS DISTINCT FROM (CASE sc.code
+                      WHEN 'DS-KHTN-1' THEN ARRAY['TOAN','LY','HOA']::varchar[]
+                      WHEN 'DS-KHTN-2' THEN ARRAY['TOAN','LY','HOA']::varchar[]
+                      WHEN 'DS-KHXH-1' THEN ARRAY['VAN','DIA','GDCD']::varchar[]
+                      WHEN 'DS-KHXH-2' THEN ARRAY['VAN','SU','DIA']::varchar[]
+                  END)
+        )
+        AND NOT EXISTS (
+            SELECT FROM assessments a JOIN school_classes c ON c.id=a.class_id
+            WHERE c.name IN ('10A4','11A4','12A4') AND a.assessment_type='TX' AND a.title='CĐ'
+              AND a.subject_id NOT IN ('VAN','SU','DIA')
+        )
 )
 SELECT jsonb_build_object(
     'checks', (SELECT jsonb_object_agg(code,passed ORDER BY code) FROM checks),
