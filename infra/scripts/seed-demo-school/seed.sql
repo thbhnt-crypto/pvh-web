@@ -1214,6 +1214,77 @@ JOIN qb_questions q ON q.source = sans.q_source AND q.source_ref = sans.q_source
 LEFT JOIN ds_user_map gu ON gu.username = sans.graded_by
 ON CONFLICT (attempt_id, question_id) DO NOTHING;
 
+-- MAI: Hỏi đáp Quy chế & Hướng dẫn cổng trường cho Trợ lý AI (trích dẫn đúng điều/khoản văn bản gốc)
+INSERT INTO content_posts (
+    author_id, category_id, channel, title, slug, summary, content,
+    status, revision, approved_revision, published_at
+)
+SELECT
+    (SELECT u.id FROM ds_staff p JOIN ds_user_map u USING(username) WHERE p.role = 'hieu_truong'),
+    v.category_id, 'ARTICLE', v.title, v.slug, v.summary, v.content,
+    'PUBLISHED', 1, 1, TIMESTAMPTZ '2026-09-05 07:30:00+07'
+FROM (VALUES
+    ('THONG_BAO',
+     'Hỏi đáp Quy chế đánh giá, tính điểm và xếp loại học sinh theo Thông tư 22/2021/TT-BGDĐT',
+     'hoi-dap-quy-che-thong-tu-22',
+     'Trích dẫn chính xác Điều 6, Điều 7, Điều 8, Điều 9 (khoản 3), Điều 12, Điều 13 và Điều 15 Thông tư số 22/2021/TT-BGDĐT ngày 20/7/2021 của Bộ Giáo dục và Đào tạo.',
+     'Căn cứ văn bản: Thông tư số 22/2021/TT-BGDĐT ngày 20/7/2021 của Bộ Giáo dục và Đào tạo quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông.' || E'\n\n'
+     || '1. Đánh giá thường xuyên và số điểm đánh giá thường xuyên — ĐĐGtx (Điều 6): Môn đánh giá bằng nhận xét chọn 02 lần/học kỳ. Môn đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số: từ 35 tiết/năm học trở xuống có 02 ĐĐGtx; trên 35 đến 70 tiết/năm học có 03 ĐĐGtx; trên 70 tiết/năm học có 04 ĐĐGtx. Cụm chuyên đề học tập cấp THPT chọn kết quả của 01 lần kiểm tra, đánh giá làm điểm đánh giá thường xuyên (01 ĐĐGtx) của môn học đó trong mỗi học kỳ (khoản 3 Điều 6).' || E'\n\n'
+     || '2. Đánh giá định kỳ, kiểm tra bù và công thức tính ĐTB (Điều 7, Điều 8): ĐTBmhk = (TĐĐGtx + 2 × ĐĐGgk + 3 × ĐĐGck) / (Số ĐĐGtx + 5); ĐTBmcn = (ĐTBmhkI + 2 × ĐTBmhkII) / 3; làm tròn đến chữ số thập phân thứ nhất (khoản 2 Điều 7). Học sinh vắng có lý do chính đáng được kiểm tra, đánh giá bù tương đương lần 1; vắng không có lý do chính đáng nhận 0 (không) điểm hoặc mức Chưa đạt (khoản 3, khoản 4 Điều 7). Kết quả rèn luyện (Điều 8) xếp 04 mức: Tốt, Khá, Đạt, Chưa đạt.' || E'\n\n'
+     || '3. Đánh giá kết quả học tập và quy tắc điều chỉnh (Điều 9): Xếp 04 mức Tốt, Khá, Đạt, Chưa đạt. Theo khoản 3 Điều 9: Đối với mức Tốt và mức Khá, nếu kết quả học tập của một học kỳ hoặc cả năm học bị thấp xuống từ 02 (hai) mức trở lên chỉ do kết quả đánh giá của duy nhất 01 (một) môn học thì mức đánh giá kết quả học tập được điều chỉnh lên mức liền kề.' || E'\n\n'
+     || '4. Lên lớp, rèn luyện hè, kiểm tra lại và không được lên lớp (Điều 12, Điều 13): Được lên lớp khi rèn luyện và học tập cả năm đạt từ mức Đạt trở lên và nghỉ học không quá 45 buổi trong một năm học (khoản 1 Điều 12). Rèn luyện trong kỳ nghỉ hè khi học tập đạt từ Đạt trở lên nhưng rèn luyện xếp Chưa đạt (khoản 2 Điều 12). Kiểm tra, đánh giá lại trong kỳ nghỉ hè khi rèn luyện đạt từ Đạt trở lên nhưng học tập xếp Chưa đạt (khoản 3 Điều 12, Điều 13). Nghỉ học quá 45 buổi trong một năm học hoặc sau rèn luyện/kiểm tra lại trong hè vẫn không đạt thì không được lên lớp (khoản 4 Điều 12).' || E'\n\n'
+     || '5. Khen thưởng cuối năm học (Điều 15): Danh hiệu "Học sinh Xuất sắc" (điểm a khoản 1 Điều 15) đối với học sinh có kết quả rèn luyện cả năm học đạt mức Tốt, kết quả học tập cả năm học đạt mức Tốt và có ít nhất 06 (sáu) môn học được đánh giá bằng nhận xét kết hợp với đánh giá bằng điểm số có ĐTBmcn đạt từ 9,0 điểm trở lên. Danh hiệu "Học sinh Giỏi" (điểm b khoản 1 Điều 15) đối với học sinh có kết quả rèn luyện cả năm học đạt mức Tốt và kết quả học tập cả năm học đạt mức Tốt.'),
+    ('THONG_BAO',
+     'Hỏi đáp Điều lệ trường THCS, THPT và quyền, nhiệm vụ của học sinh – giáo viên',
+     'hoi-dap-dieu-le-truong-thpt',
+     'Trích dẫn Điều 14, Điều 34, Điều 35, Điều 37 Điều lệ trường phổ thông (Thông tư 32/2020/TT-BGDĐT) và hướng dẫn thủ tục học vụ.',
+     'Căn cứ văn bản: Thông tư số 32/2020/TT-BGDĐT ngày 15/9/2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường trung học.' || E'\n\n'
+     || 'Theo khoản 3 Điều 14 Thông tư 32/2020/TT-BGDĐT, tổ chuyên môn sinh hoạt chuyên môn ít nhất 01 lần trong 02 tuần. Điều 34, Điều 35 và Điều 37 quy định nhiệm vụ, quyền bình đẳng thụ hưởng thư viện – cơ sở vật chất của học sinh và các hành vi không được làm. Thủ tục xin nghỉ phép, cấp giấy xác nhận học sinh thực hiện qua GVCN hoặc Bộ phận Giáo vụ – Văn phòng (thông lệ — cần thầy cô xác nhận hồ sơ gốc).'),
+    ('HOAT_DONG',
+     'Hỏi đáp Quy định Thư viện sách giấy và Thư viện số Trường THPT Phan Văn Hớn',
+     'hoi-dap-quy-dinh-thu-vien-nha-truong',
+     'Quy định thẻ thư viện, hạn mức mượn sách tham khảo (3 cuốn/14 ngày), gia hạn, mượn sách giáo khoa và xử lý quá hạn tại hệ thống Thư viện.',
+     'Căn cứ văn bản: Quy định vận hành phân hệ Thư viện Trường THPT Phan Văn Hớn (thông lệ — cần thầy cô Thủ thư xác nhận đối với trường hợp đặc biệt).' || E'\n\n'
+     || 'Hạn mức mặc định trên phần mềm thư viện (thông lệ — cần thầy cô Thủ thư xác nhận khi mượn số lượng lớn): Học sinh mượn tối đa 03 cuốn trong 14 ngày (gia hạn 01 lần 07 ngày nếu chưa quá hạn); sách giáo khoa mượn theo năm học. Bạn đọc giữ sách quá hạn tạm thời bị khóa đăng ký mượn mới cho đến khi hoàn trả sách quá hạn tại quầy Thủ thư.'),
+    ('THONG_BAO',
+     'Hỏi đáp Nội quy học sinh, khung giờ tiết học và nề nếp Trường THPT Phan Văn Hớn',
+     'hoi-dap-noi-quy-hoc-sinh-phan-van-hon',
+     'Khung giờ 5 tiết buổi Sáng (07:00–11:20) và 5 tiết buổi Chiều (13:00–17:20), lịch Chào cờ Thứ Hai, Sinh hoạt lớp Thứ Bảy và nề nếp.',
+     'Căn cứ văn bản: Khung thời gian thời khóa biểu trên hệ thống và Nội quy học sinh Trường THPT Phan Văn Hớn (thông lệ — cần thầy cô Giám thị / GVCN xác nhận khi có lịch điều chỉnh đột xuất).' || E'\n\n'
+     || 'Buổi Sáng gồm 05 tiết từ 07:00 đến 11:20; Buổi Chiều gồm 05 tiết từ 13:00 đến 17:20. Chào cờ đầu tuần vào Tiết 1 sáng Thứ Hai; Sinh hoạt lớp vào Tiết 5 ngày Thứ Bảy.'),
+    ('TUYEN_SINH',
+     'Hỏi đáp Tuyển sinh lớp 10, Tổ hợp môn tự chọn CT 2018 và Liên hệ Trường THPT Phan Văn Hớn',
+     'hoi-dap-tuyen-sinh-va-lien-he',
+     'Địa chỉ trường tại xã Bà Điểm – huyện Hóc Môn – TP.HCM, Chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT & Thông tư 13/2022/TT-BGDĐT) và kênh liên hệ.',
+     'Căn cứ văn bản: Thông tư 32/2018/TT-BGDĐT, Thông tư 13/2022/TT-BGDĐT của Bộ GD&ĐT và thông tin giới thiệu Trường THPT Phan Văn Hớn.' || E'\n\n'
+     || 'Trường THPT Phan Văn Hớn đặt tại xã Bà Điểm, huyện Hóc Môn, TP. Hồ Chí Minh. Tuyển sinh lớp 10 thực hiện theo kế hoạch hằng năm của Sở GD&ĐT TP.HCM (thông lệ chỉ tiêu — cần thầy cô Ban Tuyển sinh xác nhận theo năm tuyển sinh). Theo Thông tư 13/2022/TT-BGDĐT, học sinh học các môn bắt buộc kết hợp chọn 04 môn học lựa chọn và cụm 03 chuyên đề học tập.'),
+    ('TIN_TUC',
+     'Hướng dẫn sử dụng Cổng thông tin, Sổ điểm TT22, Học bạ số và Ngân hàng đề trực tuyến',
+     'hoi-dap-huong-dan-su-dung-he-thong',
+     'Hướng dẫn đăng nhập theo vai trò, phụ huynh xác minh liên kết học sinh, tra cứu điểm/TKB, làm đề ôn tập trực tuyến và nhập/xuất Excel.',
+     'Căn cứ văn bản: Tài liệu hướng dẫn vận hành Hệ thống quản lý học vụ & cổng thông tin Trường THPT Phan Văn Hớn.' || E'\n\n'
+     || 'Đăng nhập tại /login để truy cập Cổng nội bộ (/portal) và Trợ lý AI nội bộ (/portal/tro-ly-ai). Phụ huynh xem dữ liệu của con sau khi liên kết ở trạng thái Đã xác minh (VERIFIED). Học sinh làm đề trực tuyến tại /portal/ngan-hang-de; Giáo viên, Giáo vụ và Thủ thư hỗ trợ nhập/xuất Excel (.xlsx) có xem trước.')
+) AS v(category_id, title, slug, summary, content)
+ON CONFLICT (slug) DO UPDATE SET
+    title = EXCLUDED.title,
+    summary = EXCLUDED.summary,
+    content = EXCLUDED.content,
+    status = 'PUBLISHED',
+    approved_revision = content_posts.revision;
+
+INSERT INTO knowledge_sources (
+    source_type, source_id, revision, title, classification, enabled, approved_by, ingest_status
+)
+SELECT
+    'CONTENT', cp.id, cp.revision, cp.title, 'SCHOOL_KNOWLEDGE', TRUE, cp.author_id, 'READY'
+FROM content_posts cp
+WHERE cp.slug LIKE 'hoi-dap-%'
+ON CONFLICT (source_type, source_id, revision) DO UPDATE SET
+    title = EXCLUDED.title,
+    enabled = TRUE,
+    ingest_status = 'READY',
+    ingest_error = NULL;
+
 SELECT 'demo-school: '||(SELECT count(*) FROM ds_students WHERE status='STUDYING')||' học sinh đang học, '
     ||(SELECT count(*) FROM ds_students WHERE status='GRADUATED')||' đã tốt nghiệp, '
     ||(SELECT count(*) FROM ds_staff)||' cán bộ, '
