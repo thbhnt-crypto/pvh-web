@@ -1,6 +1,6 @@
 # Tiến độ theo tiêu chí Kế hoạch 3 (Claude cập nhật sau mỗi lần gộp mốc)
 
-Cập nhật: 2026-11-28 08:30 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
+Cập nhật: 2026-11-28 10:35 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
 
 Ký hiệu: ✅ đạt (đã kiểm trên master) · 🟡 một phần / đạt sơ bộ, còn phải kiểm khi nghiệm thu · 🔧 đang làm · ⬜ chưa bắt đầu.
 Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cuối (Kế hoạch 4), có ảnh minh chứng.
@@ -64,7 +64,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | DL-10..11 | ✅ | Bản chính: verify đạt; Claude kiểm độc lập 0 bản trùng lượt, 0 người 2 thẻ, late_days 311/311 khớp |
 
 ## Tóm tắt
-- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 43 (đã làm xong phần lõi; còn ảnh minh chứng / kiểm khi nghiệm thu ở đợt 6) · 🔧 1 (TH-10, AGY-BE-M6) · ⬜ 1 (DT-03 cần thầy cô).
+- **Khóa sổ 10:35 — xem biên bản `docs/acceptance/2026-11-28/BIEN-BAN-NGHIEM-THU.md`: 60/61 ĐẠT, 1 CẦN THẦY CÔ (DT-03).** Các dòng 🟡 bên trên là lịch sử trong quá trình làm; trạng thái chính thức theo biên bản.
 - **Thư viện:** giao diện React, dữ liệu qua Java, chuyển hẳn sang `/thu-vien-so/*` (tắt Node + Python) và sách giấy/thẻ/mượn trả **đều đã xong** (28/11); còn ảnh minh chứng đợt 6.
 
 ## Dữ liệu bản chính (V35, 07:30)
