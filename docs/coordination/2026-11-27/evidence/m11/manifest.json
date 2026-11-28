@@ -1,0 +1,290 @@
+{
+  "generatedAt": "2026-11-28T13:03:48.375Z",
+  "entries": [
+    {
+      "caseCode": "KTL-01",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "KTL-01_01_R-BGH_1440_bgh-danh-sach-dien-kiem-tra-lai-2025-2026.png",
+      "relativePath": "DT/KTL-01_01_R-BGH_1440_bgh-danh-sach-dien-kiem-tra-lai-2025-2026.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:17.459Z",
+      "sha256": "a3aaf40db322ada7c996dc9079db045067c402ff4bbd87aef2bc0045ccf675cb"
+    },
+    {
+      "caseCode": "KTL-01",
+      "step": 2,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "KTL-01_02_R-BGH_1440_bgh-chuyen-nam-hoc-2024-2025-13-ho-so.png",
+      "relativePath": "DT/KTL-01_02_R-BGH_1440_bgh-chuyen-nam-hoc-2024-2025-13-ho-so.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:19.872Z",
+      "sha256": "5658aa42259f24a30b1669018cc7f0ed58aa48ccbaaa4462a169e84cb7afd5ef"
+    },
+    {
+      "caseCode": "KTL-02",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "KTL-02_01_R-BGH_1440_bgh-tab-nhap-diem-kiem-tra-lai-dieu-14.png",
+      "relativePath": "DT/KTL-02_01_R-BGH_1440_bgh-tab-nhap-diem-kiem-tra-lai-dieu-14.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai?tab=scores",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:22.171Z",
+      "sha256": "c2e49c13b0254db90cfb7676b1f2a23edf0f52ccd66edce6063d9981af2d4426"
+    },
+    {
+      "caseCode": "KTL-02",
+      "step": 2,
+      "role": "R-GVU",
+      "subsystem": "DT",
+      "fileName": "KTL-02_02_R-GVU_1440_giao-vu-quan-ly-danh-sach-va-lich-kiem-tra-lai.png",
+      "relativePath": "DT/KTL-02_02_R-GVU_1440_giao-vu-quan-ly-danh-sach-va-lich-kiem-tra-lai.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:29.897Z",
+      "sha256": "0be05c8ddc3e1d51a82957dc1df07d1b78da1bdaee5728c3336dd3a353418218"
+    },
+    {
+      "caseCode": "KTL-02",
+      "step": 3,
+      "role": "R-GVBM",
+      "subsystem": "DT",
+      "fileName": "KTL-02_03_R-GVBM_1440_gvbm-nhap-diem-theo-lich-phan-cong.png",
+      "relativePath": "DT/KTL-02_03_R-GVBM_1440_gvbm-nhap-diem-theo-lich-phan-cong.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:38.035Z",
+      "sha256": "c78b31449c07a9c841db16b531d0c096b901a1f1a19a559f212faf4c6583b9eb"
+    },
+    {
+      "caseCode": "KTL-03",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "KTL-03_01_R-BGH_1440_bgh-tab-ren-luyen-he-dieu-13.png",
+      "relativePath": "DT/KTL-03_01_R-BGH_1440_bgh-tab-ren-luyen-he-dieu-13.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai?tab=conduct",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:22.982Z",
+      "sha256": "bde34cc6b94b734041963a308ca1a76d93430b8595cd8e96cc9bdb5169b8e2bd"
+    },
+    {
+      "caseCode": "KTL-03",
+      "step": 2,
+      "role": "R-GVCN",
+      "subsystem": "DT",
+      "fileName": "KTL-03_02_R-GVCN_1440_gvcn-xem-danh-gia-ren-luyen-he.png",
+      "relativePath": "DT/KTL-03_02_R-GVCN_1440_gvcn-xem-danh-gia-ren-luyen-he.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai?tab=conduct",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:34.236Z",
+      "sha256": "6230cb4c348a3d8e5ad29d6781e75f574ff8fd20d62d1b77a7a604f9caa94372"
+    },
+    {
+      "caseCode": "KTL-04",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "KTL-04_01_R-BGH_1440_bgh-drawer-lich-su-revision-hoc-ba-snapshot.png",
+      "relativePath": "DT/KTL-04_01_R-BGH_1440_bgh-drawer-lich-su-revision-hoc-ba-snapshot.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai?tab=finalize",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:24.296Z",
+      "sha256": "a881e0530e5dd6f434f4dc4d92eea0ecb8af80185d773e1f3eae230211e44361"
+    },
+    {
+      "caseCode": "KTL-04",
+      "step": 2,
+      "role": "R-HS",
+      "subsystem": "DT",
+      "fileName": "KTL-04_02_R-HS_390_hoc-sinh-tra-cuu-kiem-tra-lai-mobile-390.png",
+      "relativePath": "DT/KTL-04_02_R-HS_390_hoc-sinh-tra-cuu-kiem-tra-lai-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:03:41.787Z",
+      "sha256": "e2ba4d8ff3f24c8250b6ec94ff62fdd376883660990d1658f609633d6ab57149"
+    },
+    {
+      "caseCode": "KTL-04",
+      "step": 3,
+      "role": "R-PH",
+      "subsystem": "DT",
+      "fileName": "KTL-04_03_R-PH_1440_phu-huynh-tra-cuu-kiem-tra-lai-con.png",
+      "relativePath": "DT/KTL-04_03_R-PH_1440_phu-huynh-tra-cuu-kiem-tra-lai-con.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:45.241Z",
+      "sha256": "29774659da97deb04e019264d27a12128e6195524720f9c493e84740aa7973b6"
+    },
+    {
+      "caseCode": "KTL-04",
+      "step": 4,
+      "role": "R-TT",
+      "subsystem": "DT",
+      "fileName": "KTL-04_04_R-TT_1440_thu-thu-bi-chan-403-kiem-tra-lai.png",
+      "relativePath": "DT/KTL-04_04_R-TT_1440_thu-thu-bi-chan-403-kiem-tra-lai.png",
+      "url": "http://127.0.0.1:5179/portal/kiem-tra-lai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:03:48.375Z",
+      "sha256": "8687e17d3d3776ee0f87cbbd10d27dae67156b8ad506cee1f937a545072d6511"
+    },
+    {
+      "caseCode": "TN-01",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "DT",
+      "fileName": "TN-01_01_R-GVU_1440_giao-vu-ra-soat-dieu-kien-ky-thi-2027-doc-lap-1440.png",
+      "relativePath": "DT/TN-01_01_R-GVU_1440_giao-vu-ra-soat-dieu-kien-ky-thi-2027-doc-lap-1440.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep?tab=eligibility",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:01:10.313Z",
+      "sha256": "83f814b105ae0f5a62068cd2d7233a29d3793ffa5c24245e90b5e44b77100543"
+    },
+    {
+      "caseCode": "TN-01",
+      "step": 2,
+      "role": "R-GVU",
+      "subsystem": "DT",
+      "fileName": "TN-01_02_R-GVU_390_giao-vu-tot-nghiep-mobile-390.png",
+      "relativePath": "DT/TN-01_02_R-GVU_390_giao-vu-tot-nghiep-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep?tab=eligibility",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:01:11.394Z",
+      "sha256": "02049152221706d425cfc99fb3dbedd30c34d64dbadeb71469572d0d812cac69"
+    },
+    {
+      "caseCode": "TN-01",
+      "step": 3,
+      "role": "R-GVBM",
+      "subsystem": "DT",
+      "fileName": "TN-01_03_R-GVBM_1440_gvbm-ngoai-pham-vi-tot-nghiep.png",
+      "relativePath": "DT/TN-01_03_R-GVBM_1440_gvbm-ngoai-pham-vi-tot-nghiep.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:01:42.812Z",
+      "sha256": "809287a6efa62b425fe69689c756422fef56f9a6a87d677a50e1715f278e810f"
+    },
+    {
+      "caseCode": "TN-02",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "DT",
+      "fileName": "TN-02_01_R-GVU_1440_giao-vu-hoc-ba-3-nam-ky-thi-2026-minh-hoa.png",
+      "relativePath": "DT/TN-02_01_R-GVU_1440_giao-vu-hoc-ba-3-nam-ky-thi-2026-minh-hoa.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep?tab=eligibility",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:01:17.326Z",
+      "sha256": "47e99bbf15381d24ba332c4289f8b662641454903eb8171c3178f6557e0aee9b"
+    },
+    {
+      "caseCode": "TN-02",
+      "step": 2,
+      "role": "R-HS",
+      "subsystem": "DT",
+      "fileName": "TN-02_02_R-HS_390_hoc-sinh-tra-cuu-tot-nghiep-mobile-390.png",
+      "relativePath": "DT/TN-02_02_R-HS_390_hoc-sinh-tra-cuu-tot-nghiep-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:01:37.734Z",
+      "sha256": "bfb9647c86676d280956eea4a97f09e858802c79cb8e9e339a19aff35b7d4fd9"
+    },
+    {
+      "caseCode": "TN-03",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "DT",
+      "fileName": "TN-03_01_R-GVU_1440_giao-vu-dang-ky-mon-thi-va-xuat-excel-nop-so.png",
+      "relativePath": "DT/TN-03_01_R-GVU_1440_giao-vu-dang-ky-mon-thi-va-xuat-excel-nop-so.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep?tab=registration",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:01:19.941Z",
+      "sha256": "272299ec16874e06b51954b8ba49d5f5ca12bf8f3e663d25d110476436344546"
+    },
+    {
+      "caseCode": "TN-04",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "TN-04_01_R-BGH_1440_bgh-diem-thi-dxtn-va-quyet-dinh-tot-nghiep-2026.png",
+      "relativePath": "DT/TN-04_01_R-BGH_1440_bgh-diem-thi-dxtn-va-quyet-dinh-tot-nghiep-2026.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep?tab=recognition",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:01:27.724Z",
+      "sha256": "abbada167c765164bda6f9b70219969668e179bc918aeff1c09654a74d5fe391"
+    },
+    {
+      "caseCode": "TN-05",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "TN-05_01_R-BGH_1440_bgh-xem-truoc-giay-chung-nhan-tam-thoi-a4.png",
+      "relativePath": "DT/TN-05_01_R-BGH_1440_bgh-xem-truoc-giay-chung-nhan-tam-thoi-a4.png",
+      "url": "http://127.0.0.1:5179/portal/tot-nghiep?tab=recognition",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:01:30.055Z",
+      "sha256": "0b80fc998b910a07470e1899b71ca5229c0e5f33b99b8f40fbf64bcf95c37ea9"
+    }
+  ]
+}

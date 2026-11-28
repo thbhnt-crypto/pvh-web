@@ -30,6 +30,8 @@ import {
   HeartPulse,
   Wallet,
   Wrench,
+  BookOpenCheck,
+  Award,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
@@ -209,6 +211,29 @@ export const DashboardLayout: React.FC = () => {
     'teacher'
   );
 
+  // KH6 M11: Kiểm tra lại & Rèn luyện hè — BGH, Giáo vụ, GVCN, GVBM/GV, Học sinh, Phụ huynh
+  const canViewRetest = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'gv_chunhiem',
+    'gv_bomon',
+    'teacher',
+    'student',
+    'guardian',
+    'parent'
+  );
+
+  // KH6 M11: Xét tốt nghiệp & Đăng ký dự thi TN THPT — BGH, Giáo vụ, Học sinh
+  const canViewGraduation = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'student'
+  );
+
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
       ? [
@@ -272,6 +297,12 @@ export const DashboardLayout: React.FC = () => {
       : []),
     ...(canViewTranscript
       ? [{ key: '/portal/hoc-ba', icon: <FileSpreadsheet size={18} />, label: 'Học bạ & Tổng kết' }]
+      : []),
+    ...(canViewRetest
+      ? [{ key: '/portal/kiem-tra-lai', icon: <BookOpenCheck size={18} />, label: 'Kiểm tra lại & Rèn luyện hè' }]
+      : []),
+    ...(canViewGraduation
+      ? [{ key: '/portal/tot-nghiep', icon: <Award size={18} />, label: 'Xét tốt nghiệp THPT' }]
       : []),
     ...(canViewExamSession
       ? [{ key: '/portal/ky-thi', icon: <FileCheck2 size={18} />, label: 'Kỳ thi tập trung' }]
@@ -357,6 +388,8 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewSchoolHealth ? ['/portal/y-te'] : []),
     ...(canViewSchoolFees ? ['/portal/khoan-thu'] : []),
     ...(canViewFacilities ? ['/portal/co-so-vat-chat'] : []),
+    ...(canViewRetest ? ['/portal/kiem-tra-lai'] : []),
+    ...(canViewGraduation ? ['/portal/tot-nghiep'] : []),
   ];
 
   const selectedMenuKey =
@@ -451,6 +484,8 @@ export const DashboardLayout: React.FC = () => {
     if (pathname.startsWith('/portal/y-te')) return 'Y tế học đường';
     if (pathname.startsWith('/portal/khoan-thu')) return 'Khoản thu & Miễn giảm';
     if (pathname.startsWith('/portal/co-so-vat-chat')) return 'Cơ sở vật chất & Thiết bị';
+    if (pathname.startsWith('/portal/kiem-tra-lai')) return 'Kiểm tra lại & Rèn luyện hè';
+    if (pathname.startsWith('/portal/tot-nghiep')) return 'Xét tốt nghiệp THPT';
     if (pathname.startsWith('/portal/bao-cao')) return 'Báo cáo & Thống kê BGH';
     if (pathname.startsWith('/portal/thong-bao')) return 'Hộp thông báo';
     if (pathname.startsWith('/portal/tro-ly-ai')) return 'Trợ lý AI Nhà trường';
