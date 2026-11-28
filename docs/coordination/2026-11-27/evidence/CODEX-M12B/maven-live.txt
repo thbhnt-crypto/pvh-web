@@ -1,0 +1,5 @@
+mvnw.cmd test -DliveIntegration=true
+Database thptphanvanhon_codex_test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.873 s -- in vn.edu.thptphanvanhon.backend.modules.sdoreports.M12BIntegrationTest
+[INFO] Tests run: 365, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
