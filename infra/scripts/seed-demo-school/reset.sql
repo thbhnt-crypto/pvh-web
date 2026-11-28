@@ -149,7 +149,20 @@ DELETE FROM leave_requests WHERE student_id IN (SELECT id FROM ds_old_users) OR 
 DELETE FROM ai_answer_receipts WHERE user_id IN (SELECT id FROM ds_old_users);
 UPDATE ai_feedback SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
 DELETE FROM ai_feedback WHERE user_id IN (SELECT id FROM ds_old_users);
-UPDATE knowledge_sources SET approved_by = NULL WHERE approved_by IN (SELECT id FROM ds_old_users);
+DELETE FROM knowledge_chunks WHERE source_id IN (
+    SELECT id FROM knowledge_sources
+    WHERE approved_by IN (SELECT id FROM ds_old_users)
+       OR (source_type = 'CONTENT' AND source_id IN (SELECT id FROM content_posts WHERE slug LIKE 'hoi-dap-%'))
+);
+DELETE FROM ai_ingestion_jobs WHERE source_id IN (
+    SELECT id FROM knowledge_sources
+    WHERE approved_by IN (SELECT id FROM ds_old_users)
+       OR (source_type = 'CONTENT' AND source_id IN (SELECT id FROM content_posts WHERE slug LIKE 'hoi-dap-%'))
+);
+DELETE FROM knowledge_sources
+WHERE approved_by IN (SELECT id FROM ds_old_users)
+   OR (source_type = 'CONTENT' AND source_id IN (SELECT id FROM content_posts WHERE slug LIKE 'hoi-dap-%'));
+DELETE FROM content_posts WHERE slug LIKE 'hoi-dap-%';
 UPDATE departments SET leader_id = NULL WHERE leader_id IN (SELECT id FROM ds_old_users);
 
 DELETE FROM student_subject_choices WHERE student_id IN (SELECT id FROM ds_old_users);
