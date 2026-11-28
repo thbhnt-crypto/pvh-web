@@ -8,6 +8,7 @@ import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
 import { useAuth } from '@/context/useAuth';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { SafeAiMarkdown } from './SafeAiMarkdown';
 import { SchoolAiChatPanel } from './SchoolAiChatPanel';
 import {
   AI_GEMINI_NOTICE,
@@ -299,4 +300,28 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     expect(await screen.findByText('Tỉ lệ chuyên cần tuần này')).toBeInTheDocument();
     expect(screen.getByText(AI_PRIVACY_DISCLAIMER)).toBeInTheDocument();
   }, 20000);
+
+  it('renders Markdown subset (**bold**, *italic*, lists) cleanly without raw ** and blocks XSS HTML tags', () => {
+    const { container } = render(
+      <SafeAiMarkdown
+        text={[
+          'Điều kiện **Học sinh Xuất sắc** (*Điều 15 TT22*):',
+          '- Mức rèn luyện và học tập đạt **Tốt**',
+          '- Có ít nhất **06 (sáu)** môn đạt từ `9,0` trở lên',
+          'Thử chèn mã độc: <script>window.__xss = 1</script> <img src=x onerror=alert(1)>',
+        ].join('\n')}
+      />
+    );
+
+    expect(container.querySelectorAll('strong').length).toBe(3);
+    expect(container.querySelector('em')?.textContent).toBe('Điều 15 TT22');
+    expect(container.querySelector('code')?.textContent).toBe('9,0');
+    expect(container.querySelectorAll('ul li').length).toBe(2);
+    expect(container.textContent).not.toContain('**');
+
+    // Chống XSS 100%: không sinh thẻ <script> hay <img> thật trong DOM
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.textContent).toContain('<script>window.__xss = 1</script>');
+  });
 });

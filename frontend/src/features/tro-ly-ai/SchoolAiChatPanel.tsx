@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { academicApi } from '@/api/academic';
 import { useAuth } from '@/context/useAuth';
+import { SafeAiMarkdown } from './SafeAiMarkdown';
 import { StructuredAnswerBlock } from './StructuredAnswerBlock';
 import {
   AI_GEMINI_NOTICE,
@@ -435,14 +436,14 @@ export const SchoolAiChatPanel: React.FC<SchoolAiChatPanelProps> = ({
                       </div>
 
                       <div
+                        data-testid="ai-answer-body"
                         style={{
-                          whiteSpace: 'pre-wrap',
                           lineHeight: 1.55,
                           color: '#0F172A',
                           fontSize: 13.5,
                         }}
                       >
-                        {turn.response.answer}
+                        <SafeAiMarkdown text={turn.response.answer} />
                       </div>
 
                       {/* Bảng / Thẻ số liệu / Danh sách cấu trúc */}

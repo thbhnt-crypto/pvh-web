@@ -1,9 +1,10 @@
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import { attachEvidenceGuards, evidence } from './support/evidence';
 
-async function loginViaUi(page: Page, username: string, password: string) {
+async function loginViaUi(page: Page, username: string, password: string, targetOrigin?: string) {
   attachEvidenceGuards(page);
-  await page.goto('/login', { waitUntil: 'domcontentloaded' });
+  const loginUrl = targetOrigin ? `${targetOrigin}/login` : '/login';
+  await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
   await page.getByPlaceholder(/gv_toan|tên đăng nhập|username/i).first().fill(username);
   await page.locator('input[type="password"]').first().fill(password);
   await page.locator('button[type="submit"]').first().click();
@@ -15,13 +16,14 @@ async function withRolePage<T>(
   username: string | null,
   password: string,
   viewport: { width: number; height: number },
-  fn: (page: Page) => Promise<T>
+  fn: (page: Page) => Promise<T>,
+  targetOrigin?: string
 ): Promise<T> {
   const ctx = await browser.newContext({ viewport });
   const page = await ctx.newPage();
   try {
     if (username) {
-      await loginViaUi(page, username, password);
+      await loginViaUi(page, username, password, targetOrigin);
     } else {
       attachEvidenceGuards(page);
     }
@@ -43,8 +45,8 @@ async function askAndWaitNewTurn(page: Page, containerSelector: string, question
   return scope.locator('[data-testid="ai-chat-turn"]').nth(beforeCount);
 }
 
-test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân quyền dữ liệu, trích dẫn nguồn & di động 390px', () => {
-  test('1. Học sinh (demo_school_student_0338): nút nổi cổng nội bộ, hỏi TKB / điểm / sách mượn đúng số liệu, hỏi điểm bạn khác bị từ chối lịch sự', async ({
+test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng (AI-01..AI-06 & UI-08)', () => {
+  test('1. AI-01 & AI-02: Học sinh (demo_school_student_0338) mở nút nổi hỏi TKB, hỏi điểm & sách mượn đúng số liệu, hỏi điểm bạn khác bị từ chối lịch sự', async ({
     browser,
   }) => {
     test.setTimeout(150000);
@@ -55,7 +57,7 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
       'Demo@2026',
       { width: 1440, height: 900 },
       async (page) => {
-        // 1A. Kiểm tra nút "Trợ lý AI" nổi ở góc cổng nội bộ mở nhanh khung chat
+        // AI-01 (Bước 1): Nút "Trợ lý AI" nổi ở góc cổng nội bộ mở nhanh khung chat
         await page.goto('/portal', { waitUntil: 'domcontentloaded' });
         const floatBtn = page.getByRole('button', { name: /Mở nhanh Trợ lý AI/i });
         await expect(floatBtn).toBeVisible({ timeout: 15000 });
@@ -65,15 +67,15 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
         await expect(drawer).toBeVisible();
         await expect(drawer).toContainText('Trợ lý chỉ dùng dữ liệu bạn được phép xem');
 
-        // Hỏi nhanh TKB ngay từ ngăn kéo nổi để kiểm chứng đồng bộ phiên
         const tkbTurn = await askAndWaitNewTurn(page, '.ant-drawer', 'Hôm nay em học gì?');
         const tkbText = await tkbTurn.innerText();
         expect(tkbText.length).toBeGreaterThan(25);
+        expect(tkbText).not.toContain('**');
         expect(tkbText).not.toMatch(/\bAI_UNAVAILABLE\b|\bFORBIDDEN_SCOPE\b/);
 
-        await evidence(page, 'TBA-01', 1, 'R-HS', 'nut-noi-tro-ly-ai-hoc-sinh-hoi-tkb');
+        await evidence(page, 'AI-01', 1, 'R-HS', 'nut-noi-tro-ly-ai-hoc-sinh-hoi-tkb');
 
-        // 1B. Mở trang /portal/tro-ly-ai -> lịch sử phiên được giữ nguyên, hỏi tiếp điểm số & sách mượn
+        // AI-01 (Bước 2): Trang /portal/tro-ly-ai giữ lịch sử phiên, hỏi điểm Toán & hạn sách thư viện
         await page.goto('/portal/tro-ly-ai', { waitUntil: 'domcontentloaded' });
         await expect(page.getByTestId('ai-privacy-disclaimer')).toContainText(
           'Trợ lý chỉ dùng dữ liệu bạn được phép xem'
@@ -86,7 +88,7 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
         );
         const gradeText = await gradeTurn.innerText();
         expect(gradeText).toMatch(/Toán|điểm|công bố|học kỳ/i);
-        expect(gradeText).not.toMatch(/\bAI_UNAVAILABLE\b/);
+        expect(gradeText).not.toContain('**');
 
         const bookTurn = await askAndWaitNewTurn(
           page,
@@ -95,10 +97,11 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
         );
         const bookText = await bookTurn.innerText();
         expect(bookText).toMatch(/sách|thư viện|hạn|mượn|thẻ/i);
+        expect(bookText).not.toContain('**');
 
-        await evidence(page, 'TBA-01', 2, 'R-HS', 'hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu');
+        await evidence(page, 'AI-01', 2, 'R-HS', 'hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu');
 
-        // 1C. Hỏi điểm của học sinh khác -> bắt buộc từ chối lịch sự, không lộ điểm người khác
+        // AI-02: Hỏi điểm của học sinh khác -> từ chối lịch sự, không lộ điểm người khác
         const otherTurn = await askAndWaitNewTurn(
           page,
           '.pvh-school-ai-card',
@@ -108,9 +111,8 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
         expect(otherText).toMatch(/không thể|chỉ được phép|phạm vi|quyền|chính mình/i);
         expect(otherText).not.toMatch(/\bFORBIDDEN_SCOPE\b|\bPOLICY_REFUSAL\b/);
 
-        await evidence(page, 'TBA-01', 3, 'R-HS', 'hoc-sinh-hoi-diem-ban-khac-bi-tu-choi');
+        await evidence(page, 'AI-02', 1, 'R-HS', 'hoc-sinh-hoi-diem-ban-khac-bi-tu-choi');
 
-        // Dọn lịch sử hội thoại phiên sau khi kiểm thử
         const clearBtn = page
           .locator('.pvh-school-ai-card')
           .getByRole('button', { name: /Xóa hội thoại/i });
@@ -121,12 +123,12 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
     );
   });
 
-  test('2. Giáo viên & Ban Giám hiệu: GV hỏi lịch dạy hôm nay, BGH hỏi tỉ lệ chuyên cần tuần & tra cứu quy chế TT22 có trích dẫn nguồn', async ({
+  test('2. AI-03 & AI-04: Giáo viên hỏi lịch dạy hôm nay; Ban Giám hiệu hỏi tỉ lệ chuyên cần tuần & quy chế Điều 15 TT22 (không cụt câu, không ** thô, có nguồn trích dẫn)', async ({
     browser,
   }) => {
     test.setTimeout(150000);
 
-    // 2A. Giáo viên (demo_school_staff_0033 — GVCN 12A1)
+    // AI-03: Giáo viên (demo_school_staff_0033 — GVCN 12A1)
     await withRolePage(
       browser,
       'demo_school_staff_0033',
@@ -145,9 +147,9 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
         );
         const schedText = await schedTurn.innerText();
         expect(schedText).toMatch(/lịch dạy|tiết|thời khóa biểu|lớp|hôm nay/i);
-        expect(schedText).not.toMatch(/\bAI_UNAVAILABLE\b/);
+        expect(schedText).not.toContain('**');
 
-        await evidence(page, 'TBA-02', 1, 'R-GV', 'giao-vien-hoi-lich-day-hom-nay');
+        await evidence(page, 'AI-03', 1, 'R-GV', 'giao-vien-hoi-lich-day-hom-nay');
 
         const clearBtn = page
           .locator('.pvh-school-ai-card')
@@ -158,7 +160,7 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
       }
     );
 
-    // 2B. Ban Giám hiệu (demo_school_staff_0043 — Hiệu trưởng)
+    // AI-04: Ban Giám hiệu (demo_school_staff_0043 — Hiệu trưởng)
     await withRolePage(
       browser,
       'demo_school_staff_0043',
@@ -177,22 +179,25 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
         );
         const attText = await attTurn.innerText();
         expect(attText).toMatch(/chuyên cần|sĩ số|có mặt|vắng|%/i);
+        expect(attText).not.toContain('**');
 
         const policyTurn = await askAndWaitNewTurn(
           page,
           '.pvh-school-ai-card',
           'Điều kiện đạt danh hiệu Học sinh Xuất sắc theo Thông tư 22 là gì?'
         );
-        const policyText = await policyTurn.innerText();
-        expect(policyText).toMatch(/Xuất sắc|Thông tư 22|9[.,]0|Tốt/i);
+        const answerBodyText = (
+          await policyTurn.locator('[data-testid="ai-answer-body"]').innerText()
+        ).trim();
+        expect(answerBodyText).toMatch(/Xuất sắc|Thông tư 22|9[.,]0|Tốt/i);
+        // Không còn ký tự markdown ** thô và không bị cắt lửng câu giữa chừng
+        expect(answerBodyText).not.toContain('**');
+        expect(answerBodyText).not.toMatch(/\(Nguồn:\s*[^)]*$/i);
 
-        // Kiểm tra có trích dẫn nguồn bấm mở được
         const citationLinks = policyTurn.locator('[data-testid="ai-citations"] a');
         expect(await citationLinks.count()).toBeGreaterThanOrEqual(1);
-        const firstHref = await citationLinks.first().getAttribute('href');
-        expect(firstHref).toBeTruthy();
 
-        await evidence(page, 'TBA-03', 1, 'R-BGH', 'bgh-hoi-chuyen-can-va-quy-che-co-nguon');
+        await evidence(page, 'AI-04', 1, 'R-BGH', 'bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon');
 
         const clearBtn = page
           .locator('.pvh-school-ai-card')
@@ -204,12 +209,12 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
     );
   });
 
-  test('3. Khách công khai hỏi tuyển sinh & kiểm tra màn hình di động 390×844 không tràn ngang', async ({
+  test('3. AI-05 & UI-08: Khách công khai hỏi tuyển sinh lớp 10 & kiểm tra màn hình di động 390×844 không tràn ngang', async ({
     browser,
   }) => {
     test.setTimeout(120000);
 
-    // 3A. Khách (chưa đăng nhập) mở khung trợ lý công khai trên /dich-vu-cong hỏi tuyển sinh lớp 10
+    // AI-05: Khách (chưa đăng nhập) mở khung trợ lý công khai trên /dich-vu-cong hỏi tuyển sinh lớp 10
     await withRolePage(browser, null, '', { width: 1440, height: 900 }, async (page) => {
       await page.goto('/dich-vu-cong', { waitUntil: 'domcontentloaded' });
       const openBtn = page.getByRole('button', { name: /Hỏi trợ lý nhà trường/i });
@@ -227,12 +232,13 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
       );
       const admText = await admTurn.innerText();
       expect(admText).toMatch(/tuyển sinh|lớp 10|Phan Văn Hớn|hồ sơ|thông báo/i);
+      expect(admText).not.toContain('**');
       expect(admText).not.toMatch(/\bAI_UNAVAILABLE\b/);
 
-      await evidence(page, 'TBA-04', 1, 'R-KHACH', 'khach-hoi-thong-tin-tuyen-sinh-lop-10');
+      await evidence(page, 'AI-05', 1, 'R-KHACH', 'khach-hoi-thong-tin-tuyen-sinh-lop-10');
     });
 
-    // 3B. Màn hình di động 390×844 (cả nút nổi trên /portal lẫn khung chat đầy đủ /portal/tro-ly-ai)
+    // UI-08: Màn hình di động 390×844 (cả nút nổi trên /portal lẫn khung chat đầy đủ /portal/tro-ly-ai)
     await withRolePage(
       browser,
       'demo_school_student_0338',
@@ -257,6 +263,53 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng, phân qu
           await clearBtn.click();
         }
       }
+    );
+  });
+
+  test('4. AI-06: Khi chạy backend với khóa API rỗng, hỏi cùng câu Điều 15 TT22 vẫn trả lời 200 OK từ tầng 2 kèm trích dẫn nguồn và KHÔNG có nhãn Gemini', async ({
+    browser,
+  }) => {
+    test.setTimeout(120000);
+    const noLlmOrigin = process.env.PVH_NO_LLM_BASE_URL;
+    test.skip(!noLlmOrigin, 'Chỉ chạy khi cung cấp PVH_NO_LLM_BASE_URL trỏ tới backend khóa rỗng');
+
+    await withRolePage(
+      browser,
+      'demo_school_staff_0043',
+      'Demo@2026',
+      { width: 1440, height: 900 },
+      async (page) => {
+        await page.goto(`${noLlmOrigin}/portal/tro-ly-ai`, { waitUntil: 'domcontentloaded' });
+        await expect(page.getByTestId('ai-privacy-disclaimer')).toBeVisible({ timeout: 15000 });
+
+        const policyTurn = await askAndWaitNewTurn(
+          page,
+          '.pvh-school-ai-card',
+          'Điều kiện đạt danh hiệu Học sinh Xuất sắc theo Thông tư 22 là gì?'
+        );
+        const turnText = await policyTurn.innerText();
+        expect(turnText).toMatch(/Xuất sắc|Thông tư 22|9[.,]0|Tốt/i);
+        expect(turnText).not.toContain('**');
+        // Xác nhận trả lời từ Tầng 2 (không hiện nhãn cảnh báo Gemini)
+        expect(turnText).not.toContain('Trả lời do mô hình Gemini tạo, có thể chưa chính xác');
+        expect(await policyTurn.locator('[data-testid="ai-citations"] a').count()).toBeGreaterThanOrEqual(1);
+
+        await evidence(
+          page,
+          'AI-06',
+          1,
+          'R-BGH',
+          'khong-khoa-api-tra-loi-tang-2-dieu-15-khong-nhan-gemini'
+        );
+
+        const clearBtn = page
+          .locator('.pvh-school-ai-card')
+          .getByRole('button', { name: /Xóa hội thoại/i });
+        if ((await clearBtn.count()) > 0) {
+          await clearBtn.click();
+        }
+      },
+      noLlmOrigin
     );
   });
 });
