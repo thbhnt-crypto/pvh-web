@@ -263,8 +263,28 @@ public class DigitalLibraryController {
     }
 
     @ExceptionHandler(DigitalLibraryException.class)
-    public ResponseEntity<Map<String, Object>> handleDigitalLibraryException(DigitalLibraryException ex) {
+    public ResponseEntity<Map<String, Object>> handleDigitalLibraryException(
+            DigitalLibraryException ex, HttpServletResponse response) {
+        if (response != null) {
+            if (response.isCommitted()) {
+                return null;
+            }
+            response.resetBuffer();
+        }
         return rawJson(ex.status(), Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(java.io.IOException.class)
+    public ResponseEntity<Map<String, Object>> handleIoException(
+            java.io.IOException ex, HttpServletResponse response) {
+        if (vn.edu.thptphanvanhon.backend.core.error.GlobalExceptionHandler.isClientDisconnect(ex)
+                || (response != null && response.isCommitted())) {
+            return null;
+        }
+        if (response != null) {
+            response.resetBuffer();
+        }
+        return rawJson(502, Map.of("error", "Nguồn tài liệu bên thứ ba đang gián đoạn. Vui lòng thử lại sau."));
     }
 
     private static ResponseEntity<Map<String, Object>> rawJson(int status, Map<String, Object> body) {
