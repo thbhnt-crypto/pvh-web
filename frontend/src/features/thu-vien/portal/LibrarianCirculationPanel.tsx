@@ -24,11 +24,17 @@ import {
   AlertTriangle,
   ArrowDownLeft,
   ArrowUpRight,
+  BarChart3,
   CheckCircle2,
+  FileDown,
   PlayCircle,
   RefreshCw,
   XCircle,
 } from 'lucide-react';
+import {
+  exportLibraryOverdueExcel,
+  exportLibraryStatisticsExcel,
+} from '@/features/diem/excelTransfer';
 import {
   COPY_CONDITION_LABELS,
   LOAN_STATUS_COLORS,
@@ -74,6 +80,8 @@ export const LibrarianCirculationPanel: React.FC = () => {
   // Báo mất sách
   const [lostTarget, setLostTarget] = useState<PhysicalLoanDto | null>(null);
   const [lostNotes, setLostNotes] = useState('');
+  const [exportingOverdue, setExportingOverdue] = useState(false);
+  const [exportingStats, setExportingStats] = useState(false);
 
   const dashboardQuery = useQuery({
     queryKey: ['library-admin', 'dashboard'],
@@ -231,14 +239,58 @@ export const LibrarianCirculationPanel: React.FC = () => {
         size="small"
         style={{ borderRadius: 8, background: '#F8FAFC', border: '1px solid #D9E1EA' }}
         extra={
-          <Button
-            size="small"
-            icon={<PlayCircle size={14} />}
-            loading={maintenanceMutation.isPending}
-            onClick={() => maintenanceMutation.mutate()}
-          >
-            Chạy tác vụ kiểm tra quá hạn hằng ngày
-          </Button>
+          <Space wrap>
+            <Button
+              size="small"
+              icon={<FileDown size={14} />}
+              loading={exportingOverdue}
+              onClick={async () => {
+                if (exportingOverdue) return;
+                setExportingOverdue(true);
+                try {
+                  const { filename } = await exportLibraryOverdueExcel();
+                  void message.success(`Đã xuất danh sách quá hạn: ${filename}`);
+                } catch (err) {
+                  void message.error(
+                    err instanceof Error ? err.message : 'Không thể xuất danh sách quá hạn.'
+                  );
+                } finally {
+                  setExportingOverdue(false);
+                }
+              }}
+            >
+              Xuất danh sách quá hạn
+            </Button>
+            <Button
+              size="small"
+              icon={<BarChart3 size={14} />}
+              loading={exportingStats}
+              onClick={async () => {
+                if (exportingStats) return;
+                setExportingStats(true);
+                try {
+                  const { filename } = await exportLibraryStatisticsExcel();
+                  void message.success(`Đã xuất thống kê thư viện: ${filename}`);
+                } catch (err) {
+                  void message.error(
+                    err instanceof Error ? err.message : 'Không thể xuất thống kê thư viện.'
+                  );
+                } finally {
+                  setExportingStats(false);
+                }
+              }}
+            >
+              Xuất thống kê thư viện
+            </Button>
+            <Button
+              size="small"
+              icon={<PlayCircle size={14} />}
+              loading={maintenanceMutation.isPending}
+              onClick={() => maintenanceMutation.mutate()}
+            >
+              Chạy tác vụ kiểm tra quá hạn hằng ngày
+            </Button>
+          </Space>
         }
         title="Tổng quan hoạt động Thư viện"
       >

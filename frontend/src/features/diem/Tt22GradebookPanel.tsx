@@ -20,11 +20,30 @@ import {
   Upload,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { CheckCircle2, FilePenLine, Lock, PlayCircle, PlusCircle, RotateCcw, Save, Unlock } from 'lucide-react';
+import {
+  CheckCircle2,
+  Download,
+  FileDown,
+  FilePenLine,
+  FileUp,
+  Lock,
+  PlayCircle,
+  PlusCircle,
+  RotateCcw,
+  Save,
+  Unlock,
+} from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { attendanceApi } from '@/api/attendance';
 import { ApiError } from '@/types/api';
 import { diemApi } from './api';
+import { ExcelImportModal } from './ExcelImportModal';
+import {
+  confirmGradebookImportExcel,
+  downloadGradebookTemplateExcel,
+  exportGradebookExcel,
+  previewGradebookImportExcel,
+} from './excelTransfer';
 import {
   ABSENCE_TYPE_COLORS,
   ABSENCE_TYPE_LABELS,
@@ -82,6 +101,9 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
   const [actionError, setActionError] = useState<Error | null>(null);
   const [reopenOpen, setReopenOpen] = useState(false);
   const [reopenReason, setReopenReason] = useState('');
+  const [importOpen, setImportOpen] = useState(false);
+  const [exportingExcel, setExportingExcel] = useState(false);
+  const [downloadingTpl, setDownloadingTpl] = useState(false);
 
   const [changeTarget, setChangeTarget] = useState<{
     studentName: string;
@@ -699,6 +721,72 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
               </Button>
             )}
 
+            {book.status !== 'UNINITIALIZED' && (
+              <Button
+                icon={<FileDown size={14} />}
+                loading={exportingExcel}
+                onClick={async () => {
+                  if (exportingExcel) return;
+                  setExportingExcel(true);
+                  try {
+                    const { filename } = await exportGradebookExcel(classId, subjectId, termId);
+                    void message.success(`Đã tải tệp sổ điểm: ${filename}`);
+                  } catch (err) {
+                    setActionError(err instanceof Error ? err : new Error(String(err)));
+                  } finally {
+                    setExportingExcel(false);
+                  }
+                }}
+              >
+                Xuất Excel
+              </Button>
+            )}
+
+            {book.status !== 'UNINITIALIZED' &&
+              (book.permissions.canEditScores ||
+                hasAnyRole(['giao_vu', 'principal', 'hieu_truong', 'pho_hieu_truong'])) && (
+                <Button
+                  icon={<Download size={14} />}
+                  loading={downloadingTpl}
+                  onClick={async () => {
+                    if (downloadingTpl) return;
+                    setDownloadingTpl(true);
+                    try {
+                      const { filename } = await downloadGradebookTemplateExcel(
+                        classId,
+                        subjectId,
+                        termId
+                      );
+                      void message.success(`Đã tải tệp mẫu nhập điểm: ${filename}`);
+                    } catch (err) {
+                      setActionError(err instanceof Error ? err : new Error(String(err)));
+                    } finally {
+                      setDownloadingTpl(false);
+                    }
+                  }}
+                >
+                  Tải file mẫu
+                </Button>
+              )}
+
+            {book.status === 'OPEN' && book.permissions.canEditScores && (
+              <Button
+                icon={<FileUp size={14} />}
+                onClick={() => {
+                  setActionError(null);
+                  setImportOpen(true);
+                }}
+              >
+                Nhập từ Excel
+              </Button>
+            )}
+
+            {(book.status === 'LOCKED' || book.status === 'PUBLISHED') && (
+              <Tag color="warning" style={{ margin: 0 }}>
+                Sổ đã khóa — ẩn Nhập từ Excel (điều chỉnh qua Yêu cầu sửa điểm)
+              </Tag>
+            )}
+
             {editable && (
               <>
                 {dirtyCount > 0 && (
@@ -946,6 +1034,28 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
           </Form.Item>
         </Form>
       </Modal>
+
+      <ExcelImportModal
+        open={importOpen}
+        title={`Nhập điểm từ Excel — Lớp ${book.className || classNameLabel || classId} · ${book.subjectName}`}
+        subtitle="Chọn tệp .xlsx theo mẫu xuất của trường. Hệ thống kiểm tra toàn bộ dòng (điểm 0–10 tối đa 1 chữ số thập phân, V (P)/V (K), quy tắc thi bù Lần 2) trước khi cho phép xác nhận nhập."
+        identifierColumnTitle="Mã HS"
+        labelColumnTitle="Họ và tên học sinh"
+        summaryColumnTitle="Các cột điểm đọc từ tệp"
+        onDownloadTemplate={async () => {
+          await downloadGradebookTemplateExcel(classId, subjectId, termId);
+        }}
+        onPreview={(file) => previewGradebookImportExcel(classId, subjectId, termId, file)}
+        onConfirm={(file, preview) =>
+          confirmGradebookImportExcel(classId, subjectId, termId, file, preview)
+        }
+        onClose={() => setImportOpen(false)}
+        onSuccessReload={() => {
+          setDraftCells({});
+          setActionError(null);
+          void queryClient.invalidateQueries({ queryKey: ['diem'] });
+        }}
+      />
     </Space>
   );
 };

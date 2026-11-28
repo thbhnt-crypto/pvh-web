@@ -633,6 +633,7 @@ export function GradesPage() {
                             key={`conduct-${classId}-${termId}`}
                             classId={classId}
                             termId={termId}
+                            terms={terms.data ?? []}
                           />
                         ) : (
                           <Alert

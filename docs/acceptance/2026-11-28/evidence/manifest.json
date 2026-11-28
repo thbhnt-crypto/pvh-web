@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T03:49:11.615Z",
+  "generatedAt": "2026-11-28T06:57:52.494Z",
   "totalImages": 477,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
@@ -1629,6 +1629,66 @@
       "sha256": "fc03a0197c37f24c3e93cb17137ef1d27260a5c36ba141bb6b0a71316753657a"
     },
     {
+      "caseCode": "COT-01",
+      "step": 1,
+      "role": "R-GVBM",
+      "subsystem": "DT",
+      "fileName": "COT-01_01_R-GVBM_1440_nhap-diem-excel-loi-diem-11-chan-xac-nhan.png",
+      "relativePath": "DT/COT-01_01_R-GVBM_1440_nhap-diem-excel-loi-diem-11-chan-xac-nhan.png",
+      "url": "http://127.0.0.1:5179/portal/so-diem",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:05.571Z",
+      "sha256": "570f7f1c33d0f6b0b967830bf861789a053f6a1c9d0104ef2476b207e34b7ec3"
+    },
+    {
+      "caseCode": "COT-01",
+      "step": 2,
+      "role": "R-GVBM",
+      "subsystem": "DT",
+      "fileName": "COT-01_02_R-GVBM_1440_xem-truoc-nhap-diem-excel-hop-le.png",
+      "relativePath": "DT/COT-01_02_R-GVBM_1440_xem-truoc-nhap-diem-excel-hop-le.png",
+      "url": "http://127.0.0.1:5179/portal/so-diem",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:07.684Z",
+      "sha256": "77792dd61e37c5e6c70ad53403837353b55ee222e4f7507d32a4d63936c1ab41"
+    },
+    {
+      "caseCode": "COT-01",
+      "step": 3,
+      "role": "R-GVBM",
+      "subsystem": "DT",
+      "fileName": "COT-01_03_R-GVBM_1440_xac-nhan-nhap-diem-excel-doi-dung-diem.png",
+      "relativePath": "DT/COT-01_03_R-GVBM_1440_xac-nhan-nhap-diem-excel-doi-dung-diem.png",
+      "url": "http://127.0.0.1:5179/portal/so-diem",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:10.725Z",
+      "sha256": "0835f1afe043840ce9173b61af27e94cae8e79ef72b0c94be5ce5024cd4b7c5b"
+    },
+    {
+      "caseCode": "COT-01",
+      "step": 4,
+      "role": "R-BGH",
+      "subsystem": "DT",
+      "fileName": "COT-01_04_R-BGH_1440_so-diem-da-khoa-an-nut-nhap-excel.png",
+      "relativePath": "DT/COT-01_04_R-BGH_1440_so-diem-da-khoa-an-nut-nhap-excel.png",
+      "url": "http://127.0.0.1:5179/portal/so-diem",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:27.025Z",
+      "sha256": "ffc596c22ee093022c537bb31104ee1c212132f6be207c22a7a13de05316d1c7"
+    },
+    {
       "caseCode": "COT-C1",
       "step": 1,
       "role": "R-GVBM",
@@ -2167,6 +2227,21 @@
       },
       "timestamp": "2026-11-28T02:52:29.345Z",
       "sha256": "3db8b4a3b9ea437ae9ef431354e26b6e2b326e8d9781f26d82230fdd7051f0a3"
+    },
+    {
+      "caseCode": "RLU-01",
+      "step": 1,
+      "role": "R-GVCN",
+      "subsystem": "DT",
+      "fileName": "RLU-01_01_R-GVCN_1440_gvcn-xuat-bang-tong-ket-lop-excel.png",
+      "relativePath": "DT/RLU-01_01_R-GVCN_1440_gvcn-xuat-bang-tong-ket-lop-excel.png",
+      "url": "http://127.0.0.1:5179/portal/so-diem?tab=conduct",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:17.682Z",
+      "sha256": "e2d98a80c2a9c8875a1c5c6394aaaec970d6c7bfa95364b42e659f8de560e94e"
     },
     {
       "caseCode": "RLU-C1",
@@ -5038,6 +5113,21 @@
       "step": 1,
       "role": "R-GVU",
       "subsystem": "TB",
+      "fileName": "TKB-01_01_R-GVU_1440_giao-vu-xuat-tkb-excel-3-che-do.png",
+      "relativePath": "TB/TKB-01_01_R-GVU_1440_giao-vu-xuat-tkb-excel-3-che-do.png",
+      "url": "http://127.0.0.1:5179/portal/thoi-khoa-bieu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:34.666Z",
+      "sha256": "41ffb9a2e79253190929a49097ef0326dc57a58a0e9086ef50d57fd7b3c7ce47"
+    },
+    {
+      "caseCode": "TKB-01",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "TB",
       "fileName": "TKB-01_01_R-GVU_1440_xep-tkb-tu-dong-12-lop.png",
       "relativePath": "TB/TKB-01_01_R-GVU_1440_xep-tkb-tu-dong-12-lop.png",
       "url": "http://127.0.0.1:5373/portal/thoi-khoa-bieu",
@@ -5664,6 +5754,21 @@
       "sha256": "31455c087eddcf8b5056674b6c6457e315d5ed3eec509bdc424cfc6323f785d2"
     },
     {
+      "caseCode": "MUO-01",
+      "step": 1,
+      "role": "R-THU",
+      "subsystem": "TV",
+      "fileName": "MUO-01_01_R-THU_1440_xuat-danh-sach-qua-han-va-thong-ke-excel.png",
+      "relativePath": "TV/MUO-01_01_R-THU_1440_xuat-danh-sach-qua-han-va-thong-ke-excel.png",
+      "url": "http://127.0.0.1:5179/portal/thu-vien?tab=desk",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:47.972Z",
+      "sha256": "a342209795bd7378b07e87a64ef3e2147db5b9e8c4f74da7d211218b8b2dfad5"
+    },
+    {
       "caseCode": "MUO-C1",
       "step": 1,
       "role": "R-HS",
@@ -5857,6 +5962,36 @@
       },
       "timestamp": "2026-11-28T02:49:29.259Z",
       "sha256": "3fdfb996bfb899d3aa8f11eef4f1bd8daf6c917535018dd83e3140b88248ce14"
+    },
+    {
+      "caseCode": "SAC-01",
+      "step": 1,
+      "role": "R-THU",
+      "subsystem": "TV",
+      "fileName": "SAC-01_01_R-THU_1440_xem-truoc-nhap-3-dau-sach-tu-file-mau.png",
+      "relativePath": "TV/SAC-01_01_R-THU_1440_xem-truoc-nhap-3-dau-sach-tu-file-mau.png",
+      "url": "http://127.0.0.1:5179/portal/thu-vien?tab=books",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:43.823Z",
+      "sha256": "ccba46a36ee7cd9ae4b156fc54acf44aacb914161f6a882c08dae884d6c47c33"
+    },
+    {
+      "caseCode": "SAC-01",
+      "step": 2,
+      "role": "R-THU",
+      "subsystem": "TV",
+      "fileName": "SAC-01_02_R-THU_1440_nhap-3-dau-sach-so-ban-tang-dung-12.png",
+      "relativePath": "TV/SAC-01_02_R-THU_1440_nhap-3-dau-sach-so-ban-tang-dung-12.png",
+      "url": "http://127.0.0.1:5179/portal/thu-vien?tab=books",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T06:57:45.142Z",
+      "sha256": "7f243c43701b3c60801f6c75eaf89d6d73180505317466c6464e3b9efa1cc848"
     },
     {
       "caseCode": "SAC-C1",
@@ -7312,6 +7447,21 @@
       },
       "timestamp": "2026-11-28T02:39:45.588Z",
       "sha256": "e4268e282d7fffb253df1b9803839d27c85bf4af729a6a505141bdead94b00e5"
+    },
+    {
+      "caseCode": "UI-07",
+      "step": 1,
+      "role": "R-THU",
+      "subsystem": "UI",
+      "fileName": "UI-07_01_R-THU_390_hop-thoai-nhap-excel-di-dong-390px.png",
+      "relativePath": "UI/UI-07_01_R-THU_390_hop-thoai-nhap-excel-di-dong-390px.png",
+      "url": "http://127.0.0.1:5179/portal/thu-vien?tab=books",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T06:57:52.491Z",
+      "sha256": "00561918da9dae4e1efe16c66a7b3853dea29891bfe3bccbe90e8b492f1b35f2"
     }
   ]
 }

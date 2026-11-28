@@ -20,9 +20,14 @@ import {
   Typography,
   message,
 } from 'antd';
-import { CalendarRange, CheckCircle2, Play, Send, ShieldAlert, Sparkles } from 'lucide-react';
+import { CalendarRange, CheckCircle2, FileDown, Play, Send, ShieldAlert, Sparkles } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
+import {
+  exportPublishedTimetableExcel,
+  exportTimetableVersionExcel,
+  type TimetableExportMode,
+} from '@/features/diem/excelTransfer';
 import { timetableApi } from './api';
 import { TimetableWeeklyGrid } from './TimetableWeeklyGrid';
 import { TimetableConfigPanel } from './TimetableConfigPanel';
@@ -180,6 +185,11 @@ export const TimetablePage: React.FC = () => {
 
   const [actionError, setActionError] = useState<string | null>(null);
   const [generateOpen, setGenerateOpen] = useState(false);
+  const [exportMode, setExportMode] = useState<TimetableExportMode>('CLASS');
+  const [exportingTkb, setExportingTkb] = useState(false);
+  const canExportPublishedTkb =
+    isManagerOrLeadership ||
+    hasAnyRole(['teacher', 'gv_bomon', 'gv_chunhiem', 'to_truong', 'to_pho']);
   const [generateForm] = Form.useForm<{
     name: string;
     seed: number;
@@ -397,6 +407,47 @@ export const TimetablePage: React.FC = () => {
                           </Space>
 
                           <Space wrap>
+                            {activeVersionId && (
+                              <>
+                                <Select<TimetableExportMode>
+                                  aria-label="Kiểu xuất Excel thời khóa biểu"
+                                  style={{ width: 185 }}
+                                  value={exportMode}
+                                  onChange={setExportMode}
+                                  options={[
+                                    { value: 'CLASS', label: 'Xuất theo lớp' },
+                                    { value: 'TEACHER', label: 'Xuất theo giáo viên' },
+                                    { value: 'SCHOOL', label: 'Tổng hợp toàn trường' },
+                                  ]}
+                                />
+                                <Button
+                                  icon={<FileDown size={15} />}
+                                  loading={exportingTkb}
+                                  onClick={async () => {
+                                    if (!activeVersionId || exportingTkb) return;
+                                    setExportingTkb(true);
+                                    setActionError(null);
+                                    try {
+                                      const { filename } = await exportTimetableVersionExcel(
+                                        activeVersionId,
+                                        exportMode
+                                      );
+                                      void message.success(`Đã xuất Thời khóa biểu: ${filename}`);
+                                    } catch (err) {
+                                      setActionError(
+                                        err instanceof Error
+                                          ? err.message
+                                          : 'Không thể xuất Thời khóa biểu ra Excel.'
+                                      );
+                                    } finally {
+                                      setExportingTkb(false);
+                                    }
+                                  }}
+                                >
+                                  Xuất Excel
+                                </Button>
+                              </>
+                            )}
                             {(isGiaoVu || currentVersion?.permissions.canEdit) && (
                               <Button
                                 type="primary"
@@ -704,6 +755,51 @@ export const TimetablePage: React.FC = () => {
                       <Tag color="default">Chưa có phiên bản công bố trong học kỳ này</Tag>
                     )}
                   </Space>
+
+                  {canExportPublishedTkb && myTimetableQuery.data?.data.version && termId && (
+                    <Space wrap>
+                      <Select<TimetableExportMode>
+                        aria-label="Kiểu xuất Excel thời khóa biểu công bố"
+                        style={{ width: 185 }}
+                        value={exportMode}
+                        onChange={setExportMode}
+                        options={[
+                          { value: 'TEACHER', label: 'Xuất theo giáo viên' },
+                          { value: 'CLASS', label: 'Xuất theo lớp' },
+                          { value: 'SCHOOL', label: 'Tổng hợp toàn trường' },
+                        ]}
+                      />
+                      <Button
+                        icon={<FileDown size={15} />}
+                        loading={exportingTkb}
+                        onClick={async () => {
+                          if (!termId || exportingTkb) return;
+                          setExportingTkb(true);
+                          setActionError(null);
+                          try {
+                            const { filename } = await exportPublishedTimetableExcel(
+                              termId,
+                              exportMode,
+                              !isManagerOrLeadership && exportMode === 'TEACHER'
+                                ? { teacherId: user?.id }
+                                : undefined
+                            );
+                            void message.success(`Đã xuất Thời khóa biểu công bố: ${filename}`);
+                          } catch (err) {
+                            setActionError(
+                              err instanceof Error
+                                ? err.message
+                                : 'Không thể xuất Thời khóa biểu ra Excel.'
+                            );
+                          } finally {
+                            setExportingTkb(false);
+                          }
+                        }}
+                      >
+                        Xuất Excel
+                      </Button>
+                    </Space>
+                  )}
                 </div>
 
                 {isGuardian && guardianLinksQuery.isSuccess && verifiedChildren.length === 0 && (

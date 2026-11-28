@@ -16,9 +16,10 @@ import {
   message,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { Award, CheckSquare, FileSpreadsheet } from 'lucide-react';
+import { Award, CheckSquare, FileDown, FileSpreadsheet } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { diemApi } from './api';
+import { exportClassSummaryExcel, type ClassSummaryExportScope } from './excelTransfer';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -35,14 +36,22 @@ import type { ClassStudentTermResultRow, CommentGrade, Tt22Level } from './types
 export interface ClassConductSummaryPanelProps {
   classId: number;
   termId: number;
+  terms?: Array<{ id: number; termNumber?: number; name: string }>;
 }
 
 export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> = ({
   classId,
   termId,
+  terms = [],
 }) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+
+  const currentTermNumber = terms.find((t) => t.id === termId)?.termNumber;
+  const [exportScope, setExportScope] = useState<ClassSummaryExportScope>(
+    currentTermNumber === 2 ? 'HK2' : 'HK1'
+  );
+  const [exportingSummary, setExportingSummary] = useState(false);
 
   const [editingStudent, setEditingStudent] = useState<ClassStudentTermResultRow | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -213,6 +222,56 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
     <Card
       title={`Bảng tổng kết học tập & rèn luyện lớp ${view?.className ?? ''}`}
       style={{ borderRadius: 8, border: '1px solid #D9E1EA' }}
+      extra={
+        <Space wrap>
+          <Select<ClassSummaryExportScope>
+            aria-label="Chọn kỳ xuất bảng tổng kết lớp"
+            size="small"
+            style={{ width: 135 }}
+            value={exportScope}
+            onChange={setExportScope}
+            options={[
+              { value: 'HK1', label: 'Học kỳ I' },
+              { value: 'HK2', label: 'Học kỳ II' },
+              { value: 'YEAR', label: 'Cả năm học' },
+            ]}
+          />
+          <Button
+            size="small"
+            type="primary"
+            ghost
+            icon={<FileDown size={14} />}
+            loading={exportingSummary}
+            onClick={async () => {
+              if (exportingSummary) return;
+              setExportingSummary(true);
+              setActionError(null);
+              try {
+                const targetTermId =
+                  exportScope === 'HK1'
+                    ? (terms.find((t) => t.termNumber === 1)?.id ?? termId)
+                    : exportScope === 'HK2'
+                      ? (terms.find((t) => t.termNumber === 2)?.id ?? termId)
+                      : undefined;
+                const { filename } = await exportClassSummaryExcel(
+                  classId,
+                  exportScope,
+                  targetTermId
+                );
+                void message.success(`Đã xuất bảng tổng kết lớp: ${filename}`);
+              } catch (err) {
+                setActionError(
+                  err instanceof Error ? err.message : 'Không thể xuất bảng tổng kết lớp ra Excel.'
+                );
+              } finally {
+                setExportingSummary(false);
+              }
+            }}
+          >
+            Xuất bảng tổng kết
+          </Button>
+        </Space>
+      }
     >
       {query.error && (
         <Alert
