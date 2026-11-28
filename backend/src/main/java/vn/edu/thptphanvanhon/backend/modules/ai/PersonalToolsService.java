@@ -650,14 +650,16 @@ public class PersonalToolsService {
                 "hoc ba", "nam truoc", "nam hoc truoc", "nam ngoai", "2025-2026", "2024-2025", "2025 2026", "2024 2025",
                 "xep loai nam truoc", "danh hieu nam truoc")
                 && !AiTextUtils.containsAny(norm,
-                "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh", "di tre")) {
+                "vang", "nghi hoc", "nghi bao nhieu", "nghi may", "nghi buoi", "so buoi nghi", "buoi nghi",
+                "chuyen can", "diem danh", "di tre")) {
             recordPersonalReadAudit(viewer, "STUDENT_TRANSCRIPT", targetStudentId);
             return Optional.of(answerStudentTranscript(targetStudentId, stuLabel, viewer));
         }
 
         // (3) Chuyên cần / Số buổi vắng / Điểm danh (đặt trước nhánh "diem" để "điểm danh" không bị bắt nhầm sang điểm số)
         if (AiTextUtils.containsAny(norm,
-                "vang", "nghi hoc", "nghi bao nhieu", "nghi may buoi", "chuyen can", "diem danh", "di tre")) {
+                "vang", "nghi hoc", "nghi bao nhieu", "nghi may", "nghi buoi", "so buoi nghi", "buoi nghi",
+                "chuyen can", "diem danh", "di tre")) {
             recordPersonalReadAudit(viewer, "STUDENT_ATTENDANCE", targetStudentId);
             return Optional.of(answerStudentAttendance(norm, targetStudentId, stuLabel, curYear, viewer));
         }
@@ -1940,8 +1942,10 @@ public class PersonalToolsService {
             return true;
         }
         boolean hasRuleWord = AiTextUtils.containsAny(norm,
-                "thong tu 22", "dieu 6", "dieu 7", "dieu 8", "dieu 9", "dieu 12", "dieu 13", "dieu 15",
-                "dieu le", "cong thuc tinh", "dieu kien len lop", "dieu kien hoc sinh xuat sac",
+                "thong tu 22", "thong tu 15", "thong tu 89", "dieu 6", "dieu 7", "dieu 8", "dieu 9",
+                "dieu 12", "dieu 13", "dieu 14", "dieu 15", "dieu 16",
+                "dieu le", "si so toi da", "sinh hoat to chuyen mon",
+                "cong thuc tinh", "dieu kien len lop", "dieu kien hoc sinh xuat sac",
                 "dieu kien dat hoc sinh", "dieu kien xet danh hieu", "quy dinh muon", "thoi han muon",
                 "noi quy", "quy che lam viec", "quy trinh tiep nhan", "ho so mot cua", "hanh chinh mot cua",
                 "dia chi truong", "thong tin lien he", "tuyen sinh lop 10", "nhap diem thi bu", "thi bu lan 2");
