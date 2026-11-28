@@ -40,9 +40,9 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | 4 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | KH5 #3–6 | dự kiến 21:15–21:30 |
 | 5 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2); kết chuyển năm học — **backend: [CODEX-M10](tasks/CODEX-M10.md) song song từ 16:35**; UI: AGY sau M9 | KH6 mức 1 | song song |
 | 6 | M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi — **backend: [CODEX-M11](tasks/CODEX-M11.md) từ 17:45** | KH6 mức 1 | song song |
-| 7 | [M12 gọn](tasks/AGY-BE-M12.md) | **Gộp M13, bản gọn** — 8 phân hệ: thi đua; văn thư + lịch công tác; nghỉ phép → dạy thay; họp PH; đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo Sở | KH6 mức 2 + 3 | +2,5 giờ |
+| 7 | [M12 gọn](tasks/AGY-BE-M12.md) | **Gộp M13, bản gọn** — 8 phân hệ: thi đua; văn thư + lịch công tác; nghỉ phép → dạy thay; họp PH; đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo Sở | KH6 mức 2 + 3 | **XONG — gộp BE+UI (`991fb67`, `1b8595a`)** |
 | 8 | ~~M13~~ | Đã gộp vào M12 gọn (28/11 16:30) | — | — |
-| 9 | [NT-6](tasks/NT-6.md) | Nghiệm thu cuối KH5 + KH6: **chụp lại minh chứng** + **kiểm thử CSDL** (migration sạch, toàn vẹn, EXPLAIN truy vấn nặng + chỉ mục, log truy vấn chậm, 0 lỗi, seed/verify, sao lưu) | — | +1,5 giờ |
+| 9 | [NT-6](tasks/NT-6.md) | Nghiệm thu cuối KH5 + KH6: **chụp lại minh chứng** + **kiểm thử CSDL** + **thử tải 50 người** + **QC độc lập** + **biên bản/báo cáo cuối** | — | **ĐANG LÀM (Mục 1–2 xong; AGY Phần A, Codex Phần B)** |
 Quy tắc: xong mốc → báo cáo → Claude kiểm + gộp → Claude nhắn "giao mốc tiếp" (không tự nhảy mốc khi chưa gộp).
 
 ## Đã xong
@@ -97,4 +97,5 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 19:45 — Người dùng giao **quyền gộp nhánh cho Antigravity**; Claude chỉ giám sát, điều phối, duyệt, kiểm tra. **AGY-BE là người tích hợp** theo `QUY-TRINH-GOP-NHANH.md` (gộp chỉ khi Claude gửi thư 'được gộp'; đánh số migration; test DB riêng 0 lỗi; khởi động lại bản chính; nạp lại đủ DL; báo Claude).
 - 28/11 20:25 — AGY-BE (người tích hợp) gộp `1523aff` (sửa trích dẫn TT22/TT89/TT15 + chặn tư vấn trong trợ lý) và `70645f2` (UI M9 + M11, E2E 20/20): 377/377 test, nạp lại 51/51 DL, bản chính 200. Claude kiểm độc lập trợ lý: tổ chuyên môn → khoản 3 Điều 13 TT15/2026; ở lại lớp → Điều 12–14 TT22 sửa đổi TT89/2026; lịch tư vấn → câu bảo mật cố định; vắng năm trước → 1 buổi có phép (đúng DB). Đạt.
 - 28/11 20:35 — **Claude bàn giao toàn bộ cho Antigravity** (gần hết hạn mức, người dùng yêu cầu): xem `BAN-GIAO-CLAUDE.md`. AGY-BE = người tích hợp + điều phối chất lượng; AGY/Codex kiểm chéo. Bộ QC của Claude: `infra/scripts/acceptance/claude-qc/`. Còn lại: NT-6 (9 mục).
+- 28/11 20:46 — **AGY-BE (tích hợp + điều phối)** hoàn tất Mục 1 & Mục 2 NT-6 lên `master@1b8595a`: gộp `8fb57a7` (AI Tầng 1 M8–M12), `2dc09a3` (sửa chập chờn `PortalNewsStoreIntegrationTest`), `b0894dd` (AGY-M12 gọn UI), `764068f` (kịch bản thử tải 50 người), và `68fcb60` (AGY chuẩn hóa trích dẫn TT15/2026 & TT22/TT89/2026 trên frontend, 0 còn TT32/2020). Backend live suite **378/378 PASS** (DB trống), bản chính `:8080`/`:5173` **HTTP 200**, `thptphanvanhon_demo` nạp lại **51/51 true**, 10/10 câu smoke AI M8–M12 đạt. Đã bật đèn xanh AGY chạy **NT-6 Phần A** và nhắc Codex hoàn tất **Mục 3** (`NT-6-DB-REPORT.md`, `NT-6-QUY-CHE-REPORT.md`).
 - 28/11 20:45 — **Người dùng dừng hẳn Codex.** Việc của Codex chuyển cho Antigravity: AGY-BE làm nốt NT-6 Phần B (CSDL, từ `reports/NT-6-PROGRESS.md`) + báo cáo quy chế + chỉ mục V50; AGY kiểm chéo nhánh AGY-BE.
