@@ -98,6 +98,8 @@ erDiagram
 - Điểm trung bình môn học kỳ: **ĐTBmhk = (ΣĐĐGtx + 2·ĐĐGgk + 3·ĐĐGck) / (số ĐĐGtx + 5)**, làm tròn 1 chữ số thập phân.
 - Điểm trung bình môn cả năm: **ĐTBmcn = (ĐTBmhkI + 2·ĐTBmhkII) / 3**.
 - **Thi bù:** vắng GK/CK có phép → được kiểm tra bù (lần 2 thay lần 1); vắng không phép không kiểm tra bù → 0 điểm. Ô thi bù chỉ mở khi lần 1 vắng.
+- **Điều chỉnh mức (Điều 9 khoản 3):** nếu mức học tập học kỳ/cả năm bị thấp xuống từ 02 mức trở lên so với mức Tốt/Khá chỉ do kết quả của duy nhất 01 môn thì được điều chỉnh lên mức liền kề (`oneSubjectAdjustmentGap = 2`).
+- **Lên lớp (Điều 12–13):** rèn luyện Chưa đạt → rèn luyện trong hè; học tập Chưa đạt → kiểm tra lại; cả hai Chưa đạt → rèn luyện trong hè và kiểm tra lại; nghỉ quá 45 buổi → ở lại lớp.
 - Môn nhận xét chỉ có **Đạt / Chưa đạt**. Mức học tập, rèn luyện (Tốt/Khá/Đạt/Chưa đạt), danh hiệu (HS Xuất sắc/Giỏi), lên lớp/rèn luyện hè/kiểm tra lại/ở lại lấy ngưỡng từ `grading_rules` (có ngày hiệu lực, đổi được khi có văn bản mới).
 
 ```mermaid

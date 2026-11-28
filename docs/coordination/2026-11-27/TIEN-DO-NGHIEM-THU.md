@@ -65,7 +65,7 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 
 ## Tóm tắt
 - Trên 61 tiêu chí KH3: ✅ 16 · 🟡 43 (đã làm xong phần lõi; còn ảnh minh chứng / kiểm khi nghiệm thu ở đợt 6) · 🔧 1 (TH-10, AGY-BE-M6) · ⬜ 1 (DT-03 cần thầy cô).
-- **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
+- **Thư viện:** giao diện React, dữ liệu qua Java, chuyển hẳn sang `/thu-vien-so/*` (tắt Node + Python) và sách giấy/thẻ/mượn trả **đều đã xong** (28/11); còn ảnh minh chứng đợt 6.
 
 ## Dữ liệu bản chính (V35, 07:30)
 DL-01..18 đạt: 504 HS đang học, 336 đã tốt nghiệp, 52 cán bộ, 252 PH, 142.477 dòng điểm, 696 tiết TKB, 300 đầu sách/1.000 bản, 562 thẻ, 420 lượt mượn giấy, 600 lượt mượn số, 17.054 câu VNHSGE, 32 đề GV, 1.512 lượt làm bài.
