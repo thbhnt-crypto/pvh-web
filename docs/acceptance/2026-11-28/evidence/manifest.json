@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T06:57:52.494Z",
+  "generatedAt": "2026-11-28T08:34:05.736Z",
   "totalImages": 477,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
@@ -5289,6 +5289,111 @@
       "sha256": "58e6536e2622782c3af6e0177b9166cf9ad521bcec496547da81d416bab3b555"
     },
     {
+      "caseCode": "AI-01",
+      "step": 1,
+      "role": "R-HS",
+      "subsystem": "TBA",
+      "fileName": "AI-01_01_R-HS_1440_nut-noi-tro-ly-ai-hoc-sinh-hoi-tkb.png",
+      "relativePath": "TBA/AI-01_01_R-HS_1440_nut-noi-tro-ly-ai-hoc-sinh-hoi-tkb.png",
+      "url": "http://127.0.0.1:5179/portal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:33:37.427Z",
+      "sha256": "b206ec11b979857757d9b16d1fdcaee0eb08417a77f82cf28f04e6a2bef097c8"
+    },
+    {
+      "caseCode": "AI-01",
+      "step": 2,
+      "role": "R-HS",
+      "subsystem": "TBA",
+      "fileName": "AI-01_02_R-HS_1440_hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu.png",
+      "relativePath": "TBA/AI-01_02_R-HS_1440_hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:33:40.429Z",
+      "sha256": "0d3d35f57e559edf1c55a7838cc564e549a2f7cdaef919f2662bac3163b9853d"
+    },
+    {
+      "caseCode": "AI-02",
+      "step": 1,
+      "role": "R-HS",
+      "subsystem": "TBA",
+      "fileName": "AI-02_01_R-HS_1440_hoc-sinh-hoi-diem-ban-khac-bi-tu-choi.png",
+      "relativePath": "TBA/AI-02_01_R-HS_1440_hoc-sinh-hoi-diem-ban-khac-bi-tu-choi.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:33:41.394Z",
+      "sha256": "c0993f47ad7c7e217a8157b002b294749e60732d37d34d6f63c7fd79eb15699b"
+    },
+    {
+      "caseCode": "AI-03",
+      "step": 1,
+      "role": "R-GV",
+      "subsystem": "TBA",
+      "fileName": "AI-03_01_R-GV_1440_giao-vien-hoi-lich-day-hom-nay.png",
+      "relativePath": "TBA/AI-03_01_R-GV_1440_giao-vien-hoi-lich-day-hom-nay.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:33:46.682Z",
+      "sha256": "461ab930d2843180062f7483ab3e62b234ef0d66008bb657cee4ab0cdc2f8c34"
+    },
+    {
+      "caseCode": "AI-04",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TBA",
+      "fileName": "AI-04_01_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png",
+      "relativePath": "TBA/AI-04_01_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:33:52.012Z",
+      "sha256": "b565c0116c1e8ad218ccc9f8882ed880ebcfb9e614a54412eff17809076f92db"
+    },
+    {
+      "caseCode": "AI-05",
+      "step": 1,
+      "role": "R-KHACH",
+      "subsystem": "TBA",
+      "fileName": "AI-05_01_R-KHACH_1440_khach-hoi-thong-tin-tuyen-sinh-lop-10.png",
+      "relativePath": "TBA/AI-05_01_R-KHACH_1440_khach-hoi-thong-tin-tuyen-sinh-lop-10.png",
+      "url": "http://127.0.0.1:5179/dich-vu-cong",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:33:55.491Z",
+      "sha256": "bf729396c39525ce888a8d88322f36bc4180aac95b036a549ed984eee80fd066"
+    },
+    {
+      "caseCode": "AI-06",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TBA",
+      "fileName": "AI-06_01_R-BGH_1440_khong-khoa-api-tra-loi-tang-2-dieu-15-khong-nhan-gemini.png",
+      "relativePath": "TBA/AI-06_01_R-BGH_1440_khong-khoa-api-tra-loi-tang-2-dieu-15-khong-nhan-gemini.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T08:34:05.732Z",
+      "sha256": "2f1a75566e34ded92ea8f3a68d3babd8f011990394f956701e93476a2a8a9f1a"
+    },
+    {
       "caseCode": "TBA-P1",
       "step": 1,
       "role": "R-KH",
@@ -7462,6 +7567,36 @@
       },
       "timestamp": "2026-11-28T06:57:52.491Z",
       "sha256": "00561918da9dae4e1efe16c66a7b3853dea29891bfe3bccbe90e8b492f1b35f2"
+    },
+    {
+      "caseCode": "UI-08",
+      "step": 1,
+      "role": "R-HS",
+      "subsystem": "UI",
+      "fileName": "UI-08_01_R-HS_390_nut-noi-tro-ly-ai-di-dong-390px.png",
+      "relativePath": "UI/UI-08_01_R-HS_390_nut-noi-tro-ly-ai-di-dong-390px.png",
+      "url": "http://127.0.0.1:5179/portal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T08:33:58.846Z",
+      "sha256": "c0ef5f6a12f6e59d92f1cdf5dfca37aadf915aa11b56446559fdf63808ea8da5"
+    },
+    {
+      "caseCode": "UI-08",
+      "step": 2,
+      "role": "R-HS",
+      "subsystem": "UI",
+      "fileName": "UI-08_02_R-HS_390_khung-chat-tro-ly-ai-di-dong-390px.png",
+      "relativePath": "UI/UI-08_02_R-HS_390_khung-chat-tro-ly-ai-di-dong-390px.png",
+      "url": "http://127.0.0.1:5179/portal/tro-ly-ai",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T08:34:01.093Z",
+      "sha256": "42775e2777b602a530c9ee7d8d6b6ed1130157d7122eb0ae067d73d247d0b74a"
     }
   ]
 }

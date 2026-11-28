@@ -1,67 +1,50 @@
-# AGY-MAI — Giao diện Trợ lý AI Nhà trường (3 tầng, bảng dữ liệu, trích dẫn nguồn & nút nổi)
-Trạng thái: DONE
-Nhánh: `agy/work` (gộp sạch `master` mới nhất, 0 xung đột)
+# AGY-MAI — Giao diện Trợ lý AI Nhà trường (3 tầng, SafeAiMarkdown, bảng dữ liệu, trích dẫn nguồn & nút nổi)
+Trạng thái: DONE (đã cập nhật đầy đủ phản hồi QC sớm `15:03`)
+Nhánh: `agy/work` (gộp sạch `master` mới nhất `0dc6115`, 0 xung đột)
 
-## 1. Đã làm (bám sát `tasks/AGY-MAI.md`, `contracts/AI-ASSISTANT-API.md` & 6 điều kiện duyệt của Claude)
+## 1. Đã làm (bám sát `tasks/AGY-MAI.md`, `contracts/AI-ASSISTANT-API.md`, 6 điều kiện duyệt & QC sớm `15:03`)
 
-1. **Khung hội thoại Trợ lý AI 3 tầng (`frontend/src/features/tro-ly-ai/SchoolAiChatPanel.tsx` & `api.ts`)**:
-   - **Lịch sử hội thoại trong phiên (`HttpSession`)**: Tự động khôi phục các lượt hỏi–đáp gần nhất từ `GET /api/v1/ai/suggestions` khi người dùng chuyển trang hoặc mở ngăn kéo nổi; hỗ trợ nút **"Xóa hội thoại"** (`DELETE /api/v1/ai/conversation`).
+1. **Bộ hiển thị Markdown an toàn chống XSS (`frontend/src/features/tro-ly-ai/SafeAiMarkdown.tsx`)**:
+   - Xử lý triệt để mục #3 của `qc-som-mai`: chuyển đổi an toàn tập con Markdown (`**in đậm**`, `*in nghiêng*`, `` `mã nội tuyến` ``, tiêu đề `#..####`, danh sách `- / * / •` và `1. / 2.`, xuống dòng) thành cây React Elements thuần túy (**`0` `dangerouslySetInnerHTML`**), tuyệt đối không còn lộ ký tự `**` thô trên giao diện và miễn nhiễm 100% với XSS (`<script>`, `<img onerror>` chỉ hiển thị dạng văn bản thường).
+
+2. **Khung hội thoại Trợ lý AI 3 tầng (`frontend/src/features/tro-ly-ai/SchoolAiChatPanel.tsx` & `api.ts`)**:
+   - **Lịch sử hội thoại trong phiên (`HttpSession`)**: Tự động khôi phục các lượt hỏi–đáp gần nhất từ `GET /api/v1/ai/suggestions` khi chuyển trang hoặc mở ngăn kéo nổi; hỗ trợ nút **"Xóa hội thoại"** (`DELETE /api/v1/ai/conversation`).
    - **Trạng thái đang trả lời (`loading`) & Chống gửi đúp**: Hiển thị bong bóng câu hỏi vừa gửi kèm chỉ báo `Spin` *"Trợ lý đang tra cứu dữ liệu và tổng hợp câu trả lời..."* (`role="status"`), khóa đồng bộ nút gửi bằng `useRef`.
-   - **Câu hỏi gợi ý theo đúng vai trò** (từ API `suggestions` kết hợp bộ gợi ý chuẩn cho từng nhóm vai trò):
-     - Học sinh: *"Hôm nay em học gì?"*, *"Điểm Toán của em?"*, *"Sách em mượn khi nào hết hạn?"*, *"Em nghỉ bao nhiêu buổi từ đầu năm?"*...
-     - Phụ huynh (có bộ chọn con đã xác minh `VERIFIED` truyền `studentId`): *"Hôm nay con tôi học những môn gì?"*, *"Điểm các môn đã công bố của con tôi?"*...
-     - Giáo viên / GVCN: *"Lịch dạy hôm nay"*, *"Lớp chủ nhiệm hôm nay ai vắng?"*, *"Sổ điểm nào của tôi chưa khóa hoặc chưa công bố?"*...
-     - Ban Giám hiệu / Giáo vụ: *"Tỉ lệ chuyên cần tuần này"*, *"Tổng quan sĩ số và thời khóa biểu toàn trường?"*...
-     - Thủ thư: *"Hiện có bao nhiêu lượt mượn sách quá hạn?"*, *"Có bao nhiêu yêu cầu mượn sách đang chờ duyệt?"*...
-     - Khách công khai (`publicView` trên cổng công khai `/public/ai/suggestions` & `/public/ai/ask`): Chỉ hiển thị câu hỏi công khai (tuyển sinh lớp 10, liên hệ, thư viện số, thủ tục một cửa); khi hỏi dữ liệu cá nhân nhận `AUTH_REQUIRED` kèm nút điều hướng sang `/login` (hoặc `/portal/tro-ly-ai` nếu đã có phiên đăng nhập).
-   - **Nhãn cảnh báo mô hình Gemini (Điều kiện duyệt #4)**: Khi `llmUsed === true` (hoặc `answerMode === 'LLM_GEMINI'`), hiển thị rõ nhãn **`"Trả lời do mô hình Gemini tạo, có thể chưa chính xác"`** và giữ nguyên toàn bộ `citations[]` của tầng 2.
-   - **Trích dẫn nguồn bấm mở được (`citations[]`)**: Hiển thị danh sách liên kết mở tab mới (`target="_blank" rel="noopener noreferrer"`) tới bài viết cổng thông tin hoặc tài liệu quy chế gốc.
-   - **Nút sao chép & Báo lỗi thân thiện tiếng Việt**: Nút **"Sao chép"** trên từng câu trả lời (`navigator.clipboard.writeText` kèm fallback); hàm `formatFriendlyAiError` ánh xạ mọi lỗi mạng / tần suất / quyền hạn sang tiếng Việt tự nhiên, tuyệt đối không lộ mã thô (`AI_UNAVAILABLE`, `FORBIDDEN_SCOPE`, `AI_TOOL_FORBIDDEN`, `POLICY_REFUSAL`...).
-   - **Dòng ghi chú bắt buộc dưới khung nhập**: Luôn hiển thị rõ **`"Trợ lý chỉ dùng dữ liệu bạn được phép xem"`**.
+   - **Câu hỏi gợi ý theo đúng vai trò**: Học sinh, Phụ huynh (có bộ chọn con `VERIFIED`), Giáo viên/GVCN, Ban Giám hiệu/Giáo vụ, Thủ thư và Khách công khai (chỉ hiển thị câu hỏi công khai trên `/public/ai/*`; hỏi dữ liệu cá nhân trả `AUTH_REQUIRED` kèm nút điều hướng `/login` hoặc `/portal/tro-ly-ai`).
+   - **Nhãn cảnh báo mô hình Gemini**: Khi `llmUsed === true`, hiển thị rõ nhãn **`"Trả lời do mô hình Gemini tạo, có thể chưa chính xác"`** và giữ nguyên toàn bộ `citations[]` của tầng 2; khi chạy không khóa (`llmUsed === false`, Tầng 2) không hiện nhãn Gemini.
+   - **Trích dẫn nguồn bấm mở được (`citations[]`)**, nút **"Sao chép"**, báo lỗi thân thiện tiếng Việt (không lộ mã thô) và dòng ghi chú bắt buộc **`"Trợ lý chỉ dùng dữ liệu bạn được phép xem"`**.
 
-2. **Hiển thị trực quan số liệu có cấu trúc (`frontend/src/features/tro-ly-ai/StructuredAnswerBlock.tsx`)**:
-   - Hỗ trợ đầy đủ 3 định dạng `structuredData` trong hợp đồng:
-     - `TABLE`: Bảng cuộn ngang mượt (`scroll={{ x: 'max-content' }}`), không làm tràn trang trên màn hình di động `390px`.
-     - `METRICS`: Lưới thẻ chỉ số tổng hợp (`label`, `value`, `badge`).
-     - `LIST`: Danh sách mục có nhãn trạng thái.
+3. **Hiển thị trực quan số liệu có cấu trúc (`frontend/src/features/tro-ly-ai/StructuredAnswerBlock.tsx`)**:
+   - Hỗ trợ đủ 3 kiểu `TABLE` (cuộn ngang mượt trên di động `390px`), `METRICS`, `LIST`.
 
-3. **Trang cổng nội bộ & Nút nổi mở nhanh (`AiPage.tsx` & `DashboardLayout.tsx`)**:
-   - Cập nhật `frontend/src/pages/portal/AiPage.tsx`: Đặt khung hội thoại `SchoolAiChatPanel` làm trọng tâm đầu trang `/portal/tro-ly-ai`, giữ tương thích ngược component `AiChat` (phục vụ ngăn kéo công khai `AppShell`) và khối quản lý kho tri thức của BGH/Thủ thư.
-   - Cập nhật `frontend/src/components/layout/DashboardLayout.tsx`: Bổ sung nút nổi **"Trợ lý AI"** (`aria-label="Mở nhanh Trợ lý AI"`) ở góc phải dưới cổng nội bộ để mở nhanh ngăn kéo hội thoại (`width="min(520px, 100vw)"`); giữ nguyên hoàn toàn trợ lý thư viện trên trang chính công khai.
+4. **Trang cổng nội bộ & Nút nổi mở nhanh (`AiPage.tsx` & `DashboardLayout.tsx`)**:
+   - Đặt `SchoolAiChatPanel` đầu trang `/portal/tro-ly-ai` và thêm nút nổi **"Trợ lý AI"** góc phải dưới cổng nội bộ mở nhanh ngăn kéo hội thoại; giữ nguyên trợ lý thư viện trên trang chính công khai.
 
 ## 2. File đã sửa / thêm
 - `frontend/src/features/tro-ly-ai/types.ts` *(mới)*
 - `frontend/src/features/tro-ly-ai/api.ts` *(mới)*
+- `frontend/src/features/tro-ly-ai/SafeAiMarkdown.tsx` *(mới)*
 - `frontend/src/features/tro-ly-ai/StructuredAnswerBlock.tsx` *(mới)*
 - `frontend/src/features/tro-ly-ai/SchoolAiChatPanel.tsx` *(mới)*
-- `frontend/src/features/tro-ly-ai/troLyAi.test.tsx` *(mới — kiểm thử đơn vị & thành phần)*
+- `frontend/src/features/tro-ly-ai/troLyAi.test.tsx` *(mới — 4 bộ kiểm thử đơn vị & thành phần)*
 - `frontend/src/pages/portal/AiPage.tsx`
 - `frontend/src/components/layout/DashboardLayout.tsx`
+- `frontend/e2e/support/evidence.ts` *(ánh xạ mã tiêu chí KH5 & KH6: `AI -> TBA`, `SDB -> TB`, `KTT -> KT`...)*
 - `frontend/e2e/pvh-mai-assistant.spec.ts` *(mới)*
 - `frontend/playwright.pvh.config.ts`
-- Ảnh minh chứng mới trong `docs/acceptance/2026-11-28/evidence/{TBA,UI}/`:
-  - `TBA/TBA-01_01_R-HS_1440_nut-noi-tro-ly-ai-hoc-sinh-hoi-tkb.png`
-  - `TBA/TBA-01_02_R-HS_1440_hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu.png`
-  - `TBA/TBA-01_03_R-HS_1440_hoc-sinh-hoi-diem-ban-khac-bi-tu-choi.png`
-  - `TBA/TBA-02_01_R-GV_1440_giao-vien-hoi-lich-day-hom-nay.png`
-  - `TBA/TBA-03_01_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-co-nguon.png`
-  - `TBA/TBA-04_01_R-KHACH_1440_khach-hoi-thong-tin-tuyen-sinh-lop-10.png`
+- Đầy đủ bộ ảnh minh chứng chuẩn `AI-01..AI-06` & `UI-08` trong `docs/acceptance/2026-11-28/evidence/{TBA,UI}/`:
+  - `TBA/AI-01_01_R-HS_1440_nut-noi-tro-ly-ai-hoc-sinh-hoi-tkb.png`
+  - `TBA/AI-01_02_R-HS_1440_hoc-sinh-hoi-diem-va-sach-muon-dung-so-lieu.png`
+  - `TBA/AI-02_01_R-HS_1440_hoc-sinh-hoi-diem-ban-khac-bi-tu-choi.png`
+  - `TBA/AI-03_01_R-GV_1440_giao-vien-hoi-lich-day-hom-nay.png`
+  - `TBA/AI-04_01_R-BGH_1440_bgh-hoi-chuyen-can-va-quy-che-dieu-15-co-nguon.png`
+  - `TBA/AI-05_01_R-KHACH_1440_khach-hoi-thong-tin-tuyen-sinh-lop-10.png`
+  - `TBA/AI-06_01_R-BGH_1440_khong-khoa-api-tra-loi-tang-2-dieu-15-khong-nhan-gemini.png`
   - `UI/UI-08_01_R-HS_390_nut-noi-tro-ly-ai-di-dong-390px.png`
   - `UI/UI-08_02_R-HS_390_khung-chat-tro-ly-ai-di-dong-390px.png`
 
 ## 3. Kiểm tra đã chạy (lệnh + kết quả thật)
-- **Lint (`oxlint`)**:
-  - `npm run lint` → **`Found 13 warnings and 0 errors`** trên 228 tệp (`0` cảnh báo mới).
-- **Build (`tsc -b && vite build`)**:
-  - `npm run build` → **`EXIT 0`**.
-- **Vitest (`×2` liên tiếp)**:
-  - `npx vitest run` → **`Test Files 22 passed (22) | Tests 114 passed (114)`** cả 2 lượt.
-- **Playwright E2E trực tiếp (`pvh-mai-assistant.spec.ts` kết nối backend `AGY-BE-MAI` thật + PostgreSQL `thptphanvanhon_demo`)**:
-  - `npx playwright test --config=playwright.pvh.config.ts --project=msedge-desktop e2e/pvh-mai-assistant.spec.ts` → **`3 passed (47.6s)`**:
-    1. Học sinh (`demo_school_student_0338`) mở nút nổi *"Trợ lý AI"* tại `/portal` hỏi TKB → chuyển sang `/portal/tro-ly-ai` giữ nguyên phiên → hỏi điểm Toán & hạn sách thư viện trả đúng số liệu → hỏi bảng điểm học sinh lớp khác bị từ chối lịch sự (không lộ dữ liệu, không lộ mã thô) → xóa sạch lịch sử phiên.
-    2. Giáo viên (`demo_school_staff_0033`) hỏi *"Lịch dạy hôm nay"* → Ban Giám hiệu (`demo_school_staff_0043`) hỏi *"Tỉ lệ chuyên cần tuần này"* và hỏi quy chế *"Học sinh Xuất sắc theo Thông tư 22"* nhận câu trả lời chuẩn kèm liên kết trích dẫn nguồn bấm mở được.
-    3. Khách công khai trên `/dich-vu-cong` mở *"Hỏi trợ lý nhà trường"* hỏi *"Thông tin tuyển sinh lớp 10"* nhận phản hồi `200 OK` tiếng Việt → kiểm tra màn hình di động `390×844` không tràn ngang trên cả `/portal` (nút nổi) và `/portal/tro-ly-ai` (khung chat + bảng dữ liệu).
-
-## 4. Việc còn lại / rủi ro
-- Không tạo bất kỳ bản ghi nghiệp vụ thử nghiệm nào làm bẩn CSDL (lịch sử hội thoại chỉ nằm trong `HttpSession` và đã gọi `Xóa hội thoại` cuối mỗi bài E2E).
-- Nhánh `agy/work` sạch, sẵn sàng để Claude gộp `AGY-MAI` vào `master` và giao mốc tiếp theo **`AGY-M8`**.
+- **Lint (`oxlint`)**: `npm run lint` → **`Found 13 warnings and 0 errors`** trên 229 tệp.
+- **Build (`tsc -b && vite build`)**: `npm run build` → **`EXIT 0`**.
+- **Vitest (`×2` liên tiếp)**: `npx vitest run` → **`Test Files 22 passed (22) | Tests 115 passed (115)`** cả 2 lượt (gồm kiểm thử `SafeAiMarkdown` chống XSS `<script>`/`<img onerror>` và không lộ `**`).
+- **Playwright E2E (`pvh-mai-assistant.spec.ts`)**: **`4 passed (36.2s)`** (kiểm chứng đủ `AI-01..AI-06` và `UI-08` `390×844` không tràn ngang, bao gồm `AI-06` chạy với khóa rỗng trả lời Điều 15 TT22 từ Tầng 2 có trích dẫn nguồn và không hiện nhãn Gemini).
