@@ -1,6 +1,7 @@
 # Source archive & legacy SQLite data (preserved locally, never committed)
 thptphanvanhon.zip
 *.zip
+*.dump
 *.db
 *.db-wal
 *.db-shm
@@ -10,10 +11,9 @@ server/data/
 data/sqlite/
 
 # Secrets and local configuration
-.env
-.env.*
+.env*
 !.env.example
-!.env.*.example
+library-admin-access.txt
 *.pem
 *.key
 
@@ -58,6 +58,7 @@ htmlcov/
 # Logs, runtime data and model artifacts
 *.log
 logs/
+resource-cache/
 .runtime/
 tmp/
 uploads/

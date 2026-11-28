@@ -23,6 +23,19 @@ powershell -ExecutionPolicy Bypass -File infra/scripts/setup-new-machine.ps1 -Da
 powershell -ExecutionPolicy Bypass -File infra/scripts/native-demo.ps1 -Action Start -SkipBuild
 ```
 
+### Khôi phục gói dữ liệu đầy đủ (restore-bundle.ps1)
+
+Dùng ZIP và SHA256SUMS.txt do nhóm giao. Checkout đúng commit trong README.md của ZIP, chạy setup như Cách A, rồi chuẩn bị đúng revision VNHSGE tại EXAMBANK_VNHSGE_DIR theo datasets/vnhsge/README.md trong ZIP.
+
+```powershell
+$pvhBundle = 'C:\ban-giao\pvh-data-bundle-YYYYMMDD-HHmm.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath $pvhBundle
+powershell -NoProfile -ExecutionPolicy Bypass -File .\infra\scripts\release\restore-bundle.ps1 -BundlePath $pvhBundle
+```
+
+So SHA-256 với tệp đi kèm trước khi chạy restore. Kết quả phải có FINGERPRINT 100% và tất cả kiểm tra DL đạt. Trên máy đang chạy bản demo, kiểm bằng DB riêng với -TargetDb thptphanvanhon_bundletest_demo -SkipStackRestart -SkipFileCopy. Xem quy trình đầy đủ trong [Hướng dẫn cài đặt nghiệm thu](../handover/HUONG-DAN-CAI-DAT.md#5-phục-hồi-zip-và-kiểm-tra-fingerprint).
+
+
 Mở http://127.0.0.1:5173 — trang chính `/`, thư viện số `/thu-vien-so/`, cổng nội bộ `/login`. Thư Mailpit: http://127.0.0.1:8025.
 
 **Tài khoản demo** (mật khẩu chung `Demo@2026`, dữ liệu giả lập): hiệu trưởng `demo_school_staff_0043`, phó hiệu trưởng `…0044`, giáo vụ `…0046`, GV chủ nhiệm/bộ môn/tổ trưởng Toán `…0001`, tổ phó `…0002`, văn phòng `…0047`, thủ thư `…0049`, kế toán `…0050`, y tế `…0051`, giám thị `…0052`, học sinh lớp 12 `demo_school_student_0337` (đến `…0840`), học sinh đã tốt nghiệp `…0001`, phụ huynh `demo_school_guardian_0337`, admin kỹ thuật `admin` / `Admin@123456`. Danh sách đầy đủ + việc nên kiểm: `docs/acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md`.
