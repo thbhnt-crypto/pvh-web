@@ -3,7 +3,10 @@ param(
     [ValidateSet('Start','Stop','Status','Preflight')][string]$Action = 'Start',
     [string]$EnvFile = '',
     [switch]$SkipBuild,
-    [switch]$WithAI
+    [switch]$WithAI,
+    # Old school site processes (Node 8800 + Python 5180). Off by default since CLAUDE-M5:
+    # the portal HTML is served by the frontend and the library is React at /thu-vien-so/.
+    [switch]$WithLegacySchoolSite
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'native-env.ps1')
@@ -55,12 +58,13 @@ $env:SPRING_PROFILES_ACTIVE = 'demo'
 $env:MAVEN_OPTS = '-Xmx384m'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
-# School portal + library (phan-van-hon-local): Node port 8800, Python port 5180; users open them through the frontend port.
+# School portal HTML (phan-van-hon-local/web-chinh/public) is served by the frontend; library is React at /thu-vien-so/.
+# -WithLegacySchoolSite starts the old Node 8800 + Python 5180 processes for comparison only.
 $schoolRoot = Join-Path $projectRoot 'phan-van-hon-local'
 $schoolPython = Join-Path $schoolRoot '.venv/Scripts/python.exe'
 $schoolPort = [int](Get-NativeSetting 'SCHOOL_SITE_PORT' '8800')
 $libraryPort = [int](Get-NativeSetting 'SCHOOL_LIBRARY_PORT' '5180')
-if (-not (Test-Path -LiteralPath $schoolPython)) { throw 'Missing phan-van-hon-local/.venv. Run: py -3.12 -m venv phan-van-hon-local/.venv, then pip install -r phan-van-hon-local/requirements.txt.' }
+if ($WithLegacySchoolSite -and -not (Test-Path -LiteralPath $schoolPython)) { throw 'Missing phan-van-hon-local/.venv. Run: py -3.12 -m venv phan-van-hon-local/.venv, then pip install -r phan-van-hon-local/requirements.txt.' }
 $python = Join-Path $projectRoot 'ai-service/.venv/Scripts/python.exe'
 if ($WithAI -and -not (Test-Path -LiteralPath $python)) { throw 'Create ai-service/.venv and install requirements first.' }
 if (-not $WithAI -and (Get-NativeSetting 'AI_INGESTION_ENABLED' 'false') -eq 'true') { throw 'AI ingestion enabled but -WithAI is missing.' }
@@ -81,7 +85,8 @@ $ready = $check | & (Join-Path $pgBin 'psql.exe') -X -w -h $dbHost -p $dbPort -U
 if ($LASTEXITCODE -ne 0 -or $ready.Trim() -ne 't') { throw 'PostgreSQL17/pgvector preflight failed. See SETUP.md.' }
 if ($Action -eq 'Preflight') { Write-Host 'Native dependencies ready; no models loaded and no paid request made.'; return }
 if (@($records | Where-Object { Get-OwnedNativeProcess $_ }).Count) { throw 'Demo already registered. Use -Action Status or Stop first.' }
-$ports = @($backendPort,$frontendPort,$mailPort,$mailWebPort,$schoolPort,$libraryPort)
+$ports = @($backendPort,$frontendPort,$mailPort,$mailWebPort)
+if ($WithLegacySchoolSite) { $ports += @($schoolPort,$libraryPort) }
 if ($WithAI) { $ports += 8000 }
 foreach ($port in $ports) {
     if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) { throw "Port $port is occupied; no process was killed." }
@@ -129,10 +134,15 @@ try {
         Wait-DemoHttp 'http://127.0.0.1:8000/health/ready' 120
         Start-DemoProcess 'ai-worker' $python @('-m','app.worker') (Join-Path $projectRoot 'ai-service')
     }
-    $env:PUBLIC_ORIGIN = "http://127.0.0.1:$frontendPort"
-    $env:SCHOOL_SITE_PORT = "$schoolPort"
-    Start-DemoProcess 'school-site' $schoolPython @('-X','utf8','scripts/run_local.py','--no-browser','--portal-port',"$schoolPort",'--library-port',"$libraryPort") $schoolRoot
-    Wait-DemoHttp "http://127.0.0.1:$schoolPort/thu-vien-so/api/status" 120
+    if ($WithLegacySchoolSite) {
+        $env:PUBLIC_ORIGIN = "http://127.0.0.1:$frontendPort"
+        $env:SCHOOL_SITE_PORT = "$schoolPort"
+        $env:SCHOOL_SITE = 'node'
+        Start-DemoProcess 'school-site' $schoolPython @('-X','utf8','scripts/run_local.py','--no-browser','--portal-port',"$schoolPort",'--library-port',"$libraryPort") $schoolRoot
+        Wait-DemoHttp "http://127.0.0.1:$schoolPort/thu-vien-so/api/status" 120
+    } else {
+        Remove-Item Env:SCHOOL_SITE -ErrorAction SilentlyContinue
+    }
     Start-DemoProcess 'frontend' $node @((Join-Path $projectRoot 'frontend/node_modules/vite/bin/vite.js'),'preview','--host','127.0.0.1','--port',"$frontendPort",'--strictPort') (Join-Path $projectRoot 'frontend')
     Wait-DemoHttp "http://127.0.0.1:$frontendPort" 30
     Write-Host "Demo ready: http://127.0.0.1:$frontendPort (school portal /, library /thu-vien-so/, internal portal /login) ; mailbox: http://127.0.0.1:$mailWebPort"

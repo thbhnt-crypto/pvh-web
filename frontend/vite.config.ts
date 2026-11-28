@@ -1,20 +1,27 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
-import type { IncomingMessage } from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, normalize, resolve, sep } from 'node:path';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const backend = `http://127.0.0.1:${process.env.SERVER_PORT || '8080'}`;
-// Trang chính + thư viện của phan-van-hon-local (Node, cổng 8800; thư viện đi qua cầu nối /thu-vien-so/).
-const schoolSite = `http://127.0.0.1:${process.env.SCHOOL_SITE_PORT || '8800'}`;
 
-// Đường dẫn do React phục vụ. Mọi đường dẫn khác (/, /lienhe, /api/home, /thu-vien-so/…) đi sang trang chính.
-// Xem docs/implementation/KE-HOACH-1-THIET-KE-HE-THONG.md, mục 4.0.
-// Khớp cả nhánh con (/portal, /portal/...).
+// CLAUDE-M5 (KH1 mục 4.0 bước 3, quyết định số 8): trang chính HTML được phục vụ TRỰC TIẾP từ thư mục
+// phan-van-hon-local/web-chinh/public (không còn tiến trình Node 8800); thư viện số là React tại /thu-vien-so/*
+// (không còn Python 5180). Đặt SCHOOL_SITE=node để quay về cách cũ (proxy sang Node 8800) khi cần đối chiếu.
+const legacySchoolSite = process.env.SCHOOL_SITE === 'node';
+const schoolSite = `http://127.0.0.1:${process.env.SCHOOL_SITE_PORT || '8800'}`;
+const schoolDir = resolve(
+  process.env.SCHOOL_SITE_DIR || fileURLToPath(new URL('../phan-van-hon-local/web-chinh/public', import.meta.url)),
+);
+
+// Đường dẫn do React phục vụ (khớp cả nhánh con).
 const reactRoutes = [
   '/login', '/dang-ky-phu-huynh', '/quen-mat-khau', '/dat-lai-mat-khau', '/xac-thuc-email',
   '/doi-mat-khau-bat-buoc', '/portal', '/admin', '/ho-so', '/dich-vu-cong',
-  // Thư viện số React mới (đang phát triển song song với /thu-vien-so/ cũ).
-  '/thu-vien-moi',
+  // Thư viện số React: /thu-vien-so/* là địa chỉ chính thức; /thu-vien-moi/* chỉ còn chuyển hướng.
+  '/thu-vien-so', '/thu-vien-moi',
 ];
 // Trang React công khai cũ, React tự chuyển hướng sang trang chính. CHỈ khớp chính xác vì trang chính có
 // đường dẫn con trùng tiền tố (ví dụ /gioi-thieu/c/99749 là chuyên mục của trang chính).
@@ -30,6 +37,47 @@ function servedByReact(url: string): boolean {
   return reactRoutes.some(route => path === route || path.startsWith(route + '/'));
 }
 
+// Đường dẫn trang của trang chính → index.html của trang chính (chép đúng quy tắc của web-chinh/worker/index.js).
+const schoolPagePattern = /^\/(?:[a-z0-9-]+\/c\/\d+|van-ban\/vbplus\/\d+\/0\/0\/0|tuyen-truyen-hoc-duong\/?|lienhe|lichcongtac|Timkiem|sodo|tin-moi|thongbao|thumoi|bacongkhai|Thuvienanh|cocautochuc|DSLichCongTacTuan|Hoidap|HoiDaPost\.aspx|bando|CongKhaiCoSoGiaoDuc|Thutuchanhchinh|videocate|rss)?$/i;
+const schoolArticlePattern = /\/(?:ct|ctfull|vbct|vbctmb)\/(\d+)\/(\d+)\/?$/;
+const schoolMime: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
+};
+
+function schoolFile(rawUrl: string): string | null {
+  const path = rawUrl.split('?')[0].split('#')[0];
+  if (servedByReact(path) || path.startsWith('/api/') || path.startsWith('/actuator')) return null;
+  if (schoolPagePattern.test(path) || schoolArticlePattern.test(path)) return join(schoolDir, 'index.html');
+  let decoded: string;
+  try { decoded = decodeURIComponent(path); } catch { return null; }
+  const candidate = normalize(join(schoolDir, decoded));
+  if (!candidate.startsWith(schoolDir + sep) || !schoolMime[extname(candidate).toLowerCase()]) return null;
+  return existsSync(candidate) && statSync(candidate).isFile() ? candidate : null;
+}
+
+function serveSchoolSite(req: IncomingMessage, res: ServerResponse, next: () => void) {
+  if (!['GET', 'HEAD'].includes(req.method || 'GET')) return next();
+  const file = schoolFile(req.url || '/');
+  if (!file) return next();
+  const type = schoolMime[extname(file).toLowerCase()];
+  const binary = !/^(text\/|application\/json)/.test(type);
+  res.statusCode = 200;
+  res.setHeader('Content-Type', type);
+  res.setHeader('Cache-Control', binary ? 'public, max-age=3600' : 'no-cache');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.end(req.method === 'HEAD' ? undefined : readFileSync(file));
+}
+
+function schoolSiteStatic(): Plugin {
+  return {
+    name: 'pvh-school-site-static',
+    configureServer(server) { if (!legacySchoolSite) server.middlewares.use(serveSchoolSite); },
+    configurePreviewServer(server) { if (!legacySchoolSite) server.middlewares.use(serveSchoolSite); },
+  };
+}
+
 // API của trang chính HTML (bản Node cũ ở /api/*) → backend Java /api/v1/portal/* (CODEX-M1, khớp 35/35).
 // Đặt PORTAL_API=node để quay về bản Node khi cần đối chiếu.
 const portalApiToJava = process.env.PORTAL_API !== 'node';
@@ -43,21 +91,27 @@ const portalApi = portalApiToJava
     }
   : {};
 
+const legacyProxy = legacySchoolSite
+  ? {
+      // Chỉ dùng khi SCHOOL_SITE=node: mọi đường dẫn không phải React đi sang Node 8800 (giữ Host).
+      '^/(?!api/v1|actuator).*': {
+        target: schoolSite,
+        changeOrigin: false,
+        bypass: (req: IncomingMessage) => (servedByReact(req.url || '/') ? req.url : undefined),
+      },
+    }
+  : {};
+
 const proxy = {
   '/api/v1': { target: backend, changeOrigin: true },
   '/actuator': { target: backend, changeOrigin: true },
   ...portalApi,
-  // Giữ nguyên Host (127.0.0.1:5173) để trang chính và thư viện tạo liên kết đúng địa chỉ đang mở.
-  '^/(?!api/v1|actuator).*': {
-    target: schoolSite,
-    changeOrigin: false,
-    bypass: (req: IncomingMessage) => (servedByReact(req.url || '/') ? req.url : undefined),
-  },
+  ...legacyProxy,
 };
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [schoolSiteStatic(), react()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -66,6 +120,7 @@ export default defineConfig({
   build: {
     // Không dùng /assets/ vì trang chính của phan-van-hon-local đã dùng đường dẫn này.
     assetsDir: '_app',
+    emptyOutDir: true,
   },
   server: { port: Number(process.env.FRONTEND_PORT || 5173), proxy },
   preview: { proxy },

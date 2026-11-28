@@ -11,7 +11,7 @@
 export const LIBRARY_LEGACY_DEV_BASE = '/thu-vien-moi';
 export const LIBRARY_CANONICAL_BASE = '/thu-vien-so';
 
-export const LIBRARY_BASE: string = LIBRARY_LEGACY_DEV_BASE;
+export const LIBRARY_BASE: string = LIBRARY_CANONICAL_BASE; // CLAUDE-M5: chuyển hẳn sang /thu-vien-so
 
 /**
  * Ghép đường dẫn con vào `LIBRARY_BASE` chuẩn hóa dấu gạch chéo.
