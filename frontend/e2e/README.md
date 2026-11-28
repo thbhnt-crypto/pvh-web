@@ -35,7 +35,7 @@ npx playwright test --config=playwright.pvh.config.ts
 
 1. Bật tạm Vite `5373` trỏ về backend `8080` (hoặc `8180` của nhánh backend):
    ```powershell
-   $env:API_PROXY_TARGET = 'http://127.0.0.1:8080'
+   $env:SERVER_PORT = '8080'
    npx vite --port 5373 --strictPort
    ```
 2. Ở cửa sổ PowerShell thứ hai, chạy trọn bộ E2E một lệnh:
