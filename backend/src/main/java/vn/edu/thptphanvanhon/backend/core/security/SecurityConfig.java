@@ -93,6 +93,9 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
                 // Public auth endpoints
                 .requestMatchers(org.springframework.http.HttpMethod.GET,"/api/v1/public/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST,
+                    "/api/v1/public/admission/lookup", "/api/v1/public/admission/confirm",
+                    "/api/v1/public/admission/choices").permitAll()
                 // API công khai của trang chính (thay backend Node của phan-van-hon-local), giai đoạn 0b.
                 // Mọi method đều tới MVC: GET/HEAD đọc, POST /questions ghi, method khác → 405 như bản Node.
                 .requestMatchers("/api/v1/portal/**").permitAll()
