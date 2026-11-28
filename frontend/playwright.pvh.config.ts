@@ -26,6 +26,8 @@ export default defineConfig({
     'pvh-m9-thongbao.spec.ts',
     'pvh-m11-kiemtralai.spec.ts',
     'pvh-m11-totnghiep.spec.ts',
+    'pvh-m12-vanhanh-a.spec.ts',
+    'pvh-m12-vanhanh-b.spec.ts',
   ],
   timeout: 180000,
   expect: {

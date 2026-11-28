@@ -56,6 +56,14 @@ const SchoolFeeRoutes = React.lazy(() => import('./features/khoan-thu/SchoolFeeR
 const FacilitiesRoutes = React.lazy(() => import('./features/csvc/FacilitiesRoutes').then(m => ({ default: m.FacilitiesRoutes })));
 const SummerReassessmentRoutes = React.lazy(() => import('./features/kiem-tra-lai/SummerReassessmentRoutes').then(m => ({ default: m.SummerReassessmentRoutes })));
 const GraduationRoutes = React.lazy(() => import('./features/tot-nghiep/GraduationRoutes').then(m => ({ default: m.GraduationRoutes })));
+const EmulationRoutes = React.lazy(() => import('./features/thi-dua/EmulationRoutes').then(m => ({ default: m.EmulationRoutes })));
+const CorrespondenceRoutes = React.lazy(() => import('./features/van-thu/CorrespondenceRoutes').then(m => ({ default: m.CorrespondenceRoutes })));
+const StaffLeaveRoutes = React.lazy(() => import('./features/nghi-phep/StaffLeaveRoutes').then(m => ({ default: m.StaffLeaveRoutes })));
+const ParentMeetingRoutes = React.lazy(() => import('./features/hop-phu-huynh/ParentMeetingRoutes').then(m => ({ default: m.ParentMeetingRoutes })));
+const StaffEvaluationRoutes = React.lazy(() => import('./features/danh-gia-gv/StaffEvaluationRoutes').then(m => ({ default: m.StaffEvaluationRoutes })));
+const CounselingRoutes = React.lazy(() => import('./features/tu-van-tam-ly/CounselingRoutes').then(m => ({ default: m.CounselingRoutes })));
+const ClubsRoutes = React.lazy(() => import('./features/cau-lac-bo/ClubsRoutes').then(m => ({ default: m.ClubsRoutes })));
+const SdoReportRoutes = React.lazy(() => import('./features/bao-cao-so/SdoReportRoutes').then(m => ({ default: m.SdoReportRoutes })));
 const SubjectDepartmentPage = React.lazy(() => import('./features/to-chuyen-mon/SubjectDepartmentPage').then(m => ({ default: m.SubjectDepartmentPage })));
 const ExamBankRoutes = React.lazy(() => import('./features/ngan-hang-de/ExamBankRoutes').then(m => ({ default: m.ExamBankRoutes })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
@@ -186,6 +194,14 @@ export const App: React.FC = () => {
                 <Route path="/portal/co-so-vat-chat/*" element={<FacilitiesRoutes />} />
                 <Route path="/portal/kiem-tra-lai/*" element={<SummerReassessmentRoutes />} />
                 <Route path="/portal/tot-nghiep/*" element={<GraduationRoutes />} />
+                <Route path="/portal/thi-dua/*" element={<EmulationRoutes />} />
+                <Route path="/portal/van-thu/*" element={<CorrespondenceRoutes />} />
+                <Route path="/portal/nghi-phep/*" element={<StaffLeaveRoutes />} />
+                <Route path="/portal/hop-phu-huynh/*" element={<ParentMeetingRoutes />} />
+                <Route path="/portal/danh-gia-gv/*" element={<StaffEvaluationRoutes />} />
+                <Route path="/portal/tu-van-tam-ly/*" element={<CounselingRoutes />} />
+                <Route path="/portal/cau-lac-bo/*" element={<ClubsRoutes />} />
+                <Route path="/portal/bao-cao-so/*" element={<SdoReportRoutes />} />
                 <Route path="/portal/thong-bao" element={<NotificationsPage />} />
                 <Route path="/portal/tro-ly-ai" element={<AiPage />} />
                 <Route path="/portal/nghien-cuu-ai" element={<PrivateRoute requiredRoles={['admin', 'principal']}><ResearchPage /></PrivateRoute>} />
