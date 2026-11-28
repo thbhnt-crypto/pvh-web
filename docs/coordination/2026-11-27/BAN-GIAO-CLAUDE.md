@@ -33,6 +33,8 @@ Rule: **every merge needs a "may merge" mailbox message from the reviewer (AGY o
 | 8 | Run all of `infra/scripts/acceptance/claude-qc/*.py` again on the final main stack; read every `!!` line (it may just be a column rename) | AGY-BE + Codex cross-check | reseed afterwards |
 | 9 | Update `docs/acceptance/2026-11-28/BIEN-BAN-NGHIEM-THU.md` (add the KH5 criteria AI, XX, SDB, KTT, YT, KTHU, CSVC, TBPH and KH6 criteria TS, KC, KTL, TN, TD, VT, NP, HP, DG, TV2, CLB, BC with screenshots + test evidence), `docs/handover/BAO-CAO-KY-THUAT.md` (new modules, V36–V49, the 3-tier AI, regulations as amended), `HUONG-DAN-RA-SOAT.md` (accounts by role: health 0051, accounting 0050, office 0047/0048, counselling 0001, discipline 0052) | AGY-BE drafts, AGY + Codex cross-check | |
 
+| 10 | **Data bundle zip** (DB dump + uploaded files + VNHSGE if the licence allows + `restore-bundle.ps1` + fingerprint), tested by restoring onto a fresh DB with a 100% match; **not committed** (GitHub Release or Drive) | AGY-BE | mailbox message `...goi-du-lieu-zip.md` |
+
 ## 4. Known non-blocking items (record in the acceptance record)
 - The 2026 graduation exam simulation passes 168/168 (100%). In reality the pass rate is about 98–99%, so consider 2–3 students failing (they must then be handled before year rollover).
 - The current year still has the original demo classes `DEMO-12A1/12A2` (41 students), so enrolment totals are 545/14 classes. They are excluded from the Sở reports. They are kept because old E2E tests and DemoDataSeeder use them.
