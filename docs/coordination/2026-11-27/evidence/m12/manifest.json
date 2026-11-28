@@ -1,0 +1,380 @@
+{
+  "generatedAt": "2026-11-28T13:25:22.160Z",
+  "entries": [
+    {
+      "caseCode": "BC-01",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "BC",
+      "fileName": "BC-01_01_R-BGH_1440_bgh-bao-cao-thong-ke-so-bieu-si-so.png",
+      "relativePath": "BC/BC-01_01_R-BGH_1440_bgh-bao-cao-thong-ke-so-bieu-si-so.png",
+      "url": "http://127.0.0.1:5179/portal/bao-cao-so",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:25:18.544Z",
+      "sha256": "dd0c0aab9fda03e3f328c0ecb7db1f056546f6c8100f2fa78b7faabe0dc2e1ed"
+    },
+    {
+      "caseCode": "BC-02",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "BC",
+      "fileName": "BC-02_01_R-BGH_1440_bgh-bao-cao-so-bieu-csvc-lien-ket-m9.png",
+      "relativePath": "BC/BC-02_01_R-BGH_1440_bgh-bao-cao-so-bieu-csvc-lien-ket-m9.png",
+      "url": "http://127.0.0.1:5179/portal/bao-cao-so",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:25:19.371Z",
+      "sha256": "b7da8a1cc68195498f4968b6c8e5fc7d64863eec59261294aa3c60a5fceb3446"
+    },
+    {
+      "caseCode": "BC-03",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "BC",
+      "fileName": "BC-03_01_R-BGH_1440_bgh-xuat-excel-4-bieu-gui-so.png",
+      "relativePath": "BC/BC-03_01_R-BGH_1440_bgh-xuat-excel-4-bieu-gui-so.png",
+      "url": "http://127.0.0.1:5179/portal/bao-cao-so",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:25:22.159Z",
+      "sha256": "e3011ccca5b4954f1c1496599f2f8797a138d165903401ece8d1b6e3e54d5950"
+    },
+    {
+      "caseCode": "CLB-01",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DN",
+      "fileName": "CLB-01_01_R-BGH_1440_bgh-danh-sach-8-cau-lac-bo-hoc-sinh.png",
+      "relativePath": "DN/CLB-01_01_R-BGH_1440_bgh-danh-sach-8-cau-lac-bo-hoc-sinh.png",
+      "url": "http://127.0.0.1:5179/portal/cau-lac-bo",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:25:06.066Z",
+      "sha256": "910fa1326ccf05e0300b09e8eb80d9c52867e5d7030bed1f4c55e8f6ee04030e"
+    },
+    {
+      "caseCode": "CLB-02",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "DN",
+      "fileName": "CLB-02_01_R-BGH_1440_bgh-drawer-buoi-sinh-hoat-clb.png",
+      "relativePath": "DN/CLB-02_01_R-BGH_1440_bgh-drawer-buoi-sinh-hoat-clb.png",
+      "url": "http://127.0.0.1:5179/portal/cau-lac-bo",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:25:07.004Z",
+      "sha256": "74753ee17cdda63b28b57262904898c640d869053eb1b1e9126d401c32950307"
+    },
+    {
+      "caseCode": "CLB-03",
+      "step": 1,
+      "role": "R-HS",
+      "subsystem": "DN",
+      "fileName": "CLB-03_01_R-HS_390_hoc-sinh-xem-dang-ky-clb-mobile-390.png",
+      "relativePath": "DN/CLB-03_01_R-HS_390_hoc-sinh-xem-dang-ky-clb-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/cau-lac-bo",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:25:12.851Z",
+      "sha256": "b77fb1bffe169d3ab14f10e13dd6c518c56ef8cfd7d9374f9e44020ce0a3cb81"
+    },
+    {
+      "caseCode": "TD-01",
+      "step": 1,
+      "role": "R-GT",
+      "subsystem": "DN",
+      "fileName": "TD-01_01_R-GT_1440_giam-thi-xep-hang-thi-dua-tuan-lien-ket-sdb.png",
+      "relativePath": "DN/TD-01_01_R-GT_1440_giam-thi-xep-hang-thi-dua-tuan-lien-ket-sdb.png",
+      "url": "http://127.0.0.1:5179/portal/thi-dua",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:23:49.773Z",
+      "sha256": "964e7797d6ea47ef61f989e52d7be4d50920bf7f915b357e755300ace81027d3"
+    },
+    {
+      "caseCode": "TD-02",
+      "step": 1,
+      "role": "R-GT",
+      "subsystem": "DN",
+      "fileName": "TD-02_01_R-GT_1440_giam-thi-so-phieu-cham-diem-thi-dua.png",
+      "relativePath": "DN/TD-02_01_R-GT_1440_giam-thi-so-phieu-cham-diem-thi-dua.png",
+      "url": "http://127.0.0.1:5179/portal/thi-dua",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:23:50.712Z",
+      "sha256": "36ca7ebde5faca2995ec4cb0b82ac2feafa86226b51b4312d7c67435343e6183"
+    },
+    {
+      "caseCode": "TD-03",
+      "step": 1,
+      "role": "R-HS",
+      "subsystem": "DN",
+      "fileName": "TD-03_01_R-HS_390_hoc-sinh-xem-thi-dua-lop-minh-mobile-390.png",
+      "relativePath": "DN/TD-03_01_R-HS_390_hoc-sinh-xem-thi-dua-lop-minh-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/thi-dua",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:23:56.104Z",
+      "sha256": "58417c0edc2a9b165a49b12f4d3910d2a53454014cb167c934a3c84db639915f"
+    },
+    {
+      "caseCode": "VT-01",
+      "step": 1,
+      "role": "R-VP",
+      "subsystem": "HC",
+      "fileName": "VT-01_01_R-VP_1440_van-phong-so-cong-van-di-den-va-qua-han.png",
+      "relativePath": "HC/VT-01_01_R-VP_1440_van-phong-so-cong-van-di-den-va-qua-han.png",
+      "url": "http://127.0.0.1:5179/portal/van-thu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:02.002Z",
+      "sha256": "15cd9a61665c6a662adbac0accce175aee2a869dfeeb95fa08ba763cd8667a09"
+    },
+    {
+      "caseCode": "VT-02",
+      "step": 1,
+      "role": "R-VP",
+      "subsystem": "HC",
+      "fileName": "VT-02_01_R-VP_1440_van-phong-lich-cong-tac-tuan.png",
+      "relativePath": "HC/VT-02_01_R-VP_1440_van-phong-lich-cong-tac-tuan.png",
+      "url": "http://127.0.0.1:5179/portal/van-thu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:03.020Z",
+      "sha256": "4442368d29f99ee9fa515a45688846d668156942157b3831cef9f87d55195201"
+    },
+    {
+      "caseCode": "VT-03",
+      "step": 1,
+      "role": "R-HS",
+      "subsystem": "HC",
+      "fileName": "VT-03_01_R-HS_1440_hoc-sinh-bi-chan-403-van-thu.png",
+      "relativePath": "HC/VT-03_01_R-HS_1440_hoc-sinh-bi-chan-403-van-thu.png",
+      "url": "http://127.0.0.1:5179/portal/van-thu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:08.056Z",
+      "sha256": "427fd7720f02358606a3a9f4fc8077656ffdd6e81cfae52376e92072b18f9ace"
+    },
+    {
+      "caseCode": "TV2-01",
+      "step": 1,
+      "role": "R-TV",
+      "subsystem": "HS",
+      "fileName": "TV2-01_01_R-TV_1440_can-bo-tu-van-danh-sach-lich-hen-bao-mat.png",
+      "relativePath": "HS/TV2-01_01_R-TV_1440_can-bo-tu-van-danh-sach-lich-hen-bao-mat.png",
+      "url": "http://127.0.0.1:5179/portal/tu-van-tam-ly",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:49.796Z",
+      "sha256": "f4ac8bbfeef1bdffeefaced4deca1d04e86a35ac346a6a5ecc2cf65e8acde5c2"
+    },
+    {
+      "caseCode": "TV2-02",
+      "step": 1,
+      "role": "R-TV",
+      "subsystem": "HS",
+      "fileName": "TV2-02_01_R-TV_1440_can-bo-tu-van-mo-ho-so-chi-tiet-audit.png",
+      "relativePath": "HS/TV2-02_01_R-TV_1440_can-bo-tu-van-mo-ho-so-chi-tiet-audit.png",
+      "url": "http://127.0.0.1:5179/portal/tu-van-tam-ly",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:50.784Z",
+      "sha256": "c8b158a01108005830048039eb166fc9bf2cfbad4f225bd4e974bcce896cc53d"
+    },
+    {
+      "caseCode": "TV2-03",
+      "step": 1,
+      "role": "R-GVCN",
+      "subsystem": "HS",
+      "fileName": "TV2-03_01_R-GVCN_1440_gvcn-chi-xem-lich-toi-thieu-khong-doc-ho-so.png",
+      "relativePath": "HS/TV2-03_01_R-GVCN_1440_gvcn-chi-xem-lich-toi-thieu-khong-doc-ho-so.png",
+      "url": "http://127.0.0.1:5179/portal/tu-van-tam-ly",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:55.280Z",
+      "sha256": "dbee85706a6443d0e1d1da3066212cd80d848f0bd60773a966547791994ecaf1"
+    },
+    {
+      "caseCode": "TV2-03",
+      "step": 2,
+      "role": "R-HS",
+      "subsystem": "HS",
+      "fileName": "TV2-03_02_R-HS_390_hoc-sinh-lich-tu-van-ca-nhan-mobile-390.png",
+      "relativePath": "HS/TV2-03_02_R-HS_390_hoc-sinh-lich-tu-van-ca-nhan-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/tu-van-tam-ly",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:24:58.828Z",
+      "sha256": "05786ca52155606ac55eadb2d42bbe1d7f91000dea2a2d3e10a1927512dbae64"
+    },
+    {
+      "caseCode": "HP-01",
+      "step": 1,
+      "role": "R-GVCN",
+      "subsystem": "TBA",
+      "fileName": "HP-01_01_R-GVCN_1440_gvcn-quan-ly-lich-hop-phu-huynh.png",
+      "relativePath": "TBA/HP-01_01_R-GVCN_1440_gvcn-quan-ly-lich-hop-phu-huynh.png",
+      "url": "http://127.0.0.1:5179/portal/hop-phu-huynh",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:22.862Z",
+      "sha256": "ec937f415385d69afa47b6cc706afbfbc3a982a0a95859d6ba5f9accaf80dd9a"
+    },
+    {
+      "caseCode": "HP-02",
+      "step": 1,
+      "role": "R-GVCN",
+      "subsystem": "TBA",
+      "fileName": "HP-02_01_R-GVCN_1440_gvcn-drawer-bien-ban-va-diem-danh-hop-ph.png",
+      "relativePath": "TBA/HP-02_01_R-GVCN_1440_gvcn-drawer-bien-ban-va-diem-danh-hop-ph.png",
+      "url": "http://127.0.0.1:5179/portal/hop-phu-huynh",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:23.667Z",
+      "sha256": "b3767a60cc97b5253999798882395308acefb4ec00335602f40a76d1367b941c"
+    },
+    {
+      "caseCode": "HP-03",
+      "step": 1,
+      "role": "R-PH",
+      "subsystem": "TBA",
+      "fileName": "HP-03_01_R-PH_390_phu-huynh-xem-lich-hop-va-rsvp-mobile-390.png",
+      "relativePath": "TBA/HP-03_01_R-PH_390_phu-huynh-xem-lich-hop-va-rsvp-mobile-390.png",
+      "url": "http://127.0.0.1:5179/portal/hop-phu-huynh",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "timestamp": "2026-11-28T13:24:27.470Z",
+      "sha256": "2d75cf8bf4c16025f332c284e203d4b86a9de0fbd38d3fe971460600a1fb0efb"
+    },
+    {
+      "caseCode": "DG-01",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TC",
+      "fileName": "DG-01_01_R-BGH_1440_hieu-truong-danh-gia-gv-va-bdtx-120-tiet.png",
+      "relativePath": "TC/DG-01_01_R-BGH_1440_hieu-truong-danh-gia-gv-va-bdtx-120-tiet.png",
+      "url": "http://127.0.0.1:5179/portal/danh-gia-gv",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:36.296Z",
+      "sha256": "916059098f8d24593029552a0ab09f25c7d743aab9788097ab7f1cebacb87336"
+    },
+    {
+      "caseCode": "DG-02",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TC",
+      "fileName": "DG-02_01_R-BGH_1440_hieu-truong-drawer-tieu-chi-va-nhat-ky-bdtx.png",
+      "relativePath": "TC/DG-02_01_R-BGH_1440_hieu-truong-drawer-tieu-chi-va-nhat-ky-bdtx.png",
+      "url": "http://127.0.0.1:5179/portal/danh-gia-gv",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:37.536Z",
+      "sha256": "044cfe5ac94dccf68fe0ff47382472e17bc1f87e432743fcfc8dac292c329bf8"
+    },
+    {
+      "caseCode": "DG-03",
+      "step": 1,
+      "role": "R-GVCN",
+      "subsystem": "TC",
+      "fileName": "DG-03_01_R-GVCN_1440_giao-vien-chi-xem-phieu-danh-gia-ban-than.png",
+      "relativePath": "TC/DG-03_01_R-GVCN_1440_giao-vien-chi-xem-phieu-danh-gia-ban-than.png",
+      "url": "http://127.0.0.1:5179/portal/danh-gia-gv",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:42.397Z",
+      "sha256": "989d7dbcaa2e420116ae5ceedff0ce7c1f67860ca55d2cf9c26620c87c1fadaa"
+    },
+    {
+      "caseCode": "NP-01",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TC",
+      "fileName": "NP-01_01_R-BGH_1440_bgh-danh-sach-nghi-phep-va-day-thay.png",
+      "relativePath": "TC/NP-01_01_R-BGH_1440_bgh-danh-sach-nghi-phep-va-day-thay.png",
+      "url": "http://127.0.0.1:5179/portal/nghi-phep",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:13.554Z",
+      "sha256": "e5f8bf2958c3002f77c6d60ec98878d07d7d04e67bf123a2f0f8bf53d465b1e7"
+    },
+    {
+      "caseCode": "NP-02",
+      "step": 1,
+      "role": "R-BGH",
+      "subsystem": "TC",
+      "fileName": "NP-02_01_R-BGH_1440_bgh-drawer-chi-tiet-day-thay-va-goi-y-tkb.png",
+      "relativePath": "TC/NP-02_01_R-BGH_1440_bgh-drawer-chi-tiet-day-thay-va-goi-y-tkb.png",
+      "url": "http://127.0.0.1:5179/portal/nghi-phep",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:14.497Z",
+      "sha256": "f326dd64dc08c8bd7f0ccdd2bb6469f67593c588553a31840917bec6fd6f79bf"
+    },
+    {
+      "caseCode": "NP-03",
+      "step": 1,
+      "role": "R-TTCM",
+      "subsystem": "TC",
+      "fileName": "NP-03_01_R-TTCM_1440_to-truong-chi-xem-don-nghi-phep-to.png",
+      "relativePath": "TC/NP-03_01_R-TTCM_1440_to-truong-chi-xem-don-nghi-phep-to.png",
+      "url": "http://127.0.0.1:5179/portal/nghi-phep",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T13:24:19.220Z",
+      "sha256": "110b17d89d655d6acd8b9d0d6c400ee4db72aadb3716a1668a1f3b276f333cdc"
+    }
+  ]
+}

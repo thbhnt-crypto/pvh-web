@@ -32,6 +32,13 @@ import {
   Wrench,
   BookOpenCheck,
   Award,
+  Trophy,
+  FileText,
+  CalendarOff,
+  UsersRound,
+  ClipboardCheck,
+  HeartHandshake,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
@@ -234,6 +241,66 @@ export const DashboardLayout: React.FC = () => {
     'student'
   );
 
+  // KH6 M12 gọn (8 phân hệ vận hành trường — không đụng portalMenuAccess.ts)
+  const isStaffOrTeacherRole = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'van_phong',
+    'giam_thi',
+    'doan_truong',
+    'to_truong',
+    'to_pho',
+    'gv_chunhiem',
+    'gv_bomon',
+    'teacher',
+    'thu_thu',
+    'ke_toan',
+    'y_te',
+    'tu_van_tam_ly'
+  );
+  const canViewEmulation = isStaffOrTeacherRole || hasRoleId('student', 'guardian', 'parent');
+  const canViewCorrespondence = isStaffOrTeacherRole;
+  const canViewStaffLeaves = isStaffOrTeacherRole;
+  const canViewParentMeetings = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'gv_chunhiem',
+    'guardian',
+    'parent',
+    'student'
+  );
+  const canViewStaffEvaluations = hasRoleId(
+    'hieu_truong',
+    'teacher',
+    'gv_bomon',
+    'gv_chunhiem',
+    'to_truong',
+    'to_pho'
+  );
+  const canViewCounseling = hasRoleId('hieu_truong', 'tu_van_tam_ly', 'gv_chunhiem', 'student');
+  const canViewClubs = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'doan_truong',
+    'teacher',
+    'gv_bomon',
+    'gv_chunhiem',
+    'to_truong',
+    'to_pho',
+    'student'
+  );
+  const canViewSdoReports = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu'
+  );
+
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
       ? [
@@ -325,6 +392,30 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewFacilities
       ? [{ key: '/portal/co-so-vat-chat', icon: <Wrench size={18} />, label: 'Cơ sở vật chất & Thiết bị' }]
       : []),
+    ...(canViewEmulation
+      ? [{ key: '/portal/thi-dua', icon: <Trophy size={18} />, label: 'Thi đua nề nếp lớp' }]
+      : []),
+    ...(canViewCorrespondence
+      ? [{ key: '/portal/van-thu', icon: <FileText size={18} />, label: 'Văn thư & Lịch công tác' }]
+      : []),
+    ...(canViewStaffLeaves
+      ? [{ key: '/portal/nghi-phep', icon: <CalendarOff size={18} />, label: 'Nghỉ phép GV & Dạy thay' }]
+      : []),
+    ...(canViewParentMeetings
+      ? [{ key: '/portal/hop-phu-huynh', icon: <UsersRound size={18} />, label: 'Họp phụ huynh' }]
+      : []),
+    ...(canViewStaffEvaluations
+      ? [{ key: '/portal/danh-gia-gv', icon: <ClipboardCheck size={18} />, label: 'Đánh giá GV & BDTX' }]
+      : []),
+    ...(canViewCounseling
+      ? [{ key: '/portal/tu-van-tam-ly', icon: <HeartHandshake size={18} />, label: 'Tư vấn tâm lý học đường' }]
+      : []),
+    ...(canViewClubs
+      ? [{ key: '/portal/cau-lac-bo', icon: <Sparkles size={18} />, label: 'Câu lạc bộ học sinh' }]
+      : []),
+    ...(canViewSdoReports
+      ? [{ key: '/portal/bao-cao-so', icon: <FileSpreadsheet size={18} />, label: 'Báo cáo thống kê Sở' }]
+      : []),
     ...(access.canViewReports
       ? [{ key: '/portal/bao-cao', icon: <BarChart3 size={18} />, label: 'Báo cáo & Thống kê BGH' }]
       : []),
@@ -390,6 +481,14 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewFacilities ? ['/portal/co-so-vat-chat'] : []),
     ...(canViewRetest ? ['/portal/kiem-tra-lai'] : []),
     ...(canViewGraduation ? ['/portal/tot-nghiep'] : []),
+    ...(canViewEmulation ? ['/portal/thi-dua'] : []),
+    ...(canViewCorrespondence ? ['/portal/van-thu'] : []),
+    ...(canViewStaffLeaves ? ['/portal/nghi-phep'] : []),
+    ...(canViewParentMeetings ? ['/portal/hop-phu-huynh'] : []),
+    ...(canViewStaffEvaluations ? ['/portal/danh-gia-gv'] : []),
+    ...(canViewCounseling ? ['/portal/tu-van-tam-ly'] : []),
+    ...(canViewClubs ? ['/portal/cau-lac-bo'] : []),
+    ...(canViewSdoReports ? ['/portal/bao-cao-so'] : []),
   ];
 
   const selectedMenuKey =
@@ -445,6 +544,7 @@ export const DashboardLayout: React.FC = () => {
     van_phong: 'Cán bộ Văn phòng',
     ke_toan: 'Kế toán',
     y_te: 'Nhân viên Y tế',
+    tu_van_tam_ly: 'Tư vấn tâm lý',
     student: 'Học sinh',
     guardian: 'Phụ huynh',
     guest: 'Khách',
@@ -486,6 +586,14 @@ export const DashboardLayout: React.FC = () => {
     if (pathname.startsWith('/portal/co-so-vat-chat')) return 'Cơ sở vật chất & Thiết bị';
     if (pathname.startsWith('/portal/kiem-tra-lai')) return 'Kiểm tra lại & Rèn luyện hè';
     if (pathname.startsWith('/portal/tot-nghiep')) return 'Xét tốt nghiệp THPT';
+    if (pathname.startsWith('/portal/thi-dua')) return 'Thi đua nề nếp lớp';
+    if (pathname.startsWith('/portal/van-thu')) return 'Văn thư & Lịch công tác tuần';
+    if (pathname.startsWith('/portal/nghi-phep')) return 'Nghỉ phép GV & Dạy thay';
+    if (pathname.startsWith('/portal/hop-phu-huynh')) return 'Họp phụ huynh';
+    if (pathname.startsWith('/portal/danh-gia-gv')) return 'Đánh giá GV & BDTX';
+    if (pathname.startsWith('/portal/tu-van-tam-ly')) return 'Tư vấn tâm lý học đường';
+    if (pathname.startsWith('/portal/cau-lac-bo')) return 'Câu lạc bộ học sinh';
+    if (pathname.startsWith('/portal/bao-cao-so')) return 'Báo cáo thống kê gửi Sở';
     if (pathname.startsWith('/portal/bao-cao')) return 'Báo cáo & Thống kê BGH';
     if (pathname.startsWith('/portal/thong-bao')) return 'Hộp thông báo';
     if (pathname.startsWith('/portal/tro-ly-ai')) return 'Trợ lý AI Nhà trường';
