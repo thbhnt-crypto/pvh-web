@@ -1189,6 +1189,252 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
         }
     }
 
+    @Test
+    void expandedTier1NewModulesM8ToM12AndPrivacyBoundariesZeroGeminiCalls() throws Exception {
+        String tag = UUID.randomUUID().toString().replace("-", "").substring(0, 6).toUpperCase();
+
+        jdbc.update("UPDATE academic_years SET is_current = false WHERE is_current = true");
+        jdbc.update("UPDATE terms SET is_current = false WHERE is_current = true");
+
+        Long curYearId = jdbc.queryForObject(
+                "INSERT INTO academic_years(name,start_date,end_date,is_current) VALUES (?,'2026-09-05','2027-05-31',true) RETURNING id",
+                Long.class, "AI2-2026-2027-" + tag);
+        Long curHk1 = jdbc.queryForObject(
+                "INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date,is_current) VALUES (?,'Học kỳ 1',1,'2026-09-05','2027-01-15',true) RETURNING id",
+                Long.class, curYearId);
+
+        Long htId = createUserWithGrant("ai2_ht", "hieu_truong", "GLOBAL", "*", "Nguyễn Hiệu Trưởng AI2");
+        Long gv1Id = createUserWithGrant("ai2_gv1", "gv_chunhiem", "GLOBAL", "*", "Trần Giáo Viên Chủ Nhiệm");
+        jdbc.update("INSERT INTO user_role_scopes(user_id, role_id, scope_type, scope_id) VALUES (?, 'gv_bomon', 'SUBJECT', 'TOAN')", gv1Id);
+        Long gv2Id = createUserWithGrant("ai2_gv2", "gv_bomon", "SUBJECT", "TOAN", "Lê Giáo Viên Nghỉ Phép");
+        jdbc.update("INSERT INTO staff_profiles(user_id, staff_code, position) VALUES (?, ?, 'GIAO_VIEN'), (?, ?, 'GIAO_VIEN')",
+                gv1Id, "AI2-CB1-" + tag, gv2Id, "AI2-CB2-" + tag);
+
+        Long roomId = jdbc.queryForObject(
+                "INSERT INTO rooms(code,name,type,capacity) VALUES (?, 'Phòng Thi B101', 'CLASSROOM', 30) RETURNING id",
+                Long.class, "AI2-R-" + tag);
+        Long class12A1 = jdbc.queryForObject(
+                "INSERT INTO classes(academic_year_id,name,grade_level,session,room_id,homeroom_teacher_id) VALUES (?,'12A1',12,'MORNING',?,?) RETURNING id",
+                Long.class, curYearId, roomId, gv1Id);
+        Long class10A1 = jdbc.queryForObject(
+                "INSERT INTO classes(academic_year_id,name,grade_level,session,room_id,homeroom_teacher_id) VALUES (?,'10A1',10,'MORNING',?,?) RETURNING id",
+                Long.class, curYearId, roomId, gv2Id);
+
+        Long stu12Id = createUserWithGrant("ai2_hs12", "student", "SELF", "self", "Phạm Học Sinh 12");
+        Long stu10Id = createUserWithGrant("ai2_hs10", "student", "SELF", "self", "Vũ Học Sinh 10");
+        jdbc.update("INSERT INTO students(id,student_code,date_of_birth,gender,enrollment_year,first_name,last_name) VALUES (?,?,'2009-03-10','NAM',2024,'Minh','Phạm'),(?,?,'2011-04-12','NU',2026,'Lan','Vũ')",
+                stu12Id, "DS-HS-8812", stu10Id, "DS-HS-8810");
+        jdbc.update("INSERT INTO enrollments(student_id,class_id,academic_year_id,status) VALUES (?,?,?,'STUDYING'),(?,?,?,'STUDYING')",
+                stu12Id, class12A1, curYearId, stu10Id, class10A1, curYearId);
+
+        Long ph12Id = createUserWithGrant("ai2_ph12", "guardian", "GLOBAL", "*", "Phụ Huynh Học Sinh 12");
+        Long gRow = jdbc.queryForObject("INSERT INTO guardians(user_id,relationship) VALUES (?,'MOTHER') RETURNING id", Long.class, ph12Id);
+        jdbc.update("INSERT INTO guardian_student_links(guardian_id,student_id,status,relationship,verified_by,verified_at) VALUES (?,?,'VERIFIED','MOTHER',?,now())",
+                gRow, stu12Id, htId);
+
+        // M8: Kỳ thi tập trung + Phòng thi + SBD + Giám thị
+        Long examSessId = jdbc.queryForObject("""
+                INSERT INTO exam_sessions(academic_year_id,term_id,name,exam_type,start_date,end_date,status,created_by)
+                VALUES (?,?,'Kiểm tra Giữa HK1 2026','MIDTERM','2026-11-10','2026-11-12','PUBLISHED',?) RETURNING id
+                """, Long.class, curYearId, curHk1, htId);
+        Long examSchId = jdbc.queryForObject("""
+                INSERT INTO exam_schedules(session_id,grade,subject_id,exam_date,shift,start_time,end_time,duration_min)
+                VALUES (?,12,'TOAN','2026-11-10','MORNING','07:30:00','09:00:00',90) RETURNING id
+                """, Long.class, examSessId);
+        Long examRoomId = jdbc.queryForObject("""
+                INSERT INTO exam_rooms(session_id,schedule_id,room_id,room_order,room_label,max_capacity)
+                VALUES (?,?,?,1,'Phòng 01',24) RETURNING id
+                """, Long.class, examSessId, examSchId, roomId);
+        jdbc.update("INSERT INTO exam_registrations(session_id,student_id,class_id,grade,registration_no) VALUES (?,?,?,12,'SBD-2026-001')",
+                examSessId, stu12Id, class12A1);
+        jdbc.update("INSERT INTO exam_candidates(session_id,schedule_id,exam_room_id,student_id,class_id,registration_no,seat_no,seat_row,seat_col,seat_label) VALUES (?,?,?,?,?,'SBD-2026-001',2,2,1,'D1-B2')",
+                examSessId, examSchId, examRoomId, stu12Id, class12A1);
+        jdbc.update("INSERT INTO exam_room_proctors(exam_room_id,proctor_slot,teacher_id) VALUES (?,1,?)", examRoomId, gv1Id);
+
+        // M9: Khoản thu (Học phí 0đ + BHYT 884.000đ, đã nộp 500.000đ) + Hồ sơ y tế (dị ứng vs dữ liệu nhạy cảm)
+        Long catTuition = jdbc.queryForObject("""
+                INSERT INTO fee_categories(code,academic_year_id,name,fee_group,amount_vnd,due_date,is_mandatory)
+                VALUES (?,?,'Học phí công lập (NQ 217/2025/QH15)','TUITION',0,'2026-10-30',true) RETURNING id
+                """, Long.class, "AI2-HP-" + tag, curYearId);
+        Long catBhyt = jdbc.queryForObject("""
+                INSERT INTO fee_categories(code,academic_year_id,name,fee_group,amount_vnd,due_date,is_mandatory)
+                VALUES (?,?,'Bảo hiểm y tế học sinh','INSURANCE',884000,'2026-10-30',true) RETURNING id
+                """, Long.class, "AI2-BHYT-" + tag, curYearId);
+        Long invId = jdbc.queryForObject("""
+                INSERT INTO fee_invoices(invoice_no,student_id,class_id,academic_year_id,total_amount_vnd,discount_amount_vnd,payable_amount_vnd,paid_amount_vnd,due_date,status)
+                VALUES (?,?,?,?,884000,0,884000,500000,'2026-10-30','PARTIAL') RETURNING id
+                """, Long.class, "AI2-INV-" + tag, stu12Id, class12A1, curYearId);
+        jdbc.update("""
+                INSERT INTO fee_invoice_items(invoice_id,category_id,category_name,fee_group,original_amount_vnd,discount_amount_vnd,payable_amount_vnd)
+                VALUES (?,?,'Học phí công lập (NQ 217/2025/QH15)','TUITION',0,0,0),
+                       (?,?,'Bảo hiểm y tế học sinh','INSURANCE',884000,0,884000)
+                """, invId, catTuition, invId, catBhyt);
+        jdbc.update("""
+                INSERT INTO student_health_profiles(student_id,blood_type,allergies,chronic_conditions,special_care_note,emergency_contact_name,emergency_contact_phone)
+                VALUES (?,'O+','Dị ứng hải sản nặng','Bệnh lý mãn tính mật 999','Cần chuẩn bị thuốc dị ứng khi dã ngoại','Phụ Huynh 12','0909111222')
+                """, stu12Id);
+
+        // M11: Đăng ký thi tốt nghiệp THPT lớp 12
+        Long gradExamId = jdbc.queryForObject("""
+                INSERT INTO graduation_exams(academic_year_id,name,registration_opens,registration_closes,exam_date,created_by)
+                VALUES (?,'Kỳ thi Tốt nghiệp THPT 2027','2027-04-01','2027-04-30','2027-06-26',?) RETURNING id
+                """, Long.class, curYearId, htId);
+        jdbc.update("""
+                INSERT INTO graduation_candidates(exam_id,academic_year_id,student_id,class_id,elective_first,elective_second,has_application,has_photo,identity_verified,exam_number,status)
+                VALUES (?,?,?,?,'LY','HOA',true,true,true,'TN27-0012','VERIFIED')
+                """, gradExamId, curYearId, stu12Id, class12A1);
+
+        // M12A: Họp phụ huynh + Nghỉ phép GV chờ duyệt + Dạy thay + Công văn quá hạn
+        Long pmId = jdbc.queryForObject("""
+                INSERT INTO parent_meetings(academic_year_id,class_id,phase,title,meeting_date,start_time,end_time,location,status,created_by)
+                VALUES (?,?,'MID_TERM_1','Họp phụ huynh giữa HK1 lớp 12A1','2026-12-06','08:00:00','10:00:00','Phòng 12A1','SCHEDULED',?) RETURNING id
+                """, Long.class, curYearId, class12A1, gv1Id);
+        jdbc.update("INSERT INTO parent_meeting_participants(meeting_id,student_id,guardian_user_id,rsvp_status) VALUES (?,?,?,'ATTENDING')",
+                pmId, stu12Id, ph12Id);
+
+        jdbc.update("""
+                INSERT INTO staff_leave_requests(teacher_id,department_id,leave_type,from_date,to_date,session,reason,status)
+                VALUES (?,'TO_TOAN','PERSONAL','2026-12-08','2026-12-08','MORNING','Việc gia đình','PENDING')
+                """, gv2Id);
+        Long approvedLeaveId = jdbc.queryForObject("""
+                INSERT INTO staff_leave_requests(teacher_id,department_id,leave_type,from_date,to_date,session,reason,status,reviewer_id)
+                VALUES (?,'TO_TOAN','SICK','2026-12-03','2026-12-03','MORNING','Khám bệnh','APPROVED',?) RETURNING id
+                """, Long.class, gv2Id, htId);
+        jdbc.update("""
+                INSERT INTO staff_substitutions(leave_request_id,lesson_date,session,period_no,class_id,subject_id,original_teacher_id,substitute_teacher_id,status,note,assigned_by)
+                VALUES (?,'2026-12-03','MORNING',2,?,'TOAN',?,?,'ASSIGNED','Dạy thay tiết Hình học',?)
+                """, approvedLeaveId, class12A1, gv2Id, gv1Id, htId);
+
+        jdbc.update("""
+                INSERT INTO correspondence_documents(direction,register_year,register_seq,register_no,document_code,agency,summary,document_date,received_date,due_date,assignee_id,status,created_by)
+                VALUES ('DEN',2026,9901,?,'CV-9901/SGD','Sở GD&ĐT TP.HCM','Báo cáo kiểm tra giữa học kỳ 1','2026-11-01','2026-11-02','2026-11-15',?,'IN_PROGRESS',?)
+                """, "DEN-2026-9901-" + tag, gv1Id, htId);
+
+        // M12B: Câu lạc bộ học sinh đang tham gia
+        Long clubId = jdbc.queryForObject("""
+                INSERT INTO school_clubs(academic_year_id,name,description,leader_id,schedule_text,capacity,status)
+                VALUES (?,'CLB Tin học và Trí tuệ nhân tạo','Thực hành lập trình',?,'Thứ 5 hàng tuần 15:30',40,'OPEN') RETURNING id
+                """, Long.class, curYearId, gv1Id);
+        jdbc.update("INSERT INTO school_club_memberships(club_id,student_id) VALUES (?,?)", clubId, stu12Id);
+
+        UserPrincipal pStu12 = principalOf(stu12Id);
+        UserPrincipal pStu10 = principalOf(stu10Id);
+        UserPrincipal pPh12 = principalOf(ph12Id);
+        UserPrincipal pGv1 = principalOf(gv1Id);
+        UserPrincipal pHt = principalOf(htId);
+
+        // Dùng mock Gemini server xác nhận 100% câu hỏi Tầng 1 mở rộng KHÔNG BAO GIỜ gửi sang Gemini (0 calls)!
+        AtomicInteger geminiCalls = new AtomicInteger(0);
+        HttpServer mockLlm = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        mockLlm.createContext("/", ex -> {
+            geminiCalls.incrementAndGet();
+            byte[] body = "{\"candidates\":[{\"finishReason\":\"STOP\",\"content\":{\"parts\":[{\"text\":\"SHOULD NOT CALL\"}]}}]}".getBytes(StandardCharsets.UTF_8);
+            ex.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
+            ex.sendResponseHeaders(200, body.length);
+            ex.getResponseBody().write(body);
+            ex.close();
+        });
+        mockLlm.start();
+        try {
+            GeminiLlmClient liveClient = new GeminiLlmClient(
+                    mapper, "gemini", "test-key", "gemini-4-hydrogen", "http://127.0.0.1:" + mockLlm.getAddress().getPort(),
+                    "", "claude-sonnet-4-5", "https://api.anthropic.com",
+                    "", "gpt-4.1-mini", "https://api.openai.com", false, 500);
+            AiService aiLive = new AiService(
+                    gateway, guard, jdbc, mapper,
+                    new vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess(null, null, null, null, null),
+                    policy, personalTools, knowledgeSearch, liveClient);
+
+            // 1. HS & PH: Lịch thi + phòng + SBD (M8)
+            AiService.Answer stuExam = aiLive.ask("Lịch thi tập trung, phòng thi và số báo danh của em?", "ASK", pStu12);
+            assertThat(stuExam.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(stuExam.answer()).contains("SBD-2026-001").contains("Phòng Thi B101");
+
+            AiService.Answer phExam = aiLive.ask("Lịch thi tập trung, phòng thi và số báo danh của con tôi?", "ASK", pPh12);
+            assertThat(phExam.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(phExam.answer()).contains("SBD-2026-001");
+
+            // 2. HS & PH: Khoản phải nộp / đã nộp (M9)
+            AiService.Answer stuFee = aiLive.ask("Khoản phải nộp và đã nộp năm học này của em?", "ASK", pStu12);
+            assertThat(stuFee.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(stuFee.answer()).contains("884.000 đ").contains("500.000 đ").contains("384.000 đ").contains("217/2025/QH15");
+
+            AiService.Answer phFee = aiLive.ask("Khoản phải nộp và đã nộp năm học này của con tôi?", "ASK", pPh12);
+            assertThat(phFee.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(phFee.answer()).contains("884.000 đ");
+
+            // 3. HS & PH: Lịch họp phụ huynh (M12A)
+            AiService.Answer stuPm = aiLive.ask("Lịch họp phụ huynh lớp em khi nào?", "ASK", pStu12);
+            assertThat(stuPm.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(stuPm.answer()).contains("Họp phụ huynh giữa HK1 lớp 12A1").contains("06/12/2026").contains("Tham dự");
+
+            AiService.Answer phPm = aiLive.ask("Lịch họp phụ huynh lớp của con tôi khi nào?", "ASK", pPh12);
+            assertThat(phPm.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(phPm.answer()).contains("Họp phụ huynh giữa HK1 lớp 12A1");
+
+            // 4. HS & PH: CLB đang tham gia (M12B)
+            AiService.Answer stuClub = aiLive.ask("Em đang tham gia câu lạc bộ nào?", "ASK", pStu12);
+            assertThat(stuClub.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(stuClub.answer()).contains("CLB Tin học và Trí tuệ nhân tạo").contains("Thứ 5 hàng tuần");
+
+            AiService.Answer phClub = aiLive.ask("Con tôi đang tham gia CLB nào?", "ASK", pPh12);
+            assertThat(phClub.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(phClub.answer()).contains("CLB Tin học và Trí tuệ nhân tạo");
+
+            // 5. HS lớp 12 & PH: Đăng ký thi tốt nghiệp THPT (M11); HS lớp 10 nhận thông báo đúng khối
+            AiService.Answer stuGrad = aiLive.ask("Tình hình đăng ký thi tốt nghiệp THPT của em?", "ASK", pStu12);
+            assertThat(stuGrad.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(stuGrad.answer()).contains("TN27-0012").contains("Đã xác nhận hồ sơ").contains("26/06/2027");
+
+            AiService.Answer stu10Grad = aiLive.ask("Tình hình đăng ký thi tốt nghiệp THPT của em?", "ASK", pStu10);
+            assertThat(stu10Grad.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(stu10Grad.answer()).contains("Khối 10").contains("Khối 12");
+
+            // 6. GV: Lịch coi thi (M8) & Tiết dạy thay được phân công (M12A)
+            AiService.Answer gvProctor = aiLive.ask("Lịch coi thi tập trung của tôi trong học kỳ này?", "ASK", pGv1);
+            assertThat(gvProctor.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(gvProctor.answer()).contains("1 ca coi thi tập trung");
+
+            AiService.Answer gvSub = aiLive.ask("Các tiết dạy thay tôi được phân công?", "ASK", pGv1);
+            assertThat(gvSub.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(gvSub.answer()).contains("03/12/2026").contains("12A1").contains("Lê Giáo Viên Nghỉ Phép");
+
+            // 7. GVCN: Cảnh báo y tế lớp (CHỈ dị ứng & lưu ý chăm sóc, TUYỆT ĐỐI không lộ blood_type / chronic_conditions!)
+            AiService.Answer gvHealth = aiLive.ask("Cảnh báo y tế (dị ứng, lưu ý chăm sóc) của lớp chủ nhiệm?", "ASK", pGv1);
+            assertThat(gvHealth.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(gvHealth.answer())
+                    .contains("Dị ứng hải sản nặng")
+                    .contains("Cần chuẩn bị thuốc dị ứng khi dã ngoại")
+                    .doesNotContain("O+")
+                    .doesNotContain("Bệnh lý mãn tính mật 999");
+
+            // 8. BGH: Số đơn nghỉ phép chờ duyệt & Công văn quá hạn (không bị rơi sang Thư viện!)
+            AiService.Answer bghLeaves = aiLive.ask("Hiện có bao nhiêu đơn nghỉ phép chờ duyệt?", "ASK", pHt);
+            assertThat(bghLeaves.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(bghLeaves.answer()).contains("đơn chờ duyệt").contains("Lê Giáo Viên Nghỉ Phép").doesNotContain("Thủ thư");
+
+            AiService.Answer bghCorr = aiLive.ask("Hiện có bao nhiêu công văn quá hạn chưa hoàn thành?", "ASK", pHt);
+            assertThat(bghCorr.answerMode()).isEqualTo("PERSONAL_DATA");
+            assertThat(bghCorr.answer()).contains("công văn quá hạn").contains("DEN-2026-9901-" + tag).doesNotContain("Thủ thư");
+
+            // 9. Khách công khai hỏi bất kỳ câu nào ở trên -> AUTH_REQUIRED, 0 lộ dữ liệu!
+            for (String pubQ : List.of(
+                    "Khoản phải nộp và đã nộp năm học này?",
+                    "Lịch họp phụ huynh lớp khi nào?",
+                    "Hiện có bao nhiêu đơn nghỉ phép chờ duyệt?",
+                    "Hiện có bao nhiêu công văn quá hạn?")) {
+                AiService.Answer pubAns = aiLive.askPublic(pubQ, null, false);
+                assertThat(pubAns.status()).as(pubQ).isEqualTo("AUTH_REQUIRED");
+                assertThat(pubAns.refused()).as(pubQ).isTrue();
+            }
+
+            // 100% Tầng 1 & bảo mật: 0 lần gọi Gemini!
+            assertThat(geminiCalls.get()).isZero();
+        } finally {
+            mockLlm.stop(0);
+        }
+    }
+
     private static org.springframework.mock.web.MockHttpServletRequest buildMockReq(String remoteAddr, String xff) {
         var req = new org.springframework.mock.web.MockHttpServletRequest();
         req.setRemoteAddr(remoteAddr);

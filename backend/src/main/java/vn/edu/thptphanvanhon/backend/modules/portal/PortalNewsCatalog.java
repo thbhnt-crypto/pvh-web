@@ -51,7 +51,8 @@ class PortalNewsCatalog {
             if (lastSync == null && source != null && feed.source() == NewsSourceRegistry.Source.SCHOOL_DOCUMENTS) {
                 lastSync = source.lastSuccessAt();
             }
-            boolean fresh = source != null && source.enabled() && lastSync != null && lastSync.equals(source.lastCheckedAt());
+            boolean fresh = source != null && source.enabled() && "OK".equals(source.status())
+                    && lastSync != null && lastSync.equals(source.lastCheckedAt());
             if (lastSync == null) {
                 PortalSeed.Feed fallback = seed.feed(feed.key());
                 feeds.put(feed, visible(fallback.articles()));

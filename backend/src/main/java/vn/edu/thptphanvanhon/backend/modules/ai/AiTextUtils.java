@@ -138,7 +138,8 @@ public final class AiTextUtils {
                 .replace(" ktpl ", " giao duc kinh te phap luat ")
                 .replace(" gdtc ", " the duc ")
                 .replace(" gddp ", " giao duc dia phuong ")
-                .replace(" hdtn ", " hoat dong trai nghiem ");
+                .replace(" hdtn ", " hoat dong trai nghiem ")
+                .replace(" clb ", " cau lac bo ");
         return padded.trim().replaceAll("\\s+", " ");
     }
 
@@ -230,7 +231,9 @@ public final class AiTextUtils {
                     "Tổng sĩ số học sinh đang học theo từng khối?",
                     "Phổ kết quả học tập và danh hiệu năm học trước?",
                     "Thời khóa biểu học kỳ hiện tại đã công bố chưa?",
-                    "Có bao nhiêu sổ điểm đã khóa và chưa khóa?"
+                    "Có bao nhiêu sổ điểm đã khóa và chưa khóa?",
+                    "Hiện có bao nhiêu đơn nghỉ phép chờ duyệt?",
+                    "Hiện có bao nhiêu công văn quá hạn chưa hoàn thành?"
             ));
         }
         if (roles.contains("thu_thu")) {
@@ -247,6 +250,9 @@ public final class AiTextUtils {
                     "Lớp chủ nhiệm hôm nay có ai vắng và học sinh nào cần lưu ý?",
                     "Các sổ điểm bộ môn của tôi đã nhập và công bố chưa?",
                     "Tổ chuyên môn của tôi có kế hoạch nào đang chờ duyệt?",
+                    "Lịch coi thi tập trung của tôi trong học kỳ này?",
+                    "Các tiết dạy thay tôi được phân công?",
+                    "Cảnh báo y tế (dị ứng, lưu ý chăm sóc) của lớp chủ nhiệm?",
                     "Quy định nhập điểm thi bù lần 2 theo Thông tư 22?"
             ));
         }
@@ -256,7 +262,12 @@ public final class AiTextUtils {
                     "Điểm các môn đã công bố của con tôi trong học kỳ này?",
                     "Kết quả học bạ năm học trước của con tôi?",
                     "Con tôi vắng bao nhiêu buổi từ đầu năm học?",
-                    "Con tôi đang mượn sách thư viện nào, khi nào hết hạn?"
+                    "Con tôi đang mượn sách thư viện nào, khi nào hết hạn?",
+                    "Lịch thi tập trung, phòng thi và số báo danh của con tôi?",
+                    "Khoản phải nộp và đã nộp năm học này của con tôi?",
+                    "Lịch họp phụ huynh lớp của con tôi khi nào?",
+                    "Con tôi đang tham gia câu lạc bộ nào?",
+                    "Tình hình đăng ký thi tốt nghiệp THPT của con tôi?"
             ));
         }
         if (roles.contains("student")) {
@@ -266,7 +277,12 @@ public final class AiTextUtils {
                     "Sách em mượn khi nào hết hạn?",
                     "Em nghỉ bao nhiêu buổi trong năm học này?",
                     "Lớp em đang có đề ôn tập trực tuyến nào được giao?",
-                    "Kết quả học bạ năm trước của em thế nào?"
+                    "Kết quả học bạ năm trước của em thế nào?",
+                    "Lịch thi tập trung, phòng thi và số báo danh của em?",
+                    "Khoản phải nộp và đã nộp năm học này của em?",
+                    "Lịch họp phụ huynh lớp em khi nào?",
+                    "Em đang tham gia câu lạc bộ nào?",
+                    "Tình hình đăng ký thi tốt nghiệp THPT của em?"
             ));
         }
         return new RoleProfile("STAFF", "Cán bộ nhân viên", List.of(

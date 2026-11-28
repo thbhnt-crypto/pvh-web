@@ -42,8 +42,8 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
                 NewsSourceRegistry.SCHOOL.toString().replaceFirst("/$", ""), "", 0, "", "");
         when(loader.load(library)).thenReturn(new LoadedFeeds(Map.of("default", List.of(stored(libraryItem))), null));
 
-        makeDue(school);
-        makeDue(library);
+        resetSource(school);
+        resetSource(library);
         sync.refreshIfDue(school);
         sync.refreshIfDue(school);
         verify(loader, times(1)).load(school);
@@ -71,7 +71,7 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
         var sync = new PortalNewsSync(store, loader, transactions);
         when(loader.load(school)).thenReturn(loaded("Tin đã tải")).thenThrow(new NewsSourceHttpClient.SourceStatusException(403));
 
-        makeDue(school);
+        resetSource(school);
         sync.refreshIfDue(school);
         var checked = store.sourceStates().get(school).lastSuccessAt();
         makeDue(school);
@@ -89,18 +89,35 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
         assertThat(listing.sources().getFirst().cached()).isTrue();
         assertThat(listing.sources().getFirst().checkedAt()).isEqualTo(checked.toString());
         assertThat(listing.articles()).anyMatch(item -> item.href().equals(LINK) && item.title().equals("Tin đã tải"));
+
+        // Regression cho lỗi chập chờn cùng clock tick trên Windows: dù last_checked_at trùng last_success_at, trạng thái FAILED vẫn phải báo cached = true
+        jdbc.update("UPDATE news_sources SET last_checked_at = last_success_at WHERE key = ?", school);
+        var sameTickListing = catalog.section(NewsSourceRegistry.Section.NEWS, List.of());
+        assertThat(sameTickListing.sources().getFirst().cached()).isTrue();
     }
 
     @Test
     void aSecondWorkerSkipsTheLockedSource() throws Exception {
         String key = "cityDocuments";
-        makeDue(key);
+        resetSource(key);
         assertThat(store.lockIfDue(key)).isTrue();
         try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
             var competingWorker = pool.submit(() -> new TransactionTemplate(transactions)
                     .execute(status -> store.lockIfDue(key)));
             assertThat(competingWorker.get(5, TimeUnit.SECONDS)).isFalse();
         }
+    }
+
+    private void resetSource(String key) {
+        jdbc.update("DELETE FROM news_source_feed_items WHERE source_key = ?", key);
+        jdbc.update("DELETE FROM news_sync_runs WHERE source_key = ?", key);
+        jdbc.update("DELETE FROM external_news_items WHERE external_url = ?", LINK);
+        jdbc.update("""
+                UPDATE news_sources
+                SET enabled = TRUE, last_checked_at = NULL, last_success_at = NULL,
+                    last_status = NULL, last_error = NULL, failure_count = 0
+                WHERE key = ?
+                """, key);
     }
 
     private void makeDue(String key) {
