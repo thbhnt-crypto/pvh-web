@@ -30,6 +30,21 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | CLAUDE-M5 ✅ | Claude | Thư viện React tại /thu-vien-so/*, trang chính HTML do frontend phục vụ, tắt Node 8800 + Python 5180 | AGY-M5 A | XONG (15/15 đường dẫn; đọc sách qua Java khi đã tắt Python) |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
+
+## Hàng đợi mốc (đã duyệt, giao lần lượt sau khi mốc trước gộp)
+| Thứ tự | Mốc (AGY-BE / AGY) | Nội dung | Kế hoạch | Hạn dự kiến |
+|---|---|---|---|---|
+| 1 | M7 | Nhập/xuất Excel + DT-03 | KH5 #0 | 14:30 (đang làm) |
+| 2 | MAI | **Trợ lý AI chạy được** (dữ liệu theo quyền + quy chế + Gemini `gemini-4-hydrogen` tùy chọn) | KH5 ★ | 16:00 |
+| 3 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | KH5 #1–2 | 17:30 |
+| 4 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | KH5 #3–6 | 19:00 |
+| 5 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2); kết chuyển năm học | KH6 mức 1 | +2,5 giờ |
+| 6 | M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | KH6 mức 1 | +1,5 giờ |
+| 7 | M12 | Thi đua nề nếp; văn thư; nghỉ phép CB; họp PH | KH6 mức 2 | +2 giờ |
+| 8 | M13 | Đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo Sở | KH6 mức 3 | +2 giờ |
+| 9 | NT-6 | Nghiệm thu bổ sung toàn bộ KH5 + KH6 | — | +1 giờ |
+Quy tắc: xong mốc → báo cáo → Claude kiểm + gộp → Claude nhắn "giao mốc tiếp" (không tự nhảy mốc khi chưa gộp).
+
 ## Đã xong
 | Mã | Bên | Kết quả |
 |---|---|---|
@@ -67,3 +82,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 08:30 — Gộp AGY-M5 (99/99). CLAUDE-M5: chuyển hẳn thư viện React /thu-vien-so, tắt Node + Python trên bản chính. Giao AGY-M6. Đợt 6 đang chạy: AGY-BE-M6 (API/phi chức năng/cài đặt) + AGY-M6 (giao diện/ảnh); sau đó CLAUDE-M6 lập biên bản + báo cáo.
 - 28/11 11:00 — Gộp AGY-M6 + AGY-BE-M6 + bản sửa sau kiểm tra chéo; dọn dữ liệu thử; nạp lại sạch (DL-01..18). **Khóa sổ nghiệm thu: 60/61 ĐẠT, 1 cần thầy cô (DT-03).** Toàn bộ kế hoạch KH1–KH4 hoàn thành (slide bỏ theo người dùng).
 - 28/11 13:05 — Người dùng yêu cầu bổ sung nhập/xuất Excel. Giao AGY-BE-M7 + AGY-M7 (hạn 14:30).
+- 28/11 13:35 — Người dùng duyệt KH6 (kèm K1/K2 kết nối tuyển sinh) và giao Claude chia việc cho Antigravity. Lập hàng đợi M7 → MAI → M8 → M9 → M10–M13 → NT-6.

@@ -22,15 +22,18 @@
 - **Yêu cầu bảo mật**: Phải gửi cookie phiên (`credentials: 'include'`) kèm header chống giả mạo `X-XSRF-TOKEN` như mọi API `POST` khác.
 - **Form fields**: dùng `FormData`:
   - `file`: tệp `.xlsx` (giới hạn tối đa `5 MB`).
+  - `previewToken` *(bắt buộc ở bước `confirm`)*: mã băm `SHA-256` do bước `preview` cấp, gắn chặt với đúng nội dung tệp và ngữ cảnh đã xem trước.
   - Các trường ngữ cảnh bổ sung tùy API (ví dụ `termId`, `version` cho sổ điểm).
 - **Nguyên tắc 2 bước bắt buộc (`Preview` → `Confirm`) & Tất cả-hoặc-không-gì (`All-or-Nothing`)**:
-  1. **Bước 1 (`.../import/preview`)**: Chỉ đọc & kiểm tra toàn bộ tệp (không ghi DB). Trả `200 OK` chứa `ApiResponse<PreviewDto>` gồm cờ `valid`, `canImport`, danh sách `fileErrors` (lỗi toàn tệp như sai lớp/môn, sổ đã khóa, tệp rỗng) và danh sách `rows[]` (từng dòng dữ liệu kèm `rowNumber`, `valid`, `errors[]` tiếng Việt).
+  1. **Bước 1 (`.../import/preview`)**: Chỉ đọc & kiểm tra toàn bộ tệp (không ghi DB). Trả `200 OK` chứa `ApiResponse<PreviewDto>` gồm `previewToken` (SHA-256 hex), cờ `valid`, `canImport`, danh sách `fileErrors` (lỗi toàn tệp như sai lớp/môn, sổ đã khóa, tệp rỗng) và danh sách `rows[]` (từng dòng dữ liệu kèm `rowNumber`, `valid`, `errors[]` tiếng Việt).
      - Riêng tệp bị hỏng cấu trúc ZIP/OOXML (không đọc được bằng Excel) hoặc không truyền `file`: trả `400 Bad Request` (`INVALID_EXCEL_FILE`) với `detail` tiếng Việt.
      - Thiếu cột bắt buộc trong dòng tiêu đề: trả `400 Bad Request` (`MISSING_REQUIRED_COLUMNS`) với `detail` liệt kê rõ tên cột còn thiếu.
-  2. **Bước 2 (`.../import/confirm`)**: Gửi lại cùng `FormData` (`file` + tham số). Backend kiểm tra lại 100% trong một giao dịch `@Transactional`:
+  2. **Bước 2 (`.../import/confirm`)**: Gửi lại cùng `FormData` (`file` + `previewToken` + tham số). Backend kiểm tra lại 100% trong một giao dịch `@Transactional`:
+     - Thiếu `previewToken` hoặc nội dung `file` / ngữ cảnh không khớp `previewToken` đã xem trước → trả `400 Bad Request` (`code = "PREVIEW_MISMATCH"`).
      - Nếu có bất kỳ lỗi cấp tệp hoặc bất kỳ dòng nào không hợp lệ → trả `422 Unprocessable Entity` (`code = "IMPORT_VALIDATION_FAILED"`), **rollback toàn bộ, không lưu bất kỳ dòng nào**.
      - Nếu sổ điểm đã khóa/công bố → trả `409 Conflict` (`code = "GRADEBOOK_LOCKED"`).
      - Nếu `version` của sổ điểm đã thay đổi giữa lúc xem trước và lúc xác nhận → trả `409 Conflict` (`code = "STALE_VERSION"`).
+     - Với nhập sách thư viện: nếu bấm xác nhận 2 lần hoặc gửi lại cùng `previewToken` đã nhập thành công trước đó → trả `409 Conflict` (`code = "ALREADY_IMPORTED"`), không cộng thêm bản sách lần nữa.
 
 ---
 
@@ -82,6 +85,7 @@
 ```json
 {
   "data": {
+    "previewToken": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "classId": 225,
     "className": "10A1",
     "termId": 5,
@@ -129,6 +133,7 @@
   - `file`: tệp `.xlsx` đã xem trước
   - `termId`: mã học kỳ (`Long`)
   - `version`: phiên bản sổ điểm nhận được từ bước `preview` (`Long`)
+  - `previewToken`: mã `previewToken` nhận được từ bước `preview` (`String`, bắt buộc; lệch tệp/thiếu token → `400 PREVIEW_MISMATCH`)
 - **Quyền truy cập**: Chỉ GV bộ môn được phân công `(classId, subjectId, termId)` (`403` nếu sai phạm vi).
 - **Mã phản hồi**:
   - `200 OK`: Nhập toàn bộ thành công, tính lại ĐTBmhk & tổng kết TT22, ghi audit `GRADEBOOK_EXCEL_IMPORTED`:
@@ -211,6 +216,7 @@
 ```json
 {
   "data": {
+    "previewToken": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
     "valid": true,
     "canImport": true,
     "totalRows": 3,
@@ -248,8 +254,12 @@
 
 ### 4.3. Xác nhận nhập danh mục sách giấy từ Excel
 - **Endpoint**: `POST /api/v1/library/excel/books/import/confirm`
-- **Content-Type**: `multipart/form-data` (`file`: tệp `.xlsx`)
+- **Content-Type**: `multipart/form-data`
+  - `file`: tệp `.xlsx`
+  - `previewToken`: mã `previewToken` nhận được từ bước `preview` (`String`, bắt buộc)
 - **Hành vi**: `@Transactional` tất cả-hoặc-không-gì:
+  - Thiếu hoặc sai `previewToken` so với nội dung `file` → `400 Bad Request` (`PREVIEW_MISMATCH`).
+  - Gửi lại cùng `previewToken` đã xác nhận thành công trước đó (chống bấm đúp / gửi lại cùng tệp) → `409 Conflict` (`ALREADY_IMPORTED`), không tạo trùng bản sách.
   - Nếu có bất kỳ lỗi nào → trả `422 Unprocessable Entity` (`IMPORT_VALIDATION_FAILED`), không tạo đầu sách hay bản sách nào.
   - Tự động sinh mã vạch không trùng cho từng bản sách mới theo định dạng `TVB-<titleId pad 4>-<số thứ tự pad 3>` (kiểm tra đối chiếu `book_copies.barcode` đảm bảo duy nhất 100%).
   - Ghi audit `BOOK_EXCEL_IMPORTED`.
