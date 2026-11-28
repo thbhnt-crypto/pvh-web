@@ -22,7 +22,7 @@ node --version
 npm.cmd --version
 py -3.12 --version
 & 'C:\pvh-native\postgres17\pgsql\bin\pg_dump.exe' --version
-& 'C:\pvh-native\mailpit\mailpit.exe' --version
+& 'C:\pvh-native\mailpit\mailpit.exe' version
 ```
 
 ## 2. Clone mã nguồn

@@ -91,15 +91,16 @@ Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy th
 2. Bảng tính tay 5 HS mẫu (DT-03).
 3. Cột ĐĐGtx của **cụm chuyên đề học tập** đặt ở học kỳ nào (mặc định cả HK1 và HK2; đổi được trong `grading_rules`).
 
-## KH5 + KH6 (cập nhật 28/11 20:46 — AGY-BE tiếp nhận điều phối từ Claude)
+## KH5 + KH6 + M13 + NT-6 (cập nhật chốt 100% 28/11 22:50 — AGY-BE điều phối & tích hợp)
 | Mốc | Nội dung | Giao diện (AGY) | Backend/dữ liệu (AGY-BE / Codex) | QC độc lập | Trạng thái |
 |---|---|---|---|---|---|
-| M7 | Nhập/xuất Excel + DT-03 | ✅ 111/111 | ✅ 322/322 | ✅ khứ hồi, 409, nạp lại DL-01..18 | **XONG 14:08** |
-| MAI | Trợ lý AI 3 tầng + Gemini | ✅ 115/115 | ✅ 378/378 (MAI-R2 + mở rộng Tầng 1 M8–M12 + chặn tư vấn) | ✅ 36 câu + 10 câu M8–M12 đạt | **XONG 20:46** |
-| M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | ✅ E2E 9/9 | ✅ gộp 327/327 (V36–V37) | ✅ QC nghiệp vụ đạt | **XONG 18:45** |
-| M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | ✅ E2E 13/13 | ✅ gộp V40–V43 + sửa `/fees/me` | ✅ QC đạt | **XONG 20:25** |
-| M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2), kết chuyển năm | ✅ E2E 7/7 | ✅ gộp V38–V39 (Codex) | ✅ QC đạt; lỗi reset đã sửa | **XONG 18:45** |
-| M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | ✅ E2E 7/7 | ✅ gộp V44–V45 (Codex) | ✅ QC nghiệp vụ đạt | **XONG 20:25** |
-| M12 gọn A | Thi đua, văn thư, nghỉ phép → dạy thay, họp PH | ✅ E2E 8/8 (`b0894dd`, 25 ảnh) | ✅ gộp V49 | ✅ QC đạt | **XONG 20:46** |
-| M12 gọn B | Đánh giá GV + BDTX, tư vấn, CLB, báo cáo Sở | ✅ E2E 8/8 (`b0894dd`, 25 ảnh) | ✅ gộp V47–V48 (Codex) | ✅ QC đạt | **XONG 20:46** |
-| NT-6 | Ảnh/video minh chứng lại + kiểm thử CSDL + tải 50 người + QC cuối | 🔧 Đã xong Mục 2 (`68fcb60` quy chế UI); đang chạy Phần A | 🔧 Đã xong Mục 1 (`master@1b8595a`, 378/378, 51/51 DL) + kịch bản tải (`764068f`); Codex làm Mục 3 DB/quy chế | ⬜ Chạy lại `claude-qc/` sau khi gộp Phần A & B | **ĐANG LÀM (2/9 mục xong)** |
+| M7 | Nhập/xuất Excel + DT-03 | ✅ 111/111 | ✅ 322/322 | ✅ khứ hồi `4f241dce`, chặn `409`, nạp lại `56/56` | **XONG** |
+| MAI | Trợ lý AI 3 tầng + Gemini | ✅ 115/115 | ✅ 383/383 (MAI-R2 + Tầng 1 M8–M12 + chặn tư vấn) | ✅ `ai_qc.py` 36/36 + 10 câu M8–M12 đạt | **XONG** |
+| M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | ✅ E2E 9/9 | ✅ gộp V36–V37 | ✅ `m8m10_qc.py` 33 mục đạt | **XONG** |
+| M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | ✅ E2E 13/13 | ✅ gộp V40–V43 + sửa `/fees/me` | ✅ `m9m11_qc.py` 28 mục đạt | **XONG** |
+| M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2), kết chuyển năm | ✅ E2E 7/7 | ✅ gộp V38–V39 (Codex) | ✅ `m8m10_qc.py` đạt | **XONG** |
+| M11 | Kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | ✅ E2E 7/7 | ✅ gộp V44–V45 (Codex) | ✅ `m9m11_qc.py` đạt | **XONG** |
+| M12 gọn A | Thi đua, văn thư, nghỉ phép → dạy thay, họp PH | ✅ E2E 8/8 | ✅ gộp V49 | ✅ `m12_qc.py` 22 mục đạt | **XONG** |
+| M12 gọn B | Đánh giá GV + BDTX, tư vấn, CLB, báo cáo Sở | ✅ E2E 8/8 | ✅ gộp V47–V48 (Codex) | ✅ `m12_qc.py` 22 mục đạt | **XONG** |
+| **M13** | **Tài khoản HS/PH thực tế (`V50`): Mã HS/SĐT/bí danh, kích hoạt 1 lần, OTP chờ GVCN, Excel 17 cột & bàn giao 0 mật khẩu, Cổng Con tôi** | ✅ `182/182` Vitest · `4/4` E2E (`15` ảnh `1440`/`390`) | ✅ `V50`, `383/383` live BE, seed 2 vòng `56/56`, vá `handover-export` (`d942987`) | ✅ Kiểm chéo 2 chiều AGY ↔ AGY-BE + `claude-qc` bí danh cũ `6/6` | **XONG 100%** |
+| **NT-6 & Bàn giao** | **622 ảnh + 17 video `/nghiem-thu/`, kiểm thử CSDL V49/V50, tải 50 VU × 5 phút, `6/6 claude-qc`, gói ZIP V50 + restore, tài liệu & PDF** | ✅ Phần A (`622` ảnh + `17` video + `HUONG-DAN-SU-DUNG.md` + kiểm chéo cài đặt) | ✅ Phần B (`35.211` req `0%` lỗi `p95=21,26ms` `0` slow query) + Codex gói ZIP/Gitleaks/cài đặt | ✅ `6/6 claude-qc`, 2 vòng seed `56/56` trùng 100% JSON, Gitleaks `0` phát hiện | **XONG 100%** |
