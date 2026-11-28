@@ -22,6 +22,7 @@ import {
   Briefcase,
   CalendarRange,
   FileSpreadsheet,
+  ClipboardList,
 } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
@@ -87,6 +88,22 @@ export const DashboardLayout: React.FC = () => {
     hasRoleId('principal', 'hieu_truong', 'pho_hieu_truong', 'gv_chunhiem', 'giao_vu', 'student', 'guardian') ||
     hasPermissionCode('TRANSCRIPT_READ', 'TRANSCRIPT_SIGN', 'CONDUCT_WRITE');
 
+  // KH1 §4.6 & EXAMBANK-API §1: Ngân hàng đề & Ôn tập — GV, Tổ trưởng/phó, Giáo vụ, BGH, Học sinh, Phụ huynh (chặn admin kỹ thuật)
+  const canViewExamBank = hasRoleId(
+    'principal',
+    'hieu_truong',
+    'pho_hieu_truong',
+    'giao_vu',
+    'to_truong',
+    'to_pho',
+    'gv_chunhiem',
+    'gv_bomon',
+    'teacher',
+    'student',
+    'guardian',
+    'parent'
+  );
+
   const adminChildren: NonNullable<MenuProps['items']> = [
     ...(access.canViewAdminUsers
       ? [
@@ -141,6 +158,9 @@ export const DashboardLayout: React.FC = () => {
       : []),
     ...(canViewTranscript
       ? [{ key: '/portal/hoc-ba', icon: <FileSpreadsheet size={18} />, label: 'Học bạ & Tổng kết' }]
+      : []),
+    ...(canViewExamBank
+      ? [{ key: '/portal/ngan-hang-de', icon: <ClipboardList size={18} />, label: 'Ngân hàng đề & Ôn tập' }]
       : []),
     ...(access.canViewLearning
       ? [{ key: '/portal/bai-tap', icon: <HelpCircle size={18} />, label: 'Học trực tuyến & Quiz' }]
@@ -203,6 +223,7 @@ export const DashboardLayout: React.FC = () => {
     ...(canViewSubjectDepartments ? ['/portal/to-chuyen-mon'] : []),
     ...(canViewTimetable ? ['/portal/thoi-khoa-bieu'] : []),
     ...(canViewTranscript ? ['/portal/hoc-ba'] : []),
+    ...(canViewExamBank ? ['/portal/ngan-hang-de'] : []),
   ];
 
   const selectedMenuKey =

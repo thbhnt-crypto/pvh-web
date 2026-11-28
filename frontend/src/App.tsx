@@ -47,6 +47,7 @@ const GradesPage = React.lazy(() => import('./pages/portal/GradesPage').then(m =
 const StudentTranscriptPage = React.lazy(() => import('./features/diem/StudentTranscriptPage').then(m => ({ default: m.StudentTranscriptPage })));
 const TimetablePage = React.lazy(() => import('./features/tkb/TimetablePage').then(m => ({ default: m.TimetablePage })));
 const SubjectDepartmentPage = React.lazy(() => import('./features/to-chuyen-mon/SubjectDepartmentPage').then(m => ({ default: m.SubjectDepartmentPage })));
+const ExamBankRoutes = React.lazy(() => import('./features/ngan-hang-de/ExamBankRoutes').then(m => ({ default: m.ExamBankRoutes })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
 const LibraryPage = React.lazy(() => import('./pages/LibraryPage').then(m => ({ default: m.LibraryPage })));
 const RequestsPage = React.lazy(() => import('./pages/portal/RequestsPage').then(m => ({ default: m.RequestsPage })));
@@ -160,6 +161,7 @@ export const App: React.FC = () => {
                 <Route path="/portal/so-diem" element={<GradesPage />} />
                 <Route path="/portal/hoc-ba" element={<StudentTranscriptPage />} />
                 <Route path="/portal/hoc-ba/:studentId" element={<StudentTranscriptPage />} />
+                <Route path="/portal/ngan-hang-de/*" element={<ExamBankRoutes />} />
                 <Route path="/portal/noi-dung" element={<PrivateRoute requiredRoles={['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong']}><ContentPage /></PrivateRoute>} />
                 <Route path="/portal/bai-tap" element={<LearningPage />} />
                 <Route path="/portal/doan-truong" element={<YouthPage />} />
