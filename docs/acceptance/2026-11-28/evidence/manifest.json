@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T03:06:38.099Z",
-  "totalImages": 471,
+  "generatedAt": "2026-11-28T03:49:11.615Z",
+  "totalImages": 477,
   "videoDirectory": "../video",
   "chaptersManifest": "../video/DEMO-chapters.json",
   "videos": [
@@ -10,8 +10,8 @@
       "role": "Khách vãng lai",
       "title": "Cổng thông tin nhà trường, Tin tự động, Hỏi đáp & Thư viện số mở",
       "file": "DEMO-01.webm",
-      "durationSeconds": 20.3,
-      "sizeBytes": 9742656,
+      "durationSeconds": 18.9,
+      "sizeBytes": 8472568,
       "relativePathFromEvidence": "../video/DEMO-01.webm",
       "relativePathFromAcceptance": "video/DEMO-01.webm"
     },
@@ -19,109 +19,109 @@
       "step": 2,
       "code": "DEMO-02",
       "role": "Quản trị kỹ thuật (Admin)",
-      "title": "Quản lý tài khoản & Phân tách quyền: Admin kỹ thuật không đọc được điểm học sinh",
+      "title": "Quản lý tài khoản nhà trường & Phân tách quyền: Admin kỹ thuật không đọc được dữ liệu học tập",
       "file": "DEMO-02.webm",
-      "durationSeconds": 13.6,
-      "sizeBytes": 3831272,
+      "durationSeconds": 13.3,
+      "sizeBytes": 3641204,
       "relativePathFromEvidence": "../video/DEMO-02.webm",
       "relativePathFromAcceptance": "video/DEMO-02.webm"
     },
     {
       "step": 3,
       "code": "DEMO-03",
-      "role": "Hiệu trưởng",
-      "title": "Bảng điều khiển Ban Giám hiệu: Sĩ số 504 học sinh, Chuyên cần, Phổ điểm & Kế hoạch 8 tổ",
+      "role": "Hiệu trưởng (Đỗ Khánh Chi)",
+      "title": "Bảng điều khiển Ban Giám hiệu: Sĩ số 504 học sinh, 12 lớp, Chuyên cần, Phổ điểm & Kế hoạch 8 tổ",
       "file": "DEMO-03.webm",
-      "durationSeconds": 11.2,
-      "sizeBytes": 2621833,
+      "durationSeconds": 11,
+      "sizeBytes": 2873506,
       "relativePathFromEvidence": "../video/DEMO-03.webm",
       "relativePathFromAcceptance": "video/DEMO-03.webm"
     },
     {
       "step": 4,
       "code": "DEMO-04",
-      "role": "Giáo vụ",
-      "title": "Xếp Thời khóa biểu tự động cho 12 lớp (0 vi phạm cứng), khóa tiết & trình duyệt",
+      "role": "Giáo vụ (Huỳnh Hữu Bảo)",
+      "title": "Xếp Thời khóa biểu tự động cho 12 lớp (0 vi phạm cứng), khóa tiết cố định & trình BGH duyệt",
       "file": "DEMO-04.webm",
-      "durationSeconds": 11.3,
-      "sizeBytes": 4479268,
+      "durationSeconds": 11.4,
+      "sizeBytes": 4534249,
       "relativePathFromEvidence": "../video/DEMO-04.webm",
       "relativePathFromAcceptance": "video/DEMO-04.webm"
     },
     {
       "step": 5,
       "code": "DEMO-05",
-      "role": "Giáo viên bộ môn",
-      "title": "Sổ điểm Thông tư 22: Nhập điểm đánh giá & điểm thi bù, tự động tính lại ĐTBmhk",
+      "role": "Giáo viên bộ môn Toán (Đỗ Ngọc Anh)",
+      "title": "Sổ điểm Thông tư 22: Cột ĐĐGtx + Chuyên đề (CĐ), Vắng có phép & Điểm thi bù Giữa kỳ (L2)",
       "file": "DEMO-05.webm",
-      "durationSeconds": 11.7,
-      "sizeBytes": 2848507,
+      "durationSeconds": 19.5,
+      "sizeBytes": 5118260,
       "relativePathFromEvidence": "../video/DEMO-05.webm",
       "relativePathFromAcceptance": "video/DEMO-05.webm"
     },
     {
       "step": 6,
       "code": "DEMO-06",
-      "role": "Giáo viên chủ nhiệm",
-      "title": "Tổng kết lớp, Chốt xếp loại Rèn luyện, Danh hiệu thi đua & Xem học bạ lớp chủ nhiệm",
+      "role": "Giáo viên chủ nhiệm 12A1 (Nguyễn Hồng Thảo)",
+      "title": "Tổng kết lớp 12A1, Chốt xếp loại Rèn luyện, Nhận xét GVCN & Tra cứu Học bạ lớp chủ nhiệm",
       "file": "DEMO-06.webm",
-      "durationSeconds": 11.3,
-      "sizeBytes": 4193324,
+      "durationSeconds": 12.8,
+      "sizeBytes": 3698861,
       "relativePathFromEvidence": "../video/DEMO-06.webm",
       "relativePathFromAcceptance": "video/DEMO-06.webm"
     },
     {
       "step": 7,
       "code": "DEMO-07",
-      "role": "Hiệu trưởng",
-      "title": "Học bạ THPT 3 năm (Khối 10–11–12), Ký duyệt số Hiệu trưởng & Xuất bản in A4 chuẩn mẫu",
+      "role": "Hiệu trưởng (Đỗ Khánh Chi)",
+      "title": "Học bạ THPT 3 năm học sinh lớp 12 (2 năm cũ đã ký số) & Xuất bản in A4 chuẩn mẫu",
       "file": "DEMO-07.webm",
-      "durationSeconds": 10.6,
-      "sizeBytes": 4834372,
+      "durationSeconds": 10.7,
+      "sizeBytes": 4742212,
       "relativePathFromEvidence": "../video/DEMO-07.webm",
       "relativePathFromAcceptance": "video/DEMO-07.webm"
     },
     {
       "step": 8,
       "code": "DEMO-08",
-      "role": "Tổ trưởng chuyên môn",
-      "title": "Quản lý Tổ Toán: Kiểm duyệt Kế hoạch chuyên môn, Biên bản sinh hoạt tổ & Duyệt đề chia sẻ",
+      "role": "Tổ trưởng Tổ Toán (Đỗ Ngọc Anh)",
+      "title": "Quản lý Tổ Toán: Kế hoạch chuyên môn, 6 Biên bản họp định kỳ (TT32) & Duyệt đề GV chia sẻ",
       "file": "DEMO-08.webm",
-      "durationSeconds": 13.6,
-      "sizeBytes": 4834740,
+      "durationSeconds": 13.3,
+      "sizeBytes": 5190999,
       "relativePathFromEvidence": "../video/DEMO-08.webm",
       "relativePathFromAcceptance": "video/DEMO-08.webm"
     },
     {
       "step": 9,
       "code": "DEMO-09",
-      "role": "Học sinh",
-      "title": "Học sinh xem Thời khóa biểu, Sổ điểm cá nhân, Làm đề trắc nghiệm tự chấm & Đăng ký mượn sách",
+      "role": "Học sinh 12A1 (Mai Khánh My)",
+      "title": "Học sinh xem Thời khóa biểu 12A1, Điểm cá nhân, Làm đề trắc nghiệm tự chấm & Đăng ký mượn sách giấy",
       "file": "DEMO-09.webm",
-      "durationSeconds": 18.3,
-      "sizeBytes": 6029870,
+      "durationSeconds": 16.9,
+      "sizeBytes": 5934847,
       "relativePathFromEvidence": "../video/DEMO-09.webm",
       "relativePathFromAcceptance": "video/DEMO-09.webm"
     },
     {
       "step": 10,
       "code": "DEMO-10",
-      "role": "Thủ thư",
-      "title": "Quầy Thủ thư: Duyệt yêu cầu mượn, Giao nhận sách, Theo dõi quá hạn & Khóa thẻ vi phạm",
+      "role": "Thủ thư (Huỳnh Thanh Thảo)",
+      "title": "Quầy Thủ thư: Duyệt yêu cầu mượn, Giao sách mã vạch, Theo dõi quá hạn & Chặn thẻ bị khóa (TV-03)",
       "file": "DEMO-10.webm",
-      "durationSeconds": 17.1,
-      "sizeBytes": 3865379,
+      "durationSeconds": 14.6,
+      "sizeBytes": 4591653,
       "relativePathFromEvidence": "../video/DEMO-10.webm",
       "relativePathFromAcceptance": "video/DEMO-10.webm"
     },
     {
       "step": 11,
       "code": "DEMO-11",
-      "role": "Phụ huynh",
-      "title": "Phụ huynh theo dõi Điểm số, Chuyên cần, Thời khóa biểu của con & Gửi đơn xin phép trực tuyến",
+      "role": "Phụ huynh (con Đỗ Đức Bảo — 12A1)",
+      "title": "Phụ huynh theo dõi Hồ sơ, Điểm số, Thời khóa biểu của con & Gửi đơn xin phép trực tuyến",
       "file": "DEMO-11.webm",
-      "durationSeconds": 14.7,
-      "sizeBytes": 4153276,
+      "durationSeconds": 14.8,
+      "sizeBytes": 4219285,
       "relativePathFromEvidence": "../video/DEMO-11.webm",
       "relativePathFromAcceptance": "video/DEMO-11.webm"
     },
@@ -129,10 +129,10 @@
       "step": 12,
       "code": "DEMO-12",
       "role": "Tổng kết nghiệm thu",
-      "title": "Đối chiếu số liệu CSDL \"Trường thật\" (V1–V35) & Kết quả Bộ kiểm thử toàn hệ thống",
+      "title": "Đối chiếu số liệu CSDL Trường thật 504 học sinh (V1–V35) & Kết quả Kiểm thử toàn hệ thống",
       "file": "DEMO-12.webm",
-      "durationSeconds": 6.8,
-      "sizeBytes": 1490941,
+      "durationSeconds": 6.7,
+      "sizeBytes": 1477985,
       "relativePathFromEvidence": "../video/DEMO-12.webm",
       "relativePathFromAcceptance": "video/DEMO-12.webm"
     }
@@ -232,6 +232,21 @@
       },
       "timestamp": "2026-11-28T02:06:24.952Z",
       "sha256": "8907fd6c3126fb516a853f96ddc83fc945d2c70c4b6ba1bfcc595c7fdb2a465c"
+    },
+    {
+      "caseCode": "HDA-R1",
+      "step": 2,
+      "role": "R-VP",
+      "subsystem": "CT",
+      "fileName": "HDA-R1_02_R-VP_1440_gy05-van-phong-tab-hoi-dap-cong-thong-tin.png",
+      "relativePath": "CT/HDA-R1_02_R-VP_1440_gy05-van-phong-tab-hoi-dap-cong-thong-tin.png",
+      "url": "http://127.0.0.1:5173/portal/ho-so-hanh-chinh",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:48:56.193Z",
+      "sha256": "f3be6350ed4aff9555d61e53c07546dad1a7eabbc78e432586cc82cd9b215ea0"
     },
     {
       "caseCode": "NV-07",
@@ -1134,6 +1149,21 @@
       "sha256": "17a1089cd668dabcf3b56252962cb872bef834fb8882de705b200de8142831af"
     },
     {
+      "caseCode": "TIN-D1",
+      "step": 2,
+      "role": "R-VP",
+      "subsystem": "CT",
+      "fileName": "TIN-D1_02_R-VP_1440_gy05-van-phong-an-tin-tu-dong-co-ly-do.png",
+      "relativePath": "CT/TIN-D1_02_R-VP_1440_gy05-van-phong-an-tin-tu-dong-co-ly-do.png",
+      "url": "http://127.0.0.1:5173/portal/noi-dung",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:48:59.038Z",
+      "sha256": "b7e79391ff6dc2d5badf027c4a128c8a0fcd827d19de81a7f261551071285b27"
+    },
+    {
       "caseCode": "TIN-P1",
       "step": 1,
       "role": "R-VP",
@@ -1162,6 +1192,21 @@
       },
       "timestamp": "2026-11-28T02:06:23.049Z",
       "sha256": "c1740c6ec4e9138fb4d9100e2c1eccfa4340a201701089c78a378dc014521900"
+    },
+    {
+      "caseCode": "TIN-R1",
+      "step": 2,
+      "role": "R-VP",
+      "subsystem": "CT",
+      "fileName": "TIN-R1_02_R-VP_1440_gy05-van-phong-quan-ly-tin-tu-dong.png",
+      "relativePath": "CT/TIN-R1_02_R-VP_1440_gy05-van-phong-quan-ly-tin-tu-dong.png",
+      "url": "http://127.0.0.1:5173/portal/noi-dung",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:48:57.451Z",
+      "sha256": "ba81318a0d32d0e68970787d9175511183460f078ef680f9f51b671b26c47689"
     },
     {
       "caseCode": "TIN-R2",
@@ -1640,8 +1685,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T02:26:43.416Z",
-      "sha256": "f69e4b044703832015710117da9a53cc6c0566ee67a10d2d0114a6ee174e56b5"
+      "timestamp": "2026-11-28T03:49:05.132Z",
+      "sha256": "9fd180fd3fc4ab40c66dd5e16088c7c028387a94f150db4ea94d7065ed5822bd"
     },
     {
       "caseCode": "COT-U1",
@@ -1807,6 +1852,21 @@
       },
       "timestamp": "2026-11-28T02:47:40.557Z",
       "sha256": "3b95212e4c7a6c269c8c455deda841b1eff3d7490d51fdad5aee7f7386fe781a"
+    },
+    {
+      "caseCode": "DT-05",
+      "step": 1,
+      "role": "R-GVCN",
+      "subsystem": "DT",
+      "fileName": "DT-05_01_R-GVCN_1440_gvcn-chot-ren-luyen-nhan-xet-danh-hieu.png",
+      "relativePath": "DT/DT-05_01_R-GVCN_1440_gvcn-chot-ren-luyen-nhan-xet-danh-hieu.png",
+      "url": "http://127.0.0.1:5173/portal/so-diem?tab=conduct",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:49:08.435Z",
+      "sha256": "11f68417c2a32a5a4e5f0bfb88fa4deef28d7b7e6d34b2816502b76599cff95d"
     },
     {
       "caseCode": "DT-05",
@@ -2424,6 +2484,36 @@
       "sha256": "4249d8004e8fc049e7ec39e9059e0e3d1c5e4b9adc10140346cb68b0249738ab"
     },
     {
+      "caseCode": "HSO-U1",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "HS",
+      "fileName": "HSO-U1_01_R-GVU_1440_cap-nhat-lien-lac-ho-so-hoc-sinh-tang-version.png",
+      "relativePath": "HS/HSO-U1_01_R-GVU_1440_cap-nhat-lien-lac-ho-so-hoc-sinh-tang-version.png",
+      "url": "http://127.0.0.1:5173/portal/ho-so-hoc-sinh/5286",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:48:52.570Z",
+      "sha256": "72485a1ca1fd48012f5f171db8d33f5528dc3b090e4323a0d6e161dfa33ee303"
+    },
+    {
+      "caseCode": "HSO-U2",
+      "step": 1,
+      "role": "R-GVU",
+      "subsystem": "HS",
+      "fileName": "HSO-U2_01_R-GVU_1440_xung-dot-2-tab-cung-sua-ho-so-409.png",
+      "relativePath": "HS/HSO-U2_01_R-GVU_1440_xung-dot-2-tab-cung-sua-ho-so-409.png",
+      "url": "http://127.0.0.1:5173/portal/ho-so-hoc-sinh/5286",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:48:53.160Z",
+      "sha256": "fd92ca517d949d387600c610fe64d2aa4b8fbc38ab0d068a700500f8be753aa2"
+    },
+    {
       "caseCode": "BTA-C1",
       "step": 1,
       "role": "R-GVBM",
@@ -2785,21 +2875,6 @@
     },
     {
       "caseCode": "NAM-C1",
-      "step": 2,
-      "role": "R-GVU",
-      "subsystem": "HV",
-      "fileName": "NAM-C1_02_R-GVU_1440_loi-ui-01-form-nam-hoc-thieu-iscurrent-400.png",
-      "relativePath": "HV/NAM-C1_02_R-GVU_1440_loi-ui-01-form-nam-hoc-thieu-iscurrent-400.png",
-      "url": "http://127.0.0.1:5173/portal/hoc-vu",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "timestamp": "2026-11-28T02:12:06.111Z",
-      "sha256": "54abeee310ae93d96e8baa849cd6979ed8da2a508cbce34272fd1e438f4a7850"
-    },
-    {
-      "caseCode": "NAM-C1",
       "step": 3,
       "role": "R-GVU",
       "subsystem": "HV",
@@ -2812,6 +2887,21 @@
       },
       "timestamp": "2026-11-28T02:12:07.732Z",
       "sha256": "6533c69948d838fd1fb5e9fda3d8554a0c94ed92506cb0ec6414085713a6dba1"
+    },
+    {
+      "caseCode": "NAM-C1",
+      "step": 4,
+      "role": "R-GVU",
+      "subsystem": "HV",
+      "fileName": "NAM-C1_04_R-GVU_1440_gy04-them-nam-hoc-tren-ui-thanh-cong-201.png",
+      "relativePath": "HV/NAM-C1_04_R-GVU_1440_gy04-them-nam-hoc-tren-ui-thanh-cong-201.png",
+      "url": "http://127.0.0.1:5173/portal/hoc-vu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "timestamp": "2026-11-28T03:48:47.943Z",
+      "sha256": "a366a1515736273f8624664b6bc5d5fabd512286d0f3997e2596297fe81761ed"
     },
     {
       "caseCode": "NAM-C2",
@@ -5075,8 +5165,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T02:12:23.015Z",
-      "sha256": "b702504489a44e058aa0332274bbefc69d9efa2ecbc16740d01d94b868cd2d18"
+      "timestamp": "2026-11-28T03:48:49.280Z",
+      "sha256": "8d817997167a3c3dea36e028057498375bc875044e11bbf6b9acb3c9ab421cf4"
     },
     {
       "caseCode": "TKB-R2",
@@ -5235,13 +5325,13 @@
       "subsystem": "TC",
       "fileName": "HOP-R1_01_R-TT_1440_danh-sach-lich-hop-to-chuyen-mon.png",
       "relativePath": "TC/HOP-R1_01_R-TT_1440_danh-sach-lich-hop-to-chuyen-mon.png",
-      "url": "http://127.0.0.1:5173/portal/to-chuyen-mon?deptId=TO_TOAN&tab=meetings",
+      "url": "http://127.0.0.1:5173/portal/to-chuyen-mon?tab=meetings",
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T02:16:48.721Z",
-      "sha256": "c417e128cb763a4635d05983dc728d8d3cb41178a609b97eb5605af2d84fb1a2"
+      "timestamp": "2026-11-28T03:49:02.161Z",
+      "sha256": "dc19f228b17c523e10d57b2bc2ecb5fd4813221e6f2ed2d78de8242063e25e48"
     },
     {
       "caseCode": "HOP-R1",
@@ -5660,8 +5750,8 @@
         "width": 1440,
         "height": 900
       },
-      "timestamp": "2026-11-28T02:01:44.812Z",
-      "sha256": "e023e12ab2dcfaec8ba9497ba074d28e206d3ea589d5c93fd30e353c5fad588b"
+      "timestamp": "2026-11-28T03:49:11.033Z",
+      "sha256": "78d312c374a837fd03339b1cfe3085bf1a2f9dd89084bd4111021254dc16d2a7"
     },
     {
       "caseCode": "NV-05",

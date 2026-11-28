@@ -615,7 +615,20 @@ export const schoolLibraryApi = {
   },
 
   async getAdminDashboard(): Promise<LibraryAdminDashboardDto> {
-    return apiClient.get<LibraryAdminDashboardDto>('/library/admin/dashboard');
+    const raw = await apiClient.get<LibraryAdminDashboardDto>('/library/admin/dashboard');
+    const phys = (raw?.physical as Record<string, number | undefined> | undefined) ?? {};
+    return {
+      ...raw,
+      totalCopies: raw?.totalCopies ?? phys.total_copies ?? phys.totalCopies ?? 0,
+      availableCopies: raw?.availableCopies ?? phys.available_copies ?? phys.availableCopies ?? 0,
+      borrowedCopies: raw?.borrowedCopies ?? phys.borrowed_copies ?? phys.borrowedCopies ?? 0,
+      pendingRequestsCount:
+        raw?.pendingRequestsCount ??
+        (typeof raw?.pendingRequests === 'number' ? raw.pendingRequests : 0),
+      overdueLoansCount:
+        raw?.overdueLoansCount ??
+        (typeof raw?.overdueLoans === 'number' ? raw.overdueLoans : 0),
+    };
   },
 
   async runDailyMaintenance(): Promise<DailyMaintenanceResult> {

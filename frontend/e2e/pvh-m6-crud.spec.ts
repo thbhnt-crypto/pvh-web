@@ -243,6 +243,16 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await expect(editDepModal).toBeHidden();
       await expect(depRow).toContainText('Đơn vị kiểm thử tự động KH4');
       await evidence(page, 'DEP-U1', 1, 'R-AD', 'sau-khi-sua-mo-ta-kt-dep');
+
+      // Teardown DEP: chuyển về ADMINISTRATIVE + ngưng kích hoạt / xóa để bảo toàn 100% DL-11 (8 tổ chuyên môn)
+      await mutateJsonWithSession(page, 'PUT', `/api/v1/departments/${ktDepCode}`, {
+        code: ktDepCode,
+        name: ktDepName,
+        type: 'ADMINISTRATIVE',
+        isActive: false,
+        description: 'Đã đóng sau kiểm thử tự động KH4.',
+      });
+      await mutateJsonWithSession(page, 'DELETE', `/api/v1/departments/${ktDepCode}`);
     });
 
     // P1 cho USR, ROL, DEP bằng vai trò R-HS (student)
@@ -274,6 +284,21 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await page.goto('/portal/hoc-vu');
       await expect(page.getByRole('heading', { name: /Học vụ & Lớp học/i })).toBeVisible();
 
+      // Tạo sẵn 1 lớp cô lập KT-LOP-HSO trong năm hiện hành để KHÔNG xếp kt_hs_* vào lớp 10A1..12A4 của demo_school (tránh lỗi P2504 khi reset.sql chạy!)
+      const yearsResHso = await fetchJsonWithSession(page, '/api/v1/academic-years');
+      const curYrHso =
+        (yearsResHso.body?.data ?? []).find((y: { isCurrent?: boolean }) => y.isCurrent) ??
+        yearsResHso.body?.data?.[0];
+      const ktIsoClassName = `KT-HSO-${stamp.slice(-4)}`;
+      await mutateJsonWithSession(page, 'POST', '/api/v1/classes', {
+        academicYearId: curYrHso.id,
+        name: ktIsoClassName,
+        gradeLevel: 10,
+        roomNumber: 'KT-R99',
+      });
+      await page.reload();
+      await expect(page.getByRole('heading', { name: /Học vụ & Lớp học/i })).toBeVisible();
+
       // HSO-C2: Thêm thiếu trường bắt buộc
       await page.getByRole('button', { name: 'Thêm học sinh' }).click();
       const hsModal = page.locator('.ant-modal').last();
@@ -281,12 +306,13 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await expect(hsModal.getByText('Vui lòng nhập thông tin').first()).toBeVisible();
       await evidence(page, 'HSO-C2', 1, 'R-GVU', 'them-hoc-sinh-thieu-truong-bat-buoc');
 
-      // HSO-C1: Tạo học sinh kiểm thử kt_hs_*
+      // HSO-C1: Tạo học sinh kiểm thử kt_hs_* vào đúng lớp cô lập KT-HSO-* (không chạm 10A1..12A4)
       await hsModal.locator('#studentCode').fill(ktStudentCode);
       await hsModal.locator('#email').fill(`${ktStudentCode}@demo.example.test`);
       await hsModal.locator('.ant-form-item', { hasText: 'Lớp' }).locator('.ant-select').click();
       await page
         .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+        .filter({ hasText: ktIsoClassName })
         .first()
         .click();
       await hsModal.locator('#fullName').fill(ktStudentName);
@@ -320,12 +346,12 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await evidence(page, 'HSO-R2', 1, 'R-GVU', 'trang-chi-tiet-ho-so-hoc-sinh-7-tab');
 
       await page.getByRole('tab', { name: /Liên lạc/i }).click();
-      const editContactBtn = page.getByRole('button', { name: /Cập nhật liên lạc/i });
+      const editContactBtn = page.getByRole('button', { name: /Chỉnh sửa liên lạc|Cập nhật liên lạc/i });
       if (await editContactBtn.isVisible()) {
         await evidence(page, 'HSO-U1', 1, 'R-GVU', 'truoc-khi-sua-lien-lac-kt-hs');
         await editContactBtn.click();
         const cModal = page.locator('.ant-modal').last();
-        await cModal.locator('textarea, input').first().fill('0909888777');
+        await cModal.locator('textarea, input').first().fill('12 Phan Văn Hớn, Bà Điểm, Hóc Môn');
         await cModal.locator('.ant-modal-footer .ant-btn-primary, button[type="submit"]').last().click();
         await expect(cModal).toBeHidden();
         await evidence(page, 'HSO-U1', 2, 'R-GVU', 'sau-khi-sua-lien-lac-tang-version-kt-hs');
@@ -341,8 +367,8 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
         await page.getByRole('tab', { name: /Liên lạc/i }).click();
         await pageB.getByRole('tab', { name: /Liên lạc/i }).click();
 
-        const btnA = page.getByRole('button', { name: /Cập nhật liên lạc/i });
-        const btnB = pageB.getByRole('button', { name: /Cập nhật liên lạc/i });
+        const btnA = page.getByRole('button', { name: /Chỉnh sửa liên lạc|Cập nhật liên lạc/i });
+        const btnB = pageB.getByRole('button', { name: /Chỉnh sửa liên lạc|Cập nhật liên lạc/i });
         if ((await btnA.isVisible()) && (await btnB.isVisible())) {
           await btnA.click();
           await btnB.click();
@@ -1691,5 +1717,45 @@ test.describe('AGY-M6 Phần A — Bộ CRUD phía giao diện 32 đối tượn
       await evidence(page, 'HSC-P1', 1, 'R-GVBM', 'gvbm-bi-chan-403-ho-so-hanh-chinh');
       await evidence(page, 'HDA-P1', 1, 'R-GVBM', 'gvbm-bi-chan-403-quan-ly-gop-y-hoi-dap');
     });
+  });
+
+  test.afterAll(async ({ browser }) => {
+    // Dọn dẹp các bản ghi kiểm thử KT-*/kt_* để bảo toàn DL-01..DL-18 & reset.sql
+    await withRolePage(browser, 'admin', 'Admin@123456', { width: 1440, height: 900 }, async (page) => {
+      const depsRes = await fetchJsonWithSession(page, '/api/v1/departments');
+      for (const dep of depsRes.body?.data ?? []) {
+        if (String(dep.code || dep.id || '').startsWith('KT_')) {
+          await mutateJsonWithSession(page, 'PUT', `/api/v1/departments/${dep.id}`, {
+            code: dep.code || dep.id,
+            name: dep.name,
+            type: 'ADMINISTRATIVE',
+            isActive: false,
+          }).catch(() => {});
+          await mutateJsonWithSession(page, 'DELETE', `/api/v1/departments/${dep.id}`).catch(() => {});
+        }
+      }
+    }).catch(() => {});
+
+    await withRolePage(
+      browser,
+      'demo_school_staff_0046',
+      'Demo@2026',
+      { width: 1440, height: 900 },
+      async (page) => {
+        const clsRes = await fetchJsonWithSession(page, '/api/v1/classes?size=200');
+        const allCls = clsRes.body?.data?.items ?? clsRes.body?.data ?? [];
+        for (const c of allCls) {
+          if (String(c.name || '').startsWith('KT-')) {
+            await mutateJsonWithSession(page, 'DELETE', `/api/v1/classes/${c.id}`).catch(() => {});
+          }
+        }
+        const yrsRes = await fetchJsonWithSession(page, '/api/v1/academic-years');
+        for (const y of yrsRes.body?.data ?? []) {
+          if (String(y.name || '').startsWith('KT-')) {
+            await mutateJsonWithSession(page, 'DELETE', `/api/v1/academic-years/${y.id}`).catch(() => {});
+          }
+        }
+      },
+    ).catch(() => {});
   });
 });
