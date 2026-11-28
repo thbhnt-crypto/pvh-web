@@ -38,7 +38,7 @@ Bảng tiến độ từng tiêu chí: [`docs/coordination/2026-11-27/TIEN-DO-NG
 | 9 | Thư viện nghiệp vụ | HS `0338` đăng ký mượn → thủ thư `0049` duyệt → quét thẻ + mã vạch → trả trễ thấy số ngày trễ; HS `0343` (thẻ khóa) và `0349` (thẻ hết hạn) bị chặn | TV-01..05 |
 | 10 | Ngân hàng đề | GV `0001` → Ngân hàng đề: câu VNHSGE có ghi nguồn, tạo đề theo ma trận; HS 12A1 làm bài có đồng hồ; điểm không vào sổ điểm | NHD-01..06 |
 | 11 | Hồ sơ | Hồ sơ HS (lý lịch, gia đình, quá trình học, khen thưởng/kỷ luật, thư viện), hồ sơ cán bộ | HS-01..03 |
-| 12 | Ảnh minh chứng | Mở `docs/acceptance/2026-11-28/gallery.html` (AGY-M6 đang làm) | KH4 mục 9 |
+| 12 | Ảnh + video minh chứng | Mở **http://127.0.0.1:5173/nghiem-thu/** (gallery 477 ảnh + 12 video demo, có tua) — mở qua địa chỉ web này, không mở trực tiếp tệp `.html` trong trình xem tệp | KH4 mục 9 |
 
 ## 3. Đã kiểm bằng số liệu (Claude tự kiểm độc lập, không dựa báo cáo)
 - Tính lại 18.144 ĐTB môn học kỳ + 9.072 ĐTB cả năm (môn tính điểm) theo TT22 (thi bù thay lần 1): **khớp 100%**.

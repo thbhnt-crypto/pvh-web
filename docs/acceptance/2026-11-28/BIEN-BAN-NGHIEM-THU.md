@@ -85,7 +85,7 @@ Tổng hiện tại (61 tiêu chí): ĐẠT: 60 · CẦN THẦY CÔ: 1
 | 5 | Báo cáo kỹ thuật | ĐẠT (đã sửa theo kiểm tra chéo AGY/AGY-BE) | `docs/handover/BAO-CAO-KY-THUAT.md` |
 | 6 | Sơ đồ (kiến trúc, ERD, 4 luồng) | ĐẠT — 7 sơ đồ Mermaid trong báo cáo kỹ thuật | như trên |
 | 7 | Slide thuyết trình | **KHÔNG LÀM** — người dùng quyết định bỏ (28/11) | — |
-| 8 | Video demo theo kịch bản 12 bước | ĐẠT — 12 đoạn, 164 giây, 1440×900, chú thích tiếng Việt, **quay bằng dữ liệu trường thật `demo_school_*`** sau các bản sửa cuối (Claude xem khung hình kiểm tra) | `docs/acceptance/2026-11-28/video/`, `gallery.html` |
+| 8 | Video demo theo kịch bản 12 bước | ĐẠT — 12 đoạn, 164 giây, 1440×900, chú thích tiếng Việt, **quay bằng dữ liệu trường thật `demo_school_*`** sau các bản sửa cuối (Claude xem khung hình kiểm tra) | http://127.0.0.1:5173/nghiem-thu/ (gallery + video, phục vụ qua web để xem được ở mọi trình duyệt) |
 | 9 | Biên bản nghiệm thu | ĐẠT (file này) | `docs/acceptance/2026-11-28/` |
 | 10 | Hướng dẫn cài đặt + tài khoản demo | ĐẠT | `README.md`, `docs/nhom/CAI-DAT-CHO-NHOM.md` mục 0, `HUONG-DAN-RA-SOAT.md` |
 
