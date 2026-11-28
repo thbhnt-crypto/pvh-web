@@ -18,6 +18,7 @@ import {
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { UnifiedErrorAlert } from '@/components/common/UnifiedErrorState';
+import { getSubjectLabel } from '@/features/tkb/labels';
 import { profileApi } from './api';
 import {
   formatProfileDate,
@@ -81,6 +82,14 @@ export const StaffProfileDetailPage: React.FC = () => {
   }
 
   const profile: StaffProfileDetail = detailQuery.data.data;
+  const rawSecondary = (profile.job as { secondarySubjects?: string[] | string | null }).secondarySubjects;
+  const secondarySubjectsLabel = Array.isArray(rawSecondary)
+    ? rawSecondary.length > 0
+      ? rawSecondary.map((s) => getSubjectLabel(s)).join(', ')
+      : null
+    : rawSecondary
+      ? getSubjectLabel(rawSecondary)
+      : null;
 
   return (
     <Space direction="vertical" size="large" style={{ width: '100%' }}>
@@ -117,8 +126,11 @@ export const StaffProfileDetailPage: React.FC = () => {
             </Space>
             <div style={{ marginTop: 6, color: '#E2E8F0', fontSize: 13 }}>
               Mã cán bộ: <strong>{profile.staffCode}</strong> · Đơn vị:{' '}
-              <strong>{profile.job.department?.name || 'Chưa thuộc tổ'}</strong>
-              {profile.job.mainSubject ? ` · Môn chính: ${profile.job.mainSubject}` : ''}
+              <strong>
+                {profile.job.department?.name ? getSubjectLabel(profile.job.department.name) : 'Chưa thuộc tổ'}
+              </strong>
+              {profile.job.mainSubject ? ` · Môn chính: ${getSubjectLabel(profile.job.mainSubject)}` : ''}
+              {secondarySubjectsLabel ? ` · Kiêm nhiệm: ${secondarySubjectsLabel}` : ''}
             </div>
           </div>
         </Space>
@@ -180,7 +192,7 @@ export const StaffProfileDetailPage: React.FC = () => {
                   <Descriptions.Item label="Tổ chuyên môn / Phòng ban">
                     {profile.job.department ? (
                       <Space wrap>
-                        <span>{profile.job.department.name}</span>
+                        <span>{getSubjectLabel(profile.job.department.name)}</span>
                         {profile.job.department.roleInDept && (
                           <Tag color="geekblue">{getRoleInDeptLabel(profile.job.department.roleInDept)}</Tag>
                         )}
@@ -189,7 +201,14 @@ export const StaffProfileDetailPage: React.FC = () => {
                       'Chưa thuộc tổ'
                     )}
                   </Descriptions.Item>
-                  <Descriptions.Item label="Môn giảng dạy chính">{profile.job.mainSubject || '—'}</Descriptions.Item>
+                  <Descriptions.Item label="Môn giảng dạy chính">
+                    {getSubjectLabel(profile.job.mainSubject)}
+                  </Descriptions.Item>
+                  {secondarySubjectsLabel && (
+                    <Descriptions.Item label="Môn kiêm nhiệm">
+                      {secondarySubjectsLabel}
+                    </Descriptions.Item>
+                  )}
                   <Descriptions.Item label="Loại hình tuyển dụng">
                     {getEmploymentTypeLabel(profile.job.employmentType)}
                   </Descriptions.Item>
@@ -263,7 +282,11 @@ export const StaffProfileDetailPage: React.FC = () => {
                         render: (d: string | null) => (d ? formatProfileDate(d) : 'Nay'),
                       },
                       { title: 'Đơn vị công tác', dataIndex: 'unit' },
-                      { title: 'Chức vụ / Nhiệm vụ', dataIndex: 'position' },
+                      {
+                        title: 'Chức vụ / Nhiệm vụ',
+                        dataIndex: 'position',
+                        render: (pos: string) => getStaffPositionLabel(pos),
+                      },
                     ]}
                   />
                 ),
@@ -317,7 +340,11 @@ export const StaffProfileDetailPage: React.FC = () => {
                         width: 140,
                         render: (cls: string) => <Tag color="geekblue">{cls}</Tag>,
                       },
-                      { title: 'Môn học', dataIndex: 'subject' },
+                      {
+                        title: 'Môn học',
+                        dataIndex: 'subject',
+                        render: (subj: string) => getSubjectLabel(subj),
+                      },
                       { title: 'Học kỳ / Năm học', dataIndex: 'termName' },
                     ]}
                   />

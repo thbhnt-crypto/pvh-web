@@ -54,6 +54,7 @@ import {
   WORKFLOW_STATUS_LABELS,
   calculateMatrixSummary,
   formatPoints,
+  getSubjectLabel,
 } from './labels';
 import type {
   AttemptDetailDto,
@@ -441,10 +442,21 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
     mutationFn: () => {
       if (!assignTarget) throw new Error('Chưa chọn đề.');
       if (assignClassIds.length === 0) throw new Error('Vui lòng chọn ít nhất 1 lớp để giao đề.');
+      if (!assignOpenAt || !assignCloseAt) {
+        throw new Error('Vui lòng chọn đầy đủ thời điểm mở đề và đóng đề');
+      }
+      const openDate = new Date(assignOpenAt);
+      const closeDate = new Date(assignCloseAt);
+      if (Number.isNaN(openDate.getTime()) || Number.isNaN(closeDate.getTime())) {
+        throw new Error('Vui lòng chọn đầy đủ thời điểm mở đề và đóng đề');
+      }
+      if (closeDate.getTime() <= openDate.getTime()) {
+        throw new Error('Thời điểm đóng đề phải sau thời điểm mở đề');
+      }
       return examBankApi.assignExam(assignTarget.id, {
         classIds: assignClassIds,
-        openAt: new Date(assignOpenAt).toISOString(),
-        closeAt: new Date(assignCloseAt).toISOString(),
+        openAt: openDate.toISOString(),
+        closeAt: closeDate.toISOString(),
         maxAttempts: assignMaxAttempts,
         shuffleQuestions: assignShuffleQ,
         shuffleOptions: assignShuffleOpt,
@@ -507,7 +519,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
         <div style={{ minWidth: 220 }}>
           <div style={{ fontWeight: 700, color: '#173B5B' }}>{ex.title}</div>
           <Space size={4} wrap style={{ marginTop: 4 }}>
-            <Tag color="blue">{ex.subjectName || ex.subjectId} · Khối {ex.grade}</Tag>
+            <Tag color="blue">{getSubjectLabel(ex.subjectName || ex.subjectId)} · Khối {ex.grade}</Tag>
             <Tag>{EXAM_TYPE_LABELS[ex.examType] ?? ex.examType}</Tag>
             <Tag>{ex.durationMin} phút · {ex.questionCount} câu · {formatPoints(ex.totalPoints)}đ</Tag>
             {ex.generatorSeed !== null && <Tag color="purple">Seed #{ex.generatorSeed}</Tag>}
@@ -817,6 +829,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
         width={900}
         onCancel={() => setMatrixModalOpen(false)}
         onOk={() => {
+          if (generateMutation.isPending) return;
           if (!matrixTitle.trim()) {
             setMatrixError('Vui lòng nhập tiêu đề đề ôn tập.');
             return;
@@ -902,6 +915,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
               <InputNumber
                 min={5}
                 max={300}
+                precision={0}
                 style={{ width: '100%' }}
                 value={matrixDurationMin}
                 onChange={(v) => setMatrixDurationMin(Number(v) || 45)}
@@ -926,6 +940,9 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
               <span>Mã hạt giống (Seed):</span>
               <InputNumber
                 aria-label="Mã hạt giống trộn đề"
+                min={1}
+                max={999999999}
+                precision={0}
                 style={{ width: 160 }}
                 value={matrixSeed}
                 onChange={(v) => setMatrixSeed(Number(v) || 1)}
@@ -1024,6 +1041,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
                     <InputNumber
                       min={1}
                       max={100}
+                      precision={0}
                       style={{ width: '100%' }}
                       value={row.count}
                       onChange={(val) =>
@@ -1043,6 +1061,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
                       min={0.05}
                       max={10}
                       step={0.25}
+                      precision={2}
                       style={{ width: '100%' }}
                       value={row.pointsEach}
                       onChange={(val) =>
@@ -1087,6 +1106,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
         width={920}
         onCancel={() => setManualModalOpen(false)}
         onOk={() => {
+          if (saveManualExamMutation.isPending) return;
           if (!manualTitle.trim()) {
             setManualError('Vui lòng nhập tiêu đề đề ôn tập.');
             return;
@@ -1171,6 +1191,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
               <InputNumber
                 min={5}
                 max={300}
+                precision={0}
                 style={{ width: '100%' }}
                 value={manualDurationMin}
                 onChange={(v) => setManualDurationMin(Number(v) || 45)}
@@ -1253,6 +1274,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
                       min={0.1}
                       max={10}
                       step={0.25}
+                      precision={2}
                       value={r.points}
                       onChange={(val) =>
                         setSelectedQuestions((prev) =>
@@ -1375,7 +1397,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
                     {previewQuery.data.exam.title}
                   </Typography.Title>
                   <Typography.Text type="secondary">
-                    Môn {previewQuery.data.exam.subjectName} · Khối {previewQuery.data.exam.grade} · Thời gian:{' '}
+                    Môn {getSubjectLabel(previewQuery.data.exam.subjectName || previewQuery.data.exam.subjectId)} · Khối {previewQuery.data.exam.grade} · Thời gian:{' '}
                     {previewQuery.data.exam.durationMin} phút · Tổng điểm:{' '}
                     {formatPoints(previewQuery.data.exam.totalPoints)}
                   </Typography.Text>
@@ -1453,7 +1475,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
         }
         onCancel={() => setReviewTarget(null)}
         onOk={() => {
-          if (!reviewTarget) return;
+          if (!reviewTarget || reviewExamMutation.isPending) return;
           reviewExamMutation.mutate({
             id: reviewTarget.exam.id,
             action: reviewTarget.action,
@@ -1482,7 +1504,28 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
         title={assignTarget ? `Giao đề cho lớp học — ${assignTarget.title}` : 'Giao đề cho lớp'}
         width={780}
         onCancel={() => setAssignTarget(null)}
-        onOk={() => assignExamMutation.mutate()}
+        onOk={() => {
+          if (assignExamMutation.isPending) return;
+          if (assignClassIds.length === 0) {
+            void message.warning('Vui lòng chọn ít nhất 1 lớp để giao đề');
+            return;
+          }
+          if (!assignOpenAt || !assignCloseAt) {
+            void message.warning('Vui lòng chọn đầy đủ thời điểm mở đề và đóng đề');
+            return;
+          }
+          const openMs = new Date(assignOpenAt).getTime();
+          const closeMs = new Date(assignCloseAt).getTime();
+          if (Number.isNaN(openMs) || Number.isNaN(closeMs)) {
+            void message.warning('Vui lòng chọn đầy đủ thời điểm mở đề và đóng đề');
+            return;
+          }
+          if (closeMs <= openMs) {
+            void message.warning('Thời điểm đóng đề phải sau thời điểm mở đề');
+            return;
+          }
+          assignExamMutation.mutate();
+        }}
         okText="Giao đề cho các lớp đã chọn"
         cancelText="Đóng"
         confirmLoading={assignExamMutation.isPending}
@@ -1519,6 +1562,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
               <div style={{ fontWeight: 600, marginBottom: 4 }}>Thời điểm đóng đề</div>
               <Input
                 type="datetime-local"
+                min={assignOpenAt || undefined}
                 value={assignCloseAt}
                 onChange={(e) => setAssignCloseAt(e.target.value)}
               />
@@ -1528,6 +1572,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
               <InputNumber
                 min={1}
                 max={20}
+                precision={0}
                 style={{ width: '100%' }}
                 value={assignMaxAttempts}
                 onChange={(v) => setAssignMaxAttempts(Number(v) || 1)}
@@ -1676,7 +1721,10 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
                   <Button
                     type="primary"
                     loading={gradeEssayMutation.isPending}
-                    onClick={() => gradeEssayMutation.mutate(activeGradingAttemptQuery.data!)}
+                    onClick={() => {
+                      if (gradeEssayMutation.isPending) return;
+                      gradeEssayMutation.mutate(activeGradingAttemptQuery.data!);
+                    }}
                   >
                     Lưu điểm & Nhận xét tự luận
                   </Button>
@@ -1721,6 +1769,7 @@ export const ExamManagementPanel: React.FC<ExamManagementPanelProps> = ({
                             min={0}
                             max={Number(q.points)}
                             step={0.25}
+                            precision={2}
                             style={{ width: '100%' }}
                             value={essayScores[q.questionId] ?? 0}
                             onChange={(v) =>

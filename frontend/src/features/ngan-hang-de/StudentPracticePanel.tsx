@@ -21,6 +21,7 @@ import {
   WINDOW_STATUS_COLORS,
   WINDOW_STATUS_LABELS,
   formatPoints,
+  getSubjectLabel,
 } from './labels';
 import type { AssignmentWindowStatus, StudentAssignedExamDto } from './types';
 
@@ -95,7 +96,7 @@ export const StudentPracticePanel: React.FC<StudentPracticePanelProps> = ({ subj
             style={{ width: 200 }}
             value={subjectId}
             onChange={setSubjectId}
-            options={subjects.map((s) => ({ value: s.id, label: s.name }))}
+            options={subjects.map((s) => ({ value: s.id, label: getSubjectLabel(s.name || s.id) }))}
           />
         </div>
       </Card>
@@ -153,7 +154,7 @@ export const StudentPracticePanel: React.FC<StudentPracticePanelProps> = ({ subj
                     {WINDOW_STATUS_LABELS[exam.windowStatus]}
                   </Tag>
                   <Tag color="blue" style={{ margin: 0 }}>
-                    {exam.subjectName || exam.subjectId}
+                    {getSubjectLabel(exam.subjectName || exam.subjectId)}
                   </Tag>
                 </Space>
               }

@@ -393,7 +393,7 @@ export const LibrarianCardsPanel: React.FC<LibrarianCardsPanelProps> = ({ readOn
             label="Mã tài khoản người dùng (User ID)"
             rules={[{ required: true, message: 'Nhập User ID cần cấp thẻ' }]}
           >
-            <InputNumber min={1} style={{ width: '100%' }} placeholder="Ví dụ: 337" />
+            <InputNumber min={1} precision={0} style={{ width: '100%' }} placeholder="Ví dụ: 337" />
           </Form.Item>
           <Form.Item name="cardType" label="Loại thẻ bạn đọc" rules={[{ required: true }]}>
             <Select
@@ -431,7 +431,7 @@ export const LibrarianCardsPanel: React.FC<LibrarianCardsPanelProps> = ({ readOn
             type="warning"
             showIcon
             style={{ marginBottom: 12 }}
-            message="Khi cấp lại, mã thẻ cũ sẽ chuyển sang trạng thái REPLACED (vô hiệu hoàn toàn khi quét mượn tại quầy)."
+            message="Khi cấp lại, mã thẻ cũ sẽ chuyển sang trạng thái Đã hủy / Cấp lại (vô hiệu hoàn toàn khi quét mượn tại quầy)."
           />
         )}
         <Form
@@ -491,6 +491,7 @@ export const LibrarianCardsPanel: React.FC<LibrarianCardsPanelProps> = ({ readOn
               rowKey="id"
               size="small"
               loading={historyLoansQuery.isLoading}
+              scroll={{ x: 780 }}
               pagination={{ pageSize: 8, showSizeChanger: false }}
               dataSource={historyLoansQuery.data?.items ?? []}
               locale={{ emptyText: 'Bạn đọc chưa có lượt mượn sách giấy nào.' }}

@@ -46,6 +46,8 @@ export const LibrarianCirculationPanel: React.FC = () => {
   const queryClient = useQueryClient();
 
   const checkoutBarcodeRef = useRef<InputRef>(null);
+  const checkoutLockRef = useRef(false);
+  const returnLockRef = useRef(false);
 
   // Quầy giao sách (Checkout)
   const [checkoutCardNo, setCheckoutCardNo] = useState('');
@@ -133,6 +135,9 @@ export const LibrarianCirculationPanel: React.FC = () => {
     onError: (err) => {
       setCheckoutError(formatLibraryBusinessError(err));
     },
+    onSettled: () => {
+      checkoutLockRef.current = false;
+    },
   });
 
   const returnMutation = useMutation({
@@ -161,6 +166,9 @@ export const LibrarianCirculationPanel: React.FC = () => {
     },
     onError: (err) => {
       setReturnError(formatLibraryBusinessError(err));
+    },
+    onSettled: () => {
+      returnLockRef.current = false;
     },
   });
 
@@ -195,18 +203,22 @@ export const LibrarianCirculationPanel: React.FC = () => {
   });
 
   const handleCheckoutSubmit = () => {
+    if (checkoutLockRef.current || checkoutMutation.isPending) return;
     if (!checkoutCardNo.trim() || !checkoutBarcode.trim()) {
       setCheckoutError('Vui lòng nhập hoặc quét đầy đủ Mã thẻ bạn đọc và Mã vạch bản sách.');
       return;
     }
+    checkoutLockRef.current = true;
     checkoutMutation.mutate();
   };
 
   const handleReturnSubmit = () => {
+    if (returnLockRef.current || returnMutation.isPending) return;
     if (!returnBarcode.trim()) {
       setReturnError('Vui lòng nhập hoặc quét Mã vạch bản sách hoàn trả.');
       return;
     }
+    returnLockRef.current = true;
     returnMutation.mutate();
   };
 

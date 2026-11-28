@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Alert, Button, Card, Descriptions, Skeleton, Space, Tag } from 'antd';
 import { ArrowRight, IdCard } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { getSubjectLabel } from '@/features/tkb/labels';
 import { profileApi } from './api';
 import {
   formatProfileDate,
@@ -96,6 +97,15 @@ export const MyProfileBlock: React.FC = () => {
       ) : payload.kind === 'STAFF' ? (
         (() => {
           const staff = payload.profile as StaffProfileDetail;
+          const rawSecondary = (staff.job as { secondarySubjects?: string[] | string | null })
+            .secondarySubjects;
+          const secondaryLabel = Array.isArray(rawSecondary)
+            ? rawSecondary.length > 0
+              ? rawSecondary.map((s) => getSubjectLabel(s)).join(', ')
+              : null
+            : rawSecondary
+              ? getSubjectLabel(rawSecondary)
+              : null;
           return (
             <Space direction="vertical" size="middle" style={{ width: '100%' }}>
               <Descriptions bordered size="small" column={{ xs: 1, sm: 1, md: 2 }}>
@@ -109,10 +119,13 @@ export const MyProfileBlock: React.FC = () => {
                   <Tag color="blue">{getStaffPositionLabel(staff.job.position)}</Tag>
                 </Descriptions.Item>
                 <Descriptions.Item label="Tổ / Đơn vị">
-                  {staff.job.department?.name || 'Chưa thuộc tổ'}
+                  {staff.job.department?.name ? getSubjectLabel(staff.job.department.name) : 'Chưa thuộc tổ'}
                 </Descriptions.Item>
                 <Descriptions.Item label="Trình độ">{getDegreeLabel(staff.qualifications.degree)}</Descriptions.Item>
-                <Descriptions.Item label="Môn chính">{staff.job.mainSubject || '—'}</Descriptions.Item>
+                <Descriptions.Item label="Môn chính">{getSubjectLabel(staff.job.mainSubject)}</Descriptions.Item>
+                {secondaryLabel && (
+                  <Descriptions.Item label="Môn kiêm nhiệm">{secondaryLabel}</Descriptions.Item>
+                )}
               </Descriptions>
               <div>
                 <Link to={`/portal/ho-so-can-bo/${staff.userId}`}>

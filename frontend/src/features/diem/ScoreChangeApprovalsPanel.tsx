@@ -213,7 +213,7 @@ export const ScoreChangeApprovalsPanel: React.FC<ScoreChangeApprovalsPanelProps>
             <Typography.Text type="secondary">Căn cứ: {reviewing.reason}</Typography.Text>
           </Typography.Paragraph>
         )}
-        <Form form={form} layout="vertical" onFinish={(v) => resolveMutation.mutate(v)}>
+        <Form form={form} layout="vertical" onFinish={(v) => { if (!resolveMutation.isPending) resolveMutation.mutate(v); }}>
           <Form.Item name="status" label="Quyết định" rules={[{ required: true }]}>
             <Select
               options={[
@@ -225,7 +225,7 @@ export const ScoreChangeApprovalsPanel: React.FC<ScoreChangeApprovalsPanelProps>
           <Form.Item
             name="reviewNotes"
             label="Ý kiến phê duyệt"
-            rules={[{ required: true, message: 'Vui lòng nhập ý kiến xử lý' }]}
+            rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập ý kiến xử lý' }]}
           >
             <Input.TextArea rows={3} maxLength={1500} placeholder="Ghi rõ căn cứ phê duyệt / từ chối..." />
           </Form.Item>

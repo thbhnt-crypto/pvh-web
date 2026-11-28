@@ -144,41 +144,106 @@ export const CONSTRAINT_DESCRIPTIONS: Record<string, string> = {
 export const SUBJECT_LABELS: Record<string, string> = {
   TOAN: 'Toán',
   VAN: 'Ngữ văn',
+  NGU_VAN: 'Ngữ văn',
   ANH: 'Tiếng Anh',
+  TIENG_ANH: 'Tiếng Anh',
+  NGOAI_NGU: 'Ngoại ngữ',
   LY: 'Vật lí',
+  VAT_LY: 'Vật lí',
+  VAT_LI: 'Vật lí',
   HOA: 'Hóa học',
+  HOA_HOC: 'Hóa học',
   SINH: 'Sinh học',
+  SINH_HOC: 'Sinh học',
   SU: 'Lịch sử',
+  LICH_SU: 'Lịch sử',
   DIA: 'Địa lí',
+  DIA_LY: 'Địa lí',
+  DIA_LI: 'Địa lí',
   GDCD: 'GDKT & Pháp luật',
+  KTPL: 'GDKT & Pháp luật',
+  GDKTPL: 'GDKT & Pháp luật',
+  GDKT_PL: 'GDKT & Pháp luật',
+  TIN: 'Tin học',
   TIN_HOC: 'Tin học',
   CONG_NGHE: 'Công nghệ',
+  CN: 'Công nghệ',
   THE_DUC: 'Giáo dục thể chất',
+  GDTC: 'Giáo dục thể chất',
   QPAN: 'GDQP - An ninh',
-  HDTN_HN: 'HĐTN - Hướng nghiệp',
-  GD_DIA_PHUONG: 'GD Địa phương',
-  CHUYEN_DE: 'Chuyên đề học tập',
+  GDQP: 'GDQP - An ninh',
+  GDQP_AN: 'GDQP - An ninh',
+  GDQPAN: 'GDQP - An ninh',
   AM_NHAC: 'Âm nhạc',
   MI_THUAT: 'Mĩ thuật',
+  MY_THUAT: 'Mĩ thuật',
+  HDTN: 'HĐTN - Hướng nghiệp',
+  HDTN_HN: 'HĐTN - Hướng nghiệp',
+  GD_DIA_PHUONG: 'GD Địa phương',
+  GDDP: 'GD Địa phương',
+  CHUYEN_DE: 'Chuyên đề học tập',
+  SHDC: 'Sinh hoạt dưới cờ',
+  SHL: 'Sinh hoạt lớp',
+  VAN_PHONG: 'Văn phòng',
+  GIAM_THI: 'Giám thị',
+  BGH: 'Ban Giám hiệu',
+  GIAO_VU: 'Giáo vụ',
+  THU_VIEN: 'Thư viện',
+  DOAN_TRUONG: 'Đoàn trường',
+  TO_TOAN: 'Tổ Toán',
+  TO_VAN: 'Tổ Ngữ văn',
+  TO_NGOAI_NGU: 'Tổ Ngoại ngữ',
+  TO_TIN_HOC: 'Tổ Tin học',
+  TO_LY_CONG_NGHE: 'Tổ Vật lí – Công nghệ',
+  TO_HOA_SINH: 'Tổ Hóa – Sinh',
+  TO_SU_DIA_KTPL: 'Tổ Sử – Địa – GDKT&PL',
+  TO_GDTC_GDQP: 'Tổ GDTC – GDQP-AN',
 };
 
 export const SUBJECT_COLORS: Record<string, string> = {
   TOAN: 'blue',
   VAN: 'volcano',
+  NGU_VAN: 'volcano',
   ANH: 'geekblue',
+  TIENG_ANH: 'geekblue',
+  NGOAI_NGU: 'geekblue',
   LY: 'purple',
+  VAT_LY: 'purple',
+  VAT_LI: 'purple',
   HOA: 'magenta',
+  HOA_HOC: 'magenta',
   SINH: 'green',
+  SINH_HOC: 'green',
   SU: 'gold',
+  LICH_SU: 'gold',
   DIA: 'orange',
+  DIA_LY: 'orange',
+  DIA_LI: 'orange',
   GDCD: 'cyan',
+  KTPL: 'cyan',
+  GDKTPL: 'cyan',
+  GDKT_PL: 'cyan',
+  TIN: 'lime',
   TIN_HOC: 'lime',
   CONG_NGHE: 'processing',
+  CN: 'processing',
   THE_DUC: 'success',
+  GDTC: 'success',
   QPAN: 'red',
+  GDQP: 'red',
+  GDQP_AN: 'red',
+  GDQPAN: 'red',
+  HDTN: 'gold',
   HDTN_HN: 'gold',
   GD_DIA_PHUONG: 'default',
+  GDDP: 'default',
   CHUYEN_DE: 'blue',
+  AM_NHAC: 'magenta',
+  MI_THUAT: 'purple',
+  MY_THUAT: 'purple',
+  SHDC: 'red',
+  SHL: 'gold',
+  VAN_PHONG: 'default',
 };
 
 function lookupCodeLabel(
@@ -271,7 +336,26 @@ export function getConstraintDescription(key: string | null | undefined): string
 }
 
 export function getSubjectLabel(subjectId: string | null | undefined): string {
-  return lookupCodeLabel(SUBJECT_LABELS, subjectId);
+  if (!subjectId) return '—';
+  const trimmed = subjectId.trim();
+  if (!trimmed) return '—';
+  const direct = SUBJECT_LABELS[trimmed.toUpperCase()] ?? SUBJECT_LABELS[trimmed];
+  if (direct) return direct;
+  if (trimmed.includes(',') || trimmed.includes(';')) {
+    const parts = trimmed
+      .split(/\s*[,;]\s*/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (parts.length > 1) {
+      return parts
+        .map((part) => SUBJECT_LABELS[part.toUpperCase()] ?? SUBJECT_LABELS[part] ?? part)
+        .join(', ');
+    }
+  }
+  return trimmed.replace(
+    /\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g,
+    (token) => SUBJECT_LABELS[token] ?? token
+  );
 }
 
 export function getSubjectColor(subjectId: string | null | undefined): string {

@@ -213,6 +213,27 @@ export class ApiClient {
         } else if (title) {
           message = title;
         }
+
+        if (errors) {
+          const fieldMessages = Array.from(
+            new Set(
+              Object.values(errors)
+                .flatMap((v) => (Array.isArray(v) ? v : [v]))
+                .map((s) => s.trim())
+                .filter(Boolean)
+            )
+          );
+          if (
+            fieldMessages.length > 0 &&
+            (!message ||
+              message === 'Dữ liệu yêu cầu không hợp lệ' ||
+              message === 'Validation failed' ||
+              message === title)
+          ) {
+            const detailSummary = fieldMessages.join('; ');
+            message = message ? `${message}: ${detailSummary}` : detailSummary;
+          }
+        }
       }
 
       if (!message) {

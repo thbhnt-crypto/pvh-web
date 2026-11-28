@@ -1,3 +1,7 @@
+import {
+  SUBJECT_LABELS as TKB_SUBJECT_LABELS,
+  getSubjectLabel,
+} from '@/features/tkb/labels';
 import type {
   AssignmentWindowStatus,
   AttemptStatus,
@@ -10,6 +14,19 @@ import type {
   QuestionType,
   WorkflowStatus,
 } from './types';
+
+export const SUBJECT_LABELS: Record<string, string> = {
+  ...TKB_SUBJECT_LABELS,
+  AM_NHAC: 'Âm nhạc',
+  MI_THUAT: 'Mĩ thuật',
+  MY_THUAT: 'Mĩ thuật',
+  THE_DUC: 'Giáo dục thể chất',
+  CONG_NGHE: 'Công nghệ',
+  HDTN_HN: 'HĐTN - Hướng nghiệp',
+  CHUYEN_DE: 'Chuyên đề học tập',
+};
+
+export { getSubjectLabel };
 
 export const NHD_06_NOTICE_TITLE =
   'Lưu ý quy chế (NHD-06): Điểm ôn tập không vào sổ điểm chính thức';
@@ -68,7 +85,7 @@ export const SOURCE_LABELS: Record<QuestionSource, string> = {
 
 export const SOURCE_COLORS: Record<QuestionSource, string> = {
   VNHSGE: 'geekblue',
-  TEACHER: 'teal',
+  TEACHER: 'cyan',
   IMPORT: 'gold',
 };
 

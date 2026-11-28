@@ -898,7 +898,7 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
           <Form.Item
             name="reason"
             label="Lý do / căn cứ điều chỉnh điểm"
-            rules={[{ required: true, message: 'Vui lòng nêu rõ lý do điều chỉnh' }]}
+            rules={[{ required: true, whitespace: true, message: 'Vui lòng nêu rõ lý do điều chỉnh' }]}
           >
             <Input.TextArea
               rows={3}

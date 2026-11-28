@@ -29,6 +29,7 @@ import { TimetableConfigPanel } from './TimetableConfigPanel';
 import {
   formatTimetableDateTime,
   getConstraintLabel,
+  getSubjectLabel,
   getTimetableStatusColor,
   getTimetableStatusLabel,
   getViolationSeverityColor,
@@ -217,8 +218,8 @@ export const TimetablePage: React.FC = () => {
       void queryClient.invalidateQueries({ queryKey: ['timetable', 'versions', termId] });
       void message.success(
         res.data.entry.isLocked
-          ? `Đã cập nhật và khóa tiết ${res.data.entry.subjectName}`
-          : `Đã bỏ khóa tiết ${res.data.entry.subjectName}`
+          ? `Đã cập nhật và khóa tiết ${getSubjectLabel(res.data.entry.subjectName || res.data.entry.subjectId)}`
+          : `Đã bỏ khóa tiết ${getSubjectLabel(res.data.entry.subjectName || res.data.entry.subjectId)}`
       );
     },
     onError: (err) => {
@@ -759,12 +760,15 @@ export const TimetablePage: React.FC = () => {
         <Form
           form={generateForm}
           layout="vertical"
-          onFinish={(values) => generateMutation.mutate(values)}
+          onFinish={(values) => {
+            if (generateMutation.isPending) return;
+            generateMutation.mutate(values);
+          }}
         >
           <Form.Item
             name="name"
             label="Tên phiên bản thời khóa biểu"
-            rules={[{ required: true, message: 'Vui lòng nhập tên phiên bản' }]}
+            rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập tên phiên bản' }]}
           >
             <Input maxLength={120} placeholder="Ví dụ: TKB Học kỳ 1 — Điều chỉnh tuần 5" />
           </Form.Item>
@@ -773,7 +777,7 @@ export const TimetablePage: React.FC = () => {
             label="Hạt giống thuật toán (Seed cố định để tái lập kết quả)"
             rules={[{ required: true, message: 'Nhập số nguyên seed' }]}
           >
-            <InputNumber style={{ width: '100%' }} min={1} max={2147483647} />
+            <InputNumber style={{ width: '100%' }} min={1} max={2147483647} precision={0} />
           </Form.Item>
           <Form.Item name="keepLockedFromCurrent" valuePropName="checked">
             <Checkbox disabled={!activeVersionId}>
