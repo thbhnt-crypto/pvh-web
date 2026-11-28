@@ -29,7 +29,7 @@ Người dùng: "lên 1 plan bổ sung đầy đủ để làm thêm, **tất c�
 | 3.4 | **Báo cáo thống kê gửi Sở** | Bộ báo cáo đầu năm/giữa kỳ/cuối năm (sĩ số theo khối/giới/dân tộc, học lực–rèn luyện, CB-GV theo trình độ, CSVC) xuất Excel theo mẫu biểu thường dùng; khóa số liệu kỳ báo cáo | Kỳ đầu năm 2026–2027 + cuối năm 2025–2026 | BC-01..03 |
 
 ## 2. Không làm
-Kết nối trực tiếp hệ thống của Sở (ts10.hcm.edu.vn, CSDL ngành, SMAS, vnEdu), chữ ký số pháp lý, thi tốt nghiệp thật — chỉ **nhập/xuất file** theo mẫu (ghi rõ trong báo cáo).
+Kết nối **có tài khoản** vào hệ thống quản lý của Sở (CSDL ngành, SMAS, vnEdu, phân hệ tuyển sinh dành cho trường) — chưa có API/tài khoản: làm sẵn bộ kết nối (K2) + máy chủ giả lập, dùng nhập/xuất file; chữ ký số pháp lý; thi tốt nghiệp thật; trích xuất kết quả cá nhân từ trang tra cứu của Sở (ghi rõ trong báo cáo).
 
 ## 3. Thiết kế chi tiết: Tiếp nhận HS lớp 10 trúng tuyển (1.1)
 
@@ -43,9 +43,15 @@ Kết nối trực tiếp hệ thống của Sở (ts10.hcm.edu.vn, CSDL ngành,
 5. **Xếp lớp tự động** (xem trước, chỉnh tay kéo thả, rồi xác nhận): mỗi lớp **cùng một tổ hợp**, sĩ số cân bằng (chênh ≤ 2), cân bằng nam/nữ và điểm đầu vào, không xếp HS cùng trường THCS quá tập trung (tùy chọn), giữ yêu cầu đặc biệt (anh chị em, khuyết tật). Kết quả: lớp 10A1..10An + GVCN gán từ phân công.
 6. **Hoàn tất tiếp nhận:** tạo **mã HS**, gắn mã định danh, tạo **hồ sơ học sinh** (dùng phân hệ hồ sơ hiện có, lý lịch lấy từ hồ sơ tuyển sinh), **tài khoản HS** + **mời PH đăng ký liên kết** (luồng phụ huynh hiện có), ghi `enrollments`, `student_subject_choices`; in danh sách lớp, thẻ HS, xuất Excel; thông báo PH lớp + GVCN.
 
+**Kết nối thông tin tuyển sinh bên ngoài (người dùng chốt 28/11):**
+- **(K1) Tự động lấy thông tin tuyển sinh công khai của Sở:** thêm nguồn vào bộ đọc tin tự động hiện có (cùng cơ chế 14 nguồn, chạy định kỳ, mất mạng hiện bản đã lưu): thông báo + lịch tuyển sinh lớp 10, chỉ tiêu các trường, **điểm chuẩn** khi Sở công bố (trang công khai của Sở GD&ĐT TP.HCM và ts10.hcm.edu.vn — chỉ phần công bố chung). Hiển thị mục **"Tuyển sinh lớp 10"** trên trang chính (dẫn nguồn, thời điểm lấy) + bảng điểm chuẩn các năm; trợ lý AI dùng được làm nguồn công khai. Không có dữ liệu cá nhân.
+- **(K2) Bộ kết nối danh sách trúng tuyển:** giao diện nguồn dữ liệu `AdmissionSource` với 2 cách: **nhập file Excel** (mặc định, đang dùng thật) và **API** (cấu hình địa chỉ + khóa do Sở cấp trong `.env`, để trống thì tắt). Kèm **máy chủ "Sở giả lập"** (chạy trong test và bật được khi demo) trả danh sách trúng tuyển đợt mô phỏng 2027–2028 → demo bước 2 bằng cả file lẫn API; dữ liệu hai cách cho kết quả giống nhau (có test). Ghi nhật ký mỗi lần đồng bộ, chống nhập trùng (mã hồ sơ/SBD).
+- **(Không làm) Trích xuất tự động kết quả cá nhân** từ trang tra cứu điểm thi của Sở (nhập SBD lấy điểm): dữ liệu cá nhân, trang dành cho thí sinh, vi phạm điều khoản sử dụng + quy định bảo vệ dữ liệu cá nhân → ghi rõ lý do trong báo cáo.
+- Tiêu chí bổ sung **TS-09** (thông tin tuyển sinh công khai tự cập nhật, có nguồn + thời điểm, mất mạng vẫn hiện bản lưu) và **TS-10** (kết nối API qua máy chủ Sở giả lập: đồng bộ được, chống trùng, kết quả khớp nhập file).
+
 **Phân quyền:** giáo vụ thao tác, BGH duyệt kết quả xếp lớp, GVCN xem lớp mới khi đã công bố; trang xác nhận nhập học công khai chỉ trả trạng thái của đúng mã tra cứu (không lộ danh sách).
 **Dữ liệu:** đợt 2026–2027 đã hoàn tất: ~185 trúng tuyển → 168 nhập học (khớp đúng 168 HS lớp 10 hiện có, 4 lớp × 42, 4 tổ hợp), ~17 không nhập học (có lý do); điểm tuyển sinh phân bố hợp lý. Đợt **mô phỏng 2027–2028** có file mẫu ~180 HS để demo chạy lại 6 bước (xóa được, không ảnh hưởng dữ liệu năm hiện tại).
-**Tiêu chí TS-01..08:** nhập file đúng/sai dòng; xác nhận nhập học bằng mã tra cứu (đúng/sai mã, quá hạn); chỉ tiêu tổ hợp; xếp lớp cùng tổ hợp, sĩ số chênh ≤ 2; hồ sơ HS + tài khoản tạo đúng, không trùng mã; PH liên kết được; số liệu khớp `enrollments`; phân quyền.
+**Tiêu chí TS-01..10** (TS-09, TS-10 ở trên): nhập file đúng/sai dòng; xác nhận nhập học bằng mã tra cứu (đúng/sai mã, quá hạn); chỉ tiêu tổ hợp; xếp lớp cùng tổ hợp, sĩ số chênh ≤ 2; hồ sơ HS + tài khoản tạo đúng, không trùng mã; PH liên kết được; số liệu khớp `enrollments`; phân quyền.
 
 ## 4. CSDL
 V43 tuyển sinh · V44 kết chuyển năm học (nhật ký, ảnh chụp trước kết chuyển) · V45 kiểm tra lại/rèn luyện hè · V46 tốt nghiệp · V47 thi đua nề nếp · V48 văn thư + lịch công tác · V49 nghỉ phép CB · V50 họp PH · V51 đánh giá GV + BDTX · V52 tư vấn tâm lý · V53 CLB/ngoại khóa · V54 kỳ báo cáo thống kê. (Số thực tế nối tiếp V36–V42 của KH5; chạy an toàn trên DB đang có dữ liệu.)
@@ -53,7 +59,7 @@ V43 tuyển sinh · V44 kết chuyển năm học (nhật ký, ảnh chụp trư
 ## 5. Lộ trình (sau KH5)
 | Mốc | Nội dung | Ước lượng |
 |---|---|---|
-| M10 | Mức 1: tuyển sinh + xếp lớp; kết chuyển năm học | ~2 giờ |
+| M10 | Mức 1: tuyển sinh + xếp lớp (kèm K1 thông tin tuyển sinh công khai, K2 bộ kết nối + máy chủ Sở giả lập); kết chuyển năm học | ~2,5 giờ |
 | M11 | Mức 1: kiểm tra lại/rèn luyện hè; tốt nghiệp + đăng ký thi | ~1,5 giờ |
 | M12 | Mức 2: thi đua nề nếp; văn thư + lịch công tác; nghỉ phép CB → dạy thay; họp PH | ~2 giờ |
 | M13 | Mức 3: đánh giá GV + BDTX; tư vấn tâm lý; CLB; báo cáo thống kê Sở | ~2 giờ |
