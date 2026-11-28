@@ -68,6 +68,16 @@ function extractFieldErrors(errorsUnknown: unknown): Record<string, string[] | s
   return Object.keys(result).length > 0 ? result : undefined;
 }
 
+type UnauthorizedListener = (path: string) => void;
+const unauthorizedListeners = new Set<UnauthorizedListener>();
+
+export function subscribeUnauthorized(listener: UnauthorizedListener): () => void {
+  unauthorizedListeners.add(listener);
+  return () => {
+    unauthorizedListeners.delete(listener);
+  };
+}
+
 export class ApiClient {
   private readonly baseUrl: string;
 
@@ -218,6 +228,21 @@ export class ApiClient {
             : response.status >= 500
             ? 'Lỗi máy chủ nội bộ. Vui lòng thử lại sau.'
             : `Yêu cầu thất bại với mã lỗi HTTP ${response.status}`;
+      }
+
+      const cleanPath = (path.startsWith('/') ? path : `/${path}`).split('?')[0];
+      if (
+        response.status === 401 &&
+        !cleanPath.startsWith('/auth/') &&
+        !(method.toUpperCase() === 'GET' && cleanPath.startsWith('/library/reading-progress/'))
+      ) {
+        unauthorizedListeners.forEach((fn) => {
+          try {
+            fn(cleanPath);
+          } catch {
+            // ignore listener errors
+          }
+        });
       }
 
       throw new ApiError(response.status, message, detail, errors, title);

@@ -60,7 +60,17 @@ export function resolveLegacyLibraryNextPath(
     return libraryPath('app', base);
   }
 
-  let stripped = raw;
+  let parsed: URL;
+  try {
+    parsed = new URL(raw, 'http://pvh.local');
+    if (parsed.origin !== 'http://pvh.local') {
+      return libraryPath('app', base);
+    }
+  } catch {
+    return libraryPath('app', base);
+  }
+
+  let stripped = parsed.pathname;
   for (const prefix of [LIBRARY_CANONICAL_BASE, LIBRARY_LEGACY_DEV_BASE, base]) {
     if (stripped === prefix) {
       stripped = '/';
@@ -72,22 +82,27 @@ export function resolveLegacyLibraryNextPath(
     }
   }
 
+  const suffix = `${parsed.search}${parsed.hash}`;
+
   if (stripped === '/' || stripped === '/tai-khoan' || stripped === '/app') {
-    return libraryPath('app', base);
+    return `${libraryPath('app', base)}${suffix}`;
   }
   const docAlias = /^\/doc\/(\d{1,10})$/.exec(stripped);
   if (docAlias) {
-    return libraryPath(`doc-sach/${docAlias[1]}`, base);
+    return `${libraryPath(`doc-sach/${docAlias[1]}`, base)}${suffix}`;
   }
   if (
     /^\/(?:sach|doc-sach)\/\d{1,10}$/.test(stripped) ||
     /^\/sach-giao-khoa(?:\/\d{1,14}(?:\/doc)?)?$/.test(stripped) ||
     /^\/tai-lieu-thpt(?:\/[a-z0-9-]+(?:\/doc)?)?$/.test(stripped) ||
-    /^\/tra-cuu-truc-tuyen(?:\?.*)?$/.test(stripped) ||
+    stripped === '/tra-cuu-truc-tuyen' ||
     /^\/huong-dan(?:\/[a-z0-9-]+)?$/.test(stripped) ||
+    stripped === '/danh-muc/tin-tuc-su-kien' ||
+    stripped === '/hoat-dong-thu-vien' ||
+    /^\/tin-thpt\/[0-9a-f]{8,32}$/i.test(stripped) ||
     stripped === '/gioi-thieu'
   ) {
-    return libraryPath(stripped, base);
+    return `${libraryPath(stripped, base)}${suffix}`;
   }
   return libraryPath('app', base);
 }

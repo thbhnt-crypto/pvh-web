@@ -39,9 +39,14 @@ export const DashboardLayout: React.FC = () => {
   const { message } = App.useApp();
 
   const handleLogout = async () => {
+    const returnTo = `${location.pathname}${location.search}${location.hash}`;
+    const loginTarget =
+      returnTo && returnTo !== '/portal'
+        ? `/login?redirect=${encodeURIComponent(returnTo)}`
+        : '/login';
     try {
       await logout();
-      navigate('/login');
+      navigate(loginTarget, { replace: true });
     } catch (error) {
       void message.error(error instanceof Error ? error.message : 'Chưa kết thúc được phiên trên máy chủ. Vui lòng thử lại.');
     }

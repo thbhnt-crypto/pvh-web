@@ -2,8 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LoginForm } from '../components/auth/LoginForm';
+import { PrivateRoute } from '../components/auth/PrivateRoute';
 import { resolveSafeRedirect } from '../features/ho-so/loginRedirectUtils';
-import { libraryPath } from '../features/thu-vien/constants';
+import { libraryPath, resolveLegacyLibraryNextPath } from '../features/thu-vien/constants';
 import { useAuth } from '../context/useAuth';
 import type { Principal } from '../types/auth';
 
@@ -65,8 +66,48 @@ describe('LoginForm ?redirect= & Open Redirect prevention (Part C)', () => {
     );
     expect(resolveSafeRedirect('?redirect=%2Fportal%2Fso-diem%3Ftab%3Dmine')).toBe('/portal/so-diem?tab=mine');
     expect(resolveSafeRedirect('?redirect=%2F')).toBe('/');
-    expect(resolveSafeRedirect('', { pathname: libraryPath('sgk'), search: '?grade=12' })).toBe(
-      `${libraryPath('sgk')}?grade=12`
+    expect(
+      resolveSafeRedirect('', {
+        pathname: libraryPath('sach-giao-khoa'),
+        search: '?grade=12',
+        hash: '#bo-thong-nhat',
+      })
+    ).toBe(`${libraryPath('sach-giao-khoa')}?grade=12#bo-thong-nhat`);
+  });
+
+  it('preserves query, hash, and news routes in resolveLegacyLibraryNextPath', () => {
+    expect(
+      resolveLegacyLibraryNextPath('?next=%2Fthu-vien-so%2Fsach-giao-khoa%3Fgrade%3D10')
+    ).toBe('/thu-vien-so/sach-giao-khoa?grade=10');
+    expect(
+      resolveLegacyLibraryNextPath('?tiep=%2Fthu-vien-so%2Fdoc%2F43445%3Fpage%3D3')
+    ).toBe('/thu-vien-so/doc-sach/43445?page=3');
+    expect(
+      resolveLegacyLibraryNextPath('?next=%2Fthu-vien-so%2Fhuong-dan%2Fmuon-doc%23muc-2')
+    ).toBe('/thu-vien-so/huong-dan/muon-doc#muc-2');
+    expect(
+      resolveLegacyLibraryNextPath('?next=%2Fthu-vien-so%2Fdanh-muc%2Ftin-tuc-su-kien%3Fpage%3D2')
+    ).toBe('/thu-vien-so/danh-muc/tin-tuc-su-kien?page=2');
+  });
+
+  it('appends ?redirect=<encoded> when PrivateRoute redirects unauthenticated deep link', () => {
+    render(
+      <MemoryRouter initialEntries={['/portal/so-diem?tab=conduct']}>
+        <Routes>
+          <Route
+            path="/portal/so-diem"
+            element={
+              <PrivateRoute>
+                <div>Protected</div>
+              </PrivateRoute>
+            }
+          />
+          <Route path="/login" element={<LocationProbe />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('location-probe')).toHaveTextContent(
+      '/login?redirect=%2Fportal%2Fso-diem%3Ftab%3Dconduct'
     );
   });
 
@@ -81,7 +122,7 @@ describe('LoginForm ?redirect= & Open Redirect prevention (Part C)', () => {
   });
 
   it('navigates back to internal library page after login when ?redirect= is valid', async () => {
-    const targetSgk = libraryPath('sgk');
+    const targetSgk = libraryPath('sach-giao-khoa');
     render(
       <MemoryRouter initialEntries={[`/login?redirect=${encodeURIComponent(targetSgk)}`]}>
         <Routes>
