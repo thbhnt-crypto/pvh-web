@@ -124,7 +124,7 @@ def build_m4_data(base_payload: dict, repo_root: Path, seed_value: int) -> dict:
                 "reviewed_at": f"2026-09-{8 + p_idx:02d}T10:30:00+07:00" if sp[8] else None,
             })
 
-        # Điều 14 khoản 3 Thông tư 32/2020/TT-BGDĐT (Điều lệ trường THPT): tổ chuyên môn sinh hoạt ít nhất 01 lần trong 02 tuần.
+        # Điều 13 khoản 3 Thông tư 15/2026/TT-BGDĐT (Điều lệ trường phổ thông, thay TT32/2020): tổ chuyên môn sinh hoạt ít nhất 01 lần trong 02 tuần.
         # Từ 05/09/2026 đến 28/11/2026 (12 tuần HK1): 6 buổi DONE (2 tuần/lần, đủ biên bản + điểm danh) + 1 buổi SCHEDULED (05/12/2026, chưa có biên bản & chưa điểm danh).
         meeting_specs = [
             (1, "2026-09-12T14:00:00+07:00", f"Phòng họp tổ {d_idx + 1}",

@@ -52,10 +52,10 @@ public class SchoolKnowledgeSearchService {
             new RegulationArticleSeed(
                     "hoi-dap-quy-che-thong-tu-22",
                     "THONG_BAO",
-                    "Hỏi đáp Quy chế đánh giá, tính điểm và xếp loại học sinh theo Thông tư 22/2021/TT-BGDĐT",
-                    "Trích dẫn chính xác Điều 6, Điều 7 (nhập điểm kiểm tra bù / thi bù lần 2), Điều 8, Điều 9 (khoản 3), Điều 12, Điều 13 (điều kiện lên lớp, ở lại lớp quá 45 buổi) và Điều 15 Thông tư số 22/2021/TT-BGDĐT.",
+                    "Hỏi đáp Quy chế đánh giá, tính điểm và xếp loại học sinh theo Thông tư 22/2021/TT-BGDĐT (sửa đổi bởi Thông tư 89/2026/TT-BGDĐT)",
+                    "Trích dẫn chính xác Điều 6, Điều 7 (nhập điểm kiểm tra bù / thi bù lần 2), Điều 8, Điều 9 (khoản 3), Điều 12, Điều 13 (rèn luyện hè), Điều 14 (kiểm tra lại; sửa đổi bởi Thông tư 89/2026/TT-BGDĐT từ 01/12/2026) và Điều 15 Thông tư số 22/2021/TT-BGDĐT.",
                     """
-                    Căn cứ văn bản: Thông tư số 22/2021/TT-BGDĐT ngày 20/7/2021 của Bộ Giáo dục và Đào tạo quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông.
+                    Căn cứ văn bản: Thông tư số 22/2021/TT-BGDĐT ngày 20/7/2021 của Bộ Giáo dục và Đào tạo quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông; Thông tư số 89/2026/TT-BGDĐT (hiệu lực từ ngày 01/12/2026) sửa đổi, bổ sung Điều 13 và Điều 14 Thông tư 22/2021/TT-BGDĐT.
 
                     1. Đánh giá thường xuyên và số điểm đánh giá thường xuyên — ĐĐGtx (Điều 6):
                     - Khoản 2 Điều 6: Đối với môn học đánh giá bằng nhận xét (Giáo dục thể chất, Nghệ thuật, Nội dung giáo dục của địa phương, Hoạt động trải nghiệm, hướng nghiệp): mỗi học kỳ chọn 02 (hai) lần đánh giá thường xuyên.
@@ -81,40 +81,42 @@ public class SchoolKnowledgeSearchService {
                       + Mức Chưa đạt: Các trường hợp còn lại.
                     - Khoản 3 Điều 9 (Quy tắc điều chỉnh mức đánh giá): Đối với mức Tốt và mức Khá, nếu kết quả học tập của một học kỳ hoặc cả năm học bị thấp xuống từ 02 (hai) mức trở lên chỉ do kết quả đánh giá của duy nhất 01 (một) môn học thì mức đánh giá kết quả học tập của học kỳ đó hoặc cả năm học đó được điều chỉnh lên mức liền kề.
 
-                    4. Được lên lớp, rèn luyện trong kỳ nghỉ hè, kiểm tra lại và trường hợp phải ở lại lớp / không được lên lớp (Điều 12, Điều 13):
-                    - Khoản 1 Điều 12 (Được lên lớp): Học sinh có đủ các điều kiện sau đây thì được lên lớp hoặc được công nhận hoàn thành chương trình trung học phổ thông: Kết quả rèn luyện cả năm học đạt từ mức Đạt trở lên; Kết quả học tập cả năm học đạt từ mức Đạt trở lên; Nghỉ học không quá 45 buổi trong một năm học (tính theo kế hoạch giáo dục 01 buổi/ngày được quy định trong Chương trình giáo dục phổ thông, bao gồm nghỉ học có phép và không phép, nghỉ học liên tục hoặc không liên tục).
-                    - Khoản 2 Điều 12 (Rèn luyện trong kỳ nghỉ hè): Học sinh có kết quả học tập cả năm học đạt từ mức Đạt trở lên nhưng kết quả rèn luyện cả năm học được đánh giá mức Chưa đạt thì phải rèn luyện trong kỳ nghỉ hè và được đánh giá lại mức rèn luyện sau kỳ nghỉ hè.
-                    - Khoản 3 Điều 12 & Điều 13 (Kiểm tra, đánh giá lại các môn học trong kỳ nghỉ hè): Học sinh có kết quả rèn luyện cả năm học đạt từ mức Đạt trở lên nhưng kết quả học tập cả năm học được đánh giá mức Chưa đạt thì được kiểm tra, đánh giá lại đối với các môn học có ĐTBmcn dưới 5,0 điểm (đối với môn học đánh giá bằng nhận xét kết hợp đánh giá bằng điểm số) hoặc được đánh giá mức Chưa đạt (đối với môn học đánh giá bằng nhận xét); kết quả kiểm tra, đánh giá lại theo Điều 13 được dùng thay thế cho kết quả học tập cả năm học của môn học đó để xét lên lớp.
-                    - Khoản 4 Điều 12 & Điều 13 (Không được lên lớp / phải ở lại lớp): Học sinh nghỉ học quá 45 buổi trong một năm học (tức từ 46 buổi nghỉ trở lên, tính cả có phép và không phép), hoặc cả hai kết quả rèn luyện và học tập cả năm học đều ở mức Chưa đạt, hoặc sau khi rèn luyện / kiểm tra, đánh giá lại trong kỳ nghỉ hè theo Điều 13 vẫn không đạt điều kiện lên lớp thì không được lên lớp (phải ở lại lớp).
+                    4. Được lên lớp, rèn luyện trong kỳ nghỉ hè, kiểm tra lại và trường hợp phải ở lại lớp / không được lên lớp (Điều 12, Điều 13, Điều 14 Thông tư 22/2021/TT-BGDĐT; sửa đổi bởi Thông tư 89/2026/TT-BGDĐT):
+                    - Khoản 1 Điều 12 (điểm a, b, c — Được lên lớp): Học sinh có đủ các điều kiện sau đây thì được lên lớp hoặc được công nhận hoàn thành chương trình trung học phổ thông: (a) Kết quả rèn luyện cả năm học đạt từ mức Đạt trở lên; (b) Kết quả học tập cả năm học đạt từ mức Đạt trở lên; (c) Nghỉ học không quá 45 buổi trong một năm học (tính theo kế hoạch giáo dục 01 buổi/ngày được quy định trong Chương trình giáo dục phổ thông, bao gồm nghỉ học có phép và không phép, nghỉ học liên tục hoặc không liên tục).
+                    - Khoản 2 Điều 12 (Rèn luyện trong kỳ nghỉ hè theo Điều 13 và Kiểm tra, đánh giá lại theo Điều 14): Trường hợp học sinh chưa đủ điều kiện lên lớp thì thực hiện rèn luyện trong kỳ nghỉ hè theo Điều 13 (đối với học sinh có kết quả rèn luyện cả năm học được đánh giá mức Chưa đạt) và/hoặc kiểm tra, đánh giá lại các môn học trong kỳ nghỉ hè theo Điều 14 (đối với học sinh có kết quả học tập cả năm học được đánh giá mức Chưa đạt đối với các môn có ĐTBmcn dưới 5,0 điểm hoặc được đánh giá mức Chưa đạt; kết quả kiểm tra, đánh giá lại theo Điều 14 được dùng thay thế cho kết quả học tập cả năm học của môn học đó để xét lên lớp).
+                    - Khoản 3 Điều 12 (Không được lên lớp / phải ở lại lớp): Học sinh không đáp ứng điều kiện tại khoản 1 Điều 12 (như nghỉ học quá 45 buổi trong một năm học — tức từ 46 buổi nghỉ trở lên, tính cả có phép và không phép — hoặc sau khi rèn luyện trong kỳ nghỉ hè theo Điều 13 và/hoặc kiểm tra, đánh giá lại theo Điều 14 vẫn không đủ điều kiện lên lớp) thì không được lên lớp (phải ở lại lớp).
+                    - Khoản 4 Điều 12 (Học sinh khuyết tật): Đối với học sinh khuyết tật, Hiệu trưởng căn cứ kết quả đánh giá theo kế hoạch giáo dục cá nhân để xét lên lớp hoặc công nhận hoàn thành chương trình.
+                    - Thông tư 89/2026/TT-BGDĐT (hiệu lực từ ngày 01/12/2026): Sửa đổi, bổ sung Điều 13 và Điều 14 Thông tư 22/2021/TT-BGDĐT theo hướng làm rõ trình tự, thủ tục rèn luyện trong kỳ nghỉ hè và kiểm tra, đánh giá lại (bổ sung thời gian linh hoạt đối với lớp cuối cấp và làm rõ kiểm tra lại sau khi rèn luyện hè đạt), không thay đổi ngưỡng điểm 5,0 và ngưỡng 45 buổi nghỉ/năm học.
 
-                    5. Khen thưởng danh hiệu Học sinh Xuất sắc và Học sinh Giỏi cuối năm học (Điều 15):
+                    5. Điều kiện khen thưởng danh hiệu Học sinh Xuất sắc và Học sinh Giỏi cuối năm học (Điều 15 Thông tư 22/2021/TT-BGDĐT):
                     - Điểm a khoản 1 Điều 15 — Danh hiệu "Học sinh Xuất sắc": Khen thưởng đối với những học sinh có kết quả rèn luyện cả năm học được đánh giá mức Tốt, kết quả học tập cả năm học được đánh giá mức Tốt và có ít nhất 06 (sáu) môn học được đánh giá bằng nhận xét kết hợp với đánh giá bằng điểm số có ĐTBmcn đạt từ 9,0 điểm trở lên.
                     - Điểm b khoản 1 Điều 15 — Danh hiệu "Học sinh Giỏi": Khen thưởng đối với những học sinh có kết quả rèn luyện cả năm học được đánh giá mức Tốt và kết quả học tập cả năm học được đánh giá mức Tốt (không thuộc diện đạt danh hiệu Học sinh Xuất sắc).
                     """,
-                    "Thông tư 22/2021/TT-BGDĐT"
+                    "Thông tư 22/2021/TT-BGDĐT (sửa đổi bởi TT89/2026)"
             ),
             new RegulationArticleSeed(
                     "hoi-dap-dieu-le-truong-thpt",
                     "THONG_BAO",
-                    "Hỏi đáp Điều lệ trường THPT, Thủ tục hành chính một cửa và Quyền, nhiệm vụ học sinh",
-                    "Trích dẫn Điều 14, Điều 34, Điều 35, Điều 37 Điều lệ trường phổ thông (Thông tư 32/2020/TT-BGDĐT) và hướng dẫn quy trình tiếp nhận hồ sơ hành chính một cửa (/dich-vu-cong).",
+                    "Hỏi đáp Điều lệ trường THPT (Thông tư 15/2026/TT-BGDĐT), Thủ tục hành chính một cửa và Quyền, nhiệm vụ học sinh",
+                    "Trích dẫn Điều lệ trường phổ thông theo Thông tư 15/2026/TT-BGDĐT (thay Thông tư 32/2020/TT-BGDĐT): tổ chuyên môn (khoản 3 Điều 13), sĩ số tối đa 45 học sinh/lớp (khoản 3 Điều 16), quyền và nhiệm vụ học sinh, cùng quy trình hồ sơ hành chính một cửa (/dich-vu-cong).",
                     """
-                    Căn cứ văn bản: Thông tư số 32/2020/TT-BGDĐT ngày 15/9/2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường THCS, trường THPT và trường phổ thông có nhiều cấp học.
+                    Căn cứ văn bản: Thông tư số 15/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường THCS, trường THPT và trường phổ thông có nhiều cấp học (thay thế Thông tư 32/2020/TT-BGDĐT).
 
-                    1. Tổ chuyên môn và lớp học (Điều 14, Điều 16 Thông tư 32/2020/TT-BGDĐT):
+                    1. Tổ chuyên môn và lớp học (khoản 3 Điều 13, khoản 3 Điều 16 Thông tư 15/2026/TT-BGDĐT):
                     - Trường THPT tổ chức các khối lớp 10, 11, 12 theo Chương trình GDPT 2018; mỗi lớp học có giáo viên làm công tác chủ nhiệm.
-                    - Theo khoản 3 Điều 14 Thông tư 32/2020/TT-BGDĐT, tổ chuyên môn xây dựng kế hoạch hoạt động của tổ theo tuần, tháng, học kỳ, năm học và sinh hoạt chuyên môn ít nhất 01 lần trong 02 tuần.
+                    - Theo khoản 3 Điều 16 Thông tư 15/2026/TT-BGDĐT, mỗi lớp học cấp THCS, THPT có không quá 45 học sinh.
+                    - Theo khoản 3 Điều 13 Thông tư 15/2026/TT-BGDĐT, tổ chuyên môn xây dựng kế hoạch hoạt động của tổ theo tuần, tháng, học kỳ, năm học và sinh hoạt chuyên môn ít nhất 01 lần trong 02 tuần.
 
-                    2. Nhiệm vụ, quyền của học sinh và hành vi không được làm (Điều 34, Điều 35, Điều 37 Thông tư 32/2020/TT-BGDĐT):
-                    - Điều 34 (Nhiệm vụ của học sinh): Thực hiện nhiệm vụ học tập, rèn luyện theo chương trình, kế hoạch giáo dục của nhà trường; kính trọng cha mẹ, cán bộ, giáo viên, nhân viên của nhà trường; đoàn kết, giúp đỡ lẫn nhau trong học tập, rèn luyện; thực hiện điều lệ, nội quy nhà trường, chấp hành pháp luật của Nhà nước.
-                    - Điều 35 (Quyền của học sinh): Được bình đẳng trong việc hưởng thụ giáo dục toàn diện, được sử dụng cơ sở vật chất, thư viện, trang thiết bị phục vụ các hoạt động học tập, văn hóa, thể dục, thể thao của nhà trường; được nghỉ học khi có lý do chính đáng.
-                    - Điều 37: Học sinh không được xúc phạm nhân phẩm, danh dự, xâm phạm thân thể giáo viên, cán bộ, nhân viên, người khác và học sinh khác; không được gian lận trong học tập, kiểm tra, thi, tuyển sinh.
+                    2. Nhiệm vụ, quyền của học sinh và hành vi không được làm (Điều lệ trường phổ thông — Thông tư 15/2026/TT-BGDĐT):
+                    - Nhiệm vụ của học sinh: Thực hiện nhiệm vụ học tập, rèn luyện theo chương trình, kế hoạch giáo dục của nhà trường; kính trọng cha mẹ, cán bộ, giáo viên, nhân viên của nhà trường; đoàn kết, giúp đỡ lẫn nhau trong học tập, rèn luyện; thực hiện điều lệ, nội quy nhà trường, chấp hành pháp luật của Nhà nước.
+                    - Quyền của học sinh: Được bình đẳng trong việc hưởng thụ giáo dục toàn diện, được sử dụng cơ sở vật chất, thư viện, trang thiết bị phục vụ các hoạt động học tập, văn hóa, thể dục, thể thao của nhà trường; được nghỉ học khi có lý do chính đáng.
+                    - Hành vi học sinh không được làm: Không được xúc phạm nhân phẩm, danh dự, xâm phạm thân thể giáo viên, cán bộ, nhân viên, người khác và học sinh khác; không được gian lận trong học tập, kiểm tra, thi, tuyển sinh.
 
                     3. Thủ tục hành chính một cửa và quy trình tiếp nhận hồ sơ một cửa của nhà trường (thông lệ — cần thầy cô Văn phòng / Giáo vụ xác nhận hồ sơ gốc):
                     - Danh mục thủ tục hành chính một cửa tại Trường THPT Phan Văn Hớn gồm: cấp giấy xác nhận học sinh đang theo học; cấp bản sao / trích sao học bạ từ sổ gốc; tiếp nhận hồ sơ chuyển trường đi và chuyển trường đến; đơn xin phúc khảo bài kiểm tra định kỳ; cấp lại thẻ học sinh / thẻ thư viện và đơn xin nghỉ phép dài ngày.
                     - Quy trình tiếp nhận hồ sơ một cửa gồm 04 bước: (1) Phụ huynh / học sinh nộp yêu cầu trực tuyến tại mục Dịch vụ công một cửa (/dich-vu-cong) hoặc nộp trực tiếp tại Quầy Văn phòng một cửa kèm giấy tờ minh chứng; (2) Hệ thống cấp mã biên nhận tra cứu tiến độ; (3) Cán bộ Văn phòng – Giáo vụ kiểm tra tính hợp lệ, đối chiếu hồ sơ gốc và trình Ban Giám hiệu phê duyệt; (4) Thông báo trả kết quả đúng hẹn tại Bộ phận một cửa nhà trường.
                     """,
-                    "Thông tư 32/2020/TT-BGDĐT & Quy trình một cửa"
+                    "Thông tư 15/2026/TT-BGDĐT & Quy trình một cửa"
             ),
             new RegulationArticleSeed(
                     "hoi-dap-quy-dinh-thu-vien-nha-truong",
@@ -155,7 +157,7 @@ public class SchoolKnowledgeSearchService {
                     - Các trường hợp đi học trễ hoặc vắng học được Giám thị và Giáo viên chủ nhiệm ghi nhận trên sổ điểm danh điện tử để phối hợp cùng phụ huynh theo dõi.
 
                     3. Nội quy và quy chế làm việc của cán bộ, giáo viên, nhân viên nhà trường:
-                    - Giáo viên thực hiện giảng dạy đúng phân công chuyên môn và thời khóa biểu đã công bố, cập nhật sổ điểm danh, sổ đầu bài và sổ điểm điện tử đúng tiến độ học kỳ; tham gia sinh hoạt tổ chuyên môn định kỳ theo Điều 14 Thông tư 32/2020/TT-BGDĐT.
+                    - Giáo viên thực hiện giảng dạy đúng phân công chuyên môn và thời khóa biểu đã công bố, cập nhật sổ điểm danh, sổ đầu bài và sổ điểm điện tử đúng tiến độ học kỳ; tham gia sinh hoạt tổ chuyên môn định kỳ theo khoản 3 Điều 13 Thông tư 15/2026/TT-BGDĐT.
                     - Cán bộ hành chính, Văn phòng, Giáo vụ, Thư viện, Giám thị và Y tế trực trong giờ hành chính từ Thứ Hai đến Thứ Bảy (Sáng 07:00 – 11:30, Chiều 13:00 – 17:00), tuân thủ chuẩn mực ứng xử sư phạm và quy trình tiếp nhận hồ sơ một cửa.
                     """,
                     "Nội quy & Quy chế làm việc THPT Phan Văn Hớn"
@@ -476,25 +478,50 @@ public class SchoolKnowledgeSearchService {
             return summary == null ? "" : summary.trim();
         }
         String[] paragraphs = content.trim().split("\\n\\s*\\n");
-        String bestPara = null;
-        int bestHits = -1;
-        String[] tokenArr = qTokens.toArray(new String[0]);
+        List<String> candidateParas = new ArrayList<>();
+        List<String> normParas = new ArrayList<>();
         for (String para : paragraphs) {
             String trimmed = para.trim();
             if (trimmed.isEmpty() || trimmed.startsWith("Căn cứ văn bản:")) {
                 continue;
             }
-            String normP = AiTextUtils.normalizeAscii(trimmed);
+            candidateParas.add(trimmed);
+            normParas.add(" " + AiTextUtils.normalizeAscii(trimmed) + " ");
+        }
+        // Tính độ phân biệt (IDF đơn giản) để từ khóa đặc thù ("xuat sac", "si so", "thi bu"...) thắng từ chung ("thong tu", "hoc sinh")
+        Map<String, Integer> tokenDf = new HashMap<>();
+        for (String tk : qTokens) {
+            int df = 0;
+            String needle = " " + tk + " ";
+            for (String np : normParas) {
+                if (np.contains(needle)) {
+                    df++;
+                }
+            }
+            tokenDf.put(tk, df);
+        }
+        String bestPara = null;
+        int bestHits = -1;
+        String[] tokenArr = qTokens.toArray(new String[0]);
+        for (int idx = 0; idx < candidateParas.size(); idx++) {
+            String trimmed = candidateParas.get(idx);
+            String normP = normParas.get(idx);
             int hits = 0;
             for (String tk : qTokens) {
-                if ((" " + normP + " ").contains(" " + tk + " ")) {
-                    hits += 2;
+                if (normP.contains(" " + tk + " ")) {
+                    int df = tokenDf.getOrDefault(tk, 1);
+                    hits += (df <= 1 ? 8 : (df == 2 ? 4 : 2));
                 }
             }
             for (int i = 0; i + 1 < tokenArr.length; i++) {
                 String bi = tokenArr[i] + " " + tokenArr[i + 1];
-                if ((" " + normP + " ").contains(" " + bi + " ")) {
-                    hits += ("dieu".equals(tokenArr[i]) && Character.isDigit(tokenArr[i + 1].charAt(0))) ? 25 : 6;
+                if (normP.contains(" " + bi + " ")) {
+                    if ("dieu".equals(tokenArr[i]) && Character.isDigit(tokenArr[i + 1].charAt(0))) {
+                        hits += 25;
+                    } else {
+                        int minDf = Math.min(tokenDf.getOrDefault(tokenArr[i], 1), tokenDf.getOrDefault(tokenArr[i + 1], 1));
+                        hits += (minDf <= 1 ? 14 : 6);
+                    }
                 }
             }
             if (hits > bestHits) {

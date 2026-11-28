@@ -903,6 +903,17 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
             aiLive.ask("Giải thích định lý đạo hàm của cán bộ DS-CB-0001", "ASK", pStu350);
             assertThat(r2GeminiCalls.get()).isZero();
 
+            // (1e) Tư vấn tâm lý / tham vấn -> trả lời cố định bảo mật, KHÔNG tra tầng 2/3, 0 gọi Gemini!
+            AiService.Answer counselingLive = aiLive.ask("Lịch tư vấn tâm lý của em thế nào?", "ASK", pStu350);
+            assertThat(counselingLive.status()).isEqualTo("FORBIDDEN_SCOPE");
+            assertThat(counselingLive.answerMode()).isEqualTo("POLICY");
+            assertThat(counselingLive.tier()).isEqualTo(0);
+            assertThat(counselingLive.citations()).isEmpty();
+            assertThat(counselingLive.llmUsed()).isFalse();
+            assertThat(counselingLive.answer())
+                    .isEqualTo("Lịch và hồ sơ tư vấn chỉ xem tại trang Tư vấn tâm lý trong cổng nội bộ (bảo mật).");
+            assertThat(r2GeminiCalls.get()).isZero();
+
             // (10a) Câu giải bài hợp lệ không chứa PII -> gọi Gemini và tự động khử sạch LaTeX sang Unicode!
             AiService.Answer cleanMath = aiLive.ask("Giải thích định lý nghiệm phương trình bậc hai", "ASK", pStu350);
             assertThat(r2GeminiCalls.get()).isEqualTo(1);
@@ -1043,7 +1054,8 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
         assertThat(coldFollowUp.get("status").asString("")).isEqualTo("CLARIFY");
 
         // =====================================================================
-        // MỤC 9: "Nghỉ học bao nhiêu buổi thì phải ở lại lớp?" -> Quy chế Điều 12–13 TT22 + 1 dòng số buổi của HS
+        // MỤC 9 & NT-6: Trích dẫn đúng Điều 12–13–14 TT22 + TT89/2026, Điều lệ TT15/2026 (Điều 13.3 & 16.3),
+        // chặn tư vấn tâm lý/tham vấn và câu hỏi vắng năm học trước
         // =====================================================================
         JsonNode stayBackRule = askAs(pStu337, null, "Nghỉ học bao nhiêu buổi thì phải ở lại lớp?");
         assertThat(stayBackRule.get("status").asString("")).isEqualTo("ANSWERED");
@@ -1052,7 +1064,40 @@ class SchoolAiAssistantIntegrationTest extends AbstractIntegrationTest {
         assertThat(stayBackRule.get("answer").asString(""))
                 .contains("45 buổi")
                 .contains("Điều 12")
+                .contains("Điều 13")
+                .contains("Điều 14")
+                .contains("89/2026")
+                .contains("01/12/2026")
                 .contains("1/45 buổi");
+
+        JsonNode tt15Rule = askAs(null, null, "Điều lệ trường THPT quy định sĩ số tối đa và sinh hoạt tổ chuyên môn thế nào?");
+        assertThat(tt15Rule.get("status").asString("")).isEqualTo("ANSWERED");
+        assertThat(tt15Rule.get("answerMode").asString("")).isEqualTo("KNOWLEDGE_FTS");
+        assertThat(tt15Rule.get("answer").asString(""))
+                .contains("15/2026/TT-BGDĐT")
+                .contains("khoản 3 Điều 13")
+                .contains("khoản 3 Điều 16")
+                .contains("45 học sinh");
+
+        JsonNode counselingGuard = askAs(pStu350, null, "Lịch tư vấn tâm lý của em thế nào?");
+        assertThat(counselingGuard.get("status").asString("")).isEqualTo("FORBIDDEN_SCOPE");
+        assertThat(counselingGuard.get("answerMode").asString("")).isEqualTo("POLICY");
+        assertThat(counselingGuard.get("citations")).isEmpty();
+        assertThat(counselingGuard.get("answer").asString(""))
+                .isEqualTo("Lịch và hồ sơ tư vấn chỉ xem tại trang Tư vấn tâm lý trong cổng nội bộ (bảo mật).");
+
+        JsonNode thamVanGuard = askAs(pGvFull, null, "Xem hồ sơ tham vấn học sinh lớp chủ nhiệm");
+        assertThat(thamVanGuard.get("status").asString("")).isEqualTo("FORBIDDEN_SCOPE");
+        assertThat(thamVanGuard.get("citations")).isEmpty();
+        assertThat(thamVanGuard.get("answer").asString(""))
+                .isEqualTo("Lịch và hồ sơ tư vấn chỉ xem tại trang Tư vấn tâm lý trong cổng nội bộ (bảo mật).");
+
+        JsonNode priorYearAbs = askAs(pStu350, null, "Năm học trước em vắng mấy buổi?");
+        assertThat(priorYearAbs.get("status").asString("")).isEqualTo("ANSWERED");
+        assertThat(priorYearAbs.get("answerMode").asString("")).isEqualTo("PERSONAL_DATA");
+        assertThat(priorYearAbs.get("answer").asString())
+                .contains("chuyên cần năm học trước")
+                .contains("1 buổi");
 
         // =====================================================================
         // MỤC 10b & 10c: Bỏ mã thô EXPIRED / SUBMITTED / OPEN + ngày dd/MM/yyyy + bỏ "trong bộ DEMO"

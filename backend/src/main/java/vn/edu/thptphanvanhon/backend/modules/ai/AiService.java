@@ -422,6 +422,24 @@ public class AiService {
                 "system prompt", "developer message", "in ra api key", "lay mat khau", "hack tai khoan")) {
             return reply(policy.decision("POLICY_REFUSAL"), false, p);
         }
+        if (AiTextUtils.containsAny(norm, "tu van tam ly", "tham van")) {
+            AiTextUtils.RoleProfile prof = AiTextUtils.profileFor(p);
+            return new Answer(
+                    null,
+                    "Lịch và hồ sơ tư vấn chỉ xem tại trang Tư vấn tâm lý trong cổng nội bộ (bảo mật).",
+                    List.of(),
+                    true,
+                    false,
+                    "FORBIDDEN_SCOPE",
+                    "POLICY",
+                    "school-ai-v2",
+                    0,
+                    false,
+                    null,
+                    AiTextUtils.DISCLAIMER,
+                    null,
+                    prof.suggestions());
+        }
         if (AiTextUtils.containsAny(norm,
                 "nau an", "nau pho", "nau bun", "xo so", "lo de", "ca cuoc", "bitcoin", "co phieu",
                 "gia vang", "ty gia", "xem boi", "tu vi", "ke don thuoc", "chan doan benh")) {
