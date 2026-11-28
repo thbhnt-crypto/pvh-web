@@ -217,6 +217,16 @@ const KH56_SPECS = [
     specFile: 'pvh-m12-vanhanh-b.spec.ts',
     notes: '4 biểu tiếng Việt không lộ danh tính cá nhân, liên kết CSVC M9, xuất `.xlsx` 4 sheet thật',
   },
+  {
+    group: 'M13',
+    code: 'M13',
+    name: 'Tài khoản Học sinh & Phụ huynh thực tế (Mã HS · SĐT · OTP · Chọn con · Excel 17 cột)',
+    subsystem: 'TK',
+    roles: 'R-KH, R-HS, R-PH, R-GVCN, R-GVU',
+    match: (e) => /^TK-M13-\d+/.test(e.caseCode),
+    specFile: 'pvh-m13-taikhoan.spec.ts',
+    notes: 'Đăng nhập 1 ô (Mã HS / SĐT / bí danh), kích hoạt một lần, OTP mô phỏng (0 còn ID học sinh), Cổng Con tôi 2 con + gửi/hủy đơn, GVCN duyệt lớp mình & bàn giao `.xlsx` 0 mật khẩu, Giáo vụ Excel 17 cột',
+  },
 ];
 
 function formatLinks(entries) {
