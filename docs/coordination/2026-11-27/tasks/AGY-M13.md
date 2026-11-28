@@ -1,3 +1,3 @@
-# AGY-M13 — Giao diện đánh giá GV + BDTX, tư vấn tâm lý, CLB/ngoại khóa, báo cáo thống kê Sở
+# AGY-M13 — ĐÃ GỘP VÀO M12 (bản gọn)
 
-Theo hợp đồng AGY-BE-M13; xuất báo cáo Excel theo mẫu biểu. e2e + ảnh, teardown. Báo cáo `reports/AGY-M13-REPORT.md`.
+Người dùng duyệt 28/11 16:30: M13 gộp vào M12 bản gọn. Xem `tasks/AGY-M12.md`. Không làm phiếu này riêng.

@@ -1,6 +1,6 @@
 # NT-6 — Nghiệm thu cuối toàn bộ KH5 + KH6 (ảnh minh chứng + kiểm thử CSDL)
 
-Làm sau khi M13 gộp. Người dùng yêu cầu: **chụp minh chứng lại đầy đủ** và **test CSDL: truy vấn tốt, không lỗi**.
+Làm sau khi M12 gọn (đã gộp M13) gộp vào master. Người dùng yêu cầu: **chụp minh chứng lại đầy đủ** và **test CSDL: truy vấn tốt, không lỗi**.
 
 ## Phần A — Ảnh/video minh chứng (AGY, Claude kiểm)
 - Chụp lại bằng `evidence()` (1440 + 390, dải URL, SHA-256, manifest) cho **mọi phân hệ mới** KH5 + KH6 theo từng vai trò, dữ liệu `demo_school_*`; cập nhật `gallery.html` + `ui-matrix.md` (0 liên kết gãy, 0 ô ĐẠT trống ảnh).
