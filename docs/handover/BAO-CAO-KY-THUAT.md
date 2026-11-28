@@ -1,6 +1,6 @@
 # Báo cáo kỹ thuật — Hệ thống quản lý nhà trường THPT Phan Văn Hớn
 
-Cập nhật **28/11/2026** (hoàn tất toàn bộ **KH1–KH6 & Nghiệm thu cuối NT-6**). Báo cáo mô tả bài toán, kiến trúc, cơ sở dữ liệu (**Flyway V1–V49**), phân quyền theo vai trò và phạm vi, công thức Thông tư 22/2021 (sửa đổi bởi Thông tư 89/2026), thuật toán xếp thời khóa biểu, thư viện số & sách giấy, ngân hàng đề VNHSGE, **Trợ lý AI 3 tầng** (dữ liệu cá nhân theo quyền + tra cứu quy chế + Gemini tùy chọn), các phân hệ mở rộng **KH5 (M7–M9)** và **KH6 (M10–M12 gọn)**, kết quả kiểm thử CSDL/tải 50 người/QC độc lập và hạn chế. Toàn bộ số liệu trong báo cáo lấy từ lần chạy thật trên bản chính (`thptphanvanhon_demo`, Flyway V49) và log kiểm thử; không dựng số.
+Cập nhật **28/11/2026** (hoàn tất toàn bộ **KH1–KH6, Nghiệm thu cuối NT-6 và M13 Tài khoản HS & PH chuẩn trường thật**). Báo cáo mô tả bài toán, kiến trúc, cơ sở dữ liệu (**Flyway V1–V50**), phân quyền theo vai trò và phạm vi, công thức Thông tư 22/2021 (sửa đổi bởi Thông tư 89/2026), thuật toán xếp thời khóa biểu, thư viện số & sách giấy, ngân hàng đề VNHSGE, **Trợ lý AI 3 tầng** (dữ liệu cá nhân theo quyền + tra cứu quy chế + Gemini tùy chọn), các phân hệ mở rộng **KH5 (M7–M9)**, **KH6 (M10–M12 gọn)** và **M13 (Tài khoản HS/PH, kích hoạt 1 lần, OTP tự đăng ký, nhập Excel 17 cột & cổng Con tôi)**, kết quả kiểm thử CSDL/tải 50 người/QC độc lập và hạn chế. Toàn bộ số liệu trong báo cáo lấy từ lần chạy thật trên bản chính (`thptphanvanhon_demo`, Flyway V50) và log kiểm thử; không dựng số.
 
 Kế hoạch đối chiếu: [KH1 — Thiết kế hệ thống](../implementation/KE-HOACH-1-THIET-KE-HE-THONG.md) · [KH2 — Thiết kế CSDL](../implementation/KE-HOACH-2-THIET-KE-CSDL.md) · [KH3 — Nghiệm thu](../implementation/KE-HOACH-3-NGHIEM-THU.md) · [KH4 — Kiểm thử tổng thể](../implementation/KE-HOACH-4-KIEM-THU-TONG-THE.md) · [Biên bản nghiệm thu](../acceptance/2026-11-28/BIEN-BAN-NGHIEM-THU.md) · [Tiến độ từng tiêu chí](../coordination/2026-11-27/TIEN-DO-NGHIEM-THU.md).
 
@@ -11,7 +11,7 @@ Kế hoạch đối chiếu: [KH1 — Thiết kế hệ thống](../implementati
 Trường cần một hệ thống quản lý nhà trường thống nhất cho toàn bộ nghiệp vụ của một trường THPT công lập (~500 học sinh, 12 lớp, 52 cán bộ, 3 năm học dữ liệu mô phỏng):
 - **Cốt lõi (KH1–KH4):** Cổng thông tin công khai (14 nguồn tin tự động), thư viện số (không lưu nội dung sách, gọi thẳng nguồn bên thứ 3) & thư viện sách giấy, hồ sơ học sinh/cán bộ, sổ điểm & học bạ theo **Thông tư 22/2021/TT-BGDĐT** (sửa đổi bởi **Thông tư 89/2026/TT-BGDĐT**), thời khóa biểu tự xếp, tổ chuyên môn (**Thông tư 15/2026/TT-BGDĐT**), khen thưởng/kỷ luật và ngân hàng đề ôn tập VNHSGE.
 - **Mở rộng KH5 (M7, MAI, M8, M9):** Nhập/xuất Excel có xem trước & chống trùng; **Trợ lý AI 3 tầng** an toàn phạm vi; sổ đầu bài điện tử & lịch báo giảng; kỳ thi tập trung (phòng ≤24 HS, giám thị không coi môn mình dạy, đồng bộ điểm TT22); y tế học đường (**TTLT 13/2016**); khoản thu mô phỏng miễn học phí công lập (**NQ 217/2025/QH15** & **NĐ 238/2025/NĐ-CP**); cơ sở vật chất & đặt phòng chống trùng lịch thi/TKB; thông báo đa kênh (`IN_APP` không tắt được, kênh ngoài không lộ nội dung nhạy cảm).
-- **Mở rộng KH6 (M10, M11, M12 gọn):** Tuyển sinh lớp 10 quy trình 6 bước + xếp lớp ≤45 HS (`khoản 3 Điều 16 TT15/2026`) + cổng tra cứu công khai mã băm; kết chuyển năm học có tiền kiểm & chạy thử không ghi DB; kiểm tra lại & rèn luyện hè (**Điều 12–14 TT22 sửa đổi bởi TT89/2026**); thi & xét công nhận Tốt nghiệp THPT (**TT24/2024, TT13/2026, 02/VBHN-BGDĐT, TT10/2026**); và 8 phân hệ vận hành nhà trường (thi đua nề nếp, văn thư đi/đến & lịch công tác, nghỉ phép → dạy thay liên kết sổ đầu bài M8, họp phụ huynh, đánh giá GV **TT20/2018 → TT30/2026** & BDTX 120 tiết, tư vấn tâm lý bảo mật **TT18/2025**, câu lạc bộ học sinh, báo cáo thống kê gửi Sở GD&ĐT **TT03/2024 & TT25/2024**).
+- **Mở rộng KH6 (M10, M11, M12 gọn) & M13:** Tuyển sinh lớp 10 quy trình 6 bước + xếp lớp ≤45 HS (`khoản 3 Điều 16 TT15/2026`) + cổng tra cứu công khai mã băm; kết chuyển năm học có tiền kiểm & chạy thử không ghi DB; kiểm tra lại & rèn luyện hè (**Điều 12–14 TT22 sửa đổi bởi TT89/2026**); thi & xét công nhận Tốt nghiệp THPT (**TT24/2024, TT13/2026, 02/VBHN-BGDĐT, TT10/2026**); 8 phân hệ vận hành nhà trường (thi đua nề nếp, văn thư đi/đến & lịch công tác, nghỉ phép → dạy thay liên kết sổ đầu bài M8, họp phụ huynh, đánh giá GV **TT20/2018 → TT30/2026** & BDTX 120 tiết, tư vấn tâm lý bảo mật **TT18/2025**, câu lạc bộ học sinh, báo cáo thống kê gửi Sở GD&ĐT **TT03/2024 & TT25/2024**); và **M13 Tài khoản HS & PH chuẩn trường thật** (đăng nhập bằng mã HS/SĐT + tương thích bí danh cũ, kích hoạt bằng mã 1 lần không lưu/xuất mật khẩu văn bản thường, tự đăng ký OTP cho SĐT lạ → liên kết `PENDING` chờ GVCN đúng lớp duyệt, bỏ `studentId` nội bộ khỏi yêu cầu liên kết, quản trị Giáo vụ + nhập/xuất Excel 17 cột có `previewToken` & bàn giao GVCN không mật khẩu, cổng phụ huynh **Con tôi** có chuyển đổi nhiều con và đơn xin nghỉ học).
 
 **Tác nhân:** Khách (không đăng nhập) và 16 vai trò nội bộ (`admin`, `hieu_truong`, `pho_hieu_truong`, `giao_vu`, `to_truong`, `to_pho`, `gvcn`, `teacher`, `van_phong`, `ke_toan`, `y_te`, `giam_thi`, `thu_thu`, `bi_thu_doan`, `tu_van_tam_ly`, `hoc_sinh`, `phu_huynh`). Admin kỹ thuật **không** mặc định đọc điểm/hồ sơ học tập; hồ sơ y tế chi tiết và hồ sơ tư vấn tâm lý được cách ly nghiêm ngặt và ghi kiểm toán (`audit_logs`).
 
@@ -27,21 +27,21 @@ flowchart LR
     R["React 19 + TS + AntD<br/>cổng nội bộ KH1–KH6 · thư viện /thu-vien-so/* · /nghiem-thu/"]
   end
   F -- "/api/v1/*, /api/home… → Java" --> J["Java 21 · Spring Boot 4.1.1<br/>Spring Security (JDBC Session, CSRF, Forwarded Headers)"]
-  J --> P[("PostgreSQL 17.4 + pgvector<br/>Flyway V1–V49 · 196 bảng")]
+  J --> P[("PostgreSQL 17.4 + pgvector<br/>Flyway V1–V50 · 199 bảng")]
   J --> M["Mailpit (SMTP thử :1025/:8025)"]
   J -- "HTTPS allowlist" --> X["Bên thứ 3: GDL, taphuan.nxbgd.vn,<br/>OpenStax, 14 nguồn tin"]
   J -. "Tầng 3 tùy chọn (chỉ kiến thức chung,<br/>0 dữ liệu cá nhân)" .-> G["Gemini API (gemini-4-hydrogen)"]
 ```
 
 - **Một địa chỉ duy nhất (`http://127.0.0.1:5173`):** Phục vụ trang chính HTML, toàn bộ ứng dụng React (cổng nội bộ + thư viện `/thu-vien-so/*`) và trang minh chứng `/nghiem-thu/`; mọi API đi qua Java `:8080`. Tiến trình Node 8800 và Python 5180 cũ đã tắt hoàn toàn.
-- **Modular Monolith trên Java 21 + Spring Boot 4.1.1:** Các phân hệ nghiệp vụ (`portal`, `profile`, `grading`, `timetable`, `department`, `library`, `exambank`, `excel`, `ai`, `lessonlog`, `examsession`, `health`, `fee`, `facility`, `notification`, `admission`, `rollover`, `retest`, `graduation`, `emulation`, `correspondence`, `staffleave`, `parentmeeting`, `staffeval`, `counseling`, `clubs`, `sdoreports`) chạy chung giao dịch ACID trong PostgreSQL 17.4; nhật ký kiểm toán (`audit_logs`) và outbox ghi cùng giao dịch.
+- **Modular Monolith trên Java 21 + Spring Boot 4.1.1:** Các phân hệ nghiệp vụ (`portal`, `profile`, `account`, `grading`, `timetable`, `department`, `library`, `exambank`, `excel`, `ai`, `lessonlog`, `examsession`, `health`, `fee`, `facility`, `notification`, `admission`, `rollover`, `retest`, `graduation`, `emulation`, `correspondence`, `staffleave`, `parentmeeting`, `staffeval`, `counseling`, `clubs`, `sdoreports`) chạy chung giao dịch ACID trong PostgreSQL 17.4; nhật ký kiểm toán (`audit_logs`) và outbox ghi cùng giao dịch.
 - **Bảo mật:** Cookie phiên JDBC + CSRF; khóa lạc quan `version` (HTTP 409 khi sửa đồng thời); `ProblemDetail` tiếng Việt nhất quán; `ClientIpResolver` hỗ trợ `server.forward-headers-strategy=framework`; giới hạn tần suất bền vững trong PostgreSQL (`public_rate_limits`); tệp tải lên lưu UUID ngoài thư mục tĩnh; chống SSRF cho proxy sách số (chỉ `https`, cổng 443, host cố định).
 
 ---
 
-## Chương 3. Cơ sở dữ liệu (Flyway V1–V49)
+## Chương 3. Cơ sở dữ liệu (Flyway V1–V50)
 
-Toàn bộ lược đồ quản lý bằng **48 tệp migration Flyway** liên tục (`V1–V45`, `V47–V49`; bỏ trống số V46 do M12A đổi số thành V49 khi gộp sau M12B), tổng **196 bảng** và **435 khóa ngoại** (`0` mồ côi):
+Toàn bộ lược đồ quản lý bằng **49 tệp migration Flyway** liên tục (`V1–V45`, `V47–V50`; bỏ trống số V46 do M12A đổi số thành V49 khi gộp sau M12B), tổng **199 bảng** (`196` bảng V1–V49 + `3` bảng M13: `user_login_aliases`, `account_activation_tokens`, `parent_registration_otps`) và **435+ khóa ngoại** (`0` mồ côi):
 
 | Dải Migration | Phân hệ / Nội dung chính |
 |---|---|
@@ -55,6 +55,7 @@ Toàn bộ lược đồ quản lý bằng **48 tệp migration Flyway** liên t
 | `V44–V45` | **M11:** Kiểm tra lại & rèn luyện hè Điều 12–14 TT22/TT89 có revision học bạ (`V44`); thi & xét công nhận tốt nghiệp THPT (`V45`) |
 | `V47–V48` | **M12B:** Đánh giá chuẩn GV (`TT20_2018` / `TT30_2026`), BDTX 120 tiết, vai trò & lịch/hồ sơ tư vấn tâm lý bảo mật (`V47`); câu lạc bộ học sinh, điểm danh CLB & kỳ báo cáo Sở + hàm `sdo_report_data()` (`V48`) |
 | `V49` | **M12A:** Thi đua nề nếp lớp (7 tiêu chí), văn thư đi/đến (số công văn duy nhất theo năm & chiều) + lịch công tác tuần, nghỉ phép GV → dạy thay (chống trùng tiết TKB/lớp/GV, liên kết `lesson_logs`), họp phụ huynh & RSVP/điểm danh |
+| `V50` | **M13:** Tài khoản HS & PH chuẩn trường thật — `user_login_aliases` (tương thích ngược `demo_school_*`), `account_activation_tokens` (mã kích hoạt băm SHA-256 dùng 1 lần, không lưu mật khẩu thường), `parent_registration_otps` (OTP SĐT 6 số băm SHA-256, tối đa 5 lần thử), cột `guardian_student_links.source` và chỉ mục tra cứu SĐT chuẩn hóa |
 
 ```mermaid
 erDiagram
@@ -77,8 +78,8 @@ erDiagram
   SCHOOL_CLUBS ||--o{ SCHOOL_CLUB_MEMBERSHIPS : "CLB V48"
 ```
 
-**Dữ liệu mô phỏng "trường thật" (1 lệnh `seed_demo_school.py --reset`, tái lập 2 lần trùng 100% SHA-256 trên 77 bảng nền + M10/M11/M12A/M12B, 51/51 kiểm tra DL đạt):**
-504 HS đang học + 336 đã tốt nghiệp, 12 lớp chính (cộng 2 lớp mẫu `DEMO-12A1/12A2` cho E2E cũ, loại khỏi báo cáo Sở), 52 cán bộ, 252 phụ huynh, 3 năm học (2024–2025, 2025–2026 đã khóa & ký học bạ; 2026–2027 đang giữa HK1 tại mốc 28/11/2026), `142.484` dòng điểm, `48.888` dòng điểm danh (74 ngày năm nay), `696` tiết TKB, `4.247` tiết sổ đầu bài, `2` kỳ thi tập trung (`3.150` lượt thí sinh), `300` đầu sách / `1.000` bản / `562` thẻ / `420` lượt mượn giấy / `600` lượt mượn số, `17.054` câu VNHSGE + `32` đề + `1.512` lượt làm, `504` hồ sơ sức khỏe + `504` phiếu thu (học phí 0đ), `400` thiết bị CSVC, `185` hồ sơ tuyển sinh 2026 (`168` nhập học), `26` hồ sơ kiểm tra lại/rèn luyện hè, `168×2` hồ sơ tốt nghiệp 2026/2027, `432` phiếu thi đua, `170` công văn + `72` sự kiện lịch tuần, `44` đơn nghỉ phép + `36` tiết dạy thay khớp sổ đầu bài, `24` buổi họp PH (`1.008` lượt), `43` phiếu đánh giá GV + `252` mục BDTX (120 tiết/GV), `30` lịch/`24` hồ sơ tư vấn bảo mật, `8` CLB (`250` thành viên), `2` kỳ báo cáo Sở.
+**Dữ liệu mô phỏng "trường thật" (1 lệnh `seed_demo_school.py --reset`, tái lập 2 lần trùng 100% SHA-256 trên 77 bảng nền + M10/M11/M12A/M12B/M13, 56/56 kiểm tra DL đạt):**
+504 HS đang học (100% có tài khoản `DS-HS-*`, trong đó 10 tài khoản mẫu ở trạng thái chưa kích hoạt kèm mã `KH-M13S-*`/`KH-M13P-*`) + 336 đã tốt nghiệp, 12 lớp chính (cộng 2 lớp mẫu `DEMO-12A1/12A2` cho E2E cũ, loại khỏi báo cáo Sở), 52 cán bộ, **479 tài khoản phụ huynh đang liên kết** (gồm **25 cặp anh/chị em** dùng chung 1 SĐT phụ huynh + **6 yêu cầu liên kết `PENDING`** chờ GVCN duyệt), 3 năm học (2024–2025, 2025–2026 đã khóa & ký học bạ; 2026–2027 đang giữa HK1 tại mốc 28/11/2026), `142.484` dòng điểm, `48.888` dòng điểm danh (74 ngày năm nay), `696` tiết TKB, `4.247` tiết sổ đầu bài, `2` kỳ thi tập trung (`3.150` lượt thí sinh), `300` đầu sách / `1.000` bản / `562` thẻ / `420` lượt mượn giấy / `600` lượt mượn số, `17.054` câu VNHSGE + `32` đề + `1.512` lượt làm, `504` hồ sơ sức khỏe + `504` phiếu thu (học phí 0đ), `400` thiết bị CSVC, `185` hồ sơ tuyển sinh 2026 (`168` nhập học), `26` hồ sơ kiểm tra lại/rèn luyện hè, `168×2` hồ sơ tốt nghiệp 2026/2027, `432` phiếu thi đua, `170` công văn + `72` sự kiện lịch tuần, `44` đơn nghỉ phép + `36` tiết dạy thay khớp sổ đầu bài, `24` buổi họp PH (`1.008` lượt), `43` phiếu đánh giá GV + `252` mục BDTX (120 tiết/GV), `30` lịch/`24` hồ sơ tư vấn bảo mật, `8` CLB (`250` thành viên), `2` kỳ báo cáo Sở.
 
 ---
 
@@ -143,13 +144,13 @@ flowchart TD
 
 | Hạng mục kiểm thử | Lệnh / Công cụ | Kết quả thực đo |
 |---|---|---|
-| **Backend Unit + Live Integration** | `mvnw test -DliveIntegration=true` trên DB trống riêng (`V1–V49`) | **378 / 378 ĐẠT** (`0` lỗi, `0` bỏ qua; gồm sửa triệt để chập chờn `PortalNewsStoreIntegrationTest`) |
-| **Frontend Unit + Component** | `npx vitest run`, `npm run lint`, `npm run build` | **175 / 175 ĐẠT** (`33/33` tệp; `oxlint` **0 lỗi** trên 412 tệp; `tsc -b && vite build` đạt 3.777 modules) |
-| **E2E Trình duyệt (Playwright)** | KH1–KH4 (Edge 34/34, Chrome 13/13) + **KH5 & KH6 NT-6 Phần A** (`14` kịch bản, `--workers=1`) | **50 / 50 ca E2E KH5+KH6 ĐẠT** (20/20 phân hệ đủ `1440×900` & `390×844`, 0 tràn ngang, 0 lỗi trang, 0 rác DB) |
-| **CSDL NT-6 Phần B (`V49`)** | Clean V1→V49, nâng cấp V35→V49, 2 lượt seed SHA-256, 435 FK, 35 quy tắc, 39 `EXPLAIN`, `pg_dump`/`pg_restore` | **48/48 migration** (`3,2s`), **138/138 bảng V35 bảo toàn**, **51/51 checks** 2 lượt trùng SHA-256, **0/435 FK mồ côi**, **0/35 vi phạm**, **39/39 EXPLAIN max `4,942 ms`** (`< 200 ms`), sao lưu/khôi phục **196/196 bảng khớp 100%** |
+| **Backend Unit + Live Integration** | `mvnw test -DliveIntegration=true` trên DB trống riêng (`V1–V50`) | **383 / 383 ĐẠT** (`0` lỗi, `0` bỏ qua; gồm `5/5` ca tích hợp M13 đọc thật file `mau-nhap-hoc-sinh-gia-dinh.xlsx` 40 dòng) |
+| **Frontend Unit + Component** | `npx vitest run`, `npm run lint`, `npm run build` | **182 / 182 ĐẠT** (`34/34` tệp, gồm `7` test M13; `oxlint` **0 lỗi**; `tsc -b && vite build` đạt **3.784 modules**) |
+| **E2E Trình duyệt (Playwright)** | KH1–KH4 (Edge 34/34, Chrome 13/13) + **KH5, KH6 & M13** (`--workers=1`) | **54 / 54 ca E2E KH5+KH6+M13 ĐẠT** (`50/50` KH5–KH6 + **`4/4` M13** `27,3s`), đủ `1440×900` & `390×844`, 0 tràn ngang, 0 lỗi trang, 0 rác DB |
+| **CSDL NT-6 Phần B + M13 (`V50`)** | Clean V1→V49, nâng cấp V35→V49, 2 lượt seed V50 SHA-256, 435 FK, 35 quy tắc, 39 `EXPLAIN`, `pg_dump`/`pg_restore` | **49/49 migration (`V1–V50`)**, **138/138 bảng V35 bảo toàn**, **56/56 checks** 2 lượt trùng 100% JSON & SHA-256 (`M13 = 5ed7caaff376...`), **0/435 FK mồ côi**, **0/35 vi phạm**, **39/39 EXPLAIN max `4,942 ms`** (`< 200 ms`), sao lưu/khôi phục gói ZIP khớp **192/192 bảng (100%)** |
 | **Thử tải 50 người × 5 phút + Log chậm** | `run_nt6_load_50users.py --duration 300 --concurrency 50` + `log_min_duration_statement=500ms` | **ĐẠT 100%:** `35.211 / 35.211` request `2xx` (**0%** lỗi, **0** 4xx/5xx, `117,18 req/s`, **`p50 = 7,78 ms`**, **`p95 = 21,26 ms`**, `p99 = 42,02 ms`), **`0` slow query `>= 500 ms`**, `0` deadlock / lỗi PG & BE |
-| **Bộ QC nghiệp vụ độc lập (`claude-qc/`)** | 6 script (`excel_roundtrip`, `excel_modify`, `ai_qc`, `m8m10_qc`, `m9m11_qc`, `m12_qc`) trên `:5173 → :8080` | `[CHỜ KẾT QUẢ CHẠY LẠI CUỐI CÙNG]` |
-| **Minh chứng ảnh & video** | `http://127.0.0.1:5173/nghiem-thu/` (`gallery.html`, `ui-matrix.md`, `manifest.json`) | **607 ảnh minh chứng** (490 desktop + 117 mobile, 19 thư mục, 0 thiếu/0 mồ côi) + **17 video demo** (`DEMO-01..17`, `265,6 giây`, 0 liên kết gãy trên 378 liên kết) |
+| **Bộ QC nghiệp vụ độc lập (`claude-qc/`)** | 6 script (`excel_roundtrip`, `excel_modify`, `ai_qc`, `m8m10_qc`, `m9m11_qc`, `m12_qc`) trên `:5173 → :8080` (`V50`) | **ĐẠT 6 / 6 (0 lỗi nghiệp vụ):** khứ hồi Excel `4f241dce` giữ nguyên, sửa 1 ô & chặn `409`, `ai_qc` 36/36 câu, `m8m10_qc` 33 mục, `m9m11_qc` 28 mục, `m12_qc` 22 mục (`claude-qc-final-summary.md`) |
+| **Minh chứng ảnh & video** | `http://127.0.0.1:5173/nghiem-thu/` (`gallery.html`, `ui-matrix.md`, `manifest.json`) | **622 ảnh minh chứng** (501 desktop + 121 mobile, 19 thư mục, 0 thiếu/0 mồ côi) + **17 video demo** (`DEMO-01..17`, `265,6 giây`, 0 liên kết gãy trên 393 liên kết) |
 
 ---
 
@@ -157,8 +158,8 @@ flowchart TD
 
 - **Khởi động một lệnh:** `powershell -File infra/scripts/native-demo.ps1 -Action Start` (PostgreSQL 17.4, Mailpit, Java `:8080`, Frontend `:5173`). Mở `http://127.0.0.1:5173` (cổng trường `/`, thư viện `/thu-vien-so/`, cổng nội bộ `/login`, minh chứng `/nghiem-thu/`).
 - **Nạp lại dữ liệu demo sạch:** `py -3.12 -I infra/scripts/seed-demo-school/seed_demo_school.py --reset` rồi `--verify` (`SPRING_PROFILES_ACTIVE=demo`; chỉ cho phép chạy trên DB `*_demo`).
-- **Tài khoản demo theo vai trò:** mật khẩu `Demo@2026` (chi tiết đầy đủ tất cả 16 vai trò xem tại `docs/acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md`).
-- **Bộ dữ liệu VNHSGE:** đặt ngoài repository (`EXAMBANK_VNHSGE_DIR`, mặc định `C:/pvh-native/datasets/vnhsge`), script `setup-new-machine.ps1` hỗ trợ cài máy mới hoàn chỉnh.
+- **Tài khoản demo theo vai trò:** mật khẩu `Demo@2026` — đăng nhập theo chuẩn M13 (mã học sinh `DS-HS-*`, SĐT phụ huynh `09000*`, bí danh cũ `demo_school_*` vẫn hoạt động). Chi tiết đầy đủ tất cả vai trò xem tại [DANH-SACH-TAI-KHOAN-DEMO.md](DANH-SACH-TAI-KHOAN-DEMO.md) và [HUONG-DAN-RA-SOAT.md](../acceptance/2026-11-28/HUONG-DAN-RA-SOAT.md).
+- **Gói dữ liệu ZIP & tài liệu cài đặt / sử dụng:** Xem [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md), [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md), [CAI-DAT-CHO-NHOM.md](../nhom/CAI-DAT-CHO-NHOM.md) và script đóng gói/khôi phục trong `infra/scripts/release/`. Bộ dữ liệu VNHSGE đặt ngoài repository (`EXAMBANK_VNHSGE_DIR`, mặc định `C:/pvh-native/datasets/vnhsge`).
 
 ---
 
