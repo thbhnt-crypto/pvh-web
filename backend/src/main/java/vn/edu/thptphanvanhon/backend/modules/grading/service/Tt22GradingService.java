@@ -1659,6 +1659,295 @@ public class Tt22GradingService implements GradeChangeCallbacks {
         return map;
     }
 
+    public record ExcelCellMutation(
+            String columnKey,
+            int attempt,
+            boolean clearCell,
+            BigDecimal value,
+            String commentValue,
+            String absenceType,
+            String defaultAbsenceReason) {}
+
+    public record GradebookExcelApplyOutcome(
+            int importedRows,
+            int updatedCells,
+            Tt22GradebookDto gradebook) {}
+
+    public record ClassAnnualStudentExportRow(
+            Long studentId,
+            String studentCode,
+            String fullName,
+            String learningResult,
+            String conductResult,
+            String title,
+            String promotionStatus,
+            int excusedAbsences,
+            int unexcusedAbsences,
+            String homeroomComment,
+            List<ClassSubjectSummaryDto> subjects) {}
+
+    public record ClassAnnualExportDto(
+            Long classId,
+            String className,
+            Long academicYearId,
+            String academicYearName,
+            String homeroomTeacherName,
+            List<ClassAnnualStudentExportRow> students) {}
+
+    @Transactional
+    public GradebookExcelApplyOutcome applyExcelImport(
+            Long classId,
+            String subjectId,
+            Long termId,
+            long expectedVersion,
+            Map<Long, List<ExcelCellMutation>> mutationsByStudent,
+            String previewToken,
+            UserPrincipal p) {
+        if (!access.teaches(p, classId, subjectId, termId)) {
+            AcademicAccess.denied();
+        }
+        Subject[] subjHolder = new Subject[1];
+        Term[] termHolder = new Term[1];
+        var schoolClass = validateGradebookContext(classId, subjectId, termId, subjHolder, termHolder);
+        Subject subject = subjHolder[0];
+        Term term = termHolder[0];
+        SubjectMeta meta = toMeta(subject, schoolClass, term);
+
+        GradebookRow gb = loadGradebookRow(classId, termId, subjectId, true);
+        if (gb == null) {
+            if (expectedVersion != 0L) {
+                throw new AppException(HttpStatus.CONFLICT, "STALE_VERSION", "Sổ điểm đã được người khác cập nhật");
+            }
+            initializeGradebook(classId, subjectId, new InitializeGradebookInput(termId), p);
+            gb = loadGradebookRow(classId, termId, subjectId, true);
+        }
+        if (gb == null) {
+            throw new AppException(HttpStatus.CONFLICT, "GRADEBOOK_UNINITIALIZED", "Sổ điểm chưa được khởi tạo");
+        }
+        if (!"OPEN".equals(gb.status())) {
+            throw new AppException(HttpStatus.CONFLICT, "GRADEBOOK_LOCKED",
+                    "Sổ điểm đã khóa hoặc công bố, không thể nhập trực tiếp từ Excel. Vui lòng gửi yêu cầu sửa điểm.");
+        }
+        version(expectedVersion, gb.version());
+
+        var existingAssessments = assessments.findBySchoolClassIdAndTermIdAndSubjectIdOrderByAssessmentTypeAscOrdinalAscIdAsc(
+                classId, termId, subjectId);
+        List<ColumnDto> columns = buildColumns(meta, existingAssessments);
+        Map<String, Assessment> assessmentByColKey = new HashMap<>();
+        for (ColumnDto col : columns) {
+            if (col.assessmentId() != null) {
+                existingAssessments.stream()
+                        .filter(a -> a.getId().equals(col.assessmentId()))
+                        .findFirst()
+                        .ifPresent(a -> assessmentByColKey.put(col.key(), a));
+            }
+        }
+
+        Map<Long, Student> rosterMap = enrollments.findByClassEntityId(classId).stream()
+                .filter(e -> "STUDYING".equals(e.getStatus()) || "GRADUATED".equals(e.getStatus()))
+                .collect(Collectors.toMap(e -> e.getStudent().getId(), Enrollment::getStudent, (a, b) -> a));
+
+        List<Long> aIds = assessmentByColKey.values().stream().map(Assessment::getId).toList();
+        Map<String, Score> existingCells = new HashMap<>();
+        if (!aIds.isEmpty()) {
+            scores.findByAssessmentIdInOrderByAssessmentIdAscAttemptAsc(aIds)
+                    .forEach(sc -> existingCells.put(
+                            sc.getAssessment().getId() + ":" + sc.getStudent().getId() + ":" + sc.getAttempt(), sc));
+        }
+
+        Instant now = Instant.now();
+        int updatedCells = 0;
+        Set<Long> affectedStudents = new LinkedHashSet<>();
+        List<Score> toDelete = new ArrayList<>();
+        List<Score> toSave = new ArrayList<>();
+
+        for (Map.Entry<Long, List<ExcelCellMutation>> entry : mutationsByStudent.entrySet()) {
+            Long studentId = entry.getKey();
+            Student student = rosterMap.get(studentId);
+            if (student == null) {
+                throw invalid("Học sinh không thuộc danh sách lớp");
+            }
+            for (ExcelCellMutation mut : entry.getValue()) {
+                Assessment a = assessmentByColKey.get(mut.columnKey());
+                if (a == null) {
+                    throw invalid("Cột điểm không thuộc sổ điểm lớp–môn–kỳ này: " + mut.columnKey());
+                }
+                String slotKey = a.getId() + ":" + studentId + ":" + mut.attempt();
+                Score existing = existingCells.get(slotKey);
+
+                if (mut.clearCell()) {
+                    if (existing != null) {
+                        toDelete.add(existing);
+                        affectedStudents.add(studentId);
+                        updatedCells++;
+                    }
+                    continue;
+                }
+
+                String nextAbsence = mut.absenceType() == null ? "NONE" : mut.absenceType();
+                BigDecimal nextVal = "NONE".equals(nextAbsence) && mut.value() != null
+                        ? mut.value().setScale(1, RoundingMode.HALF_UP) : null;
+                String nextComment = "NONE".equals(nextAbsence) ? mut.commentValue() : null;
+
+                if (existing != null && isSameScoreCell(existing, nextAbsence, nextVal, nextComment)) {
+                    continue;
+                }
+
+                Score sc = existing;
+                if (sc == null) {
+                    sc = Score.builder()
+                            .assessment(a)
+                            .student(student)
+                            .attempt((short) mut.attempt())
+                            .build();
+                }
+                sc.setAbsenceType(nextAbsence);
+                if ("NONE".equals(nextAbsence)) {
+                    sc.setAbsenceReason(null);
+                } else if (existing != null && nextAbsence.equals(existing.getAbsenceType())
+                        && existing.getAbsenceReason() != null && !existing.getAbsenceReason().isBlank()) {
+                    sc.setAbsenceReason(existing.getAbsenceReason());
+                } else {
+                    sc.setAbsenceReason(mut.defaultAbsenceReason() != null && !mut.defaultAbsenceReason().isBlank()
+                            ? mut.defaultAbsenceReason().trim() : "Nhập từ bảng điểm Excel");
+                }
+                sc.setValue(nextVal);
+                sc.setCommentValue(nextComment);
+                sc.setEnteredBy(p.getId());
+                sc.setEnteredAt(now);
+                toSave.add(sc);
+                affectedStudents.add(studentId);
+                updatedCells++;
+            }
+        }
+
+        if (!toDelete.isEmpty()) {
+            scores.deleteAll(toDelete);
+            scores.flush();
+        }
+        if (!toSave.isEmpty()) {
+            scores.saveAll(toSave);
+            scores.flush();
+        }
+
+        bumpGradebookVersion(classId, termId, subjectId, gb.status(), gb.lockedAt(), gb.publishedAt(), gb.version());
+        if (!affectedStudents.isEmpty()) {
+            recomputeForClassSubjectTerm(schoolClass, term, subject, affectedStudents, null, p, false);
+        }
+
+        String auditPayload = "{\"previewToken\":\"" + (previewToken == null ? "" : previewToken)
+                + "\",\"importedRows\":" + mutationsByStudent.size()
+                + ",\"updatedCells\":" + updatedCells + "}";
+        audit.record(p.getId().toString(), "USER", "GRADEBOOK_EXCEL_IMPORTED", "GRADING",
+                classId + ":" + termId + ":" + subjectId, null, null, auditPayload, "SUCCESS");
+
+        return new GradebookExcelApplyOutcome(
+                mutationsByStudent.size(),
+                updatedCells,
+                getGradebook(classId, subjectId, termId, p));
+    }
+
+    private static boolean isSameScoreCell(Score existing, String nextAbsence, BigDecimal nextVal, String nextComment) {
+        String curAbsence = existing.getAbsenceType() == null ? "NONE" : existing.getAbsenceType();
+        if (!Objects.equals(curAbsence, nextAbsence)) {
+            return false;
+        }
+        if (!"NONE".equals(nextAbsence)) {
+            return true;
+        }
+        boolean sameVal = (existing.getValue() == null && nextVal == null)
+                || (existing.getValue() != null && nextVal != null && existing.getValue().compareTo(nextVal) == 0);
+        return sameVal && Objects.equals(existing.getCommentValue(), nextComment);
+    }
+
+    public ClassAnnualExportDto getClassAnnualResultsForExport(Long classId, UserPrincipal p) {
+        if (!access.schoolReader(p) && !access.homeroom(p, classId)) {
+            AcademicAccess.denied();
+        }
+        var schoolClass = required(classes.findById(classId));
+        AcademicYear year = schoolClass.getAcademicYear();
+        List<Term> yearTerms = terms.findByAcademicYearIdOrderByTermNumberAsc(year.getId());
+        List<StudentRow> roster = loadClassRoster(classId);
+        List<SubjectMeta> yearSubjects = loadClassSubjectsForYear(schoolClass, yearTerms);
+        Set<Long> studentIds = roster.stream().map(StudentRow::id).collect(Collectors.toSet());
+
+        Map<Long, Map<String, StoredSubjectResult>> annualSubjectsByStudent = new HashMap<>();
+        if (!studentIds.isEmpty()) {
+            namedJdbc.query("""
+                    SELECT student_id, subject_id, avg_score, comment_value, is_complete
+                    FROM subject_year_results
+                    WHERE academic_year_id = :yearId AND student_id IN (:studentIds)
+                    """, new MapSqlParameterSource().addValue("yearId", year.getId()).addValue("studentIds", studentIds),
+                    (org.springframework.jdbc.core.RowCallbackHandler) rs -> {
+                        annualSubjectsByStudent.computeIfAbsent(rs.getLong(1), k -> new HashMap<>())
+                                .put(rs.getString(2), new StoredSubjectResult(
+                                        rs.getBigDecimal(3), rs.getString(4), rs.getBoolean(5), null));
+                    });
+        }
+
+        Map<Long, StoredAnnualSummary> annualSummaries = new HashMap<>();
+        jdbc.query("""
+                SELECT student_id, learning_result, conduct_result, excused_absences, unexcused_absences,
+                       homeroom_comment, title, promotion_status, locked_at
+                FROM student_year_results WHERE class_id = ? AND academic_year_id = ?
+                """, (org.springframework.jdbc.core.RowCallbackHandler) rs -> {
+            annualSummaries.put(rs.getLong(1), new StoredAnnualSummary(
+                    rs.getString(2), rs.getString(3),
+                    rs.getObject(4, Integer.class), rs.getObject(5, Integer.class),
+                    rs.getString(6), rs.getString(7), rs.getString(8),
+                    rs.getTimestamp(9) == null ? null : rs.getTimestamp(9).toInstant()));
+        }, classId, year.getId());
+
+        Map<Long, int[]> liveYearAbsences = loadAbsencesByStudent(year.getId(), year.getStartDate(), year.getEndDate(), studentIds);
+        GradingRules.RuleSet rules = rulesFor(year.getEndDate());
+
+        List<ClassAnnualStudentExportRow> rows = new ArrayList<>(roster.size());
+        for (StudentRow st : roster) {
+            StoredAnnualSummary sum = annualSummaries.get(st.id());
+            Map<String, StoredSubjectResult> sMap = annualSubjectsByStudent.getOrDefault(st.id(), Map.of());
+            int[] liveAbs = liveYearAbsences.getOrDefault(st.id(), new int[]{0, 0});
+            boolean locked = sum != null && sum.lockedAt() != null;
+            int exc = locked && sum.excusedAbsences() != null ? sum.excusedAbsences() : liveAbs[0];
+            int unexc = locked && sum.unexcusedAbsences() != null ? sum.unexcusedAbsences() : liveAbs[1];
+
+            String effPromo = sum == null ? null : sum.promotionStatus();
+            if (sum != null && !locked && sum.learningResult() != null && sum.conductResult() != null) {
+                Promotion livePromo = Tt22Calculator.promotion(
+                        Level.valueOf(sum.learningResult()),
+                        Level.valueOf(sum.conductResult()),
+                        exc + unexc,
+                        rules.promotion());
+                effPromo = livePromo == null ? null : livePromo.name();
+            } else if (sum != null && "REN_LUYEN_HE".equals(effPromo)
+                    && "CHUA_DAT".equals(sum.learningResult())
+                    && "CHUA_DAT".equals(sum.conductResult())) {
+                effPromo = Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI.name();
+            }
+
+            List<ClassSubjectSummaryDto> subjDtos = yearSubjects.stream().map(m -> {
+                StoredSubjectResult sr = sMap.get(m.id());
+                return new ClassSubjectSummaryDto(m.id(), m.name(), m.mode().name(),
+                        sr == null ? null : sr.average(), sr == null ? null : sr.commentValue(),
+                        sr != null && sr.complete());
+            }).toList();
+
+            rows.add(new ClassAnnualStudentExportRow(
+                    st.id(), st.studentCode(), st.fullName(),
+                    sum == null ? null : sum.learningResult(),
+                    sum == null ? null : sum.conductResult(),
+                    sum == null ? null : sum.title(),
+                    effPromo,
+                    exc, unexc,
+                    sum == null ? null : sum.homeroomComment(),
+                    subjDtos));
+        }
+
+        String homeroomName = schoolClass.getHomeroomTeacher() != null
+                ? schoolClass.getHomeroomTeacher().getFullName() : "Chưa phân công";
+        return new ClassAnnualExportDto(
+                classId, schoolClass.getName(), year.getId(), year.getName(), homeroomName, rows);
+    }
+
     private void recordAudit(UserPrincipal p, String action, String resourceId) {
         audit.record(p.getId().toString(), "USER", action, "GRADING", resourceId, null, null, null, "SUCCESS");
     }
