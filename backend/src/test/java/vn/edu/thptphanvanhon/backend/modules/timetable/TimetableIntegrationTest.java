@@ -277,5 +277,89 @@ class TimetableIntegrationTest extends AbstractIntegrationTest {
         for (JsonNode e : meTeacher.get("entries")) {
             assertEquals(sampleTeacherId, e.get("teacherId").asLong());
         }
+
+        // 8. Vòng 2 ca biên Thời khóa biểu & Phân công giảng dạy:
+        // (a) Không cho gửi duyệt phiên bản v3 đang có vi phạm HARD (LOCKED_TEACHER_OVERLAP_OR_BUSY) -> 409 TIMETABLE_HAS_HARD_VIOLATIONS
+        long v3Id = v3Gen.get("versionId").asLong();
+        mvc.perform(post("/api/v1/timetable/versions/{id}/submit", v3Id)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":0}"))
+                .andExpect(status().isConflict());
+
+        // (b) Chặn xóa phân công giảng dạy đang có tiết trong thời khóa biểu -> 409 ASSIGNMENT_IN_USE
+        Long usedAssignmentId = jdbc.queryForObject(
+                "SELECT id FROM teaching_assignments WHERE class_id = ? AND subject_id = 'TOAN' AND term_id = ?",
+                Long.class, classIds.get(0), termId);
+        mvc.perform(delete("/api/v1/teaching-assignments/{id}", usedAssignmentId)
+                        .with(user(pGiaoVu)).with(csrf()))
+                .andExpect(status().isConflict());
+
+        // (c) Khóa 2 tiết xung đột (2 lớp cùng khóa tiết của 2 GV ở cùng ô, sau đó đổi phân công về chung 1 GV) rồi xếp lại -> ghi nhận LOCKED_TEACHER_OVERLAP_OR_BUSY, không nổ 500
+        JsonNode v1Class1Detail = JSON.readTree(mvc.perform(get("/api/v1/timetable/versions/{id}", v1Id)
+                        .param("classId", classIds.get(1).toString()).with(user(pGiaoVu)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        JsonNode class1SameSlotEntry = null;
+        for (JsonNode e : v1Class1Detail.get("entries")) {
+            if ("LESSON".equals(e.get("kind").asText())
+                    && e.get("dayOfWeek").asInt() == lockedDay
+                    && e.get("periodNo").asInt() == lockedPeriod) {
+                class1SameSlotEntry = e;
+                break;
+            }
+        }
+        assertThat(class1SameSlotEntry).isNotNull();
+        long v1CurVer = JSON.readTree(mvc.perform(get("/api/v1/timetable/versions/{id}", v1Id).with(user(pGiaoVu)))
+                .andReturn().getResponse().getContentAsString()).get("data").get("version").get("version").asLong();
+        mvc.perform(put("/api/v1/timetable/versions/{vid}/entries/{eid}", v1Id, class1SameSlotEntry.get("id").asLong())
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":" + v1CurVer + ",\"dayOfWeek\":" + lockedDay
+                                + ",\"session\":\"MORNING\",\"periodNo\":" + lockedPeriod
+                                + ",\"roomId\":" + roomIds.get(1) + ",\"isLocked\":true}"))
+                .andExpect(status().isOk());
+        String class1LockedSubject = class1SameSlotEntry.get("subjectId").asText();
+        jdbc.update("UPDATE teaching_assignments SET teacher_id = ? WHERE class_id = ? AND subject_id = ? AND term_id = ?",
+                lockedTeacherId, classIds.get(1), class1LockedSubject, termId);
+        // Xóa lịch bận cũ để kiểm tra riêng xung đột 2 tiết khóa cùng 1 giáo viên
+        mvc.perform(put("/api/v1/timetable/unavailability/{tid}", lockedTeacherId)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + termId + ",\"slots\":[]}"))
+                .andExpect(status().isOk());
+        JsonNode v4ConflictLock = JSON.readTree(mvc.perform(post("/api/v1/timetable/generate")
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + termId + ",\"name\":\"TKB HK1 Bản 4 Khóa Xung Đột\",\"seed\":404,\"baseVersionId\":" + v1Id + "}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString()).get("data");
+        List<String> v4Keys = new ArrayList<>();
+        v4ConflictLock.get("violations").forEach(v -> v4Keys.add(v.get("constraintKey").asText()));
+        assertThat(v4Keys).contains("LOCKED_TEACHER_OVERLAP_OR_BUSY");
+
+        // (d) Giáo viên bận cả tuần (tất cả 30 tiết sáng) -> bộ giải hoàn tất không treo/500, báo vi phạm cứng WEEKLY_PERIODS và chặn gửi duyệt
+        List<String> allMorningSlots = new ArrayList<>();
+        for (int d = 1; d <= 6; d++) {
+            for (int p = 1; p <= 5; p++) {
+                allMorningSlots.add("{\"dayOfWeek\":" + d + ",\"session\":\"MORNING\",\"periodNo\":" + p + ",\"reason\":\"Nghỉ phép tuần\"}");
+            }
+        }
+        mvc.perform(put("/api/v1/timetable/unavailability/{tid}", sampleTeacherId)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + termId + ",\"slots\":[" + String.join(",", allMorningSlots) + "]}"))
+                .andExpect(status().isOk());
+        JsonNode v5BusyAllWeek = JSON.readTree(mvc.perform(post("/api/v1/timetable/generate")
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + termId + ",\"name\":\"TKB HK1 Bản 5 GV Bận Cả Tuần\",\"seed\":505}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString()).get("data");
+        List<String> v5Keys = new ArrayList<>();
+        v5BusyAllWeek.get("violations").forEach(v -> v5Keys.add(v.get("constraintKey").asText()));
+        assertThat(v5Keys).contains("WEEKLY_PERIODS");
+        mvc.perform(post("/api/v1/timetable/versions/{id}/submit", v5BusyAllWeek.get("versionId").asLong())
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":0}"))
+                .andExpect(status().isConflict());
     }
 }

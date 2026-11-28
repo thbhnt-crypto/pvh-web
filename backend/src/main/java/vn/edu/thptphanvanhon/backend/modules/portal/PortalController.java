@@ -104,8 +104,27 @@ class PortalController {
         return json(failure.status(), Map.of("error", failure.getMessage()));
     }
 
+    @ExceptionHandler(java.io.IOException.class)
+    ResponseEntity<?> ioFailure(java.io.IOException failure, jakarta.servlet.http.HttpServletResponse response) {
+        if (vn.edu.thptphanvanhon.backend.core.error.GlobalExceptionHandler.isClientDisconnect(failure)
+                || (response != null && response.isCommitted())) {
+            return null;
+        }
+        if (response != null) {
+            response.resetBuffer();
+        }
+        return json(502, Map.of("error", "Nguồn dữ liệu tạm thời chưa phản hồi"));
+    }
+
     @ExceptionHandler(RuntimeException.class)
-    ResponseEntity<?> unexpected(RuntimeException failure) {
+    ResponseEntity<?> unexpected(RuntimeException failure, jakarta.servlet.http.HttpServletResponse response) {
+        if (vn.edu.thptphanvanhon.backend.core.error.GlobalExceptionHandler.isClientDisconnect(failure)
+                || (response != null && response.isCommitted())) {
+            return null;
+        }
+        if (response != null) {
+            response.resetBuffer();
+        }
         return json(502, Map.of("error", "Nguồn dữ liệu tạm thời chưa phản hồi"));
     }
 

@@ -375,7 +375,7 @@ public class PhysicalLibraryService {
         String cardNo = body.get("cardNo") == null || String.valueOf(body.get("cardNo")).isBlank()
                 ? generateCardNo(cardType, userId) : String.valueOf(body.get("cardNo")).trim().toUpperCase(Locale.ROOT);
         Instant now = Instant.now();
-        Instant expires = ZonedDateTime.ofInstant(now, VN_ZONE).plusMonths(validMonths).toInstant();
+        Instant expires = endOfVnDay(ZonedDateTime.ofInstant(now, VN_ZONE).toLocalDate().plusMonths(validMonths));
 
         Long cardId = jdbc.queryForObject("""
                 INSERT INTO library_cards (card_no, user_id, card_type, status, issued_at, expires_at, issued_by)
@@ -398,11 +398,12 @@ public class PhysicalLibraryService {
         }
         Map<String, Object> rules = loadRulesMap((String) card.get("card_type"));
         int validMonths = ((Number) rules.get("cardValidMonths")).intValue();
-        Instant base = ((Timestamp) card.get("expires_at")).toInstant();
-        if (base.isBefore(Instant.now())) {
-            base = Instant.now();
+        LocalDate baseDate = ((Timestamp) card.get("expires_at")).toInstant().atZone(VN_ZONE).toLocalDate();
+        LocalDate todayVn = LocalDate.now(VN_ZONE);
+        if (baseDate.isBefore(todayVn)) {
+            baseDate = todayVn;
         }
-        Instant newExpires = ZonedDateTime.ofInstant(base, VN_ZONE).plusMonths(validMonths).toInstant();
+        Instant newExpires = endOfVnDay(baseDate.plusMonths(validMonths));
 
         jdbc.update("""
                 UPDATE library_cards
@@ -438,7 +439,7 @@ public class PhysicalLibraryService {
             throw conflict("LIBRARY_CARD_REPLACED", "Thẻ cũ đã cấp lại không thể mở khóa.");
         }
         Instant expires = ((Timestamp) card.get("expires_at")).toInstant();
-        String nextStatus = expires.isAfter(Instant.now()) ? "ACTIVE" : "EXPIRED";
+        String nextStatus = !isCardExpired(expires) ? "ACTIVE" : "EXPIRED";
         jdbc.update("""
                 UPDATE library_cards
                 SET status = ?, locked_at = NULL, locked_reason = NULL, updated_at = CURRENT_TIMESTAMP, version = version + 1
@@ -455,6 +456,9 @@ public class PhysicalLibraryService {
         if ("REPLACED".equals(oldCard.get("status"))) {
             throw conflict("LIBRARY_CARD_REPLACED", "Thẻ này đã được cấp lại trước đó.");
         }
+        if ("LOCKED".equals(oldCard.get("status"))) {
+            throw conflict("LIBRARY_CARD_LOCKED", "Thẻ đang bị khóa; vui lòng mở khóa thẻ trước khi cấp lại.");
+        }
         long userId = ((Number) oldCard.get("user_id")).longValue();
         String cardType = (String) oldCard.get("card_type");
         String note = (reason == null || reason.isBlank()) ? "Cấp lại thẻ do mất/hỏng" : reason.trim();
@@ -470,7 +474,7 @@ public class PhysicalLibraryService {
         Map<String, Object> rules = loadRulesMap(cardType);
         int validMonths = ((Number) rules.get("cardValidMonths")).intValue();
         Instant now = Instant.now();
-        Instant expires = ZonedDateTime.ofInstant(now, VN_ZONE).plusMonths(validMonths).toInstant();
+        Instant expires = endOfVnDay(ZonedDateTime.ofInstant(now, VN_ZONE).toLocalDate().plusMonths(validMonths));
         int reissueCount = OptionalInt("SELECT count(*) FROM library_cards WHERE user_id = ?", userId);
         String newCardNo = generateCardNo(cardType, userId) + "-R" + reissueCount;
 
@@ -479,6 +483,12 @@ public class PhysicalLibraryService {
                 VALUES (?, ?, ?, 'ACTIVE', ?, ?, ?, ?)
                 RETURNING id
                 """, Long.class, newCardNo, userId, cardType, Timestamp.from(now), Timestamp.from(expires), oldCardId, viewer.getId());
+
+        jdbc.update("""
+                UPDATE loan_requests
+                SET card_id = ?, version = version + 1
+                WHERE card_id = ? AND status IN ('PENDING', 'APPROVED')
+                """, newId, oldCardId);
 
         recordAudit(viewer, "LIBRARY_CARD_REISSUE", newId.toString(), "{\"replacedCardId\":" + oldCardId + ",\"newCardNo\":\"" + newCardNo + "\"}");
         return findCardDtoById(newId);
@@ -491,9 +501,10 @@ public class PhysicalLibraryService {
         if (titleId <= 0) {
             throw badRequest("INVALID_TITLE_ID", "Cần truyền mã đầu sách hợp lệ (titleId > 0).");
         }
-        Map<String, Object> card = requireUsableCardForUser(viewer.getId());
+        Map<String, Object> card = requireUsableCardForUserForUpdate(viewer.getId());
         long cardId = ((Number) card.get("id")).longValue();
-        ensureUnderLoanLimit(viewer.getId(), (String) card.get("card_type"));
+        ensureNoOverdueLoans(viewer.getId());
+        ensureUnderLoanAndRequestLimit(viewer.getId(), (String) card.get("card_type"));
 
         Integer avail = jdbc.queryForObject(
                 "SELECT count(*) FROM book_copies bc JOIN book_titles bt ON bt.id=bc.title_id WHERE bt.id=? AND bt.deleted_at IS NULL AND bc.status='AVAILABLE'",
@@ -600,6 +611,7 @@ public class PhysicalLibraryService {
         long cardId = ((Number) card.get("id")).longValue();
         long userId = ((Number) card.get("user_id")).longValue();
         String cardType = (String) card.get("card_type");
+        ensureNoOverdueLoans(userId);
         Map<String, Object> rules = ensureUnderLoanLimit(userId, cardType);
 
         List<Map<String, Object>> copies = jdbc.queryForList("""
@@ -630,6 +642,10 @@ public class PhysicalLibraryService {
             Map<String, Object> r = findRequestRaw(matchedRequestId);
             if (((Number) r.get("user_id")).longValue() != userId || ((Number) r.get("title_id")).longValue() != titleId) {
                 throw badRequest("REQUEST_MISMATCH", "Yêu cầu mượn không khớp với chủ thẻ hoặc đầu sách.");
+            }
+            String reqSt = String.valueOf(r.get("status"));
+            if (!"PENDING".equals(reqSt) && !"APPROVED".equals(reqSt)) {
+                throw conflict("INVALID_REQUEST_STATUS", "Yêu cầu mượn đã được xử lý hoặc hủy trước đó (" + reqSt + ").");
             }
         } else {
             List<Long> openReqs = jdbc.queryForList("""
@@ -692,6 +708,20 @@ public class PhysicalLibraryService {
                     """, barcode);
         }
         if (rows.isEmpty()) {
+            if (loanIdInput != null) {
+                List<String> loanStates = jdbc.queryForList("SELECT status FROM loans WHERE id = ?", String.class, loanIdInput);
+                if (!loanStates.isEmpty()) {
+                    if ("LOST".equals(loanStates.getFirst())) {
+                        throw conflict("LOAN_REPORTED_LOST", "Bản sách của lượt mượn này đã báo mất, không thể thực hiện trả sách thông thường.");
+                    }
+                    throw conflict("INVALID_LOAN_STATUS", "Lượt mượn này đã được hoàn trả trước đó.");
+                }
+            } else if (barcodeRaw != null && !barcodeRaw.trim().isEmpty()) {
+                List<String> copyStates = jdbc.queryForList("SELECT status FROM book_copies WHERE upper(barcode) = upper(?)", String.class, barcodeRaw.trim());
+                if (!copyStates.isEmpty() && "LOST".equals(copyStates.getFirst())) {
+                    throw conflict("LOAN_REPORTED_LOST", "Bản sách này đã báo mất, không thể thực hiện trả sách thông thường.");
+                }
+            }
             throw notFound("OPEN_LOAN_NOT_FOUND", "Không tìm thấy lượt mượn chưa trả cho mã sách đã quét.");
         }
         Map<String, Object> loan = rows.getFirst();
@@ -740,14 +770,17 @@ public class PhysicalLibraryService {
         if (ownerId != viewer.getId() && !digitalLibrary.isLibrarianOrPrincipal(viewer)) {
             throw forbidden("Bạn không có quyền gia hạn lượt mượn của người khác.");
         }
-        if (!"BORROWED".equals(l.get("status")) || !((Timestamp) l.get("due_at")).toInstant().isAfter(Instant.now())) {
-            throw conflict("LIBRARY_RENEWAL_LIMIT_REACHED", "Lượt mượn đã quá hạn hoặc đã kết thúc nên không thể gia hạn.");
+        String loanStatus = String.valueOf(l.get("status"));
+        LocalDate dueDateVn = ((Timestamp) l.get("due_at")).toInstant().atZone(VN_ZONE).toLocalDate();
+        if ("OVERDUE".equals(loanStatus) || ("BORROWED".equals(loanStatus) && dueDateVn.isBefore(LocalDate.now(VN_ZONE)))) {
+            throw conflict("LIBRARY_LOAN_OVERDUE", "Lượt mượn đã quá hạn nên không thể gia hạn; vui lòng hoàn trả sách tại quầy.");
         }
-        if (!"ACTIVE".equals(l.get("card_status")) || !((Timestamp) l.get("card_expires_at")).toInstant().isAfter(Instant.now())) {
-            throw conflict("LIBRARY_CARD_LOCKED", "Thẻ thư viện hiện không hoạt động hoặc đã hết hạn.");
+        if (!"BORROWED".equals(loanStatus)) {
+            throw conflict("INVALID_LOAN_STATUS", "Chỉ lượt mượn đang mượn mới có thể gia hạn.");
         }
+        Map<String, Object> activeCard = requireUsableCardForUser(ownerId);
 
-        Map<String, Object> rules = loadRulesMap((String) l.get("card_type"));
+        Map<String, Object> rules = loadRulesMap((String) activeCard.get("card_type"));
         int maxRenewals = ((Number) rules.get("maxRenewals")).intValue();
         int renewalDays = ((Number) rules.get("renewalDays")).intValue();
         int curRenew = ((Number) l.get("renew_count")).intValue();
@@ -758,7 +791,8 @@ public class PhysicalLibraryService {
         Instant newDue = ((Timestamp) l.get("due_at")).toInstant().plus(renewalDays, ChronoUnit.DAYS);
         jdbc.update("""
                 UPDATE loans
-                SET due_at = ?, renew_count = renew_count + 1, updated_at = CURRENT_TIMESTAMP, version = version + 1
+                SET due_at = ?, renew_count = renew_count + 1, reminder_sent_at = NULL,
+                    updated_at = CURRENT_TIMESTAMP, version = version + 1
                 WHERE id = ?
                 """, Timestamp.from(newDue), loanId);
         recordAudit(viewer, "LIBRARY_LOAN_RENEW", Long.toString(loanId), null);
@@ -892,7 +926,8 @@ public class PhysicalLibraryService {
                     late_days = GREATEST(0, ((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Ho_Chi_Minh')::date
                                            - (due_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date)),
                     updated_at = CURRENT_TIMESTAMP
-                WHERE status = 'BORROWED' AND due_at < CURRENT_TIMESTAMP
+                WHERE status = 'BORROWED'
+                  AND (due_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date < (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Ho_Chi_Minh')::date
                 """);
 
         // Cập nhật thêm số ngày trễ mới cho các lượt đang OVERDUE
@@ -907,7 +942,8 @@ public class PhysicalLibraryService {
         int cardsExpired = jdbc.update("""
                 UPDATE library_cards
                 SET status = 'EXPIRED', updated_at = CURRENT_TIMESTAMP
-                WHERE status = 'ACTIVE' AND expires_at < CURRENT_TIMESTAMP
+                WHERE status = 'ACTIVE'
+                  AND (expires_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date < (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Ho_Chi_Minh')::date
                 """);
 
         // 3. Gửi email nhắc hạn trước 2 ngày qua MailQueue (Mailpit)
@@ -1210,6 +1246,25 @@ public class PhysicalLibraryService {
         return card;
     }
 
+    private Map<String, Object> requireUsableCardForUserForUpdate(long userId) {
+        List<Map<String, Object>> cards = jdbc.queryForList(
+                "SELECT * FROM library_cards WHERE user_id = ? AND status <> 'REPLACED' ORDER BY id DESC LIMIT 1 FOR UPDATE", userId);
+        if (cards.isEmpty()) {
+            throw notFound("LIBRARY_CARD_NOT_FOUND", "Tài khoản của bạn chưa được cấp thẻ thư viện.");
+        }
+        Map<String, Object> card = cards.getFirst();
+        validateCardUsable(card);
+        return card;
+    }
+
+    private static Instant endOfVnDay(LocalDate vnDate) {
+        return vnDate.atTime(23, 59, 59).atZone(VN_ZONE).toInstant();
+    }
+
+    private static boolean isCardExpired(Instant expiresAt) {
+        return expiresAt.atZone(VN_ZONE).toLocalDate().isBefore(LocalDate.now(VN_ZONE));
+    }
+
     private void validateCardUsable(Map<String, Object> card) {
         String st = String.valueOf(card.get("status"));
         if ("REPLACED".equals(st)) {
@@ -1220,11 +1275,26 @@ public class PhysicalLibraryService {
             throw conflict("LIBRARY_CARD_LOCKED", "Thẻ thư viện đang bị khóa" + reason + ".");
         }
         Instant expires = ((Timestamp) card.get("expires_at")).toInstant();
-        if ("EXPIRED".equals(st) || !expires.isAfter(Instant.now())) {
+        if ("EXPIRED".equals(st) || isCardExpired(expires)) {
             throw conflict("LIBRARY_CARD_EXPIRED", "Thẻ thư viện đã hết hạn sử dụng.");
         }
         if (!"ACTIVE".equals(st)) {
             throw conflict("LIBRARY_CARD_INACTIVE", "Thẻ thư viện đang ở trạng thái chờ kích hoạt.");
+        }
+    }
+
+    private void ensureNoOverdueLoans(long userId) {
+        int overdueCnt = OptionalInt("""
+                SELECT count(*) FROM loans l
+                JOIN library_cards c ON c.id = l.card_id
+                WHERE c.user_id = ?
+                  AND (l.status = 'OVERDUE'
+                       OR (l.status = 'BORROWED'
+                           AND (l.due_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date < (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Ho_Chi_Minh')::date))
+                """, userId);
+        if (overdueCnt > 0) {
+            throw conflict("LIBRARY_HAS_OVERDUE_LOANS",
+                    "Bạn đang giữ sách quá hạn chưa trả (" + overdueCnt + " cuốn). Vui lòng hoàn trả sách quá hạn trước khi mượn tiếp.");
         }
     }
 
@@ -1241,6 +1311,25 @@ public class PhysicalLibraryService {
                     "Đã đạt số sách mượn tối đa theo quy định (" + maxLoans + " cuốn). Vui lòng trả sách trước khi mượn tiếp.");
         }
         return rules;
+    }
+
+    private void ensureUnderLoanAndRequestLimit(long userId, String cardType) {
+        Map<String, Object> rules = ensureUnderLoanLimit(userId, cardType);
+        int maxLoans = ((Number) rules.get("maxLoans")).intValue();
+        int openLoans = OptionalInt("""
+                SELECT count(*) FROM loans l
+                JOIN library_cards c ON c.id = l.card_id
+                WHERE c.user_id = ? AND l.status IN ('BORROWED', 'OVERDUE')
+                """, userId);
+        int openRequests = OptionalInt("""
+                SELECT count(*) FROM loan_requests lr
+                JOIN library_cards c ON c.id = lr.card_id
+                WHERE c.user_id = ? AND lr.status IN ('PENDING', 'APPROVED')
+                """, userId);
+        if (openLoans + openRequests >= maxLoans) {
+            throw conflict("LIBRARY_MAX_LOANS_EXCEEDED",
+                    "Tổng số sách đang mượn và yêu cầu chờ lấy đã đạt hạn mức tối đa (" + maxLoans + " cuốn).");
+        }
     }
 
     private Map<String, Object> loadRulesMap(String cardType) {

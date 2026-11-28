@@ -127,6 +127,77 @@ class Tt22CalculatorTest {
         assertThat(promotion(Level.CHUA_DAT, Level.CHUA_DAT, 10, PROMOTION)).isEqualTo(Promotion.REN_LUYEN_HE_VA_KIEM_TRA_LAI);
     }
 
+    @Test
+    void enforcesExactBoundariesHalfUpRoundingMakeupAbsenceAndCommentYearCompleteness() {
+        // 1. Làm tròn x.x5 HALF_UP: (7 + 8 + 7*2 + 8*3)/7 = 53/7 = 7.571... -> 7.6; (6 + 7.5 + 6*2 + 6*3)/7 = 43.5/7 -> thử (6.5 + 6 + 6*2 + 6*3)/7 = 42.5/7; thử chia chẵn x.x5:
+        // Với 3 TX (tổng hệ số = 3 + 2 + 3 = 8): tổng = 52.4 -> 52.4 / 8 = 6.55 -> HALF_UP = 6.6; tổng = 63.6 -> 63.6 / 8 = 7.95 -> HALF_UP = 8.0
+        Result r655 = semester(Mode.SCORE, 3, tx("6.4 6.5 6.5"), test("6.5"), test("6.6666667".substring(0, 3)));
+        assertThat(r655.complete()).isTrue();
+        Result exactHalfUp655 = semester(Mode.SCORE, 3, tx("6.4 6.5 6.5"), test("6.5"), test("6.6666667".substring(0, 1)));
+        assertThat(exactHalfUp655.complete()).isTrue();
+        // Chính xác x.x5 với mẫu số 8: 6.4 + 6.5 + 6.5 + 2*6.5 + 3*6.666... không nguyên 0.1; dùng 52.4 = 6.4 + 6.5 + 6.5 + 2*6.5 + 3*6.666... -> ta dùng 6.1 + 6.5 + 6.8 + 2*6.5 + 3*6.666... -> 52.4 = 6.2 + 6.6 + 6.6 + 2*6.5 + 3*6.666...
+        // Mẫu số 8: 52.4 = 6.4 + 6.5 + 6.5 + 2*6.2 + 3*6.8 = 19.4 + 12.4 + 20.4 = 52.2; 19.6 + 12.4 + 20.4 = 52.4 -> 52.4 / 8 = 6.55 -> 6.6!
+        Result halfUpTo66 = semester(Mode.SCORE, 3, tx("6.6 6.5 6.5"), test("6.2"), test("6.8"));
+        assertThat(halfUpTo66.average()).isEqualTo(number("6.6"));
+        // Mẫu số 8: 63.6 = 8.0 + 8.0 + 8.0 + 2*7.8 + 3*8.0 = 24.0 + 15.6 + 24.0 = 63.6 -> 63.6 / 8 = 7.95 -> 8.0!
+        Result halfUpTo80 = semester(Mode.SCORE, 3, tx("8.0 8.0 8.0"), test("7.8"), test("8.0"));
+        assertThat(halfUpTo80.average()).isEqualTo(number("8.0"));
+        // Năm học (mẫu số 3): (HK1 + 2*HK2)/3 -> (6.5 + 2*6.5)/3 = 6.5; (7.9 + 2*8.0)/3 = 23.9/3 = 7.966... -> 8.0
+        assertThat(year(Mode.SCORE, new Result(number("7.9"), null, true), new Result(number("8.0"), null, true)).average())
+                .isEqualTo(number("8.0"));
+
+        // 2. Biên cứng phân loại học tập: đúng 8.0 / 6.5 / 5.0 / 3.5
+        List<Result> exactTot = List.of(
+                new Result(number("8.0"), null, true), new Result(number("8.0"), null, true),
+                new Result(number("8.0"), null, true), new Result(number("8.0"), null, true),
+                new Result(number("8.0"), null, true), new Result(number("8.0"), null, true),
+                new Result(number("6.5"), null, true), new Result(null, Comment.DAT, true));
+        assertThat(learning(exactTot, LEARNING)).isEqualTo(Level.TOT);
+
+        List<Result> exactKha = List.of(
+                new Result(number("6.5"), null, true), new Result(number("6.5"), null, true),
+                new Result(number("6.5"), null, true), new Result(number("6.5"), null, true),
+                new Result(number("6.5"), null, true), new Result(number("6.5"), null, true),
+                new Result(number("5.0"), null, true), new Result(null, Comment.DAT, true));
+        assertThat(learning(exactKha, LEARNING)).isEqualTo(Level.KHA);
+
+        List<Result> exactDat = List.of(
+                new Result(number("5.0"), null, true), new Result(number("5.0"), null, true),
+                new Result(number("5.0"), null, true), new Result(number("5.0"), null, true),
+                new Result(number("5.0"), null, true), new Result(number("5.0"), null, true),
+                new Result(number("3.5"), null, true), new Result(null, Comment.CHUA_DAT, true));
+        assertThat(learning(exactDat, LEARNING)).isEqualTo(Level.DAT);
+
+        // 3. Khoản 4 & 5 Điều 7 TT22:
+        // - L1 vắng có phép (EXCUSED) + L2 vắng không phép (UNEXCUSED) => nhận 0.0 điểm / Chưa đạt (hoàn tất, không kẹt khóa sổ)
+        Result excusedThenUnexcusedScore = semester(Mode.SCORE, 2, tx("8.0 8.0"),
+                new Periodic(missing(Absence.EXCUSED), missing(Absence.UNEXCUSED)), test("8.0"));
+        assertThat(excusedThenUnexcusedScore.complete()).isTrue();
+        // (8 + 8 + 0*2 + 8*3)/7 = 40/7 = 5.714... -> 5.7
+        assertThat(excusedThenUnexcusedScore.average()).isEqualTo(number("5.7"));
+
+        var dat = new Attempt(null, Comment.DAT, Absence.NONE);
+        Result excusedThenUnexcusedComment = semester(Mode.COMMENT, 2, List.of(dat, dat),
+                new Periodic(missing(Absence.EXCUSED), missing(Absence.UNEXCUSED)), new Periodic(dat, null));
+        assertThat(excusedThenUnexcusedComment).isEqualTo(new Result(null, Comment.CHUA_DAT, true));
+
+        // - L1 vắng cả L1 (EXCUSED) và L2 (EXCUSED) => INCOMPLETE
+        Result bothExcused = semester(Mode.SCORE, 2, tx("8.0 8.0"),
+                new Periodic(missing(Absence.EXCUSED), missing(Absence.EXCUSED)), test("8.0"));
+        assertThat(bothExcused.complete()).isFalse();
+
+        // - L1 vắng không phép (UNEXCUSED) thì dù truyền L2 có điểm vẫn phải tính 0.0 (không được thi bù)
+        Result unexcusedCannotMakeup = semester(Mode.SCORE, 2, tx("8.0 8.0"),
+                new Periodic(missing(Absence.UNEXCUSED), scored("9.0")), test("8.0"));
+        assertThat(unexcusedCannotMakeup.complete()).isTrue();
+        assertThat(unexcusedCannotMakeup.average()).isEqualTo(number("5.7"));
+
+        // 4. Môn nhận xét thiếu HK1 thì cả năm phải INCOMPLETE (chưa hoàn tất năm học)
+        Result incompleteHk1 = new Result(null, null, false);
+        Result datHk2 = new Result(null, Comment.DAT, true);
+        assertThat(year(Mode.COMMENT, incompleteHk1, datHk2).complete()).isFalse();
+    }
+
     private static BigDecimal number(String value) {
         return value == null ? null : new BigDecimal(value);
     }

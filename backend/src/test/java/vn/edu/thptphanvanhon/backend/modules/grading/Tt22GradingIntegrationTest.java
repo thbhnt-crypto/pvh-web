@@ -496,6 +496,219 @@ class Tt22GradingIntegrationTest extends AbstractIntegrationTest {
         assertEquals("CD", lyHk2OptA.get("columns").get(3).get("key").asText());
     }
 
+    @Test
+    void midTermClassTransferMakeupUnexcusedAndDistinctAbsenceDays() throws Exception {
+        String tag = UUID.randomUUID().toString().replace("-", "").substring(0, 6);
+        Long y = jdbc.queryForObject("INSERT INTO academic_years(name,start_date,end_date,is_current) VALUES (?,'2026-09-05','2027-05-31',false) RETURNING id", Long.class, "YTR-" + tag);
+        Long t1 = jdbc.queryForObject("INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date) VALUES (?,'HK1',1,'2026-09-05','2027-01-15') RETURNING id", Long.class, y);
+        Long t2 = jdbc.queryForObject("INSERT INTO terms(academic_year_id,name,term_number,start_date,end_date) VALUES (?,'HK2',2,'2027-01-16','2027-05-31') RETURNING id", Long.class, y);
+
+        Long giaoVuId = createUserWithGrant("gvu_tr", "giao_vu", "GLOBAL", "*");
+        Long htId = createUserWithGrant("ht_tr", "hieu_truong", "GLOBAL", "*");
+        Long gvcn1Id = createUserWithGrant("gvcn1_tr", "teacher", "GLOBAL", "*");
+        Long gvcn2Id = createUserWithGrant("gvcn2_tr", "teacher", "GLOBAL", "*");
+
+        Long c10A1 = jdbc.queryForObject("INSERT INTO classes(academic_year_id,name,grade_level,homeroom_teacher_id) VALUES (?,'10A1',10,?) RETURNING id", Long.class, y, gvcn1Id);
+        Long c10A2 = jdbc.queryForObject("INSERT INTO classes(academic_year_id,name,grade_level,homeroom_teacher_id) VALUES (?,'10A2',10,?) RETURNING id", Long.class, y, gvcn2Id);
+        Long c11A1 = jdbc.queryForObject("INSERT INTO classes(academic_year_id,name,grade_level,homeroom_teacher_id) VALUES (?,'11A1',11,?) RETURNING id", Long.class, y, gvcn1Id);
+        jdbc.update("INSERT INTO user_role_scopes(user_id, role_id, scope_type, scope_id) VALUES (?, 'gv_chunhiem', 'CLASS', ?),(?, 'gv_chunhiem', 'CLASS', ?)",
+                gvcn1Id, c10A1.toString(), gvcn2Id, c10A2.toString());
+
+        Long stuId = createUserWithGrant("hs_tr", "student", "SELF", "self");
+        Long peerId = createUserWithGrant("hs_peer", "student", "SELF", "self");
+        jdbc.update("INSERT INTO students(id,student_code,moet_student_id,date_of_birth,gender,enrollment_year) VALUES (?,?,?,'2011-04-10','NAM',2026),(?,?,?,'2011-06-12','NU',2026)",
+                stuId, "HSTR-" + tag, "MOETTR-" + tag, peerId, "HSP-" + tag, "MOETP-" + tag);
+        jdbc.update("INSERT INTO enrollments(student_id,class_id,academic_year_id,status) VALUES (?,?,?,'STUDYING'),(?,?,?,'STUDYING')",
+                stuId, c10A1, y, peerId, c10A2, y);
+
+        String[] scoreSubjects = {"TOAN", "VAN", "ANH", "SU", "QPAN", "LY"};
+        Map<String, Long> subjectTeachers = new LinkedHashMap<>();
+        for (String sub : scoreSubjects) {
+            Long tid = createUserWithGrant("gvtr_" + sub.toLowerCase(Locale.ROOT), "gv_bomon", "SUBJECT", sub);
+            subjectTeachers.put(sub, tid);
+            jdbc.update("INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id) VALUES (?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?)",
+                    y, t1, c10A1, sub, tid, y, t2, c10A1, sub, tid,
+                    y, t1, c10A2, sub, tid, y, t2, c10A2, sub, tid);
+        }
+        Long gvTdId = createUserWithGrant("gvtr_td", "gv_bomon", "SUBJECT", "THE_DUC");
+        subjectTeachers.put("THE_DUC", gvTdId);
+        jdbc.update("INSERT INTO teaching_assignments(academic_year_id,term_id,class_id,subject_id,teacher_id) VALUES (?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?)",
+                y, t1, c10A1, "THE_DUC", gvTdId, y, t2, c10A1, "THE_DUC", gvTdId,
+                y, t1, c10A2, "THE_DUC", gvTdId, y, t2, c10A2, "THE_DUC", gvTdId);
+
+        UserPrincipal pGiaoVu = principalOf(giaoVuId);
+        UserPrincipal pHt = principalOf(htId);
+        UserPrincipal pGvcn1 = principalOf(gvcn1Id);
+        UserPrincipal pGvcn2 = principalOf(gvcn2Id);
+        UserPrincipal pGvToan = principalOf(subjectTeachers.get("TOAN"));
+
+        // 1. Khởi tạo TOAN lớp cũ 10A1, kiểm tra chặn nhập L2 khi L1 không phải EXCUSED
+        JsonNode initOldToan = JSON.readTree(mvc.perform(post("/api/v1/grading/gradebooks/{c}/TOAN/initialize", c10A1)
+                        .with(user(pGvToan)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + "}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        long oTx1 = initOldToan.get("columns").get(0).get("assessmentId").asLong();
+        long oTx2 = initOldToan.get("columns").get(1).get("assessmentId").asLong();
+        long oTx3 = initOldToan.get("columns").get(2).get("assessmentId").asLong();
+        long oTx4 = initOldToan.get("columns").get(3).get("assessmentId").asLong();
+        long oGk = initOldToan.get("columns").get(4).get("assessmentId").asLong();
+
+        mvc.perform(put("/api/v1/grading/gradebooks/{c}/TOAN/scores", c10A1)
+                        .with(user(pGvToan)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"termId":%d,"version":0,"scores":[
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":7.0},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":2,"value":8.5}
+                                ]}
+                                """.formatted(t1, stuId, oGk, stuId, oGk)))
+                .andExpect(status().isBadRequest());
+
+        // Nhập điểm giữa kỳ ở 10A1: TX=[8,8,8,8], GK L1=EXCUSED, GK L2=UNEXCUSED (bỏ thi bù -> 0.0), CK chưa nhập
+        mvc.perform(put("/api/v1/grading/gradebooks/{c}/TOAN/scores", c10A1)
+                        .with(user(pGvToan)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"termId":%d,"version":0,"scores":[
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.0},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.0},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.0},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.0},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"absenceType":"EXCUSED","absenceReason":"Nghỉ ốm"},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":2,"absenceType":"UNEXCUSED","absenceReason":"Bỏ thi bù"}
+                                ]}
+                                """.formatted(t1, stuId, oTx1, stuId, oTx2, stuId, oTx3, stuId, oTx4, stuId, oGk, stuId, oGk)))
+                .andExpect(status().isOk());
+
+        mvc.perform(put("/api/v1/grading/classes/{c}/conduct/{s}", c10A1, stuId)
+                        .with(user(pGvcn1)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + ",\"version\":0,\"conductResult\":\"TOT\",\"homeroomComment\":\"Tốt ở 10A1\"}"))
+                .andExpect(status().isOk());
+
+        // Điểm danh ở 10A1: 20 ngày nghỉ (trong đó 5 ngày có cả MORNING & AFTERNOON = 25 bản ghi, vẫn chỉ tính 20 buổi nghỉ theo 01 buổi/ngày)
+        java.time.LocalDate baseT1 = java.time.LocalDate.of(2026, 9, 10);
+        for (int i = 0; i < 20; i++) {
+            java.time.LocalDate d = baseT1.plusDays(i);
+            Long sMorning = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,?,'MORNING') RETURNING id", Long.class, c10A1, d);
+            jdbc.update("INSERT INTO attendance_records(session_id,student_id,status) VALUES (?,?,'EXCUSED_ABSENCE')", sMorning, stuId);
+            if (i < 5) {
+                Long sAfternoon = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,?,'AFTERNOON') RETURNING id", Long.class, c10A1, d);
+                jdbc.update("INSERT INTO attendance_records(session_id,student_id,status) VALUES (?,?,'EXCUSED_ABSENCE')", sAfternoon, stuId);
+            }
+        }
+
+        // 2. Chặn chuyển lớp khác khối (10A1 -> 11A1)
+        mvc.perform(post("/api/v1/students/{s}/enrollments", stuId)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"academicYearId\":" + y + ",\"classId\":" + c11A1 + ",\"status\":\"STUDYING\"}"))
+                .andExpect(status().isBadRequest());
+
+        // Chuyển lớp cùng khối giữa kỳ (10A1 -> 10A2)
+        mvc.perform(post("/api/v1/students/{s}/enrollments", stuId)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"academicYearId\":" + y + ",\"classId\":" + c10A2 + ",\"status\":\"STUDYING\"}"))
+                .andExpect(status().isCreated());
+
+        Integer histCnt = jdbc.queryForObject(
+                "SELECT count(*) FROM student_status_history WHERE student_id = ? AND from_class_id = ? AND to_class_id = ? AND to_status = 'STUDYING'",
+                Integer.class, stuId, c10A1, c10A2);
+        assertThat(histCnt).isEqualTo(1);
+
+        // 3. Mở sổ TOAN lớp mới 10A2: điểm TX1..4 và GK L1+L2 của stuId đã được chuyển sang, nhập nốt CK = 8.0 và điểm cho peerId
+        JsonNode initNewToan = JSON.readTree(mvc.perform(post("/api/v1/grading/gradebooks/{c}/TOAN/initialize", c10A2)
+                        .with(user(pGvToan)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + "}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        long nTx1 = initNewToan.get("columns").get(0).get("assessmentId").asLong();
+        long nTx2 = initNewToan.get("columns").get(1).get("assessmentId").asLong();
+        long nTx3 = initNewToan.get("columns").get(2).get("assessmentId").asLong();
+        long nTx4 = initNewToan.get("columns").get(3).get("assessmentId").asLong();
+        long nGk = initNewToan.get("columns").get(4).get("assessmentId").asLong();
+        long nCk = initNewToan.get("columns").get(5).get("assessmentId").asLong();
+
+        JsonNode savedNewToan = JSON.readTree(mvc.perform(put("/api/v1/grading/gradebooks/{c}/TOAN/scores", c10A2)
+                        .with(user(pGvToan)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"termId":%d,"version":%d,"scores":[
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.0},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.5},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.5},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.5},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.5},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.5},
+                                  {"studentId":%d,"assessmentId":%d,"attempt":1,"value":8.5}
+                                ]}
+                                """.formatted(t1, initNewToan.get("version").asLong(),
+                                stuId, nCk,
+                                peerId, nTx1, peerId, nTx2, peerId, nTx3, peerId, nTx4, peerId, nGk, peerId, nCk)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+
+        for (JsonNode stNode : savedNewToan.get("students")) {
+            if (stNode.get("studentId").asLong() == stuId) {
+                // (8+8+8+8 + 0*2 + 8*3)/9 = 56/9 = 6.222... -> 6.2, complete = true!
+                assertEquals(new BigDecimal("6.2"), stNode.get("result").get("average").decimalValue());
+                assertThat(stNode.get("result").get("complete").asBoolean()).isTrue();
+            }
+        }
+
+        JsonNode lockedNewToan = JSON.readTree(mvc.perform(put("/api/v1/grading/gradebooks/{c}/TOAN/status", c10A2)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + ",\"version\":" + savedNewToan.get("version").asLong() + ",\"action\":\"LOCK\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        mvc.perform(put("/api/v1/grading/gradebooks/{c}/TOAN/status", c10A2)
+                        .with(user(pGiaoVu)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + ",\"version\":" + lockedNewToan.get("version").asLong() + ",\"action\":\"PUBLISH\"}"))
+                .andExpect(status().isOk());
+
+        fillAndPublishRemainingSubjects(c10A2, t1, t2, stuId, peerId, subjectTeachers, pGiaoVu);
+
+        // GVCN lớp mới 10A2 cập nhật tiếp rèn luyện HK1 (version=1) và HK2 (version=0) không bị lỗi 409 STALE_VERSION
+        mvc.perform(put("/api/v1/grading/classes/{c}/conduct/{s}", c10A2, stuId)
+                        .with(user(pGvcn2)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t1 + ",\"version\":1,\"conductResult\":\"TOT\",\"homeroomComment\":\"Hòa nhập tốt ở 10A2\"}"))
+                .andExpect(status().isOk());
+        mvc.perform(put("/api/v1/grading/classes/{c}/conduct/{s}", c10A2, stuId)
+                        .with(user(pGvcn2)).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"termId\":" + t2 + ",\"version\":0,\"conductResult\":\"TOT\",\"homeroomComment\":\"Cả năm tốt\"}"))
+                .andExpect(status().isOk());
+
+        // 4. Điểm danh thêm 25 ngày nghỉ ở lớp mới 10A2 trong HK2 -> tổng cả năm = 20 + 25 = 45 buổi -> LEN_LOP
+        java.time.LocalDate baseT2 = java.time.LocalDate.of(2027, 2, 1);
+        for (int i = 0; i < 25; i++) {
+            java.time.LocalDate d = baseT2.plusDays(i);
+            Long sId = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,?,'MORNING') RETURNING id", Long.class, c10A2, d);
+            jdbc.update("INSERT INTO attendance_records(session_id,student_id,status) VALUES (?,?,'UNEXCUSED_ABSENCE')", sId, stuId);
+        }
+
+        JsonNode res45 = JSON.readTree(mvc.perform(get("/api/v1/grading/students/{s}/results", stuId)
+                        .param("academicYearId", y.toString()).with(user(pHt)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(20, res45.get("annual").get("excusedAbsences").asInt());
+        assertEquals(25, res45.get("annual").get("unexcusedAbsences").asInt());
+        assertEquals("LEN_LOP", res45.get("annual").get("promotionStatus").asText());
+
+        // Thêm 1 ngày nghỉ thứ 46 -> chuyển ngay sang O_LAI (Điều 12 khoản 2 điểm b TT22)
+        Long s46 = jdbc.queryForObject("INSERT INTO attendance_sessions(class_id,session_date,session_type) VALUES (?,'2027-05-10','MORNING') RETURNING id", Long.class, c10A2);
+        jdbc.update("INSERT INTO attendance_records(session_id,student_id,status) VALUES (?,?,'EXCUSED_ABSENCE')", s46, stuId);
+
+        JsonNode res46 = JSON.readTree(mvc.perform(get("/api/v1/grading/students/{s}/results", stuId)
+                        .param("academicYearId", y.toString()).with(user(pHt)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("data");
+        assertEquals(21, res46.get("annual").get("excusedAbsences").asInt());
+        assertEquals(25, res46.get("annual").get("unexcusedAbsences").asInt());
+        assertEquals("O_LAI", res46.get("annual").get("promotionStatus").asText());
+    }
+
     private void fillAndPublishRemainingSubjects(
             Long classId, Long t1, Long t2, Long stu1Id, Long stu2Id,
             Map<String, Long> subjectTeachers, UserPrincipal pGiaoVu) throws Exception {

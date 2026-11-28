@@ -256,6 +256,83 @@ class PhysicalLibraryIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.data.borrowedCopies").isNumber())
                 .andExpect(jsonPath("$.data.pendingRequestsCount").isNumber())
                 .andExpect(jsonPath("$.data.overdueLoansCount").isNumber());
+
+        // 10. Vòng 2 ca biên thư viện:
+        // (a) Đang giữ sách OVERDUE (HS1 đang có M4-BC-01 OVERDUE) -> dù trả bớt 1 cuốn để dưới hạn mức 3 cuốn vẫn bị chặn mượn mới (409 LIBRARY_HAS_OVERDUE_LOANS)
+        mvc.perform(with(post("/api/v1/library/circulation/return").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"barcode\":\"M4-BC-03\",\"returnCondition\":\"GOOD\"}"), pLib))
+                .andExpect(status().isOk());
+        mvc.perform(with(post("/api/v1/library/circulation/checkout").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cardNo\":\"" + newCardNo + "\",\"barcode\":\"M4-BC-04\"}"), pLib))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_HAS_OVERDUE_LOANS"));
+
+        // (b) Gia hạn khi đang quá hạn -> 409 LIBRARY_LOAN_OVERDUE
+        Long overdueLoanId = jdbc.queryForObject(
+                "SELECT l.id FROM loans l JOIN book_copies bc ON bc.id = l.copy_id WHERE bc.barcode = 'M4-BC-01' AND l.status = 'OVERDUE'",
+                Long.class);
+        mvc.perform(with(post("/api/v1/library/loans/" + overdueLoanId + "/renew").with(csrf()), pStudent1))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_LOAN_OVERDUE"));
+
+        // (c) Thẻ hết hạn đúng ngày hôm nay (00:05 sáng giờ VN) vẫn còn hiệu lực trong ngày; cấp lại thẻ khi đang mượn sách vẫn gia hạn được lượt mượn cũ!
+        long student4 = createUser("m4_phys_hs4");
+        jdbc.update("INSERT INTO students(id,student_code,date_of_birth,gender,enrollment_year) VALUES (?,'M4-PHS-4','2009-07-20','NU',2024)", student4);
+        UserPrincipal pStudent4 = actor(student4, "student", "SELF", "self");
+        String c4Res = mvc.perform(with(post("/api/v1/library/cards").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"userId\":" + student4 + ",\"cardNo\":\"M4-CARD-HS4\"}"), pLib))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long card4Id = json.readTree(c4Res).get("data").get("id").asLong();
+        Instant todayMorningVn = java.time.LocalDate.now(PhysicalLibraryService.VN_ZONE).atTime(0, 5).atZone(PhysicalLibraryService.VN_ZONE).toInstant();
+        jdbc.update("UPDATE library_cards SET expires_at = ? WHERE id = ?", Timestamp.from(todayMorningVn), card4Id);
+
+        String hs4LoanRes = mvc.perform(with(post("/api/v1/library/circulation/checkout").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"cardNo\":\"M4-CARD-HS4\",\"barcode\":\"M4-BC-04\"}"), pLib))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long hs4LoanId = json.readTree(hs4LoanRes).get("data").get("id").asLong();
+
+        // Chặn cấp lại thẻ đang LOCKED
+        mvc.perform(with(post("/api/v1/library/cards/" + card4Id + "/lock").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"reason\":\"Tạm khóa\"}"), pLib))
+                .andExpect(status().isOk());
+        mvc.perform(with(post("/api/v1/library/cards/" + card4Id + "/reissue").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"reason\":\"Thử lách khóa\"}"), pLib))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_CARD_LOCKED"));
+        mvc.perform(with(post("/api/v1/library/cards/" + card4Id + "/unlock").with(csrf()), pLib))
+                .andExpect(status().isOk());
+
+        // Cấp lại thẻ khi đang giữ sách M4-BC-04 -> gia hạn lần 1 thành công, gia hạn lần 2 vượt maxRenewals=1 -> 409 LIBRARY_RENEWAL_LIMIT_REACHED
+        mvc.perform(with(post("/api/v1/library/cards/" + card4Id + "/reissue").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"reason\":\"Hỏng thẻ khi đang mượn sách\"}"), pLib))
+                .andExpect(status().isCreated());
+        mvc.perform(with(post("/api/v1/library/loans/" + hs4LoanId + "/renew").with(csrf()), pStudent4))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.renewCount").value(1));
+        mvc.perform(with(post("/api/v1/library/loans/" + hs4LoanId + "/renew").with(csrf()), pStudent4))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LIBRARY_RENEWAL_LIMIT_REACHED"));
+
+        // (d) Báo mất sách rồi quét trả sách -> 409 LOAN_REPORTED_LOST (không trả 404 gây hiểu nhầm)
+        mvc.perform(with(post("/api/v1/library/loans/" + hs4LoanId + "/report-lost").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"notes\":\"Làm mất sách\"}"), pLib))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("LOST"));
+        mvc.perform(with(post("/api/v1/library/circulation/return").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"barcode\":\"M4-BC-04\",\"returnCondition\":\"GOOD\"}"), pLib))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("LOAN_REPORTED_LOST"));
     }
 
     private long createUser(String username) {

@@ -389,11 +389,7 @@ public class TimetableService {
         Term term = required(terms.findById(input.termId()));
         Long termId = term.getId();
         ensureDefaultConstraints(termId);
-
-        Long reqCount = jdbc.queryForObject("SELECT count(*) FROM timetable_requirements WHERE term_id = ?", Long.class, termId);
-        if (reqCount == null || reqCount == 0) {
-            refreshRequirementsInternal(term);
-        }
+        refreshRequirementsInternal(term);
 
         List<Entry> lockedEntries = new ArrayList<>();
         List<Violation> preViolations = new ArrayList<>();
@@ -414,8 +410,15 @@ public class TimetableService {
                 }
                 String key = se.classId() + ":" + se.subjectId();
                 Requirement req = reqMap.get(key);
+                if (req == null) {
+                    preViolations.add(new Violation("LOCKED_REQUIREMENT", Severity.HARD,
+                            "Tiết khóa thuộc phân công giảng dạy đã bị gỡ bỏ",
+                            Map.of("classId", se.classId(), "subjectId", se.subjectId(),
+                                    "dayOfWeek", se.dayOfWeek(), "session", se.session(), "periodNo", se.periodNo())));
+                    continue;
+                }
                 int used = lockedPerSubject.getOrDefault(key, 0);
-                if (req != null && used >= req.periodsPerWeek()) {
+                if (used >= req.periodsPerWeek()) {
                     preViolations.add(new Violation("LOCKED_WEEKLY_PERIODS", Severity.HARD,
                             "Số tiết khóa vượt quá số tiết yêu cầu mới của môn",
                             Map.of("classId", se.classId(), "subjectId", se.subjectId(),
@@ -423,7 +426,10 @@ public class TimetableService {
                     continue;
                 }
                 lockedPerSubject.put(key, used + 1);
-                lockedEntries.add(se.toSolverEntry());
+                lockedEntries.add(new Entry(
+                        se.classId(), se.subjectId(), req.teacherId(), se.roomId(),
+                        new Slot(se.dayOfWeek(), Session.valueOf(se.session()), se.periodNo()),
+                        Kind.valueOf(se.kind()), true));
             }
         }
 
@@ -603,6 +609,16 @@ public class TimetableService {
         return new EntryUpdateResultDto(toVersionDto(freshVer, p), freshEntry, loadViolations(versionId));
     }
 
+    private void assertNoHardViolations(Long versionId) {
+        Long hardCount = jdbc.queryForObject(
+                "SELECT count(*) FROM timetable_violations WHERE version_id = ? AND severity = 'HARD'",
+                Long.class, versionId);
+        if (hardCount != null && hardCount > 0) {
+            throw new AppException(HttpStatus.CONFLICT, "TIMETABLE_HAS_HARD_VIOLATIONS",
+                    "Phiên bản thời khóa biểu còn " + hardCount + " vi phạm ràng buộc cứng (HARD), không thể gửi duyệt hoặc công bố");
+        }
+    }
+
     @Transactional
     public VersionDto submitVersion(Long versionId, VersionActionInput input, UserPrincipal p) {
         if (!isGiaoVu(p)) {
@@ -613,6 +629,7 @@ public class TimetableService {
             throw new AppException(HttpStatus.CONFLICT, "INVALID_TIMETABLE_STATE", "Chỉ có thể gửi duyệt phiên bản DRAFT");
         }
         version(input.version(), ver.version());
+        assertNoHardViolations(versionId);
         jdbc.update("""
                 UPDATE timetable_versions
                 SET status = 'SUBMITTED', submitted_at = now(), version = version + 1
@@ -632,6 +649,7 @@ public class TimetableService {
             throw new AppException(HttpStatus.CONFLICT, "INVALID_TIMETABLE_STATE", "Chỉ có thể phê duyệt phiên bản SUBMITTED");
         }
         version(input.version(), ver.version());
+        assertNoHardViolations(versionId);
         jdbc.update("""
                 UPDATE timetable_versions
                 SET status = 'APPROVED', approved_by = ?, approved_at = now(), version = version + 1
@@ -651,6 +669,7 @@ public class TimetableService {
             throw new AppException(HttpStatus.CONFLICT, "INVALID_TIMETABLE_STATE", "Chỉ có thể công bố phiên bản đã APPROVED");
         }
         version(input.version(), ver.version());
+        assertNoHardViolations(versionId);
 
         jdbc.update("""
                 UPDATE timetable_versions

@@ -386,8 +386,15 @@ public class DigitalLibraryContentProxy {
             throw ex;
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
+            if (response.isCommitted()) {
+                return;
+            }
             throw new DigitalLibraryException(502, "Kết nối tới nguồn tài liệu PDF bị ngắt quãng.");
         } catch (Exception ex) {
+            if (vn.edu.thptphanvanhon.backend.core.error.GlobalExceptionHandler.isClientDisconnect(ex)
+                    || response.isCommitted()) {
+                return;
+            }
             throw new DigitalLibraryException(502, "Nguồn tài liệu PDF OpenStax đang gián đoạn. Vui lòng thử lại sau.");
         }
     }
