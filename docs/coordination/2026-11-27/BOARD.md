@@ -25,6 +25,8 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | [AGY-BE-M6](tasks/AGY-BE-M6.md) ✅ | AGY-BE | **Đợt 6 backend**: kiểm thử API & phân quyền tự động (14 vai trò × đối tượng KH4), kiểm tra dữ liệu, NF-01..06, sao lưu/khôi phục, cài máy mới, TH-10; sửa lỗi | AGY-BE-M5 | ĐÃ GỘP (314/314, API 260/0, NF đạt, cài máy mới đạt, 15 lỗi sửa) |
 | [AGY-M5](tasks/AGY-M5.md) ✅ | AGY | **Đợt 5 giao diện**: chuẩn bị chuyển hẳn thư viện (một hằng gốc, bảng ánh xạ route, bỏ file tĩnh Python); UI ngân hàng đề; e2e xuyên suốt NV-01..08 + 14 vai trò | AGY-M4, EXAMBANK-API | ĐÃ GỘP (99/99, e2e 21/21 trên 8080, 132 ảnh) |
 | [AGY-M6](tasks/AGY-M6.md) ✅ | AGY | **Đợt 6 giao diện**: nghiệm thu KH4 — CRUD giao diện 32 đối tượng, mọi trang 1440/390, Edge+Chrome, TH-04, TH-11, NV-01..08, thư viện ảnh + gallery, kiểm tra chéo | AGY-M5, CLAUDE-M5 | ĐÃ GỘP (Edge 34/34, Chrome 13/13, 478 ảnh, 12 video trường thật) |
+| [AGY-BE-M7](tasks/AGY-BE-M7.md) | AGY-BE | **Nhập/xuất Excel**: sổ điểm (xuất + nhập có xem trước), tổng kết lớp, TKB, sách giấy, quá hạn/thống kê; DT-03 tính tay 5 HS | khóa sổ vòng 2 | **ĐÃ GIAO** (hạn 14:30) |
+| [AGY-M7](tasks/AGY-M7.md) | AGY | Giao diện nhập/xuất Excel + e2e kiểm nội dung file | IMPORT-EXPORT-API | **ĐÃ GIAO** (hạn 14:30) |
 | CLAUDE-M5 ✅ | Claude | Thư viện React tại /thu-vien-so/*, trang chính HTML do frontend phục vụ, tắt Node 8800 + Python 5180 | AGY-M5 A | XONG (15/15 đường dẫn; đọc sách qua Java khi đã tắt Python) |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
@@ -64,3 +66,4 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 07:20 — Gộp AGY-BE-M5 (312/312). Bản chính lên V35. Giao AGY-BE-M6 (kiểm thử API/phi chức năng/cài đặt).
 - 28/11 08:30 — Gộp AGY-M5 (99/99). CLAUDE-M5: chuyển hẳn thư viện React /thu-vien-so, tắt Node + Python trên bản chính. Giao AGY-M6. Đợt 6 đang chạy: AGY-BE-M6 (API/phi chức năng/cài đặt) + AGY-M6 (giao diện/ảnh); sau đó CLAUDE-M6 lập biên bản + báo cáo.
 - 28/11 11:00 — Gộp AGY-M6 + AGY-BE-M6 + bản sửa sau kiểm tra chéo; dọn dữ liệu thử; nạp lại sạch (DL-01..18). **Khóa sổ nghiệm thu: 60/61 ĐẠT, 1 cần thầy cô (DT-03).** Toàn bộ kế hoạch KH1–KH4 hoàn thành (slide bỏ theo người dùng).
+- 28/11 13:05 — Người dùng yêu cầu bổ sung nhập/xuất Excel. Giao AGY-BE-M7 + AGY-M7 (hạn 14:30).
