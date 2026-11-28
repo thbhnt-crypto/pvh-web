@@ -292,6 +292,45 @@ canonical AS (
     UNION ALL SELECT 'qb_attempt_answers', jsonb_build_array(e.external_code,st.username,att.attempt_no,q.source,q.source_ref,ans.answer,ans.is_correct,ans.score)::text
         FROM qb_attempt_answers ans JOIN qb_attempts att ON att.id=ans.attempt_id JOIN qb_exams e ON e.id=att.exam_id
         JOIN school_students st ON st.id=att.student_id JOIN qb_questions q ON q.id=ans.question_id WHERE e.external_code LIKE 'DS-EXAM-%'
+    UNION ALL SELECT 'curriculum_lessons', jsonb_build_array(subject_id,grade,term_number,lesson_no,chapter_title,lesson_title,notes)::text
+        FROM curriculum_lessons
+    UNION ALL SELECT 'lesson_log_weeks', jsonb_build_array(c.year,c.name,t.term_number,w.week_number,w.week_start,w.week_end,w.status,ap.username,w.approved_at,w.homeroom_note)::text
+        FROM lesson_log_weeks w JOIN school_classes c ON c.id=w.class_id JOIN terms t ON t.id=w.term_id
+        LEFT JOIN people ap ON ap.id=w.approved_by
+    UNION ALL SELECT 'lesson_logs', jsonb_build_array(c.year,c.name,t.term_number,w.week_number,ll.lesson_date,ll.day_of_week,ll.session,ll.period_no,ll.subject_id,ll.kind,ll.lesson_mode,st_u.username,ac_u.username,rm.code,ll.ppct_lesson_no,ll.planned_title,ll.lesson_title,ll.comment,ll.rating,ll.absent_count,ll.status,sg_u.username,ll.signed_at)::text
+        FROM lesson_logs ll JOIN lesson_log_weeks w ON w.id=ll.week_id JOIN school_classes c ON c.id=ll.class_id
+        JOIN terms t ON t.id=ll.term_id LEFT JOIN people st_u ON st_u.id=ll.scheduled_teacher_id
+        LEFT JOIN people ac_u ON ac_u.id=ll.actual_teacher_id LEFT JOIN rooms rm ON rm.id=ll.room_id
+        LEFT JOIN people sg_u ON sg_u.id=ll.signed_by
+    UNION ALL SELECT 'lesson_log_absences', jsonb_build_array(c.year,c.name,ll.lesson_date,ll.session,ll.period_no,st.username,lla.absence_status,lla.reason)::text
+        FROM lesson_log_absences lla JOIN lesson_logs ll ON ll.id=lla.lesson_log_id
+        JOIN school_classes c ON c.id=ll.class_id JOIN school_students st ON st.id=lla.student_id
+    UNION ALL SELECT 'lesson_log_synced_session_absences', jsonb_build_array(c.year,c.name,ats.session_date,ats.session_type,st.username,sa.synced_at)::text
+        FROM lesson_log_synced_session_absences sa JOIN attendance_sessions ats ON ats.id=sa.session_id
+        JOIN school_classes c ON c.id=ats.class_id JOIN school_students st ON st.id=sa.student_id
+    UNION ALL SELECT 'lesson_log_unlock_requests', jsonb_build_array(c.year,c.name,w.week_number,ll.lesson_date,ll.session,ll.period_no,rq.username,ur.status,rv.username,ur.reason)::text
+        FROM lesson_log_unlock_requests ur JOIN lesson_log_weeks w ON w.id=ur.week_id
+        JOIN school_classes c ON c.id=w.class_id LEFT JOIN lesson_logs ll ON ll.id=ur.lesson_log_id
+        JOIN people rq ON rq.id=ur.requester_id LEFT JOIN people rv ON rv.id=ur.reviewer_id
+    UNION ALL SELECT 'exam_sessions', jsonb_build_array(es.code,es.name,es.exam_type,extract(year FROM ay.start_date)::int,t.term_number,es.start_date,es.end_date,es.max_students_per_room,es.status,cr.username)::text
+        FROM exam_sessions es JOIN academic_years ay ON ay.id=es.academic_year_id
+        JOIN terms t ON t.id=es.term_id LEFT JOIN people cr ON cr.id=es.created_by WHERE es.code LIKE 'DS-KT-%'
+    UNION ALL SELECT 'exam_schedules', jsonb_build_array(es.code,sch.grade,sch.subject_id,sch.exam_date,sch.shift,sch.start_time,sch.end_time,sch.duration_min)::text
+        FROM exam_schedules sch JOIN exam_sessions es ON es.id=sch.session_id WHERE es.code LIKE 'DS-KT-%'
+    UNION ALL SELECT 'exam_registrations', jsonb_build_array(es.code,er.grade,er.registration_no,st.username,c.name)::text
+        FROM exam_registrations er JOIN exam_sessions es ON es.id=er.session_id
+        JOIN school_students st ON st.id=er.student_id JOIN school_classes c ON c.id=er.class_id WHERE es.code LIKE 'DS-KT-%'
+    UNION ALL SELECT 'exam_rooms', jsonb_build_array(es.code,sch.grade,sch.subject_id,rm_er.room_order,rm.code,rm_er.room_label,rm_er.max_capacity,rm_er.seat_cols,rm_er.seat_rows)::text
+        FROM exam_rooms rm_er JOIN exam_sessions es ON es.id=rm_er.session_id
+        JOIN exam_schedules sch ON sch.id=rm_er.schedule_id JOIN rooms rm ON rm.id=rm_er.room_id WHERE es.code LIKE 'DS-KT-%'
+    UNION ALL SELECT 'exam_room_proctors', jsonb_build_array(es.code,sch.grade,sch.subject_id,rm_er.room_order,erp.proctor_slot,p.username,erp.is_manual)::text
+        FROM exam_room_proctors erp JOIN exam_rooms rm_er ON rm_er.id=erp.exam_room_id
+        JOIN exam_schedules sch ON sch.id=rm_er.schedule_id JOIN exam_sessions es ON es.id=rm_er.session_id
+        JOIN people p ON p.id=erp.teacher_id WHERE es.code LIKE 'DS-KT-%'
+    UNION ALL SELECT 'exam_candidates', jsonb_build_array(es.code,sch.grade,sch.subject_id,rm_er.room_order,ec.seat_no,ec.seat_row,ec.seat_col,ec.seat_label,ec.registration_no,st.username,c.name,ec.attendance_status,ec.score_value,ec.comment_value,ec.makeup_needed,ec.synced_to_gradebook)::text
+        FROM exam_candidates ec JOIN exam_sessions es ON es.id=ec.session_id
+        JOIN exam_schedules sch ON sch.id=ec.schedule_id JOIN exam_rooms rm_er ON rm_er.id=ec.exam_room_id
+        JOIN school_students st ON st.id=ec.student_id JOIN school_classes c ON c.id=ec.class_id WHERE es.code LIKE 'DS-KT-%'
 ),
 checks AS (
     SELECT 'DL-01' AS code,
@@ -444,7 +483,7 @@ checks AS (
     ) AND NOT EXISTS (
         SELECT FROM family WHERE email !~ '@demo\.example\.test$' OR phone !~ '^000[34][0-9]{6}$'
     ) AND (SELECT count(*) FROM link_snapshot WHERE status='VERIFIED')=252
-    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=51
+    UNION ALL SELECT 'DL-13', (SELECT count(DISTINCT name) FROM canonical)=63
     UNION ALL SELECT 'DL-14',
         -- Môn nhận xét (Điều 6 khoản 2 điểm a TT22): đúng 2 cột TX/HK, không có điểm số
         NOT EXISTS (
@@ -522,6 +561,304 @@ checks AS (
             SELECT FROM assessments a JOIN school_classes c ON c.id=a.class_id
             WHERE c.name IN ('10A4','11A4','12A4') AND a.assessment_type='TX' AND a.title='CĐ'
               AND a.subject_id NOT IN ('VAN','SU','DIA')
+        )
+    UNION ALL SELECT 'DL-19',
+        -- Sổ đầu bài điện tử & Lịch báo giảng V36: 156 tuần (12 lớp 2026 x 13 tuần 05/09..28/11, tuần 1..11 APPROVED, 12..13 OPEN),
+        -- 4.247 tiết (4.235 tiết TKB + 12 tiết MAKEUP ở tiết 5 trống), 36 tiết SUBSTITUTE cùng tổ không trùng tiết,
+        -- 16 tiết PENDING & 12 tiết RECORDED chưa ký ngày 27..28/11, HĐTN cho Chào cờ/SHL, PPCT tham chiếu SGK thống nhất,
+        -- vắng buổi khớp attendance_records + >= 12 vắng 1 tiết không sinh bản ghi nghỉ buổi
+        (SELECT count(*) FROM curriculum_lessons) >= 1500
+        AND NOT EXISTS (
+            SELECT FROM curriculum_lessons
+            WHERE lesson_title NOT LIKE '%minh họa — cần tổ chuyên môn cập nhật PPCT%'
+        )
+        AND (SELECT count(*) FROM lesson_log_weeks w JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026) = 12*13
+        AND (SELECT count(*) FROM lesson_log_weeks w JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026 AND w.week_number BETWEEN 1 AND 11 AND w.status='APPROVED' AND w.approved_by IS NOT NULL AND w.approved_at IS NOT NULL) = 12*11
+        AND (SELECT count(*) FROM lesson_log_weeks w JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026 AND w.week_number IN (12,13) AND w.status='OPEN' AND w.approved_by IS NULL) = 12*2
+        AND (SELECT min(w.week_start) FROM lesson_log_weeks w JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026) = DATE '2026-09-05'
+        AND (SELECT max(w.week_end) FROM lesson_log_weeks w JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026) = DATE '2026-11-28'
+        AND (SELECT min(ll.lesson_date) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026) = DATE '2026-09-05'
+        AND (SELECT max(ll.lesson_date) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026) = DATE '2026-11-28'
+        AND (SELECT count(*) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026) = 4247
+        AND (SELECT count(*) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.lesson_mode IN ('REGULAR','SUBSTITUTE')) = 4235
+        AND (SELECT count(*) FROM lesson_logs ll JOIN lesson_log_weeks w ON w.id=ll.week_id JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.lesson_mode='MAKEUP' AND ll.period_no=5 AND ll.timetable_entry_id IS NULL AND w.week_number BETWEEN 3 AND 12 AND ll.status='SIGNED') = 12
+        AND (SELECT count(DISTINCT ll.class_id) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.lesson_mode='MAKEUP') = 12
+        AND (SELECT count(*) FROM lesson_logs ll JOIN lesson_log_weeks w ON w.id=ll.week_id JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.lesson_mode='SUBSTITUTE' AND w.week_number BETWEEN 2 AND 13) = 36
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll
+            JOIN school_classes c ON c.id=ll.class_id
+            LEFT JOIN staff_profiles sp_s ON sp_s.user_id=ll.scheduled_teacher_id
+            LEFT JOIN staff_profiles sp_a ON sp_a.user_id=ll.actual_teacher_id
+            WHERE c.year=2026 AND ll.lesson_mode='SUBSTITUTE'
+              AND (ll.scheduled_teacher_id IS NULL OR ll.actual_teacher_id IS NULL
+                   OR ll.scheduled_teacher_id = ll.actual_teacher_id
+                   OR sp_s.department_id IS DISTINCT FROM sp_a.department_id
+                   OR nullif(trim(ll.substitute_reason),'') IS NULL)
+        )
+        AND NOT EXISTS (
+            SELECT ll.actual_teacher_id, ll.lesson_date, ll.session, ll.period_no
+            FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026 AND ll.actual_teacher_id IS NOT NULL
+            GROUP BY ll.actual_teacher_id, ll.lesson_date, ll.session, ll.period_no
+            HAVING count(*) > 1
+        )
+        AND NOT EXISTS (
+            SELECT ll.room_id, ll.lesson_date, ll.session, ll.period_no
+            FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026 AND ll.room_id IS NOT NULL
+            GROUP BY ll.room_id, ll.lesson_date, ll.session, ll.period_no
+            HAVING count(*) > 1
+        )
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll
+            JOIN school_classes c ON c.id=ll.class_id
+            JOIN teacher_unavailability tu
+              ON tu.term_id=ll.term_id AND tu.teacher_id=ll.actual_teacher_id
+             AND tu.day_of_week=ll.day_of_week AND tu.session=ll.session AND tu.period_no=ll.period_no
+            WHERE c.year=2026
+        )
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll JOIN lesson_log_weeks w ON w.id=ll.week_id JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026 AND w.week_number <= 11 AND ll.status <> 'SIGNED'
+        )
+        AND (SELECT count(*) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.status='PENDING') = 16
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll JOIN lesson_log_weeks w ON w.id=ll.week_id JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026 AND ll.status='PENDING'
+              AND (w.week_number <> 13
+                   OR ll.lesson_date NOT IN (DATE '2026-11-27', DATE '2026-11-28')
+                   OR ll.signed_by IS NOT NULL OR ll.signed_at IS NOT NULL
+                   OR ll.lesson_title IS NOT NULL OR ll.comment IS NOT NULL OR ll.rating IS NOT NULL OR ll.absent_count <> 0)
+        )
+        AND (SELECT count(*) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.status='RECORDED') = 12
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll JOIN lesson_log_weeks w ON w.id=ll.week_id JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026 AND ll.status='RECORDED'
+              AND (w.week_number <> 13
+                   OR ll.lesson_title IS NULL OR ll.comment IS NULL OR ll.rating NOT IN ('A','B','C','D')
+                   OR ll.signed_by IS NOT NULL OR ll.signed_at IS NOT NULL)
+        )
+        AND (SELECT count(*) FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026 AND ll.status='SIGNED' AND ll.signed_by=ll.actual_teacher_id AND ll.signed_at IS NOT NULL AND ll.lesson_title IS NOT NULL AND ll.comment IS NOT NULL AND ll.rating IN ('A','B','C','D')) = 4219
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026 AND ll.kind IN ('SALUTE','HOMEROOM')
+              AND (ll.planned_title NOT LIKE '%HĐTN%' OR (ll.status <> 'PENDING' AND ll.lesson_title NOT LIKE '%HĐTN%'))
+        )
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026
+              AND ll.absent_count <> (SELECT count(*) FROM lesson_log_absences lla WHERE lla.lesson_log_id=ll.id)
+        )
+        AND (SELECT count(*) FROM lesson_log_absences lla JOIN lesson_logs ll ON ll.id=lla.lesson_log_id JOIN school_classes c ON c.id=ll.class_id WHERE c.year=2026) > 0
+        AND NOT EXISTS (
+            SELECT FROM lesson_logs ll
+            JOIN school_classes c ON c.id=ll.class_id
+            JOIN attendance_sessions ats ON ats.class_id=ll.class_id AND ats.session_date=ll.lesson_date AND ats.session_type=ll.session
+            JOIN attendance_records ar ON ar.session_id=ats.id AND ar.status IN ('EXCUSED_ABSENCE','UNEXCUSED_ABSENCE')
+            WHERE c.year=2026 AND ll.status <> 'PENDING'
+              AND (
+                  NOT EXISTS (
+                      SELECT 1 FROM lesson_log_absences lla
+                      WHERE lla.lesson_log_id=ll.id AND lla.student_id=ar.student_id AND lla.absence_status=ar.status
+                  )
+                  OR NOT EXISTS (
+                      SELECT 1 FROM lesson_log_synced_session_absences sa
+                      WHERE sa.session_id=ats.id AND sa.student_id=ar.student_id
+                  )
+              )
+        )
+        AND (SELECT count(*) FROM lesson_log_synced_session_absences sa JOIN attendance_sessions ats ON ats.id=sa.session_id JOIN school_classes c ON c.id=ats.class_id WHERE c.year=2026) > 0
+        AND (
+            SELECT count(*)
+            FROM lesson_log_absences lla
+            JOIN lesson_logs ll ON ll.id=lla.lesson_log_id
+            JOIN school_classes c ON c.id=ll.class_id
+            WHERE c.year=2026
+              AND NOT EXISTS (
+                  SELECT 1 FROM attendance_sessions ats
+                  JOIN attendance_records ar ON ar.session_id=ats.id
+                  WHERE ats.class_id=ll.class_id AND ats.session_date=ll.lesson_date AND ats.session_type=ll.session
+                    AND ar.student_id=lla.student_id AND ar.status IN ('EXCUSED_ABSENCE','UNEXCUSED_ABSENCE')
+              )
+              AND (
+                  SELECT count(*) FROM lesson_logs ll2
+                  WHERE ll2.class_id=ll.class_id AND ll2.lesson_date=ll.lesson_date AND ll2.session=ll.session
+                    AND ll2.status IN ('RECORDED','SIGNED')
+              ) >= 3
+              AND (
+                  SELECT count(*) FROM lesson_log_absences lla2
+                  JOIN lesson_logs ll2 ON ll2.id=lla2.lesson_log_id
+                  WHERE ll2.class_id=ll.class_id AND ll2.lesson_date=ll.lesson_date AND ll2.session=ll.session
+                    AND lla2.student_id=lla.student_id
+              ) = 1
+        ) >= 12
+        AND (SELECT count(*) FROM lesson_log_unlock_requests ur JOIN lesson_log_weeks w ON w.id=ur.week_id JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026) = 3
+        AND (SELECT count(*) FROM lesson_log_unlock_requests ur JOIN lesson_log_weeks w ON w.id=ur.week_id JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026 AND ur.status='PENDING' AND w.status='APPROVED') = 2
+        AND (SELECT count(*) FROM lesson_log_unlock_requests ur JOIN lesson_log_weeks w ON w.id=ur.week_id JOIN school_classes c ON c.id=w.class_id WHERE c.year=2026 AND ur.status='REJECTED' AND w.status='APPROVED') = 1
+    UNION ALL SELECT 'DL-20',
+        -- Kỳ thi tập trung V37: DS-KT-GK1-2026 (MIDTERM COMPLETED 02..07/11/2026, khớp 1-1 scores MIDTERM attempt=1)
+        -- & DS-KT-CK1-2026 (FINAL PLANNED 21..26/12/2026, score_value IS NULL); 1 khối/ca (<=7 phòng/ca <=12 phòng DS-P*),
+        -- SBD 100001..120168, <=24 HS/phòng (4x6 B01..B24), 2 giám thị/phòng (0 cùng môn mọi khối, 2 GT không cùng môn dạy, 0 trùng TKB/ca, chênh <=1 ca)
+        (SELECT count(*) FROM exam_sessions WHERE code LIKE 'DS-KT-%') = 2
+        AND EXISTS (
+            SELECT FROM exam_sessions
+            WHERE code='DS-KT-GK1-2026' AND exam_type='MIDTERM' AND status='COMPLETED'
+              AND start_date=DATE '2026-11-02' AND end_date=DATE '2026-11-07' AND max_students_per_room=24
+        )
+        AND EXISTS (
+            SELECT FROM exam_sessions
+            WHERE code='DS-KT-CK1-2026' AND exam_type='FINAL' AND status='PLANNED'
+              AND start_date=DATE '2026-12-21' AND end_date=DATE '2026-12-26' AND max_students_per_room=24
+        )
+        AND (SELECT count(*) FROM exam_schedules sch JOIN exam_sessions es ON es.id=sch.session_id WHERE es.code='DS-KT-GK1-2026') = 24
+        AND (SELECT count(*) FROM exam_schedules sch JOIN exam_sessions es ON es.id=sch.session_id WHERE es.code='DS-KT-CK1-2026') = 24
+        AND NOT EXISTS (
+            SELECT sch.session_id, sch.exam_date, sch.shift
+            FROM exam_schedules sch JOIN exam_sessions es ON es.id=sch.session_id
+            WHERE es.code LIKE 'DS-KT-%'
+            GROUP BY sch.session_id, sch.exam_date, sch.shift
+            HAVING count(DISTINCT sch.grade) > 1 OR count(*) > 1
+        )
+        AND NOT EXISTS (
+            SELECT sch.session_id, sch.exam_date, sch.shift
+            FROM exam_rooms er JOIN exam_schedules sch ON sch.id=er.schedule_id JOIN exam_sessions es ON es.id=er.session_id
+            WHERE es.code LIKE 'DS-KT-%'
+            GROUP BY sch.session_id, sch.exam_date, sch.shift
+            HAVING count(*) > 7 OR count(*) > 12 OR count(*) <> count(DISTINCT er.room_id)
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_sessions es CROSS JOIN (VALUES (10,'100001','100168'),(11,'110001','110168'),(12,'120001','120168')) AS g(grade,min_no,max_no)
+            WHERE es.code LIKE 'DS-KT-%'
+              AND (
+                  (SELECT count(*) FROM exam_registrations er WHERE er.session_id=es.id AND er.grade=g.grade) <> 168
+                  OR (SELECT min(er.registration_no) FROM exam_registrations er WHERE er.session_id=es.id AND er.grade=g.grade) <> g.min_no
+                  OR (SELECT max(er.registration_no) FROM exam_registrations er WHERE er.session_id=es.id AND er.grade=g.grade) <> g.max_no
+              )
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_rooms er
+            JOIN exam_sessions es ON es.id=er.session_id
+            JOIN rooms rm ON rm.id=er.room_id
+            WHERE es.code LIKE 'DS-KT-%'
+              AND (rm.code NOT LIKE 'DS-P%' OR rm.type <> 'CLASSROOM'
+                   OR er.max_capacity <> 24 OR er.seat_cols <> 4 OR er.seat_rows <> 6
+                   OR (SELECT count(*) FROM exam_candidates ec WHERE ec.exam_room_id=er.id) NOT BETWEEN 1 AND 24)
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_candidates ec JOIN exam_sessions es ON es.id=ec.session_id
+            WHERE es.code LIKE 'DS-KT-%'
+              AND (ec.seat_no NOT BETWEEN 1 AND 24
+                   OR ec.seat_row <> ((ec.seat_no - 1) / 4) + 1
+                   OR ec.seat_col <> ((ec.seat_no - 1) % 4) + 1
+                   OR ec.seat_label <> 'B' || lpad(ec.seat_no::text, 2, '0'))
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_candidates ec
+            JOIN exam_sessions es ON es.id=ec.session_id
+            JOIN exam_schedules sch ON sch.id=ec.schedule_id
+            LEFT JOIN assessments a
+              ON a.class_id=ec.class_id AND a.term_id=es.term_id AND a.subject_id=sch.subject_id
+             AND a.assessment_type='MIDTERM' AND a.ordinal=1
+            LEFT JOIN scores sc
+              ON sc.assessment_id=a.id AND sc.student_id=ec.student_id AND sc.attempt=1
+            WHERE es.code='DS-KT-GK1-2026'
+              AND (sc.id IS NULL
+                   OR ec.score_value IS DISTINCT FROM sc.value
+                   OR ec.comment_value IS DISTINCT FROM sc.comment_value
+                   OR ec.absence_reason IS DISTINCT FROM sc.absence_reason
+                   OR ec.attendance_status <> (CASE sc.absence_type WHEN 'EXCUSED' THEN 'EXCUSED' WHEN 'UNEXCUSED' THEN 'UNEXCUSED' ELSE 'PRESENT' END)
+                   OR ec.makeup_needed <> (sc.absence_type = 'EXCUSED')
+                   OR NOT ec.synced_to_gradebook)
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_candidates ec JOIN exam_sessions es ON es.id=ec.session_id
+            WHERE es.code='DS-KT-CK1-2026'
+              AND (ec.score_value IS NOT NULL OR ec.comment_value IS NOT NULL
+                   OR ec.attendance_status <> 'PRESENT' OR ec.makeup_needed OR ec.synced_to_gradebook)
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_rooms er JOIN exam_sessions es ON es.id=er.session_id
+            WHERE es.code LIKE 'DS-KT-%'
+              AND (
+                  (SELECT count(*) FROM exam_room_proctors erp WHERE erp.exam_room_id=er.id) <> 2
+                  OR (SELECT count(DISTINCT erp.teacher_id) FROM exam_room_proctors erp WHERE erp.exam_room_id=er.id) <> 2
+              )
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_room_proctors erp
+            JOIN exam_rooms er ON er.id=erp.exam_room_id
+            JOIN exam_schedules sch ON sch.id=er.schedule_id
+            JOIN exam_sessions es ON es.id=er.session_id
+            LEFT JOIN staff_profiles sp ON sp.user_id=erp.teacher_id
+            WHERE es.code LIKE 'DS-KT-%'
+              AND (
+                  sp.main_subject_id = sch.subject_id
+                  OR EXISTS (
+                      SELECT 1 FROM teaching_assignments ta JOIN classes c ON c.id=ta.class_id
+                      WHERE c.academic_year_id=es.academic_year_id
+                        AND ta.subject_id=sch.subject_id AND ta.teacher_id=erp.teacher_id
+                  )
+                  OR EXISTS (
+                      SELECT 1 FROM timetable_entries te
+                      JOIN timetable_versions tv ON tv.id=te.version_id
+                      JOIN timetable_periods tp ON tp.session=te.session AND tp.period_no=te.period_no
+                      WHERE tv.term_id=es.term_id AND tv.status='PUBLISHED'
+                        AND te.teacher_id=erp.teacher_id
+                        AND te.day_of_week=extract(isodow FROM sch.exam_date)::int
+                        AND te.session=(CASE WHEN sch.shift LIKE 'MORNING%' THEN 'MORNING' ELSE 'AFTERNOON' END)
+                        AND tp.start_time <= sch.end_time AND tp.end_time >= sch.start_time
+                  )
+              )
+        )
+        AND NOT EXISTS (
+            SELECT FROM exam_room_proctors erp1
+            JOIN exam_room_proctors erp2 ON erp2.exam_room_id=erp1.exam_room_id AND erp2.proctor_slot=2
+            JOIN exam_rooms er ON er.id=erp1.exam_room_id
+            JOIN exam_sessions es ON es.id=er.session_id
+            LEFT JOIN staff_profiles sp1 ON sp1.user_id=erp1.teacher_id
+            LEFT JOIN staff_profiles sp2 ON sp2.user_id=erp2.teacher_id
+            WHERE es.code LIKE 'DS-KT-%'
+              AND erp1.proctor_slot=1
+              AND (
+                  sp1.main_subject_id IS NOT DISTINCT FROM sp2.main_subject_id
+                  OR EXISTS (
+                      SELECT 1
+                      FROM teaching_assignments ta1
+                      JOIN classes c1 ON c1.id=ta1.class_id
+                      JOIN teaching_assignments ta2 ON ta2.subject_id=ta1.subject_id
+                      JOIN classes c2 ON c2.id=ta2.class_id
+                      WHERE c1.academic_year_id=es.academic_year_id
+                        AND c2.academic_year_id=es.academic_year_id
+                        AND ta1.teacher_id=erp1.teacher_id
+                        AND ta2.teacher_id=erp2.teacher_id
+                  )
+              )
+        )
+        AND NOT EXISTS (
+            SELECT sch.session_id, sch.exam_date, sch.shift, erp.teacher_id
+            FROM exam_room_proctors erp
+            JOIN exam_rooms er ON er.id=erp.exam_room_id
+            JOIN exam_schedules sch ON sch.id=er.schedule_id
+            JOIN exam_sessions es ON es.id=er.session_id
+            WHERE es.code LIKE 'DS-KT-%'
+            GROUP BY sch.session_id, sch.exam_date, sch.shift, erp.teacher_id
+            HAVING count(*) > 1
+        )
+        AND NOT EXISTS (
+            SELECT es.id
+            FROM exam_sessions es
+            WHERE es.code LIKE 'DS-KT-%'
+              AND (
+                  SELECT max(cnt) - min(cnt)
+                  FROM (
+                      SELECT sp.user_id, count(erp.exam_room_id) AS cnt
+                      FROM school_staff sp
+                      LEFT JOIN exam_room_proctors erp ON erp.teacher_id=sp.user_id
+                        AND erp.exam_room_id IN (SELECT id FROM exam_rooms WHERE session_id=es.id)
+                      WHERE sp.main_subject_id IS NOT NULL
+                      GROUP BY sp.user_id
+                  ) loads
+              ) > 1
         )
 )
 SELECT jsonb_build_object(

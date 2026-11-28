@@ -23,6 +23,80 @@ BEGIN
 END
 $reset_guard$;
 
+-- M8 cleanup (centralized exam sessions, seating, proctoring, lesson logs, synced absences & unlock requests)
+UPDATE exam_candidates SET entered_by = NULL WHERE entered_by IN (SELECT id FROM ds_old_users);
+DELETE FROM exam_room_proctors
+WHERE teacher_id IN (SELECT id FROM ds_old_users)
+   OR exam_room_id IN (
+       SELECT id FROM exam_rooms
+       WHERE room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%')
+          OR session_id IN (
+              SELECT id FROM exam_sessions
+              WHERE code LIKE 'DS-KT-%'
+                 OR academic_year_id IN (SELECT id FROM ds_year_map)
+                 OR created_by IN (SELECT id FROM ds_old_users)
+          )
+   );
+DELETE FROM exam_candidates
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR class_id IN (SELECT id FROM ds_old_classes)
+   OR exam_room_id IN (SELECT id FROM exam_rooms WHERE room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%'))
+   OR session_id IN (
+       SELECT id FROM exam_sessions
+       WHERE code LIKE 'DS-KT-%'
+          OR academic_year_id IN (SELECT id FROM ds_year_map)
+          OR created_by IN (SELECT id FROM ds_old_users)
+   );
+DELETE FROM exam_rooms
+WHERE room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%')
+   OR session_id IN (
+       SELECT id FROM exam_sessions
+       WHERE code LIKE 'DS-KT-%'
+          OR academic_year_id IN (SELECT id FROM ds_year_map)
+          OR created_by IN (SELECT id FROM ds_old_users)
+   );
+DELETE FROM exam_registrations
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR class_id IN (SELECT id FROM ds_old_classes)
+   OR session_id IN (
+       SELECT id FROM exam_sessions
+       WHERE code LIKE 'DS-KT-%'
+          OR academic_year_id IN (SELECT id FROM ds_year_map)
+          OR created_by IN (SELECT id FROM ds_old_users)
+   );
+DELETE FROM exam_schedules
+WHERE session_id IN (
+    SELECT id FROM exam_sessions
+    WHERE code LIKE 'DS-KT-%'
+       OR academic_year_id IN (SELECT id FROM ds_year_map)
+       OR created_by IN (SELECT id FROM ds_old_users)
+);
+DELETE FROM exam_sessions
+WHERE code LIKE 'DS-KT-%'
+   OR academic_year_id IN (SELECT id FROM ds_year_map)
+   OR created_by IN (SELECT id FROM ds_old_users);
+
+UPDATE lesson_log_unlock_requests SET reviewer_id = NULL WHERE reviewer_id IN (SELECT id FROM ds_old_users);
+DELETE FROM lesson_log_unlock_requests
+WHERE requester_id IN (SELECT id FROM ds_old_users)
+   OR week_id IN (SELECT id FROM lesson_log_weeks WHERE class_id IN (SELECT id FROM ds_old_classes))
+   OR lesson_log_id IN (SELECT id FROM lesson_logs WHERE class_id IN (SELECT id FROM ds_old_classes));
+DELETE FROM lesson_log_absences
+WHERE student_id IN (SELECT id FROM ds_old_users)
+   OR lesson_log_id IN (SELECT id FROM lesson_logs WHERE class_id IN (SELECT id FROM ds_old_classes));
+DELETE FROM lesson_log_synced_session_absences
+WHERE session_id IN (SELECT id FROM attendance_sessions WHERE class_id IN (SELECT id FROM ds_old_classes))
+   OR student_id IN (SELECT id FROM ds_old_users);
+UPDATE lesson_logs SET scheduled_teacher_id = NULL WHERE scheduled_teacher_id IN (SELECT id FROM ds_old_users);
+UPDATE lesson_logs SET actual_teacher_id = NULL WHERE actual_teacher_id IN (SELECT id FROM ds_old_users);
+UPDATE lesson_logs SET signed_by = NULL WHERE signed_by IN (SELECT id FROM ds_old_users);
+DELETE FROM lesson_logs
+WHERE class_id IN (SELECT id FROM ds_old_classes)
+   OR room_id IN (SELECT id FROM rooms WHERE code LIKE 'DS-%');
+UPDATE lesson_log_weeks SET approved_by = NULL WHERE approved_by IN (SELECT id FROM ds_old_users);
+UPDATE lesson_log_weeks SET reopened_by = NULL WHERE reopened_by IN (SELECT id FROM ds_old_users);
+DELETE FROM lesson_log_weeks WHERE class_id IN (SELECT id FROM ds_old_classes);
+
 -- M5 cleanup (exam bank attempts, assignments, exams, synthetic/demo-user questions, study-topic config)
 UPDATE qb_attempt_answers SET graded_by = NULL WHERE graded_by IN (SELECT id FROM ds_old_users);
 DELETE FROM qb_attempt_answers WHERE attempt_id IN (
