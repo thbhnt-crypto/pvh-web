@@ -1,10 +1,16 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { App as AntdApp, ConfigProvider } from 'antd';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { pvhTheme } from './theme/antdTheme';
 import { AuthProvider } from './context/AuthContext';
 import { PrivateRoute } from './components/auth/PrivateRoute';
+import {
+  LIBRARY_BASE,
+  LIBRARY_CANONICAL_BASE,
+  LIBRARY_LEGACY_DEV_BASE,
+  libraryPath,
+} from './features/thu-vien/constants';
 
 // Layouts
 import { AppShell } from './components/layout/AppShell';
@@ -14,8 +20,11 @@ import { SchoolSiteRedirect } from './components/layout/SchoolSiteRedirect';
 // Public Pages — trang chủ, giới thiệu, tin tức, tuyển sinh, liên hệ, thư viện công khai do trang chính
 // phan-van-hon-local phục vụ (xem vite.config.ts); React chỉ còn trang nộp hồ sơ một cửa.
 const ProceduresPage = React.lazy(() => import('./pages/ProceduresPage').then(m => ({ default: m.ProceduresPage })));
-// Thư viện số React mới (đang phát triển, thay /thu-vien-so/ khi đạt kiểm tra).
+// Thư viện số React (gốc đường dẫn lấy từ LIBRARY_BASE).
 const LibraryRoutes = React.lazy(() => import('./features/thu-vien/LibraryRoutes').then(m => ({ default: m.LibraryRoutes })));
+const LibraryLegacyBaseRedirect = React.lazy(() =>
+  import('./features/thu-vien/LibraryRoutes').then(m => ({ default: m.LibraryLegacyBaseRedirect })),
+);
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 // Auth Pages
@@ -38,6 +47,7 @@ const GradesPage = React.lazy(() => import('./pages/portal/GradesPage').then(m =
 const StudentTranscriptPage = React.lazy(() => import('./features/diem/StudentTranscriptPage').then(m => ({ default: m.StudentTranscriptPage })));
 const TimetablePage = React.lazy(() => import('./features/tkb/TimetablePage').then(m => ({ default: m.TimetablePage })));
 const SubjectDepartmentPage = React.lazy(() => import('./features/to-chuyen-mon/SubjectDepartmentPage').then(m => ({ default: m.SubjectDepartmentPage })));
+const ExamBankRoutes = React.lazy(() => import('./features/ngan-hang-de/ExamBankRoutes').then(m => ({ default: m.ExamBankRoutes })));
 const ContentPage = React.lazy(() => import('./pages/portal/ContentPage').then(m => ({ default: m.ContentPage })));
 const LibraryPage = React.lazy(() => import('./pages/LibraryPage').then(m => ({ default: m.LibraryPage })));
 const RequestsPage = React.lazy(() => import('./pages/portal/RequestsPage').then(m => ({ default: m.RequestsPage })));
@@ -70,13 +80,28 @@ export const App: React.FC = () => {
               <Route index element={<SchoolSiteRedirect to="/" />} />
               <Route path="/gioi-thieu" element={<SchoolSiteRedirect to="/gioi-thieu/c/99749" />} />
               <Route path="/tin-tuc" element={<SchoolSiteRedirect to="/tin-tuc-su-kien/c/99750" />} />
-              <Route path="/thu-vien" element={<SchoolSiteRedirect to="/thu-vien-so/" />} />
+              <Route
+                path="/thu-vien"
+                element={
+                  LIBRARY_BASE === LIBRARY_CANONICAL_BASE ? (
+                    <Navigate to={libraryPath('/')} replace />
+                  ) : (
+                    <SchoolSiteRedirect to="/thu-vien-so/" />
+                  )
+                }
+              />
               <Route path="/tuyen-sinh" element={<SchoolSiteRedirect to="/tuyen-sinh-lop-10/c/99766" />} />
               <Route path="/lien-he" element={<SchoolSiteRedirect to="/lienhe" />} />
               <Route path="/" element={<AppShell />}>
                 <Route path="dich-vu-cong" element={<ProceduresPage />} />
               </Route>
-              <Route path="/thu-vien-moi/*" element={<LibraryRoutes />} />
+              <Route path={`${LIBRARY_BASE}/*`} element={<LibraryRoutes />} />
+              {LIBRARY_BASE !== LIBRARY_LEGACY_DEV_BASE && (
+                <Route
+                  path={`${LIBRARY_LEGACY_DEV_BASE}/*`}
+                  element={<LibraryLegacyBaseRedirect />}
+                />
+              )}
 
               {/* Public Auth Routes */}
               <Route path="/login" element={<LoginPage />} />
@@ -136,6 +161,7 @@ export const App: React.FC = () => {
                 <Route path="/portal/so-diem" element={<GradesPage />} />
                 <Route path="/portal/hoc-ba" element={<StudentTranscriptPage />} />
                 <Route path="/portal/hoc-ba/:studentId" element={<StudentTranscriptPage />} />
+                <Route path="/portal/ngan-hang-de/*" element={<ExamBankRoutes />} />
                 <Route path="/portal/noi-dung" element={<PrivateRoute requiredRoles={['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong']}><ContentPage /></PrivateRoute>} />
                 <Route path="/portal/bai-tap" element={<LearningPage />} />
                 <Route path="/portal/doan-truong" element={<YouthPage />} />

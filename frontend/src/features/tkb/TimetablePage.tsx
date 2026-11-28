@@ -313,18 +313,24 @@ export const TimetablePage: React.FC = () => {
               versionDetailQuery.error) as Error)?.message ?? 'Vui lòng kiểm tra kết nối và thử lại.'
           }
           action={
-            <Button
-              size="small"
-              onClick={() => {
-                void yearsQuery.refetch();
-                void termsQuery.refetch();
-                void configQuery.refetch();
-                void versionsQuery.refetch();
-                void versionDetailQuery.refetch();
-              }}
-            >
-              Thử lại
-            </Button>
+            <Space size={6}>
+              <Button size="small" onClick={() => window.history.back()}>
+                Quay lại
+              </Button>
+              <Button
+                size="small"
+                type="primary"
+                onClick={() => {
+                  void yearsQuery.refetch();
+                  void termsQuery.refetch();
+                  void configQuery.refetch();
+                  void versionsQuery.refetch();
+                  void versionDetailQuery.refetch();
+                }}
+              >
+                Thử lại
+              </Button>
+            </Space>
           }
         />
       )}

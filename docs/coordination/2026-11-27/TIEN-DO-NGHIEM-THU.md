@@ -1,6 +1,6 @@
 # Tiến độ theo tiêu chí Kế hoạch 3 (Claude cập nhật sau mỗi lần gộp mốc)
 
-Cập nhật: 2026-11-28 07:20 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
+Cập nhật: 2026-11-28 08:30 · Nguồn: báo cáo mốc trong `reports/`, test trên master, kiểm tra dữ liệu `thptphanvanhon_demo`.
 
 Ký hiệu: ✅ đạt (đã kiểm trên master) · 🟡 một phần / đạt sơ bộ, còn phải kiểm khi nghiệm thu · 🔧 đang làm · ⬜ chưa bắt đầu.
 Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cuối (Kế hoạch 4), có ảnh minh chứng.
@@ -11,14 +11,14 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | TH-01 | ✅ | 5173 hiện trang chính và `/thu-vien-so/` của bạn; chạy bằng một lệnh `native-demo.ps1` | CLAUDE-0a |
 | TH-02 | ✅ | `docs/baseline/2026-11-27`: JSON API + ảnh | CLAUDE-0a |
 | TH-03 | 🟡 | **Trang chính:** 9 API sang Java, khớp 35/35. **Thư viện:** API Java `/api/v1/library/*` đã gộp (AGY-BE-M4), đối chiếu Python ↔ Java 38/38; Claude thử đọc EPUB/SGK/PDF/bìa qua Java đạt. Giao diện React đã gọi API Java (AGY-M4, Claude xem network: mọi lời gọi `/api/v1/library/*` 200) | còn chuyển hẳn: CLAUDE-M5 |
-| TH-04 | 🟡 | Ảnh trang chính sau khi chuyển khớp bản chuẩn; thư viện chưa chuyển nên chưa so | đợt 5 |
+| TH-04 | 🟡 | Trang chính khớp bản chuẩn; thư viện React đã chuyển — so ảnh từng trang ở AGY-M6 | AGY-M6 |
 | TH-05 | 🟡 | Tin tự động đã chạy trong Java (CODEX-M2, đã sửa TLS báo Tuổi Trẻ); còn kiểm "10 chuyên mục có tin trong 10 phút" khi nghiệm thu | CODEX-M2 · đợt 6 |
 | TH-06 | 🟡 | Một tài khoản dùng cho cả thư viện, mượn/đọc sách số: cần backend thư viện Java (V33) | đợt 4–5 |
 | TH-07 | 🟡 | Vai trò `thu_thu` quản trị thư viện, bỏ tài khoản admin riêng của thư viện cũ | đợt 4–5 |
 | TH-08 | 🟡 | Hỏi đáp Liên hệ + mã chống spam đã sang Java (V24); còn kiểm tay khi nghiệm thu | CODEX-M1/M2 |
-| TH-09 | 🟡 | **Giao diện React đủ 24 trang tại `/thu-vien-moi/` (AGY-M1, đã gộp).** Còn: dữ liệu vẫn lấy từ Python; trang chính vẫn trỏ `/thu-vien-so/` cũ; chưa chuyển hẳn | AGY-M1 · đợt 5 |
-| TH-10 | ⬜ | Kiểm gói source không chứa sqlite/.env/admin-access | đợt 6 |
-| TH-11 | ⬜ | Tắt Node, tắt giao diện Python mà vẫn chạy đủ | đợt 5 (CLAUDE-M5) |
+| TH-09 | 🟡 | **Đã chuyển hẳn (CLAUDE-M5):** thư viện React tại `/thu-vien-so/*`, dữ liệu qua Java; còn ảnh minh chứng đủ trang (AGY-M6) | AGY-M6 |
+| TH-10 | 🔧 | AGY-BE-M6 Phần D đang làm script kiểm gói source | AGY-BE-M6 |
+| TH-11 | 🟡 | **Đã tắt Node 8800 + Python 5180 trên bản chính** (CLAUDE-M5); Claude kiểm: trang chính, thư viện, EPUB/SGK/PDF/bìa vẫn chạy; 0 file nội dung sách. Còn ảnh minh chứng (AGY-M6) | AGY-M6 |
 | TH-12 | ✅ | Trang chính hiện "Xin chào…" theo `/api/v1/auth/me` | AGY-M2 |
 
 ## Phân quyền (PQ)
@@ -64,8 +64,11 @@ Mọi mục chỉ thành **đạt chính thức** khi qua đợt nghiệm thu cu
 | DL-10..11 | ✅ | Bản chính: verify đạt; Claude kiểm độc lập 0 bản trùng lượt, 0 người 2 thẻ, late_days 311/311 khớp |
 
 ## Tóm tắt
-- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 42 (lõi đã gộp, còn giao diện ngân hàng đề AGY-M5 / chuyển hẳn thư viện / kiểm khi nghiệm thu) · ⬜ 3 (TH-10, TH-11, DT-03).
+- Trên 61 tiêu chí KH3: ✅ 16 · 🟡 43 (đã làm xong phần lõi; còn ảnh minh chứng / kiểm khi nghiệm thu ở đợt 6) · 🔧 1 (TH-10, AGY-BE-M6) · ⬜ 1 (DT-03 cần thầy cô).
 - **Thư viện:** giao diện React **đã xong**; **chưa xong** phần dữ liệu chuyển sang Java, chuyển hẳn khỏi `/thu-vien-so/`, và mượn sách giấy/thẻ.
+
+## Dữ liệu bản chính (V35, 07:30)
+DL-01..18 đạt: 504 HS đang học, 336 đã tốt nghiệp, 52 cán bộ, 252 PH, 142.477 dòng điểm, 696 tiết TKB, 300 đầu sách/1.000 bản, 562 thẻ, 420 lượt mượn giấy, 600 lượt mượn số, 17.054 câu VNHSGE, 32 đề GV, 1.512 lượt làm bài.
 
 ## Lỗi phát hiện và đã sửa
 - **2026-11-28 04:05, cầu thư viện chặn POST qua 5173** (`d3b2e89`): từ lúc tích hợp, chat, đăng ký/đăng nhập, mượn sách và lưu vị trí đọc của `/thu-vien-so/` bị 403 khi mở qua 127.0.0.1:5173; các API GET vẫn chạy bình thường. Kiểm tra parity trước đó chỉ phủ GET nên không bắt được. Đã sửa và thử lại. **Đợt nghiệm thu phải thử cả thao tác POST** (chat, đăng ký, đăng nhập, mượn, lưu vị trí) qua 5173, không chỉ GET.

@@ -1,10 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthContext, type AuthContextType } from '@/context/authContextInstance';
 import { HeroSlideshow } from './components/HeroSlideshow';
-import { LibraryRoutes } from './LibraryRoutes';
+import {
+  LIBRARY_BASE,
+  LIBRARY_CANONICAL_BASE,
+  libraryPath,
+  resolveLegacyLibraryNextPath,
+} from './constants';
+import { LibraryLegacyBaseRedirect, LibraryRoutes } from './LibraryRoutes';
 import {
   foldVietnamese,
   getBookAuthor,
@@ -144,7 +150,7 @@ function renderLibrary(initialPath: string, authOverrides: Partial<AuthContextTy
       <AuthContext.Provider value={createAuthValue(authOverrides)}>
         <MemoryRouter initialEntries={[initialPath]}>
           <Routes>
-            <Route path="/thu-vien-moi/*" element={<LibraryRoutes />} />
+            <Route path={`${LIBRARY_BASE}/*`} element={<LibraryRoutes />} />
           </Routes>
         </MemoryRouter>
       </AuthContext.Provider>
@@ -152,7 +158,7 @@ function renderLibrary(initialPath: string, authOverrides: Partial<AuthContextTy
   );
 }
 
-describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
+describe(`Thư viện số React — AGY-M1..M5 (${LIBRARY_BASE}/*)`, () => {
   beforeEach(() => {
     cleanup();
     vi.restoreAllMocks();
@@ -228,15 +234,15 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
       failures: [],
     });
 
-    renderLibrary('/thu-vien-moi/');
+    renderLibrary(libraryPath('/'));
     expect(screen.getByRole('link', { name: /Đăng nhập/i })).toHaveAttribute(
       'href',
-      '/login?redirect=%2Fthu-vien-moi%2F',
+      `/login?redirect=${encodeURIComponent(libraryPath('/'))}`,
     );
     expect(screen.getByRole('link', { name: 'Cổng trường' })).toHaveAttribute('href', '/');
 
     cleanup();
-    renderLibrary('/thu-vien-moi/', {
+    renderLibrary(libraryPath('/'), {
       isAuthenticated: true,
       status: 'authenticated',
       user: {
@@ -265,14 +271,14 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
       cached: false,
     });
 
-    renderLibrary('/thu-vien-moi/tra-cuu-truc-tuyen');
+    renderLibrary(libraryPath('tra-cuu-truc-tuyen'));
 
     await waitFor(() => {
       expect(screen.getByText('2 sách')).toBeInTheDocument();
     });
     expect(screen.getByRole('link', { name: 'Ong Mật và Voi Con' })).toHaveAttribute(
       'href',
-      '/thu-vien-moi/sach/43445',
+      libraryPath('sach/43445'),
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Family and Friends/i }));
@@ -290,7 +296,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
       publisher: 'StoryWeaver',
     });
 
-    renderLibrary('/thu-vien-moi/sach/17727');
+    renderLibrary(libraryPath('sach/17727'));
 
     await waitFor(() => {
       expect(
@@ -302,7 +308,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
   });
 
   it('trang Hướng dẫn chuyển 4 bước và lọc chủ đề tiếng Việt không dấu', () => {
-    renderLibrary('/thu-vien-moi/huong-dan');
+    renderLibrary(libraryPath('huong-dan'));
 
     const step2Tab = screen.getByRole('tab', { name: /Mượn và mở/i });
     fireEvent.click(step2Tab);
@@ -326,7 +332,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
       delivery: 'metadata-and-page-images-on-demand',
     });
 
-    renderLibrary('/thu-vien-moi/sach-giao-khoa');
+    renderLibrary(libraryPath('sach-giao-khoa'));
 
     await waitFor(() => {
       expect(screen.getByText(/18 sách lớp 10/)).toBeInTheDocument();
@@ -345,7 +351,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
       delivery: 'on-demand-streaming',
     });
 
-    renderLibrary('/thu-vien-moi/tai-lieu-thpt');
+    renderLibrary(libraryPath('tai-lieu-thpt'));
 
     await waitFor(() => {
       expect(screen.getByText('2 học liệu')).toBeInTheDocument();
@@ -361,10 +367,10 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
   it('trang Sách của tôi hiển thị đúng trạng thái chưa đăng nhập và Thẻ & sách của tôi khi đã đăng nhập (AGY-M4 Part D)', async () => {
     expect(libraryApi.getLibraryApiPrefix()).toBe('/api/v1/library');
 
-    renderLibrary('/thu-vien-moi/app');
+    renderLibrary(libraryPath('app'));
     expect(
       screen.getByRole('link', { name: 'Đăng nhập bằng tài khoản trường' }),
-    ).toHaveAttribute('href', '/login?redirect=%2Fthu-vien-moi%2Fapp');
+    ).toHaveAttribute('href', `/login?redirect=${encodeURIComponent(libraryPath('app'))}`);
 
     cleanup();
     vi.spyOn(schoolLibraryApi, 'getMyOverview').mockResolvedValue({
@@ -406,7 +412,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
       digitalLoans: [],
     });
 
-    renderLibrary('/thu-vien-moi/app', {
+    renderLibrary(libraryPath('app'), {
       isAuthenticated: true,
       status: 'authenticated',
       user: {
@@ -455,7 +461,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
 
     const cleanupReader = mountOpenBookReader(container, {
       bookId: 17727,
-      apiPrefix: '/thu-vien-so/api',
+      apiPrefix: '/api/v1/library',
     });
 
     await waitFor(() => {
@@ -508,7 +514,7 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
 
     const cleanupReader = mountTextbookReader(root, {
       bookId: '939855100',
-      apiPrefix: '/thu-vien-so/api',
+      apiPrefix: '/api/v1/library',
     });
 
     await waitFor(() => {
@@ -602,5 +608,34 @@ describe('Thư viện số React — AGY-M1 (/thu-vien-moi/*)', () => {
 
     cleanupReader();
     container.remove();
+  });
+
+  it('chuyển hướng /thu-vien-moi/* sang LIBRARY_CANONICAL_BASE giữ nguyên query/hash và ánh xạ đủ alias cũ (AGY-M5 Part A)', () => {
+    function Probe() {
+      const loc = useLocation();
+      return <div data-testid="loc">{`${loc.pathname}${loc.search}${loc.hash}`}</div>;
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/thu-vien-moi/sach/43445?keyword=toan#top']}>
+        <Routes>
+          <Route
+            path="/thu-vien-moi/*"
+            element={<LibraryLegacyBaseRedirect targetBase={LIBRARY_CANONICAL_BASE} />}
+          />
+          <Route path="*" element={<Probe />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('loc')).toHaveTextContent(
+      '/thu-vien-so/sach/43445?keyword=toan#top',
+    );
+
+    expect(
+      resolveLegacyLibraryNextPath('?tiep=%2Fthu-vien-so%2Fdoc%2F17727', LIBRARY_CANONICAL_BASE),
+    ).toBe('/thu-vien-so/doc-sach/17727');
+    expect(
+      resolveLegacyLibraryNextPath('?next=%2Fthu-vien-so%2Ftai-khoan', LIBRARY_CANONICAL_BASE),
+    ).toBe('/thu-vien-so/app');
   });
 });

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchResourcesCatalog, foldVietnamese, getResourceCoverUrl } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 
 export const LibraryResourcesPage: React.FC = () => {
@@ -56,9 +57,9 @@ export const LibraryResourcesPage: React.FC = () => {
         <h1 className="tv-page-heading">Học liệu tham khảo THPT</h1>
 
         <nav className="school-resource-tabs" aria-label="Kho tài nguyên">
-          <Link to="/thu-vien-moi/sach-giao-khoa">Sách giáo khoa 10–12</Link>
-          <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">Sách tiếng Việt</Link>
-          <Link to="/thu-vien-moi/tai-lieu-thpt" aria-current="page">
+          <Link to={libraryPath('sach-giao-khoa')}>Sách giáo khoa 10–12</Link>
+          <Link to={libraryPath('tra-cuu-truc-tuyen')}>Sách tiếng Việt</Link>
+          <Link to={libraryPath('tai-lieu-thpt')} aria-current="page">
             Học liệu THPT
           </Link>
         </nav>
@@ -132,7 +133,7 @@ export const LibraryResourcesPage: React.FC = () => {
                 {filteredItems.map(item => (
                   <Link
                     key={item.id}
-                    to={`/thu-vien-moi/tai-lieu-thpt/${item.id}`}
+                    to={libraryPath(`tai-lieu-thpt/${item.id}`)}
                     className="school-resource-card"
                   >
                     <div className="school-resource-cover">

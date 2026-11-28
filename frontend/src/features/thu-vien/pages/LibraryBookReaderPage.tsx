@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '@/context/useAuth';
+import { libraryPath } from '../constants';
 import {
   getBookAuthor,
   getLibraryApiPrefix,
@@ -41,7 +42,7 @@ export const LibraryBookReaderPage: React.FC = () => {
         <div className="tv-container">
           <p className="tv-alert">
             Mã sách không hợp lệ.{' '}
-            <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">Quay lại tra cứu</Link>
+            <Link to={libraryPath('tra-cuu-truc-tuyen')}>Quay lại tra cứu</Link>
           </p>
         </div>
       </div>
@@ -52,8 +53,8 @@ export const LibraryBookReaderPage: React.FC = () => {
     <div className="tv-opac-page">
       <div className="tv-container">
         <div className="tv-detail-topbar">
-          <Link to={`/thu-vien-moi/sach/${bookId}`}>Thông tin sách</Link>
-          <Link to="/thu-vien-moi/app" className="tv-link-primary">
+          <Link to={libraryPath(`sach/${bookId}`)}>Thông tin sách</Link>
+          <Link to={libraryPath('app')} className="tv-link-primary">
             Sách của tôi
           </Link>
         </div>

@@ -17,6 +17,7 @@ import {
 } from 'antd';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { UnifiedErrorAlert } from '@/components/common/UnifiedErrorState';
 import { profileApi } from './api';
 import {
   formatProfileDate,
@@ -67,24 +68,14 @@ export const StaffProfileDetailPage: React.FC = () => {
   if (detailQuery.error || !detailQuery.data) {
     return (
       <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-        <Alert
-          type="error"
-          showIcon
-          message="Không có quyền truy cập hoặc không tìm thấy hồ sơ cán bộ"
-          description={
-            detailQuery.error instanceof Error
-              ? detailQuery.error.message
-              : 'Hồ sơ cán bộ nằm ngoài phạm vi phân quyền của tài khoản hiện tại.'
-          }
-          action={
-            <Button size="small" onClick={() => void detailQuery.refetch()}>
-              Thử lại
-            </Button>
-          }
+        <UnifiedErrorAlert
+          title="Không có quyền truy cập hoặc không tìm thấy hồ sơ cán bộ"
+          error={detailQuery.error}
+          fallbackDescription="Hồ sơ cán bộ nằm ngoài phạm vi phân quyền của tài khoản hiện tại."
+          backPath="/portal/ho-so-can-bo"
+          backLabel="Quay lại danh sách"
+          onRetry={() => void detailQuery.refetch()}
         />
-        <Link to="/portal/ho-so-can-bo">
-          <Button icon={<ArrowLeft size={16} />}>Quay lại danh sách cán bộ</Button>
-        </Link>
       </Space>
     );
   }

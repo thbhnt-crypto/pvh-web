@@ -6,6 +6,7 @@ import {
   getResourceCoverUrl,
   getResourcePdfUrl,
 } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 
 export const LibraryResourceDetailPage: React.FC<{ reading?: boolean }> = ({
@@ -31,7 +32,7 @@ export const LibraryResourceDetailPage: React.FC<{ reading?: boolean }> = ({
     <div className="tv-opac-page">
       <div className="tv-container">
         <nav className="school-breadcrumb" aria-label="Đường dẫn học liệu THPT">
-          <Link to="/thu-vien-moi/tai-lieu-thpt">Học liệu THPT</Link>
+          <Link to={libraryPath('tai-lieu-thpt')}>Học liệu THPT</Link>
           <span>›</span>
           <span>{item ? item.title : 'Chi tiết học liệu'}</span>
         </nav>
@@ -41,7 +42,7 @@ export const LibraryResourceDetailPage: React.FC<{ reading?: boolean }> = ({
         {!resourcesQuery.isLoading && !item && (
           <div className="tv-alert">
             Không tìm thấy học liệu.{' '}
-            <Link to="/thu-vien-moi/tai-lieu-thpt">Quay lại danh mục học liệu THPT</Link>
+            <Link to={libraryPath('tai-lieu-thpt')}>Quay lại danh mục học liệu THPT</Link>
           </div>
         )}
 
@@ -66,7 +67,7 @@ export const LibraryResourceDetailPage: React.FC<{ reading?: boolean }> = ({
             </p>
 
             <div className="tv-detail-actions" style={{ marginBottom: 16 }}>
-              <Link to={`/thu-vien-moi/tai-lieu-thpt/${item.id}`} className="tv-btn-outline">
+              <Link to={libraryPath(`tai-lieu-thpt/${item.id}`)} className="tv-btn-outline">
                 Thông tin tài liệu
               </Link>
               <a href={getResourcePdfUrl(item.id, true)} className="tv-btn-primary">
@@ -117,7 +118,7 @@ export const LibraryResourceDetailPage: React.FC<{ reading?: boolean }> = ({
 
                 <div className="tv-detail-actions">
                   <Link
-                    to={`/thu-vien-moi/tai-lieu-thpt/${item.id}/doc`}
+                    to={libraryPath(`tai-lieu-thpt/${item.id}/doc`)}
                     className="tv-btn-primary"
                   >
                     Đọc tài liệu

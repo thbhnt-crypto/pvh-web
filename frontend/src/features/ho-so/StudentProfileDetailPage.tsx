@@ -24,6 +24,7 @@ import {
 } from 'antd';
 import { ArrowLeft, Edit3, Plus, ShieldAlert, Trash2, Users } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { UnifiedErrorAlert } from '@/components/common/UnifiedErrorState';
 import { profileApi } from './api';
 import { StudentAffairsTab } from './StudentAffairsTab';
 import {
@@ -133,24 +134,14 @@ export const StudentProfileDetailPage: React.FC = () => {
   if (detailQuery.error || !detailQuery.data) {
     return (
       <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-        <Alert
-          type="error"
-          showIcon
-          message="Không có quyền truy cập hoặc không tìm thấy hồ sơ"
-          description={
-            detailQuery.error instanceof Error
-              ? detailQuery.error.message
-              : 'Hồ sơ học sinh nằm ngoài phạm vi phân quyền của tài khoản hiện tại.'
-          }
-          action={
-            <Button size="small" onClick={() => void detailQuery.refetch()}>
-              Thử lại
-            </Button>
-          }
+        <UnifiedErrorAlert
+          title="Không có quyền truy cập hoặc không tìm thấy hồ sơ học sinh"
+          error={detailQuery.error}
+          fallbackDescription="Hồ sơ học sinh nằm ngoài phạm vi phân quyền của tài khoản hiện tại."
+          backPath="/portal/ho-so-hoc-sinh"
+          backLabel="Quay lại danh sách"
+          onRetry={() => void detailQuery.refetch()}
         />
-        <Link to="/portal/ho-so-hoc-sinh">
-          <Button icon={<ArrowLeft size={16} />}>Quay lại danh sách học sinh</Button>
-        </Link>
       </Space>
     );
   }

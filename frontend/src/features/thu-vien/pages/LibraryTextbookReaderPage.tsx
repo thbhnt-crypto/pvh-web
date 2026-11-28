@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '@/context/useAuth';
 import { getLibraryApiPrefix } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 import { mountTextbookReader } from '../legacy/textbookReader';
 import '../styles/textbooks.css';
@@ -35,7 +36,7 @@ export const LibraryTextbookReaderPage: React.FC = () => {
         <div className="tv-container">
           <p className="tv-alert">
             Mã sách giáo khoa chưa hợp lệ.{' '}
-            <Link to="/thu-vien-moi/sach-giao-khoa">Quay lại danh mục SGK</Link>
+            <Link to={libraryPath('sach-giao-khoa')}>Quay lại danh mục SGK</Link>
           </p>
         </div>
       </div>
@@ -53,9 +54,9 @@ export const LibraryTextbookReaderPage: React.FC = () => {
           tabIndex={-1}
         >
           <nav className="school-breadcrumb" aria-label="Đường dẫn đọc sách giáo khoa">
-            <Link to="/thu-vien-moi/sach-giao-khoa">Sách giáo khoa THPT</Link>
+            <Link to={libraryPath('sach-giao-khoa')}>Sách giáo khoa THPT</Link>
             <span>›</span>
-            <Link to={`/thu-vien-moi/sach-giao-khoa/${id}`}>Thông tin sách</Link>
+            <Link to={libraryPath(`sach-giao-khoa/${id}`)}>Thông tin sách</Link>
           </nav>
 
           <h1 id="textbook-reader-title">Đọc sách giáo khoa</h1>

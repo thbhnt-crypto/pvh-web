@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LoginForm } from '../components/auth/LoginForm';
 import { resolveSafeRedirect } from '../features/ho-so/loginRedirectUtils';
+import { libraryPath } from '../features/thu-vien/constants';
 import { useAuth } from '../context/useAuth';
 import type { Principal } from '../types/auth';
 
@@ -55,13 +56,17 @@ describe('LoginForm ?redirect= & Open Redirect prevention (Part C)', () => {
   });
 
   it('accepts valid internal paths and query strings in resolveSafeRedirect', () => {
-    expect(resolveSafeRedirect('?redirect=%2Fthu-vien-moi%2Ftra-cuu-truc-tuyen%3Fq%3Dtoan')).toBe(
-      '/thu-vien-moi/tra-cuu-truc-tuyen?q=toan'
+    const targetCatalog = `${libraryPath('tra-cuu-truc-tuyen')}?q=toan`;
+    expect(resolveSafeRedirect(`?redirect=${encodeURIComponent(targetCatalog)}`)).toBe(
+      targetCatalog
+    );
+    expect(resolveSafeRedirect('?redirect=%2Fthu-vien-so%2Ftra-cuu-truc-tuyen%3Fq%3Dtoan')).toBe(
+      '/thu-vien-so/tra-cuu-truc-tuyen?q=toan'
     );
     expect(resolveSafeRedirect('?redirect=%2Fportal%2Fso-diem%3Ftab%3Dmine')).toBe('/portal/so-diem?tab=mine');
     expect(resolveSafeRedirect('?redirect=%2F')).toBe('/');
-    expect(resolveSafeRedirect('', { pathname: '/thu-vien-moi/sgk', search: '?grade=12' })).toBe(
-      '/thu-vien-moi/sgk?grade=12'
+    expect(resolveSafeRedirect('', { pathname: libraryPath('sgk'), search: '?grade=12' })).toBe(
+      `${libraryPath('sgk')}?grade=12`
     );
   });
 
@@ -76,8 +81,9 @@ describe('LoginForm ?redirect= & Open Redirect prevention (Part C)', () => {
   });
 
   it('navigates back to internal library page after login when ?redirect= is valid', async () => {
+    const targetSgk = libraryPath('sgk');
     render(
-      <MemoryRouter initialEntries={['/login?redirect=%2Fthu-vien-moi%2Fsgk']}>
+      <MemoryRouter initialEntries={[`/login?redirect=${encodeURIComponent(targetSgk)}`]}>
         <Routes>
           <Route path="/login" element={<LoginForm />} />
           <Route path="*" element={<LocationProbe />} />
@@ -90,7 +96,7 @@ describe('LoginForm ?redirect= & Open Redirect prevention (Part C)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Đăng nhập/i }));
 
     await waitFor(() => {
-      expect(screen.getByTestId('location-probe')).toHaveTextContent('/thu-vien-moi/sgk');
+      expect(screen.getByTestId('location-probe')).toHaveTextContent(targetSgk);
     });
   });
 

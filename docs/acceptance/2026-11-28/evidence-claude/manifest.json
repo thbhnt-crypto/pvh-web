@@ -1,0 +1,133 @@
+[
+  {
+    "file": "TH-11_01_khach_1440_trang-chinh-khi-da-tat-node.png",
+    "url": "http://127.0.0.1:5173/",
+    "viewport": "1440x900",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:36:47.306Z",
+    "sha256": "61e4230d25a5f4e3e9f596e1c45e945bbf825e4f2e4a26026bc6531c256cb9ce",
+    "apiCalls": [
+      "/api/v1/auth/me",
+      "/api/home",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthong-bao%2Fke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027%2Fct%2F99765%2F581387",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fy-te%2Fke-hoach-phong-chong-ngo-doc-thuc-pham-va-dam-bao-ve-sinh-an-toan-thuc-pham-nam%2Fct%2F100673%2F581385",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthong-bao%2Fke-hoach-xet-tang-giai-thuong-vo-truong-toan-nam-2026%2Fct%2F99765%2F581379",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fky-yeu-thpt-phan-van-hon%2Ftap-the-su-pham-nha-truong-nam-hoc-2026-2027%2Fctfull%2F99807%2F571936",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthu-tuc-hanh-chinh%2Fthong-bao-ve-huong-dan-ho-so-thu-tuc-chuyen-truong-xin-hoc-lai-bao-luu-ket-qua%2Fct%2F99808%2F576682",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthu-tuc-hanh-chinh%2Fthong-bao-quy-trinh-xin-phep-vang-hoc-tre-hoc-nam-hoc-2026-2027%2Fct%2F99808%2F575987",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Ffacebook-thpt-phan-van-hon%2Fkenh-thong-tin-chinh-thuc-truong-thpt-phan-van-hon%2Fct%2F99811%2F578128",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Flich-hoat-dong-thang%2Fke-hoach-cong-tac-quy-iv-nam-2026%2Fct%2F99964%2F578127",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Flich-tiep-cong-dan%2Fthong-bao-lich-tiep-cong-dan-thang-10-nam-2026%2Fct%2F100309%2F578126",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Flich-hoat-dong-thang%2Fke-hoach-cong-tac-thang-9-nam-2026%2Fctfull%2F99964%2F575527"
+    ]
+  },
+  {
+    "file": "TH-11_02_khach_1440_chuyen-muc-gioi-thieu.png",
+    "url": "http://127.0.0.1:5173/gioi-thieu/c/99749",
+    "viewport": "1440x900",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:36:52.058Z",
+    "sha256": "28fd536dd9ecc502e92d671fc86f8e9b01653a85d5598f390a17e4852871a661",
+    "apiCalls": [
+      "/api/category?url=%2Fgioi-thieu%2Fc%2F99749",
+      "/api/v1/auth/me",
+      "/api/home",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthong-bao%2Fke-hoach-to-chuc-doi-thoai-voi-hoc-sinh-lan-1-nam-hoc-2026-2027%2Fct%2F99765%2F581387",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fy-te%2Fke-hoach-phong-chong-ngo-doc-thuc-pham-va-dam-bao-ve-sinh-an-toan-thuc-pham-nam%2Fct%2F100673%2F581385",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthong-bao%2Fke-hoach-xet-tang-giai-thuong-vo-truong-toan-nam-2026%2Fct%2F99765%2F581379",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fky-yeu-thpt-phan-van-hon%2Ftap-the-su-pham-nha-truong-nam-hoc-2026-2027%2Fct%2F99807%2F571936",
+      "/api/source-photo?article=https%3A%2F%2Fthptphanvanhon.hcm.edu.vn%2Fthanh-lap-truong%2Fquyet-dinh-ve-viec-thanh-lap-truong-trung-hoc-pho-thong-phan-van-hon-truc-thuoc%2Fct%2F99762%2F570122"
+    ]
+  },
+  {
+    "file": "TH-09_01_khach_1440_thu-vien-react-trang-chu.png",
+    "url": "http://127.0.0.1:5173/thu-vien-so/",
+    "viewport": "1440x900",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:36:56.731Z",
+    "sha256": "63fd3e8690143335f6e865d98b6e8bfde3a4aa302058fb2122ba03d2a0aebd26",
+    "apiCalls": [
+      "/api/v1/auth/csrf",
+      "/api/v1/auth/me",
+      "/api/v1/library/library/catalog",
+      "/api/v1/library/textbooks/catalog?grade=10&collection=thong-nhat",
+      "/api/v1/library/textbooks/catalog?grade=11&collection=thong-nhat",
+      "/api/v1/library/textbooks/catalog?grade=12&collection=thong-nhat",
+      "/api/v1/library/resources/catalog",
+      "/api/v1/library/news",
+      "/api/v1/library/library/books/17625/cover",
+      "/api/v1/library/library/books/17627/cover",
+      "/api/v1/library/library/books/17601/cover",
+      "/api/v1/library/library/books/17747/cover"
+    ]
+  },
+  {
+    "file": "TH-09_02_khach_1440_thu-vien-tra-cuu-bia-qua-java.png",
+    "url": "http://127.0.0.1:5173/thu-vien-so/tra-cuu-truc-tuyen",
+    "viewport": "1440x900",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:37:01.318Z",
+    "sha256": "1047a53622105a4465a0a04de651e55e40cc5ddd413b975e49693b5d416d2b22",
+    "apiCalls": [
+      "/api/v1/auth/csrf",
+      "/api/v1/auth/me",
+      "/api/v1/library/library/catalog",
+      "/api/v1/library/physical/titles?page=0&size=8",
+      "/api/v1/library/library/books/43445/cover",
+      "/api/v1/library/library/books/43443/cover",
+      "/api/v1/library/library/books/43444/cover",
+      "/api/v1/library/library/books/43446/cover",
+      "/api/v1/library/library/books/43447/cover"
+    ]
+  },
+  {
+    "file": "TH-09_03_khach_390_thu-vien-react-dien-thoai.png",
+    "url": "http://127.0.0.1:5173/thu-vien-so/",
+    "viewport": "390x844",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:37:05.877Z",
+    "sha256": "dc69a254e2b5e94e039157c91dd920ec309c3920951f47909b5735d7f57ab3de",
+    "apiCalls": [
+      "/api/v1/auth/csrf",
+      "/api/v1/auth/me",
+      "/api/v1/library/library/catalog",
+      "/api/v1/library/textbooks/catalog?grade=10&collection=thong-nhat",
+      "/api/v1/library/textbooks/catalog?grade=11&collection=thong-nhat",
+      "/api/v1/library/textbooks/catalog?grade=12&collection=thong-nhat",
+      "/api/v1/library/resources/catalog",
+      "/api/v1/library/news",
+      "/api/v1/library/library/books/17625/cover",
+      "/api/v1/library/library/books/17627/cover"
+    ]
+  },
+  {
+    "file": "TH-09_04_khach_1440_thu-vien-moi-chuyen-sang-thu-vien-so.png",
+    "url": "http://127.0.0.1:5173/thu-vien-so/tra-cuu-truc-tuyen",
+    "viewport": "1440x900",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:37:10.382Z",
+    "sha256": "255ca44e705b7905785f665af0290139ee069b6942d859064217064e8159f51f",
+    "apiCalls": [
+      "/api/v1/auth/csrf",
+      "/api/v1/auth/me",
+      "/api/v1/library/library/catalog",
+      "/api/v1/library/physical/titles?page=0&size=8",
+      "/api/v1/library/library/books/43445/cover",
+      "/api/v1/library/library/books/43443/cover",
+      "/api/v1/library/library/books/43444/cover",
+      "/api/v1/library/library/books/43446/cover",
+      "/api/v1/library/library/books/43447/cover"
+    ]
+  },
+  {
+    "file": "TH-11_03_khach_1440_trang-thai-thu-vien-java.png",
+    "url": "http://127.0.0.1:5173/api/v1/library/status",
+    "viewport": "1440x500",
+    "role": "khach",
+    "timestamp": "2026-11-28T01:37:14.647Z",
+    "sha256": "5cae0f15b4283b29cbdd10aee20fda1eccd4cbef7b0e509b2ef4f0aec7ed9b03",
+    "apiCalls": [
+      "/api/v1/library/status"
+    ]
+  }
+]

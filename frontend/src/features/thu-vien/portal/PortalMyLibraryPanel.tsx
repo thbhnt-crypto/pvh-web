@@ -16,6 +16,7 @@ import {
 } from 'antd';
 import { BookOpen, IdCard, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { libraryPath } from '../constants';
 import {
   CARD_STATUS_COLORS,
   CARD_STATUS_LABELS,
@@ -130,7 +131,7 @@ export const PortalMyLibraryPanel: React.FC = () => {
           </Space>
         }
         extra={
-          <Link to="/thu-vien-moi/">
+          <Link to={libraryPath('/')}>
             <Button size="small" type="primary" ghost icon={<BookOpen size={14} />}>
               Mở Thư viện số &amp; SGK trực tuyến
             </Button>
@@ -371,7 +372,7 @@ export const PortalMyLibraryPanel: React.FC = () => {
                 key: 'read',
                 width: 120,
                 render: (_, dl) => (
-                  <Link to={`/thu-vien-moi/doc-sach/${dl.postId}`}>
+                  <Link to={libraryPath(`doc-sach/${dl.postId}`)}>
                     <Button size="small" type="primary">
                       Đọc tiếp
                     </Button>

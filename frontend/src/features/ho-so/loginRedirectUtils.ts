@@ -1,15 +1,25 @@
-const REACT_ROUTE_PREFIXES = [
-  '/portal',
-  '/admin',
-  '/ho-so',
-  '/thu-vien-moi',
-  '/dich-vu-cong',
-  '/dang-ky-phu-huynh',
-  '/quen-mat-khau',
-  '/dat-lai-mat-khau',
-  '/xac-thuc-email',
-  '/doi-mat-khau-bat-buoc',
-];
+import {
+  LIBRARY_BASE,
+  LIBRARY_CANONICAL_BASE,
+  LIBRARY_LEGACY_DEV_BASE,
+} from '../thu-vien/constants';
+
+const REACT_ROUTE_PREFIXES = Array.from(
+  new Set([
+    '/portal',
+    '/admin',
+    '/ho-so',
+    LIBRARY_BASE,
+    LIBRARY_LEGACY_DEV_BASE,
+    LIBRARY_CANONICAL_BASE,
+    '/dich-vu-cong',
+    '/dang-ky-phu-huynh',
+    '/quen-mat-khau',
+    '/dat-lai-mat-khau',
+    '/xac-thuc-email',
+    '/doi-mat-khau-bat-buoc',
+  ]),
+);
 
 function isSafeInternalPath(candidate: string | null | undefined): candidate is string {
   if (!candidate) return false;

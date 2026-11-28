@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { BookOpen, Download } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { libraryPath } from '../constants';
 import {
   fetchBookDetail,
   getBookAuthor,
@@ -56,7 +57,7 @@ export const LibraryBookDetailPage: React.FC = () => {
       await schoolLibraryApi.borrowDigitalBook(book.postId);
       void queryClient.invalidateQueries({ queryKey: ['thu-vien', 'my-overview'] });
       void queryClient.invalidateQueries({ queryKey: ['thu-vien', 'digital-loans'] });
-      navigate(`/thu-vien-moi/doc-sach/${book.postId}`);
+      navigate(libraryPath(`doc-sach/${book.postId}`));
     } catch (error) {
       setFeedback(formatLibraryBusinessError(error));
     } finally {
@@ -107,7 +108,7 @@ export const LibraryBookDetailPage: React.FC = () => {
         <div className="tv-container">
           <div className="tv-alert">
             Mã sách không hợp lệ.{' '}
-            <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">Quay lại tra cứu</Link>.
+            <Link to={libraryPath('tra-cuu-truc-tuyen')}>Quay lại tra cứu</Link>.
           </div>
         </div>
       </div>
@@ -118,8 +119,8 @@ export const LibraryBookDetailPage: React.FC = () => {
     <div className="tv-opac-page">
       <div className="tv-container">
         <div className="tv-detail-topbar">
-          <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">Quay lại kết quả tra cứu</Link>
-          <Link to="/thu-vien-moi/app" className="tv-link-primary">
+          <Link to={libraryPath('tra-cuu-truc-tuyen')}>Quay lại kết quả tra cứu</Link>
+          <Link to={libraryPath('app')} className="tv-link-primary">
             Sách của tôi
           </Link>
         </div>
@@ -131,7 +132,7 @@ export const LibraryBookDetailPage: React.FC = () => {
             {detailQuery.error instanceof Error
               ? detailQuery.error.message
               : 'Không tìm thấy sách.'}{' '}
-            <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">Tra cứu lại</Link>
+            <Link to={libraryPath('tra-cuu-truc-tuyen')}>Tra cứu lại</Link>
           </div>
         )}
 
@@ -188,7 +189,7 @@ export const LibraryBookDetailPage: React.FC = () => {
                     </button>
 
                     <Link
-                      to={`/thu-vien-moi/doc-sach/${book.postId}`}
+                      to={libraryPath(`doc-sach/${book.postId}`)}
                       className="tv-btn-outline"
                     >
                       <BookOpen size={16} aria-hidden="true" />
