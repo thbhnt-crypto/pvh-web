@@ -1,4 +1,4 @@
-# Hướng dẫn rà soát (dành cho bạn, 11:00 ngày 28/11/2026)
+# Hướng dẫn rà soát (dành cho bạn, 11:30 ngày 28/11/2026)
 
 Mở tất cả qua **một địa chỉ**: http://127.0.0.1:5173 — bản chính chỉ còn Java (8080) + PostgreSQL + giao diện; **Node 8800 và Python 5180 đã tắt**.
 Mật khẩu chung các tài khoản `demo_school_*`: **`Demo@2026`** (dữ liệu giả lập, không phải người thật).
