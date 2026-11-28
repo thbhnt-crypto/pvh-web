@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-11-28T02:37:11.441Z",
+  "generatedAt": "2026-11-28T03:48:42.024Z",
   "baseUrl": "http://127.0.0.1:5173",
   "viewport": "1440x900",
+  "dataset": "demo_school_* (504 active students, 12 classes, 52 staff)",
   "totalSteps": 12,
-  "totalDurationSeconds": 160.5,
+  "totalDurationSeconds": 163.9,
   "chapters": [
     {
       "step": 1,
@@ -11,107 +12,107 @@
       "role": "Khách vãng lai",
       "title": "Cổng thông tin nhà trường, Tin tự động, Hỏi đáp & Thư viện số mở",
       "file": "DEMO-01.webm",
-      "durationSeconds": 20.3,
-      "sizeBytes": 9742656
+      "durationSeconds": 18.9,
+      "sizeBytes": 8472568
     },
     {
       "step": 2,
       "code": "DEMO-02",
       "role": "Quản trị kỹ thuật (Admin)",
-      "title": "Quản lý tài khoản & Phân tách quyền: Admin kỹ thuật không đọc được điểm học sinh",
+      "title": "Quản lý tài khoản nhà trường & Phân tách quyền: Admin kỹ thuật không đọc được dữ liệu học tập",
       "file": "DEMO-02.webm",
-      "durationSeconds": 13.6,
-      "sizeBytes": 3831272
+      "durationSeconds": 13.3,
+      "sizeBytes": 3641204
     },
     {
       "step": 3,
       "code": "DEMO-03",
-      "role": "Hiệu trưởng",
-      "title": "Bảng điều khiển Ban Giám hiệu: Sĩ số 504 học sinh, Chuyên cần, Phổ điểm & Kế hoạch 8 tổ",
+      "role": "Hiệu trưởng (Đỗ Khánh Chi)",
+      "title": "Bảng điều khiển Ban Giám hiệu: Sĩ số 504 học sinh, 12 lớp, Chuyên cần, Phổ điểm & Kế hoạch 8 tổ",
       "file": "DEMO-03.webm",
-      "durationSeconds": 11.2,
-      "sizeBytes": 2621833
+      "durationSeconds": 11,
+      "sizeBytes": 2873506
     },
     {
       "step": 4,
       "code": "DEMO-04",
-      "role": "Giáo vụ",
-      "title": "Xếp Thời khóa biểu tự động cho 12 lớp (0 vi phạm cứng), khóa tiết & trình duyệt",
+      "role": "Giáo vụ (Huỳnh Hữu Bảo)",
+      "title": "Xếp Thời khóa biểu tự động cho 12 lớp (0 vi phạm cứng), khóa tiết cố định & trình BGH duyệt",
       "file": "DEMO-04.webm",
-      "durationSeconds": 11.3,
-      "sizeBytes": 4479268
+      "durationSeconds": 11.4,
+      "sizeBytes": 4534249
     },
     {
       "step": 5,
       "code": "DEMO-05",
-      "role": "Giáo viên bộ môn",
-      "title": "Sổ điểm Thông tư 22: Nhập điểm đánh giá & điểm thi bù, tự động tính lại ĐTBmhk",
+      "role": "Giáo viên bộ môn Toán (Đỗ Ngọc Anh)",
+      "title": "Sổ điểm Thông tư 22: Cột ĐĐGtx + Chuyên đề (CĐ), Vắng có phép & Điểm thi bù Giữa kỳ (L2)",
       "file": "DEMO-05.webm",
-      "durationSeconds": 11.7,
-      "sizeBytes": 2848507
+      "durationSeconds": 19.5,
+      "sizeBytes": 5118260
     },
     {
       "step": 6,
       "code": "DEMO-06",
-      "role": "Giáo viên chủ nhiệm",
-      "title": "Tổng kết lớp, Chốt xếp loại Rèn luyện, Danh hiệu thi đua & Xem học bạ lớp chủ nhiệm",
+      "role": "Giáo viên chủ nhiệm 12A1 (Nguyễn Hồng Thảo)",
+      "title": "Tổng kết lớp 12A1, Chốt xếp loại Rèn luyện, Nhận xét GVCN & Tra cứu Học bạ lớp chủ nhiệm",
       "file": "DEMO-06.webm",
-      "durationSeconds": 11.3,
-      "sizeBytes": 4193324
+      "durationSeconds": 12.8,
+      "sizeBytes": 3698861
     },
     {
       "step": 7,
       "code": "DEMO-07",
-      "role": "Hiệu trưởng",
-      "title": "Học bạ THPT 3 năm (Khối 10–11–12), Ký duyệt số Hiệu trưởng & Xuất bản in A4 chuẩn mẫu",
+      "role": "Hiệu trưởng (Đỗ Khánh Chi)",
+      "title": "Học bạ THPT 3 năm học sinh lớp 12 (2 năm cũ đã ký số) & Xuất bản in A4 chuẩn mẫu",
       "file": "DEMO-07.webm",
-      "durationSeconds": 10.6,
-      "sizeBytes": 4834372
+      "durationSeconds": 10.7,
+      "sizeBytes": 4742212
     },
     {
       "step": 8,
       "code": "DEMO-08",
-      "role": "Tổ trưởng chuyên môn",
-      "title": "Quản lý Tổ Toán: Kiểm duyệt Kế hoạch chuyên môn, Biên bản sinh hoạt tổ & Duyệt đề chia sẻ",
+      "role": "Tổ trưởng Tổ Toán (Đỗ Ngọc Anh)",
+      "title": "Quản lý Tổ Toán: Kế hoạch chuyên môn, 6 Biên bản họp định kỳ (TT32) & Duyệt đề GV chia sẻ",
       "file": "DEMO-08.webm",
-      "durationSeconds": 13.6,
-      "sizeBytes": 4834740
+      "durationSeconds": 13.3,
+      "sizeBytes": 5190999
     },
     {
       "step": 9,
       "code": "DEMO-09",
-      "role": "Học sinh",
-      "title": "Học sinh xem Thời khóa biểu, Sổ điểm cá nhân, Làm đề trắc nghiệm tự chấm & Đăng ký mượn sách",
+      "role": "Học sinh 12A1 (Mai Khánh My)",
+      "title": "Học sinh xem Thời khóa biểu 12A1, Điểm cá nhân, Làm đề trắc nghiệm tự chấm & Đăng ký mượn sách giấy",
       "file": "DEMO-09.webm",
-      "durationSeconds": 18.3,
-      "sizeBytes": 6029870
+      "durationSeconds": 16.9,
+      "sizeBytes": 5934847
     },
     {
       "step": 10,
       "code": "DEMO-10",
-      "role": "Thủ thư",
-      "title": "Quầy Thủ thư: Duyệt yêu cầu mượn, Giao nhận sách, Theo dõi quá hạn & Khóa thẻ vi phạm",
+      "role": "Thủ thư (Huỳnh Thanh Thảo)",
+      "title": "Quầy Thủ thư: Duyệt yêu cầu mượn, Giao sách mã vạch, Theo dõi quá hạn & Chặn thẻ bị khóa (TV-03)",
       "file": "DEMO-10.webm",
-      "durationSeconds": 17.1,
-      "sizeBytes": 3865379
+      "durationSeconds": 14.6,
+      "sizeBytes": 4591653
     },
     {
       "step": 11,
       "code": "DEMO-11",
-      "role": "Phụ huynh",
-      "title": "Phụ huynh theo dõi Điểm số, Chuyên cần, Thời khóa biểu của con & Gửi đơn xin phép trực tuyến",
+      "role": "Phụ huynh (con Đỗ Đức Bảo — 12A1)",
+      "title": "Phụ huynh theo dõi Hồ sơ, Điểm số, Thời khóa biểu của con & Gửi đơn xin phép trực tuyến",
       "file": "DEMO-11.webm",
-      "durationSeconds": 14.7,
-      "sizeBytes": 4153276
+      "durationSeconds": 14.8,
+      "sizeBytes": 4219285
     },
     {
       "step": 12,
       "code": "DEMO-12",
       "role": "Tổng kết nghiệm thu",
-      "title": "Đối chiếu số liệu CSDL \"Trường thật\" (V1–V35) & Kết quả Bộ kiểm thử toàn hệ thống",
+      "title": "Đối chiếu số liệu CSDL Trường thật 504 học sinh (V1–V35) & Kết quả Kiểm thử toàn hệ thống",
       "file": "DEMO-12.webm",
-      "durationSeconds": 6.8,
-      "sizeBytes": 1490941
+      "durationSeconds": 6.7,
+      "sizeBytes": 1477985
     }
   ]
 }
