@@ -25,8 +25,8 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 | [AGY-BE-M6](tasks/AGY-BE-M6.md) ✅ | AGY-BE | **Đợt 6 backend**: kiểm thử API & phân quyền tự động (14 vai trò × đối tượng KH4), kiểm tra dữ liệu, NF-01..06, sao lưu/khôi phục, cài máy mới, TH-10; sửa lỗi | AGY-BE-M5 | ĐÃ GỘP (314/314, API 260/0, NF đạt, cài máy mới đạt, 15 lỗi sửa) |
 | [AGY-M5](tasks/AGY-M5.md) ✅ | AGY | **Đợt 5 giao diện**: chuẩn bị chuyển hẳn thư viện (một hằng gốc, bảng ánh xạ route, bỏ file tĩnh Python); UI ngân hàng đề; e2e xuyên suốt NV-01..08 + 14 vai trò | AGY-M4, EXAMBANK-API | ĐÃ GỘP (99/99, e2e 21/21 trên 8080, 132 ảnh) |
 | [AGY-M6](tasks/AGY-M6.md) ✅ | AGY | **Đợt 6 giao diện**: nghiệm thu KH4 — CRUD giao diện 32 đối tượng, mọi trang 1440/390, Edge+Chrome, TH-04, TH-11, NV-01..08, thư viện ảnh + gallery, kiểm tra chéo | AGY-M5, CLAUDE-M5 | ĐÃ GỘP (Edge 34/34, Chrome 13/13, 478 ảnh, 12 video trường thật) |
-| [AGY-BE-M7](tasks/AGY-BE-M7.md) | AGY-BE | **Nhập/xuất Excel**: sổ điểm (xuất + nhập có xem trước), tổng kết lớp, TKB, sách giấy, quá hạn/thống kê; DT-03 tính tay 5 HS | khóa sổ vòng 2 | **ĐÃ GIAO** (hạn 14:30) |
-| [AGY-M7](tasks/AGY-M7.md) | AGY | Giao diện nhập/xuất Excel + e2e kiểm nội dung file | IMPORT-EXPORT-API | **ĐÃ GIAO** (hạn 14:30) |
+| [AGY-BE-M7](tasks/AGY-BE-M7.md) | AGY-BE | **Nhập/xuất Excel**: sổ điểm (xuất + nhập có xem trước), tổng kết lớp, TKB, sách giấy, quá hạn/thống kê; DT-03 tính tay 5 HS | khóa sổ vòng 2 | **XONG — Claude QC đạt 28/11 14:08** |
+| [AGY-M7](tasks/AGY-M7.md) | AGY | Giao diện nhập/xuất Excel + e2e kiểm nội dung file | IMPORT-EXPORT-API | **XONG — Claude QC đạt 28/11 14:08** |
 | CLAUDE-M5 ✅ | Claude | Thư viện React tại /thu-vien-so/*, trang chính HTML do frontend phục vụ, tắt Node 8800 + Python 5180 | AGY-M5 A | XONG (15/15 đường dẫn; đọc sách qua Java khi đã tắt Python) |
 | CLAUDE-M1 | Claude | ~~V24 + mở `/api/v1/portal/**` + `app.portal.news-sync.enabled`~~ (đã gộp); tiếp: giai đoạn 1 (V25 vai trò/quyền, lọc menu, sửa 403/404) | — | ĐANG LÀM |
 
@@ -34,8 +34,8 @@ Mỗi bên nhận một mốc gồm nhiều phần, tự làm trọn, commit t�
 ## Hàng đợi mốc (đã duyệt, giao lần lượt sau khi mốc trước gộp)
 | Thứ tự | Mốc (AGY-BE / AGY) | Nội dung | Kế hoạch | Hạn dự kiến |
 |---|---|---|---|---|
-| 1 | M7 | Nhập/xuất Excel + DT-03 | KH5 #0 | 14:30 (đang làm) |
-| 2 | MAI | **Trợ lý AI chạy được** (dữ liệu theo quyền + quy chế + Gemini `gemini-4-hydrogen` tùy chọn) | KH5 ★ | 16:00 |
+| 1 | M7 | Nhập/xuất Excel + DT-03 | KH5 #0 | **XONG 14:08** |
+| 2 | MAI | **Trợ lý AI chạy được** (dữ liệu theo quyền + quy chế + Gemini `gemini-4-hydrogen` tùy chọn) | KH5 ★ | **Gộp 15:40; đang sửa MAI-R2 (10 lỗi Claude) hạn 16:40** |
 | 3 | M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | KH5 #1–2 | 17:30 |
 | 4 | M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | KH5 #3–6 | 19:00 |
 | 5 | M10 | Tuyển sinh lớp 10 + xếp lớp (K1, K2); kết chuyển năm học | KH6 mức 1 | +2,5 giờ |
@@ -83,3 +83,5 @@ Theo thứ tự giai đoạn của Kế hoạch 1 mục 6. Claude tạo migratio
 - 28/11 11:00 — Gộp AGY-M6 + AGY-BE-M6 + bản sửa sau kiểm tra chéo; dọn dữ liệu thử; nạp lại sạch (DL-01..18). **Khóa sổ nghiệm thu: 60/61 ĐẠT, 1 cần thầy cô (DT-03).** Toàn bộ kế hoạch KH1–KH4 hoàn thành (slide bỏ theo người dùng).
 - 28/11 13:05 — Người dùng yêu cầu bổ sung nhập/xuất Excel. Giao AGY-BE-M7 + AGY-M7 (hạn 14:30).
 - 28/11 13:35 — Người dùng duyệt KH6 (kèm K1/K2 kết nối tuyển sinh) và giao Claude chia việc cho Antigravity. Lập hàng đợi M7 → MAI → M8 → M9 → M10–M13 → NT-6.
+- 28/11 14:08 — Gộp M7 (BE 322/322, FE 111/111). Claude kiểm độc lập trên bản chính: xuất sổ điểm 11A1 Toán → nhập lại không đổi điểm (md5 trùng); sửa 1 ô → đúng 1 ô cập nhật; điểm 11 bị chặn; token sai 400 PREVIEW_MISMATCH; HS xuất 403; TKB toàn trường + quá hạn xuất được; nhập sách 2 bản → mã vạch TVB-xxxx-001/002, gửi lại 409 ALREADY_IMPORTED. Xóa sách KT-, nạp lại sạch DL-01..18 đạt. Chuyển MAI.
+- 28/11 15:45 — Gộp MAI (BE 324/324, FE 115/115, lint 0 lỗi). Claude kiểm 34 câu/7 vai trò trên bản chính: đúng phạm vi + quy chế nguyên văn; 10 lỗi (mã HS sang Gemini, đếm 429 gấp đôi, IP sau proxy, chuyên cần sai, gợi ý BGH không trả lời, 'hôm nay dạy tiết nào', thứ tự lịch, tầng 2 lạc đề, LaTeX/mã thô) → AGY-BE MAI-R2 hạn 16:40. Giao AGY-M8; M8 lùi 18:15.

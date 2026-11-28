@@ -90,3 +90,13 @@ Ghi chú: số "190" ở `/api/status` chỉ đếm sách mở GDL; SGK lấy th
 1. Ngưỡng xếp loại học tập/rèn luyện, danh hiệu theo TT22 và thay đổi nếu có của Thông tư 89/2026.
 2. Bảng tính tay 5 HS mẫu (DT-03).
 3. Cột ĐĐGtx của **cụm chuyên đề học tập** đặt ở học kỳ nào (mặc định cả HK1 và HK2; đổi được trong `grading_rules`).
+
+## KH5 + KH6 (cập nhật 28/11 14:35)
+| Mốc | Nội dung | Giao diện (AGY) | Backend/dữ liệu (AGY-BE) | Claude QC | Trạng thái |
+|---|---|---|---|---|---|
+| M7 | Nhập/xuất Excel + DT-03 | ✅ 111/111 | ✅ 322/322 | ✅ khứ hồi, 409, nạp lại DL-01..18 | **XONG 14:08** |
+| MAI | Trợ lý AI 3 tầng + Gemini | 🟡 đã commit 2 lần (14:23) | 🟡 đang code (Gemini client, tra cứu quy chế, test tích hợp — chưa commit) | ⏳ hợp đồng duyệt 14:09 kèm 6 điều kiện | hạn 16:00 |
+| M8 | Sổ đầu bài + báo giảng; kỳ thi tập trung | ⬜ | ⬜ | ⬜ | hạn 17:30 |
+| M9 | Y tế; khoản thu; CSVC; thông báo đa kênh | ⬜ | ⬜ | ⬜ | hạn 19:00 |
+| M10–M13 | KH6 chu trình năm học (12 phân hệ) | ⬜ | ⬜ | ⬜ | theo KH6 |
+| NT-6 | Ảnh minh chứng lại + kiểm thử CSDL | ⬜ | ⬜ | ⬜ | sau M13 |
