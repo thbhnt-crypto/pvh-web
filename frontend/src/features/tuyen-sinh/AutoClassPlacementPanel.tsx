@@ -149,8 +149,15 @@ export const AutoClassPlacementPanel: React.FC<AutoClassPlacementPanelProps> = (
     (applicationsQuery.data ?? []).filter((a) => a.status === 'DA_NHAP_HOC').length;
 
   // Điều kiện duyệt #3: Sĩ số mỗi lớp <= 45 HS, chênh lệch <= 2 HS, không còn unassigned
+  const normalizedServerBlockers: PlacementBlocker[] = (
+    (plan?.blockers ?? []) as Array<string | PlacementBlocker>
+  ).map((b, idx) =>
+    typeof b === 'string'
+      ? { code: `SERVER_BLOCKER_${idx}`, message: b }
+      : b
+  );
   const blockers: PlacementBlocker[] = [
-    ...(plan?.blockers ?? []),
+    ...normalizedServerBlockers,
     ...(oversizedClasses.length > 0
       ? oversizedClasses.map((c) => ({
           code: 'CLASS_OVER_45',

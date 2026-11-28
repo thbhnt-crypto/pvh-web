@@ -248,8 +248,13 @@ export function formatDateVi(isoOrDate: string | null | undefined): string {
 
 export function formatDateTimeVi(iso: string | null | undefined): string {
   if (!iso) return '—';
-  const parsed = new Date(iso);
-  if (Number.isNaN(parsed.getTime())) return iso;
+  const trimmed = iso.trim();
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (dateOnly) {
+    return `${dateOnly[3]}/${dateOnly[2]}/${dateOnly[1]}`;
+  }
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return trimmed;
   return parsed.toLocaleString('vi-VN', {
     day: '2-digit',
     month: '2-digit',

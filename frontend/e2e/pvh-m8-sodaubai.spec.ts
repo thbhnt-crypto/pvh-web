@@ -204,9 +204,18 @@ test.describe.serial('AGY-M8 Track A — Sổ đầu bài điện tử & Lịch 
         const curTerm = terms.find((t) => t.isCurrent === true) ?? terms[0];
         const curTermId = Number(curTerm?.id ?? 0);
 
+        const weeksRes = await fetchJsonInPage(
+          page,
+          `/api/v1/lesson-logs/weeks?termId=${curTermId}`
+        );
+        const weeks = extractDataList(weeksRes.body, ['weeks', 'items']);
+        const curWeek =
+          weeks.find((w) => w.isCurrent === true) ?? weeks[weeks.length - 1];
+        const curWeekNumber = Number(curWeek?.weekNumber ?? 13);
+
         const myLessonsRes = await fetchJsonInPage(
           page,
-          `/api/v1/lesson-logs/my-lessons?termId=${curTermId}&weekNumber=12`
+          `/api/v1/lesson-logs/my-lessons?termId=${curTermId}&weekNumber=${curWeekNumber}`
         );
         const rawLessons = extractDataList(myLessonsRes.body, [
           'entries',
@@ -216,13 +225,13 @@ test.describe.serial('AGY-M8 Track A — Sổ đầu bài điện tử & Lịch 
         ]);
         const targetRaw =
           rawLessons.find((item) => !item.weekLocked && !item.locked) ?? rawLessons[0];
-        expect(targetRaw, 'Phải có tiết dạy trong tuần 12 cho GVBM 0001').toBeDefined();
+        expect(targetRaw, `Phải có tiết dạy trong tuần ${curWeekNumber} cho GVBM 0001`).toBeDefined();
 
         const targetId = Number(targetRaw.id ?? targetRaw.entryId);
         teardownState.modifiedEntries.push({
           entryId: targetId,
           termId: curTermId,
-          weekNumber: Number(targetRaw.weekNumber ?? 12),
+          weekNumber: Number(targetRaw.weekNumber ?? curWeekNumber),
           classId: Number(targetRaw.classId ?? 0),
           lessonDate: String(targetRaw.lessonDate ?? targetRaw.date ?? ''),
           dayOfWeek: Number(targetRaw.dayOfWeek ?? 1),
@@ -270,7 +279,7 @@ test.describe.serial('AGY-M8 Track A — Sổ đầu bài điện tử & Lịch 
         // Chọn từ gợi ý PPCT nếu có, hoặc nhập bài dạy theo PPCT
         const ppctSelect = modal.getByLabel('Chọn bài dạy theo phân phối chương trình');
         if ((await ppctSelect.count()) > 0) {
-          await ppctSelect.click();
+          await ppctSelect.first().click();
           const dropdown = page
             .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')
             .last();
@@ -405,9 +414,18 @@ test.describe.serial('AGY-M8 Track A — Sổ đầu bài điện tử & Lịch 
         const terms = extractDataList(termsRes.body, ['items']);
         const curTermId = Number((terms.find((t) => t.isCurrent === true) ?? terms[0])?.id ?? 0);
 
+        const weeksRes3 = await fetchJsonInPage(
+          page,
+          `/api/v1/lesson-logs/weeks?termId=${curTermId}`
+        );
+        const weeks3 = extractDataList(weeksRes3.body, ['weeks', 'items']);
+        const curWeek3 =
+          weeks3.find((w) => w.isCurrent === true) ?? weeks3[weeks3.length - 1];
+        const curWeekNumber3 = Number(curWeek3?.weekNumber ?? 13);
+
         const statsRes = await fetchJsonInPage(
           page,
-          `/api/v1/lesson-logs/stats?termId=${curTermId}&weekNumber=12`
+          `/api/v1/lesson-logs/stats?termId=${curTermId}&weekNumber=${curWeekNumber3}`
         );
         const approvals = extractDataList(statsRes.body, ['weekApprovals', 'approvals', 'byClass']);
         const openRow =
@@ -421,7 +439,7 @@ test.describe.serial('AGY-M8 Track A — Sổ đầu bài điện tử & Lịch 
 
           teardownState.lockedWeeks.push({
             termId: curTermId,
-            weekNumber: Number(openRow.weekNumber ?? 12),
+            weekNumber: Number(openRow.weekNumber ?? curWeekNumber3),
             classId: targetClassId,
             originallyApproved: origStatus === 'APPROVED',
           });

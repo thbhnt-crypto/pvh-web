@@ -374,7 +374,10 @@ describe('YearRolloverPage — Phân hệ Kết chuyển năm học mới (M10-B
     expect(screen.getAllByText('Đã xác nhận kết chuyển').length).toBeGreaterThanOrEqual(2);
 
     // Mở chi tiết GET /rollover/runs/{id}
-    const detailBtns = screen.getAllByRole('button', { name: /Chi tiết/i });
+    const detailBtns = screen
+      .getAllByText('Chi tiết')
+      .map((el) => el.closest('button'))
+      .filter((btn): btn is HTMLButtonElement => btn !== null);
     fireEvent.click(detailBtns[1]);
     await waitFor(() => {
       expect(getSpy).toHaveBeenCalledWith(YEAR_ROLLOVER_ENDPOINTS.runById(2));
@@ -382,12 +385,17 @@ describe('YearRolloverPage — Phân hệ Kết chuyển năm học mới (M10-B
     expect(
       await screen.findByText('Chi tiết phiên kết chuyển năm học', {}, { timeout: 5000 })
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Đóng/i }));
+    const closeDetailBtn = screen
+      .getAllByText('Đóng')
+      .map((el) => el.closest('button'))
+      .find((btn): btn is HTMLButtonElement => btn !== null);
+    fireEvent.click(closeDetailBtn!);
 
     // Chỉ có đúng 01 nút Hoàn tác kết chuyển trong ngày
-    const rollbackBtns = screen.getAllByRole('button', {
-      name: /Hoàn tác kết chuyển trong ngày/i,
-    });
+    const rollbackBtns = screen
+      .getAllByText('Hoàn tác kết chuyển trong ngày')
+      .map((el) => el.closest('button'))
+      .filter((btn): btn is HTMLButtonElement => btn !== null);
     expect(rollbackBtns).toHaveLength(1);
     fireEvent.click(rollbackBtns[0]);
 
@@ -399,7 +407,10 @@ describe('YearRolloverPage — Phân hệ Kết chuyển năm học mới (M10-B
       )
     ).toBeInTheDocument();
 
-    const confirmRollbackBtn = screen.getByRole('button', { name: 'Xác nhận hoàn tác' });
+    const confirmRollbackBtn = screen
+      .getAllByText('Xác nhận hoàn tác')
+      .map((el) => el.closest('button'))
+      .find((btn): btn is HTMLButtonElement => btn !== null)!;
     fireEvent.click(confirmRollbackBtn);
     expect(
       await screen.findByText(/Vui lòng nhập lý do hoàn tác cụ thể/i, {}, { timeout: 5000 })

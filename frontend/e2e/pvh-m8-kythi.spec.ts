@@ -540,7 +540,7 @@ test.describe.serial(
           await expect(
             page.getByText(/Phiếu báo dự thi & Số báo danh/i)
           ).toBeVisible({ timeout: 20000 });
-          await expect(page.getByText(/SỐ BÁO DANH/i)).toBeVisible();
+          await expect(page.getByText('SỐ BÁO DANH', { exact: true })).toBeVisible();
           await expect(page.getByText(/PHÒNG THI/i).first()).toBeVisible();
 
           // Đảm bảo tuyệt đối ẩn nút quản trị / xuất Excel / nhập điểm

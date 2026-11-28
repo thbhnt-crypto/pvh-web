@@ -135,7 +135,7 @@
     section.setAttribute("aria-labelledby", "pvh-k1-admissions-heading");
 
     if (middleModules && middleModules.parentNode) {
-      middleModules.appendChild(section);
+      middleModules.parentNode.insertBefore(section, middleModules.nextSibling);
       return section;
     }
 

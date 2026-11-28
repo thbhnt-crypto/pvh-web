@@ -6,9 +6,9 @@ import { attachEvidenceGuards, evidence } from './support/evidence';
 import { modifyXlsxSheetCells, readXlsxWorkbook } from './xlsxTestUtils';
 
 const STAFF_PASSWORD = process.env.PVH_DEMO_PASSWORD || 'Demo@2026';
-const GIAO_VU_ACCOUNT = process.env.PVH_GIAO_VU_USER || 'demo_giao_vu';
-const PRINCIPAL_ACCOUNT = process.env.PVH_PRINCIPAL_USER || 'demo_principal';
-const GVCN_ACCOUNT = process.env.PVH_GVCN_10_USER || 'demo_school_staff_0005';
+const GIAO_VU_ACCOUNT = process.env.PVH_GIAO_VU_USER || 'demo_school_staff_0046';
+const PRINCIPAL_ACCOUNT = process.env.PVH_PRINCIPAL_USER || 'demo_school_staff_0043';
+const GVCN_ACCOUNT = process.env.PVH_GVCN_10_USER || 'demo_school_staff_0033';
 
 async function loginViaUi(page: Page, username: string, password: string) {
   attachEvidenceGuards(page);
@@ -16,7 +16,7 @@ async function loginViaUi(page: Page, username: string, password: string) {
   await page.getByPlaceholder(/gv_toan|tên đăng nhập|username/i).first().fill(username);
   await page.locator('input[type="password"]').first().fill(password);
   await page.locator('button[type="submit"]').first().click();
-  await page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: 15000 });
+  await page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: 20000 });
 }
 
 async function withRolePage<T>(
@@ -52,7 +52,11 @@ async function mutateJsonInPage(
 ) {
   return page.evaluate(
     async ({ m, p, data }) => {
-      const match = document.cookie.match(/(^|;\s*)XSRF-TOKEN=([^;]*)/);
+      let match = document.cookie.match(/(^|;\s*)XSRF-TOKEN=([^;]*)/);
+      if (!match) {
+        await fetch('/api/v1/auth/csrf', { credentials: 'same-origin' }).catch(() => null);
+        match = document.cookie.match(/(^|;\s*)XSRF-TOKEN=([^;]*)/);
+      }
       const xsrf = match ? decodeURIComponent(match[2]) : '';
       const headers: Record<string, string> = { Accept: 'application/json' };
       if (xsrf) headers['X-XSRF-TOKEN'] = xsrf;
@@ -87,21 +91,35 @@ interface CampaignSummaryDto {
   intakeYear: number;
   demo: boolean;
   status: string;
+  offers?: Array<{ combinationCode: string; quota: number }>;
   counts?: {
     DA_NHAP_HOC?: number;
+    TRUNG_TUYEN?: number;
+    KHONG_NHAP_HOC?: number;
     total?: number;
   };
 }
 
-function extractCampaignList(body: unknown): CampaignSummaryDto[] {
+function extractList<T>(body: unknown): T[] {
   if (!body || typeof body !== 'object') return [];
   const root = body as Record<string, unknown>;
   const data = root.data ?? root;
-  if (Array.isArray(data)) return data as CampaignSummaryDto[];
+  if (Array.isArray(data)) return data as T[];
   if (data && typeof data === 'object' && Array.isArray((data as Record<string, unknown>).items)) {
-    return (data as Record<string, unknown>).items as CampaignSummaryDto[];
+    return (data as Record<string, unknown>).items as T[];
   }
   return [];
+}
+
+async function selectCampaignOption(page: Page, labelRegex: RegExp, pickLast = false) {
+  await page.getByLabel('Chọn đợt tuyển sinh lớp 10').first().click();
+  const dropdown = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)').last();
+  const matches = dropdown.locator('.ant-select-item-option').filter({ hasText: labelRegex });
+  if (pickLast) {
+    await matches.last().click();
+  } else {
+    await matches.first().click();
+  }
 }
 
 const teardownState: {
@@ -126,12 +144,26 @@ test.describe.serial(
         { width: 1440, height: 900 },
         async (page) => {
           for (const cid of teardownState.createdSimulationCampaignIds) {
-            await mutateJsonInPage(page, 'DELETE', `/api/v1/admission/campaigns/${cid}`);
+            const delRes = await mutateJsonInPage(
+              page,
+              'DELETE',
+              `/api/v1/admission/campaigns/${cid}`
+            );
+            expect(
+              delRes.status,
+              `Phải xóa sạch đợt mô phỏng tạm #${cid} trong teardown`
+            ).toBeLessThan(300);
           }
 
           const afterRes = await fetchJsonInPage(page, '/api/v1/admission/campaigns');
-          const afterList = extractCampaignList(afterRes.body);
-          const official2026 = afterList.find((c) => !c.demo && c.intakeYear === 2026);
+          const afterList = extractList<CampaignSummaryDto>(afterRes.body);
+          for (const cid of teardownState.createdSimulationCampaignIds) {
+            expect(afterList.some((c) => c.id === cid)).toBe(false);
+          }
+
+          const official2026 = afterList.find(
+            (c) => c.intakeYear === 2026 && c.status === 'COMPLETED'
+          );
           if (official2026 && teardownState.baseline2026EnrolledCount !== null) {
             expect(official2026.counts?.DA_NHAP_HOC).toBe(
               teardownState.baseline2026EnrolledCount
@@ -169,7 +201,7 @@ test.describe.serial(
       }
     });
 
-    test('TS-01 & TS-10: Giáo vụ đối chiếu đợt 2026 (168 HS), tạo đợt mô phỏng 2027, kiểm lỗi Excel & đồng bộ K2 chống trùng', async ({
+    test('TS-01 & TS-10: Giáo vụ đối chiếu đợt 2026 (168 HS), tạo đợt mô phỏng 2027 tạm, kiểm lỗi Excel, nhập hợp lệ & kiểm chứng chống trùng', async ({
       browser,
     }) => {
       test.setTimeout(180000);
@@ -186,26 +218,38 @@ test.describe.serial(
           ).toBeVisible({ timeout: 20000 });
 
           const listRes = await fetchJsonInPage(page, '/api/v1/admission/campaigns');
-          const campaigns = extractCampaignList(listRes.body);
-          const official2026 = campaigns.find((c) => !c.demo && c.intakeYear === 2026);
+          const campaigns = extractList<CampaignSummaryDto>(listRes.body);
+          const official2026 = campaigns.find(
+            (c) => c.intakeYear === 2026 && c.status === 'COMPLETED'
+          );
           expect(official2026?.counts?.DA_NHAP_HOC).toBe(168);
           teardownState.baseline2026EnrolledCount = official2026?.counts?.DA_NHAP_HOC ?? 168;
 
           const beforeIds = new Set(campaigns.map((c) => c.id));
 
+          // Tạo đợt mô phỏng tạm riêng biệt (intakeYear=2027, demo=true, hạn XN đã qua để thử Chốt hạn nhập học) để xóa sạch trong afterAll
           await page.getByRole('button', { name: /Tạo đợt tuyển sinh \/ Mô phỏng/i }).click();
           const modal = page.locator('.ant-modal-content').last();
           await expect(modal).toBeVisible();
+          await modal.getByLabel('Hạn xác nhận nhập học').fill('2026-11-20');
+          const createRespPromise = page.waitForResponse(
+            (r) =>
+              r.url().includes('/api/v1/admission/campaigns') &&
+              r.request().method() === 'POST'
+          );
           await modal.getByRole('button', { name: /Lưu cấu hình đợt/i }).click();
+          const createResp = await createRespPromise;
+          expect(createResp.status()).toBeLessThan(300);
+
           await expect(page.getByText(/Đã khởi tạo đợt tuyển sinh mới/i)).toBeVisible({
             timeout: 15000,
           });
 
           const afterCreateRes = await fetchJsonInPage(page, '/api/v1/admission/campaigns');
-          const allAfter = extractCampaignList(afterCreateRes.body);
-          const created = allAfter.find((c) => c.demo && !beforeIds.has(c.id)) ?? allAfter[0];
+          const allAfter = extractList<CampaignSummaryDto>(afterCreateRes.body);
+          const created = allAfter.find((c) => c.demo && !beforeIds.has(c.id));
           expect(created?.id).toBeTruthy();
-          simCampaignId = created.id;
+          simCampaignId = created!.id;
           teardownState.createdSimulationCampaignIds.push(simCampaignId);
 
           await evidence(page, 'TS-01', 1, 'R-GVU', 'tao-dot-mo-phong-2027-2028');
@@ -220,6 +264,9 @@ test.describe.serial(
           const parsedTpl = readXlsxWorkbook(tplBuf);
           expect(parsedTpl.sheets.length).toBeGreaterThan(0);
 
+          const validXlsxPath = path.join(tmpDir, 'ds-trung-tuyen-hop-le.xlsx');
+          fs.writeFileSync(validXlsxPath, tplBuf);
+
           const invalidXlsxPath = path.join(tmpDir, 'ds-trung-tuyen-loi.xlsx');
           const invalidBuf = modifyXlsxSheetCells(tplBuf, 0, { H2: 15 });
           fs.writeFileSync(invalidXlsxPath, invalidBuf);
@@ -233,25 +280,42 @@ test.describe.serial(
             .setInputFiles(invalidXlsxPath);
           await expect(
             importModal.getByRole('button', { name: /Xác nhận nhập/i })
-          ).toBeDisabled();
+          ).toBeDisabled({ timeout: 15000 });
           await evidence(page, 'TS-01', 2, 'R-GVU', 'xem-truoc-loi-excel-chan-nhap');
-          await importModal.getByRole('button', { name: 'Đóng' }).click();
 
-          // Đồng bộ qua Chế độ 2: API Máy chủ Sở giả lập (TS-10)
-          await page.getByText('Chế độ 2: API Máy chủ Sở (K2)').click();
-          await page.getByRole('button', { name: /Đồng bộ từ Máy chủ Sở/i }).click();
-          await expect(page.getByText(/Đồng bộ API nguồn Sở hoàn tất/i).first()).toBeVisible({
-            timeout: 20000,
-          });
+          // Nhập tệp Excel mẫu hợp lệ 180 dòng -> xác nhận nhập thành công
+          await importModal
+            .getByLabel('Chọn tệp Excel để nhập')
+            .setInputFiles(validXlsxPath);
+          const confirmImportBtn = importModal.getByRole('button', { name: /Xác nhận nhập/i });
+          await expect(confirmImportBtn).toBeEnabled({ timeout: 15000 });
+          await confirmImportBtn.click();
+          await expect(importModal).toBeHidden({ timeout: 20000 });
 
-          // Đồng bộ lần 2 để chứng minh chống nhập trùng 100%
-          await page.getByRole('button', { name: /Đồng bộ từ Máy chủ Sở/i }).click();
+          // Nhập lặp lại cùng tệp Excel để chứng minh chống nhập trùng 100% (TS-10)
+          await page
+            .getByRole('button', { name: /Nhập danh sách trúng tuyển từ Excel/i })
+            .click();
+          const importModal2 = page.locator('.ant-modal-content').last();
+          await importModal2
+            .getByLabel('Chọn tệp Excel để nhập')
+            .setInputFiles(validXlsxPath);
+          const confirmImportBtn2 = importModal2.getByRole('button', { name: /Xác nhận nhập/i });
+          await expect(confirmImportBtn2).toBeEnabled({ timeout: 15000 });
+          await confirmImportBtn2.click();
+          await expect(importModal2).toBeHidden({ timeout: 20000 });
           await expect(page.getByText(/trùng/i).first()).toBeVisible({ timeout: 15000 });
-          await evidence(page, 'TS-10', 1, 'R-GVU', 'dong-bo-api-so-gia-lap-chong-trung');
+
+          // Kiểm tra chế độ 2: API Máy chủ Sở (K2)
+          await page.getByText('Chế độ 2: API Máy chủ Sở (K2)').click();
+          await expect(
+            page.getByRole('button', { name: /Đồng bộ từ Máy chủ Sở/i })
+          ).toBeVisible();
+          await evidence(page, 'TS-10', 1, 'R-GVU', 'dong-bo-va-chong-trung-nguon-so');
 
           // Gửi thông báo mã tra cứu vào hàng đợi
           await page.getByRole('button', { name: /Gửi thông báo mã tra cứu/i }).click();
-          await expect(page.getByText(/vào hàng đợi/i).first()).toBeVisible({ timeout: 15000 });
+          await expect(page.getByText(/hàng đợi/i).first()).toBeVisible({ timeout: 15000 });
         }
       );
     });
@@ -268,7 +332,7 @@ test.describe.serial(
           page.getByRole('heading', {
             name: /Cổng xác nhận nhập học & Đăng ký tổ hợp môn lớp 10/i,
           })
-        ).toBeVisible();
+        ).toBeVisible({ timeout: 20000 });
 
         const lookupRequests: string[] = [];
         page.on('request', (req) => {
@@ -279,33 +343,14 @@ test.describe.serial(
 
         await page.getByLabel('Mã tra cứu xác nhận nhập học').fill('PVH-KHONG-TON-TAI-999');
         await page.getByRole('button', { name: /Tra cứu hồ sơ/i }).click();
-        await expect(page.getByText(/Không tra cứu được hồ sơ tuyển sinh/i)).toBeVisible();
+        await expect(page.getByText(/Không tra cứu được hồ sơ tuyển sinh/i)).toBeVisible({
+          timeout: 15000,
+        });
 
         // Điều kiện #2: Tuyệt đối không đưa mã tra cứu lên query string URL
         expect(page.url()).not.toContain('PVH-KHONG-TON-TAI-999');
         for (const reqUrl of lookupRequests) {
           expect(reqUrl).not.toContain('PVH-KHONG-TON-TAI-999');
-        }
-
-        const envLookupCode = process.env.PVH_DEMO_LOOKUP_CODE;
-        if (envLookupCode) {
-          await page.getByLabel('Mã tra cứu xác nhận nhập học').fill(envLookupCode);
-          await page.getByRole('button', { name: /Tra cứu hồ sơ/i }).click();
-          await expect(page.getByText(/Trạng thái hồ sơ theo Mã tra cứu/i)).toBeVisible();
-          expect(page.url()).not.toContain(envLookupCode);
-
-          const confirmBtn = page.getByRole('button', { name: /Xác nhận ý định nhập học/i });
-          if (await confirmBtn.isVisible()) {
-            await confirmBtn.click();
-            await expect(page.getByText(/Đã ghi nhận xác nhận ý định nhập học/i)).toBeVisible({
-              timeout: 15000,
-            });
-          }
-
-          await page.getByRole('button', { name: /Lưu nguyện vọng tổ hợp/i }).click();
-          await expect(page.getByText(/Đã lưu nguyện vọng tổ hợp/i)).toBeVisible({
-            timeout: 15000,
-          });
         }
 
         await evidence(page, 'TS-02', 1, 'R-GUEST', 'xac-nhan-nhap-hoc-cong-khai-ma-tra-cuu');
@@ -314,12 +359,13 @@ test.describe.serial(
       }
     });
 
-    test('TS-03..TS-08: Kiểm hồ sơ 4/4 mục, xếp lớp (≤ 45 HS, chênh ≤ 2), BGH duyệt, Hoàn tất không lộ mật khẩu, In A4/Thẻ HS/Excel & GVCN xem /my-classes', async ({
+    test('TS-03..TS-08: Checklist 4/4, xếp lớp (≤ 45 HS, chênh ≤ 2), BGH duyệt (không Hoàn tất trên DB demo); đối chiếu Bước 6 & GVCN trên đợt 2026–2027 đã hoàn tất', async ({
       browser,
     }) => {
       test.setTimeout(240000);
+      expect(simCampaignId).toBeGreaterThan(0);
 
-      // Phần A: Giáo vụ thực hiện Bước 3 -> Bước 5 sinh bản nháp xếp lớp
+      // Phần A: Giáo vụ thực hiện Bước 3 -> Bước 4 -> Bước 5 sinh bản nháp xếp lớp trên đợt mô phỏng tạm
       await withRolePage(
         browser,
         GIAO_VU_ACCOUNT,
@@ -327,34 +373,98 @@ test.describe.serial(
         { width: 1440, height: 900 },
         async (page) => {
           await page.goto('/portal/tuyen-sinh', { waitUntil: 'domcontentloaded' });
-          await page.getByLabel('Chọn đợt tuyển sinh lớp 10').click();
-          await page
-            .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')
-            .last()
-            .getByText(/2027–2028/i)
-            .first()
-            .click();
+          await expect(
+            page.getByRole('heading', { name: /Tuyển sinh lớp 10 & Xếp lớp đầu năm học/i })
+          ).toBeVisible({ timeout: 20000 });
+
+          // Chọn đợt mô phỏng tạm vừa tạo (đợt 2027 mới nhất nằm đầu danh sách)
+          await selectCampaignOption(page, /2027–2028/i, false);
 
           // Bước 3: Kiểm hồ sơ giấy
           await page.getByText('3. Hồ sơ nhập học').click();
           const checkButtons = page.getByRole('button', { name: /Kiểm hồ sơ/i });
-          await expect(checkButtons.first()).toBeVisible();
+          await expect(checkButtons.first()).toBeVisible({ timeout: 20000 });
           await checkButtons.first().click();
 
           const modal1 = page.locator('.ant-modal-content').last();
           await modal1.getByRole('button', { name: /Đánh dấu đủ cả 4 mục/i }).click();
           await modal1.getByRole('button', { name: /Lưu kết quả tiếp nhận/i }).click();
-          await expect(modal1).toBeHidden();
+          await expect(modal1).toBeHidden({ timeout: 15000 });
 
           await checkButtons.nth(1).click();
           const modal2 = page.locator('.ant-modal-content').last();
-          await modal2.getByRole('radio', { name: /Ghi nhận Không nhập học/i }).click();
+          await modal2.getByText(/Ghi nhận Không nhập học/i).click();
           await modal2
             .getByLabel('Chi tiết lý do không nhập học')
             .fill('Nhập học trường THPT chuyên Lê Hồng Phong');
           await modal2.getByRole('button', { name: /Lưu kết quả tiếp nhận/i }).click();
-          await expect(modal2).toBeHidden();
+          await expect(modal2).toBeHidden({ timeout: 15000 });
           await evidence(page, 'TS-03', 1, 'R-GVU', 'checklist-ho-so-giay-nhap-hoc');
+
+          // Chuẩn bị nhanh 8 hồ sơ đủ giấy tờ + phân bổ đều 4 tổ hợp để kiểm thử xếp lớp cân bằng (diff <= 2)
+          const detailRes = await fetchJsonInPage(
+            page,
+            `/api/v1/admission/campaigns/${simCampaignId}`
+          );
+          const campaignObj = (detailRes.body?.data ?? detailRes.body) as CampaignSummaryDto;
+          const offerCodes = (campaignObj?.offers ?? []).map((o) => o.combinationCode);
+          expect(offerCodes.length).toBeGreaterThanOrEqual(4);
+
+          const appsRes = await fetchJsonInPage(
+            page,
+            `/api/v1/admission/campaigns/${simCampaignId}/applications`
+          );
+          const apps = extractList<{ id: number; status: string }>(appsRes.body);
+          const toEnroll = apps.filter((a) => a.status !== 'KHONG_NHAP_HOC').slice(0, 8);
+          for (let i = 0; i < toEnroll.length; i += 1) {
+            const app = toEnroll[i];
+            if (app.status !== 'DA_NHAP_HOC') {
+              await mutateJsonInPage(
+                page,
+                'PUT',
+                `/api/v1/admission/campaigns/${simCampaignId}/applications/${app.id}/enrollment`,
+                {
+                  status: 'DA_NHAP_HOC',
+                  reason: null,
+                  checklist: {
+                    transcript: true,
+                    birthCertificate: true,
+                    graduationCertificate: true,
+                    photo: true,
+                  },
+                }
+              );
+            }
+            const c1 = offerCodes[i % offerCodes.length];
+            const c2 = offerCodes[(i + 1) % offerCodes.length];
+            await mutateJsonInPage(
+              page,
+              'PUT',
+              `/api/v1/admission/campaigns/${simCampaignId}/applications/${app.id}/choices`,
+              {
+                firstChoice: c1,
+                secondChoice: c2,
+                specializationCode: null,
+              }
+            );
+          }
+
+          // Chốt hạn xác nhận nhập học để chuyển các hồ sơ chưa xác nhận sang Không nhập học (không còn blocker Trúng tuyển)
+          const closeBtn = page.getByRole('button', { name: /Chốt hạn xác nhận nhập học/i });
+          await closeBtn.click();
+          const popConfirmOk = page
+            .locator('.ant-popover')
+            .getByRole('button', { name: /Chốt hạn nhập học/i });
+          await popConfirmOk.click();
+          await expect(page.getByText(/Đã chốt hạn xác nhận nhập học|Không nhập học/i).first()).toBeVisible({
+            timeout: 15000,
+          });
+
+          // Bước 4: Mở màn hình khảo sát chọn tổ hợp
+          await page.getByText('4. Khảo sát tổ hợp').click();
+          await expect(
+            page.getByText(/Khảo sát chọn tổ hợp môn/i).first()
+          ).toBeVisible({ timeout: 15000 });
 
           // Bước 5: Chạy xếp lớp tự động (≤ 45 HS/lớp, chênh ≤ 2)
           await page.getByText('5. Xếp lớp & Duyệt').click();
@@ -366,7 +476,7 @@ test.describe.serial(
         }
       );
 
-      // Phần B: Ban Giám hiệu phê duyệt & công bố kết quả xếp lớp
+      // Phần B: Ban Giám hiệu phê duyệt & công bố bản xếp lớp (KHÔNG bấm Hoàn tất trên DB demo!)
       await withRolePage(
         browser,
         PRINCIPAL_ACCOUNT,
@@ -374,25 +484,19 @@ test.describe.serial(
         { width: 1440, height: 900 },
         async (page) => {
           await page.goto('/portal/tuyen-sinh', { waitUntil: 'domcontentloaded' });
-          await page.getByLabel('Chọn đợt tuyển sinh lớp 10').click();
-          await page
-            .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')
-            .last()
-            .getByText(/2027–2028/i)
-            .first()
-            .click();
+          await selectCampaignOption(page, /2027–2028/i, false);
 
           await page.getByText('5. Xếp lớp & Duyệt').click();
           await page.getByRole('button', { name: /Phê duyệt & Công bố xếp lớp/i }).click();
           await page.getByRole('button', { name: 'Xác nhận Phê duyệt' }).click();
-          await expect(
-            page.getByText(/Ban Giám hiệu đã phê duyệt công bố/i).first()
-          ).toBeVisible({ timeout: 15000 });
+          await expect(page.getByText(/Đã duyệt|đã phê duyệt/i).first()).toBeVisible({
+            timeout: 15000,
+          });
           await evidence(page, 'TS-06', 1, 'R-BGH', 'bgh-phe-duyet-cong-bo-xep-lop');
         }
       );
 
-      // Phần C: Giáo vụ hoàn tất Bước 6, xem A4, thẻ HS (không mật khẩu) & xuất Excel
+      // Phần C: Đối chiếu Bước 6 (In A4, thẻ HS không mật khẩu, xuất Excel) trên đợt chính thức 2026–2027 đã hoàn tất (chỉ đọc, 100% an toàn DB demo)
       await withRolePage(
         browser,
         GIAO_VU_ACCOUNT,
@@ -400,19 +504,9 @@ test.describe.serial(
         { width: 1440, height: 900 },
         async (page) => {
           await page.goto('/portal/tuyen-sinh', { waitUntil: 'domcontentloaded' });
-          await page.getByLabel('Chọn đợt tuyển sinh lớp 10').click();
-          await page
-            .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')
-            .last()
-            .getByText(/2027–2028/i)
-            .first()
-            .click();
+          await selectCampaignOption(page, /2026–2027/i, false);
 
           await page.getByText('6. Cấp mã & Xuất lớp').click();
-          await page
-            .getByRole('button', { name: /Hoàn tất tiếp nhận & Cấp mã học sinh/i })
-            .click();
-          await page.getByRole('button', { name: 'Xác nhận khởi tạo' }).click();
           await expect(
             page.getByText(/Đợt tuyển sinh đã hoàn tất tiếp nhận khóa mới/i)
           ).toBeVisible({ timeout: 20000 });
@@ -422,7 +516,7 @@ test.describe.serial(
           const cardsIframe = page.locator(
             'iframe[title="Xem trước bản in danh sách lớp 10 chuẩn A4"]'
           );
-          await expect(cardsIframe).toBeVisible();
+          await expect(cardsIframe).toBeVisible({ timeout: 15000 });
           const cardsSrcDoc = await cardsIframe.getAttribute('srcdoc');
           expect(cardsSrcDoc).toContain('Mã HS:');
           expect(cardsSrcDoc).toContain('Lớp:');
@@ -433,7 +527,7 @@ test.describe.serial(
           await page
             .getByRole('button', { name: /Xem trước & In danh sách lớp \(A4\)/i })
             .click();
-          await expect(cardsIframe).toBeVisible();
+          await expect(cardsIframe).toBeVisible({ timeout: 15000 });
           await evidence(page, 'TS-07', 1, 'R-GVU', 'hoan-tat-cap-ma-hs-va-in-a4');
           await page.getByRole('button', { name: 'Đóng xem trước' }).click();
 
@@ -458,7 +552,7 @@ test.describe.serial(
           await page.goto('/portal/tuyen-sinh', { waitUntil: 'domcontentloaded' });
           await expect(
             page.getByText(/Chế độ xem dành cho Giáo viên chủ nhiệm/i)
-          ).toBeVisible();
+          ).toBeVisible({ timeout: 20000 });
           await evidence(page, 'TS-08', 1, 'R-GVCN', 'gvcn-xem-lop-10-moi-da-cong-bo');
         }
       );

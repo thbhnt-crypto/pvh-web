@@ -98,6 +98,35 @@ function unwrapArray<T>(raw: unknown): T[] {
   return [];
 }
 
+function normalizeOffer<T extends { remaining?: number; remainingQuota?: number | null }>(o: T): T {
+  if (typeof o.remainingQuota !== 'number' && typeof o.remaining === 'number') {
+    return { ...o, remainingQuota: o.remaining };
+  }
+  return o;
+}
+
+function normalizeCampaign(c: AdmissionCampaign): AdmissionCampaign {
+  return {
+    ...c,
+    offers: Array.isArray(c.offers)
+      ? c.offers.map((o) =>
+          normalizeOffer(o as AdmissionCampaign['offers'][number] & { remaining?: number })
+        )
+      : [],
+  };
+}
+
+function normalizePublicLookup(r: PublicLookupResponse): PublicLookupResponse {
+  return {
+    ...r,
+    offers: Array.isArray(r.offers)
+      ? r.offers.map((o) =>
+          normalizeOffer(o as PublicLookupResponse['offers'][number] & { remaining?: number })
+        )
+      : [],
+  };
+}
+
 /**
  * Đảm bảo đã có cookie `XSRF-TOKEN` trước khi gọi 3 thao tác công khai POST (lookup/confirm/choices).
  * Không bao giờ đưa `lookupCode` vào URL.
@@ -124,12 +153,12 @@ export const admissionApi = {
   // --- Bước 1: Đợt tuyển sinh & chỉ tiêu ---
   async listCampaigns(): Promise<AdmissionCampaign[]> {
     const raw = await apiClient.get<unknown>(ADMISSION_API_ENDPOINTS.campaigns);
-    return unwrapArray<AdmissionCampaign>(raw);
+    return unwrapArray<AdmissionCampaign>(raw).map(normalizeCampaign);
   },
 
   async getCampaign(campaignId: number): Promise<AdmissionCampaign> {
     const raw = await apiClient.get<unknown>(ADMISSION_API_ENDPOINTS.campaignDetail(campaignId));
-    return unwrapData<AdmissionCampaign>(raw);
+    return normalizeCampaign(unwrapData<AdmissionCampaign>(raw));
   },
 
   async createCampaign(payload: CreateAdmissionCampaignPayload): Promise<AdmissionCampaign> {
@@ -137,7 +166,7 @@ export const admissionApi = {
       ADMISSION_API_ENDPOINTS.campaigns,
       payload
     );
-    return unwrapData<AdmissionCampaign>(raw);
+    return normalizeCampaign(unwrapData<AdmissionCampaign>(raw));
   },
 
   async deleteSimulationCampaign(campaignId: number): Promise<DeleteCampaignResponse> {
@@ -391,7 +420,7 @@ export const admissionApi = {
       PUBLIC_ADMISSION_API_ENDPOINTS.lookup,
       { lookupCode: lookupCode.trim() }
     );
-    return unwrapData<PublicLookupResponse>(raw);
+    return normalizePublicLookup(unwrapData<PublicLookupResponse>(raw));
   },
 
   async confirmPublicAdmission(lookupCode: string): Promise<PublicLookupResponse> {
@@ -400,7 +429,7 @@ export const admissionApi = {
       PUBLIC_ADMISSION_API_ENDPOINTS.confirm,
       { lookupCode: lookupCode.trim() }
     );
-    return unwrapData<PublicLookupResponse>(raw);
+    return normalizePublicLookup(unwrapData<PublicLookupResponse>(raw));
   },
 
   async submitPublicChoices(payload: PublicChoicesPayload): Promise<PublicLookupResponse> {
@@ -412,7 +441,7 @@ export const admissionApi = {
         lookupCode: payload.lookupCode.trim(),
       }
     );
-    return unwrapData<PublicLookupResponse>(raw);
+    return normalizePublicLookup(unwrapData<PublicLookupResponse>(raw));
   },
 
   async getPublicNews(params?: {

@@ -78,10 +78,12 @@ export const ExamScheduleConfigPanel: React.FC<ExamScheduleConfigPanelProps> = (
 
   const subjectOptions =
     subjectsQuery.data && subjectsQuery.data.length > 0
-      ? subjectsQuery.data.map((s) => ({
-          value: s.id,
-          label: getSubjectVietnameseName(s.id, s.name),
-        }))
+      ? subjectsQuery.data
+          .filter((s) => s.id.trim().toUpperCase() !== 'CHUYEN_DE')
+          .map((s) => ({
+            value: s.id,
+            label: getSubjectVietnameseName(s.id, s.name),
+          }))
       : DEFAULT_SUBJECT_OPTIONS;
 
   const saveSlotMutation = useMutation({
@@ -380,6 +382,15 @@ export const ExamScheduleConfigPanel: React.FC<ExamScheduleConfigPanelProps> = (
         width="min(560px, 95vw)"
         destroyOnHidden
       >
+        {actionError && (
+          <Alert
+            type="error"
+            showIcon
+            style={{ marginBottom: 12 }}
+            message="Không thể lưu ca thi"
+            description={actionError}
+          />
+        )}
         <Form<UpsertExamSlotPayload>
           key={editingSlot?.id ?? 'add-slot'}
           form={form}
@@ -397,7 +408,10 @@ export const ExamScheduleConfigPanel: React.FC<ExamScheduleConfigPanelProps> = (
                 }
               : {
                   gradeLevel: 12,
-                  subjectId: subjectOptions[0]?.value ?? 'TOAN',
+                  subjectId:
+                    subjectOptions.find((s) => s.value.toUpperCase() === 'TOAN')?.value ??
+                    subjectOptions[0]?.value ??
+                    'TOAN',
                   examDate: exam.startDate || '2026-12-14',
                   shift: 'MORNING',
                   startTime: '07:30',

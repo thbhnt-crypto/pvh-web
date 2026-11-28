@@ -112,7 +112,7 @@ export const AdmissionManagementPage: React.FC = () => {
   const campaignsQuery = useQuery({
     queryKey: ['admission-campaigns'],
     queryFn: () => admissionApi.listCampaigns(),
-    enabled: access.canViewModule,
+    enabled: access.canViewModule && !access.isHomeroomViewerOnly,
   });
 
   const campaigns = campaignsQuery.data ?? [];
@@ -141,8 +141,8 @@ export const AdmissionManagementPage: React.FC = () => {
       demo: true,
       quota: 180,
       plannedClasses: 4,
-      enrollmentDeadline: '2027-07-15T17:00:00+07:00',
-      choiceDeadline: '2027-07-20T17:00:00+07:00',
+      enrollmentDeadline: '2027-07-15',
+      choiceDeadline: '2027-07-31',
       diversifyFeederSchools: true,
       choicePriority: 'SCORE_APP_CODE',
     });
@@ -168,8 +168,8 @@ export const AdmissionManagementPage: React.FC = () => {
         intakeYear: Number(values.intakeYear),
         quota: Number(values.quota),
         plannedClasses: Number(values.plannedClasses),
-        enrollmentDeadline: values.enrollmentDeadline.trim(),
-        choiceDeadline: values.choiceDeadline.trim(),
+        enrollmentDeadline: values.enrollmentDeadline.trim().slice(0, 10),
+        choiceDeadline: values.choiceDeadline.trim().slice(0, 10),
         demo: Boolean(values.demo),
         diversifyFeederSchools: Boolean(values.diversifyFeederSchools),
         choicePriority: values.choicePriority || 'SCORE_APP_CODE',
@@ -341,13 +341,13 @@ export const AdmissionManagementPage: React.FC = () => {
         />
       )}
 
-      {campaignsQuery.isLoading && (
+      {!access.isHomeroomViewerOnly && campaignsQuery.isLoading && (
         <Card style={{ textAlign: 'center', padding: 32 }}>
           <Spin tip="Đang tải danh sách đợt tuyển sinh lớp 10..." />
         </Card>
       )}
 
-      {campaignsQuery.error && (
+      {!access.isHomeroomViewerOnly && campaignsQuery.error && (
         <Alert
           type="error"
           showIcon
@@ -365,7 +365,10 @@ export const AdmissionManagementPage: React.FC = () => {
         />
       )}
 
-      {!campaignsQuery.isLoading && !activeCampaign && !campaignsQuery.error && (
+      {!access.isHomeroomViewerOnly &&
+        !campaignsQuery.isLoading &&
+        !activeCampaign &&
+        !campaignsQuery.error && (
         <Card>
           <Empty description="Chưa có đợt tuyển sinh lớp 10 nào trong hệ thống">
             {access.canManageCampaign && (
@@ -377,13 +380,13 @@ export const AdmissionManagementPage: React.FC = () => {
         </Card>
       )}
 
-      {activeCampaign && access.isHomeroomViewerOnly ? (
+      {access.isHomeroomViewerOnly ? (
         <Space direction="vertical" size="middle" style={{ width: '100%' }}>
           <Alert
             type="info"
             showIcon
             message="Chế độ xem dành cho Giáo viên chủ nhiệm"
-            description="Giáo viên chủ nhiệm chỉ xem được các lớp lớp 10 được phân công sau khi hoàn tất công bố."
+            description="Giáo viên chủ nhiệm chỉ xem được các lớp 10 được phân công sau khi hoàn tất công bố."
           />
           <AdmissionFinalizePanel
             campaign={activeCampaign}
@@ -618,7 +621,7 @@ export const AdmissionManagementPage: React.FC = () => {
                 label="Hạn xác nhận nhập học"
                 rules={[{ required: true }]}
               >
-                <Input placeholder="2027-07-15T17:00:00+07:00" />
+                <Input type="date" />
               </Form.Item>
             </Col>
             <Col xs={24} md={8}>
@@ -627,7 +630,7 @@ export const AdmissionManagementPage: React.FC = () => {
                 label="Hạn chọn tổ hợp"
                 rules={[{ required: true }]}
               >
-                <Input placeholder="2027-07-20T17:00:00+07:00" />
+                <Input type="date" />
               </Form.Item>
             </Col>
             <Col xs={24} md={8}>

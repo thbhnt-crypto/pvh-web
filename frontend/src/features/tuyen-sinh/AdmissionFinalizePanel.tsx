@@ -37,7 +37,7 @@ import type {
 } from './types';
 
 export interface AdmissionFinalizePanelProps {
-  campaign: AdmissionCampaign;
+  campaign?: AdmissionCampaign | null;
   canFinalizeAdmission: boolean;
   canPrintAndExportRoster: boolean;
   isHomeroomViewerOnly?: boolean;
@@ -63,6 +63,8 @@ export const AdmissionFinalizePanel: React.FC<AdmissionFinalizePanelProps> = ({
   const [exportingExcel, setExportingExcel] = useState(false);
   const [completeResult, setCompleteResult] = useState<CompleteAdmissionResult | null>(null);
 
+  const campaignId = campaign?.id ?? 0;
+
   const myClassesQuery = useQuery({
     queryKey: ['admission-my-classes'],
     queryFn: () => admissionApi.getMyClasses(),
@@ -70,15 +72,15 @@ export const AdmissionFinalizePanel: React.FC<AdmissionFinalizePanelProps> = ({
   });
 
   const placementQuery = useQuery({
-    queryKey: ['admission-placement-plan', campaign.id],
-    queryFn: () => admissionApi.getPlacementPlan(campaign.id),
-    enabled: !isHomeroomViewerOnly,
+    queryKey: ['admission-placement-plan', campaignId],
+    queryFn: () => admissionApi.getPlacementPlan(campaignId),
+    enabled: !isHomeroomViewerOnly && campaignId > 0,
   });
 
   const applicationsQuery = useQuery({
-    queryKey: ['admission-applications', campaign.id],
-    queryFn: () => admissionApi.listApplications(campaign.id),
-    enabled: !isHomeroomViewerOnly,
+    queryKey: ['admission-applications', campaignId],
+    queryFn: () => admissionApi.listApplications(campaignId),
+    enabled: !isHomeroomViewerOnly && campaignId > 0,
   });
 
   const applicationsById = useMemo(() => {
@@ -90,14 +92,14 @@ export const AdmissionFinalizePanel: React.FC<AdmissionFinalizePanelProps> = ({
   }, [applicationsQuery.data]);
 
   const completeMutation = useMutation({
-    mutationFn: (version: number) => admissionApi.completeCampaign(campaign.id, { version }),
+    mutationFn: (version: number) => admissionApi.completeCampaign(campaignId, { version }),
     onSuccess: (res) => {
       setCompleteResult(res);
       void message.success(
         `Đã hoàn tất tiếp nhận khóa mới: tạo ${res.createdStudents} hồ sơ/tài khoản HS, ${res.createdEnrollments} biên chế lớp và ${res.guardianInvites} thư mời liên kết PH!`
       );
-      void queryClient.invalidateQueries({ queryKey: ['admission-placement-plan', campaign.id] });
-      void queryClient.invalidateQueries({ queryKey: ['admission-applications', campaign.id] });
+      void queryClient.invalidateQueries({ queryKey: ['admission-placement-plan', campaignId] });
+      void queryClient.invalidateQueries({ queryKey: ['admission-applications', campaignId] });
       onCampaignChanged();
     },
     onError: (err) => {
@@ -185,6 +187,10 @@ export const AdmissionFinalizePanel: React.FC<AdmissionFinalizePanelProps> = ({
         )}
       </Card>
     );
+  }
+
+  if (!campaign) {
+    return null;
   }
 
   const plan = placementQuery.data ?? null;

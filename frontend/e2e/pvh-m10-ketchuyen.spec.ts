@@ -333,8 +333,8 @@ test.describe.serial(
           expect(runsResp.status()).toBe(200);
 
           // Kiểm tra nhật ký lịch sử các năm trước đã seed (2024–2025 -> 2025–2026 -> 2026–2027)
-          await expect(page.getByText(/2024[-–]2025\s*→\s*2025[-–]2026/).first()).toBeVisible();
-          await expect(page.getByText(/2025[-–]2026\s*→\s*2026[-–]2027/).first()).toBeVisible();
+          await expect(page.getByText(/2024[-–]2025\s*→.*2025[-–]2026/).first()).toBeVisible();
+          await expect(page.getByText(/2025[-–]2026\s*→.*2026[-–]2027/).first()).toBeVisible();
 
           // Kiểm chứng endpoint GET /api/v1/rollover/runs/{id} qua nút Chi tiết
           const detailBtn = page.getByRole('button', { name: /Chi tiết/i }).first();
