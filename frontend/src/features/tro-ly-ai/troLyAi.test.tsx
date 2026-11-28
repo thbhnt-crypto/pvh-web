@@ -10,6 +10,7 @@ import { useAuth } from '@/context/useAuth';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { SchoolAiChatPanel } from './SchoolAiChatPanel';
 import {
+  AI_GEMINI_NOTICE,
   AI_PRIVACY_DISCLAIMER,
   formatFriendlyAiError,
   resolveClientRoleProfile,
@@ -167,6 +168,27 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
         answerMode: 'POLICY',
         tier: 0,
         disclaimer: AI_PRIVACY_DISCLAIMER,
+      })
+      .mockResolvedValueOnce({
+        receiptId: 'rec-3',
+        answer: 'Theo Điều 15 Thông tư 22, Học sinh Xuất sắc cần ít nhất 06 môn từ 9,0 trở lên.',
+        citations: [
+          {
+            chunkId: 'c2',
+            sourceId: 45,
+            revision: 1,
+            title: 'Hỏi đáp quy chế Thông tư 22',
+            url: '/tin-tuc?article=45',
+          },
+        ],
+        refused: false,
+        draft: false,
+        status: 'ANSWERED',
+        answerMode: 'LLM_GEMINI',
+        tier: 3,
+        llmUsed: true,
+        llmModel: 'gemini-4-hydrogen',
+        disclaimer: AI_PRIVACY_DISCLAIMER,
       });
 
     renderChat(<SchoolAiChatPanel />);
@@ -242,7 +264,13 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     ).toBeInTheDocument();
     expect(screen.getByText('Ngoài phạm vi quyền được xem')).toBeInTheDocument();
     expect(document.body.textContent).not.toContain('FORBIDDEN_SCOPE');
-    expect(askSpy).toHaveBeenCalledTimes(2);
+
+    // Khi llmUsed = true -> hiển thị nhãn cảnh báo Gemini và vẫn giữ nguyên trích dẫn tầng 2
+    fireEvent.change(input, { target: { value: 'Điều kiện đạt Học sinh Xuất sắc?' } });
+    fireEvent.click(screen.getByRole('button', { name: /Gửi câu hỏi/ }));
+    expect(await screen.findByText(AI_GEMINI_NOTICE)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Hỏi đáp quy chế Thông tư 22/ })).toBeInTheDocument();
+    expect(askSpy).toHaveBeenCalledTimes(3);
   }, 20000);
 
   it('renders floating "Trợ lý AI" button on internal portal pages and opens quick Drawer', async () => {

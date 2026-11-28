@@ -10,6 +10,7 @@ import type {
 } from './types';
 
 export const AI_PRIVACY_DISCLAIMER = 'Trợ lý chỉ dùng dữ liệu bạn được phép xem';
+export const AI_GEMINI_NOTICE = 'Trả lời do mô hình Gemini tạo, có thể chưa chính xác';
 
 export const AI_STATUS_LABELS: Record<string, string> = {
   ANSWERED: 'Đã trả lời',
@@ -318,6 +319,11 @@ export const schoolAiApi = {
       answerMode: raw?.answerMode,
       policyVersion: raw?.policyVersion,
       tier: raw?.tier,
+      llmUsed:
+        typeof raw?.llmUsed === 'boolean'
+          ? raw.llmUsed
+          : raw?.answerMode === 'LLM_GEMINI' || raw?.answerMode === 'LLM_GENERATED',
+      llmModel: raw?.llmModel ?? null,
       disclaimer: raw?.disclaimer || AI_PRIVACY_DISCLAIMER,
       structuredData: raw?.structuredData ?? null,
       suggestedQuestions: Array.isArray(raw?.suggestedQuestions) ? raw.suggestedQuestions : [],

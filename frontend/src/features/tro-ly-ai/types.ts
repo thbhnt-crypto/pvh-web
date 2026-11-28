@@ -48,6 +48,8 @@ export interface AiSessionTurnDto {
   status?: string;
   answerMode?: string;
   tier?: number;
+  llmUsed?: boolean;
+  llmModel?: string | null;
   askedAt?: string;
 }
 
@@ -70,6 +72,8 @@ export interface AiAnswerResponse {
   answerMode?: string;
   policyVersion?: string;
   tier?: number;
+  llmUsed?: boolean;
+  llmModel?: string | null;
   disclaimer?: string;
   structuredData?: AiStructuredData | null;
   suggestedQuestions?: string[];

@@ -30,6 +30,7 @@ import { academicApi } from '@/api/academic';
 import { useAuth } from '@/context/useAuth';
 import { StructuredAnswerBlock } from './StructuredAnswerBlock';
 import {
+  AI_GEMINI_NOTICE,
   AI_PRIVACY_DISCLAIMER,
   formatFriendlyAiError,
   formatTurnBadgeLabel,
@@ -111,6 +112,11 @@ export const SchoolAiChatPanel: React.FC<SchoolAiChatPanelProps> = ({
         status: h.status,
         answerMode: h.answerMode,
         tier: h.tier,
+        llmUsed:
+          typeof h.llmUsed === 'boolean'
+            ? h.llmUsed
+            : h.answerMode === 'LLM_GEMINI' || h.answerMode === 'LLM_GENERATED',
+        llmModel: h.llmModel ?? null,
         disclaimer: AI_PRIVACY_DISCLAIMER,
       },
     }));
@@ -404,6 +410,11 @@ export const SchoolAiChatPanel: React.FC<SchoolAiChatPanelProps> = ({
                           <Tag color={badge.color} style={{ margin: 0 }}>
                             {badge.text}
                           </Tag>
+                          {turn.response.llmUsed && (
+                            <Tag color="purple" style={{ margin: 0, whiteSpace: 'normal' }}>
+                              {AI_GEMINI_NOTICE}
+                            </Tag>
+                          )}
                           {turn.response.draft && (
                             <Tag color="gold" style={{ margin: 0 }}>
                               Dự thảo cần duyệt trước khi ban hành
@@ -488,14 +499,23 @@ export const SchoolAiChatPanel: React.FC<SchoolAiChatPanelProps> = ({
                         </div>
                       )}
 
-                      {/* Điều hướng đăng nhập nếu khách hỏi dữ liệu cá nhân */}
-                      {turn.response.status === 'AUTH_REQUIRED' && (
+                      {/* Điều hướng khi cổng công khai từ chối dữ liệu cá nhân */}
+                      {(turn.response.status === 'AUTH_REQUIRED' ||
+                        turn.response.status === 'PERSONAL_TOOL_REQUIRED') && (
                         <div style={{ marginTop: 8 }}>
-                          <Link to="/login">
-                            <Button size="small" type="primary" ghost>
-                              Đăng nhập cổng nội bộ để xem dữ liệu cá nhân
-                            </Button>
-                          </Link>
+                          {user ? (
+                            <Link to="/portal/tro-ly-ai">
+                              <Button size="small" type="primary" ghost>
+                                Mở Trợ lý AI cổng nội bộ để xem dữ liệu cá nhân
+                              </Button>
+                            </Link>
+                          ) : (
+                            <Link to="/login">
+                              <Button size="small" type="primary" ghost>
+                                Đăng nhập cổng nội bộ để xem dữ liệu cá nhân
+                              </Button>
+                            </Link>
+                          )}
                         </div>
                       )}
 
