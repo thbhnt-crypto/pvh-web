@@ -439,7 +439,24 @@ export function GradesPage() {
   const staffScopeReady = manager || proctor || !staff || myAssignments.isSuccess || myAssignments.isError;
 
   return (
-    <Space direction="vertical" style={{ width: '100%', minWidth: 0 }} size="large">
+    <Space
+      className="pvh-grades-portal"
+      direction="vertical"
+      style={{ width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden' }}
+      size="large"
+    >
+      <style>{`
+        @media (max-width: 767.98px) {
+          .pvh-grades-portal .ant-input-number,
+          .pvh-grades-portal .ant-select-selector,
+          .pvh-grades-portal .ant-btn:not(.ant-btn-sm) {
+            min-height: 38px;
+          }
+          .pvh-grades-portal .ant-btn-sm {
+            min-height: 30px;
+          }
+        }
+      `}</style>
       <div
         style={{
           display: 'flex',

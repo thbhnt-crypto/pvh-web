@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 
 export const LibraryNotFoundPage: React.FC = () => {
@@ -20,13 +21,20 @@ export const LibraryNotFoundPage: React.FC = () => {
             chủ thư viện hoặc tra cứu sách trong danh mục.
           </p>
           <div className="tv-detail-actions">
-            <Link to="/thu-vien-moi/" className="tv-btn-primary">
+            <button
+              type="button"
+              className="tv-btn-outline"
+              onClick={() => window.history.back()}
+            >
+              Quay lại trang trước
+            </button>
+            <Link to={libraryPath('/')} className="tv-btn-primary">
               Về trang chủ thư viện
             </Link>
-            <Link to="/thu-vien-moi/tra-cuu-truc-tuyen" className="tv-btn-outline">
+            <Link to={libraryPath('tra-cuu-truc-tuyen')} className="tv-btn-outline">
               Tra cứu sách trực tuyến
             </Link>
-            <Link to="/thu-vien-moi/sach-giao-khoa" className="tv-btn-outline">
+            <Link to={libraryPath('sach-giao-khoa')} className="tv-btn-outline">
               Sách giáo khoa 10–12
             </Link>
           </div>

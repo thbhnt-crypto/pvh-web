@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { libraryPath, libraryUrlRegex } from '../src/features/thu-vien/constants';
 import { attachEvidenceGuards, evidence } from './support/evidence';
 
 async function loginViaUi(page: Page, username: string, password: string, redirectAfter?: string) {
@@ -330,7 +331,7 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
       await prepCtx.close();
     }
 
-    // 3a. Học sinh vào trang Tra cứu thư viện React (/thu-vien-moi/tra-cuu-truc-tuyen), thấy sách giấy + số bản còn, bấm Đăng ký mượn
+    // 3a. Học sinh vào trang Tra cứu thư viện React, thấy sách giấy + số bản còn, bấm Đăng ký mượn
     const hsCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const hsPage = await hsCtx.newPage();
     try {
@@ -338,7 +339,7 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
         hsPage,
         readerUsername,
         readerPass,
-        '/thu-vien-moi/tra-cuu-truc-tuyen'
+        libraryPath('tra-cuu-truc-tuyen')
       );
 
       const physSection = hsPage.getByLabel('Sách giấy tại Thư viện trường');
@@ -359,8 +360,8 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
       }
       await expect(physSection.getByRole('alert')).toContainText(/Đã gửi đăng ký mượn/i);
 
-      // Mở trang "Thẻ & sách của tôi" (/thu-vien-moi/app) kiểm tra thẻ + yêu cầu chờ
-      await hsPage.goto('/thu-vien-moi/app');
+      // Mở trang "Thẻ & sách của tôi" kiểm tra thẻ + yêu cầu chờ
+      await hsPage.goto(libraryPath('app'));
       await expect(hsPage.getByRole('heading', { name: /Thẻ & sách của tôi/i })).toBeVisible();
       if (readerCardNo) {
         await expect(hsPage.getByText(readerCardNo)).toBeVisible();
@@ -463,15 +464,15 @@ test.describe('AGY-M4 Phần E — E2E Tổ chuyên môn (NV-06), Khen thưởng
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     try {
-      await loginViaUi(page, 'student', 'Student@123', '/thu-vien-moi/tra-cuu-truc-tuyen');
+      await loginViaUi(page, 'student', 'Student@123', libraryPath('tra-cuu-truc-tuyen'));
 
       const firstBookLink = page.locator('.tv-book-title a').first();
       await expect(firstBookLink).toBeVisible({ timeout: 25000 });
       await firstBookLink.click();
 
-      await expect(page).toHaveURL(/\/thu-vien-moi\/sach\/\d+/);
+      await expect(page).toHaveURL(libraryUrlRegex('sach\\/\\d+'));
       await page.getByRole('button', { name: 'Mượn và đọc' }).click();
-      await expect(page).toHaveURL(/\/thu-vien-moi\/doc-sach\/\d+/);
+      await expect(page).toHaveURL(libraryUrlRegex('doc-sach\\/\\d+'));
 
       const readNext = page.locator('#read-next');
       await expect(readNext).toBeEnabled({ timeout: 30000 });

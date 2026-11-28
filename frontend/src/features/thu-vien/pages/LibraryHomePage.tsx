@@ -23,6 +23,7 @@ import {
   type TextbookItem,
 } from '../api';
 import { HeroSlideshow } from '../components/HeroSlideshow';
+import { libraryPath } from '../constants';
 
 const FEATURED_TEXTBOOK_SLOTS: Array<[number, string]> = [
   [10, 'Ngữ văn'],
@@ -41,7 +42,7 @@ const NewsCard: React.FC<{ item: LibraryNewsItem }> = ({ item }) => {
   const [imageHidden, setImageHidden] = useState(false);
 
   return (
-    <Link to={`/thu-vien-moi/tin-thpt/${item.id}`} className="card box-solid">
+    <Link to={libraryPath(`tin-thpt/${item.id}`)} className="card box-solid">
       {item.photo && !imageHidden && (
         <div className="img">
           <img
@@ -181,7 +182,7 @@ export const LibraryHomePage: React.FC = () => {
             <div className="tv-book-grid">
               {featuredTextbooks.map(book => (
                 <article key={book.id} className="book-block__item">
-                  <Link to={`/thu-vien-moi/sach-giao-khoa/${book.id}`} aria-label={book.title}>
+                  <Link to={libraryPath(`sach-giao-khoa/${book.id}`)} aria-label={book.title}>
                     <img
                       src={book.cover}
                       alt={book.title}
@@ -203,7 +204,7 @@ export const LibraryHomePage: React.FC = () => {
               {spotlightBooks.map(book => (
                 <Link
                   key={book.postId}
-                  to={`/thu-vien-moi/sach/${book.postId}`}
+                  to={libraryPath(`sach/${book.postId}`)}
                   className="video-block__item"
                   aria-label={book.title}
                 >
@@ -224,7 +225,7 @@ export const LibraryHomePage: React.FC = () => {
           )}
 
           <div className="tv-section-actions">
-            <Link to="/thu-vien-moi/sach-giao-khoa" className="tv-btn-gold">
+            <Link to={libraryPath('sach-giao-khoa')} className="tv-btn-gold">
               Khám phá sách giáo khoa
             </Link>
           </div>
@@ -234,14 +235,14 @@ export const LibraryHomePage: React.FC = () => {
             <>
               <div className="tv-home-open-heading">
                 <h3>Sách mở mới cập nhật</h3>
-                <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">
+                <Link to={libraryPath('tra-cuu-truc-tuyen')}>
                   Xem toàn bộ {catalogQuery.data?.books.length ?? 0} sách →
                 </Link>
               </div>
               <div className="tv-book-grid">
                 {latestOpenBooks.map(book => (
                   <article key={book.postId} className="book-block__item">
-                    <Link to={`/thu-vien-moi/sach/${book.postId}`} aria-label={book.title}>
+                    <Link to={libraryPath(`sach/${book.postId}`)} aria-label={book.title}>
                       <img
                         src={getBookCoverUrl(book.postId)}
                         alt={book.title}
@@ -264,7 +265,7 @@ export const LibraryHomePage: React.FC = () => {
         <div className="tv-container">
           <h2 className="block-title">Truy Cập Nhanh</h2>
           <div className="tv-quicklink-grid">
-            <Link to="/thu-vien-moi/app" className="tv-quicklink-item quicklink-block__item">
+            <Link to={libraryPath('app')} className="tv-quicklink-item quicklink-block__item">
               <span className="quicklink-block__item-circle">
                 <BookOpen size={28} aria-hidden="true" />
               </span>
@@ -272,7 +273,7 @@ export const LibraryHomePage: React.FC = () => {
             </Link>
 
             <Link
-              to="/thu-vien-moi/huong-dan/noi-quy"
+              to={libraryPath('huong-dan/noi-quy')}
               className="tv-quicklink-item quicklink-block__item"
             >
               <span className="quicklink-block__item-circle">
@@ -282,7 +283,7 @@ export const LibraryHomePage: React.FC = () => {
             </Link>
 
             <Link
-              to="/thu-vien-moi/huong-dan"
+              to={libraryPath('huong-dan')}
               className="tv-quicklink-item quicklink-block__item"
             >
               <span className="quicklink-block__item-circle">
@@ -292,7 +293,7 @@ export const LibraryHomePage: React.FC = () => {
             </Link>
 
             <Link
-              to="/thu-vien-moi/huong-dan/cau-hoi-thuong-gap"
+              to={libraryPath('huong-dan/cau-hoi-thuong-gap')}
               className="tv-quicklink-item quicklink-block__item"
             >
               <span className="quicklink-block__item-circle">
@@ -309,14 +310,14 @@ export const LibraryHomePage: React.FC = () => {
         <div className="tv-container">
           <h2 className="block-title">Đọc, kết nối và trưởng thành cùng thư viện</h2>
           <div className="tv-featured-grid">
-            <Link to="/thu-vien-moi/tra-cuu-truc-tuyen" className="library-link">
+            <Link to={libraryPath('tra-cuu-truc-tuyen')} className="library-link">
               <div className="library-icon school-feature-icon">
                 <BookOpen size={58} aria-hidden="true" />
               </div>
               <h3 className="library-title">Kho sách công khai</h3>
             </Link>
 
-            <Link to="/thu-vien-moi/gioi-thieu" className="library-link tv-featured-center">
+            <Link to={libraryPath('gioi-thieu')} className="library-link tv-featured-center">
               <div className="library-icon school-feature-photo">
                 <img
                   src="/thu-vien/reading-lights.jpg"
@@ -328,7 +329,7 @@ export const LibraryHomePage: React.FC = () => {
               <h3 className="library-title">Giới thiệu thư viện</h3>
             </Link>
 
-            <Link to="/thu-vien-moi/sach-giao-khoa" className="library-link">
+            <Link to={libraryPath('sach-giao-khoa')} className="library-link">
               <div className="library-icon school-feature-icon">
                 <GraduationCap size={58} aria-hidden="true" />
               </div>
@@ -359,7 +360,7 @@ export const LibraryHomePage: React.FC = () => {
           )}
 
           <div className="tv-section-actions">
-            <Link to="/thu-vien-moi/danh-muc/tin-tuc-su-kien" className="tv-btn-gold">
+            <Link to={libraryPath('danh-muc/tin-tuc-su-kien')} className="tv-btn-gold">
               Xem thêm
             </Link>
           </div>

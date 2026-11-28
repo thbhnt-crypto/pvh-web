@@ -3,6 +3,8 @@
  * Giữ nguyên nội dung tiếng Việt gốc; mọi đường dẫn nội bộ trỏ vào /thu-vien-moi/* và cổng trường.
  */
 
+import { libraryPath } from '../constants';
+
 export const SCHOOL_DISPLAY_NAME = 'Trường THPT Phan Văn Hớn';
 
 export interface AboutRow {
@@ -61,7 +63,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     description: 'Chọn sách giáo khoa theo lớp, môn học; tra cứu sách theo tên và tác giả.',
     icon: 'search',
     tone: 'blue',
-    actionPath: '/thu-vien-moi/sach-giao-khoa',
+    actionPath: libraryPath('sach-giao-khoa'),
     actionLabel: 'Tra cứu sách giáo khoa',
     image: 'search',
   },
@@ -71,7 +73,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     description: 'Mở sách, chuyển trang, lưu vị trí và quản lý hành trình đọc.',
     icon: 'book',
     tone: 'violet',
-    actionPath: '/thu-vien-moi/sach/17727',
+    actionPath: libraryPath('sach/17727'),
     actionLabel: 'Thử mở một cuốn sách',
     image: 'reader',
   },
@@ -81,7 +83,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     description: 'Đọc học liệu theo môn học hoặc tải tệp để đọc ngoại tuyến.',
     icon: 'download',
     tone: 'teal',
-    actionPath: '/thu-vien-moi/tai-lieu-thpt',
+    actionPath: libraryPath('tai-lieu-thpt'),
     actionLabel: 'Khám phá học liệu',
     image: 'pdf',
   },
@@ -101,7 +103,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     description: 'Kiểm chứng tài liệu, ghi công tác giả và xem giấy phép sử dụng.',
     icon: 'quote',
     tone: 'rose',
-    actionPath: '/thu-vien-moi/tra-cuu-truc-tuyen',
+    actionPath: libraryPath('tra-cuu-truc-tuyen'),
     actionLabel: 'Xem nguồn của sách',
     image: '',
   },
@@ -111,7 +113,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     description: 'Cùng giữ không gian đọc an toàn và sử dụng tài nguyên có trách nhiệm.',
     icon: 'clipboard',
     tone: 'navy',
-    actionPath: '/thu-vien-moi/app',
+    actionPath: libraryPath('app'),
     actionLabel: 'Sách của tôi',
     image: '',
   },
@@ -140,7 +142,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Xem tác giả, giấy phép và số trang',
     ],
     image: 'search',
-    actionPath: '/thu-vien-moi/tra-cuu-truc-tuyen',
+    actionPath: libraryPath('tra-cuu-truc-tuyen'),
     actionLabel: 'Bắt đầu tìm sách',
     articleKey: 'tra-cuu',
   },
@@ -155,7 +157,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Sách mở được đọc ngay trên website',
     ],
     image: 'borrow',
-    actionPath: '/thu-vien-moi/sach/17727',
+    actionPath: libraryPath('sach/17727'),
     actionLabel: 'Xem sách minh họa',
     articleKey: 'muon-doc',
   },
@@ -170,7 +172,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Mở lại sách để tiếp tục đúng vị trí đã đọc',
     ],
     image: 'reader',
-    actionPath: '/thu-vien-moi/doc-sach/17727',
+    actionPath: libraryPath('doc-sach/17727'),
     actionLabel: 'Mở trình đọc',
     articleKey: 'muon-doc',
   },
@@ -185,7 +187,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       'Việc trả phiếu không thay đổi giấy phép sách mở',
     ],
     image: 'account',
-    actionPath: '/thu-vien-moi/app',
+    actionPath: libraryPath('app'),
     actionLabel: 'Mở Sách của tôi',
     articleKey: 'muon-doc',
   },

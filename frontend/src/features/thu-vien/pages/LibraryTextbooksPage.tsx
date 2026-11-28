@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchTextbooksCatalog, foldVietnamese, type TextbookItem } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 import '../styles/textbooks.css';
 
@@ -21,7 +22,7 @@ const TextbookCard: React.FC<{ book: TextbookItem }> = ({ book }) => {
   const [coverFailed, setCoverFailed] = useState(false);
 
   return (
-    <Link to={`/thu-vien-moi/sach-giao-khoa/${book.id}`} className="textbook-card">
+    <Link to={libraryPath(`sach-giao-khoa/${book.id}`)} className="textbook-card">
       <div className={`textbook-cover${coverFailed ? ' cover-unavailable' : ''}`}>
         {!coverFailed ? (
           <img
@@ -148,11 +149,11 @@ export const LibraryTextbooksPage: React.FC = () => {
         </header>
 
         <nav className="school-resource-tabs" aria-label="Kho tài nguyên">
-          <Link to="/thu-vien-moi/sach-giao-khoa" aria-current="page">
+          <Link to={libraryPath('sach-giao-khoa')} aria-current="page">
             Sách giáo khoa 10–12
           </Link>
-          <Link to="/thu-vien-moi/tai-lieu-thpt">Tài liệu tham khảo</Link>
-          <Link to="/thu-vien-moi/tra-cuu-truc-tuyen">Sách đọc mở rộng</Link>
+          <Link to={libraryPath('tai-lieu-thpt')}>Tài liệu tham khảo</Link>
+          <Link to={libraryPath('tra-cuu-truc-tuyen')}>Sách đọc mở rộng</Link>
         </nav>
 
         <form

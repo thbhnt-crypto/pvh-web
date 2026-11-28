@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Button, Space, Tabs, Typography } from 'antd';
 import { BookOpen } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import { libraryPath } from '../features/thu-vien/constants';
 import { LibrarianBooksPanel } from '../features/thu-vien/portal/LibrarianBooksPanel';
 import { LibrarianCardsPanel } from '../features/thu-vien/portal/LibrarianCardsPanel';
 import { LibrarianCirculationPanel } from '../features/thu-vien/portal/LibrarianCirculationPanel';
@@ -32,7 +33,25 @@ export function LibraryPage() {
   };
 
   return (
-    <Space direction="vertical" style={{ width: '100%', minWidth: 0 }} size="large">
+    <Space
+      className="pvh-library-portal"
+      direction="vertical"
+      style={{ width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden' }}
+      size="large"
+    >
+      <style>{`
+        @media (max-width: 767.98px) {
+          .pvh-library-portal .ant-input,
+          .pvh-library-portal .ant-select-selector,
+          .pvh-library-portal .ant-btn:not(.ant-btn-sm) {
+            min-height: 40px;
+          }
+          .pvh-library-portal .ant-btn-sm {
+            min-height: 32px;
+            padding-inline: 10px;
+          }
+        }
+      `}</style>
       <div
         style={{
           display: 'flex',
@@ -53,7 +72,7 @@ export function LibraryPage() {
           </Typography.Text>
         </div>
 
-        <Link to="/thu-vien-moi/">
+        <Link to={libraryPath('/')}>
           <Button type="primary" ghost icon={<BookOpen size={16} />}>
             Cổng Thư viện số &amp; SGK 10–12
           </Button>

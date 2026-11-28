@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { libraryPath } from '../constants';
 import {
   BookOpen,
   Check,
@@ -104,7 +105,7 @@ const GuideHubView: React.FC = () => {
           <a className="tv-btn-primary" href="#bat-dau-doc">
             Bắt đầu với 4 bước
           </a>
-          <Link className="guide-hero-secondary" to="/thu-vien-moi/huong-dan/cau-hoi-thuong-gap">
+          <Link className="guide-hero-secondary" to={libraryPath('huong-dan/cau-hoi-thuong-gap')}>
             Xem câu hỏi thường gặp
           </Link>
         </div>
@@ -180,7 +181,7 @@ const GuideHubView: React.FC = () => {
                 </Link>
                 <Link
                   className="guide-text-link"
-                  to={`/thu-vien-moi/huong-dan/${currentStep.articleKey}`}
+                  to={libraryPath(`huong-dan/${currentStep.articleKey}`)}
                 >
                   Xem hướng dẫn chi tiết
                 </Link>
@@ -227,7 +228,7 @@ const GuideHubView: React.FC = () => {
               <Link
                 key={topic.key}
                 className="guide-topic"
-                to={`/thu-vien-moi/huong-dan/${topic.key}`}
+                to={libraryPath(`huong-dan/${topic.key}`)}
               >
                 <span className={`guide-topic-icon tone-${topic.tone}`}>
                   <GuideIcon name={topic.icon} />
@@ -253,7 +254,7 @@ const GuideHubView: React.FC = () => {
             <p className="guide-eyebrow">GIẢI ĐÁP NHANH</p>
             <h2>Những điều bạn thường hỏi</h2>
           </div>
-          <Link className="guide-text-link" to="/thu-vien-moi/huong-dan/cau-hoi-thuong-gap">
+          <Link className="guide-text-link" to={libraryPath('huong-dan/cau-hoi-thuong-gap')}>
             Xem tất cả câu hỏi
           </Link>
         </div>
@@ -312,16 +313,16 @@ const GuideArticleView: React.FC<{ slug: string }> = ({ slug }) => {
   return (
     <div className="tv-container library-guide-article">
       <nav className="school-breadcrumb" aria-label="Đường dẫn trang">
-        <Link to="/thu-vien-moi/">Trang chủ</Link>
+        <Link to={libraryPath('/')}>Trang chủ</Link>
         <span>›</span>
-        <Link to="/thu-vien-moi/huong-dan">Hướng dẫn</Link>
+        <Link to={libraryPath('huong-dan')}>Hướng dẫn</Link>
         <span>›</span>
         <span>{title}</span>
       </nav>
 
       <div className="guide-article-layout">
         <aside className="guide-article-sidebar">
-          <Link className="guide-back" to="/thu-vien-moi/huong-dan">
+          <Link className="guide-back" to={libraryPath('huong-dan')}>
             ← Tất cả hướng dẫn
           </Link>
 
@@ -344,7 +345,7 @@ const GuideArticleView: React.FC<{ slug: string }> = ({ slug }) => {
             {GUIDE_TOPICS.map(item => (
               <Link
                 key={item.key}
-                to={`/thu-vien-moi/huong-dan/${item.key}`}
+                to={libraryPath(`huong-dan/${item.key}`)}
                 aria-current={item.key === activeKey ? 'page' : undefined}
               >
                 <GuideIcon name={item.icon} size={14} />
@@ -352,7 +353,7 @@ const GuideArticleView: React.FC<{ slug: string }> = ({ slug }) => {
               </Link>
             ))}
             <Link
-              to="/thu-vien-moi/huong-dan/cau-hoi-thuong-gap"
+              to={libraryPath('huong-dan/cau-hoi-thuong-gap')}
               aria-current={activeKey === 'cau-hoi-thuong-gap' ? 'page' : undefined}
             >
               <GuideIcon name="comments" size={14} />
@@ -411,7 +412,7 @@ const GuideArticleView: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="guide-article-actions">
             {isFaq ? (
               <>
-                <Link className="tv-btn-primary" to="/thu-vien-moi/tra-cuu-truc-tuyen">
+                <Link className="tv-btn-primary" to={libraryPath('tra-cuu-truc-tuyen')}>
                   Tra cứu sách
                 </Link>
                 <Link className="tv-btn-outline" to="/quen-mat-khau">
@@ -423,7 +424,7 @@ const GuideArticleView: React.FC<{ slug: string }> = ({ slug }) => {
                 <Link className="tv-btn-primary" to={topic.actionPath}>
                   {topic.actionLabel}
                 </Link>
-                <Link className="tv-btn-outline" to="/thu-vien-moi/huong-dan">
+                <Link className="tv-btn-outline" to={libraryPath('huong-dan')}>
                   Tất cả hướng dẫn
                 </Link>
               </>

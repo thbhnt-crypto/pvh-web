@@ -635,9 +635,14 @@ export const Tt22GradebookPanel: React.FC<Tt22GradebookPanelProps> = ({
         message="Không thể tải sổ điểm lớp – môn"
         description={query.error instanceof Error ? query.error.message : 'Lỗi truy cập sổ điểm'}
         action={
-          <Button size="small" onClick={() => void query.refetch()}>
-            Thử lại
-          </Button>
+          <Space size={6}>
+            <Button size="small" onClick={() => window.history.back()}>
+              Quay lại
+            </Button>
+            <Button size="small" type="primary" onClick={() => void query.refetch()}>
+              Thử lại
+            </Button>
+          </Space>
         }
       />
     );

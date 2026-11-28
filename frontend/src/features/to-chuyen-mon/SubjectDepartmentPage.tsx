@@ -220,9 +220,14 @@ export const SubjectDepartmentPage: React.FC = () => {
               : 'Vui lòng kiểm tra kết nối máy chủ.'
           }
           action={
-            <Button size="small" onClick={() => void deptsQuery.refetch()}>
-              Thử lại
-            </Button>
+            <Space size={6}>
+              <Button size="small" onClick={() => window.history.back()}>
+                Quay lại
+              </Button>
+              <Button size="small" type="primary" onClick={() => void deptsQuery.refetch()}>
+                Thử lại
+              </Button>
+            </Space>
           }
         />
       )}

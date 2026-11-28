@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { libraryPath } from '../constants';
 
 interface SlideItem {
   id: string;
@@ -18,7 +19,7 @@ const SLIDES: SlideItem[] = [
     headingLines: ['Mỗi trang sách,', 'một chân trời mới.'],
     intro: 'Tìm cuốn sách tiếp theo, đọc trực tuyến và lưu lại hành trình đọc của bạn.',
     ctaLabel: 'Khám phá kho sách',
-    ctaTo: '/thu-vien-moi/sach-giao-khoa',
+    ctaTo: libraryPath('sach-giao-khoa'),
     themeClass: 'slide-students',
   },
   {
@@ -27,7 +28,7 @@ const SLIDES: SlideItem[] = [
     headingLines: ['Chủ động đọc.', 'Tự tin khám phá.'],
     intro: 'Một cuốn sách hay có thể mở đầu cho một câu hỏi mới, một ý tưởng mới.',
     ctaLabel: 'Giới thiệu thư viện',
-    ctaTo: '/thu-vien-moi/gioi-thieu',
+    ctaTo: libraryPath('gioi-thieu'),
     themeClass: 'slide-books',
   },
   {
@@ -36,7 +37,7 @@ const SLIDES: SlideItem[] = [
     headingLines: ['Đọc hôm nay,', 'hiểu thêm ngày mai.'],
     intro: 'Theo dõi thông tin giáo dục, hoạt động học tập và tin tức dành cho bậc THPT.',
     ctaLabel: 'Xem tin giáo dục',
-    ctaTo: '/thu-vien-moi/danh-muc/tin-tuc-su-kien',
+    ctaTo: libraryPath('danh-muc/tin-tuc-su-kien'),
     themeClass: 'slide-shelves',
   },
   {
@@ -45,7 +46,7 @@ const SLIDES: SlideItem[] = [
     headingLines: ['Tập trung học tập,', 'nuôi dưỡng ý tưởng.'],
     intro: 'Khám phá sách giáo khoa và học liệu tham khảo, học theo nhịp riêng của bạn.',
     ctaLabel: 'Xem học liệu THPT',
-    ctaTo: '/thu-vien-moi/tai-lieu-thpt',
+    ctaTo: libraryPath('tai-lieu-thpt'),
     themeClass: 'slide-study',
   },
   {
@@ -54,7 +55,7 @@ const SLIDES: SlideItem[] = [
     headingLines: ['Chậm lại một chút,', 'đọc sâu hơn mỗi ngày.'],
     intro: 'Chọn sách yêu thích, đánh dấu vị trí và quay lại hành trình đọc bất cứ khi nào.',
     ctaLabel: 'Bắt đầu đọc sách',
-    ctaTo: '/thu-vien-moi/tra-cuu-truc-tuyen',
+    ctaTo: libraryPath('tra-cuu-truc-tuyen'),
     themeClass: 'slide-window',
   },
 ];

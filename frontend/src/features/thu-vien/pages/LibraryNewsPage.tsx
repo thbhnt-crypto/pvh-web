@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { fetchLibraryNews, getNewsImageUrl, type LibraryNewsItem } from '../api';
+import { libraryPath } from '../constants';
 import { SCHOOL_DISPLAY_NAME } from '../data/schoolContent';
 
 const ACTIVITY_PATTERN =
@@ -12,7 +13,7 @@ const NewsGridItem: React.FC<{ item: LibraryNewsItem }> = ({ item }) => {
   const [imageHidden, setImageHidden] = useState(false);
 
   return (
-    <Link to={`/thu-vien-moi/tin-thpt/${item.id}`} className="card box-solid">
+    <Link to={libraryPath(`tin-thpt/${item.id}`)} className="card box-solid">
       {item.photo && !imageHidden && (
         <div className="img">
           <img
