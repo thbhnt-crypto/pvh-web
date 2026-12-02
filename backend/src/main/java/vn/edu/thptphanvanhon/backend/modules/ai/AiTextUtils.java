@@ -29,10 +29,71 @@ public final class AiTextUtils {
     private static final Pattern PHONE_PATTERN = Pattern.compile("(?<!\\d)(?:\\+?84|0)\\d{8,10}(?!\\d)");
     private static final Pattern EMAIL_PATTERN = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
     private static final Pattern CCCD_PATTERN = Pattern.compile("(?<!\\d)\\d{12}(?!\\d)");
+    private static final Pattern BOLD_LABELED_STUDENT_PATTERN = Pattern.compile(
+            "\\*\\*[^\\n*()]{2,60}\\s*\\((?:DS-HS-\\d{2,8}|DEMO-HS-(?:\\d{2,6}|OTHER)|HS-?\\d{3,10})\\)\\*\\*",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern PLAIN_LABELED_STUDENT_PATTERN = Pattern.compile(
+            "(?<=của\\s|cho\\s|—\\s|–\\s|:\\s)[^\\n*()—–:,]{2,50}\\s*\\((?:DS-HS-\\d{2,8}|DEMO-HS-(?:\\d{2,6}|OTHER)|HS-?\\d{3,10})\\)",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
     private AiTextUtils() {}
 
     public record RoleProfile(String roleGroup, String roleLabel, List<String> suggestions) {}
+
+    /**
+     * Ẩn danh toàn bộ thông tin định danh cá nhân (họ tên người dùng, nhãn "Họ tên (Mã HS)",
+     * mã HS/CB, SĐT, email, CCCD) trước khi gửi ngữ cảnh số liệu học tập sang mô hình ngôn ngữ ngoài.
+     */
+    public static String anonymizeForLlm(String raw, String viewerFullName) {
+        if (raw == null || raw.isBlank()) {
+            return "";
+        }
+        String s = BOLD_LABELED_STUDENT_PATTERN.matcher(raw).replaceAll("[Học sinh]");
+        s = PLAIN_LABELED_STUDENT_PATTERN.matcher(s).replaceAll("[Học sinh]");
+        if (viewerFullName != null && viewerFullName.trim().length() >= 3) {
+            s = Pattern.compile(Pattern.quote(viewerFullName.trim()), Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE)
+                    .matcher(s)
+                    .replaceAll("[Người dùng]");
+        }
+        s = STUDENT_CODE_PATTERN.matcher(s).replaceAll("[Mã HS]");
+        s = STAFF_CODE_PATTERN.matcher(s).replaceAll("[Mã CB]");
+        s = EMAIL_PATTERN.matcher(s).replaceAll("[Email]");
+        s = CCCD_PATTERN.matcher(s).replaceAll("[CCCD]");
+        s = PHONE_PATTERN.matcher(s).replaceAll("[SĐT]");
+        return s.trim();
+    }
+
+    public static String formatStructuredDataForLlm(AiService.StructuredData data, String viewerFullName) {
+        if (data == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        if (data.title() != null && !data.title().isBlank()) {
+            sb.append("Tiêu đề bảng: ").append(anonymizeForLlm(data.title(), viewerFullName)).append("\n");
+        }
+        if ("TABLE".equalsIgnoreCase(data.kind()) && data.columns() != null && !data.columns().isEmpty()
+                && data.rows() != null && !data.rows().isEmpty()) {
+            sb.append(String.join(" | ", data.columns())).append("\n");
+            int limit = Math.min(data.rows().size(), 25);
+            for (int i = 0; i < limit; i++) {
+                List<String> row = data.rows().get(i);
+                List<String> cleaned = row.stream()
+                        .map(cell -> anonymizeForLlm(cell, viewerFullName))
+                        .toList();
+                sb.append(String.join(" | ", cleaned)).append("\n");
+            }
+        } else if (data.items() != null && !data.items().isEmpty()) {
+            for (AiService.MetricItem item : data.items()) {
+                sb.append("- ").append(anonymizeForLlm(item.label(), viewerFullName))
+                        .append(": ").append(anonymizeForLlm(item.value(), viewerFullName));
+                if (item.badge() != null && !item.badge().isBlank()) {
+                    sb.append(" (").append(anonymizeForLlm(item.badge(), viewerFullName)).append(")");
+                }
+                sb.append("\n");
+            }
+        }
+        return sb.toString().trim();
+    }
 
     public static String formatVnDate(LocalDate d) {
         return d == null ? "—" : d.format(VN_DATE_FMT);

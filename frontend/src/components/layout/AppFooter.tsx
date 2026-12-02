@@ -38,7 +38,7 @@ export const AppFooter: React.FC = () => {
                 alt="Logo THPT Phan Văn Hớn"
                 width={48}
                 height={48}
-                style={{ objectFit: 'contain' }}
+                style={{ objectFit: 'contain', borderRadius: '50%' }}
               />
               <div>
                 <h3 style={{ color: '#FFFFFF', margin: 0, fontSize: '16px', fontWeight: 700 }}>

@@ -69,7 +69,9 @@ class PortalController {
         if (photo == null) {
             return ResponseEntity.status(404).header(HttpHeaders.CACHE_CONTROL, "public, max-age=60").build();
         }
-        return binary(photo.mime(), "public, max-age=180")
+        String cacheControl = photo.source() != null && photo.source().startsWith("/api/v1/public/assets/")
+                ? "no-store" : "public, max-age=180";
+        return binary(photo.mime(), cacheControl)
                 .header("x-image-source", headerAddress(photo.source())).header("x-article-source", headerAddress(photo.article()))
                 .body(head(request) ? null : photo.content());
     }

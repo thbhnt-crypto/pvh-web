@@ -40,11 +40,15 @@ public class GeminiLlmClient {
     );
 
     private static final int DEFAULT_MAX_OUTPUT_TOKENS = 2560;
+    private static final int MAX_HISTORY_TURNS = 6;
+    private static final int MAX_HISTORY_CHARS = 700;
     private static final String NO_LATEX_RULE =
             "ĐỊNH DẠNG BẮT BUỘC: TUYỆT ĐỐI KHÔNG dùng cú pháp LaTeX ($...$, $$...$$, \\(...\\), \\[...\\], \\frac, \\Delta, \\sqrt, \\times, \\geq, \\leq). "
             + "Hãy viết ký hiệu toán học/khoa học trực tiếp bằng ký tự Unicode (ví dụ: x², x³, Δ, √, ≥, ≤, ≠, ×, ÷, π) và trình bày bằng các gạch đầu dòng đơn giản, rõ ràng.";
 
     public record LlmOutcome(Optional<String> text, boolean dailyLimitReached, String model) {}
+
+    public record ChatTurn(String question, String answer) {}
 
     private final ObjectMapper mapper;
     private final HttpClient httpClient;
@@ -60,6 +64,7 @@ public class GeminiLlmClient {
     private final String openaiModel;
     private final String openaiBaseUrl;
     private final boolean allowPersonalContext;
+    private final boolean naturalPersonalReply;
     private final int geminiDailyLimit;
 
     private final Object quotaLock = new Object();
@@ -82,7 +87,27 @@ public class GeminiLlmClient {
             int geminiDailyLimit) {
         this(mapper, null, provider, geminiApiKey, geminiModel, geminiBaseUrl,
                 anthropicApiKey, anthropicModel, anthropicBaseUrl,
-                openaiApiKey, openaiModel, openaiBaseUrl, allowPersonalContext, geminiDailyLimit);
+                openaiApiKey, openaiModel, openaiBaseUrl, allowPersonalContext, geminiDailyLimit, false);
+    }
+
+    public GeminiLlmClient(
+            ObjectMapper mapper,
+            Environment env,
+            String provider,
+            String geminiApiKey,
+            String geminiModel,
+            String geminiBaseUrl,
+            String anthropicApiKey,
+            String anthropicModel,
+            String anthropicBaseUrl,
+            String openaiApiKey,
+            String openaiModel,
+            String openaiBaseUrl,
+            boolean allowPersonalContext,
+            int geminiDailyLimit) {
+        this(mapper, env, provider, geminiApiKey, geminiModel, geminiBaseUrl,
+                anthropicApiKey, anthropicModel, anthropicBaseUrl,
+                openaiApiKey, openaiModel, openaiBaseUrl, allowPersonalContext, geminiDailyLimit, false);
     }
 
     @Autowired
@@ -100,7 +125,8 @@ public class GeminiLlmClient {
             @Value("${OPENAI_MODEL:gpt-4.1-mini}") String openaiModel,
             @Value("${OPENAI_BASE_URL:https://api.openai.com}") String openaiBaseUrl,
             @Value("${LLM_ALLOW_PERSONAL_CONTEXT:false}") boolean allowPersonalContext,
-            @Value("${GEMINI_DAILY_LIMIT:500}") int geminiDailyLimit) {
+            @Value("${GEMINI_DAILY_LIMIT:500}") int geminiDailyLimit,
+            @Value("${LLM_NATURAL_PERSONAL_REPLY:false}") boolean naturalPersonalReply) {
         this.mapper = mapper;
         this.provider = cleanOrDefault(provider, "gemini").toLowerCase(Locale.ROOT);
         this.geminiModel = cleanOrDefault(geminiModel, "gemini-4-hydrogen");
@@ -110,6 +136,7 @@ public class GeminiLlmClient {
         this.openaiModel = cleanOrDefault(openaiModel, "gpt-4.1-mini");
         this.openaiBaseUrl = trimTrailingSlash(cleanOrDefault(openaiBaseUrl, "https://api.openai.com"));
         this.allowPersonalContext = allowPersonalContext;
+        this.naturalPersonalReply = naturalPersonalReply;
         this.geminiDailyLimit = Math.max(0, geminiDailyLimit);
 
         boolean isTestProfile = env != null && Arrays.asList(env.getActiveProfiles()).contains("test");
@@ -145,6 +172,10 @@ public class GeminiLlmClient {
         return allowPersonalContext;
     }
 
+    public boolean isNaturalPersonalReplyEnabled() {
+        return naturalPersonalReply;
+    }
+
     public int getGeminiDailyLimit() {
         return geminiDailyLimit;
     }
@@ -172,6 +203,11 @@ public class GeminiLlmClient {
     }
 
     public LlmOutcome synthesizeGroundedKnowledge(String question, List<SchoolKnowledgeSearchService.KnowledgeHit> hits) {
+        return synthesizeGroundedKnowledge(question, hits, List.of());
+    }
+
+    public LlmOutcome synthesizeGroundedKnowledge(
+            String question, List<SchoolKnowledgeSearchService.KnowledgeHit> hits, List<ChatTurn> history) {
         if (!isConfigured() || hits == null || hits.isEmpty()) {
             return new LlmOutcome(Optional.empty(), false, activeModel());
         }
@@ -187,11 +223,11 @@ public class GeminiLlmClient {
         }
         String systemPrompt = """
                 Bạn là Trợ lý AI chính thức của Trường THPT Phan Văn Hớn (TP. Hồ Chí Minh).
-                Chỉ sử dụng đúng thông tin trong phần NGỮ CẢNH QUY CHẾ & BÀI VIẾT CÔNG KHAI dưới đây để trả lời ngắn gọn, trọn vẹn câu văn, rõ ràng bằng tiếng Việt chuẩn mực sư phạm.
+                Chỉ sử dụng đúng thông tin trong phần NGỮ CẢNH QUY CHẾ & BÀI VIẾT CÔNG KHAI dưới đây (kết hợp ngữ cảnh các lượt hội thoại trước nếu có) để trả lời ngắn gọn, trọn vẹn câu văn, rõ ràng bằng tiếng Việt chuẩn mực sư phạm.
                 Không tự bịa đặt số liệu hay quy định ngoài ngữ cảnh. KHÔNG tự viết dòng "(Nguồn: ...)" ở cuối câu trả lời vì giao diện đã tự động hiển thị danh sách trích dẫn nguồn bên dưới.
                 """ + NO_LATEX_RULE;
         String userPrompt = "NGỮ CẢNH:\n" + ctx + "\nCÂU HỎI CỦA NGƯỜI DÙNG:\n" + question;
-        LlmOutcome out = invokeActiveProvider(systemPrompt, userPrompt);
+        LlmOutcome out = invokeActiveProvider(systemPrompt, userPrompt, history);
         if (out.text().isPresent()) {
             String cleaned = sanitizePlainDisplay(stripTrailingManualSourceLine(out.text().get()));
             return cleaned.isBlank()
@@ -202,6 +238,10 @@ public class GeminiLlmClient {
     }
 
     public LlmOutcome answerAcademicStudyQuestion(String question) {
+        return answerAcademicStudyQuestion(question, List.of());
+    }
+
+    public LlmOutcome answerAcademicStudyQuestion(String question, List<ChatTurn> history) {
         if (!isConfigured()) {
             return new LlmOutcome(Optional.empty(), false, activeModel());
         }
@@ -212,11 +252,80 @@ public class GeminiLlmClient {
         String systemPrompt = """
                 Bạn là Trợ lý học tập THPT của Trường THPT Phan Văn Hớn (Chương trình GDPT 2018).
                 Hãy hướng dẫn phương pháp giải bài, giải thích khái niệm khoa học/văn học/ngoại ngữ hoặc hỗ trợ dịch thuật học đường ngắn gọn, trọn vẹn câu văn, dễ hiểu bằng tiếng Việt.
+                Tận dụng ngữ cảnh các lượt hội thoại trước nếu người dùng đang hỏi nối tiếp.
                 Từ chối lịch sự mọi nội dung không phù hợp môi trường giáo dục phổ thông. Không suy đoán điểm số hay hồ sơ cá nhân, và tuyệt đối không bịa đặt trích dẫn nguồn văn bản giả.
                 """ + NO_LATEX_RULE;
-        LlmOutcome out = invokeActiveProvider(systemPrompt, question);
+        LlmOutcome out = invokeActiveProvider(systemPrompt, question, history);
         if (out.text().isPresent()) {
             String cleaned = sanitizePlainDisplay(out.text().get());
+            return cleaned.isBlank()
+                    ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
+                    : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
+        }
+        return out;
+    }
+
+    /**
+     * Diễn đạt lại dữ liệu cá nhân/nghiệp vụ ĐÃ ẨN DANH (không chứa tên thật, mã HS/CB, SĐT, email, CCCD)
+     * thành câu trả lời ngắn gọn, tự nhiên, đúng trọng tâm câu hỏi và bám sát ngữ cảnh hội thoại.
+     */
+    public LlmOutcome rewritePersonalAnswerWithContext(
+            String question, String roleLabel, String anonymizedData, List<ChatTurn> history) {
+        if (!naturalPersonalReply || !isConfigured() || anonymizedData == null || anonymizedData.isBlank()) {
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
+        if (AiTextUtils.containsSensitiveIdentifier(question) || AiTextUtils.containsSensitiveIdentifier(anonymizedData)) {
+            log.warn("Blocked LLM personal contextual rewrite because sensitive identifier was still present");
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
+        String role = (roleLabel == null || roleLabel.isBlank()) ? "Người dùng" : roleLabel;
+        String systemPrompt = """
+                Bạn là Trợ lý AI thân thiện, thông minh của Trường THPT Phan Văn Hớn (TP. Hồ Chí Minh).
+                Vai trò hiện tại của người hỏi: %s.
+                Hệ thống vừa truy xuất được DỮ LIỆU CHÍNH XÁC ĐÃ ẨN DANH từ cơ sở dữ liệu nhà trường. Hãy đọc câu hỏi hiện tại (và lịch sử trò chuyện nếu có) để trả lời NGẮN GỌN, TỰ NHIÊN, ĐÚNG TRỌNG TÂM bằng tiếng Việt.
+                QUY TẮC BẮT BUỘC:
+                1. Chỉ sử dụng đúng số liệu và sự kiện trong DỮ LIỆU HỆ THỐNG hoặc các lượt hội thoại trước; tuyệt đối không tự bịa điểm số, lịch học, ngày giờ hay thông tin ngoài dữ liệu.
+                2. Hỏi ý nào đáp thẳng ý đó thật gọn (ví dụ: nếu chỉ hỏi điểm giữa kỳ môn Toán thì trả lời thẳng điểm giữa kỳ môn Toán trong 1–2 câu, không lặp lại dài dòng toàn bộ bảng hay tiêu đề hệ thống).
+                3. Nếu người dùng nhờ nhận xét, so sánh hoặc tính toán từ số liệu đã có (ví dụ: môn nào cao/thấp nhất, hoặc tính điểm cuối kỳ cần đạt theo Thông tư 22: ĐTBmhk = (TĐĐGtx + 2 × ĐĐGgk + 3 × ĐĐGck) / (Số ĐĐGtx + 5)), hãy tính chính xác và giải thích ngắn gọn.
+                4. Xưng hô tự nhiên theo vai trò (với Học sinh: "bạn"; với Phụ huynh: "anh/chị" và "con"; với Giáo viên/Ban Giám hiệu/Cán bộ: "thầy/cô"). KHÔNG lặp lại các nhãn ẩn danh như "[Học sinh]", "[Người dùng]", "[Mã HS]".
+                5. Không tự viết dòng "(Nguồn: ...)" ở cuối câu trả lời.
+                """.formatted(role) + NO_LATEX_RULE;
+        String userPrompt = "DỮ LIỆU HỆ THỐNG (ĐÃ ẨN DANH):\n" + anonymizedData + "\n\nCÂU HỎI HIỆN TẠI:\n" + question;
+        LlmOutcome out = invokeActiveProvider(systemPrompt, userPrompt, history);
+        if (out.text().isPresent()) {
+            String cleaned = sanitizePlainDisplay(stripTrailingManualSourceLine(out.text().get()));
+            return cleaned.isBlank()
+                    ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
+                    : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
+        }
+        return out;
+    }
+
+    /**
+     * Xử lý câu hỏi nối tiếp theo ngữ cảnh hội thoại hoặc câu hỏi học tập/trường học mở cho người đã đăng nhập.
+     */
+    public LlmOutcome answerContextualSchoolQuestion(String question, String roleLabel, List<ChatTurn> history) {
+        if (!naturalPersonalReply || !isConfigured()) {
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
+        if (AiTextUtils.containsSensitiveIdentifier(question)) {
+            log.warn("Blocked LLM contextual question because input contains sensitive identifier");
+            return new LlmOutcome(Optional.empty(), false, activeModel());
+        }
+        String role = (roleLabel == null || roleLabel.isBlank()) ? "Người dùng" : roleLabel;
+        String systemPrompt = """
+                Bạn là Trợ lý AI thân thiện của Trường THPT Phan Văn Hớn (TP. Hồ Chí Minh, Chương trình GDPT 2018).
+                Vai trò người hỏi: %s.
+                Hãy trả lời ngắn gọn, tự nhiên, đúng trọng tâm bằng tiếng Việt dựa trên ngữ cảnh hội thoại trước đó và kiến thức giáo dục phổ thông.
+                QUY TẮC BẮT BUỘC:
+                1. Nếu người dùng hỏi nối tiếp về số liệu đã xuất hiện trong lịch sử hội thoại (ví dụ: tính điểm cần đạt cuối kỳ theo Thông tư 22: ĐTBmhk = (TĐĐGtx + 2 × ĐĐGgk + 3 × ĐĐGck) / (Số ĐĐGtx + 5), nhận xét kết quả vừa xem, lập kế hoạch ôn tập...), hãy dựa đúng vào số liệu đó để trả lời chính xác.
+                2. Nếu người dùng hỏi dữ liệu cá nhân/nhà trường CHƯA có trong lịch sử (ví dụ điểm môn khác, thời khóa biểu ngày khác, điểm của người khác), TUYỆT ĐỐI không bịa số liệu — hãy nhắc ngắn gọn người dùng gõ câu hỏi cụ thể (ví dụ "Điểm môn Văn của tôi?") để trợ lý tra từ cơ sở dữ liệu.
+                3. Từ chối lịch sự nếu câu hỏi hoàn toàn ngoài phạm vi học tập và đời sống học đường (nấu ăn, xổ số, chứng khoán, xem bói, kê đơn thuốc...).
+                4. Tuyệt đối không bịa đặt trích dẫn văn bản giả và không lặp lại nhãn ẩn danh như "[Học sinh]", "[Người dùng]".
+                """.formatted(role) + NO_LATEX_RULE;
+        LlmOutcome out = invokeActiveProvider(systemPrompt, question, history);
+        if (out.text().isPresent()) {
+            String cleaned = sanitizePlainDisplay(stripTrailingManualSourceLine(out.text().get()));
             return cleaned.isBlank()
                     ? new LlmOutcome(Optional.empty(), out.dailyLimitReached(), out.model())
                     : new LlmOutcome(Optional.of(cleaned), out.dailyLimitReached(), out.model());
@@ -236,7 +345,7 @@ public class GeminiLlmClient {
                 ? "Bạn là thư ký hành chính Trường THPT Phan Văn Hớn. Hãy tóm tắt văn bản sau thành các gạch đầu dòng ngắn gọn, chính xác bằng tiếng Việt, không thêm thông tin ngoài văn bản.\n"
                 : "Bạn là cán bộ văn phòng Trường THPT Phan Văn Hớn. Hãy soạn dự thảo thông báo chính thức của nhà trường (có quốc hiệu, tiêu đề, nội dung trọng tâm, nơi nhận) bằng tiếng Việt trang trọng dựa trên yêu cầu sau.\n")
                 + NO_LATEX_RULE;
-        LlmOutcome out = invokeActiveProvider(systemPrompt, inputText);
+        LlmOutcome out = invokeActiveProvider(systemPrompt, inputText, List.of());
         if (out.text().isPresent()) {
             String cleaned = sanitizePlainDisplay(out.text().get());
             return cleaned.isBlank()
@@ -261,18 +370,46 @@ public class GeminiLlmClient {
         }
     }
 
-    private LlmOutcome invokeActiveProvider(String systemPrompt, String userPrompt) {
+    private static List<ChatTurn> sanitizeHistory(List<ChatTurn> history) {
+        if (history == null || history.isEmpty()) {
+            return List.of();
+        }
+        List<ChatTurn> valid = new ArrayList<>();
+        for (ChatTurn t : history) {
+            if (t == null || t.question() == null || t.question().isBlank()
+                    || t.answer() == null || t.answer().isBlank()) {
+                continue;
+            }
+            if (AiTextUtils.containsSensitiveIdentifier(t.question())
+                    || AiTextUtils.containsSensitiveIdentifier(t.answer())) {
+                continue;
+            }
+            valid.add(new ChatTurn(clip(t.question(), MAX_HISTORY_CHARS), clip(t.answer(), MAX_HISTORY_CHARS)));
+        }
+        if (valid.size() > MAX_HISTORY_TURNS) {
+            return valid.subList(valid.size() - MAX_HISTORY_TURNS, valid.size());
+        }
+        return valid;
+    }
+
+    private static String clip(String s, int max) {
+        String t = s.trim();
+        return t.length() <= max ? t : (t.substring(0, max) + "...");
+    }
+
+    private LlmOutcome invokeActiveProvider(String systemPrompt, String userPrompt, List<ChatTurn> history) {
         String act = activeProvider();
         String mdl = activeModel();
         if (!tryAcquireDailySlot()) {
             log.warn("LLM daily limit reached (GEMINI_DAILY_LIMIT={}); falling back to local tier", geminiDailyLimit);
             return new LlmOutcome(Optional.empty(), true, mdl);
         }
+        List<ChatTurn> cleanHistory = sanitizeHistory(history);
         try {
             Optional<String> out = switch (act) {
-                case "anthropic" -> callAnthropic(systemPrompt, userPrompt);
-                case "openai" -> callOpenAi(systemPrompt, userPrompt);
-                default -> callGemini(systemPrompt, userPrompt);
+                case "anthropic" -> callAnthropic(systemPrompt, userPrompt, cleanHistory);
+                case "openai" -> callOpenAi(systemPrompt, userPrompt, cleanHistory);
+                default -> callGemini(systemPrompt, userPrompt, cleanHistory);
             };
             return new LlmOutcome(out, false, mdl);
         } catch (InterruptedException ex) {
@@ -285,19 +422,23 @@ public class GeminiLlmClient {
         }
     }
 
-    private Optional<String> callGemini(String systemPrompt, String userPrompt) throws Exception {
+    private Optional<String> callGemini(String systemPrompt, String userPrompt, List<ChatTurn> history) throws Exception {
         if (geminiApiKey.isEmpty()) {
             return Optional.empty();
         }
         URI uri = URI.create(geminiBaseUrl + "/v1beta/models/" + geminiModel + ":generateContent");
         assertAllowedHost(uri);
 
+        List<Map<String, Object>> contents = new ArrayList<>();
+        for (ChatTurn turn : history) {
+            contents.add(Map.of("role", "user", "parts", List.of(Map.of("text", turn.question()))));
+            contents.add(Map.of("role", "model", "parts", List.of(Map.of("text", turn.answer()))));
+        }
+        contents.add(Map.of("role", "user", "parts", List.of(Map.of("text", userPrompt))));
+
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))));
-        body.put("contents", List.of(Map.of(
-                "role", "user",
-                "parts", List.of(Map.of("text", userPrompt))
-        )));
+        body.put("contents", contents);
         body.put("generationConfig", Map.of(
                 "temperature", 0.2,
                 "maxOutputTokens", DEFAULT_MAX_OUTPUT_TOKENS
@@ -348,18 +489,25 @@ public class GeminiLlmClient {
         return sb.isEmpty() ? Optional.empty() : Optional.of(sb.toString());
     }
 
-    private Optional<String> callAnthropic(String systemPrompt, String userPrompt) throws Exception {
+    private Optional<String> callAnthropic(String systemPrompt, String userPrompt, List<ChatTurn> history) throws Exception {
         if (anthropicApiKey.isEmpty()) {
             return Optional.empty();
         }
         URI uri = URI.create(anthropicBaseUrl + "/v1/messages");
         assertAllowedHost(uri);
 
+        List<Map<String, Object>> messages = new ArrayList<>();
+        for (ChatTurn turn : history) {
+            messages.add(Map.of("role", "user", "content", turn.question()));
+            messages.add(Map.of("role", "assistant", "content", turn.answer()));
+        }
+        messages.add(Map.of("role", "user", "content", userPrompt));
+
         Map<String, Object> body = Map.of(
                 "model", anthropicModel,
                 "max_tokens", DEFAULT_MAX_OUTPUT_TOKENS,
                 "system", systemPrompt,
-                "messages", List.of(Map.of("role", "user", "content", userPrompt))
+                "messages", messages
         );
         HttpRequest req = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(19))
@@ -384,21 +532,26 @@ public class GeminiLlmClient {
         return text.isEmpty() ? Optional.empty() : Optional.of(text);
     }
 
-    private Optional<String> callOpenAi(String systemPrompt, String userPrompt) throws Exception {
+    private Optional<String> callOpenAi(String systemPrompt, String userPrompt, List<ChatTurn> history) throws Exception {
         if (openaiApiKey.isEmpty()) {
             return Optional.empty();
         }
         URI uri = URI.create(openaiBaseUrl + "/v1/chat/completions");
         assertAllowedHost(uri);
 
+        List<Map<String, Object>> messages = new ArrayList<>();
+        messages.add(Map.of("role", "system", "content", systemPrompt));
+        for (ChatTurn turn : history) {
+            messages.add(Map.of("role", "user", "content", turn.question()));
+            messages.add(Map.of("role", "assistant", "content", turn.answer()));
+        }
+        messages.add(Map.of("role", "user", "content", userPrompt));
+
         Map<String, Object> body = Map.of(
                 "model", openaiModel,
                 "temperature", 0.2,
                 "max_tokens", DEFAULT_MAX_OUTPUT_TOKENS,
-                "messages", List.of(
-                        Map.of("role", "system", "content", systemPrompt),
-                        Map.of("role", "user", "content", userPrompt)
-                )
+                "messages", messages
         );
         HttpRequest req = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(19))

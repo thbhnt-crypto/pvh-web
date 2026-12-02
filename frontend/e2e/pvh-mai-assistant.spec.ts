@@ -63,11 +63,16 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng (AI-01..A
         await expect(floatBtn).toBeVisible({ timeout: 15000 });
         await floatBtn.click();
 
-        const drawer = page.locator('.ant-drawer').filter({ hasText: /Trợ lý AI Nhà trường/i });
-        await expect(drawer).toBeVisible();
-        await expect(drawer).toContainText('Trợ lý chỉ dùng dữ liệu bạn được phép xem');
+        const chatWindow = page.getByTestId('floating-chatbot-window');
+        await expect(chatWindow).toBeVisible();
+        await expect(chatWindow).toContainText('Trợ lý AI Nhà trường');
+        await expect(chatWindow).toContainText('Trợ lý chỉ dùng dữ liệu bạn được phép xem');
 
-        const tkbTurn = await askAndWaitNewTurn(page, '.ant-drawer', 'Hôm nay em học gì?');
+        const tkbTurn = await askAndWaitNewTurn(
+          page,
+          '[data-testid="floating-chatbot-window"]',
+          'Hôm nay em học gì?'
+        );
         const tkbText = await tkbTurn.innerText();
         expect(tkbText.length).toBeGreaterThan(25);
         expect(tkbText).not.toContain('**');
@@ -248,13 +253,14 @@ test.describe.serial('AGY-MAI — Trợ lý AI nhà trường 3 tầng (AI-01..A
       await expect(openBtn).toBeVisible({ timeout: 15000 });
       await openBtn.click();
 
-      const drawer = page.locator('.ant-drawer').filter({ hasText: /Trợ lý AI/i });
-      await expect(drawer).toBeVisible();
-      await expect(drawer).toContainText('Trợ lý chỉ dùng dữ liệu bạn được phép xem');
+      const chatWindow = page.getByTestId('floating-chatbot-window');
+      await expect(chatWindow).toBeVisible();
+      await expect(chatWindow).toContainText('Trợ lý AI');
+      await expect(chatWindow).toContainText('Trợ lý chỉ dùng dữ liệu bạn được phép xem');
 
       const admTurn = await askAndWaitNewTurn(
         page,
-        '.ant-drawer',
+        '[data-testid="floating-chatbot-window"]',
         'Thông tin tuyển sinh lớp 10 của trường THPT Phan Văn Hớn?'
       );
       const admText = await admTurn.innerText();

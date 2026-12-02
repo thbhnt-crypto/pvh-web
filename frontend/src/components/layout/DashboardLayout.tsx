@@ -43,12 +43,8 @@ import {
 import { useAuth } from '../../context/useAuth';
 import { SchoolLogo } from '../common/SchoolLogo';
 import { computePortalMenuAccess } from '../../features/ho-so/portalMenuAccess';
+import { FloatingChatbotWidget } from '../../features/tro-ly-ai/FloatingChatbotWidget';
 const NotificationBell = React.lazy(() => import('../../pages/portal/NotificationsPage').then(m => ({ default: m.NotificationBell })));
-const QuickAiAssistant = React.lazy(() =>
-  import('../../features/tro-ly-ai/SchoolAiChatPanel').then((m) => ({
-    default: m.SchoolAiChatPanel,
-  }))
-);
 
 const { Header, Sider, Content } = Layout;
 
@@ -57,7 +53,6 @@ export const DashboardLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [aiDrawerOpen, setAiDrawerOpen] = useState(false);
   const { message } = App.useApp();
 
   const handleLogout = async () => {
@@ -773,45 +768,7 @@ export const DashboardLayout: React.FC = () => {
         </Content>
       </Layout>
 
-      {location.pathname !== '/portal/tro-ly-ai' && (
-        <Button
-          type="primary"
-          icon={<Bot size={17} />}
-          aria-label="Mở nhanh Trợ lý AI"
-          onClick={() => setAiDrawerOpen(true)}
-          style={{
-            position: 'fixed',
-            right: 18,
-            bottom: 18,
-            zIndex: 990,
-            borderRadius: 999,
-            height: 42,
-            paddingInline: 16,
-            boxShadow: '0 8px 22px rgba(23, 59, 91, 0.28)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            fontWeight: 600,
-          }}
-        >
-          Trợ lý AI
-        </Button>
-      )}
-
-      <Drawer
-        title="Trợ lý AI Nhà trường"
-        placement="right"
-        width="min(520px, 100vw)"
-        open={aiDrawerOpen}
-        onClose={() => setAiDrawerOpen(false)}
-        styles={{ body: { padding: 12 } }}
-      >
-        {aiDrawerOpen && (
-          <React.Suspense fallback={<p role="status">Đang tải Trợ lý AI…</p>}>
-            <QuickAiAssistant compact />
-          </React.Suspense>
-        )}
-      </Drawer>
+      {location.pathname !== '/portal/tro-ly-ai' && <FloatingChatbotWidget />}
 
       <style>{`
         @media (max-width: 991.98px) {

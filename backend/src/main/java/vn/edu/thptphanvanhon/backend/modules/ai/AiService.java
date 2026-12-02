@@ -236,7 +236,7 @@ public class AiService {
                     null, msg, List.of(), true, false, "AUTH_REQUIRED", "POLICY", "school-ai-v2",
                     0, false, null, AiTextUtils.DISCLAIMER, null, AiTextUtils.profileFor(null).suggestions());
         }
-        return answerTier2And3(question, norm, "ASK", null, true);
+        return answerTier2And3(question, norm, "ASK", List.of(), null, true);
     }
 
     public Answer ask(String question, String mode, UserPrincipal p) {
@@ -270,16 +270,26 @@ public class AiService {
             return safety;
         }
 
-        // 1. TẦNG 1: Dữ liệu cá nhân & số liệu vận hành theo đúng quyền (KHÔNG BAO GIỜ gửi sang Gemini)
+        // 1. TẦNG 1: Dữ liệu cá nhân & số liệu vận hành theo đúng quyền
         Optional<Answer> tier1 = personalTools.tryAnswerPersonalQuestion(question, requestedStudentId, history, p);
         if (tier1.isPresent()) {
             Answer ans = tier1.get();
+            if (!ans.refused()
+                    && "ANSWERED".equals(ans.status())
+                    && "PERSONAL_DATA".equals(ans.answerMode())
+                    && llmClient != null
+                    && llmClient.isNaturalPersonalReplyEnabled()
+                    && llmClient.isConfigured()
+                    && !AiTextUtils.containsSensitiveIdentifier(question)
+                    && !isSensitiveMedicalOrMultiPersonOutput(norm, ans)) {
+                ans = maybeRewritePersonalWithAnonymizedLlm(question, ans, history, p);
+            }
             persistReceiptIfAuthenticated(p, mode, List.of(), ans.refused() ? "REFUSED" : "ANSWERED", ans.receiptId());
             return ans;
         }
 
-        // 2 & 3. TẦNG 2 (Quy chế/Kho tri thức) + TẦNG 3 (Gemini học tập chung cho người đã đăng nhập)
-        Answer ans = answerTier2And3(question, norm, mode, p, false);
+        // 2 & 3. TẦNG 2 (Quy chế/Kho tri thức) + TẦNG 3 (Gemini học tập & nối tiếp ngữ cảnh cho người đã đăng nhập)
+        Answer ans = answerTier2And3(question, norm, mode, history, p, false);
         if (!ans.refused() && "ANSWERED".equals(ans.status()) && personalTools.isAbsenceLimitRegulationQuestion(norm)) {
             Optional<String> personalNote = personalTools.buildOneLinePersonalAbsenceNote(p);
             if (personalNote.isPresent()) {
@@ -303,9 +313,86 @@ public class AiService {
         return ans;
     }
 
-    private Answer answerTier2And3(String question, String norm, String mode, UserPrincipal p, boolean publicChannel) {
+    private Answer maybeRewritePersonalWithAnonymizedLlm(
+            String question, Answer rawTier1, List<SessionTurn> history, UserPrincipal p) {
+        String viewerName = p == null ? null : p.getFullName();
+        String anonAnswer = AiTextUtils.anonymizeForLlm(rawTier1.answer(), viewerName);
+        String anonTable = AiTextUtils.formatStructuredDataForLlm(rawTier1.structuredData(), viewerName);
+        String combined = anonTable.isBlank() ? anonAnswer : (anonAnswer + "\n\n" + anonTable);
+        List<GeminiLlmClient.ChatTurn> anonHistory = toAnonymizedHistory(history, viewerName);
+        String roleLabel = AiTextUtils.profileFor(p).roleLabel();
+        GeminiLlmClient.LlmOutcome out = llmClient.rewritePersonalAnswerWithContext(question, roleLabel, combined, anonHistory);
+        if (out.text().isPresent()) {
+            return new Answer(
+                    rawTier1.receiptId(),
+                    out.text().get(),
+                    rawTier1.citations(),
+                    false,
+                    false,
+                    "ANSWERED",
+                    "PERSONAL_DATA",
+                    rawTier1.policyVersion(),
+                    1,
+                    true,
+                    out.model(),
+                    rawTier1.disclaimer(),
+                    rawTier1.structuredData(),
+                    rawTier1.suggestedQuestions());
+        }
+        return rawTier1;
+    }
+
+    private static boolean isSensitiveMedicalOrMultiPersonOutput(String norm, Answer ans) {
+        if (AiTextUtils.containsAny(norm, "y te", "di ung", "luu y cham soc", "suc khoe", "cham soc dac biet")) {
+            return true;
+        }
+        if (ans.answer() != null && ans.answer().toLowerCase(Locale.ROOT).contains("cảnh báo y tế")) {
+            return true;
+        }
+        StructuredData sd = ans.structuredData();
+        if (sd != null && sd.columns() != null) {
+            for (String col : sd.columns()) {
+                if ("Họ và tên".equals(col) || "Giáo viên / Cán bộ".equals(col)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static List<GeminiLlmClient.ChatTurn> toAnonymizedHistory(List<SessionTurn> history, String viewerName) {
+        if (history == null || history.isEmpty()) {
+            return List.of();
+        }
+        List<GeminiLlmClient.ChatTurn> turns = new ArrayList<>();
+        for (SessionTurn t : history) {
+            if (t == null || !"ANSWERED".equals(t.status())) {
+                continue;
+            }
+            if (t.question() == null || t.answer() == null) {
+                continue;
+            }
+            if (AiTextUtils.containsSensitiveIdentifier(t.question())) {
+                continue;
+            }
+            String cleanQ = AiTextUtils.anonymizeForLlm(t.question(), viewerName);
+            String cleanA = AiTextUtils.anonymizeForLlm(t.answer(), viewerName);
+            if (!cleanQ.isBlank() && !cleanA.isBlank()
+                    && !AiTextUtils.containsSensitiveIdentifier(cleanQ)
+                    && !AiTextUtils.containsSensitiveIdentifier(cleanA)) {
+                turns.add(new GeminiLlmClient.ChatTurn(cleanQ, cleanA));
+            }
+        }
+        return turns;
+    }
+
+    private Answer answerTier2And3(
+            String question, String norm, String mode, List<SessionTurn> history, UserPrincipal p, boolean publicChannel) {
         UserPrincipal effectiveViewer = publicChannel ? null : p;
         boolean containsPii = AiTextUtils.containsSensitiveIdentifier(question);
+        List<GeminiLlmClient.ChatTurn> anonHistory = publicChannel || effectiveViewer == null
+                ? List.of()
+                : toAnonymizedHistory(history, effectiveViewer.getFullName());
 
         // Ưu tiên kiểm tra câu hỏi giải bài / dịch thuật / ôn tập học tập chung trước Tầng 2
         // để khách tuyệt đối không dùng chùa hạn mức Gemini và học sinh đã đăng nhập vào thẳng chế độ Trợ giảng.
@@ -330,7 +417,7 @@ public class AiService {
             boolean hitDailyLimit = false;
             boolean llmConfigured = llmClient != null && llmClient.isConfigured();
             if (!containsPii && llmConfigured) {
-                GeminiLlmClient.LlmOutcome tutorOut = llmClient.answerAcademicStudyQuestion(question);
+                GeminiLlmClient.LlmOutcome tutorOut = llmClient.answerAcademicStudyQuestion(question, anonHistory);
                 if (tutorOut.text().isPresent()) {
                     UUID receipt = UUID.randomUUID();
                     persistReceiptIfAuthenticated(effectiveViewer, mode, List.of(), "ANSWERED", receipt);
@@ -364,7 +451,7 @@ public class AiService {
             boolean allPublic = hits.stream().allMatch(SchoolKnowledgeSearchService.KnowledgeHit::isPublic);
             boolean hitDailyLimit = false;
             if (!containsPii && llmClient != null && llmClient.isConfigured() && allPublic) {
-                GeminiLlmClient.LlmOutcome llmOut = llmClient.synthesizeGroundedKnowledge(question, hits);
+                GeminiLlmClient.LlmOutcome llmOut = llmClient.synthesizeGroundedKnowledge(question, hits, anonHistory);
                 if (llmOut.text().isPresent()) {
                     UUID receipt = effectiveViewer == null ? null : UUID.randomUUID();
                     persistReceiptIfAuthenticated(effectiveViewer, mode, hits, "ANSWERED", receipt);
@@ -395,6 +482,40 @@ public class AiService {
                     AiTextUtils.DISCLAIMER,
                     null,
                     AiTextUtils.profileFor(effectiveViewer).suggestions().stream().limit(3).toList());
+        }
+
+        // 3b. Hỏi nối tiếp theo ngữ cảnh hội thoại hoặc hỏi học tập/trường học mở (khi bật chế độ tự nhiên & đã đăng nhập)
+        boolean vagueOpenerOnly = AiTextUtils.containsAny(norm, "cho em hoi", "cho toi hoi", "giup em", "cai nay", "truong minh")
+                && norm.split("\\s+").length <= 4;
+        if (!publicChannel
+                && effectiveViewer != null
+                && !containsPii
+                && !vagueOpenerOnly
+                && llmClient != null
+                && llmClient.isNaturalPersonalReplyEnabled()
+                && llmClient.isConfigured()
+                && (!anonHistory.isEmpty() || norm.split("\\s+").length >= 3)) {
+            String roleLabel = AiTextUtils.profileFor(effectiveViewer).roleLabel();
+            GeminiLlmClient.LlmOutcome ctxOut = llmClient.answerContextualSchoolQuestion(question, roleLabel, anonHistory);
+            if (ctxOut.text().isPresent()) {
+                UUID receipt = UUID.randomUUID();
+                persistReceiptIfAuthenticated(effectiveViewer, mode, List.of(), "ANSWERED", receipt);
+                return new Answer(
+                        receipt,
+                        ctxOut.text().get(),
+                        List.of(),
+                        false,
+                        false,
+                        "ANSWERED",
+                        "LLM_GEMINI",
+                        "school-ai-v2",
+                        3,
+                        true,
+                        ctxOut.model(),
+                        AiTextUtils.DISCLAIMER,
+                        null,
+                        AiTextUtils.profileFor(effectiveViewer).suggestions().stream().limit(3).toList());
+            }
         }
 
         // 4. Câu hỏi chưa rõ ý hoặc ngắn mơ hồ -> gợi ý câu hỏi mẫu đúng vai trò

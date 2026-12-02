@@ -10,6 +10,7 @@ import { useAuth } from '@/context/useAuth';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { SafeAiMarkdown } from './SafeAiMarkdown';
 import { SchoolAiChatPanel } from './SchoolAiChatPanel';
+import { FloatingChatbotWidget } from './FloatingChatbotWidget';
 import {
   AI_GEMINI_NOTICE,
   AI_PRIVACY_DISCLAIMER,
@@ -275,7 +276,7 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     expect(askSpy).toHaveBeenCalledTimes(3);
   }, 20000);
 
-  it('renders floating "Trợ lý AI" button on internal portal pages and opens quick Drawer', async () => {
+  it('renders floating "Trợ lý AI" launcher on internal portal pages and opens floating chatbot window', async () => {
     vi.mocked(useAuth).mockReturnValue(makeAuthValue(bghPrincipal));
     vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
       roleGroup: 'REGISTRAR_BGH',
@@ -298,8 +299,95 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     expect(floatBtn).toBeInTheDocument();
     fireEvent.click(floatBtn);
 
+    expect(screen.getByTestId('floating-chatbot-window')).toHaveAttribute('aria-hidden', 'false');
     expect(await screen.findByText('Tỉ lệ chuyên cần tuần này')).toBeInTheDocument();
     expect(screen.getByText(AI_PRIVACY_DISCLAIMER)).toBeInTheDocument();
+  }, 20000);
+
+  it('FloatingChatbotWidget handles quick replies, form submit, Escape close, publicView, and drag edge snapping', async () => {
+    window.localStorage.removeItem('pvh-chatbot-widget-pos');
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(null));
+
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'GUEST',
+      roleLabel: 'Khách tham quan',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Thông tin tuyển sinh lớp 10?'],
+      sessionTurns: [],
+    });
+
+    const askSpy = vi.spyOn(schoolAiApi, 'ask').mockResolvedValue({
+      receiptId: null,
+      answer: 'Trường tuyển sinh lớp 10 theo kế hoạch của Sở GD&ĐT TP.HCM.',
+      citations: [
+        {
+          chunkId: 'pub-1',
+          sourceId: 10,
+          revision: 1,
+          title: 'Thông báo tuyển sinh lớp 10',
+          url: '/tuyen-sinh-lop-10/c/99766',
+        },
+      ],
+      refused: false,
+      draft: false,
+      status: 'ANSWERED',
+      answerMode: 'KNOWLEDGE_FTS',
+      tier: 2,
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestedQuestions: ['Hồ sơ nhập học gồm gì?'],
+    });
+
+    renderChat(<FloatingChatbotWidget publicView />, '/dich-vu-cong');
+
+    const launcher = screen.getByRole('button', { name: /Hỏi trợ lý nhà trường/ });
+    const dialog = screen.getByTestId('floating-chatbot-window');
+    expect(dialog).toHaveAttribute('aria-hidden', 'true');
+
+    // Drag launcher across to left edge -> snaps left & does NOT open dialog
+    fireEvent(
+      launcher,
+      new MouseEvent('pointerdown', { bubbles: true, button: 0, clientX: 900, clientY: 600 })
+    );
+    fireEvent(
+      launcher,
+      new MouseEvent('pointermove', { bubbles: true, button: 0, clientX: 50, clientY: 300 })
+    );
+    fireEvent(
+      launcher,
+      new MouseEvent('pointerup', { bubbles: true, button: 0, clientX: 50, clientY: 300 })
+    );
+    fireEvent.click(launcher);
+    expect(dialog).toHaveAttribute('aria-hidden', 'true');
+    expect(launcher.style.left).toBe('20px');
+
+    // Click launcher -> opens dialog & fetches suggestions
+    fireEvent.click(launcher);
+    expect(dialog).toHaveAttribute('aria-hidden', 'false');
+
+    const quickBtn = await screen.findByRole('button', { name: 'Thông tin tuyển sinh lớp 10?' });
+    fireEvent.click(quickBtn);
+
+    expect(
+      await screen.findByText('Trường tuyển sinh lớp 10 theo kế hoạch của Sở GD&ĐT TP.HCM.')
+    ).toBeInTheDocument();
+    expect(askSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ question: 'Thông tin tuyển sinh lớp 10?', mode: 'ask' }),
+      expect.objectContaining({ publicView: true, isAuthenticated: false })
+    );
+    expect(screen.getByRole('link', { name: /Thông báo tuyển sinh lớp 10/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hồ sơ nhập học gồm gì?' })).toBeInTheDocument();
+
+    // Type and submit via form input
+    const input = screen.getByLabelText('Câu hỏi cho trợ lý');
+    fireEvent.change(input, { target: { value: 'Địa chỉ trường ở đâu?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Gửi câu hỏi' }));
+    await waitFor(() => {
+      expect(askSpy).toHaveBeenCalledTimes(2);
+    });
+
+    // Press Escape -> closes dialog
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(dialog).toHaveAttribute('aria-hidden', 'true');
   }, 20000);
 
   it('renders Markdown subset (**bold**, *italic*, lists), strips LaTeX ($...$, $$...$$) cleanly, and blocks XSS HTML tags', () => {

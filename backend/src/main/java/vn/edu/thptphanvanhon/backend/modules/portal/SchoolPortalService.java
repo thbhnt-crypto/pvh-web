@@ -14,7 +14,9 @@ import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -23,6 +25,7 @@ import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import static vn.edu.thptphanvanhon.backend.modules.portal.NewsSourceRegistry.SCHOOL;
 import static vn.edu.thptphanvanhon.backend.modules.portal.PortalJson.fields;
@@ -44,6 +47,7 @@ class SchoolPortalService {
     private final PortalNewsCatalog news;
     private final PortalSeed seed;
     private final NewsSourceHttpClient http;
+    private final PortalPublishedContent cms;
     private final SchoolPortalParser school = new SchoolPortalParser();
     private final OfficialNewsParser official = new OfficialNewsParser();
     private final PortalMemo<Object> cache = new PortalMemo<>(100);
@@ -51,14 +55,19 @@ class SchoolPortalService {
             photo -> photo.map(value -> value.content().length).orElse(0));
 
     @org.springframework.beans.factory.annotation.Autowired
-    SchoolPortalService(PortalNewsCatalog news, PortalSeed seed) {
-        this(news, seed, new NewsSourceHttpClient());
+    SchoolPortalService(PortalNewsCatalog news, PortalSeed seed, PortalPublishedContent cms) {
+        this(news, seed, new NewsSourceHttpClient(), cms);
     }
 
     SchoolPortalService(PortalNewsCatalog news, PortalSeed seed, NewsSourceHttpClient http) {
+        this(news, seed, http, PortalPublishedContent.disabled());
+    }
+
+    SchoolPortalService(PortalNewsCatalog news, PortalSeed seed, NewsSourceHttpClient http, PortalPublishedContent cms) {
         this.news = news;
         this.seed = seed;
         this.http = http;
+        this.cms = cms == null ? PortalPublishedContent.disabled() : cms;
     }
 
     record Binary(byte[] content, String mime, String source, String article) {
@@ -66,18 +75,21 @@ class SchoolPortalService {
 
     Map<String, Object> home() {
         try {
-            return memo("home", this::liveHome);
+            return cms.augmentHome(memo("home", this::liveHome));
         } catch (IOException | InterruptedException | IllegalArgumentException unavailable) {
             preserveInterrupt(unavailable);
             Map<String, Object> previous = cast(cache.previous("home"));
             Map<String, Object> fallback = previous == null ? PortalJson.copy(seed.site) : previous;
             List<?> articles = previous == null ? PortalJson.readArticles(seed.site.path("school")) : (List<?>) previous.get("school");
-            if (articles == null || articles.isEmpty()) {
-                throw unavailable();
-            }
-            return fields("checkedAt", fallback.get("checkedAt"), "school", fallback.get("school"),
+            Map<String, Object> base = fields("checkedAt", fallback.get("checkedAt"), "school", fallback.get("school"),
                     "department", fallback.get("department"), "widgets", fallback.get("widgets"),
                     "sources", fallback.get("sources"), "cached", true);
+            Map<String, Object> augmented = cms.augmentHome(base);
+            List<?> mergedArticles = augmented.get("school") instanceof List<?> list ? list : articles;
+            if (mergedArticles == null || mergedArticles.isEmpty()) {
+                throw unavailable();
+            }
+            return augmented;
         }
     }
 
@@ -136,15 +148,32 @@ class SchoolPortalService {
             }
         }
         URI requested = PortalUrls.query(base, parameters);
+        List<PortalNewsArticle> cmsItems = cms.forCategoryPath(path, key, sort);
         try {
             Map<String, Object> category = listing(requested).json();
             if (!parameters.isEmpty()) {
                 category.put("filtered", true);
             }
-            return category;
+            return mergeCategoryResults(category, cmsItems, sort);
         } catch (IOException | InterruptedException failure) {
             preserveInterrupt(failure);
-            return snapshot("categories", base.toString());
+            try {
+                Map<String, Object> fallback = snapshot("categories", base.toString());
+                if (!parameters.isEmpty()) {
+                    fallback.put("filtered", true);
+                }
+                return mergeCategoryResults(fallback, cmsItems, sort);
+            } catch (PortalFailure missing) {
+                if (!cmsItems.isEmpty()) {
+                    Map<String, Object> result = fields("kind", "listing", "articles", PortalJson.articles(cmsItems),
+                            "view", fields("search", true, "sort", true), "checkedAt", cms.newestCheckedAt(null));
+                    if (!parameters.isEmpty()) {
+                        result.put("filtered", true);
+                    }
+                    return result;
+                }
+                throw missing;
+            }
         }
     }
 
@@ -168,15 +197,27 @@ class SchoolPortalService {
                 view.putAll(PortalJson.copy(backup.path("view")));
             }
         }
-        var updates = news.section(section, local);
+        List<PortalNewsArticle> cmsItems = cms.forSection(section);
+        List<PortalNewsArticle> combinedLocal = cmsItems.isEmpty()
+                ? local
+                : Stream.concat(cmsItems.stream(), local.stream()).toList();
+        var updates = news.section(section, combinedLocal);
         view.put("search", true);
         view.put("sort", true);
+        String checkedAt = firstNonEmpty(updates.checkedAt(), checked);
+        if (!cmsItems.isEmpty()) {
+            checkedAt = cms.newestCheckedAt(checkedAt);
+        }
         return fields("kind", "listing", "articles", PortalJson.articles(updates.articles()), "view", view,
-                "sources", updates.sources(), "checkedAt", firstNonEmpty(updates.checkedAt(), checked), "cached", updates.cached());
+                "sources", updates.sources(), "checkedAt", checkedAt, "cached", updates.cached());
     }
 
     Map<String, Object> article(String value) {
         URI address = require(PortalUrls.schoolPage(value, true, false), "Đường dẫn nguồn không hợp lệ");
+        Optional<Long> cmsPostId = cms.parsePostId(address);
+        if (cmsPostId.isPresent()) {
+            return cms.articleDetail(cmsPostId.get());
+        }
         if (news.hidden(address.toString())) {
             throw new PortalFailure(404, "Không tìm thấy bài viết");
         }
@@ -193,16 +234,21 @@ class SchoolPortalService {
         if (query.isEmpty()) {
             return Map.of("articles", List.of());
         }
+        List<PortalNewsArticle> cmsMatches = cms.search(query);
         try {
-            return memo("search:" + query, () -> {
+            Map<String, Object> remote = memo("search:" + query, () -> {
                 URI search = PortalUrls.query(SCHOOL.resolve("/Timkiem"), Map.of("key", query));
                 return Map.of("articles", PortalJson.articles(school.collectArticles(schoolPage(search, "text/html"))
                         .stream().limit(32).toList()));
             });
+            return mergeSearchResults(cmsMatches, remote);
         } catch (IOException | InterruptedException failure) {
             preserveInterrupt(failure);
             JsonNode checkedAt = seed.site.path("checkedAt");
             if (checkedAt.isMissingNode()) {
+                if (!cmsMatches.isEmpty()) {
+                    return Map.of("articles", PortalJson.articles(cmsMatches));
+                }
                 throw unavailable();
             }
             Map<String, PortalNewsArticle> all = new LinkedHashMap<>();
@@ -212,7 +258,7 @@ class SchoolPortalService {
             String folded = fold(query);
             List<PortalNewsArticle> found = all.values().stream().filter(article -> fold(article.title()).contains(folded))
                     .limit(32).toList();
-            return fields("articles", PortalJson.articles(found), "cached", true, "checkedAt", checkedAt);
+            return mergeSearchResults(cmsMatches, fields("articles", PortalJson.articles(found), "cached", true, "checkedAt", checkedAt));
         }
     }
 
@@ -222,8 +268,13 @@ class SchoolPortalService {
         }
         if (path.equals("/videocate")) {
             var updates = news.section(Section.VIDEO, List.of());
-            return fields("articles", PortalJson.articles(updates.articles()), "sources", updates.sources(),
-                    "checkedAt", updates.checkedAt());
+            List<PortalNewsArticle> cmsVideos = cms.forSection(Section.VIDEO);
+            List<PortalNewsArticle> merged = cmsVideos.isEmpty()
+                    ? updates.articles()
+                    : OfficialNewsSections.joinOfficialArticles(cmsVideos, updates.articles());
+            String checkedAt = cmsVideos.isEmpty() ? updates.checkedAt() : cms.newestCheckedAt(updates.checkedAt());
+            return fields("articles", PortalJson.articles(merged), "sources", updates.sources(),
+                    "checkedAt", checkedAt);
         }
         if (path.equals("/lienhe")) {
             return serviceContact();
@@ -239,17 +290,24 @@ class SchoolPortalService {
             }
         }
         URI address = PortalUrls.query(SCHOOL.resolve(path), parameters);
+        List<PortalNewsArticle> cmsPhotos = path.equals("/Thuvienanh") ? cms.forPhotoLibrary() : List.of();
         try {
-            return memo("service:" + address, () -> school.service(schoolPage(address, "text/html"), address));
+            Map<String, Object> result = memo("service:" + address, () -> school.service(schoolPage(address, "text/html"), address));
+            return mergePhotoLibraryResults(result, cmsPhotos);
         } catch (IOException | InterruptedException failure) {
             preserveInterrupt(failure);
             JsonNode previous = seed.site.path("services").path(path);
             if (previous.isMissingNode()) {
+                if (!cmsPhotos.isEmpty()) {
+                    return fields("fields", List.of(), "counts", List.of(),
+                            "articles", PortalJson.articles(cmsPhotos), "empty", "",
+                            "checkedAt", cms.newestCheckedAt(null));
+                }
                 throw unavailable();
             }
             Map<String, Object> result = PortalJson.copy(previous);
             result.put("cached", true);
-            return result;
+            return mergePhotoLibraryResults(result, cmsPhotos);
         }
     }
 
@@ -259,7 +317,7 @@ class SchoolPortalService {
         if (index < 0) {
             throw new PortalFailure(400, "Tài liệu không hợp lệ");
         }
-        if (news.hidden(withoutQuery(article).toString())) {
+        if (cms.parsePostId(article).isPresent() || news.hidden(withoutQuery(article).toString())) {
             throw new PortalFailure(404, "Không có tệp PDF này");
         }
         Detail detail;
@@ -291,6 +349,10 @@ class SchoolPortalService {
 
     Binary sourcePhoto(String value) {
         URI article = require(PortalUrls.publicArticle(value), "Bài nguồn không hợp lệ");
+        Optional<Long> cmsPostId = cms.parsePostId(article);
+        if (cmsPostId.isPresent()) {
+            return cms.loadPhoto(cmsPostId.get(), article.toString(), http);
+        }
         if (news.hidden(article.toString())) {
             return null;
         }
@@ -475,7 +537,95 @@ class SchoolPortalService {
         }
     }
 
-    private static String imageType(byte[] content) {
+    private Map<String, Object> mergeCategoryResults(Map<String, Object> base, List<PortalNewsArticle> cmsItems, String sort) {
+        if (cmsItems.isEmpty()) {
+            return base;
+        }
+        Map<String, Object> result = new LinkedHashMap<>(base);
+        result.put("kind", "listing");
+        result.remove("article");
+        result.remove("detail");
+        List<Map<String, Object>> merged = mergeArticleMaps(PortalJson.articles(cmsItems), extractArticleMaps(base.get("articles")), 100);
+        Comparator<Map<String, Object>> byDate = Comparator.comparing(item -> dateKey(stringValue(item.get("date"))));
+        merged.sort("cu".equals(sort) ? byDate : byDate.reversed());
+        result.put("articles", List.copyOf(merged));
+        Map<String, Object> view = new LinkedHashMap<>();
+        if (base.get("view") instanceof Map<?, ?> existingView) {
+            existingView.forEach((k, v) -> view.put(String.valueOf(k), v));
+        } else if (base.get("view") instanceof JsonNode node && node.isObject()) {
+            view.putAll(PortalJson.copy(node));
+        }
+        view.put("search", true);
+        view.put("sort", true);
+        result.put("view", view);
+        result.put("checkedAt", cms.newestCheckedAt(stringValue(base.get("checkedAt"))));
+        return result;
+    }
+
+    private Map<String, Object> mergeSearchResults(List<PortalNewsArticle> cmsMatches, Map<String, Object> base) {
+        if (cmsMatches.isEmpty()) {
+            return base;
+        }
+        Map<String, Object> result = new LinkedHashMap<>(base);
+        result.put("articles", List.copyOf(mergeArticleMaps(PortalJson.articles(cmsMatches), extractArticleMaps(base.get("articles")), 40)));
+        return result;
+    }
+
+    private Map<String, Object> mergePhotoLibraryResults(Map<String, Object> base, List<PortalNewsArticle> cmsPhotos) {
+        if (cmsPhotos.isEmpty()) {
+            return base;
+        }
+        Map<String, Object> result = new LinkedHashMap<>(base);
+        List<Map<String, Object>> merged = mergeArticleMaps(PortalJson.articles(cmsPhotos), extractArticleMaps(base.get("articles")), 80);
+        result.put("articles", List.copyOf(merged));
+        if (!merged.isEmpty()) {
+            result.put("empty", "");
+        }
+        result.put("checkedAt", cms.newestCheckedAt(stringValue(base.get("checkedAt"))));
+        return result;
+    }
+
+    private static List<Map<String, Object>> mergeArticleMaps(List<Map<String, Object>> primary,
+                                                              List<Map<String, Object>> secondary, int limit) {
+        Map<String, Map<String, Object>> byKey = new LinkedHashMap<>();
+        for (Map<String, Object> item : primary) {
+            String key = firstNonEmpty(stringValue(item.get("href")), stringValue(item.get("id")));
+            byKey.putIfAbsent(key, item);
+        }
+        for (Map<String, Object> item : secondary) {
+            String key = firstNonEmpty(stringValue(item.get("href")), stringValue(item.get("id")));
+            byKey.putIfAbsent(key, item);
+        }
+        return new ArrayList<>(byKey.values().stream().limit(limit).toList());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> extractArticleMaps(Object value) {
+        List<Map<String, Object>> result = new ArrayList<>();
+        if (value instanceof JsonNode node && node.isArray()) {
+            PortalJson.readArticles(node).forEach(article -> result.add(PortalJson.article(article)));
+            return result;
+        }
+        if (value instanceof List<?> list) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> map) {
+                    result.add(new LinkedHashMap<>((Map<String, Object>) map));
+                } else if (item instanceof JsonNode node && node.isObject()) {
+                    result.add(PortalJson.copy(node));
+                }
+            }
+        }
+        return result;
+    }
+
+    private static String stringValue(Object value) {
+        if (value == null) {
+            return "";
+        }
+        return value instanceof JsonNode node ? node.asText("") : value.toString();
+    }
+
+    static String imageType(byte[] content) {
         if (content.length >= 2 && (content[0] & 255) == 255 && (content[1] & 255) == 216) {
             return "image/jpeg";
         }

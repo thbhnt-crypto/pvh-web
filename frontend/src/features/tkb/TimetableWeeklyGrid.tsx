@@ -180,23 +180,48 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
           backgroundColor: bgColor,
           borderRadius: 6,
           padding: '6px 8px',
-          marginBottom: 4,
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: 0,
+          boxSizing: 'border-box',
+          overflowWrap: 'break-word',
           cursor: canDrag ? 'grab' : 'default',
           opacity: draggingId === item.id ? 0.55 : 1,
           fontSize: 12,
           lineHeight: 1.35,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            gap: 4,
+            minWidth: 0,
+          }}
+        >
           <Tag
+            className="tkb-subject-tag"
             color={isFixed ? getLessonKindColor(item.kind) : getSubjectColor(item.subjectId)}
-            style={{ margin: 0, fontSize: 11, fontWeight: 600 }}
+            style={{
+              margin: 0,
+              fontSize: 11,
+              fontWeight: 600,
+              whiteSpace: 'normal',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
+              lineHeight: 1.35,
+              padding: '2px 7px',
+              maxWidth: '100%',
+              height: 'auto',
+            }}
           >
             {item.subjectName}
           </Tag>
           {item.isLocked && !isFixed && (
             <Tooltip title="Tiết đã khóa — không bị xếp đè khi chạy lại thuật toán">
-              <Tag color="blue" style={{ margin: 0, fontSize: 10, padding: '0 4px' }}>
+              <Tag color="blue" style={{ margin: 0, fontSize: 10, padding: '0 4px', flexShrink: 0 }}>
                 <Lock size={10} style={{ verticalAlign: 'middle', marginRight: 2 }} />
                 Khóa
               </Tag>
@@ -204,19 +229,21 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
           )}
         </div>
 
-        <div style={{ marginTop: 4, color: '#334155' }}>
+        <div style={{ marginTop: 4, color: '#334155', minWidth: 0, overflowWrap: 'break-word' }}>
           {viewMode !== 'CLASS' && (
             <div>
               Lớp: <strong>{item.className}</strong>
             </div>
           )}
           {viewMode !== 'TEACHER' && item.teacherName && (
-            <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
               GV: {item.teacherName}
             </div>
           )}
           {viewMode !== 'ROOM' && item.roomName && (
-            <div style={{ color: '#64748B', fontSize: 11 }}>Phòng: {item.roomName}</div>
+            <div style={{ color: '#64748B', fontSize: 11, overflowWrap: 'break-word' }}>
+              Phòng: {item.roomName}
+            </div>
           )}
         </div>
 
@@ -279,11 +306,12 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
                 <tr style={{ backgroundColor: '#F1F5F9' }}>
                   <th
                     style={{
-                      width: 96,
+                      width: 100,
                       padding: '8px 6px',
                       border: '1px solid #E2E8F0',
                       color: '#173B5B',
                       fontSize: 12,
+                      whiteSpace: 'nowrap',
                     }}
                   >
                     Tiết / Giờ
@@ -353,7 +381,9 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
                             transition: 'background-color 0.12s ease',
                           }}
                         >
-                          {cellItems.map(renderEntryCard)}
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                            {cellItems.map(renderEntryCard)}
+                          </div>
                         </td>
                       );
                     })}
@@ -482,6 +512,14 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
       </Modal>
 
       <style>{`
+        .tkb-subject-tag {
+          white-space: normal !important;
+          word-break: break-word;
+          overflow-wrap: break-word;
+          max-width: 100%;
+          height: auto !important;
+          line-height: 1.35 !important;
+        }
         .tkb-mobile-cards { display: none; }
         @media (max-width: 767.98px) {
           .tkb-desktop-grid { display: none; }

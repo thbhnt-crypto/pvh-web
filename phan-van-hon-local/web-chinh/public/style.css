@@ -490,11 +490,24 @@ dialog[open] { animation:portal-open .18s ease-out; }
 .article-services { padding:.85rem .95rem; border-top:1px solid var(--line); }
 .article-services h3 { margin:0 0 .2rem; width:100%; font-size:1rem; }
 #article-summary,#article-body { line-height:var(--article-spacing,1.6); }
-#article-body h3 { margin:1em 0 .3em; font-size:1.05em; }
+#article-body h3 { margin:1.1em 0 .4em; font-size:1.12em; color:var(--dark); }
+#article-body h4 { margin:.95em 0 .35em; font-size:1.02em; color:var(--dark); }
 #article-body p { margin:0 0 .85em; }
+.article-rich-list { margin:0 0 .95em; padding-left:1.35rem; }
+.article-rich-list li { margin:.3em 0; }
+.article-quote { margin:.85rem 0; padding:.6rem .95rem; border-left:3px solid #16548a; background:#f2f7fc; color:#1f3b52; border-radius:0 6px 6px 0; }
 .reading-page.high-contrast #article-content { filter:contrast(var(--article-contrast,1.25)); }
 .body-photo { display:block; margin:.7rem auto; padding:0; border:0; background:transparent; cursor:zoom-in; }
 .body-photo img { max-width:100%; max-height:480px; object-fit:contain; }
+.body-figure { margin:1rem 0; text-align:center; }
+.body-figure .body-photo { margin:0 auto .4rem; }
+.body-figure figcaption,.body-video figcaption { font-size:.9rem; color:var(--muted); margin-top:.35rem; }
+.body-video { margin:1.15rem 0; padding:.8rem; border:1px solid var(--line); border-radius:10px; background:#f8fbfe; }
+.video-frame { position:relative; width:100%; aspect-ratio:16/9; background:#091f33; border-radius:8px; overflow:hidden; }
+.video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video-open-link { display:inline-block; margin-top:.45rem; font-size:.88rem; color:#16548a; text-decoration:none; }
+.video-open-link:hover { text-decoration:underline; }
+#article-source[hidden] { display:none; }
 #share-dialog { width:min(490px,94vw); padding:0; }
 #share-help,#share-status,#share-actions { margin:.7rem .9rem; }
 #share-actions { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }

@@ -557,8 +557,10 @@ function renderDepartment() {
     });
     return tab;
   }));
-  const entries = (live?.department?.[department] || []).map(({ title, date, href }) => {
-    const entry = sourceLink(href, "", "news-row");
+  const entries = (live?.department?.[department] || []).map((row) => {
+    const { title, date, href } = row;
+    const isCmsLocal = Boolean(row.id && href && /\/ban-tin-truong\//.test(href));
+    const entry = isCmsLocal ? localArticleLink(recordArticles([row])[0], "", "news-row") : sourceLink(href, "", "news-row");
     entry.append(node("span", "department-headline", title));
     entry.title = title;
     if (date) entry.append(node("small", "", date));
@@ -588,9 +590,10 @@ function renderMenu(value = "") {
 function localMatches(value) {
   const phrase = fold(value).replace(/\s+/g, " ");
   const pool = [...articleIndex.values()];
-  const exact = pool.filter((article) => fold(article.title).includes(phrase));
+  const textOf = (article) => fold([article.title, article.summary].filter(Boolean).join(" "));
+  const exact = pool.filter((article) => textOf(article).includes(phrase));
   if (exact.length) return exact;
-  return pool.filter((article) => phrase.split(" ").every((word) => fold(article.title).includes(word)));
+  return pool.filter((article) => phrase.split(" ").every((word) => textOf(article).includes(word)));
 }
 
 const servicePages = {
@@ -897,7 +900,7 @@ function visibleListing() {
   const topic = category === "awareness" ? params.get("chuDe") : "";
   const matched = listing.filter((item) => {
     if (topic && topic !== item.topic) return false;
-    if (term && !fold([item.title, item.documentNumber, item.sourceName, item.topic].filter(Boolean).join(" ")).includes(term)) return false;
+    if (term && !fold([item.title, item.summary, item.documentNumber, item.sourceName, item.topic].filter(Boolean).join(" ")).includes(term)) return false;
     if (documentCategories.has(category)) {
       return (!documentType || item.documentType === documentType) && (!publisher || item.sourceName === publisher);
     }
@@ -1477,6 +1480,84 @@ function updateArticleSharing(url, qr = "") {
   $("article-facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(address);
 }
 
+function appendInlineRichText(element, content) {
+  const parts = String(content || "").split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/);
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      element.append(node("strong", "", part.slice(2, -2)));
+    } else if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      element.append(node("em", "", part.slice(1, -1)));
+    } else {
+      element.append(document.createTextNode(part));
+    }
+  }
+}
+
+function renderRichContent(container, content) {
+  if (!content || typeof content !== "string") return;
+  let currentList = null;
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line) {
+      currentList = null;
+      continue;
+    }
+    if (line.startsWith("- ")) {
+      if (!currentList) {
+        currentList = node("ul", "article-rich-list");
+        container.append(currentList);
+      }
+      const item = node("li", "");
+      appendInlineRichText(item, line.slice(2));
+      currentList.append(item);
+      continue;
+    }
+    currentList = null;
+    if (line.startsWith("### ")) {
+      const heading = node("h4", "");
+      appendInlineRichText(heading, line.slice(4));
+      container.append(heading);
+    } else if (line.startsWith("## ")) {
+      const heading = node("h3", "");
+      appendInlineRichText(heading, line.slice(3));
+      container.append(heading);
+    } else if (line.startsWith("> ")) {
+      const quote = node("blockquote", "article-quote");
+      appendInlineRichText(quote, line.slice(2));
+      container.append(quote);
+    } else {
+      const paragraph = node("p", "");
+      appendInlineRichText(paragraph, line);
+      container.append(paragraph);
+    }
+  }
+}
+
+function renderArticleVideos(container, videos) {
+  if (!Array.isArray(videos) || !videos.length) return;
+  const embedPattern = /^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/[A-Za-z0-9_-]{11}$/;
+  for (const video of videos) {
+    if (!video || typeof video.embedUrl !== "string" || !embedPattern.test(video.embedUrl)) continue;
+    const figure = node("figure", "body-video");
+    const frameWrap = node("div", "video-frame");
+    const iframe = node("iframe", "");
+    iframe.src = video.embedUrl;
+    iframe.title = video.caption || "Video hoạt động nhà trường";
+    iframe.loading = "lazy";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+    frameWrap.append(iframe);
+    figure.append(frameWrap);
+    if (video.caption) figure.append(node("figcaption", "", video.caption));
+    if (typeof video.url === "string" && video.url.startsWith("https://")) {
+      figure.append(sourceLink(video.url, "Mở video trên YouTube", "video-open-link"));
+    }
+    container.append(figure);
+  }
+}
+
 async function showArticle(id, supplied, scroll = true) {
   const article = articleIndex.get(id);
   if (!article) return;
@@ -1492,6 +1573,8 @@ async function showArticle(id, supplied, scroll = true) {
   $("article-date").hidden = !article.date;
   $("article-summary").textContent = article.summary || text(labels.loading);
   $("article-source").href = article.href;
+  $("article-source").hidden = false;
+  articlePage.dataset.href = article.href;
   updateArticleSharing(article.href);
   $("article-views").hidden = true;
   $("article-body").replaceChildren();
@@ -1526,12 +1609,14 @@ async function showArticle(id, supplied, scroll = true) {
         setMainView(canonical.pathname.includes("/ctfull/") ? "full-article" : "article");
       }
     }
+    articlePage.dataset.href = article.href;
     $("article-source").href = article.href;
+    $("article-source").hidden = Boolean(details.cms);
     $("article-title").textContent = details.title || article.title;
     const date = details.date || article.date;
     $("article-date").textContent = date || "";
     $("article-date").hidden = !date;
-    updateArticleImage(details.photo || article.photo, details.title || article.title);
+    updateArticleImage(details.cms ? details.photo : (details.photo || article.photo), details.title || article.title);
     updateArticleSharing(article.href,details.qr);
     $("article-views").textContent = details.views || "";
     $("article-views").hidden = !details.views;
@@ -1548,20 +1633,31 @@ async function showArticle(id, supplied, scroll = true) {
     for (const [heading,body] of explanation) {
       $("article-body").append(node("h3","",heading),node("p","",body));
     }
+    if (details.content) {
+      renderRichContent($("article-body"), details.content);
+    }
     for (const photo of details.images || []) {
-      if ([details.photo,article.photo].includes(photo.src)) continue;
+      const shownCover = details.cms ? [details.photo] : [details.photo, article.photo];
+      if (shownCover.includes(photo.src)) continue;
       const preview = button("body-photo","");
       const image = node("img");
       image.alt = photo.alt || "Ảnh trong bài viết";
       setPhoto(image,photo.src);
       preview.append(image);
       preview.addEventListener("click",()=>openArticleImage(image));
-      $("article-body").append(preview);
+      if (photo.caption) {
+        const figure = node("figure", "body-figure");
+        figure.append(preview, node("figcaption", "", photo.caption));
+        $("article-body").append(figure);
+      } else {
+        $("article-body").append(preview);
+      }
     }
+    renderArticleVideos($("article-body"), details.videos || []);
     const files = details.files || [];
     renderArticleFiles(files);
     $("article-links").replaceChildren(...(details.contentLinks || []).map((link) => sourceLink(link.href, link.title, "news-row")));
-    if (!explanation.length && !details.summary && !article.summary && !files.length && !details.photo && !article.photo) {
+    if (!explanation.length && !details.content && !details.summary && !article.summary && !files.length && !details.photo && !article.photo && !(details.videos?.length)) {
       $("article-summary").textContent = "Xem thông tin đầy đủ tại bài đăng gốc của trường.";
     }
     articlePage.dataset.loaded = "true";
@@ -1601,15 +1697,18 @@ async function refreshNews() {
   $("sync-button").disabled = true;
   try {
     const payload = await readJson("/api/home");
+    const schoolChanged = !live || JSON.stringify(payload.school || []) !== JSON.stringify(live.school || []);
     if (payload.cached) {
       if (!live) {
         let last;
         try { last = JSON.parse(localStorage.getItem(cacheKey)); } catch {}
         applyNews(last?.checkedAt > payload.checkedAt && last.school?.length ? last : payload);
+      } else if (schoolChanged && payload.school?.length) {
+        applyNews(payload);
       }
       updateSyncStatus(live, true);
     } else {
-      if (!live || payload.checkedAt !== live.checkedAt) applyNews(payload);
+      if (!live || payload.checkedAt !== live.checkedAt || schoolChanged) applyNews(payload);
       updateSyncStatus(payload);
       try { localStorage.setItem(cacheKey, JSON.stringify(live)); } catch {}
     }
@@ -1795,11 +1894,12 @@ $("shrink").addEventListener("click", () => setTextSize(textSize - 5));
 $("grow").addEventListener("click", () => setTextSize(textSize + 5));
 $("sync-button").addEventListener("click", refreshNews);
 $("copy-article").addEventListener("click", async () => {
+  const link = portalArticleUrl(articlePage.dataset.href || $("article-source").href);
   try {
-    await navigator.clipboard.writeText(portalArticleUrl($("article-source").href));
+    await navigator.clipboard.writeText(link);
     $("copy-status").textContent = "Đã sao chép";
   } catch {
-    $("copy-status").textContent = portalArticleUrl($("article-source").href);
+    $("copy-status").textContent = link;
   }
 });
 
@@ -1964,7 +2064,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function openArticleShare(mode, entry) {
-  const article = portalArticleUrl(entry?.href || $("article-source").href);
+  const article = portalArticleUrl(entry?.href || articlePage.dataset.href || $("article-source").href);
   if (!article) return;
   const shareQr = entry ? "" : articleQr;
   const location = encodeURIComponent(article);

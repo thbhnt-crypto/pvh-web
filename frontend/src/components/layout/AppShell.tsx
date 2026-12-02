@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Button, Drawer } from 'antd';
-const AiChat = React.lazy(() => import('../../pages/portal/AiPage').then(m => ({ default: m.AiChat })));
+import { Drawer } from 'antd';
+import { FloatingChatbotWidget } from '../../features/tro-ly-ai/FloatingChatbotWidget';
 import { TopBar } from './TopBar';
 import { MainHeader } from './MainHeader';
 import { MainNav } from './MainNav';
@@ -10,7 +10,6 @@ import { PublicTools } from '../public/PublicTools';
 
 export const AppShell: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
 
   return (
     <div
@@ -60,8 +59,7 @@ export const AppShell: React.FC = () => {
 
       {/* 5. School Footer */}
       <AppFooter />
-      <Button type="primary" style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 100 }} onClick={() => setChatOpen(true)}>Hỏi trợ lý nhà trường</Button>
-      <Drawer title="Trợ lý AI" open={chatOpen} onClose={() => setChatOpen(false)} width="min(520px, 100vw)">{chatOpen && <React.Suspense fallback={<p role="status">Đang tải trợ lý…</p>}><AiChat publicView /></React.Suspense>}</Drawer>
+      <FloatingChatbotWidget publicView />
 
       <style>{`
         @media (max-width: 768px) {

@@ -669,7 +669,10 @@ public class PersonalToolsService {
 
         // (4) Điểm số & ĐTB các môn đã công bố
         if (AiTextUtils.containsAny(norm,
-                "diem", "diem trung binh", "ket qua hoc tap", "bang diem", "hoc luc")) {
+                "diem", "diem trung binh", "ket qua hoc tap", "bang diem", "hoc luc")
+                || (AiTextUtils.containsAny(norm, "giua ki", "giua ky", "cuoi ki", "cuoi ky", "thuong xuyen")
+                && AiTextUtils.resolveSubjectId(norm) != null
+                && !AiTextUtils.containsAny(norm, "lich thi", "phong thi", "so bao danh", "the du thi"))) {
             recordPersonalReadAudit(viewer, "STUDENT_GRADES", targetStudentId);
             return Optional.of(answerStudentGrades(norm, targetStudentId, stuLabel, curYear, viewer));
         }
@@ -846,6 +849,7 @@ public class PersonalToolsService {
             String hk1Tx = hk1 == null || hk1.txScores().isEmpty() ? "—"
                     : hk1.txScores().stream().map(v -> v == null ? "—" : v.toPlainString()).collect(Collectors.joining(", "));
             String hk1Gk = hk1 == null || hk1.gkScore() == null ? "—" : hk1.gkScore().toPlainString();
+            String hk1Ck = hk1 == null || hk1.ckScore() == null ? "—" : hk1.ckScore().toPlainString();
             String hk1Avg = formatTermAvgOrComment(sub.evaluationMode(), hk1);
             String hk2Avg = formatTermAvgOrComment(sub.evaluationMode(), hk2);
             String yrAvg = sub.year() == null ? "—"
@@ -853,14 +857,16 @@ public class PersonalToolsService {
                     ? labelComment(sub.year().commentValue())
                     : (sub.year().average() == null ? "—" : sub.year().average().toPlainString()));
 
-            boolean hasAnyPublished = !hk1Tx.equals("—") || !hk1Gk.equals("—") || !hk1Avg.equals("Chưa công bố") || !hk2Avg.equals("Chưa công bố");
+            boolean hasAnyPublished = !hk1Tx.equals("—") || !hk1Gk.equals("—") || !hk1Ck.equals("—")
+                    || !hk1Avg.equals("Chưa công bố") || !hk2Avg.equals("Chưa công bố");
             boolean explicitlyNamed = mentionedSubjId != null && mentionedSubjId.equals(sub.subjectId());
             if (filterSubjId != null || explicitlyNamed || hasAnyPublished) {
-                rows.add(List.of(sub.subjectName(), hk1Tx, hk1Gk, hk1Avg, hk2Avg, yrAvg));
+                rows.add(List.of(sub.subjectName(), hk1Tx, hk1Gk, hk1Ck, hk1Avg, hk2Avg, yrAvg));
                 shownCount++;
                 if (shownCount <= 6) {
                     sb.append("• **").append(sub.subjectName()).append("**: TX HK1 [").append(hk1Tx)
                             .append("], GK HK1: **").append(hk1Gk)
+                            .append("**, CK HK1: **").append(hk1Ck)
                             .append("**, ĐTB HK1: **").append(hk1Avg).append("**\n");
                 }
             }
@@ -874,7 +880,7 @@ public class PersonalToolsService {
 
         var table = new AiService.StructuredData(
                 "TABLE", "Điểm các môn đã công bố — " + curDto.className() + " (" + yearLabel + ")",
-                List.of("Môn học", "ĐĐGtx (HK1)", "Giữa kỳ (HK1)", "ĐTB HK1", "ĐTB HK2", "Cả năm"),
+                List.of("Môn học", "ĐĐGtx (HK1)", "Giữa kỳ (HK1)", "Cuối kỳ (HK1)", "ĐTB HK1", "ĐTB HK2", "Cả năm"),
                 rows, List.of());
         return personalAnswer(sb.toString().trim(), table, viewer);
     }
@@ -2529,13 +2535,25 @@ public class PersonalToolsService {
         boolean shortFollowUp = norm.split("\\s+").length <= 7
                 && AiTextUtils.containsAny(norm, "con", "the con", "vay con", "thi sao", "ngay mai", "hom nay",
                 "mon", "toan", "van", "anh", "ly", "hoa", "sinh", "su", "dia", "tin",
+                "giua ki", "giua ky", "cuoi ki", "cuoi ky", "thuong xuyen", "tx", "gk", "ck",
                 "thu hai", "thu ba", "thu tu", "thu nam", "thu sau", "thu bay");
         if (!shortFollowUp) {
             return norm;
         }
         String prevNorm = AiTextUtils.normalizeAscii(answeredTurn.question());
-        if (AiTextUtils.resolveSubjectId(norm) != null && prevNorm.contains("diem") && !norm.contains("diem")) {
-            return "diem " + norm;
+        String prevSubj = AiTextUtils.resolveSubjectId(prevNorm);
+        boolean prevWasGrade = prevNorm.contains("diem")
+                || AiTextUtils.containsAny(prevNorm, "giua ki", "giua ky", "cuoi ki", "cuoi ky", "thuong xuyen")
+                || ("PERSONAL_DATA".equals(answeredTurn.answerMode()) && answeredTurn.answer() != null
+                && AiTextUtils.normalizeAscii(answeredTurn.answer()).contains("diem"));
+        if (prevWasGrade) {
+            if (AiTextUtils.resolveSubjectId(norm) != null && !norm.contains("diem")) {
+                return "diem " + norm;
+            }
+            if (AiTextUtils.containsAny(norm, "giua ki", "giua ky", "cuoi ki", "cuoi ky", "thuong xuyen", "tx", "gk", "ck")) {
+                String subjWord = prevSubj != null ? subjectKeywordFor(prevSubj) : "";
+                return ("diem " + subjWord + " " + norm).trim().replaceAll("\\s+", " ");
+            }
         }
         if (AiTextUtils.containsAny(norm, "ngay mai", "hom nay", "thu hai", "thu ba", "thu tu", "thu nam", "thu sau", "thu bay")
                 && (prevNorm.contains("thoi khoa bieu") || prevNorm.contains("hoc gi") || prevNorm.contains("hoc nhung mon")
@@ -2544,6 +2562,25 @@ public class PersonalToolsService {
                     ? "lich day " : "thoi khoa bieu ") + norm;
         }
         return norm;
+    }
+
+    private static String subjectKeywordFor(String subjectId) {
+        return switch (subjectId) {
+            case "TOAN" -> "mon toan";
+            case "VAN" -> "mon van";
+            case "ANH" -> "tieng anh";
+            case "LY" -> "vat ly";
+            case "HOA" -> "hoa hoc";
+            case "SINH" -> "sinh hoc";
+            case "SU" -> "lich su";
+            case "DIA" -> "dia ly";
+            case "TIN_HOC" -> "tin hoc";
+            case "GDCD" -> "kinh te phap luat";
+            case "CONG_NGHE" -> "cong nghe";
+            case "QPAN" -> "quoc phong";
+            case "THE_DUC" -> "the duc";
+            default -> "";
+        };
     }
 
     private static boolean isPersonalOrSchoolLiveIntent(String norm) {

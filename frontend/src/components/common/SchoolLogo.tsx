@@ -26,7 +26,7 @@ export const SchoolLogo: React.FC<SchoolLogoProps> = ({ size = 'medium', showSub
         alt="Logo THPT Phan Văn Hớn"
         width={logoDimensions}
         height={logoDimensions}
-        style={{ objectFit: 'contain', display: 'block', flexShrink: 0 }}
+        style={{ objectFit: 'contain', display: 'block', flexShrink: 0, borderRadius: '50%' }}
         onError={(e) => {
           // Fallback if image fails to load
           (e.currentTarget as HTMLElement).style.display = 'none';
