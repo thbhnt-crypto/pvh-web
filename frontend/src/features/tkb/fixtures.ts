@@ -1073,6 +1073,7 @@ function runTimetableSolver(
     ];
 
     for (const fc of fixedConfigs) {
+      const slotSession: TimetableSession = cls.session === 'AFTERNOON' ? 'AFTERNOON' : 'MORNING';
       const fixedEntry: WorkingEntry = {
         classId: cls.id,
         subjectId: 'HDTN_HN',
@@ -1080,7 +1081,7 @@ function runTimetableSolver(
         roomId: cls.roomId,
         kind: fc.kind,
         dayOfWeek: fc.dayOfWeek,
-        session: cls.session,
+        session: slotSession,
         periodNo: fc.periodNo,
         isLocked: true,
       };
@@ -1121,6 +1122,7 @@ function runTimetableSolver(
       tie: number;
     }> = [];
 
+    const slotSession: TimetableSession = cls.session === 'AFTERNOON' ? 'AFTERNOON' : 'MORNING';
     for (let day = 1; day <= 6; day++) {
       for (let period = 1; period <= 5; period++) {
         if (isFixedSlot(day, period) !== null) continue;
@@ -1132,14 +1134,14 @@ function runTimetableSolver(
             roomId: rId,
             kind: 'LESSON',
             dayOfWeek: day,
-            session: cls.session,
+            session: slotSession,
             periodNo: period,
             isLocked: false,
           };
           if (occupancy.conflict(entry) === null) {
             candidates.push({
               entry,
-              penalty: candidateStepPenalty(occupancy, req, day, cls.session, period, store),
+              penalty: candidateStepPenalty(occupancy, req, day, slotSession, period, store),
               tie: rng(),
             });
             break;
@@ -1220,7 +1222,7 @@ function runTimetableSolver(
             roomId: rId,
             kind: 'LESSON',
             dayOfWeek: existing.dayOfWeek,
-            session: cls.session,
+            session: existing.session,
             periodNo: existing.periodNo,
             isLocked: false,
           };
@@ -1546,10 +1548,11 @@ function computeVersionPermissions(
       canSubmit: record.status === 'DRAFT',
       canApprove: record.status === 'SUBMITTED',
       canPublish: record.status === 'APPROVED',
+      canDelete: record.status !== 'PUBLISHED',
     };
   }
   if (!viewer) {
-    return { canEdit: false, canSubmit: false, canApprove: false, canPublish: false };
+    return { canEdit: false, canSubmit: false, canApprove: false, canPublish: false, canDelete: false };
   }
 
   const isGiaoVu = hasPermissionOrRole(viewer, 'TIMETABLE_GENERATE', ['giao_vu', 'admin']);
@@ -1566,6 +1569,7 @@ function computeVersionPermissions(
     canSubmit: isGiaoVu && record.status === 'DRAFT',
     canApprove: isApprover && record.status === 'SUBMITTED',
     canPublish: canPublishRole && record.status === 'APPROVED',
+    canDelete: (isGiaoVu || isApprover) && record.status !== 'PUBLISHED',
   };
 }
 

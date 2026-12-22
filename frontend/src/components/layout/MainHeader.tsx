@@ -45,7 +45,7 @@ export const MainHeader: React.FC<MainHeaderProps> = ({ onToggleMobileMenu }) =>
             <ShieldCheck size={20} color="#0B57D0" />
             <div>
               <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, textTransform: 'uppercase' }}>
-                Bản demo đồ án
+                Cổng thông tin điện tử
               </div>
               <div style={{ fontSize: '13px', color: '#173B5B', fontWeight: 700 }}>
                 Cổng thông tin trường học

@@ -16,10 +16,15 @@ import {
   message,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { Award, CheckSquare, FileDown, FileSpreadsheet } from 'lucide-react';
+import { Award, CheckSquare, FileDown, FileSpreadsheet, FileText } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { diemApi } from './api';
-import { exportClassSummaryExcel, type ClassSummaryExportScope } from './excelTransfer';
+import {
+  exportClassReportCardsPdf,
+  exportClassSummaryExcel,
+  exportStudentReportCardPdf,
+  type ClassSummaryExportScope,
+} from './excelTransfer';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -52,6 +57,8 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
     currentTermNumber === 2 ? 'HK2' : 'HK1'
   );
   const [exportingSummary, setExportingSummary] = useState(false);
+  const [exportingClassPdf, setExportingClassPdf] = useState(false);
+  const [exportingStudentPdfId, setExportingStudentPdfId] = useState<number | null>(null);
 
   const [editingStudent, setEditingStudent] = useState<ClassStudentTermResultRow | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -187,9 +194,9 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
     {
       title: 'Thao tác',
       key: 'actions',
-      width: 190,
+      width: 280,
       render: (_, row) => (
-        <Space size={6}>
+        <Space size={6} wrap>
           {canEditConduct && (
             <Button
               size="small"
@@ -208,6 +215,28 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
               Chốt rèn luyện
             </Button>
           )}
+          <Button
+            size="small"
+            icon={<FileText size={13} />}
+            loading={exportingStudentPdfId === row.studentId}
+            onClick={async () => {
+              if (exportingStudentPdfId != null) return;
+              setExportingStudentPdfId(row.studentId);
+              setActionError(null);
+              try {
+                const { filename } = await exportStudentReportCardPdf(row.studentId, termId);
+                void message.success(`Đã xuất phiếu báo điểm: ${filename}`);
+              } catch (err) {
+                setActionError(
+                  err instanceof Error ? err.message : 'Không thể xuất phiếu báo điểm PDF.'
+                );
+              } finally {
+                setExportingStudentPdfId(null);
+              }
+            }}
+          >
+            Phiếu điểm PDF
+          </Button>
           <Link to={`/portal/hoc-ba/${row.studentId}`}>
             <Button size="small" icon={<FileSpreadsheet size={13} />}>
               Học bạ
@@ -269,6 +298,34 @@ export const ClassConductSummaryPanel: React.FC<ClassConductSummaryPanelProps> =
             }}
           >
             Xuất bảng tổng kết
+          </Button>
+          <Button
+            size="small"
+            icon={<FileText size={14} />}
+            loading={exportingClassPdf}
+            onClick={async () => {
+              if (exportingClassPdf) return;
+              setExportingClassPdf(true);
+              setActionError(null);
+              try {
+                const targetTermId =
+                  exportScope === 'HK1'
+                    ? (terms.find((t) => t.termNumber === 1)?.id ?? termId)
+                    : exportScope === 'HK2'
+                      ? (terms.find((t) => t.termNumber === 2)?.id ?? termId)
+                      : termId;
+                const { filename } = await exportClassReportCardsPdf(classId, targetTermId);
+                void message.success(`Đã xuất phiếu điểm cả lớp: ${filename}`);
+              } catch (err) {
+                setActionError(
+                  err instanceof Error ? err.message : 'Không thể xuất phiếu báo điểm cả lớp ra PDF.'
+                );
+              } finally {
+                setExportingClassPdf(false);
+              }
+            }}
+          >
+            Phiếu điểm cả lớp (PDF)
           </Button>
         </Space>
       }

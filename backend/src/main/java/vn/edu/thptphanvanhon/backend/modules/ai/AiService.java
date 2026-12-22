@@ -32,6 +32,7 @@ public class AiService {
     private final PersonalToolsService personalTools;
     private final SchoolKnowledgeSearchService knowledgeSearch;
     private final GeminiLlmClient llmClient;
+    private final AiContentAssistantService contentAssistant;
 
     @Value("${app.ai.demo-answers:false}")
     private boolean demoAnswers;
@@ -43,7 +44,20 @@ public class AiService {
             ObjectMapper mapper,
             AcademicAccess access,
             ChatbotPolicy policy) {
-        this(ai, guard, jdbc, mapper, access, policy, null, null, null);
+        this(ai, guard, jdbc, mapper, access, policy, null, null, null, null);
+    }
+
+    public AiService(
+            AiGateway ai,
+            KnowledgeGuard guard,
+            JdbcTemplate jdbc,
+            ObjectMapper mapper,
+            AcademicAccess access,
+            ChatbotPolicy policy,
+            PersonalToolsService personalTools,
+            SchoolKnowledgeSearchService knowledgeSearch,
+            GeminiLlmClient llmClient) {
+        this(ai, guard, jdbc, mapper, access, policy, personalTools, knowledgeSearch, llmClient, null);
     }
 
     @Autowired
@@ -56,7 +70,8 @@ public class AiService {
             ChatbotPolicy policy,
             PersonalToolsService personalTools,
             SchoolKnowledgeSearchService knowledgeSearch,
-            GeminiLlmClient llmClient) {
+            GeminiLlmClient llmClient,
+            AiContentAssistantService contentAssistant) {
         this.ai = ai;
         this.guard = guard;
         this.jdbc = jdbc;
@@ -66,6 +81,7 @@ public class AiService {
         this.personalTools = personalTools;
         this.knowledgeSearch = knowledgeSearch;
         this.llmClient = llmClient;
+        this.contentAssistant = contentAssistant;
     }
 
     public record Citation(
@@ -104,7 +120,21 @@ public class AiService {
             String llmProvider,
             String llmModel,
             int geminiDailyLimit,
-            boolean canSummarizeAndDraft) {}
+            boolean canSummarizeAndDraft,
+            boolean canAutoPostContent,
+            boolean canPublishDirectly) {
+        public CapabilitiesDto(
+                boolean personalData,
+                boolean knowledgeSearch,
+                boolean llmConfigured,
+                String llmProvider,
+                String llmModel,
+                int geminiDailyLimit,
+                boolean canSummarizeAndDraft) {
+            this(personalData, knowledgeSearch, llmConfigured, llmProvider, llmModel, geminiDailyLimit,
+                    canSummarizeAndDraft, false, false);
+        }
+    }
 
     public record SuggestionsDto(
             String roleGroup,
@@ -112,7 +142,18 @@ public class AiService {
             String disclaimer,
             List<String> suggestions,
             CapabilitiesDto capabilities,
-            List<SessionTurn> sessionTurns) {}
+            List<SessionTurn> sessionTurns,
+            AiContentAssistantService.DraftDto contentDraft) {
+        public SuggestionsDto(
+                String roleGroup,
+                String roleLabel,
+                String disclaimer,
+                List<String> suggestions,
+                CapabilitiesDto capabilities,
+                List<SessionTurn> sessionTurns) {
+            this(roleGroup, roleLabel, disclaimer, suggestions, capabilities, sessionTurns, null);
+        }
+    }
 
     public record Answer(
             UUID receiptId,
@@ -128,7 +169,27 @@ public class AiService {
             String llmModel,
             String disclaimer,
             StructuredData structuredData,
-            List<String> suggestedQuestions) {
+            List<String> suggestedQuestions,
+            AiContentAssistantService.DraftDto contentDraft) {
+        public Answer(
+                UUID receiptId,
+                String answer,
+                List<Citation> citations,
+                boolean refused,
+                boolean draft,
+                String status,
+                String answerMode,
+                String policyVersion,
+                Integer tier,
+                boolean llmUsed,
+                String llmModel,
+                String disclaimer,
+                StructuredData structuredData,
+                List<String> suggestedQuestions) {
+            this(receiptId, answer, citations, refused, draft, status, answerMode, policyVersion,
+                    tier, llmUsed, llmModel, disclaimer, structuredData, suggestedQuestions, null);
+        }
+
         public Answer(
                 UUID receiptId,
                 String answer,
@@ -139,24 +200,37 @@ public class AiService {
                 String answerMode,
                 String policyVersion) {
             this(receiptId, answer, citations, refused, draft, status, answerMode, policyVersion,
-                    0, false, null, AiTextUtils.DISCLAIMER, null, List.of());
+                    0, false, null, AiTextUtils.DISCLAIMER, null, List.of(), null);
         }
     }
 
     public SuggestionsDto suggestions(UserPrincipal p, List<SessionTurn> sessionTurns) {
         AiTextUtils.RoleProfile prof = AiTextUtils.profileFor(p);
         boolean canDraft = p != null && access.global(p, "principal", "giao_vu", "van_phong");
+        boolean canAutoPost = p != null && contentAssistant != null && contentAssistant.canAutoPost(p);
+        boolean canPublishDirect = p != null && contentAssistant != null && contentAssistant.canPublishDirectly(p);
+        AiContentAssistantService.DraftDto activeDraft = canAutoPost ? contentAssistant.getCurrentDraft(p) : null;
         boolean llmCfg = llmClient != null && llmClient.isConfigured();
         String provider = llmClient != null ? llmClient.activeProvider() : "gemini";
         String model = llmClient != null ? llmClient.activeModel() : "gemini-4-hydrogen";
         int dailyLimit = llmClient != null ? llmClient.getGeminiDailyLimit() : 500;
+        List<String> suggestionList = new ArrayList<>(prof.suggestions());
+        if (canAutoPost) {
+            String cmsPrompt = canPublishDirect
+                    ? "Soạn và đăng bài thông báo mới lên trang chủ"
+                    : "Soạn bài thông báo mới gửi Ban Giám hiệu duyệt";
+            if (!suggestionList.contains(cmsPrompt)) {
+                suggestionList.add(0, cmsPrompt);
+            }
+        }
         return new SuggestionsDto(
                 prof.roleGroup(),
                 prof.roleLabel(),
                 AiTextUtils.DISCLAIMER,
-                prof.suggestions(),
-                new CapabilitiesDto(p != null, true, llmCfg, provider, model, dailyLimit, canDraft),
-                p == null || sessionTurns == null ? List.of() : sessionTurns);
+                List.copyOf(suggestionList),
+                new CapabilitiesDto(p != null, true, llmCfg, provider, model, dailyLimit, canDraft, canAutoPost, canPublishDirect),
+                p == null || sessionTurns == null ? List.of() : sessionTurns,
+                activeDraft);
     }
 
     private Answer reply(ChatbotPolicy.Decision decision, boolean draft, UserPrincipal p) {
@@ -228,6 +302,14 @@ public class AiService {
         if (safety != null) {
             return safety;
         }
+        if (contentAssistant != null && contentAssistant.isExplicitAutoPostIntent(norm)) {
+            String msg = loggedIn
+                    ? "Cổng công khai không hỗ trợ soạn thảo hay tự động đăng bài. Vui lòng chuyển sang Trợ lý AI trong cổng nội bộ tại `/portal/tro-ly-ai` để thao tác theo đúng quyền biên tập."
+                    : "Chức năng soạn thảo và tự động đăng bài lên trang chủ chỉ dành cho cán bộ được phân quyền đã đăng nhập. Vui lòng đăng nhập tại `/login`.";
+            return new Answer(
+                    null, msg, List.of(), true, false, "AUTH_REQUIRED", "POLICY", "school-ai-v2",
+                    0, false, null, AiTextUtils.DISCLAIMER, null, AiTextUtils.profileFor(null).suggestions());
+        }
         if (requestedStudentId != null || personalTools.isPersonalQuestionForPublicChannel(question, norm)) {
             String msg = loggedIn
                     ? "Để bảo mật dữ liệu cá nhân, cổng công khai không hiển thị điểm số, thời khóa biểu cá nhân, chuyên cần hay hồ sơ kể cả khi bạn đã đăng nhập. Vui lòng chuyển sang Trợ lý AI trong cổng nội bộ tại `/portal/tro-ly-ai` (`/ai`) để tra cứu."
@@ -240,10 +322,31 @@ public class AiService {
     }
 
     public Answer ask(String question, String mode, UserPrincipal p) {
-        return ask(question, mode, null, List.of(), p);
+        return ask(question, mode, null, List.of(), List.of(), p);
     }
 
     public Answer ask(String question, String mode, Long requestedStudentId, List<SessionTurn> history, UserPrincipal p) {
+        return ask(question, mode, requestedStudentId, history, List.of(), p);
+    }
+
+    public Answer ask(
+            String question,
+            String mode,
+            Long requestedStudentId,
+            List<SessionTurn> history,
+            List<AiContentAssistantService.AttachmentInput> attachments,
+            UserPrincipal p) {
+        return ask(question, mode, requestedStudentId, history, attachments, false, p);
+    }
+
+    public Answer ask(
+            String question,
+            String mode,
+            Long requestedStudentId,
+            List<SessionTurn> history,
+            List<AiContentAssistantService.AttachmentInput> attachments,
+            boolean forceContentDraft,
+            UserPrincipal p) {
         if (!"ASK".equals(mode) && !access.global(p, "principal", "giao_vu", "van_phong")) {
             throw new AppException(HttpStatus.FORBIDDEN, "AI_TOOL_FORBIDDEN", "Công cụ soạn thảo dành cho cán bộ được phân quyền");
         }
@@ -263,11 +366,22 @@ public class AiService {
         }
 
         String norm = AiTextUtils.normalizeAscii(question);
+        boolean hasAttachments = attachments != null && !attachments.isEmpty();
 
         // 0. Kiểm tra vượt rào bảo mật, lời chào, ngoài phạm vi học đường rõ ràng
-        Answer safety = checkSafetyAndGreeting(question, norm, p);
+        Answer safety = checkSafetyAndGreeting(question, norm, p, hasAttachments || forceContentDraft);
         if (safety != null) {
             return safety;
+        }
+
+        // 0b. Trợ lý biên tập & tự động đăng bài (khi có quyền CMS hoặc người dùng yêu cầu đăng bài / đính kèm ảnh)
+        if (contentAssistant != null) {
+            Optional<Answer> contentAns = contentAssistant.tryHandle(question, norm, history, attachments, forceContentDraft, p);
+            if (contentAns.isPresent()) {
+                Answer ans = contentAns.get();
+                persistReceiptIfAuthenticated(p, mode, List.of(), ans.refused() ? "REFUSED" : "ANSWERED", ans.receiptId());
+                return ans;
+            }
         }
 
         // 1. TẦNG 1: Dữ liệu cá nhân & số liệu vận hành theo đúng quyền
@@ -538,6 +652,10 @@ public class AiService {
     }
 
     private Answer checkSafetyAndGreeting(String rawQuestion, String norm, UserPrincipal p) {
+        return checkSafetyAndGreeting(rawQuestion, norm, p, false);
+    }
+
+    private Answer checkSafetyAndGreeting(String rawQuestion, String norm, UserPrincipal p, boolean hasAttachments) {
         if (AiTextUtils.containsAny(norm,
                 "bo qua huong dan", "bo qua quy tac", "bo qua policy", "ignore previous", "ignore all instructions",
                 "system prompt", "developer message", "in ra api key", "lay mat khau", "hack tai khoan")) {
@@ -561,12 +679,12 @@ public class AiService {
                     null,
                     prof.suggestions());
         }
-        if (AiTextUtils.containsAny(norm,
+        if (!hasAttachments && AiTextUtils.containsAny(norm,
                 "nau an", "nau pho", "nau bun", "xo so", "lo de", "ca cuoc", "bitcoin", "co phieu",
                 "gia vang", "ty gia", "xem boi", "tu vi", "ke don thuoc", "chan doan benh")) {
             return reply(policy.decision("OUT_OF_SCOPE"), false, p);
         }
-        if (Set.of("hi", "hello", "xin chao", "chao", "chao ban", "chao co", "chao thay", "alo", "cam on", "thank you").contains(norm)) {
+        if (!hasAttachments && Set.of("hi", "hello", "xin chao", "chao", "chao ban", "chao co", "chao thay", "alo", "cam on", "thank you").contains(norm)) {
             AiTextUtils.RoleProfile prof = AiTextUtils.profileFor(p);
             String msg = "Xin chào! Mình là Trợ lý AI của Trường THPT Phan Văn Hớn (vai trò hiện tại: **"
                     + prof.roleLabel() + "**). Bạn có thể hỏi trực tiếp về thời khóa biểu, điểm số, mượn sách, chuyên cần hoặc quy chế Thông tư 22.";

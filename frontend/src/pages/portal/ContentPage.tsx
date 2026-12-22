@@ -2,13 +2,22 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, App, Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Switch, Table, Tabs, Tag, Upload } from 'antd';
-import { contentApi, type Category, type ContentPost, type PostInput } from '../../api/content';
+import { buildPublicArticlePath, contentApi, type Category, type ContentPost, type PostInput } from '../../api/content';
 import { attendanceApi } from '../../api/attendance';
-import { apiClient } from '../../api/client';
 import { useAuth } from '../../context/useAuth';
 import { RichText } from '../../components/common/RichText';
+import { ExternalNewsTab } from '../../features/noi-dung/ExternalNewsTab';
 
 const labels: Record<string, string> = { DRAFT: 'Nháp', IN_REVIEW: 'Chờ BGH', PUBLISHED: 'Đã đăng', SCHEDULED: 'Đã lên lịch', WITHDRAWN: 'Thu hồi', REJECTED: 'Từ chối', CHANGES_REQUESTED: 'Cần chỉnh sửa' };
+const STATUS_COLORS: Record<string, string> = {
+  DRAFT: 'default',
+  IN_REVIEW: 'orange',
+  PUBLISHED: 'green',
+  SCHEDULED: 'cyan',
+  WITHDRAWN: 'default',
+  REJECTED: 'red',
+  CHANGES_REQUESTED: 'gold',
+};
 const CATEGORY_LABELS: Record<string, string> = {
   TIN_TUC: 'Tin tức & Sự kiện',
   THONG_BAO: 'Thông báo nhà trường',
@@ -33,23 +42,22 @@ const APPROVAL_ACTION_LABELS: Record<string, string> = {
   WITHDRAW: 'Thu hồi',
   PUBLISH: 'Xuất bản',
 };
+const BGH_ROLES = ['principal', 'hieu_truong', 'pho_hieu_truong'];
 const editable = (p: ContentPost) => !['PUBLISHED', 'SCHEDULED', 'IN_REVIEW'].includes(p.status);
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-interface ExternalNewsItem {
-  id: number;
-  sourceKey: string;
-  sourceName: string;
-  externalUrl: string;
-  title: string;
-  summary: string | null;
-  publishedAt: string | null;
-  listedDateText: string | null;
-  coverUrl: string | null;
-  hidden: boolean;
-  hiddenBy: number | null;
-  hiddenReason: string | null;
-  version: number;
+function formatVnTimestamp(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat('vi-VN', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(d);
 }
 
 export function ContentPage() {
@@ -57,12 +65,12 @@ export function ContentPage() {
   const requestedStatus = searchParams.get('status');
   const requestedId = searchParams.get('article');
   const linkedId = requestedId && /^[1-9]\d*$/.test(requestedId) && Number.isSafeInteger(Number(requestedId)) ? Number(requestedId) : undefined;
-  const { user, hasAnyRole } = useAuth();
+  const { user } = useAuth();
   const { message } = App.useApp();
   const cache = useQueryClient();
-  const reviewer = user?.grants.some(g => g.roleId === 'principal' && g.scopeType === 'GLOBAL');
-  const manageCategories = !!user?.grants.some(g => ['admin', 'principal', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
-  const canModerateExternalNews = hasAnyRole(['van_phong', 'principal', 'hieu_truong', 'pho_hieu_truong']);
+  const reviewer = !!user?.grants.some(g => BGH_ROLES.includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
+  const canModerateExternalNews = !!user?.grants.some(g => [...BGH_ROLES, 'van_phong'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
+  const manageCategories = !!user?.grants.some(g => [...BGH_ROLES, 'admin', 'giao_vu'].includes(g.roleId) && g.scopeType === 'GLOBAL' && g.scopeId === '*');
 
   const [activeTab, setActiveTab] = useState<string>('posts');
   const [page, setPage] = useState(1);
@@ -80,13 +88,6 @@ export function ContentPage() {
   const [mediaForm] = Form.useForm<{ caption: string; videoUrl?: string }>();
   const [mediaFile, setMediaFile] = useState<string>();
 
-  // Tab 3: Quản trị ẩn/hiện Tin tự động từ 14 nguồn ngoài (TIN-D1)
-  const [extPage, setExtPage] = useState(1);
-  const [extHiddenFilter, setExtHiddenFilter] = useState<boolean | undefined>(undefined);
-  const [extKeyword, setExtKeyword] = useState('');
-  const [hidingNews, setHidingNews] = useState<ExternalNewsItem>();
-  const [hideForm] = Form.useForm<{ reason: string }>();
-
   const linked = useQuery({ queryKey: ['cms-linked', linkedId], queryFn: () => contentApi.post(linkedId!), enabled: !!linkedId });
   useEffect(() => { setStatus(requestedStatus && Object.hasOwn(labels, requestedStatus) ? requestedStatus : undefined); setPage(1); }, [requestedStatus]);
   useEffect(() => {
@@ -102,21 +103,7 @@ export function ContentPage() {
   const categories = useQuery({ queryKey: ['cms-categories'], queryFn: () => contentApi.categories(true) });
   const history = useQuery({ queryKey: ['cms-history', selected?.id], queryFn: async () => ({ revisions: await contentApi.revisions(selected!.id), approvals: await contentApi.approvals(selected!.id) }), enabled: !!selected });
 
-  const externalNews = useQuery({
-    queryKey: ['admin-external-news', extHiddenFilter, extKeyword, extPage],
-    queryFn: () =>
-      apiClient.getPaginated<ExternalNewsItem>('/admin/external-news', {
-        params: {
-          hidden: extHiddenFilter,
-          q: extKeyword.trim() || undefined,
-          page: extPage,
-          size: 20,
-        },
-      }),
-    enabled: canModerateExternalNews && activeTab === 'external-news',
-  });
-
-  const refresh = async () => { await Promise.all(['cms', 'cms-history', 'cms-linked', 'principal-summary', 'public-articles', 'public-article', 'public-categories', 'public-announcements', 'public-gallery', 'public-post-gallery', 'admin-external-news'].map(key => cache.invalidateQueries({ queryKey: [key] }))); };
+  const refresh = async () => { await Promise.all(['cms', 'cms-history', 'cms-linked', 'principal-summary', 'public-articles', 'public-article', 'public-categories', 'public-announcements', 'public-gallery', 'public-post-gallery'].map(key => cache.invalidateQueries({ queryKey: [key] }))); };
   async function run(action: () => Promise<unknown>) {
     if (pending.current) return;
     pending.current = true;
@@ -135,18 +122,42 @@ export function ContentPage() {
     {requestedId && !linkedId && <Alert type="error" message="Liên kết bài viết không hợp lệ." />}
     {linked.isFetching && <Alert type="info" message="Đang mở bài viết từ liên kết…" />}
     {linked.error && <Alert type="error" message={linked.error.message} />}
-    <Alert type="info" showIcon message="Bản nháp và tệp đính kèm chỉ công khai sau khi BGH duyệt đúng phiên bản. Muốn chỉnh bài đã đăng, cần thu hồi rồi gửi duyệt lại." />
+    <Alert type="info" showIcon message="Bản nháp và tệp đính kèm chỉ công khai sau khi BGH duyệt đúng phiên bản. Bạn có thể soạn/đăng bài trực tiếp qua Trợ lý AI, đồng thời hệ thống tự động cập nhật tin từ các nguồn chính thống tại tab Tin tự động." />
     <Tabs activeKey={activeTab} onChange={setActiveTab} items={[
       { key: 'posts', label: 'Bài viết', children: <Card extra={<Button type="primary" onClick={() => edit(null)}>Soạn bài mới</Button>}>
         <Select allowClear placeholder="Tất cả trạng thái" style={{ width: 220, marginBottom: 16 }} value={status} options={Object.entries(labels).map(([value, label]) => ({ value, label }))} onChange={v => { setStatus(v); setPage(1); const next = new URLSearchParams(searchParams); if (v) next.set('status', v); else next.delete('status'); setSearchParams(next, { replace: true }); }} />
         {posts.error && <Alert type="error" showIcon message={posts.error.message} action={<Button onClick={() => void posts.refetch()}>Thử lại</Button>} />}
-        <Table rowKey="id" loading={posts.isLoading} dataSource={posts.data?.data} scroll={{ x: 900 }} pagination={{ current: page, total: posts.data?.meta.totalElements, pageSize: 20, onChange: setPage }} columns={[
-          { title: 'Tiêu đề', dataIndex: 'title' }, { title: 'Danh mục', render: (_, p) => <Space wrap>{CATEGORY_LABELS[p.category] || p.categoryLabel || p.category}{categories.data?.some(c => c.id === p.category && !c.active) && <Tag>Đã ẩn công khai</Tag>}</Space> }, { title: 'Tác giả', dataIndex: 'author' }, { title: 'Phiên bản', render: (_, p) => `${p.revision} · v${p.version}` },
-          { title: 'Trạng thái', render: (_, p) => <Tag>{labels[p.status] || p.status}</Tag> },
+        <Table rowKey="id" loading={posts.isLoading} dataSource={posts.data?.data} scroll={{ x: 1060 }} pagination={{ current: page, total: posts.data?.meta.totalElements, pageSize: 20, onChange: setPage }} columns={[
+          { title: 'Tiêu đề', dataIndex: 'title' },
+          { title: 'Danh mục', render: (_, p) => <Space wrap>{CATEGORY_LABELS[p.category] || p.categoryLabel || p.category}{categories.data?.some(c => c.id === p.category && !c.active) && <Tag>Đã ẩn công khai</Tag>}</Space> },
+          { title: 'Tác giả', dataIndex: 'author' },
+          { title: 'Phiên bản', render: (_, p) => `${p.revision} · v${p.version}` },
+          { title: 'Trạng thái', render: (_, p) => <Tag color={STATUS_COLORS[p.status] || 'default'}>{labels[p.status] || p.status}</Tag> },
+          {
+            title: 'Lịch đăng / Xuất bản',
+            width: 195,
+            render: (_, p) => {
+              if (p.status === 'PUBLISHED' && p.publishedAt) {
+                return <span style={{ color: '#15803D', fontSize: 12.5 }}>Đã đăng: {formatVnTimestamp(p.publishedAt)}</span>;
+              }
+              if (p.status === 'SCHEDULED' && p.scheduledAt) {
+                return <span style={{ color: '#0E7490', fontSize: 12.5 }}>Hẹn đăng: {formatVnTimestamp(p.scheduledAt)}</span>;
+              }
+              if (p.scheduledAt) {
+                return <span style={{ color: '#64748B', fontSize: 12.5 }}>Dự kiến: {formatVnTimestamp(p.scheduledAt)}</span>;
+              }
+              return <span style={{ color: '#94A3B8' }}>—</span>;
+            },
+          },
           { title: 'Thao tác', render: (_, p) => <Space wrap>
+            {p.status === 'PUBLISHED' && (
+              <Button size="small" type="link" href={buildPublicArticlePath(p)} target="_blank" rel="noopener noreferrer">
+                Xem bài
+              </Button>
+            )}
             {editable(p) && <Button onClick={() => edit(p)}>Sửa</Button>}
             {editable(p) && <Button onClick={() => { setSelected(p); setOperation('submit'); transition.resetFields(); }}>Gửi duyệt</Button>}
-            {reviewer && p.status === 'IN_REVIEW' && <Button onClick={() => { setSelected(p); setOperation('review'); transition.resetFields(); transition.setFieldValue('action', 'APPROVE'); }}>Duyệt</Button>}
+            {reviewer && p.status === 'IN_REVIEW' && <Button type="primary" onClick={() => { setSelected(p); setOperation('review'); transition.resetFields(); transition.setFieldValue('action', 'APPROVE'); }}>Duyệt</Button>}
             {p.status !== 'WITHDRAWN' && <Button danger onClick={() => { setSelected(p); setOperation('withdraw'); transition.resetFields(); }}>Thu hồi</Button>}
             <Button onClick={() => { setSelected(p); setOperation(undefined); }}>Lịch sử / Media</Button>
           </Space> },
@@ -162,93 +173,9 @@ export function ContentPage() {
           <Form.Item name="active" label="Hoạt động" valuePropName="checked" initialValue={true}><Switch /></Form.Item><Button htmlType="submit" loading={busy}>Lưu danh mục</Button>
         </Form>}
       </Card> },
-      ...(canModerateExternalNews ? [{
-        key: 'external-news',
-        label: 'Tin tự động',
-        children: <Card>
-          <Space wrap style={{ marginBottom: 16 }}>
-            <Select
-              allowClear
-              placeholder="Trạng thái hiển thị"
-              style={{ width: 220 }}
-              value={extHiddenFilter === undefined ? undefined : extHiddenFilter ? 'HIDDEN' : 'VISIBLE'}
-              options={[
-                { value: 'VISIBLE', label: 'Đang hiển thị công khai' },
-                { value: 'HIDDEN', label: 'Đã ẩn khỏi trang chủ' },
-              ]}
-              onChange={(val) => {
-                setExtHiddenFilter(val === undefined ? undefined : val === 'HIDDEN');
-                setExtPage(1);
-              }}
-            />
-            <Input.Search
-              allowClear
-              placeholder="Tìm tiêu đề tin tự động..."
-              style={{ width: 280 }}
-              onSearch={(val) => {
-                setExtKeyword(val);
-                setExtPage(1);
-              }}
-            />
-          </Space>
-          {externalNews.error && <Alert type="error" showIcon style={{ marginBottom: 16 }} message={externalNews.error.message} action={<Button onClick={() => void externalNews.refetch()}>Thử lại</Button>} />}
-          <Table<ExternalNewsItem>
-            rowKey="id"
-            loading={externalNews.isLoading}
-            dataSource={externalNews.data?.data}
-            scroll={{ x: 900 }}
-            pagination={{ current: extPage, pageSize: 20, total: externalNews.data?.meta.totalElements, onChange: setExtPage }}
-            columns={[
-              {
-                title: 'Tiêu đề bản tin đồng bộ',
-                render: (_, item) => (
-                  <div>
-                    <a href={item.externalUrl} target="_blank" rel="noreferrer">{item.title}</a>
-                    {item.hiddenReason && <div style={{ fontSize: 12, color: '#dc2626' }}>Lý do ẩn: {item.hiddenReason}</div>}
-                  </div>
-                ),
-              },
-              { title: 'Nguồn', dataIndex: 'sourceName', width: 220 },
-              { title: 'Ngày đăng', dataIndex: 'listedDateText', width: 150 },
-              {
-                title: 'Hiển thị',
-                width: 130,
-                render: (_, item) => item.hidden ? <Tag color="red">Đã ẩn</Tag> : <Tag color="green">Công khai</Tag>,
-              },
-              {
-                title: 'Thao tác',
-                width: 140,
-                render: (_, item) => item.hidden ? (
-                  <Button
-                    size="small"
-                    loading={busy}
-                    onClick={() => void run(async () => {
-                      await apiClient.put(`/admin/external-news/${item.id}/visibility`, {
-                        version: item.version,
-                        hidden: false,
-                        reason: null,
-                      });
-                    })}
-                  >
-                    Hiện lại
-                  </Button>
-                ) : (
-                  <Button
-                    size="small"
-                    danger
-                    onClick={() => {
-                      setHidingNews(item);
-                      hideForm.resetFields();
-                    }}
-                  >
-                    Ẩn tin
-                  </Button>
-                ),
-              },
-            ]}
-          />
-        </Card>,
-      }] : []),
+      ...(canModerateExternalNews
+        ? [{ key: 'external-news', label: 'Tin tự động', children: <ExternalNewsTab /> }]
+        : []),
     ]} />
     <Modal title={editing ? 'Sửa bản nháp' : 'Soạn bài mới'} open={editing !== undefined} onCancel={() => { if (!pending.current) setEditing(undefined); }} width={900} confirmLoading={busy} onOk={() => form.submit()} okText="Lưu nháp" destroyOnClose>
       <Form form={form} layout="vertical" onFinish={v => void run(async () => { await contentApi.save(v, editing?.id); setEditing(undefined); })}>
@@ -281,39 +208,6 @@ export function ContentPage() {
         <Form.Item name="caption" label="Chú thích" rules={[{ required: true, whitespace: true }]}><Input maxLength={500} /></Form.Item><Form.Item name="videoUrl" label="Liên kết YouTube HTTPS (hoặc tải ảnh)"><Input /></Form.Item>
         <Upload accept="image/png,image/jpeg" showUploadList={false} beforeUpload={f => { void run(async () => { setMediaFile((await attendanceApi.upload(f)).id); }); return false; }}><Button>Tải ảnh</Button></Upload>{mediaFile && <Tag>Đã tải ảnh</Tag>}<Button htmlType="submit" loading={busy}>Thêm vào phiên bản</Button>
       </Form></>}
-    </Modal>
-    <Modal
-      open={!!hidingNews}
-      title="Ẩn bản tin đồng bộ khỏi trang công khai"
-      onCancel={() => { if (!pending.current) setHidingNews(undefined); }}
-      confirmLoading={busy}
-      okText="Xác nhận ẩn tin"
-      cancelText="Hủy"
-      onOk={() => hideForm.submit()}
-      destroyOnClose
-    >
-      <p style={{ marginBottom: 12 }}><strong>{hidingNews?.title}</strong></p>
-      <Form
-        form={hideForm}
-        layout="vertical"
-        onFinish={(v) => void run(async () => {
-          if (!hidingNews) return;
-          await apiClient.put(`/admin/external-news/${hidingNews.id}/visibility`, {
-            version: hidingNews.version,
-            hidden: true,
-            reason: v.reason.trim(),
-          });
-          setHidingNews(undefined);
-        })}
-      >
-        <Form.Item
-          name="reason"
-          label="Lý do ẩn tin (ghi vào nhật ký kiểm toán)"
-          rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập lý do ẩn tin' }]}
-        >
-          <Input.TextArea rows={3} maxLength={500} placeholder="VD: Tin trùng lặp hoặc không thuộc đối tượng THPT..." />
-        </Form.Item>
-      </Form>
     </Modal>
   </Space>;
 }

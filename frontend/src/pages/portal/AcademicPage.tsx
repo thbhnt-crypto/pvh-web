@@ -194,15 +194,22 @@ function Years({ year, manage }: Pick<Context, 'year' | 'manage'>) {
   );
 }
 
+const CLASS_SESSION_LABELS: Record<string, string> = {
+  BOTH: 'Nguyên ngày (T2–T5 cả ngày, T6 sáng)',
+  MORNING: 'Chỉ học Buổi sáng',
+  AFTERNOON: 'Chỉ học Buổi chiều',
+};
+
 function Classes({ year, manage, classes }: Context) {
   const [editing, setEditing] = useState<Partial<SchoolClass> | null>(null);
   const teachers = useQuery({ queryKey: ['academic', 'teachers'], queryFn: api.teachers, enabled: manage });
   return (
-    <Card title="Danh mục lớp học" extra={manage && year && <Button onClick={() => setEditing({ academicYearId: year, gradeLevel: 10 })}>Thêm lớp</Button>}>
+    <Card title="Danh mục lớp học" extra={manage && year && <Button onClick={() => setEditing({ academicYearId: year, gradeLevel: 10, session: 'BOTH' })}>Thêm lớp</Button>}>
       {errorView(teachers.error)}
-      <Table rowKey="id" dataSource={classes} scroll={{ x: 650 }} columns={[
+      <Table rowKey="id" dataSource={classes} scroll={{ x: 760 }} columns={[
         { title: 'Lớp', dataIndex: 'name' },
         { title: 'Khối', dataIndex: 'gradeLevel' },
+        { title: 'Buổi học', render: (_, r) => <Tag color={r.session === 'BOTH' ? 'green' : r.session === 'AFTERNOON' ? 'geekblue' : 'gold'}>{CLASS_SESSION_LABELS[r.session ?? 'BOTH'] ?? r.session}</Tag> },
         { title: 'GVCN', dataIndex: 'homeroomTeacherName' },
         { title: 'Phòng', dataIndex: 'roomNumber' },
         { title: 'Sĩ số đang học', dataIndex: 'studentCount' },
@@ -213,6 +220,7 @@ function Classes({ year, manage, classes }: Context) {
           <Form.Item name="academicYearId" hidden><InputNumber /></Form.Item>
           {item('name', 'Tên lớp', <Input maxLength={32} />, true, true)}
           {item('gradeLevel', 'Khối', <Select options={[10, 11, 12].map(value => ({ value, label: `Khối ${value}` }))} />)}
+          {item('session', 'Buổi học', <Select options={Object.entries(CLASS_SESSION_LABELS).map(([value, label]) => ({ value, label }))} />)}
           {item('homeroomTeacherId', 'Giáo viên chủ nhiệm', <Select allowClear showSearch optionFilterProp="label" options={teachers.data?.map(t => ({ value: t.id, label: t.fullName }))} />, false)}
           {item('roomNumber', 'Phòng học', <Input maxLength={32} />, false)}
         </Editor>

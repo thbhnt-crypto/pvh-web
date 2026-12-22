@@ -168,7 +168,7 @@ public class TimetableExcelService {
                                 + " (" + term.getAcademicYear().getName() + ")",
                         styles.titleHeader());
                 ExcelStyleKit.setText(sheet.createRow(2), 0,
-                        "GVCN: " + cls.homeroomName() + " | Buổi chính: " + formatSession(cls.session())
+                        "GVCN: " + cls.homeroomName() + " | Buổi học: " + formatClassSession(cls.session())
                                 + " | Phiên bản: " + ver.name() + " (" + formatStatus(ver.status()) + ")",
                         styles.metaText());
 
@@ -484,6 +484,11 @@ public class TimetableExcelService {
             sb.append(" (").append(e.roomCode()).append(")");
         }
         return sb.toString();
+    }
+
+    private static String formatClassSession(String s) {
+        if ("BOTH".equalsIgnoreCase(s)) return "Nguyên ngày (T2–T5 cả ngày, T6 sáng)";
+        return formatSession(s);
     }
 
     private static String formatSession(String s) {

@@ -1,6 +1,7 @@
 import type {
   LessonKind,
   RoomType,
+  TimetableClassSession,
   TimetableSession,
   TimetableVersionStatus,
   ViolationSeverity,
@@ -20,6 +21,18 @@ export const TIMETABLE_SESSION_LABELS: Record<TimetableSession, string> = {
 };
 
 export const TIMETABLE_SESSION_COLORS: Record<TimetableSession, string> = {
+  MORNING: 'gold',
+  AFTERNOON: 'geekblue',
+};
+
+export const CLASS_SESSION_LABELS: Record<TimetableClassSession, string> = {
+  BOTH: 'Cả ngày',
+  MORNING: 'Buổi sáng',
+  AFTERNOON: 'Buổi chiều',
+};
+
+export const CLASS_SESSION_COLORS: Record<TimetableClassSession, string> = {
+  BOTH: 'green',
   MORNING: 'gold',
   AFTERNOON: 'geekblue',
 };
@@ -99,16 +112,16 @@ export const VIOLATION_SEVERITY_COLORS: Record<ViolationSeverity, string> = {
 };
 
 export const CONSTRAINT_KEY_LABELS: Record<string, string> = {
-  TEACHER_GAP: 'Giáo viên trống tiết giữa buổi',
-  SPREAD_SUBJECT: 'Môn ít tiết xếp trùng ngày',
-  SPLIT_TWO: 'Môn ít tiết xếp trùng ngày',
-  PREFER_DOUBLE: 'Ưu tiên tiết đôi Văn / Toán',
-  DOUBLE_PERIOD: 'Ưu tiên tiết đôi Văn / Toán',
-  DAILY_BALANCE: 'Cân bằng số tiết mỗi ngày',
-  BALANCE_DAYS: 'Cân bằng số tiết mỗi ngày',
-  MAX_CONSECUTIVE_TEACHER: 'Giới hạn số tiết dạy liên tiếp của giáo viên',
-  TEACHER_MAX_PER_DAY: 'Giáo viên vượt số tiết tối đa mỗi ngày / mỗi buổi',
-  HEAVY_SUBJECT_MORNING: 'Ưu tiên môn tự nhiên / chính khóa đầu buổi',
+  TEACHER_GAP: 'Hạn chế giáo viên trống tiết giữa buổi',
+  SPREAD_SUBJECT: 'Hạn chế một môn lặp lại trong ngày',
+  SPLIT_TWO: 'Hạn chế một môn lặp lại trong ngày',
+  PREFER_DOUBLE: 'Xếp 2 tiết liên tiếp cho các môn đã chọn',
+  DOUBLE_PERIOD: 'Xếp 2 tiết liên tiếp cho các môn đã chọn',
+  DAILY_BALANCE: 'Phân bổ đều số tiết giữa các ngày',
+  BALANCE_DAYS: 'Phân bổ đều số tiết giữa các ngày',
+  MAX_CONSECUTIVE_TEACHER: 'Hạn chế giáo viên dạy quá nhiều tiết liên tiếp',
+  TEACHER_MAX_PER_DAY: 'Hạn chế giáo viên dạy quá nhiều tiết trong ngày',
+  HEAVY_SUBJECT_MORNING: 'Ưu tiên môn chính khóa vào đầu buổi',
   CLASS_OVERLAP: 'Trùng lịch học của lớp',
   TEACHER_OVERLAP: 'Trùng lịch giảng dạy của giáo viên',
   TEACHER_UNAVAILABLE: 'Giáo viên bận trong khung giờ này',
@@ -132,13 +145,15 @@ export const CONSTRAINT_KEY_LABELS: Record<string, string> = {
 };
 
 export const CONSTRAINT_DESCRIPTIONS: Record<string, string> = {
-  TEACHER_GAP: 'Hạn chế tối đa các tiết trống xen kẽ giữa ca dạy của giáo viên trong cùng một buổi.',
+  TEACHER_GAP: 'Giảm tối đa tình trạng giáo viên phải chờ tiết trống giữa các tiết dạy trong cùng một buổi.',
   SPREAD_SUBJECT: 'Tránh xếp 2 tiết của môn có thời lượng 2 tiết/tuần vào cùng một ngày.',
   SPLIT_TWO: 'Tránh xếp 2 tiết của môn có thời lượng 2 tiết/tuần vào cùng một ngày.',
-  PREFER_DOUBLE: 'Ưu tiên xếp 2 tiết liền kề trong cùng buổi đối với Toán, Ngữ văn hoặc môn thực hành.',
-  DOUBLE_PERIOD: 'Ưu tiên xếp 2 tiết liền kề trong cùng buổi đối với Toán, Ngữ văn hoặc môn thực hành.',
-  DAILY_BALANCE: 'Phân bổ đều số tiết học giữa các ngày Thứ Hai đến Thứ Bảy của từng lớp.',
-  BALANCE_DAYS: 'Phân bổ đều số tiết học giữa các ngày Thứ Hai đến Thứ Bảy của từng lớp.',
+  PREFER_DOUBLE: 'Ưu tiên xếp 2 tiết liền kề trong cùng buổi đối với các môn có bật Tiết đôi (Toán, Ngữ văn...).',
+  DOUBLE_PERIOD: 'Ưu tiên xếp 2 tiết liền kề trong cùng buổi đối với các môn có bật Tiết đôi (Toán, Ngữ văn...).',
+  DAILY_BALANCE: 'Giữ số tiết mỗi ngày trong tuần của lớp cân đối, tránh ngày quá nặng hoặc quá nhẹ.',
+  BALANCE_DAYS: 'Giữ số tiết mỗi ngày trong tuần của lớp cân đối, tránh ngày quá nặng hoặc quá nhẹ.',
+  TEACHER_MAX_PER_DAY: 'Tránh xếp giáo viên dạy vượt quá 7 tiết mỗi ngày hoặc quá 5 tiết trong một buổi.',
+  MAX_CONSECUTIVE_TEACHER: 'Tránh xếp giáo viên dạy quá nhiều tiết liên tiếp không nghỉ trong cùng buổi.',
 };
 
 export const SUBJECT_LABELS: Record<string, string> = {
@@ -266,6 +281,16 @@ export function getSessionColor(session: TimetableSession | string | null | unde
   return TIMETABLE_SESSION_COLORS[normalized] ?? 'default';
 }
 
+export function getClassSessionLabel(session: TimetableClassSession | string | null | undefined): string {
+  return lookupCodeLabel(CLASS_SESSION_LABELS, session);
+}
+
+export function getClassSessionColor(session: TimetableClassSession | string | null | undefined): string {
+  if (!session) return 'default';
+  const normalized = session.trim().toUpperCase() as TimetableClassSession;
+  return CLASS_SESSION_COLORS[normalized] ?? 'default';
+}
+
 export function getDayOfWeekLabel(dayOfWeek: number | null | undefined): string {
   if (dayOfWeek == null) return '—';
   return DAY_OF_WEEK_LABELS[dayOfWeek] ?? `Thứ ${dayOfWeek + 1}`;
@@ -362,6 +387,40 @@ export function getSubjectColor(subjectId: string | null | undefined): string {
   if (!subjectId) return 'default';
   const normalized = subjectId.trim().toUpperCase();
   return SUBJECT_COLORS[normalized] ?? 'blue';
+}
+
+export interface SubjectCardPalette {
+  bg: string;
+  accent: string;
+  title: string;
+}
+
+const SUBJECT_PALETTES_BY_TOKEN: Record<string, SubjectCardPalette> = {
+  blue: { bg: '#EFF6FF', accent: '#3B82F6', title: '#1D4ED8' },
+  geekblue: { bg: '#EEF2FF', accent: '#6366F1', title: '#4338CA' },
+  cyan: { bg: '#F0F9FF', accent: '#0EA5E9', title: '#0369A1' },
+  green: { bg: '#ECFDF5', accent: '#10B981', title: '#047857' },
+  lime: { bg: '#F7FEE7', accent: '#65A30D', title: '#3F6212' },
+  purple: { bg: '#F5F3FF', accent: '#8B5CF6', title: '#6D28D9' },
+  magenta: { bg: '#FDF2F8', accent: '#EC4899', title: '#BE185D' },
+  red: { bg: '#FEF2F2', accent: '#EF4444', title: '#B91C1C' },
+  volcano: { bg: '#FFF7ED', accent: '#F97316', title: '#C2410C' },
+  orange: { bg: '#FFF7ED', accent: '#F59E0B', title: '#B45309' },
+  gold: { bg: '#FEFCE8', accent: '#EAB308', title: '#A16207' },
+};
+
+export function getSubjectCardPalette(
+  subjectId: string | null | undefined,
+  kind?: LessonKind | string | null
+): SubjectCardPalette {
+  if (kind === 'SALUTE') {
+    return SUBJECT_PALETTES_BY_TOKEN.cyan;
+  }
+  if (kind === 'HOMEROOM') {
+    return SUBJECT_PALETTES_BY_TOKEN.purple;
+  }
+  const token = getSubjectColor(subjectId);
+  return SUBJECT_PALETTES_BY_TOKEN[token] ?? SUBJECT_PALETTES_BY_TOKEN.blue;
 }
 
 /**

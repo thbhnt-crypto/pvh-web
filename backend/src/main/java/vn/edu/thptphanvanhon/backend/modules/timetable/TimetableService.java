@@ -138,7 +138,8 @@ public class TimetableService {
                 isGiaoVu(p) && "DRAFT".equals(status),
                 isGiaoVu(p) && "DRAFT".equals(status),
                 canApprove(p) && "SUBMITTED".equals(status),
-                isGiaoVuPublish(p) && "APPROVED".equals(status)
+                isGiaoVuPublish(p) && "APPROVED".equals(status),
+                (isGiaoVu(p) || isBgh(p)) && !"PUBLISHED".equals(status)
         );
     }
 
@@ -367,6 +368,27 @@ public class TimetableService {
         return loadConstraints(termId);
     }
 
+    @Transactional
+    public ClassConfigDto updateClassSession(Long classId, UpdateClassSessionInput input, UserPrincipal p) {
+        if (!isGiaoVu(p) && !isBgh(p)) {
+            throw forbidden("Chỉ giáo vụ hoặc Ban giám hiệu được đổi buổi học của lớp");
+        }
+        String normalized = ClassSession.parse(input.session()).name();
+        int updated = jdbc.update(
+                "UPDATE classes SET session = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                normalized, classId);
+        if (updated != 1) {
+            throw new AppException(HttpStatus.NOT_FOUND, "CLASS_NOT_FOUND", "Không tìm thấy lớp học");
+        }
+        recordAudit(p, "TIMETABLE_CLASS_SESSION_UPDATED", classId + ":" + normalized);
+        return jdbc.queryForObject("""
+                SELECT id, name, grade_level, session, room_id
+                FROM classes WHERE id = ?
+                """, (rs, i) -> new ClassConfigDto(
+                rs.getLong(1), rs.getString(2), rs.getInt(3), rs.getString(4), rs.getObject(5, Long.class)),
+                classId);
+    }
+
     public List<VersionDto> listVersions(Long termId, UserPrincipal p) {
         if (!isGiaoVu(p) && !isBgh(p)) {
             throw forbidden("Không có quyền xem danh sách phiên bản thời khóa biểu");
@@ -537,12 +559,17 @@ public class TimetableService {
                 .orElseThrow(() -> new AppException(HttpStatus.CONFLICT, "CLASS_NOT_FOUND", "Không tìm thấy cấu hình lớp"));
 
         Session targetSession = Session.valueOf(input.session());
-        if (classroom.session() != targetSession) {
-            throw new AppException(HttpStatus.CONFLICT, "WRONG_CLASS_SESSION", "Tiết chỉnh tay khác buổi học của lớp");
+        Slot newSlot = new Slot(input.dayOfWeek(), targetSession, input.periodNo());
+        if (!TimetableSolver.isSlotAllowed(classroom, newSlot)) {
+            throw new AppException(HttpStatus.CONFLICT, "WRONG_CLASS_SESSION",
+                    classroom.isBoth()
+                            ? "Lớp học nguyên ngày chỉ xếp tiết Sáng Thứ 2–Thứ 6 và Chiều Thứ 2–Thứ 5 (tiết 1–4)"
+                            : "Tiết chỉnh tay khác buổi học của lớp");
         }
 
         if ("LESSON".equals(target.kind())
-                && ((input.dayOfWeek() == 1 && input.periodNo() == 1) || (input.dayOfWeek() == 6 && input.periodNo() == 5))) {
+                && (newSlot.equals(TimetableSolver.fixedSlot(classroom, Kind.SALUTE))
+                || newSlot.equals(TimetableSolver.fixedSlot(classroom, Kind.HOMEROOM)))) {
             throw new AppException(HttpStatus.CONFLICT, "FIXED_PERIOD_CONFLICT",
                     "Không thể đặt tiết học thường vào vị trí cố định Chào cờ hoặc Sinh hoạt lớp");
         }
@@ -564,7 +591,6 @@ public class TimetableService {
             }
         }
 
-        Slot newSlot = new Slot(input.dayOfWeek(), targetSession, input.periodNo());
         if (target.teacherId() != null && problem.unavailable().contains(new Unavailable(target.teacherId(), newSlot))) {
             throw new AppException(HttpStatus.CONFLICT, "TEACHER_BUSY", "Giáo viên đã đăng ký bận tại ô tiết này");
         }
@@ -687,6 +713,20 @@ public class TimetableService {
         return toVersionDto(findVersionOrThrow(versionId), p);
     }
 
+    @Transactional
+    public void deleteVersion(Long versionId, UserPrincipal p) {
+        if (!isGiaoVu(p) && !isBgh(p)) {
+            throw forbidden("Chỉ giáo vụ hoặc Ban giám hiệu được xóa phiên bản thời khóa biểu");
+        }
+        VersionRow ver = findVersionForUpdateOrThrow(versionId);
+        if ("PUBLISHED".equals(ver.status())) {
+            throw new AppException(HttpStatus.CONFLICT, "CANNOT_DELETE_PUBLISHED",
+                    "Không thể xóa phiên bản Thời khóa biểu đang áp dụng");
+        }
+        jdbc.update("DELETE FROM timetable_versions WHERE id = ?", versionId);
+        recordAudit(p, "TIMETABLE_VERSION_DELETED", versionId + ":" + ver.status());
+    }
+
     public MyTimetableDto getMyTimetable(Long termId, Long studentId, UserPrincipal p) {
         boolean isStudent = access.role(p, "student");
         boolean isGuardian = access.role(p, "guardian");
@@ -771,7 +811,7 @@ public class TimetableService {
                 ORDER BY c.id
                 """, (rs, i) -> new Classroom(
                 rs.getLong(1),
-                Session.valueOf(rs.getString(2)),
+                ClassSession.parse(rs.getString(2)),
                 rs.getObject(3, Long.class),
                 rs.getObject(4, Long.class),
                 rs.getInt(5)), yearId);

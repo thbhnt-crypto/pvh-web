@@ -271,4 +271,61 @@ class PortalModerationIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.isCurrent").value(false));
     }
+
+    @Test
+    void newsSourceManagementEnforcesRbacOptimisticLockAndAudit() throws Exception {
+        Long bghId = ensureUser("kt_src_hieu_truong");
+        Long adminId = ensureUser("kt_src_admin");
+        Long studentId = ensureUser("kt_src_student");
+        var bghAuth = actor(bghId, "kt_src_hieu_truong", "hieu_truong", "GLOBAL", "*");
+        var adminAuth = actor(adminId, "kt_src_admin", "admin", "GLOBAL", "*");
+        var studentAuth = actor(studentId, "kt_src_student", "student", "SELF", "self");
+
+        // RBAC: admin kỹ thuật và học sinh bị chặn 403
+        mockMvc.perform(get("/api/v1/admin/external-news/sources").with(authentication(adminAuth)))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/v1/admin/external-news/sources").with(authentication(studentAuth)))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/v1/admin/external-news/sources/schoolNews/sync")
+                        .with(authentication(adminAuth)).with(csrf()))
+                .andExpect(status().isForbidden());
+
+        // BGH đọc được danh sách 17 nguồn tự động
+        mockMvc.perform(get("/api/v1/admin/external-news/sources").with(authentication(bghAuth)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(17))
+                .andExpect(jsonPath("$.data[?(@.key=='schoolNews')].name").isNotEmpty());
+
+        Long currentVersion = jdbc.queryForObject("SELECT version FROM news_sources WHERE key = 'schoolNews'", Long.class);
+        assertThat(currentVersion).isNotNull();
+
+        // Cập nhật bật/tắt + chu kỳ -> version tăng +1, gửi lại version cũ bị 409 Conflict
+        mockMvc.perform(put("/api/v1/admin/external-news/sources/schoolNews")
+                        .with(authentication(bghAuth))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":" + currentVersion + ",\"enabled\":false,\"refreshSeconds\":300}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.enabled").value(false))
+                .andExpect(jsonPath("$.data.refreshSeconds").value(300))
+                .andExpect(jsonPath("$.data.version").value(currentVersion + 1));
+
+        mockMvc.perform(put("/api/v1/admin/external-news/sources/schoolNews")
+                        .with(authentication(bghAuth))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"version\":" + currentVersion + ",\"enabled\":true,\"refreshSeconds\":180}"))
+                .andExpect(status().isConflict());
+
+        Integer auditCount = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM audit_logs WHERE action = 'EXTERNAL_NEWS_SOURCE_UPDATED' AND resource_id = 'schoolNews'",
+                Integer.class);
+        assertThat(auditCount).isGreaterThanOrEqualTo(1);
+
+        // Quét nguồn không tồn tại -> 404
+        mockMvc.perform(post("/api/v1/admin/external-news/sources/khong_ton_tai/sync")
+                        .with(authentication(bghAuth))
+                        .with(csrf()))
+                .andExpect(status().isNotFound());
+    }
 }

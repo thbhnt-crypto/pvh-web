@@ -1,6 +1,6 @@
 export interface AcademicYear { id: number; name: string; startDate: string; endDate: string; isCurrent: boolean }
 export interface Term extends AcademicYear { academicYearId: number; termNumber: number }
-export interface SchoolClass { id: number; academicYearId: number; name: string; gradeLevel: number; homeroomTeacherId: number | null; homeroomTeacherName: string | null; roomNumber: string | null; studentCount: number }
+export interface SchoolClass { id: number; academicYearId: number; name: string; gradeLevel: number; homeroomTeacherId: number | null; homeroomTeacherName: string | null; roomNumber: string | null; studentCount: number; session?: 'MORNING' | 'AFTERNOON' | 'BOTH' }
 export interface Subject { id: string; name: string; departmentId: string | null; credits: number; weeklyPeriods: number }
 export interface Teacher { id: number; fullName: string }
 export interface Assignment { id: number; academicYearId: number; termId: number | null; classId: number; className: string; subjectId: string; subjectName: string; teacherId: number; teacherName: string }

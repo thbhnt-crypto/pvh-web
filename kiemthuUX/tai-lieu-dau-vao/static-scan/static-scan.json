@@ -1,0 +1,1942 @@
+{
+  "generatedAt": "2026-12-08T12:59:18.237Z",
+  "scannedFilesCount": 338,
+  "tsxCount": 220,
+  "routesCount": 107,
+  "menuLabelsCount": 36,
+  "jargonHitsCount": 99,
+  "jargonByGroupCount": {
+    "algorithm": 16,
+    "internal_dev": 1,
+    "software_tech": 26,
+    "raw_status_error": 15,
+    "mixed_english": 11,
+    "unexplained_abbrev": 30
+  },
+  "top25Screens": [
+    {
+      "file": "frontend/src/pages/portal/YouthPage.tsx",
+      "sizeKb": 42.9,
+      "lines": 601,
+      "buttons": 32,
+      "tables": 10,
+      "tabs": 1,
+      "formItems": 29,
+      "selects": 14,
+      "modals": 11,
+      "hasSteps": true,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 273
+    },
+    {
+      "file": "frontend/src/features/ngan-hang-de/ExamManagementPanel.tsx",
+      "sizeKb": 76.2,
+      "lines": 1961,
+      "buttons": 24,
+      "tables": 7,
+      "tabs": 0,
+      "formItems": 0,
+      "selects": 20,
+      "modals": 7,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 1,
+      "overloadScore": 224
+    },
+    {
+      "file": "frontend/src/features/tai-khoan-hs-ph/StudentParentAccountsPage.tsx",
+      "sizeKb": 56.7,
+      "lines": 1518,
+      "buttons": 16,
+      "tables": 3,
+      "tabs": 1,
+      "formItems": 30,
+      "selects": 13,
+      "modals": 5,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 1,
+      "overloadScore": 197
+    },
+    {
+      "file": "frontend/src/pages/portal/AcademicPage.tsx",
+      "sizeKb": 32.1,
+      "lines": 537,
+      "buttons": 23,
+      "tables": 8,
+      "tabs": 1,
+      "formItems": 6,
+      "selects": 21,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 180
+    },
+    {
+      "file": "frontend/src/pages/portal/LearningPage.tsx",
+      "sizeKb": 33.9,
+      "lines": 488,
+      "buttons": 24,
+      "tables": 6,
+      "tabs": 1,
+      "formItems": 14,
+      "selects": 9,
+      "modals": 5,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 178
+    },
+    {
+      "file": "frontend/src/features/tai-khoan-hs-ph/ParentMyChildrenDashboard.tsx",
+      "sizeKb": 44.5,
+      "lines": 1131,
+      "buttons": 15,
+      "tables": 7,
+      "tabs": 1,
+      "formItems": 9,
+      "selects": 4,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 7,
+      "overloadScore": 150
+    },
+    {
+      "file": "frontend/src/pages/portal/ContentPage.tsx",
+      "sizeKb": 23.6,
+      "lines": 320,
+      "buttons": 18,
+      "tables": 5,
+      "tabs": 1,
+      "formItems": 20,
+      "selects": 6,
+      "modals": 4,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 150
+    },
+    {
+      "file": "frontend/src/features/ngan-hang-de/QuestionBankPanel.tsx",
+      "sizeKb": 49.7,
+      "lines": 1297,
+      "buttons": 12,
+      "tables": 2,
+      "tabs": 0,
+      "formItems": 16,
+      "selects": 13,
+      "modals": 4,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 146
+    },
+    {
+      "file": "frontend/src/pages/portal/AttendancePage.tsx",
+      "sizeKb": 23.2,
+      "lines": 358,
+      "buttons": 16,
+      "tables": 5,
+      "tabs": 1,
+      "formItems": 11,
+      "selects": 10,
+      "modals": 5,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 142
+    },
+    {
+      "file": "frontend/src/features/ho-so/StudentProfileDetailPage.tsx",
+      "sizeKb": 36.8,
+      "lines": 867,
+      "buttons": 11,
+      "tables": 4,
+      "tabs": 1,
+      "formItems": 12,
+      "selects": 1,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 4,
+      "overloadScore": 116
+    },
+    {
+      "file": "frontend/src/features/tkb/TimetablePage.tsx",
+      "sizeKb": 40.5,
+      "lines": 934,
+      "buttons": 12,
+      "tables": 2,
+      "tabs": 1,
+      "formItems": 3,
+      "selects": 8,
+      "modals": 1,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 103
+    },
+    {
+      "file": "frontend/src/features/ho-so/StudentAffairsTab.tsx",
+      "sizeKb": 27.2,
+      "lines": 746,
+      "buttons": 9,
+      "tables": 2,
+      "tabs": 0,
+      "formItems": 14,
+      "selects": 7,
+      "modals": 3,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 2,
+      "overloadScore": 101
+    },
+    {
+      "file": "frontend/src/features/diem/Tt22GradebookPanel.tsx",
+      "sizeKb": 37.2,
+      "lines": 1062,
+      "buttons": 15,
+      "tables": 1,
+      "tabs": 0,
+      "formItems": 5,
+      "selects": 3,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 4,
+      "empties": 0,
+      "overloadScore": 93
+    },
+    {
+      "file": "frontend/src/features/van-thu/CorrespondencePage.tsx",
+      "sizeKb": 23.5,
+      "lines": 680,
+      "buttons": 4,
+      "tables": 2,
+      "tabs": 1,
+      "formItems": 14,
+      "selects": 5,
+      "modals": 3,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 2,
+      "overloadScore": 90
+    },
+    {
+      "file": "frontend/src/features/thu-vien/portal/LibrarianBooksPanel.tsx",
+      "sizeKb": 21.5,
+      "lines": 603,
+      "buttons": 11,
+      "tables": 2,
+      "tabs": 0,
+      "formItems": 9,
+      "selects": 3,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 82
+    },
+    {
+      "file": "frontend/src/features/to-chuyen-mon/DeptMeetingsPanel.tsx",
+      "sizeKb": 21.3,
+      "lines": 615,
+      "buttons": 6,
+      "tables": 2,
+      "tabs": 0,
+      "formItems": 14,
+      "selects": 5,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 1,
+      "overloadScore": 82
+    },
+    {
+      "file": "frontend/src/pages/portal/ResearchPage.tsx",
+      "sizeKb": 13,
+      "lines": 259,
+      "buttons": 8,
+      "tables": 5,
+      "tabs": 0,
+      "formItems": 6,
+      "selects": 3,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 81
+    },
+    {
+      "file": "frontend/src/features/y-te/HealthRecordDetailModal.tsx",
+      "sizeKb": 25.6,
+      "lines": 622,
+      "buttons": 7,
+      "tables": 0,
+      "tabs": 0,
+      "formItems": 21,
+      "selects": 3,
+      "modals": 1,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 80
+    },
+    {
+      "file": "frontend/src/pages/portal/GradesPage.tsx",
+      "sizeKb": 23.7,
+      "lines": 684,
+      "buttons": 6,
+      "tables": 1,
+      "tabs": 1,
+      "formItems": 12,
+      "selects": 7,
+      "modals": 1,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 80
+    },
+    {
+      "file": "frontend/src/features/to-chuyen-mon/SubjectDepartmentPage.tsx",
+      "sizeKb": 24.4,
+      "lines": 648,
+      "buttons": 6,
+      "tables": 3,
+      "tabs": 1,
+      "formItems": 3,
+      "selects": 4,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 1,
+      "overloadScore": 78
+    },
+    {
+      "file": "frontend/src/features/diem/StudentTranscriptPage.tsx",
+      "sizeKb": 30.1,
+      "lines": 899,
+      "buttons": 10,
+      "tables": 2,
+      "tabs": 1,
+      "formItems": 0,
+      "selects": 2,
+      "modals": 1,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 0,
+      "overloadScore": 74
+    },
+    {
+      "file": "frontend/src/features/to-chuyen-mon/DeptPlansPanel.tsx",
+      "sizeKb": 24.4,
+      "lines": 681,
+      "buttons": 7,
+      "tables": 1,
+      "tabs": 0,
+      "formItems": 10,
+      "selects": 4,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 1,
+      "empties": 1,
+      "overloadScore": 73
+    },
+    {
+      "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+      "sizeKb": 23.2,
+      "lines": 682,
+      "buttons": 4,
+      "tables": 3,
+      "tabs": 0,
+      "formItems": 5,
+      "selects": 5,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 2,
+      "overloadScore": 72
+    },
+    {
+      "file": "frontend/src/features/hop-phu-huynh/ParentMeetingPage.tsx",
+      "sizeKb": 21.3,
+      "lines": 612,
+      "buttons": 5,
+      "tables": 2,
+      "tabs": 0,
+      "formItems": 9,
+      "selects": 5,
+      "modals": 2,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 1,
+      "overloadScore": 72
+    },
+    {
+      "file": "frontend/src/features/nghi-phep/StaffLeavePage.tsx",
+      "sizeKb": 23.1,
+      "lines": 649,
+      "buttons": 5,
+      "tables": 2,
+      "tabs": 0,
+      "formItems": 5,
+      "selects": 4,
+      "modals": 3,
+      "hasSteps": false,
+      "tooltips": 0,
+      "empties": 2,
+      "overloadScore": 71
+    }
+  ],
+  "jargonByGroup": {
+    "algorithm": {
+      "label": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+      "count": 16,
+      "hits": [
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/ngan-hang-de/ExamManagementPanel.tsx",
+          "line": 828,
+          "text": "Sinh đề tự động theo Ma trận đặc tả (Số câu × Mức độ × Hạt giống trộn đề)",
+          "matchedPattern": "\\bhạt giống\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/ngan-hang-de/ExamManagementPanel.tsx",
+          "line": 928,
+          "text": "Hạt giống sinh ngẫu nhiên (Seed) — đổi Seed để trộn bộ câu hỏi khác cùng ma trận",
+          "matchedPattern": "\\bhạt giống\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/ngan-hang-de/ExamManagementPanel.tsx",
+          "line": 940,
+          "text": "Mã hạt giống (Seed):",
+          "matchedPattern": "\\bhạt giống\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/ngan-hang-de/ExamManagementPanel.tsx",
+          "line": 942,
+          "text": "Mã hạt giống trộn đề",
+          "matchedPattern": "\\bhạt giống\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/labels.ts",
+          "line": 105,
+          "text": "Vi phạm cứng",
+          "matchedPattern": "\\bvi phạm cứng\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/labels.ts",
+          "line": 106,
+          "text": "Ràng buộc mềm",
+          "matchedPattern": "\\bràng buộc mềm\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetableConfigPanel.tsx",
+          "line": 151,
+          "text": "Đã lưu trọng số ràng buộc mềm",
+          "matchedPattern": "\\bràng buộc mềm\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetableConfigPanel.tsx",
+          "line": 370,
+          "text": "Trọng số ràng buộc mềm",
+          "matchedPattern": "\\bràng buộc mềm\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetablePage.tsx",
+          "line": 559,
+          "text": "Vi phạm cứng (trùng lớp/GV/phòng)",
+          "matchedPattern": "\\bvi phạm cứng\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetablePage.tsx",
+          "line": 564,
+          "text": "Cảnh báo ràng buộc mềm",
+          "matchedPattern": "\\bràng buộc mềm\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetablePage.tsx",
+          "line": 666,
+          "text": "Không có vi phạm ràng buộc cứng hay mềm nào trên phiên bản này.",
+          "matchedPattern": "\\bràng buộc cứng\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetablePage.tsx",
+          "line": 728,
+          "text": "Seed",
+          "matchedPattern": "\\bseed\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetablePage.tsx",
+          "line": 919,
+          "text": "Hạt giống thuật toán (Seed cố định để tái lập kết quả)",
+          "matchedPattern": "\\bhạt giống\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/features/tkb/TimetablePage.tsx",
+          "line": 920,
+          "text": "Nhập số nguyên seed",
+          "matchedPattern": "\\bseed\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/pages/portal/ResearchPage.tsx",
+          "line": 99,
+          "text": "Bảy đối chứng · ba hạt giống ngẫu nhiên",
+          "matchedPattern": "\\bhạt giống\\b"
+        },
+        {
+          "group": "algorithm",
+          "groupLabel": "Thuật toán / Tối ưu hóa (dễ làm Giáo vụ đứng hình)",
+          "file": "frontend/src/pages/portal/ResearchPage.tsx",
+          "line": 108,
+          "text": "Hạt giống",
+          "matchedPattern": "\\bhạt giống\\b"
+        }
+      ]
+    },
+    "internal_dev": {
+      "label": "Mã phân hệ / Tài liệu nội bộ dev lộ ra UI",
+      "count": 1,
+      "hits": [
+        {
+          "group": "internal_dev",
+          "groupLabel": "Mã phân hệ / Tài liệu nội bộ dev lộ ra UI",
+          "file": "frontend/src/features/tot-nghiep/GraduationRecognitionPanel.tsx",
+          "line": 604,
+          "text": "Sẽ ghi nhận quyết định cho ${recordableForDecision.length} hồ sơ đã có kết quả thi hợp lệ và đồng bộ trực tiếp sang bảng kết chuyển M10.",
+          "matchedPattern": "\\bM0[0-9]\\b|\\bM1[0-3]\\b"
+        }
+      ]
+    },
+    "software_tech": {
+      "label": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+      "count": 26,
+      "hits": [
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/components/admin/UserModal.tsx",
+          "line": 285,
+          "text": "Phạm vi (Scope Type)",
+          "matchedPattern": "\\bscope\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/components/admin/UserRoleScopeModal.tsx",
+          "line": 179,
+          "text": "Phạm vi (Scope)",
+          "matchedPattern": "\\bscope\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/components/admin/UserRoleScopeModal.tsx",
+          "line": 189,
+          "text": "Mã đối tượng (Scope ID)",
+          "matchedPattern": "\\bscope\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/components/auth/ResetPasswordForm.tsx",
+          "line": 139,
+          "text": "Nhập hoặc dán chuỗi token",
+          "matchedPattern": "\\btoken\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/bao-cao-so/SdoReportPage.tsx",
+          "line": 133,
+          "text": "Đã khóa kỳ báo cáo & lưu cứng snapshot 4 biểu thống kê.",
+          "matchedPattern": "\\bsnapshot\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/bao-cao-so/SdoReportPage.tsx",
+          "line": 258,
+          "text": "Kỳ đã khóa snapshot",
+          "matchedPattern": "\\bsnapshot\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/bao-cao-so/SdoReportPage.tsx",
+          "line": 296,
+          "text": "Khóa kỳ báo cáo này và đóng băng snapshot 4 biểu?",
+          "matchedPattern": "\\bsnapshot\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/diem/StudentTranscriptPage.tsx",
+          "line": 287,
+          "text": "Xác nhận ký duyệt Học bạ năm học ${yearItem.academicYearName} (Revision ${yearItem.signoff.revision})?",
+          "matchedPattern": "\\brevision\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/kiem-tra-lai/FinalPromotionReviewPanel.tsx",
+          "line": 296,
+          "text": "Chốt xét lại lên lớp / ở lại lớp & Lưu vết Học bạ (Snapshot trước/sau)",
+          "matchedPattern": "\\bsnapshot\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/kiem-tra-lai/FinalPromotionReviewPanel.tsx",
+          "line": 489,
+          "text": "Không thể tải lịch sử Revision xét lại",
+          "matchedPattern": "\\brevision\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/kiem-tra-lai/SummerReassessmentPage.tsx",
+          "line": 500,
+          "text": "Xét lại lên lớp & Revision Học bạ",
+          "matchedPattern": "\\brevision\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/kiem-tra-lai/SummerReassessmentPage.tsx",
+          "line": 664,
+          "text": "Học bạ đã tạo Revision",
+          "matchedPattern": "\\brevision\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/ngan-hang-de/QuestionBankPanel.tsx",
+          "line": 1101,
+          "text": "Nhập hàng loạt câu hỏi (Excel .xlsx / CSV / GIFT / Moodle XML)",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/ngan-hang-de/QuestionBankPanel.tsx",
+          "line": 1126,
+          "text": "Mẫu CSV (.csv)",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/ngan-hang-de/QuestionBankPanel.tsx",
+          "line": 1159,
+          "text": "Bảng tính CSV (.csv)",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/tuyen-sinh/AdmissionSourcePanel.tsx",
+          "line": 319,
+          "text": "Chế độ 2: API Máy chủ Sở (K2)",
+          "matchedPattern": "\\bAPI\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/tuyen-sinh/AdmissionSourcePanel.tsx",
+          "line": 454,
+          "text": "Nhật ký các lần nhập tệp Excel & đồng bộ API Máy chủ Sở",
+          "matchedPattern": "\\bAPI\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/features/tuyen-sinh/AdmissionSourcePanel.tsx",
+          "line": 473,
+          "text": "Chưa có lượt nhập Excel hoặc đồng bộ API nào trong đợt này",
+          "matchedPattern": "\\bAPI\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/auth/VerifyEmailPage.tsx",
+          "line": 132,
+          "text": "Đang tiến hành xác thực token...",
+          "matchedPattern": "\\btoken\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/auth/VerifyEmailPage.tsx",
+          "line": 193,
+          "text": "Nhập chuỗi token từ email",
+          "matchedPattern": "\\btoken\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/portal/AcademicPage.tsx",
+          "line": 303,
+          "text": "Nhập CSV học sinh",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/portal/AcademicPage.tsx",
+          "line": 305,
+          "text": "CSV UTF-8, tối đa 500 dòng / 2 MB. Kiểm tra dữ liệu trước khi nhập. Nếu có dòng lỗi, toàn bộ tệp sẽ không được ghi.",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/portal/AcademicPage.tsx",
+          "line": 344,
+          "text": "Nhập CSV",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/portal/AcademicPage.tsx",
+          "line": 345,
+          "text": "Xuất CSV",
+          "matchedPattern": "\\bCSV\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/portal/AiPage.tsx",
+          "line": 165,
+          "text": "${o.title} · bản ${o.revision}",
+          "matchedPattern": "\\brevision\\b"
+        },
+        {
+          "group": "software_tech",
+          "groupLabel": "Thuật ngữ kỹ thuật phần mềm / dữ liệu",
+          "file": "frontend/src/pages/portal/ReportsPage.tsx",
+          "line": 229,
+          "text": ": selected.payload ?",
+          "matchedPattern": "\\bpayload\\b"
+        }
+      ]
+    },
+    "raw_status_error": {
+      "label": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+      "count": 15,
+      "hits": [
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/components/auth/PrivateRoute.tsx",
+          "line": 78,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/components/auth/PrivateRoute.tsx",
+          "line": 89,
+          "text": "403 — Quyền hạn không hợp lệ",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/components/auth/PrivateRoute.tsx",
+          "line": 100,
+          "text": "403 — Từ chối truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/bao-cao-so/SdoReportPage.tsx",
+          "line": 158,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/cau-lac-bo/ClubsPage.tsx",
+          "line": 183,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 192,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/hop-phu-huynh/ParentMeetingPage.tsx",
+          "line": 196,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/kiem-tra-lai/SummerReassessmentPage.tsx",
+          "line": 428,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/ngan-hang-de/ExamBankPage.tsx",
+          "line": 75,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/nghi-phep/StaffLeavePage.tsx",
+          "line": 180,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/so-dau-bai/TeachingSchedulePanel.tsx",
+          "line": 166,
+          "text": "(val != null ?",
+          "matchedPattern": "\\bnull\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/thi-dua/EmulationPage.tsx",
+          "line": 176,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/tu-van-tam-ly/CounselingPage.tsx",
+          "line": 175,
+          "text": "403 — Khu vực bảo mật Tư vấn tâm lý",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/features/van-thu/CorrespondencePage.tsx",
+          "line": 174,
+          "text": "403 — Không có quyền truy cập",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        },
+        {
+          "group": "raw_status_error",
+          "groupLabel": "Trạng thái / Mã lỗi kỹ thuật lộ nguyên bản",
+          "file": "frontend/src/pages/NotFoundPage.tsx",
+          "line": 8,
+          "text": "404 — Không tìm thấy trang yêu cầu",
+          "matchedPattern": "\\b(400|401|403|404|409|500|503)\\b"
+        }
+      ]
+    },
+    "mixed_english": {
+      "label": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+      "count": 11,
+      "hits": [
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/components/layout/DashboardLayout.tsx",
+          "line": 391,
+          "text": "Học trực tuyến & Quiz",
+          "matchedPattern": "\\bQuiz\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/features/ngan-hang-de/importPreviewUtils.ts",
+          "line": 131,
+          "text": "Thiếu loại câu hỏi (cột 1: MCQ, TRUE_FALSE_4, SHORT_ANSWER hoặc ESSAY).",
+          "matchedPattern": "\\bMCQ\\b|\\bTRUE_FALSE\\b|\\bESSAY\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/features/ngan-hang-de/importPreviewUtils.ts",
+          "line": 158,
+          "text": "Câu hỏi MCQ phải có tối thiểu phương án A và B (cột 5, 6).",
+          "matchedPattern": "\\bMCQ\\b|\\bTRUE_FALSE\\b|\\bESSAY\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/features/ngan-hang-de/importPreviewUtils.ts",
+          "line": 165,
+          "text": "Đáp án đúng MCQ",
+          "matchedPattern": "\\bMCQ\\b|\\bTRUE_FALSE\\b|\\bESSAY\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/features/ngan-hang-de/labels.ts",
+          "line": 45,
+          "text": "MCQ (4 lựa chọn)",
+          "matchedPattern": "\\bMCQ\\b|\\bTRUE_FALSE\\b|\\bESSAY\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/features/tkb/labels.ts",
+          "line": 60,
+          "text": "Phòng thực hành / Lab",
+          "matchedPattern": "\\bLab\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/features/tuyen-sinh/EnrollmentChecklistPanel.tsx",
+          "line": 221,
+          "text": "Chưa xác nhận online",
+          "matchedPattern": "\\bOffline\\b|\\bOnline\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/pages/portal/LearningPage.tsx",
+          "line": 351,
+          "text": "Mã phòng Quiz",
+          "matchedPattern": "\\bQuiz\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/pages/portal/LearningPage.tsx",
+          "line": 362,
+          "text": "PIN",
+          "matchedPattern": "\\bPIN\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/pages/portal/LearningPage.tsx",
+          "line": 462,
+          "text": "Học trực tuyến & Quiz",
+          "matchedPattern": "\\bQuiz\\b"
+        },
+        {
+          "group": "mixed_english",
+          "groupLabel": "Pha trộn tiếng Anh trong giao diện tiếng Việt",
+          "file": "frontend/src/pages/portal/LearningPage.tsx",
+          "line": 477,
+          "text": "Quiz trực tiếp & Ngân hàng",
+          "matchedPattern": "\\bQuiz\\b"
+        }
+      ]
+    },
+    "unexplained_abbrev": {
+      "label": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+      "count": 30,
+      "hits": [
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/components/layout/DashboardLayout.tsx",
+          "line": 418,
+          "text": "Đánh giá GV & BDTX",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/csvc/BookingRequestModal.tsx",
+          "line": 313,
+          "text": "Mục đích bài dạy / Tên bài thực hành theo PPCT",
+          "matchedPattern": "\\bPPCT\\b|\\bSHDC\\b|\\bSHL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 181,
+          "text": "Đã ghi nhận hoạt động bồi dưỡng thường xuyên (BDTX).",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 261,
+          "text": "Tiến độ BDTX (chuẩn 120 tiết)",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 470,
+          "text": "Đạt chỉ báo ≥ 120 tiết BDTX",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 534,
+          "text": "Tiến độ BDTX",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 631,
+          "text": "Ghi nhận hoạt động Bồi dưỡng thường xuyên (BDTX)",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/danh-gia-gv/StaffEvaluationPage.tsx",
+          "line": 646,
+          "text": "Chương trình BDTX",
+          "matchedPattern": "\\bBDTX\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/diem/ClassConductSummaryPanel.tsx",
+          "line": 150,
+          "text": "Học tập (TT22)",
+          "matchedPattern": "\\bTT22\\b|\\bTT\\s*22\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/ho-so/StudentProfileDetailPage.tsx",
+          "line": 446,
+          "text": "Tổ hợp môn CT 2018",
+          "matchedPattern": "\\bCT\\s*2018\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/ket-chuyen/RolloverDryRunPreviewPanel.tsx",
+          "line": 416,
+          "text": "Tổ hợp môn CT 2018",
+          "matchedPattern": "\\bCT\\s*2018\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/so-dau-bai/LessonEntryDrawerModal.tsx",
+          "line": 384,
+          "text": "Tiết PPCT ${p.ppctNumber}: ${p.lessonTitle}${p.chapterTitle ?",
+          "matchedPattern": "\\bPPCT\\b|\\bSHDC\\b|\\bSHL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/so-dau-bai/LessonEntryDrawerModal.tsx",
+          "line": 403,
+          "text": "Số tiết PPCT",
+          "matchedPattern": "\\bPPCT\\b|\\bSHDC\\b|\\bSHL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/so-dau-bai/printHtml.ts",
+          "line": 144,
+          "text": "Tiết PPCT",
+          "matchedPattern": "\\bPPCT\\b|\\bSHDC\\b|\\bSHL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/so-dau-bai/TeachingSchedulePanel.tsx",
+          "line": 161,
+          "text": "Tiết PPCT",
+          "matchedPattern": "\\bPPCT\\b|\\bSHDC\\b|\\bSHL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/so-dau-bai/TeachingSchedulePanel.tsx",
+          "line": 169,
+          "text": "Tên bài dạy theo PPCT / Kế hoạch bài dạy",
+          "matchedPattern": "\\bPPCT\\b|\\bSHDC\\b|\\bSHL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tkb/labels.ts",
+          "line": 136,
+          "text": "Chưa xếp đủ số tiết/tuần theo CT 2018",
+          "matchedPattern": "\\bCT\\s*2018\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tkb/labels.ts",
+          "line": 212,
+          "text": "Tổ Sử – Địa – GDKT&PL",
+          "matchedPattern": "\\bGDKTPL\\b|\\bGDKT&PL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tkb/TimetableConfigPanel.tsx",
+          "line": 101,
+          "text": "Đã đồng bộ phân bố tiết từ phân công giảng dạy và CT 2018",
+          "matchedPattern": "\\bCT\\s*2018\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tkb/TimetableConfigPanel.tsx",
+          "line": 460,
+          "text": "Phân bố tiết CT 2018 & Phòng học",
+          "matchedPattern": "\\bCT\\s*2018\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/to-chuyen-mon/labels.ts",
+          "line": 26,
+          "text": "Tổ Sử – Địa – GDKT&PL",
+          "matchedPattern": "\\bGDKTPL\\b|\\bGDKT&PL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/to-chuyen-mon/labels.ts",
+          "line": 30,
+          "text": "Tổ Sử – Địa – GDKT&PL",
+          "matchedPattern": "\\bGDKTPL\\b|\\bGDKT&PL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tro-ly-ai/SchoolAiChatPanel.tsx",
+          "line": 349,
+          "text": "quy chế TT22",
+          "matchedPattern": "\\bTT22\\b|\\bTT\\s*22\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tu-van-tam-ly/CounselingPage.tsx",
+          "line": 176,
+          "text": "Phân hệ Tư vấn tâm lý học đường (TT18/2025) giới hạn nghiêm ngặt cho Cán bộ tư vấn được phân công, Hiệu trưởng, GVCN (chỉ xem lịch tối thiểu của lớp) và Học sinh (lịch cá nhân).",
+          "matchedPattern": "\\bTT15\\/2026\\b|\\bTT18\\/2025\\b|\\bTT30\\/2026\\b|\\bTTLT\\s*13\\/2016\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tu-van-tam-ly/CounselingPage.tsx",
+          "line": 342,
+          "text": "Nguyên tắc bảo mật & Kiểm toán truy cập (TT18/2025)",
+          "matchedPattern": "\\bTT15\\/2026\\b|\\bTT18\\/2025\\b|\\bTT30\\/2026\\b|\\bTTLT\\s*13\\/2016\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/tuyen-sinh/AdmissionManagementPage.tsx",
+          "line": 420,
+          "text": "Bước 1 — Cấu hình đợt tuyển sinh lớp 10, Chỉ tiêu tổ hợp CT 2018 & Thời hạn",
+          "matchedPattern": "\\bCT\\s*2018\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/features/y-te/PeriodicCheckupAndBhytPanel.tsx",
+          "line": 295,
+          "text": "Phiếu khám sức khỏe định kỳ (TTLT 13/2016/TTLT-BYT-BGDĐT)",
+          "matchedPattern": "\\bTT15\\/2026\\b|\\bTT18\\/2025\\b|\\bTT30\\/2026\\b|\\bTTLT\\s*13\\/2016\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/pages/portal/GradesPage.tsx",
+          "line": 610,
+          "text": "Bảng điểm lớp (TT22)",
+          "matchedPattern": "\\bTT22\\b|\\bTT\\s*22\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/pages/portal/PortalDashboardPage.tsx",
+          "line": 110,
+          "text": "Tổ Sử - Địa - GDKT&PL",
+          "matchedPattern": "\\bGDKTPL\\b|\\bGDKT&PL\\b"
+        },
+        {
+          "group": "unexplained_abbrev",
+          "groupLabel": "Viết tắt chuyên ngành / thông tư (cần kiểm tra có Tooltip giải thích không)",
+          "file": "frontend/src/pages/portal/ReportsPage.tsx",
+          "line": 361,
+          "text": "Mức học tập (TT22)",
+          "matchedPattern": "\\bTT22\\b|\\bTT\\s*22\\b"
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 188,
+      "path": "/gioi-thieu"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 189,
+      "path": "/tin-tuc"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 200,
+      "path": "/tuyen-sinh"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 201,
+      "path": "/tuyen-sinh/xac-nhan-nhap-hoc"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 202,
+      "path": "/lien-he"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 203,
+      "path": "/"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 204,
+      "path": "dich-vu-cong"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 215,
+      "path": "/login"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 216,
+      "path": "/dang-ky-phu-huynh"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 217,
+      "path": "/quen-mat-khau"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 218,
+      "path": "/dat-lai-mat-khau"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 219,
+      "path": "/xac-thuc-email"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 220,
+      "path": "/kich-hoat-tai-khoan"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 240,
+      "path": "/portal"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 241,
+      "path": "/ho-so"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 262,
+      "path": "/portal/con-toi"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 263,
+      "path": "/portal/tai-khoan-hs-ph/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 264,
+      "path": "/portal/ho-so-hoc-sinh/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 265,
+      "path": "/portal/ho-so-can-bo/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 266,
+      "path": "/portal/to-chuyen-mon"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 267,
+      "path": "/portal/hoc-vu"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 268,
+      "path": "/portal/tuyen-sinh/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 269,
+      "path": "/portal/ket-chuyen/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 270,
+      "path": "/portal/thoi-khoa-bieu"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 271,
+      "path": "/portal/so-dau-bai/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 272,
+      "path": "/portal/thu-vien"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 273,
+      "path": "/portal/ho-so-hanh-chinh"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 274,
+      "path": "/portal/diem-danh"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 275,
+      "path": "/portal/so-diem"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 276,
+      "path": "/portal/hoc-ba"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 277,
+      "path": "/portal/hoc-ba/:studentId"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 278,
+      "path": "/portal/ky-thi/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 279,
+      "path": "/portal/ngan-hang-de/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 280,
+      "path": "/portal/noi-dung"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 281,
+      "path": "/portal/bai-tap"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 282,
+      "path": "/portal/doan-truong"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 283,
+      "path": "/portal/bao-cao"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 284,
+      "path": "/portal/y-te/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 285,
+      "path": "/portal/khoan-thu/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 286,
+      "path": "/portal/co-so-vat-chat/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 287,
+      "path": "/portal/kiem-tra-lai/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 288,
+      "path": "/portal/tot-nghiep/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 289,
+      "path": "/portal/thi-dua/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 290,
+      "path": "/portal/van-thu/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 291,
+      "path": "/portal/nghi-phep/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 292,
+      "path": "/portal/hop-phu-huynh/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 293,
+      "path": "/portal/danh-gia-gv/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 294,
+      "path": "/portal/tu-van-tam-ly/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 295,
+      "path": "/portal/cau-lac-bo/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 296,
+      "path": "/portal/bao-cao-so/*"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 297,
+      "path": "/portal/thong-bao"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 298,
+      "path": "/portal/tro-ly-ai"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 299,
+      "path": "/portal/nghien-cuu-ai"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "line": 303,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/bao-cao-so/SdoReportRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/cau-lac-bo/ClubsRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/csvc/FacilitiesRoutes.tsx",
+      "line": 9,
+      "path": "dat-phong"
+    },
+    {
+      "file": "frontend/src/features/csvc/FacilitiesRoutes.tsx",
+      "line": 10,
+      "path": "bao-hong"
+    },
+    {
+      "file": "frontend/src/features/csvc/FacilitiesRoutes.tsx",
+      "line": 11,
+      "path": "kiem-ke"
+    },
+    {
+      "file": "frontend/src/features/csvc/FacilitiesRoutes.tsx",
+      "line": 12,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/danh-gia-gv/StaffEvaluationRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/ho-so/ProfileRoutes.tsx",
+      "line": 11,
+      "path": ":id"
+    },
+    {
+      "file": "frontend/src/features/ho-so/ProfileRoutes.tsx",
+      "line": 18,
+      "path": ":userId"
+    },
+    {
+      "file": "frontend/src/features/hop-phu-huynh/ParentMeetingRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/khoan-thu/SchoolFeeRoutes.tsx",
+      "line": 9,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/kiem-tra-lai/SummerReassessmentRoutes.tsx",
+      "line": 9,
+      "path": "hoc-sinh/:studentId"
+    },
+    {
+      "file": "frontend/src/features/kiem-tra-lai/SummerReassessmentRoutes.tsx",
+      "line": 10,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/ky-thi/ExamSessionRoutes.tsx",
+      "line": 9,
+      "path": ":examId"
+    },
+    {
+      "file": "frontend/src/features/ky-thi/ExamSessionRoutes.tsx",
+      "line": 10,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/ngan-hang-de/ExamBankRoutes.tsx",
+      "line": 10,
+      "path": "lam-bai/:attemptId"
+    },
+    {
+      "file": "frontend/src/features/ngan-hang-de/ExamBankRoutes.tsx",
+      "line": 11,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/nghi-phep/StaffLeaveRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/so-dau-bai/LessonLogRoutes.tsx",
+      "line": 13,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan-hs-ph/StudentParentAccountsRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/thi-dua/EmulationRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 81,
+      "path": "tra-cuu-truc-tuyen"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 82,
+      "path": "tra-cuu-truc-tuyen/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 91,
+      "path": "sach/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 92,
+      "path": "doc-sach/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 93,
+      "path": "doc/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 96,
+      "path": "sach-giao-khoa"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 97,
+      "path": "sach-giao-khoa/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 98,
+      "path": "sach-giao-khoa/:id/doc"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 101,
+      "path": "tai-lieu-thpt"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 102,
+      "path": "tai-lieu-thpt/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 103,
+      "path": "tai-lieu-thpt/:id/doc"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 106,
+      "path": "gioi-thieu"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 107,
+      "path": "huong-dan"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 108,
+      "path": "huong-dan/:slug"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 109,
+      "path": "danh-muc/tin-tuc-su-kien"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 114,
+      "path": "hoat-dong-thu-vien"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 119,
+      "path": "tin-thpt/:id"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 120,
+      "path": "lienhe"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 123,
+      "path": "app"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 124,
+      "path": "tai-khoan"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 125,
+      "path": "app/login"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 126,
+      "path": "dang-nhap"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 127,
+      "path": "quen-mat-khau"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 128,
+      "path": "tai-khoan/bao-mat"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 129,
+      "path": "quan-tri"
+    },
+    {
+      "file": "frontend/src/features/thu-vien/LibraryRoutes.tsx",
+      "line": 131,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/tot-nghiep/GraduationRoutes.tsx",
+      "line": 9,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/tu-van-tam-ly/CounselingRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/tuyen-sinh/AdmissionRoutes.tsx",
+      "line": 16,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/van-thu/CorrespondenceRoutes.tsx",
+      "line": 8,
+      "path": "*"
+    },
+    {
+      "file": "frontend/src/features/y-te/SchoolHealthRoutes.tsx",
+      "line": 9,
+      "path": "hoc-sinh/:studentId"
+    },
+    {
+      "file": "frontend/src/features/y-te/SchoolHealthRoutes.tsx",
+      "line": 10,
+      "path": "*"
+    }
+  ],
+  "menuLabels": [
+    {
+      "line": 331,
+      "key": "/portal/con-toi",
+      "label": "Con tôi"
+    },
+    {
+      "line": 334,
+      "key": "/portal/tai-khoan-hs-ph",
+      "label": "Tài khoản HS & Phụ huynh"
+    },
+    {
+      "line": 337,
+      "key": "/portal/ho-so-hoc-sinh",
+      "label": "Hồ sơ học sinh"
+    },
+    {
+      "line": 340,
+      "key": "/portal/ho-so-can-bo",
+      "label": "Hồ sơ cán bộ"
+    },
+    {
+      "line": 343,
+      "key": "/portal/to-chuyen-mon",
+      "label": "Tổ chuyên môn & Sinh hoạt"
+    },
+    {
+      "line": 346,
+      "key": "/portal/noi-dung",
+      "label": "Biên tập & xuất bản"
+    },
+    {
+      "line": 349,
+      "key": "/portal/thu-vien",
+      "label": "Thư viện & Mượn sách"
+    },
+    {
+      "line": 352,
+      "key": "/portal/ho-so-hanh-chinh",
+      "label": "Hồ sơ một cửa & Góp ý"
+    },
+    {
+      "line": 355,
+      "key": "/portal/hoc-vu",
+      "label": "Học vụ & Lớp học"
+    },
+    {
+      "line": 358,
+      "key": "/portal/tuyen-sinh",
+      "label": "Tuyển sinh lớp 10"
+    },
+    {
+      "line": 361,
+      "key": "/portal/ket-chuyen",
+      "label": "Kết chuyển năm học"
+    },
+    {
+      "line": 364,
+      "key": "/portal/thoi-khoa-bieu",
+      "label": "Thời khóa biểu"
+    },
+    {
+      "line": 367,
+      "key": "/portal/so-dau-bai",
+      "label": "Sổ đầu bài & Báo giảng"
+    },
+    {
+      "line": 370,
+      "key": "/portal/diem-danh",
+      "label": "Điểm danh & Chuyên cần"
+    },
+    {
+      "line": 373,
+      "key": "/portal/so-diem",
+      "label": "Sổ điểm & Kế hoạch"
+    },
+    {
+      "line": 376,
+      "key": "/portal/hoc-ba",
+      "label": "Học bạ & Tổng kết"
+    },
+    {
+      "line": 379,
+      "key": "/portal/kiem-tra-lai",
+      "label": "Kiểm tra lại & Rèn luyện hè"
+    },
+    {
+      "line": 382,
+      "key": "/portal/tot-nghiep",
+      "label": "Xét tốt nghiệp THPT"
+    },
+    {
+      "line": 385,
+      "key": "/portal/ky-thi",
+      "label": "Kỳ thi tập trung"
+    },
+    {
+      "line": 388,
+      "key": "/portal/ngan-hang-de",
+      "label": "Ngân hàng đề & Ôn tập"
+    },
+    {
+      "line": 391,
+      "key": "/portal/bai-tap",
+      "label": "Học trực tuyến & Quiz"
+    },
+    {
+      "line": 394,
+      "key": "/portal/doan-truong",
+      "label": "Đoàn trường & Thi đua"
+    },
+    {
+      "line": 397,
+      "key": "/portal/y-te",
+      "label": "Y tế học đường"
+    },
+    {
+      "line": 400,
+      "key": "/portal/khoan-thu",
+      "label": "Khoản thu & Miễn giảm"
+    },
+    {
+      "line": 403,
+      "key": "/portal/co-so-vat-chat",
+      "label": "Cơ sở vật chất & Thiết bị"
+    },
+    {
+      "line": 406,
+      "key": "/portal/thi-dua",
+      "label": "Thi đua nề nếp lớp"
+    },
+    {
+      "line": 409,
+      "key": "/portal/van-thu",
+      "label": "Văn thư & Lịch công tác"
+    },
+    {
+      "line": 412,
+      "key": "/portal/nghi-phep",
+      "label": "Nghỉ phép GV & Dạy thay"
+    },
+    {
+      "line": 415,
+      "key": "/portal/hop-phu-huynh",
+      "label": "Họp phụ huynh"
+    },
+    {
+      "line": 418,
+      "key": "/portal/danh-gia-gv",
+      "label": "Đánh giá GV & BDTX"
+    },
+    {
+      "line": 421,
+      "key": "/portal/tu-van-tam-ly",
+      "label": "Tư vấn tâm lý học đường"
+    },
+    {
+      "line": 424,
+      "key": "/portal/cau-lac-bo",
+      "label": "Câu lạc bộ học sinh"
+    },
+    {
+      "line": 427,
+      "key": "/portal/bao-cao-so",
+      "label": "Báo cáo thống kê Sở"
+    },
+    {
+      "line": 430,
+      "key": "/portal/bao-cao",
+      "label": "Báo cáo & Thống kê BGH"
+    },
+    {
+      "line": 433,
+      "key": "/portal/tro-ly-ai",
+      "label": "Trợ lý AI Nhà trường"
+    },
+    {
+      "line": 436,
+      "key": "/portal/nghien-cuu-ai",
+      "label": "Nghiên cứu & Phiên bản AI"
+    }
+  ]
+}

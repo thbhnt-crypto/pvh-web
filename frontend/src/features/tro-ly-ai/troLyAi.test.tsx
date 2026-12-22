@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { App as AntdApp } from 'antd';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -9,8 +9,11 @@ import type { Principal } from '@/types/auth';
 import { useAuth } from '@/context/useAuth';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { SafeAiMarkdown } from './SafeAiMarkdown';
+import { AiContentDraftCard } from './AiContentDraftCard';
 import { SchoolAiChatPanel } from './SchoolAiChatPanel';
 import { FloatingChatbotWidget } from './FloatingChatbotWidget';
+import { ContentPage } from '@/pages/portal/ContentPage';
+import { contentApi } from '@/api/content';
 import {
   AI_GEMINI_NOTICE,
   AI_PRIVACY_DISCLAIMER,
@@ -427,4 +430,571 @@ describe('AGY-MAI — Trợ lý AI nhà trường 3 tầng, dữ liệu bảng, 
     expect(container.querySelector('img')).toBeNull();
     expect(container.textContent).toContain('<script>window.__xss = 1</script>');
   });
+
+  it('hides image attachment & AiContentDraftCard for non-CMS students in SchoolAiChatPanel', async () => {
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(studentPrincipal));
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'STUDENT',
+      roleLabel: 'Học sinh',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Hôm nay em học gì?'],
+      capabilities: { canAutoPostContent: false, canPublishDirectly: false },
+      sessionTurns: [],
+      contentDraft: null,
+    });
+
+    renderChat(<SchoolAiChatPanel />);
+    expect(await screen.findByText('Hôm nay em học gì?')).toBeInTheDocument();
+    expect(screen.getByText(AI_PRIVACY_DISCLAIMER)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Đính kèm ảnh/i })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ai-content-draft-card')).not.toBeInTheDocument();
+  }, 20000);
+
+  it('shows image attachment & AiContentDraftCard with 1A/3A publish actions for BGH (hieu_truong)', async () => {
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(bghPrincipal));
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'REGISTRAR_BGH',
+      roleLabel: 'Ban Giám hiệu',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Soạn và đăng bài thông báo mới lên trang chủ'],
+      capabilities: { canAutoPostContent: true, canPublishDirectly: true },
+      sessionTurns: [],
+      contentDraft: {
+        id: 11,
+        linkedPostId: null,
+        title: 'Thông báo họp phụ huynh cuối HK1',
+        slug: 'thong-bao-hop-phu-huynh-cuoi-hk1',
+        summary: 'Lịch họp phụ huynh toàn trường sáng Chủ nhật 20/12/2026.',
+        content: '## Thời gian\n- 8h00 sáng Chủ nhật 20/12/2026',
+        categoryId: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        urgency: 'CRITICAL',
+        isFeatured: true,
+        imageFileId: '11111111-1111-1111-1111-111111111111',
+        coverImageUrl: '/api/v1/files/11111111-1111-1111-1111-111111111111',
+        gallery: [
+          {
+            fileId: '22222222-2222-2222-2222-222222222222',
+            imageUrl: '/api/v1/files/22222222-2222-2222-2222-222222222222',
+            caption: 'Hội trường nhà trường',
+          },
+        ],
+        draftState: 'EDITING',
+        canPublishDirectly: true,
+        categories: [
+          { id: 'THONG_BAO', name: 'Thông báo' },
+          { id: 'TIN_TUC', name: 'Tin tức' },
+        ],
+      },
+    });
+
+    const actionSpy = vi.spyOn(schoolAiApi, 'runContentDraftAction').mockResolvedValue({
+      message: 'Đã xuất bản thành công bài viết #99 lên trang chủ nhà trường!',
+      action: 'PUBLISH_NOW',
+      draft: {
+        id: 11,
+        linkedPostId: 99,
+        title: 'Thông báo họp phụ huynh cuối HK1',
+        slug: 'thong-bao-hop-phu-huynh-cuoi-hk1',
+        summary: 'Lịch họp phụ huynh toàn trường sáng Chủ nhật 20/12/2026.',
+        content: '## Thời gian\n- 8h00 sáng Chủ nhật 20/12/2026',
+        categoryId: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        urgency: 'CRITICAL',
+        isFeatured: true,
+        gallery: [],
+        draftState: 'PUBLISHED',
+        postStatus: 'PUBLISHED',
+        publicUrl: '/ban-tin-truong/thong-bao-hop-phu-huynh-cuoi-hk1/ct/99765/900000099',
+        adminUrl: '/portal/noi-dung?article=99',
+        canPublishDirectly: true,
+        categories: [{ id: 'THONG_BAO', name: 'Thông báo' }],
+      },
+    });
+
+    renderChat(<SchoolAiChatPanel />);
+    const draftCard = await screen.findByTestId('ai-content-draft-card');
+    expect(screen.getByRole('button', { name: /Đính kèm ảnh/i })).toBeInTheDocument();
+    expect(within(draftCard).getByText('Thông báo họp phụ huynh cuối HK1')).toBeInTheDocument();
+    expect(within(draftCard).getByRole('button', { name: /Hẹn giờ đăng/i })).toBeInTheDocument();
+    expect(within(draftCard).getByRole('button', { name: /Lưu nháp/i })).toBeInTheDocument();
+
+    fireEvent.click(within(draftCard).getByRole('button', { name: /Đăng ngay/i }));
+    await waitFor(() => {
+      expect(actionSpy).toHaveBeenCalledWith({ action: 'PUBLISH_NOW' });
+    });
+    expect(await within(draftCard).findByText('Xem bài trên trang chủ')).toBeInTheDocument();
+    expect(
+      within(draftCard).getByRole('link', { name: /Xem bài trên trang chủ/i })
+    ).toHaveAttribute('href', '/ban-tin-truong/thong-bao-hop-phu-huynh-cuoi-hk1/ct/99765/900000099');
+    // Sau khi đã xuất bản, nút đóng thẻ không dùng nhãn đỏ "Hủy nháp" gây hiểu nhầm
+    expect(within(draftCard).queryByRole('button', { name: /Hủy nháp/i })).not.toBeInTheDocument();
+    expect(
+      within(draftCard).getByRole('button', { name: /Đóng thẻ xem trước/i })
+    ).toBeInTheDocument();
+  }, 20000);
+
+  it('enforces 1A approval-only draft actions (Gửi BGH duyệt & Lưu nháp) for non-BGH CMS editors (giao_vu)', async () => {
+    const giaoVuPrincipal: Principal = {
+      ...bghPrincipal,
+      id: 44,
+      fullName: 'Lê Giáo Vụ',
+      grants: [{ roleId: 'giao_vu', scopeType: 'GLOBAL', scopeId: '*' }],
+    };
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(giaoVuPrincipal));
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'REGISTRAR_BGH',
+      roleLabel: 'Giáo vụ',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Soạn bài thông báo mới gửi Ban Giám hiệu duyệt'],
+      capabilities: { canAutoPostContent: true, canPublishDirectly: false },
+      sessionTurns: [],
+      contentDraft: {
+        id: 12,
+        linkedPostId: null,
+        title: 'Lịch kiểm tra cuối học kỳ 1',
+        slug: 'lich-kiem-tra-cuoi-hoc-ky-1',
+        summary: 'Lịch thi tập trung các khối 10, 11, 12.',
+        content: 'Chi tiết lịch thi.',
+        categoryId: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        urgency: 'NORMAL',
+        isFeatured: false,
+        gallery: [],
+        draftState: 'EDITING',
+        canPublishDirectly: false,
+        categories: [{ id: 'THONG_BAO', name: 'Thông báo' }],
+      },
+    });
+    const actionSpy = vi.spyOn(schoolAiApi, 'runContentDraftAction').mockResolvedValue({
+      message: 'Đã gửi bài viết #100 lên Ban Giám hiệu duyệt.',
+      action: 'SUBMIT_REVIEW',
+      draft: {
+        id: 12,
+        linkedPostId: 100,
+        title: 'Lịch kiểm tra cuối học kỳ 1',
+        slug: 'lich-kiem-tra-cuoi-hoc-ky-1',
+        summary: 'Lịch thi tập trung các khối 10, 11, 12.',
+        content: 'Chi tiết lịch thi.',
+        categoryId: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        urgency: 'NORMAL',
+        isFeatured: false,
+        gallery: [],
+        draftState: 'SUBMITTED',
+        postStatus: 'IN_REVIEW',
+        adminUrl: '/portal/noi-dung?article=100',
+        canPublishDirectly: false,
+        categories: [{ id: 'THONG_BAO', name: 'Thông báo' }],
+      },
+    });
+
+    renderChat(<SchoolAiChatPanel />);
+    const draftCard = await screen.findByTestId('ai-content-draft-card');
+    expect(screen.getByRole('button', { name: /Đính kèm ảnh/i })).toBeInTheDocument();
+    expect(within(draftCard).getByText('Lịch kiểm tra cuối học kỳ 1')).toBeInTheDocument();
+    expect(within(draftCard).getByRole('button', { name: /Gửi BGH duyệt/i })).toBeInTheDocument();
+    expect(within(draftCard).getByRole('button', { name: /Lưu nháp/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Đăng ngay/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Hẹn giờ đăng/i })).not.toBeInTheDocument();
+
+    fireEvent.click(within(draftCard).getByRole('button', { name: /Gửi BGH duyệt/i }));
+    await waitFor(() => {
+      expect(actionSpy).toHaveBeenCalledWith({ action: 'SUBMIT_REVIEW' });
+    });
+    expect(await within(draftCard).findByText('Chờ BGH duyệt #100')).toBeInTheDocument();
+    expect(
+      within(draftCard).queryByRole('button', { name: /Gửi BGH duyệt/i })
+    ).not.toBeInTheDocument();
+    expect(
+      within(draftCard).getByRole('button', { name: /Đóng thẻ xem trước/i })
+    ).toBeInTheDocument();
+  }, 20000);
+
+  it('ContentPage shows Tin tự động tab for BGH (hieu_truong) with source toggle & external news, hides it for giao_vu, and shows schedule/public link', async () => {
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(bghPrincipal));
+    vi.spyOn(contentApi, 'categories').mockResolvedValue([
+      { id: 'THONG_BAO', name: 'Thông báo', active: true },
+    ]);
+    const mockedPosts = [
+      {
+        id: 501,
+        title: 'Thông báo chờ duyệt',
+        slug: 'thong-bao-cho-duyet',
+        summary: 'Tóm tắt',
+        content: 'Nội dung',
+        category: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        author: 'Lê Giáo Vụ',
+        imageUrl: null,
+        imageFileId: null,
+        isFeatured: false,
+        urgency: 'NORMAL',
+        sourceUrl: null,
+        status: 'IN_REVIEW',
+        revision: 1,
+        approvedRevision: null,
+        scheduledAt: null,
+        publishedAt: null,
+        version: 1,
+      },
+      {
+        id: 502,
+        title: 'Bài đã đăng công khai',
+        slug: 'bai-da-dang-cong-khai',
+        summary: 'Tóm tắt',
+        content: 'Nội dung',
+        category: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        author: 'Đỗ Khánh Chi',
+        imageUrl: null,
+        imageFileId: null,
+        isFeatured: true,
+        urgency: 'NORMAL',
+        sourceUrl: null,
+        status: 'PUBLISHED',
+        revision: 1,
+        approvedRevision: 1,
+        scheduledAt: null,
+        publishedAt: '2026-12-15T05:00:00Z',
+        version: 2,
+      },
+    ];
+    vi.spyOn(contentApi, 'posts').mockResolvedValue({
+      data: mockedPosts,
+      items: mockedPosts,
+      meta: { page: 1, size: 20, totalElements: 2, totalPages: 1 },
+    });
+    vi.spyOn(contentApi, 'newsSources').mockResolvedValue([
+      {
+        key: 'schoolNews',
+        name: 'Trường THPT Phan Văn Hớn',
+        url: 'https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1',
+        kind: 'RSS',
+        consumer: 'PORTAL',
+        enabled: true,
+        refreshSeconds: 180,
+        lastCheckedAt: '2026-12-22T11:00:00Z',
+        lastSuccessAt: '2026-12-22T11:00:00Z',
+        lastStatus: 'OK',
+        lastError: null,
+        failureCount: 0,
+        itemCount: 12,
+        version: 1,
+      },
+    ]);
+    vi.spyOn(contentApi, 'externalNews').mockResolvedValue({
+      data: [
+        {
+          id: 901,
+          sourceKey: 'schoolNews',
+          sourceName: 'Trường THPT Phan Văn Hớn',
+          externalUrl: 'https://thptphanvanhon.hcm.edu.vn/tin/901',
+          title: 'Bản tin tự động từ cổng trường',
+          summary: 'Tóm tắt tin đồng bộ tự động.',
+          publishedAt: '2026-12-22T10:00:00Z',
+          listedDateText: '22/12/2026',
+          coverUrl: null,
+          hidden: false,
+          hiddenBy: null,
+          hiddenReason: null,
+          version: 0,
+        },
+      ],
+      items: [],
+      meta: { page: 1, size: 20, totalElements: 1, totalPages: 1 },
+    });
+    const updateSourceSpy = vi.spyOn(contentApi, 'updateNewsSource').mockResolvedValue({
+      key: 'schoolNews',
+      name: 'Trường THPT Phan Văn Hớn',
+      url: 'https://thptphanvanhon.hcm.edu.vn/rsskhoitruong.aspx?kt=1',
+      kind: 'RSS',
+      consumer: 'PORTAL',
+      enabled: false,
+      refreshSeconds: 180,
+      lastCheckedAt: '2026-12-22T11:00:00Z',
+      lastSuccessAt: '2026-12-22T11:00:00Z',
+      lastStatus: 'OK',
+      lastError: null,
+      failureCount: 0,
+      itemCount: 12,
+      version: 2,
+    });
+
+    renderChat(<ContentPage />, '/portal/noi-dung');
+
+    expect(await screen.findByText('Thông báo chờ duyệt')).toBeInTheDocument();
+    // Vá lỗi phân quyền UI: hieu_truong thấy nút Duyệt cho bài IN_REVIEW
+    expect(screen.getByRole('button', { name: 'Duyệt' })).toBeInTheDocument();
+    // Cột Lịch đăng / Xuất bản & nút Xem bài cho bài PUBLISHED
+    expect(screen.getAllByText('Lịch đăng / Xuất bản').length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: /Xem bài/i })).toHaveAttribute(
+      'href',
+      '/ban-tin-truong/bai-da-dang-cong-khai/ct/99765/900000502'
+    );
+
+    // Tab Tin tự động mở lại cho BGH & Văn phòng
+    const autoNewsTab = screen.getByRole('tab', { name: /Tin tự động/i });
+    fireEvent.click(autoNewsTab);
+    expect(await screen.findByText('Bản tin tự động từ cổng trường')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Quét tất cả nguồn ngay/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('switch', { name: /Bật hoặc tắt nguồn Trường THPT Phan Văn Hớn/i }));
+    await waitFor(() => {
+      expect(updateSourceSpy).toHaveBeenCalledWith('schoolNews', {
+        version: 1,
+        enabled: false,
+        refreshSeconds: 180,
+      });
+    });
+  }, 30000);
+
+  it('ContentPage hides Tin tự động tab for non-moderator editors (giao_vu)', async () => {
+    const giaoVuPrincipal: Principal = {
+      ...bghPrincipal,
+      id: 44,
+      fullName: 'Lê Giáo Vụ',
+      grants: [{ roleId: 'giao_vu', scopeType: 'GLOBAL', scopeId: '*' }],
+    };
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(giaoVuPrincipal));
+    vi.spyOn(contentApi, 'categories').mockResolvedValue([
+      { id: 'THONG_BAO', name: 'Thông báo', active: true },
+    ]);
+    vi.spyOn(contentApi, 'posts').mockResolvedValue({
+      data: [],
+      items: [],
+      meta: { page: 1, size: 20, totalElements: 0, totalPages: 0 },
+    });
+    renderChat(<ContentPage />, '/portal/noi-dung');
+    expect(await screen.findByText('Biên tập & xuất bản')).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /Tin tự động/i })).not.toBeInTheDocument();
+  }, 20000);
+
+  it('FloatingChatbotWidget supports Ctrl+V image paste, compact AiContentDraftCard, and hides attach button for students', async () => {
+    // 1. BGH trong FloatingChatbotWidget: thấy nút đính kèm ảnh, dán ảnh Ctrl+V và hiện thẻ xem trước gọn
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(bghPrincipal));
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'REGISTRAR_BGH',
+      roleLabel: 'Ban Giám hiệu',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Soạn và đăng bài thông báo mới lên trang chủ'],
+      capabilities: { canAutoPostContent: true, canPublishDirectly: true },
+      sessionTurns: [],
+      contentDraft: {
+        id: 21,
+        linkedPostId: null,
+        title: 'Thông báo ngày hội STEM',
+        slug: 'thong-bao-ngay-hoi-stem',
+        summary: 'Tổ chức ngày hội STEM toàn trường.',
+        content: '## Thời gian\n- 7h30 thứ Bảy',
+        categoryId: 'HOAT_DONG',
+        categoryLabel: 'Hoạt động',
+        channel: 'ARTICLE',
+        urgency: 'NORMAL',
+        isFeatured: false,
+        gallery: [],
+        draftState: 'EDITING',
+        canPublishDirectly: true,
+        categories: [{ id: 'HOAT_DONG', name: 'Hoạt động' }],
+      },
+    });
+    const uploadSpy = vi.spyOn(schoolAiApi, 'uploadChatImage').mockResolvedValue({
+      id: '33333333-3333-3333-3333-333333333333',
+      originalName: 'pasted.png',
+      contentType: 'image/png',
+    });
+
+    renderChat(<FloatingChatbotWidget />, '/portal');
+    fireEvent.click(screen.getByRole('button', { name: /Mở nhanh Trợ lý AI/ }));
+
+    expect(await screen.findByTestId('ai-content-draft-card')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Đính kèm ảnh/i })).toBeInTheDocument();
+
+    // Mô phỏng dán ảnh Ctrl+V vào ô nhập tin nhắn nổi
+    const input = screen.getByLabelText('Câu hỏi cho trợ lý');
+    const pngFile = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'pasted.png', {
+      type: 'image/png',
+    });
+    fireEvent.paste(input, {
+      clipboardData: {
+        items: [
+          {
+            kind: 'file',
+            type: 'image/png',
+            getAsFile: () => pngFile,
+          },
+        ],
+      },
+    });
+
+    await waitFor(() => {
+      expect(uploadSpy).toHaveBeenCalledWith(pngFile);
+    });
+    expect(await screen.findByTestId('ai-pending-attachments')).toBeInTheDocument();
+    cleanup();
+
+    // 2. Học sinh trong FloatingChatbotWidget: KHÔNG thấy nút đính kèm ảnh
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(studentPrincipal));
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'STUDENT',
+      roleLabel: 'Học sinh',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Hôm nay em học gì?'],
+      capabilities: { canAutoPostContent: false, canPublishDirectly: false },
+      sessionTurns: [],
+      contentDraft: null,
+    });
+    renderChat(<FloatingChatbotWidget />, '/portal');
+    fireEvent.click(screen.getByRole('button', { name: /Mở nhanh Trợ lý AI/ }));
+    await screen.findByText('Hôm nay em học gì?');
+    expect(screen.queryByRole('button', { name: /Đính kèm ảnh/i })).not.toBeInTheDocument();
+  }, 20000);
+
+  it('unifies draft-post mode with image attachment, closes finalized card cleanly, and resets AiContentDraftCard state on new draft', async () => {
+    vi.mocked(useAuth).mockReturnValue(makeAuthValue(bghPrincipal));
+    vi.spyOn(schoolAiApi, 'getSuggestions').mockResolvedValue({
+      roleGroup: 'REGISTRAR_BGH',
+      roleLabel: 'Ban Giám hiệu',
+      disclaimer: AI_PRIVACY_DISCLAIMER,
+      suggestions: ['Soạn và đăng bài thông báo mới lên trang chủ'],
+      capabilities: { canAutoPostContent: true, canPublishDirectly: true },
+      sessionTurns: [],
+      contentDraft: {
+        id: 55,
+        linkedPostId: 205,
+        title: 'Thông báo đã đăng',
+        slug: 'thong-bao-da-dang',
+        summary: 'Tóm tắt đã đăng.',
+        content: 'Nội dung đã đăng.',
+        categoryId: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        urgency: 'NORMAL',
+        isFeatured: false,
+        gallery: [],
+        draftState: 'PUBLISHED',
+        postStatus: 'PUBLISHED',
+        publicUrl: '/ban-tin-truong/thong-bao-da-dang/ct/99765/900000205',
+        adminUrl: '/portal/noi-dung?article=205',
+        canPublishDirectly: true,
+        categories: [{ id: 'THONG_BAO', name: 'Thông báo' }],
+      },
+    });
+
+    const discardSpy = vi.spyOn(schoolAiApi, 'runContentDraftAction').mockResolvedValue({
+      message: 'Đã đóng thẻ xem trước (bài viết #205 trong hệ thống vẫn được giữ nguyên).',
+      action: 'DISCARD',
+      draft: null,
+    });
+    const askSpy = vi.spyOn(schoolAiApi, 'ask').mockResolvedValue({
+      receiptId: 'rec-g1-1',
+      answer: 'Đã soạn bản nháp bài viết.',
+      citations: [],
+      status: 'OK',
+      refused: false,
+      draft: false,
+      answerMode: 'CONTENT_ASSISTANT',
+      contentDraft: {
+        id: 56,
+        linkedPostId: null,
+        title: 'Thông báo lịch nghỉ lễ 30/4',
+        slug: 'thong-bao-lich-nghi-le-30-4',
+        summary: 'Lịch nghỉ lễ 30/4 toàn trường.',
+        content: 'Chi tiết lịch nghỉ.',
+        categoryId: 'THONG_BAO',
+        categoryLabel: 'Thông báo',
+        channel: 'ANNOUNCEMENT',
+        urgency: 'NORMAL',
+        isFeatured: false,
+        gallery: [],
+        draftState: 'EDITING',
+        canPublishDirectly: true,
+        categories: [{ id: 'THONG_BAO', name: 'Thông báo' }],
+      },
+    });
+
+    renderChat(<SchoolAiChatPanel />);
+    const draftCard = await screen.findByTestId('ai-content-draft-card');
+
+    // #5: Bấm "Đóng thẻ xem trước" trên bài PUBLISHED không đẩy tin nhắn "Hủy bản nháp bài viết" vào hội thoại
+    fireEvent.click(within(draftCard).getByRole('button', { name: /Đóng thẻ xem trước/i }));
+    await waitFor(() => {
+      expect(discardSpy).toHaveBeenCalledWith({ action: 'DISCARD' });
+    });
+    await waitFor(() => {
+      expect(screen.queryByTestId('ai-content-draft-card')).not.toBeInTheDocument();
+    });
+    expect(screen.queryByText(/Hủy bản nháp bài viết/i)).not.toBeInTheDocument();
+
+    // #2: Chọn chế độ "Soạn & Đăng bài tự động (kèm ảnh)" vẫn giữ nút Đính kèm ảnh và gọi ask với mode='draft-post'
+    const modeSelect = screen.getByRole('combobox', { name: 'Chế độ trợ lý AI' });
+    fireEvent.mouseDown(modeSelect);
+    const draftOption = await screen.findByText('Soạn & Đăng bài tự động (kèm ảnh)');
+    fireEvent.click(draftOption);
+    expect(screen.getByRole('button', { name: /Đính kèm ảnh/i })).toBeInTheDocument();
+
+    const textarea = screen.getByLabelText('Câu hỏi cho trợ lý');
+    fireEvent.change(textarea, { target: { value: 'Lịch nghỉ lễ 30/4' } });
+    fireEvent.click(screen.getByRole('button', { name: /Gửi/i }));
+
+    await waitFor(() => {
+      expect(askSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          question: 'Lịch nghỉ lễ 30/4',
+          mode: 'draft-post',
+        }),
+        expect.objectContaining({
+          isAuthenticated: true,
+          publicView: false,
+        })
+      );
+    });
+    cleanup();
+
+    // #6: Khi AiContentDraftCard nhận draft.id mới, trạng thái nội bộ (panel Tùy chỉnh / Hẹn giờ) được reset sạch
+    const onAction = vi.fn();
+    const baseDraft = {
+      id: 71,
+      linkedPostId: null,
+      title: 'Bài nháp 1',
+      slug: 'bai-nhap-1',
+      summary: 'Tóm tắt 1',
+      content: 'Nội dung 1',
+      categoryId: 'THONG_BAO',
+      categoryLabel: 'Thông báo',
+      channel: 'ANNOUNCEMENT',
+      urgency: 'NORMAL',
+      isFeatured: false,
+      gallery: [],
+      draftState: 'EDITING' as const,
+      canPublishDirectly: true,
+      categories: [{ id: 'THONG_BAO', name: 'Thông báo' }],
+    };
+    const { rerender } = render(
+      <MemoryRouter>
+        <AiContentDraftCard draft={baseDraft} onAction={onAction} />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Tùy chỉnh/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Hẹn giờ đăng/i }));
+    expect(screen.getByLabelText('Chọn thời điểm hẹn đăng')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Chọn danh mục bài viết' })).toBeInTheDocument();
+
+    rerender(
+      <MemoryRouter>
+        <AiContentDraftCard
+          draft={{ ...baseDraft, id: 72, title: 'Bài nháp 2' }}
+          onAction={onAction}
+        />
+      </MemoryRouter>
+    );
+    expect(screen.queryByLabelText('Chọn thời điểm hẹn đăng')).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Chọn danh mục bài viết' })).not.toBeInTheDocument();
+  }, 20000);
 });

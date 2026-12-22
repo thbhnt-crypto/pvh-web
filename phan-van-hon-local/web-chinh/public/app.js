@@ -355,13 +355,10 @@ function renderHomepageModules() {
   );
   const counts = panel("Thống kê truy cập");
   const list = node("dl", "visit-stats");
-  for (const { label,value } of widgets.stats || []) {
-    const row = node("div", "");
-    row.append(node("dt", "", label), node("dd", "", value));
-    list.append(row);
-  }
-  if (list.children.length) counts.append(list);
-  counts.append(node("p", "date", "Số liệu công bố từ nguồn nhà trường."));
+  list.id = "live-visit-stats";
+  renderVisitStatsInto(list);
+  counts.append(list);
+  counts.append(node("p", "date", "Cập nhật theo lượt truy cập thực tế."));
   const software = panel("Phần mềm tác nghiệp");
   const softwareItems = node("div", "software-items");
   for (const [title, href, url] of operations) {
@@ -493,6 +490,135 @@ function showSlide(index) {
   [...$("slide-dots").children].forEach((dot, position) => {
     dot.setAttribute("aria-current", String(position === slide));
   });
+}
+
+const siteStatsVisitorKey = "pvh_visitor_id";
+const siteStatsTabsKey = "pvh_open_tabs";
+const siteStatsTabId =
+  (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(16).slice(2));
+let liveSiteStats = null;
+
+function getSiteVisitorId() {
+  try {
+    let existing = localStorage.getItem(siteStatsVisitorKey);
+    if (existing && /^[A-Za-z0-9_-]{16,64}$/.test(existing)) return existing;
+    const created = globalThis.crypto?.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : "v-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem(siteStatsVisitorKey, created);
+    return created;
+  } catch {
+    return siteStatsTabId;
+  }
+}
+
+function readOpenSiteTabs() {
+  const now = Date.now();
+  try {
+    const raw = JSON.parse(localStorage.getItem(siteStatsTabsKey) || "{}");
+    const active = {};
+    for (const [id, ts] of Object.entries(raw)) {
+      if (typeof ts === "number" && now - ts < 90000) active[id] = ts;
+    }
+    return active;
+  } catch {
+    return {};
+  }
+}
+
+function touchOpenSiteTab() {
+  try {
+    const active = readOpenSiteTabs();
+    active[siteStatsTabId] = Date.now();
+    localStorage.setItem(siteStatsTabsKey, JSON.stringify(active));
+  } catch {}
+}
+
+function leaveOpenSiteTab() {
+  let remaining = 0;
+  try {
+    const active = readOpenSiteTabs();
+    delete active[siteStatsTabId];
+    remaining = Object.keys(active).length;
+    localStorage.setItem(siteStatsTabsKey, JSON.stringify(active));
+  } catch {}
+  if (remaining === 0 && navigator.sendBeacon) {
+    const url = "/api/v1/public/site-stats/leave?visitorId=" + encodeURIComponent(getSiteVisitorId());
+    navigator.sendBeacon(url);
+  }
+}
+
+function formatSiteStatValue(value) {
+  return new Intl.NumberFormat("en-US").format(Number(value) || 0);
+}
+
+function buildLiveStatsRows(stats) {
+  if (!stats) {
+    return [
+      { label: "Tổng lượt truy cập", value: "…" },
+      { label: "Đang online", value: "…" },
+      { label: "Hôm nay", value: "…" },
+      { label: "Hôm qua", value: "…" },
+      { label: "Tuần này", value: "…" },
+      { label: "Tuần trước", value: "…" },
+      { label: "Tháng này", value: "…" },
+      { label: "Tháng trước", value: "…" },
+    ];
+  }
+  return [
+    { label: "Tổng lượt truy cập", value: formatSiteStatValue(stats.totalVisits) },
+    { label: "Đang online", value: formatSiteStatValue(stats.activeVisitors ?? 0) },
+    { label: "Hôm nay", value: formatSiteStatValue(stats.todayVisits) },
+    { label: "Hôm qua", value: formatSiteStatValue(stats.yesterdayVisits) },
+    { label: "Tuần này", value: formatSiteStatValue(stats.thisWeekVisits) },
+    { label: "Tuần trước", value: formatSiteStatValue(stats.lastWeekVisits) },
+    { label: "Tháng này", value: formatSiteStatValue(stats.thisMonthVisits) },
+    { label: "Tháng trước", value: formatSiteStatValue(stats.lastMonthVisits) },
+  ];
+}
+
+function renderVisitStatsInto(listEl) {
+  if (!listEl) return;
+  const rows = [];
+  for (const { label, value } of buildLiveStatsRows(liveSiteStats)) {
+    const row = node("div", "");
+    row.append(node("dt", "", label), node("dd", "", value));
+    rows.push(row);
+  }
+  listEl.replaceChildren(...rows);
+}
+
+async function syncLiveSiteStats() {
+  touchOpenSiteTab();
+  const visitorId = getSiteVisitorId();
+  try {
+    const res = await fetch("/api/v1/public/site-stats/hit?visitorId=" + encodeURIComponent(visitorId), {
+      method: "POST",
+      headers: { "X-Visitor-Id": visitorId, Accept: "application/json" },
+      credentials: "same-origin",
+    });
+    if (res.ok) {
+      const payload = await res.json();
+      if (payload?.data) {
+        liveSiteStats = payload.data;
+        renderVisitStatsInto(document.getElementById("live-visit-stats"));
+        return;
+      }
+    }
+  } catch {}
+  try {
+    const res = await fetch("/api/v1/public/site-stats", {
+      headers: { Accept: "application/json" },
+      credentials: "same-origin",
+    });
+    if (res.ok) {
+      const payload = await res.json();
+      if (payload?.data) {
+        liveSiteStats = payload.data;
+        renderVisitStatsInto(document.getElementById("live-visit-stats"));
+      }
+    }
+  } catch {}
 }
 
 function renderHome() {
@@ -1173,7 +1299,7 @@ function renderListing(focus = true) {
   const title = isSearch ? (lang === "en" ? "Search the portal" : "Tìm kiếm thông tin") :
     category === "archive" ? text(categories.notices) :
     category === "allDocuments" ? text(categories.documents) : text(categories[category]);
-  document.title = (category === "home" ? "Trường THPT Phan Văn Hớn" : title) + " · Bản duyệt";
+  document.title = (category === "home" ? "Trường THPT Phan Văn Hớn" : title) + " · Cổng thông tin điện tử";
   articlePage.hidden = true;
   document.body.classList.remove("reading-mode");
   $("home-content").hidden = category !== "home";
@@ -1567,7 +1693,7 @@ async function showArticle(id, supplied, scroll = true) {
   $("home-content").hidden = true;
   $("browser-content").hidden = true;
   document.body.classList.add("reading-mode");
-  document.title = article.title + " · Bản duyệt";
+  document.title = article.title + " · Trường THPT Phan Văn Hớn";
   $("article-title").textContent = article.title;
   $("article-date").textContent = article.date || "";
   $("article-date").hidden = !article.date;
@@ -2052,6 +2178,9 @@ readJson("/snapshot.json").then((payload) => {
   updateSyncStatus(payload, true);
 }).catch(() => {});
 refreshNews();
+syncLiveSiteStats();
+setInterval(syncLiveSiteStats, 30000);
+window.addEventListener("pagehide", leaveOpenSiteTab);
 setInterval(() => {
   const hero = $("hero");
   if (category === "home" && featured.length > 1 && document.visibilityState === "visible" &&
@@ -2060,7 +2189,10 @@ setInterval(() => {
 }, 5000);
 setInterval(refreshActive, refreshInterval);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") refreshActive();
+  if (document.visibilityState === "visible") {
+    refreshActive();
+    syncLiveSiteStats();
+  }
 });
 
 function openArticleShare(mode, entry) {

@@ -40,6 +40,80 @@ public final class AiTextUtils {
 
     public record RoleProfile(String roleGroup, String roleLabel, List<String> suggestions) {}
 
+    public record MaskedContacts(String maskedText, Map<String, String> placeholders) {}
+
+    /**
+     * Kiểm tra các định danh cá nhân TUYỆT ĐỐI KHÔNG gửi ra LLM ngoài (mã HS, mã CB, CCCD 12 số).
+     */
+    public static boolean containsStrictPersonalIdentifier(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return false;
+        }
+        if (STUDENT_CODE_PATTERN.matcher(raw).find()
+                || STAFF_CODE_PATTERN.matcher(raw).find()
+                || CCCD_PATTERN.matcher(raw).find()) {
+            return true;
+        }
+        String norm = normalizeAscii(raw);
+        return EXPLICIT_MA_HS_PATTERN.matcher(norm).find()
+                || containsAny(norm, "ma can bo", "ma giao vien", "so cccd", "can cuoc cong dan");
+    }
+
+    /**
+     * Thay thế số điện thoại liên hệ và email công vụ bằng placeholder [SDT_i], [EMAIL_i] trước khi gửi sang LLM
+     * để khôi phục nguyên vẹn sau khi LLM sinh/chỉnh sửa bài viết.
+     */
+    public static MaskedContacts maskContactsForLlm(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return new MaskedContacts(raw == null ? "" : raw, Map.of());
+        }
+        Map<String, String> placeholders = new LinkedHashMap<>();
+        Map<String, String> reverse = new LinkedHashMap<>();
+
+        StringBuilder emailOut = new StringBuilder();
+        Matcher em = EMAIL_PATTERN.matcher(raw);
+        int emailIdx = 1;
+        while (em.find()) {
+            String value = em.group();
+            String token = reverse.get(value);
+            if (token == null) {
+                token = "[EMAIL_" + (emailIdx++) + "]";
+                reverse.put(value, token);
+                placeholders.put(token, value);
+            }
+            em.appendReplacement(emailOut, Matcher.quoteReplacement(token));
+        }
+        em.appendTail(emailOut);
+
+        StringBuilder phoneOut = new StringBuilder();
+        Matcher pm = PHONE_PATTERN.matcher(emailOut.toString());
+        int phoneIdx = 1;
+        while (pm.find()) {
+            String value = pm.group();
+            String token = reverse.get(value);
+            if (token == null) {
+                token = "[SDT_" + (phoneIdx++) + "]";
+                reverse.put(value, token);
+                placeholders.put(token, value);
+            }
+            pm.appendReplacement(phoneOut, Matcher.quoteReplacement(token));
+        }
+        pm.appendTail(phoneOut);
+
+        return new MaskedContacts(phoneOut.toString(), Collections.unmodifiableMap(placeholders));
+    }
+
+    public static String restoreMaskedContacts(String raw, Map<String, String> placeholders) {
+        if (raw == null || raw.isEmpty() || placeholders == null || placeholders.isEmpty()) {
+            return raw;
+        }
+        String out = raw;
+        for (Map.Entry<String, String> entry : placeholders.entrySet()) {
+            out = out.replace(entry.getKey(), entry.getValue());
+        }
+        return out;
+    }
+
     /**
      * Ẩn danh toàn bộ thông tin định danh cá nhân (họ tên người dùng, nhãn "Họ tên (Mã HS)",
      * mã HS/CB, SĐT, email, CCCD) trước khi gửi ngữ cảnh số liệu học tập sang mô hình ngôn ngữ ngoài.

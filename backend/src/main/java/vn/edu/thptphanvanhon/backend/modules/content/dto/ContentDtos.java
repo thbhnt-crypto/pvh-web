@@ -17,6 +17,7 @@ public final class ContentDtos {
     public record RevisionDto(int revision,Long actorId,String title,String summary,String content,Instant createdAt) {}
     public record ApprovalDto(int revision,Long actorId,String action,String notes,Instant createdAt) {}
     public record GalleryInput(@NotNull Long postId,UUID fileId,@Size(max=512) String videoUrl,@NotBlank @Size(max=500) String caption,@Min(0) long version) {}
+    public record GalleryImageSyncItem(@NotNull UUID fileId,@Size(max=500) String caption) {}
     public record GalleryDto(Long id,Long postId,String imageUrl,String videoUrl,String caption) {}
     public record AnnouncementDto(Long id,String title,String content,String urgency,Instant publishedAt,boolean isPinned) {}
 }

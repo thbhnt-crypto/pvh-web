@@ -71,6 +71,9 @@ public final class TimetableDtos {
             @NotNull @Positive Long termId,
             @NotNull @Size(max = 30) List<@Valid ConstraintItemInput> items) {}
 
+    public record UpdateClassSessionInput(
+            @NotBlank @Pattern(regexp = "MORNING|AFTERNOON|BOTH") String session) {}
+
     public record GenerateTimetableInput(
             @NotNull @Positive Long termId,
             @NotBlank @Size(max = 128) String name,
@@ -91,7 +94,8 @@ public final class TimetableDtos {
             boolean canEdit,
             boolean canSubmit,
             boolean canApprove,
-            boolean canPublish) {}
+            boolean canPublish,
+            boolean canDelete) {}
 
     public record VersionDto(
             Long id,

@@ -89,7 +89,93 @@ const queryClient = new QueryClient({
   },
 });
 
+const VISITOR_ID_KEY = 'pvh_visitor_id';
+const OPEN_TABS_KEY = 'pvh_open_tabs';
+
+function useSiteVisitorTracker() {
+  React.useEffect(() => {
+    if (typeof navigator === 'undefined' || /jsdom/i.test(navigator.userAgent)) return;
+    const tabId =
+      globalThis.crypto?.randomUUID?.() ??
+      `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+    const getVisitorId = (): string => {
+      try {
+        const existing = localStorage.getItem(VISITOR_ID_KEY);
+        if (existing && /^[A-Za-z0-9_-]{16,64}$/.test(existing)) return existing;
+        const created =
+          globalThis.crypto?.randomUUID?.() ??
+          `v-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(VISITOR_ID_KEY, created);
+        return created;
+      } catch {
+        return tabId;
+      }
+    };
+
+    const readTabs = (): Record<string, number> => {
+      const now = Date.now();
+      try {
+        const raw = JSON.parse(localStorage.getItem(OPEN_TABS_KEY) || '{}') as Record<string, unknown>;
+        const active: Record<string, number> = {};
+        for (const [k, v] of Object.entries(raw)) {
+          if (typeof v === 'number' && now - v < 90_000) active[k] = v;
+        }
+        return active;
+      } catch {
+        return {};
+      }
+    };
+
+    const ping = () => {
+      try {
+        const active = readTabs();
+        active[tabId] = Date.now();
+        localStorage.setItem(OPEN_TABS_KEY, JSON.stringify(active));
+      } catch {
+        // ignore storage errors
+      }
+      const vid = getVisitorId();
+      void fetch(`/api/v1/public/site-stats/hit?visitorId=${encodeURIComponent(vid)}`, {
+        method: 'POST',
+        headers: { 'X-Visitor-Id': vid, Accept: 'application/json' },
+        credentials: 'same-origin',
+      }).catch(() => {});
+    };
+
+    const onPageHide = () => {
+      let remaining = 0;
+      try {
+        const active = readTabs();
+        delete active[tabId];
+        remaining = Object.keys(active).length;
+        localStorage.setItem(OPEN_TABS_KEY, JSON.stringify(active));
+      } catch {
+        // ignore storage errors
+      }
+      if (remaining === 0 && navigator.sendBeacon) {
+        navigator.sendBeacon(`/api/v1/public/site-stats/leave?visitorId=${encodeURIComponent(getVisitorId())}`);
+      }
+    };
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') ping();
+    };
+
+    ping();
+    const timer = window.setInterval(ping, 30_000);
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('pagehide', onPageHide);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+}
+
 export const App: React.FC = () => {
+  useSiteVisitorTracker();
   return (
     <ConfigProvider theme={pvhTheme}>
       <AntdApp>
@@ -191,7 +277,7 @@ export const App: React.FC = () => {
                 <Route path="/portal/hoc-ba/:studentId" element={<StudentTranscriptPage />} />
                 <Route path="/portal/ky-thi/*" element={<ExamSessionRoutes />} />
                 <Route path="/portal/ngan-hang-de/*" element={<ExamBankRoutes />} />
-                <Route path="/portal/noi-dung" element={<PrivateRoute requiredRoles={['admin', 'principal', 'giao_vu', 'doan_truong', 'van_phong']}><ContentPage /></PrivateRoute>} />
+                <Route path="/portal/noi-dung" element={<PrivateRoute requiredRoles={['admin', 'principal', 'hieu_truong', 'pho_hieu_truong', 'giao_vu', 'doan_truong', 'van_phong']}><ContentPage /></PrivateRoute>} />
                 <Route path="/portal/bai-tap" element={<LearningPage />} />
                 <Route path="/portal/doan-truong" element={<YouthPage />} />
                 <Route path="/portal/bao-cao" element={<ReportsPage />} />

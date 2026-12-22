@@ -12,6 +12,7 @@ import vn.edu.thptphanvanhon.backend.core.common.ApiResponse;
 import vn.edu.thptphanvanhon.backend.core.security.UserPrincipal;
 import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
 import vn.edu.thptphanvanhon.backend.modules.grading.dto.Tt22GradingDtos.*;
+import vn.edu.thptphanvanhon.backend.modules.grading.service.ReportCardPdfService;
 import vn.edu.thptphanvanhon.backend.modules.grading.service.Tt22GradingService;
 
 @Validated
@@ -20,6 +21,7 @@ import vn.edu.thptphanvanhon.backend.modules.grading.service.Tt22GradingService;
 @RequiredArgsConstructor
 public class Tt22GradingController {
     private final Tt22GradingService service;
+    private final ReportCardPdfService reportCardPdf;
     private final AcademicAccess access;
 
     private UserPrincipal p(Authentication a) {
@@ -112,5 +114,21 @@ public class Tt22GradingController {
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType("text/html;charset=UTF-8"))
                 .body(html);
+    }
+
+    @GetMapping(value = "/students/{studentId}/report-card/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> exportStudentReportCardPdf(
+            @PathVariable @Positive Long studentId,
+            @RequestParam(required = false) @Positive Long termId,
+            Authentication a) {
+        return reportCardPdf.exportStudentReportCard(studentId, termId, p(a));
+    }
+
+    @GetMapping(value = "/classes/{classId}/report-cards/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> exportClassReportCardsPdf(
+            @PathVariable @Positive Long classId,
+            @RequestParam(required = false) @Positive Long termId,
+            Authentication a) {
+        return reportCardPdf.exportClassReportCards(classId, termId, p(a));
     }
 }

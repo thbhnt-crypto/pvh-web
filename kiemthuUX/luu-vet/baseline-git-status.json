@@ -1,0 +1,271 @@
+﻿{
+    "capturedAt":  "2026-12-08T20:17:42+07:00",
+    "headCommit":  "9f1ffab0c8985420e473685c18b9557400aa7ee6",
+    "entries":  [
+                    {
+                        "code":  " M",
+                        "path":  "backend/pom.xml",
+                        "sha256":  "AF7DE570048D539C098E4BE4DA58CD96F83C5049FB0DCF1763A176FC58A258FA"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/security/SecurityConfig.java",
+                        "sha256":  "4CA65FFC791917206D60769B64D897B44B510243CC954D0E3F3B13C84030A1C2"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/core/seed/DemoDataSeeder.java",
+                        "sha256":  "E53B63D9C2E076D2593D46AFD1FE98A34740ABBAC394D59531AA9A40B02A9A69"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/dto/ClassDtos.java",
+                        "sha256":  "009BE02D2E75D7EAEA2A7DE4BDE06ADF42C366E5CA2F79A60623E40348137CD6"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/academic/service/AcademicService.java",
+                        "sha256":  "831B19957F70ADD4302889856D8828F4FCDBA7BC584E02DBF77F997D005BB787"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/account/AccountManagementService.java",
+                        "sha256":  "65D6469BC49A0055D00FAC3D393394A2F6B1F5138E9404B35C51244369DA1C16"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/account/AccountOnboardingService.java",
+                        "sha256":  "2772A997163E25E51C148FC22AAF4FB7F33275550D7A1EAACA6F97CFCA68FD23"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/account/StudentFamilyExcelService.java",
+                        "sha256":  "B62B5655423FFB9E707B904F8592139464FB8F9C899C83C2FB8B54E1716CA03C"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/admission/AdmissionApiSource.java",
+                        "sha256":  "1781D2E2676D61564845C51DFBE7F359B3F08496C6EFC636A5B57540B78791DF"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/ai/SchoolKnowledgeSearchService.java",
+                        "sha256":  "0F8134ECB9511B69434C3A3E1EA4B3434F6274547A65C3C06AAD2117C96055BF"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/controller/Tt22GradingController.java",
+                        "sha256":  "A6166706289BA414FAB52F304DAA02B708F51DE4F9A65620E7C562ADFAA044F5"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/service/TranscriptHtmlRenderer.java",
+                        "sha256":  "7C6D70A5C3EF1687DE130883A2CCD0DB413FFBBDBCE223A1C18584D1C5510C8E"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/reporting/controller/ReportController.java",
+                        "sha256":  "677229B14D87F0D772919691016843596C2BFE5B6B246D5B28087B2E235C65B3"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/reporting/service/SiteStatisticsService.java",
+                        "sha256":  "EA77C58027D11071E613E4424903C000F88552EDD684577542E62C3C0F816F6A"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/sdoreports/SdoReportService.java",
+                        "sha256":  "423B2ABCBF8BB3AECB21982458AA3CC3F4E57BF6A15D7CB64D3CAD959A16FA42"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/timetable/TimetableController.java",
+                        "sha256":  "B1801DF73C1B4357DBBF648E185B7957EE5073F50FE3110B45C9E36435EF2EB9"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/timetable/TimetableDtos.java",
+                        "sha256":  "6E72708E6E555F94DBB698ADA676CAF04EB83E3A009C469593917DDBB3135C4A"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/timetable/TimetableService.java",
+                        "sha256":  "16921F423C79AD1115FD76243E55C48C67706CC0EFF171DB03832980D6D82ADD"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/timetable/TimetableSolver.java",
+                        "sha256":  "6F9322C1AC9EE5DA3A115C21356EF356F8DC7389BC7335C5D3621667DBCC3AD5"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/transfer/TimetableExcelService.java",
+                        "sha256":  "378F3FFD5536B9F24ED75CF8E89CE2FC364375A61C58888B068D83932D6B0619"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/test/java/vn/edu/thptphanvanhon/backend/DemoSeedIntegrationTest.java",
+                        "sha256":  "21318E94F355B252A33A9CC1119CF4CB3120CC6632BDF3234E630D36B32FD8B1"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/test/java/vn/edu/thptphanvanhon/backend/PublicCountersIntegrationTest.java",
+                        "sha256":  "33E2261F92F3757CB0B079B213996FA0EB425ABFE45CCD714C21E02BB7F92632"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/timetable/TimetableIntegrationTest.java",
+                        "sha256":  "0CD6E638C99F9A23B4B1593DE6843677763386D934CCAC279AF7FEAACF72A2D1"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/timetable/TimetableSolverTest.java",
+                        "sha256":  "7370F3808436E3B86ED7139323A46BF7C1C3EBB7C0F694D732658BEF6223887A"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/App.tsx",
+                        "sha256":  "7A048B1358F1216D19E2EF59B83A4F6B09292B022A72AA6C70C1A5E9595B145C"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/api/reporting.ts",
+                        "sha256":  "228EAD1CE0C9E71885C7547F9E6D3DB3AAC3B10BBDC1E8CBE9A5FB7EFF522552"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/components/auth/RegisterGuardianForm.tsx",
+                        "sha256":  "6C776D7B1F23B1A03B410F5BBD630A9C67D0CC21D1EFE94897FF887108F9F69F"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/components/layout/MainHeader.tsx",
+                        "sha256":  "5C7B0653C02B31290609FFB013BBB230A18E42FFC303F0A5581F8452BB15DA8C"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/diem/ClassConductSummaryPanel.tsx",
+                        "sha256":  "7BE41DF54CDD6595C84F8239CD29FD3653B02D0443DE3EA64C3CBCDAC9823BEE"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/diem/MyPublishedGradesPanel.tsx",
+                        "sha256":  "F802051E5764954CC3C5DE8A2BDF3871E32B3FFA9B9EFE29FE4B0D6556F21540"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/diem/StudentTranscriptPage.tsx",
+                        "sha256":  "7FEC32135B3FBB890EC8CEAC587DC85AC5F5DB49258F9BAB93E313431CFAC628"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/diem/excelTransfer.ts",
+                        "sha256":  "C59B4FE1ABBE1756067420521E75133580BE305BE030CE86E0377F7F0BF15EF6"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tai-khoan-hs-ph/ParentMyChildrenDashboard.tsx",
+                        "sha256":  "3905BDFD89F299C71DF28E66AC489A1623E9AC8DC0CAD9CE37FB72A8EC4509CB"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tai-khoan-hs-ph/StudentParentAccountsPage.tsx",
+                        "sha256":  "CC0EC445403359AA37F1BE5FE43416924CCAC4E69F09578FF958872151923384"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/TimetableConfigPanel.tsx",
+                        "sha256":  "E168A7BF78C3E328F4E6FD5A2CA612D4CF7974BF4B6BD63F24BA7091C024B652"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/TimetablePage.tsx",
+                        "sha256":  "CA40B22D31B3FB3A8A5C93A24929F4F4AE917A162B3041B27509C838AD20CF94"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/TimetableWeeklyGrid.tsx",
+                        "sha256":  "F3FC4C6170E078C848F1728AA9C858A8D2541EE36A9F558D66D89EE6D07DE395"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/api.ts",
+                        "sha256":  "D49D696A3A51DC893AC888C10E52E227DB254FCF4CD03CEEEADDF0FED8313ADC"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/fixtures.ts",
+                        "sha256":  "8D01247D95F8B7180965AD11E1B99F2C9B6CBE15A070E8568868DE2D26F78E6B"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/labels.ts",
+                        "sha256":  "383A527BEB68689E5370774CED97F7B0D41CCBF3CC502EA84F5C60359659E3F1"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/tkb.test.tsx",
+                        "sha256":  "C239A76B387B82AB4790708B2EDA309D7F5FC8C4447EE552CB522713A3FA8D9B"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tkb/types.ts",
+                        "sha256":  "D00EF1183AFF08BE4716A0BA22C964ADCFF509A62486F18F4F0657373679C1C0"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/features/tuyen-sinh/AdmissionManagementPage.tsx",
+                        "sha256":  "1D8B7FF2E8CF9A494A06699885DA1AF619C4B647327D7EA37CA3077A2B36E14D"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/pages/AboutPage.tsx",
+                        "sha256":  "E1E542A7605911085D2A74AE7D49A6F934A64C4B59AA3BFA18ABA8591EE91F6E"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/pages/portal/AcademicPage.tsx",
+                        "sha256":  "535EE26C04484F0FBDF15030789169EBB0BAC98416AEB97251B556102ADA0EEF"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "frontend/src/types/academic.ts",
+                        "sha256":  "4209D14D075C541ADC8F5CCA78713ECBB6A2B03547FB38B847694CB74F345DCC"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "phan-van-hon-local/web-chinh/public/app.js",
+                        "sha256":  "03EE28431BBC302706FE7C7282460079CF66F0DFF3477BD00C0DEA0424E4482C"
+                    },
+                    {
+                        "code":  " M",
+                        "path":  "phan-van-hon-local/web-chinh/public/index.html",
+                        "sha256":  "2CC61D0677DAD64A9F927E9EF44125FCDAF3885B7728F91E93F177623513BC70"
+                    },
+                    {
+                        "code":  "??",
+                        "path":  "backend/src/main/java/vn/edu/thptphanvanhon/backend/modules/grading/service/ReportCardPdfService.java",
+                        "sha256":  "0026AC9C51C6EA7EB428AFD395CD62C1C5C0AF7C5C62D101CBB079C3D060B822"
+                    },
+                    {
+                        "code":  "??",
+                        "path":  "backend/src/main/resources/db/migration/V51__normalize_demo_data.sql",
+                        "sha256":  "F6DA38DED74B9FED46D8ECBF3119C1704562D89B81DDA38F35FB287509597233"
+                    },
+                    {
+                        "code":  "??",
+                        "path":  "backend/src/main/resources/db/migration/V52__timetable_full_day_sessions.sql",
+                        "sha256":  "9D633773BEE8DF4681ED00F7DB28434B32B8750FC58CCE2B004FF3DC50E515D1"
+                    },
+                    {
+                        "code":  "??",
+                        "path":  "backend/src/main/resources/db/migration/V53__seed_site_daily_statistics.sql",
+                        "sha256":  "5847F895B2C90B7932A878B0498418F1EB43A5F8091EC8AC360FB66E9E8930A9"
+                    },
+                    {
+                        "code":  "??",
+                        "path":  "backend/src/test/java/vn/edu/thptphanvanhon/backend/modules/grading/service/",
+                        "sha256":  ""
+                    }
+                ]
+}

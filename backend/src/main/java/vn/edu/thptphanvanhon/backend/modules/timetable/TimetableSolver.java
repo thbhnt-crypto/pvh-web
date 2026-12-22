@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
@@ -13,7 +14,7 @@ import java.util.stream.IntStream;
 
 public final class TimetableSolver {
     private static final int SEARCH_LIMIT = 80_000;
-    private static final int LOCAL_MOVES = 600;
+    private static final int LOCAL_MOVES = 1_200;
     private static final String ACTIVITIES = "HDTN_HN";
     private static final Comparator<Slot> SLOT_ORDER = Comparator.comparingInt(Slot::day).thenComparing(Slot::session)
             .thenComparingInt(Slot::period);
@@ -21,6 +22,21 @@ public final class TimetableSolver {
     private static final List<String> SOFT_KEYS = List.of("SPLIT_TWO", "DOUBLE_PERIOD", "TEACHER_GAP", "BALANCE_DAYS", "TEACHER_MAX_PER_DAY");
 
     public enum Session { MORNING, AFTERNOON }
+
+    public enum ClassSession {
+        MORNING, AFTERNOON, BOTH;
+
+        public static ClassSession from(Session session) {
+            return session == Session.AFTERNOON ? AFTERNOON : MORNING;
+        }
+
+        public static ClassSession parse(String raw) {
+            if (raw == null || raw.isBlank()) {
+                return MORNING;
+            }
+            return ClassSession.valueOf(raw.trim().toUpperCase(Locale.ROOT));
+        }
+    }
 
     public enum Kind { LESSON, SALUTE, HOMEROOM }
 
@@ -34,7 +50,18 @@ public final class TimetableSolver {
         }
     }
 
-    public record Classroom(long id, Session session, Long roomId, Long homeroomTeacherId, int size) {
+    public record Classroom(long id, ClassSession classSession, Long roomId, Long homeroomTeacherId, int size) {
+        public Classroom(long id, Session session, Long roomId, Long homeroomTeacherId, int size) {
+            this(id, ClassSession.from(session), roomId, homeroomTeacherId, size);
+        }
+
+        public Session session() {
+            return classSession == ClassSession.AFTERNOON ? Session.AFTERNOON : Session.MORNING;
+        }
+
+        public boolean isBoth() {
+            return classSession == ClassSession.BOTH;
+        }
     }
 
     public record Room(long id, String type, int capacity) {
@@ -72,6 +99,53 @@ public final class TimetableSolver {
     }
 
     public record Solution(List<Entry> entries, List<Violation> violations) {
+    }
+
+    public static boolean isSlotAllowed(Classroom classroom, Slot slot) {
+        if (classroom == null || slot == null) {
+            return false;
+        }
+        return switch (classroom.classSession()) {
+            case MORNING -> slot.session() == Session.MORNING;
+            case AFTERNOON -> slot.session() == Session.AFTERNOON;
+            case BOTH -> (slot.session() == Session.MORNING && slot.day() >= 1 && slot.day() <= 5)
+                    || (slot.session() == Session.AFTERNOON && slot.day() >= 1 && slot.day() <= 4 && slot.period() <= 4);
+        };
+    }
+
+    public static List<Slot> allowedSlots(Classroom classroom) {
+        var slots = new ArrayList<Slot>(41);
+        if (classroom.isBoth()) {
+            for (int day = 1; day <= 5; day++) {
+                for (int period = 1; period <= 5; period++) {
+                    slots.add(new Slot(day, Session.MORNING, period));
+                }
+            }
+            for (int day = 1; day <= 4; day++) {
+                for (int period = 1; period <= 4; period++) {
+                    slots.add(new Slot(day, Session.AFTERNOON, period));
+                }
+            }
+        } else {
+            Session session = classroom.session();
+            for (int day = 1; day <= 6; day++) {
+                for (int period = 1; period <= 5; period++) {
+                    slots.add(new Slot(day, session, period));
+                }
+            }
+        }
+        return slots;
+    }
+
+    public static Slot fixedSlot(Classroom classroom, Kind kind) {
+        if (classroom.isBoth()) {
+            return kind == Kind.SALUTE
+                    ? new Slot(1, Session.MORNING, 1)
+                    : new Slot(5, Session.MORNING, 5);
+        }
+        return kind == Kind.SALUTE
+                ? new Slot(1, classroom.session(), 1)
+                : new Slot(6, classroom.session(), 5);
     }
 
     public Solution solve(Problem input, int seed) {
@@ -127,6 +201,9 @@ public final class TimetableSolver {
             state.add(entry);
         }
         for (Classroom classroom : input.classrooms()) {
+            if (classroomHasNoRequirements(school, classroom.id()) && entries.stream().noneMatch(e -> e.classId() == classroom.id())) {
+                continue;
+            }
             for (Kind kind : List.of(Kind.SALUTE, Kind.HOMEROOM)) {
                 Slot expected = fixedSlot(classroom, kind);
                 boolean exists = entries.stream().anyMatch(entry -> entry.classId() == classroom.id()
@@ -149,17 +226,18 @@ public final class TimetableSolver {
         return List.copyOf(found);
     }
 
+    private static boolean classroomHasNoRequirements(School school, long classId) {
+        return school.requirements.keySet().stream().noneMatch(k -> k.classId() == classId);
+    }
+
     private static int availableSlots(Occupancy state, Requirement requirement) {
         List<Long> rooms = state.school.allowedRooms(requirement);
-        Session session = state.school.classrooms.get(requirement.classId()).session();
+        Classroom classroom = state.school.classrooms.get(requirement.classId());
         int count = 0;
-        for (int day = 1; day <= 6; day++) {
-            for (int period = 1; period <= 5; period++) {
-                Slot slot = new Slot(day, session, period);
-                if (rooms.stream().anyMatch(room -> state.conflict(new Entry(requirement.classId(), requirement.subjectId(),
-                        requirement.teacherId(), room, slot, Kind.LESSON, false)) == null)) {
-                    count++;
-                }
+        for (Slot slot : allowedSlots(classroom)) {
+            if (rooms.stream().anyMatch(room -> state.conflict(new Entry(requirement.classId(), requirement.subjectId(),
+                    requirement.teacherId(), room, slot, Kind.LESSON, false)) == null)) {
+                count++;
             }
         }
         return count;
@@ -179,6 +257,9 @@ public final class TimetableSolver {
 
     private static void addFixedLessons(School school, Occupancy state) {
         for (Classroom classroom : school.classrooms.values()) {
+            if (classroomHasNoRequirements(school, classroom.id())) {
+                continue;
+            }
             for (Kind kind : List.of(Kind.SALUTE, Kind.HOMEROOM)) {
                 Slot slot = fixedSlot(classroom, kind);
                 if (state.classes.containsKey(new Use(classroom.id(), slot))) {
@@ -195,10 +276,6 @@ public final class TimetableSolver {
                 }
             }
         }
-    }
-
-    private static Slot fixedSlot(Classroom classroom, Kind kind) {
-        return kind == Kind.SALUTE ? new Slot(1, classroom.session(), 1) : new Slot(6, classroom.session(), 5);
     }
 
     private static Violation hard(String key, String message, Map<String, Object> details) {
@@ -229,7 +306,7 @@ public final class TimetableSolver {
         });
         record TeacherDay(long teacherId, int day, Session session) {
         }
-                entries.stream().filter(entry -> entry.teacherId() != null)
+        entries.stream().filter(entry -> entry.teacherId() != null)
                 .collect(Collectors.groupingBy(entry -> new TeacherDay(entry.teacherId(), entry.slot().day(), entry.slot().session()),
                         LinkedHashMap::new, Collectors.toList())).forEach((key, values) -> {
                     int first = values.stream().mapToInt(entry -> entry.slot().period()).min().orElseThrow();
@@ -260,15 +337,72 @@ public final class TimetableSolver {
                 });
         entries.stream().collect(Collectors.groupingBy(Entry::classId, LinkedHashMap::new, Collectors.toList()))
                 .forEach((classId, values) -> {
-                    int[] days = new int[6];
-                    values.forEach(entry -> days[entry.slot().day() - 1]++);
-                    int min = IntStream.of(days).min().orElseThrow();
-                    int max = IntStream.of(days).max().orElseThrow();
-                    if (max - min > 2) {
-                        result.add(soft("BALANCE_DAYS", "Số tiết chênh lệch giữa các ngày", Map.of("classId", classId, "min", min, "max", max)));
+                    Classroom classroom = school.classrooms.get(classId);
+                    if (classroom != null && classroom.isBoth()) {
+                        int[] fullDays = new int[4]; // Mon-Thu
+                        values.forEach(entry -> {
+                            int d = entry.slot().day();
+                            if (d >= 1 && d <= 4) {
+                                fullDays[d - 1]++;
+                            }
+                        });
+                        int min = IntStream.of(fullDays).min().orElseThrow();
+                        int max = IntStream.of(fullDays).max().orElseThrow();
+                        if (max - min > 2) {
+                            result.add(soft("BALANCE_DAYS", "Số tiết chênh lệch giữa các ngày Thứ 2–Thứ 5",
+                                    Map.of("classId", classId, "min", min, "max", max)));
+                        }
+                    } else {
+                        int[] days = new int[6];
+                        values.forEach(entry -> days[entry.slot().day() - 1]++);
+                        int min = IntStream.of(days).min().orElseThrow();
+                        int max = IntStream.of(days).max().orElseThrow();
+                        if (max - min > 2) {
+                            result.add(soft("BALANCE_DAYS", "Số tiết chênh lệch giữa các ngày", Map.of("classId", classId, "min", min, "max", max)));
+                        }
                     }
                 });
         return result.stream().filter(violation -> school.weight(violation.constraintKey()) > 0).toList();
+    }
+
+    private static int classLayoutPenalty(School school, List<Entry> entries) {
+        int penalty = 0;
+        record ClassSessionDay(long classId, int day, Session session) {
+        }
+        Map<ClassSessionDay, List<Integer>> byClassSession = new LinkedHashMap<>();
+        for (Entry e : entries) {
+            Classroom classroom = school.classrooms.get(e.classId());
+            if (classroom == null || !classroom.isBoth()) {
+                continue;
+            }
+            byClassSession.computeIfAbsent(new ClassSessionDay(e.classId(), e.slot().day(), e.slot().session()),
+                    ignored -> new ArrayList<>()).add(e.slot().period());
+        }
+        // Compactness inside each session (no holes starting from period 1)
+        for (var entry : byClassSession.entrySet()) {
+            List<Integer> periods = entry.getValue();
+            int maxPeriod = periods.stream().mapToInt(Integer::intValue).max().orElse(0);
+            int holes = maxPeriod - periods.size();
+            if (holes > 0) {
+                penalty += holes * 15;
+            }
+            if (entry.getKey().session() == Session.AFTERNOON && periods.size() > 3) {
+                penalty += (periods.size() - 3) * 6;
+            }
+        }
+        // Encourage every Mon-Thu afternoon to have at least 1-2 lessons so all 4 days are true full-days
+        for (Classroom classroom : school.classrooms.values()) {
+            if (!classroom.isBoth() || classroomHasNoRequirements(school, classroom.id())) {
+                continue;
+            }
+            for (int day = 1; day <= 4; day++) {
+                int afternoonCount = byClassSession.getOrDefault(new ClassSessionDay(classroom.id(), day, Session.AFTERNOON), List.of()).size();
+                if (afternoonCount == 0) {
+                    penalty += 12;
+                }
+            }
+        }
+        return penalty;
     }
 
     private static boolean consecutive(Slot first, Slot second) {
@@ -281,12 +415,20 @@ public final class TimetableSolver {
         if (movable.isEmpty()) {
             return;
         }
+        Map<Long, List<Slot>> classSlots = new LinkedHashMap<>();
+        for (Classroom c : state.school.classrooms.values()) {
+            classSlots.put(c.id(), allowedSlots(c));
+        }
         int best = cost(state);
         for (int iteration = 0; iteration < LOCAL_MOVES && best > 0; iteration++) {
             int index = random.nextInt(movable.size());
             Entry previous = movable.get(index);
+            List<Slot> slots = classSlots.get(previous.classId());
+            if (slots == null || slots.isEmpty()) {
+                continue;
+            }
             state.remove(previous);
-            var slot = new Slot(random.nextInt(1, 7), previous.slot().session(), random.nextInt(1, 6));
+            var slot = slots.get(random.nextInt(slots.size()));
             var next = new Entry(previous.classId(), previous.subjectId(), previous.teacherId(), previous.roomId(), slot, Kind.LESSON, false);
             if (state.conflict(next) == null) {
                 state.add(next);
@@ -303,8 +445,9 @@ public final class TimetableSolver {
     }
 
     private static int cost(Occupancy occupancy) {
-        return softViolations(occupancy.school, occupancy.entries).stream()
+        int soft = softViolations(occupancy.school, occupancy.entries).stream()
                 .mapToInt(violation -> occupancy.school.weight(violation.constraintKey())).sum();
+        return soft + classLayoutPenalty(occupancy.school, occupancy.entries);
     }
 
     private record Use(long resource, Slot slot) {
@@ -323,7 +466,7 @@ public final class TimetableSolver {
 
         String conflict(Entry entry) {
             var classroom = school.classrooms.get(entry.classId());
-            if (classroom == null || entry.slot().session() != classroom.session()) {
+            if (classroom == null || !isSlotAllowed(classroom, entry.slot())) {
                 return "CLASS_SESSION";
             }
             Kind fixedKind = reserved(classroom, entry.slot());
@@ -477,15 +620,12 @@ public final class TimetableSolver {
         List<Candidate> options(Requirement unit) {
             Classroom classroom = state.school.classrooms.get(unit.classId());
             var options = new ArrayList<Candidate>();
-            for (int day = 1; day <= 6; day++) {
-                for (int period = 1; period <= 5; period++) {
-                    var slot = new Slot(day, classroom.session(), period);
-                    for (Long roomId : roomOptions.get(unit)) {
-                        var entry = new Entry(unit.classId(), unit.subjectId(), unit.teacherId(), roomId, slot, Kind.LESSON, false);
-                        if (state.conflict(entry) == null) {
-                            options.add(new Candidate(entry, penalty(unit, slot), random.nextInt()));
-                            break;
-                        }
+            for (Slot slot : allowedSlots(classroom)) {
+                for (Long roomId : roomOptions.get(unit)) {
+                    var entry = new Entry(unit.classId(), unit.subjectId(), unit.teacherId(), roomId, slot, Kind.LESSON, false);
+                    if (state.conflict(entry) == null) {
+                        options.add(new Candidate(entry, penalty(unit, slot, classroom), random.nextInt()));
+                        break;
                     }
                 }
             }
@@ -493,18 +633,32 @@ public final class TimetableSolver {
             return options;
         }
 
-        private int penalty(Requirement unit, Slot slot) {
+        private int penalty(Requirement unit, Slot slot, Classroom classroom) {
             int value = 0;
             int teacherSameDay = 0;
+            int classSameSession = 0;
+            int classAfternoonTotal = 0;
+            boolean hasPrevPeriodInSession = slot.period() == 1;
             for (Entry entry : state.entries) {
-                if (entry.slot().day() == slot.day() && unit.classId() == entry.classId()) {
-                    value += state.school.weight("BALANCE_DAYS");
-                    if (entry.subjectId().equals(unit.subjectId())) {
-                        if (unit.periodsPerWeek() == 2) {
-                            value += 5 * state.school.weight("SPLIT_TWO");
+                if (unit.classId() == entry.classId()) {
+                    if (entry.slot().session() == Session.AFTERNOON) {
+                        classAfternoonTotal++;
+                    }
+                    if (entry.slot().day() == slot.day()) {
+                        value += state.school.weight("BALANCE_DAYS");
+                        if (entry.slot().session() == slot.session()) {
+                            classSameSession++;
+                            if (entry.slot().period() == slot.period() - 1) {
+                                hasPrevPeriodInSession = true;
+                            }
                         }
-                        if (unit.preferDouble() && consecutive(entry.slot(), slot)) {
-                            value -= 9 * state.school.weight("DOUBLE_PERIOD");
+                        if (entry.subjectId().equals(unit.subjectId())) {
+                            if (unit.periodsPerWeek() == 2) {
+                                value += 5 * state.school.weight("SPLIT_TWO");
+                            }
+                            if (unit.preferDouble() && consecutive(entry.slot(), slot)) {
+                                value -= 9 * state.school.weight("DOUBLE_PERIOD");
+                            }
                         }
                     }
                 }
@@ -514,6 +668,36 @@ public final class TimetableSolver {
                     }
                     if (consecutive(entry.slot(), slot)) {
                         value -= 2 * state.school.weight("TEACHER_GAP");
+                    }
+                }
+            }
+            if (classroom.isBoth()) {
+                // Keep each session compact from period 1 upwards (avoid mid-session gaps for students)
+                if (!hasPrevPeriodInSession) {
+                    value += 20 + slot.period() * 4;
+                }
+                if (slot.session() == Session.AFTERNOON) {
+                    // Spread ~8 afternoon periods nicely across Mon-Thu (2 per afternoon, periods 1-2 first)
+                    if (classSameSession == 0) {
+                        value -= 6;
+                    } else if (classSameSession == 1) {
+                        value -= 3;
+                    } else if (classSameSession >= 2) {
+                        value += 10 * (classSameSession - 1);
+                    }
+                    if (classAfternoonTotal >= 8) {
+                        value += 6;
+                    }
+                    if (slot.period() >= 4) {
+                        value += 14;
+                    }
+                } else {
+                    // Morning: encourage filling periods 1-4 on Fri so SHL at period 5 has no gap
+                    if (slot.day() == 5 && slot.period() <= 4) {
+                        value -= 3;
+                    }
+                    if (slot.period() == 5 && classSameSession < 4) {
+                        value += 12;
                     }
                 }
             }

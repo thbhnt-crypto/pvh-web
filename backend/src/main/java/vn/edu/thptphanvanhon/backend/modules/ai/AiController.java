@@ -36,6 +36,7 @@ public class AiController {
     private static final int WINDOW_SECONDS = 60;
 
     private final AiService ai;
+    private final AiContentAssistantService contentAssistant;
     private final KnowledgeService knowledge;
     private final AcademicAccess access;
     private final PublicRateLimiter limiter;
@@ -44,11 +45,25 @@ public class AiController {
     private final ContentService content;
 
     public record Question(
-            @NotBlank @Size(min = 1, max = 1000) String question,
+            @NotBlank @Size(min = 1, max = 4000) String question,
             @Positive Long studentId,
-            Boolean resetSession) {
+            Boolean resetSession,
+            @Size(max = 10) List<AiContentAssistantService.@Valid AttachmentInput> attachments,
+            Boolean forceContentDraft) {
         public Question(String question) {
-            this(question, null, false);
+            this(question, null, false, List.of(), false);
+        }
+
+        public Question(String question, Long studentId, Boolean resetSession) {
+            this(question, studentId, resetSession, List.of(), false);
+        }
+
+        public Question(
+                String question,
+                Long studentId,
+                Boolean resetSession,
+                List<AiContentAssistantService.AttachmentInput> attachments) {
+            this(question, studentId, resetSession, attachments, false);
         }
     }
 
@@ -81,7 +96,21 @@ public class AiController {
         if (session != null && p.getId() != null) {
             session.removeAttribute(sessionAttrKey(p));
         }
+        contentAssistant.discardUnpublishedDraft(p);
         return ApiResponse.ok(null);
+    }
+
+    @GetMapping("/ai/content-draft")
+    public ApiResponse<AiContentAssistantService.DraftDto> currentContentDraft(Authentication a) {
+        return ApiResponse.ok(contentAssistant.getCurrentDraft(access.principal(a)));
+    }
+
+    @PostMapping("/ai/content-draft/action")
+    public ApiResponse<AiContentAssistantService.DraftActionResponse> executeContentDraftAction(
+            @Valid @RequestBody AiContentAssistantService.DraftActionRequest req, Authentication a) {
+        UserPrincipal p = access.principal(a);
+        limiter.check("ai-content-action", "u:" + p.getId(), AUTH_RPM_PER_USER, WINDOW_SECONDS);
+        return ApiResponse.ok(contentAssistant.executeAction(req, p));
     }
 
     @PostMapping("/ai/search")
@@ -106,7 +135,8 @@ public class AiController {
             session.removeAttribute(sessionAttrKey(p));
         }
         List<AiService.SessionTurn> history = readSessionTurns(session, p);
-        AiService.Answer answer = ai.ask(q.question(), "ASK", q.studentId(), history, p);
+        AiService.Answer answer = ai.ask(
+                q.question(), "ASK", q.studentId(), history, q.attachments(), Boolean.TRUE.equals(q.forceContentDraft()), p);
         appendSessionTurn(session, p, history, q.question(), answer);
         return ApiResponse.ok(answer);
     }
@@ -114,6 +144,10 @@ public class AiController {
     @PostMapping("/public/ai/ask")
     public ApiResponse<AiService.Answer> publicAsk(@Valid @RequestBody Question q, Authentication a, HttpServletRequest r) {
         limiter.check("ai-ask-public", ClientIpResolver.resolve(r), PUBLIC_RPM_PER_IP, WINDOW_SECONDS);
+        if ((q.attachments() != null && !q.attachments().isEmpty()) || Boolean.TRUE.equals(q.forceContentDraft())) {
+            throw new AppException(HttpStatus.FORBIDDEN, "PUBLIC_ATTACHMENTS_FORBIDDEN",
+                    "Cổng công khai không hỗ trợ đính kèm tệp hoặc đăng bài");
+        }
         boolean loggedIn = principal(a) != null;
         return ApiResponse.ok(ai.askPublic(q.question(), q.studentId(), loggedIn));
     }

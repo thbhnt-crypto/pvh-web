@@ -29,6 +29,7 @@ import {
   CalendarRange,
   FileCheck2,
   FileSpreadsheet,
+  FileText,
   GraduationCap,
   Link2,
   Plus,
@@ -37,6 +38,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
+import { exportStudentReportCardPdf } from '@/features/diem/excelTransfer';
 import type { LeaveInput, LeaveRequest } from '@/types/attendance';
 import { taiKhoanHsPhApi } from './api';
 import {
@@ -89,6 +91,7 @@ export const ParentMyChildrenDashboard: React.FC<ParentMyChildrenDashboardProps>
   const [activeTab, setActiveTab] = useState<string>('leaves');
   const [leaveModalOpen, setLeaveModalOpen] = useState(false);
   const [linkModalOpen, setLinkModalOpen] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [leaveForm] = Form.useForm<LeaveInput>();
   const [linkForm] = Form.useForm<GuardianLinkRequestPayload>();
 
@@ -691,6 +694,37 @@ export const ParentMyChildrenDashboard: React.FC<ParentMyChildrenDashboardProps>
                         type="info"
                         showIcon
                         message="Chỉ hiển thị kết quả từ các sổ điểm đã được nhà trường công bố chính thức theo Thông tư 22/2021/TT-BGDĐT."
+                        action={
+                          studentId ? (
+                            <Button
+                              size="small"
+                              type="primary"
+                              icon={<FileText size={14} />}
+                              loading={exportingPdf}
+                              onClick={async () => {
+                                if (exportingPdf) return;
+                                setExportingPdf(true);
+                                try {
+                                  const { filename } = await exportStudentReportCardPdf(
+                                    studentId,
+                                    overviewQuery.data?.currentTermId ?? undefined
+                                  );
+                                  void message.success(`Đã tải phiếu báo điểm: ${filename}`);
+                                } catch (err) {
+                                  void message.error(
+                                    err instanceof Error
+                                      ? err.message
+                                      : 'Không thể xuất phiếu báo điểm PDF.'
+                                  );
+                                } finally {
+                                  setExportingPdf(false);
+                                }
+                              }}
+                            >
+                              Xuất phiếu điểm (PDF)
+                            </Button>
+                          ) : undefined
+                        }
                       />
                       {gradesQuery.error && (
                         <Alert type="error" showIcon message={(gradesQuery.error as Error).message} />

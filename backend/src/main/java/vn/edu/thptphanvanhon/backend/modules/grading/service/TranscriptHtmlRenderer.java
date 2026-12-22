@@ -73,7 +73,7 @@ public final class TranscriptHtmlRenderer {
                       </div>
                     </div>
                     <h1>HỌC BẠ TRUNG HỌC PHỔ THÔNG</h1>
-                    <div class="subtitle">(Áp dụng theo Thông tư 22/2021/TT-BGDĐT — Dữ liệu mô phỏng phục vụ đồ án)</div>
+                    <div class="subtitle">(Áp dụng theo Thông tư 22/2021/TT-BGDĐT)</div>
                     """);
             sb.append("<div class=\"meta-grid\">")
                     .append("<div><strong>Họ và tên:</strong> ").append(esc(st.fullName())).append("</div>")

@@ -72,7 +72,7 @@ app:
   public-base-url: ${PUBLIC_APP_URL:http://127.0.0.1:${FRONTEND_PORT:5173}}
   portal:
     news-sync:
-      # Tác vụ định kỳ lấy tin từ 14 + 3 nguồn ngoài (V24, CODEX-M1). Tắt trong profile test.
+      # Bật mặc định tự động quét tin từ các nguồn chính thống (song song với bài đăng qua Chatbot/CMS). Tắt bằng PORTAL_NEWS_SYNC_ENABLED=false nếu cần.
       enabled: ${PORTAL_NEWS_SYNC_ENABLED:true}
   library:
     data-dir: ${LIBRARY_DATA_DIR:../phan-van-hon-local/thu-vien-so/data}

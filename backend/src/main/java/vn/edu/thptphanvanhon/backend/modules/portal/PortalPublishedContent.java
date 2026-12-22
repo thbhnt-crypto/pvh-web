@@ -47,7 +47,7 @@ import static vn.edu.thptphanvanhon.backend.modules.portal.PortalMarkup.publishe
 
 @Service
 @Transactional(readOnly = true)
-class PortalPublishedContent {
+public class PortalPublishedContent {
 
     static final String CMS_PATH_PREFIX = "/ban-tin-truong/";
     static final long CMS_ID_OFFSET = 900_000_000L;
@@ -377,9 +377,13 @@ class PortalPublishedContent {
         return Long.toString(CMS_ID_OFFSET + postId);
     }
 
-    static String portalHref(ContentPost post) {
+    public static String portalPath(ContentPost post) {
         String slug = safeSlug(post.getSlug());
-        return SCHOOL + "ban-tin-truong/" + slug + "/ct/" + primarySectionId(post) + "/" + portalId(post.getId());
+        return CMS_PATH_PREFIX + slug + "/ct/" + primarySectionId(post) + "/" + portalId(post.getId());
+    }
+
+    static String portalHref(ContentPost post) {
+        return SCHOOL + portalPath(post).substring(1);
     }
 
     static String primarySectionId(ContentPost post) {

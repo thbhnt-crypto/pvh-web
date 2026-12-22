@@ -33,6 +33,12 @@ public class ContentService {
     private final AcademicAccess access;
     private final AuditService audit;
     private final OutboxService outbox;
+    public boolean canAuthor(UserPrincipal p) {
+        return p != null && access.global(p,"admin","principal","giao_vu","doan_truong","van_phong");
+    }
+    public boolean canReview(UserPrincipal p) {
+        return p != null && reviewer(p);
+    }
     private boolean reviewer(UserPrincipal p) { return access.global(p,"principal"); }
     private void author(UserPrincipal p) {
         if(!access.global(p,"admin","principal","giao_vu","doan_truong","van_phong")) throw new AppException(HttpStatus.FORBIDDEN,"CMS_FORBIDDEN","Tài khoản không có quyền biên tập nội dung");
@@ -146,6 +152,37 @@ public class ContentService {
         }
         var g=gallery.save(GalleryItem.builder().postId(post.getId()).fileId(r.fileId()).videoUrl(r.videoUrl()==null||r.videoUrl().isBlank()?null:r.videoUrl()).caption(r.caption().trim()).build());
         post.setRevision(post.getRevision()+1); post.setApprovedRevision(null); post.setUpdatedAt(Instant.now()); snapshot(post,p); posts.saveAndFlush(post); event(p.getId().toString(),"CONTENT_GALLERY_UPDATED",post); return galleryDto(g,false);
+    }
+    @Transactional public PostDto syncGalleryImages(Long postId,long expectedVersion,List<GalleryImageSyncItem> desired,UserPrincipal p) {
+        var post=required(posts.findForUpdate(postId)); owner(post,p); editable(post); version(expectedVersion,post.getVersion());
+        List<GalleryItem> existingImages=gallery.findByPostIdOrderByIdAsc(postId).stream().filter(g -> g.getFileId()!=null).toList();
+        Set<UUID> existingFileIds=new HashSet<>();
+        for(var g:existingImages) existingFileIds.add(g.getFileId());
+        List<GalleryImageSyncItem> normalized=new ArrayList<>();
+        Set<UUID> seen=new HashSet<>();
+        if(desired!=null) {
+            for(var item:desired) {
+                if(item==null || item.fileId()==null || !seen.add(item.fileId())) continue;
+                if(normalized.size()>=20) throw invalid("Tối đa 20 ảnh minh họa cho mỗi bài viết");
+                image(item.fileId(),existingFileIds.contains(item.fileId())?item.fileId():null,p);
+                String cap=item.caption()==null||item.caption().isBlank()?"Hình ảnh minh họa":item.caption().trim();
+                if(cap.length()>500) cap=cap.substring(0,500);
+                normalized.add(new GalleryImageSyncItem(item.fileId(),cap));
+            }
+        }
+        boolean unchanged=existingImages.size()==normalized.size();
+        for(int i=0;unchanged && i<existingImages.size();i++) {
+            var oldItem=existingImages.get(i); var newItem=normalized.get(i);
+            if(!Objects.equals(oldItem.getFileId(),newItem.fileId()) || !Objects.equals(oldItem.getCaption(),newItem.caption())) unchanged=false;
+        }
+        if(unchanged) return dto(post,true,false);
+        if(!existingImages.isEmpty()) { gallery.deleteAll(existingImages); gallery.flush(); }
+        for(var item:normalized) {
+            gallery.save(GalleryItem.builder().postId(post.getId()).fileId(item.fileId()).caption(item.caption()).build());
+        }
+        post.setRevision(post.getRevision()+1); post.setApprovedRevision(null); post.setUpdatedAt(Instant.now());
+        snapshot(post,p); posts.saveAndFlush(post); event(p.getId().toString(),"CONTENT_GALLERY_UPDATED",post);
+        return dto(post,true,false);
     }
     private GalleryDto galleryDto(GalleryItem g,boolean publicView) { return new GalleryDto(g.getId(),g.getPostId(),g.getFileId()==null?null:(publicView?"/api/v1/public/assets/":"/api/v1/files/")+g.getFileId(),g.getVideoUrl(),g.getCaption()); }
     public List<GalleryDto> publicGallery(Long postId) {

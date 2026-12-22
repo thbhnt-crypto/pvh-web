@@ -63,7 +63,7 @@ public class AcademicService {
     public TermDto termDto(Term t) { return new TermDto(t.getId(),t.getAcademicYear().getId(),t.getName(),t.getTermNumber(),t.getStartDate(),t.getEndDate(),t.isCurrent()); }
     public ClassDto classDto(ClassEntity c) { return new ClassDto(c.getId(),c.getAcademicYear().getId(),c.getName(),c.getGradeLevel(),
             c.getHomeroomTeacher()==null?null:c.getHomeroomTeacher().getId(),c.getHomeroomTeacher()==null?null:c.getHomeroomTeacher().getFullName(),
-            c.getRoomNumber(),Math.toIntExact(enrollments.countByClassEntityIdAndStatus(c.getId(),"STUDYING"))); }
+            c.getRoomNumber(),Math.toIntExact(enrollments.countByClassEntityIdAndStatus(c.getId(),"STUDYING")),c.getSession()); }
     public List<AcademicYearDto> years() { return years.findAll(Sort.by(Sort.Direction.DESC,"startDate")).stream().map(this::yearDto).toList(); }
     @Transactional public AcademicYearDto createYear(CreateAcademicYearRequest r, UserPrincipal p) {
         access.manage(p); dates(r.getStartDate(),r.getEndDate());
@@ -123,6 +123,15 @@ public class AcademicService {
         var c=id==null?ClassEntity.builder().academicYear(y).build():required(classes.findById(id));
         if (!c.getAcademicYear().getId().equals(y.getId())) throw invalid("Không đổi năm học của lớp đang có hồ sơ");
         c.setName(r.getName().trim()); c.setGradeLevel(r.getGradeLevel()); c.setRoomNumber(r.getRoomNumber());
+        if (r.getSession() != null && !r.getSession().isBlank()) {
+            String normalizedSession = r.getSession().trim().toUpperCase(Locale.ROOT);
+            if (!Set.of("MORNING", "AFTERNOON", "BOTH").contains(normalizedSession)) {
+                throw invalid("Buổi học chỉ nhận MORNING, AFTERNOON hoặc BOTH");
+            }
+            c.setSession(normalizedSession);
+        } else if (id == null) {
+            c.setSession("BOTH");
+        }
         c.setHomeroomTeacher(r.getHomeroomTeacherId()==null?null:teacher(r.getHomeroomTeacherId())); c.setUpdatedAt(Instant.now());
         c=classes.save(c); event(p,"CLASS_SAVED",c.getId()); return classDto(c);
     }

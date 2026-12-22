@@ -1,0 +1,171 @@
+﻿{
+    "checkedAt":  "2026-12-08T20:17:42+07:00",
+    "baseUrl":  "http://127.0.0.1:5173",
+    "chromePath":  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "playwrightMcpOk":  true,
+    "totalAccounts":  16,
+    "passed":  16,
+    "failed":  0,
+    "accounts":  [
+                     {
+                         "username":  "cb0046",
+                         "role":  "Giao vu (Trong tam)",
+                         "scenarios":  "S01..S11",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Huá»³nh Há»¯u Báº£o",
+                         "roles":  "giao_vu",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0043",
+                         "role":  "Hieu truong (BGH)",
+                         "scenarios":  "S12",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Äá» KhÃ¡nh Chi",
+                         "roles":  "hieu_truong",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0044",
+                         "role":  "Pho Hieu truong (BGH)",
+                         "scenarios":  "Doi chieu BGH",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "VÃµ HoÃ ng Nam",
+                         "roles":  "pho_hieu_truong",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0037",
+                         "role":  "GV Bo mon (thuan)",
+                         "scenarios":  "S13",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Há» Thá» HÆ°Æ¡ng",
+                         "roles":  "teacher, gv_bomon",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0033",
+                         "role":  "GV Chu nhiem 12A1",
+                         "scenarios":  "S14",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Nguyá»\u0085n Há»ng Tháº£o",
+                         "roles":  "to_pho, teacher, gv_bomon, gv_chunhiem",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0001",
+                         "role":  "To truong Toan + TVTL",
+                         "scenarios":  "S15",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Äá» Ngá»c Anh",
+                         "roles":  "to_truong, teacher, gv_bomon, gv_chunhiem, tu_van_tam_ly",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0039",
+                         "role":  "To pho chuyen mon",
+                         "scenarios":  "Doi chieu to",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "VÃµ Báº£o HÃ ",
+                         "roles":  "to_pho, teacher, gv_bomon",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0047",
+                         "role":  "Van phong",
+                         "scenarios":  "S16",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Nguyá»\u0085n Há»ng Vy",
+                         "roles":  "van_phong",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0050",
+                         "role":  "Ke toan",
+                         "scenarios":  "S17",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Pháº¡m VÄn HÃ¹ng",
+                         "roles":  "ke_toan",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0051",
+                         "role":  "Nhan vien Y te",
+                         "scenarios":  "S17",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Mai KhÃ¡nh Anh",
+                         "roles":  "y_te",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0049",
+                         "role":  "Thu thu",
+                         "scenarios":  "S18",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Huá»³nh Thanh Tháº£o",
+                         "roles":  "thu_thu",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "cb0052",
+                         "role":  "Giam thi",
+                         "scenarios":  "S18",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Tráº§n Äá»©c Äáº¡t",
+                         "roles":  "giam_thi",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "doan_truong",
+                         "role":  "Bi thu Doan truong",
+                         "scenarios":  "S18",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Äáº·ng HoÃ ng Nam",
+                         "roles":  "doan_truong",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "0900033901",
+                         "role":  "Phu huynh (2 con)",
+                         "scenarios":  "S19",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Mai Thanh My",
+                         "roles":  "guardian",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "DS-HS-0350",
+                         "role":  "Hoc sinh (12A1)",
+                         "scenarios":  "S19",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Tráº§n Minh HÆ°Æ¡ng",
+                         "roles":  "student",
+                         "note":  ""
+                     },
+                     {
+                         "username":  "admin",
+                         "role":  "Admin ky thuat",
+                         "scenarios":  "S20",
+                         "status":  "PASS",
+                         "httpCode":  200,
+                         "displayName":  "Quáº£n trá» há» thá»ng",
+                         "roles":  "admin",
+                         "note":  ""
+                     }
+                 ]
+}

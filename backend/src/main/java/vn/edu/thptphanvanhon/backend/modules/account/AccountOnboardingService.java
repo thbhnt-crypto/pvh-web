@@ -297,7 +297,7 @@ public class AccountOnboardingService {
             guardianId = ensureGuardianProfile(parentUserId, request.relationship());
         } else {
             String effectiveEmail = (request.email() == null || request.email().isBlank())
-                    ? phone + "@parent.demo.invalid"
+                    ? phone + "@phuhuynh.thptphanvanhon.edu.vn"
                     : request.email().trim().toLowerCase(Locale.ROOT);
             Integer emailExists = jdbc.queryForObject(
                     "SELECT count(*) FROM users WHERE LOWER(email) = LOWER(?)", Integer.class, effectiveEmail);
@@ -398,7 +398,7 @@ public class AccountOnboardingService {
         if (!existing.isEmpty()) {
             parentUserId = ((Number) existing.getFirst().get("id")).longValue();
         } else {
-            String effectiveEmail = chooseUniqueEmail(cleanEmail, phone + "@parent.demo.invalid");
+            String effectiveEmail = chooseUniqueEmail(cleanEmail, phone + "@phuhuynh.thptphanvanhon.edu.vn");
             String randomPwHash = passwordEncoder.encode(UUID.randomUUID().toString() + "!Aa1");
             parentUserId = jdbc.queryForObject("""
                     INSERT INTO users(username, email, password_hash, full_name, phone, status, must_change_password)

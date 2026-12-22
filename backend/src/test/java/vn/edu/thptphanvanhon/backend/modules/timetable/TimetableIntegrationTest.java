@@ -361,5 +361,20 @@ class TimetableIntegrationTest extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"version\":0}"))
                 .andExpect(status().isConflict());
+
+        // (e) Xóa phiên bản nháp: GV bị chặn (403), không được xóa bản PUBLISHED (409), Giáo vụ xóa bản DRAFT thành công (200 -> 404)
+        long v5Id = v5BusyAllWeek.get("versionId").asLong();
+        mvc.perform(delete("/api/v1/timetable/versions/{id}", v5Id)
+                        .with(user(pTeacher)).with(csrf()))
+                .andExpect(status().isForbidden());
+        mvc.perform(delete("/api/v1/timetable/versions/{id}", v2Id)
+                        .with(user(pGiaoVu)).with(csrf()))
+                .andExpect(status().isConflict());
+        mvc.perform(delete("/api/v1/timetable/versions/{id}", v5Id)
+                        .with(user(pGiaoVu)).with(csrf()))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/v1/timetable/versions/{id}", v5Id)
+                        .with(user(pGiaoVu)))
+                .andExpect(status().isNotFound());
     }
 }

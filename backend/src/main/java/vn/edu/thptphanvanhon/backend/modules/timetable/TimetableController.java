@@ -13,6 +13,7 @@ import vn.edu.thptphanvanhon.backend.modules.academic.service.AcademicAccess;
 import vn.edu.thptphanvanhon.backend.modules.timetable.TimetableDtos.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Validated
 @RestController
@@ -55,6 +56,14 @@ public class TimetableController {
     public ApiResponse<List<ConstraintDto>> updateConstraints(
             @Valid @RequestBody UpdateConstraintsInput r, Authentication a) {
         return ApiResponse.ok(service.updateConstraints(r, p(a)));
+    }
+
+    @PutMapping("/classes/{classId}/session")
+    public ApiResponse<ClassConfigDto> updateClassSession(
+            @PathVariable @Positive Long classId,
+            @Valid @RequestBody UpdateClassSessionInput r,
+            Authentication a) {
+        return ApiResponse.ok(service.updateClassSession(classId, r, p(a)));
     }
 
     @GetMapping("/versions")
@@ -110,6 +119,14 @@ public class TimetableController {
             @Valid @RequestBody VersionActionInput r,
             Authentication a) {
         return ApiResponse.ok(service.publishVersion(versionId, r, p(a)));
+    }
+
+    @DeleteMapping("/versions/{versionId}")
+    public ApiResponse<Map<String, Long>> deleteVersion(
+            @PathVariable @Positive Long versionId,
+            Authentication a) {
+        service.deleteVersion(versionId, p(a));
+        return ApiResponse.ok(Map.of("deletedId", versionId));
     }
 
     @GetMapping("/me")

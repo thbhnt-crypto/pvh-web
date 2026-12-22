@@ -406,7 +406,7 @@ public class AccountManagementService {
             throw new AppException(HttpStatus.CONFLICT, "DUPLICATE_PHONE",
                     "Số điện thoại " + phone + " đã tồn tại trên hệ thống.");
         }
-        String email = onboarding.chooseUniqueEmail(blankToNull(req.email()), phone + "@parent.demo.invalid");
+        String email = onboarding.chooseUniqueEmail(blankToNull(req.email()), phone + "@phuhuynh.thptphanvanhon.edu.vn");
         String rel = AccountOnboardingService.normalizeRelation(req.relationship());
         String pwHash = passwordEncoder.encode(UUID.randomUUID().toString() + "!Aa1");
 

@@ -18,10 +18,11 @@ import {
   message,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { Award, CheckCircle2, FileCheck2, FileSpreadsheet, Printer } from 'lucide-react';
+import { Award, CheckCircle2, FileCheck2, FileSpreadsheet, FileText, Printer } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { diemApi } from './api';
+import { exportStudentReportCardPdf } from './excelTransfer';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -60,9 +61,22 @@ const TranscriptYearSection: React.FC<{
   onSign: (yearItem: TranscriptYear) => void;
   signing: boolean;
   onExportYear: (academicYearId: number) => void;
-}> = ({ yearItem, componentTerm, onSign, signing, onExportYear }) => {
+  onExportReportCardPdf: (termId?: number) => void;
+  exportingPdf: boolean;
+}> = ({
+  yearItem,
+  componentTerm,
+  onSign,
+  signing,
+  onExportYear,
+  onExportReportCardPdf,
+  exportingPdf,
+}) => {
   const hk1Summary = yearItem.terms.find((t) => t.termNumber === 1);
   const hk2Summary = yearItem.terms.find((t) => t.termNumber === 2);
+  const activeComponentTermId =
+    (componentTerm === 2 ? hk2Summary?.termId : hk1Summary?.termId) ??
+    yearItem.terms[0]?.termId;
   const visibleSubjects = yearItem.subjects.filter((r) => r.subjectId !== 'CHUYEN_DE');
   const maxTxCols = Math.max(
     4,
@@ -286,13 +300,23 @@ const TranscriptYearSection: React.FC<{
             </Popconfirm>
           )}
           {yearItem.permissions.canExport && (
-            <Button
-              size="small"
-              icon={<Printer size={14} />}
-              onClick={() => onExportYear(yearItem.academicYearId)}
-            >
-              In A4 năm này
-            </Button>
+            <>
+              <Button
+                size="small"
+                icon={<FileText size={14} />}
+                loading={exportingPdf}
+                onClick={() => onExportReportCardPdf(activeComponentTermId)}
+              >
+                Phiếu điểm HK{componentTerm} (PDF)
+              </Button>
+              <Button
+                size="small"
+                icon={<Printer size={14} />}
+                onClick={() => onExportYear(yearItem.academicYearId)}
+              >
+                In A4 năm này
+              </Button>
+            </>
           )}
         </Space>
       }
@@ -548,6 +572,22 @@ export const StudentTranscriptPage: React.FC = () => {
     }
   };
 
+  const [exportingPdf, setExportingPdf] = useState(false);
+
+  const handleExportReportCardPdf = async (termId?: number) => {
+    if (!effectiveStudentId || exportingPdf) return;
+    setExportingPdf(true);
+    setActionError(null);
+    try {
+      const { filename } = await exportStudentReportCardPdf(effectiveStudentId, termId);
+      void message.success(`Đã xuất phiếu báo điểm: ${filename}`);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'Không thể xuất phiếu báo điểm PDF.');
+    } finally {
+      setExportingPdf(false);
+    }
+  };
+
   return (
     <Space
       className="pvh-transcript-page"
@@ -797,6 +837,8 @@ export const StudentTranscriptPage: React.FC = () => {
                       onSign={(item) => signMutation.mutate(item)}
                       signing={signMutation.isPending}
                       onExportYear={(yearId) => exportMutation.mutate(yearId)}
+                      onExportReportCardPdf={(tid) => void handleExportReportCardPdf(tid)}
+                      exportingPdf={exportingPdf}
                     />
                   ))}
                 </div>
@@ -812,6 +854,8 @@ export const StudentTranscriptPage: React.FC = () => {
                   onSign={(item) => signMutation.mutate(item)}
                   signing={signMutation.isPending}
                   onExportYear={(yearId) => exportMutation.mutate(yearId)}
+                  onExportReportCardPdf={(tid) => void handleExportReportCardPdf(tid)}
+                  exportingPdf={exportingPdf}
                 />
               ),
             })),

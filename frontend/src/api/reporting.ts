@@ -22,7 +22,17 @@ export const reportingApi = {
   saveWorkload: (teacherId: number, academicYearId: number, values: { targetPeriods: number; minutesPerPeriod: number; version: number }) => apiClient.put(`/principal/teachers/${teacherId}/workload-target`, values, { params: { academicYearId } }),
   clearWorkload: (teacherId: number, academicYearId: number, version: number) => apiClient.delete(`/principal/teachers/${teacherId}/workload-target`, { params: { academicYearId, version } }),
   audit: (page: number, action?: string, resourceType?: string) => apiClient.getPaginated<Audit>('/admin/audit-logs', { params: { page, action: action || undefined, resourceType: resourceType || undefined } }),
-  stats: () => apiClient.get<{ totalVisits: number; todayVisits: number; activeVisitors: number | null; onlineCounterAvailable: boolean }>('/public/site-stats'),
+  stats: () => apiClient.get<{
+    totalVisits: number;
+    todayVisits: number;
+    activeVisitors: number | null;
+    onlineCounterAvailable: boolean;
+    yesterdayVisits?: number;
+    thisWeekVisits?: number;
+    lastWeekVisits?: number;
+    thisMonthVisits?: number;
+    lastMonthVisits?: number;
+  }>('/public/site-stats'),
   hit: () => apiClient.post('/public/site-stats/hit'),
 };
 export const metricLabels: Record<string, string> = {

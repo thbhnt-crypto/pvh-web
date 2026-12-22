@@ -85,7 +85,12 @@ public class SecurityConfig {
                 // một lần + giới hạn tần suất (CODEX-M1), không dùng CSRF token.
                 // Quy ước: /api/v1/portal/** CHỈ chứa API đọc công khai + POST /questions; các method khác phải
                 // tới MVC để trả 405 giống bản Node, nên miễn CSRF cho cả nhánh này (không có handler ghi nào khác).
-                .ignoringRequestMatchers("/api/v1/portal/**", "/api/v1/library/chat")
+                .ignoringRequestMatchers(
+                    "/api/v1/portal/**",
+                    "/api/v1/library/chat",
+                    "/api/v1/public/site-stats/hit",
+                    "/api/v1/public/site-stats/leave"
+                )
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
@@ -136,7 +141,7 @@ public class SecurityConfig {
                     "/api/v1/library/history"
                 ).permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/library/chat").permitAll()
-                .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/public/admin-requests","/api/v1/public/admin-request-files","/api/v1/public/site-stats/hit","/api/v1/public/ai/ask","/api/v1/public/ai/search","/api/v1/public/ai/route").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/v1/public/admin-requests","/api/v1/public/admin-request-files","/api/v1/public/site-stats/hit","/api/v1/public/site-stats/leave","/api/v1/public/ai/ask","/api/v1/public/ai/search","/api/v1/public/ai/route").permitAll()
                 .requestMatchers(
                     "/api/v1/auth/csrf",
                     "/api/v1/auth/login",

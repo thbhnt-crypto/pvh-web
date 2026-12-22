@@ -16,4 +16,6 @@ public interface ContentPostRepository extends JpaRepository<ContentPost,Long>,J
     Optional<ContentPost> findByIdWithCategory(@Param("id") Long id);
     @Query("select max(p.updatedAt) from ContentPost p")
     Instant findLatestUpdatedAt();
+    boolean existsBySlug(String slug);
+    boolean existsBySlugAndIdNot(String slug, Long id);
 }

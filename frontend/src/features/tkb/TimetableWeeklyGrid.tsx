@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Button, Empty, Form, Modal, Select, Space, Switch, Tag, Tooltip, Typography } from 'antd';
-import { ArrowRightLeft, Lock, Unlock } from 'lucide-react';
+import { Button, Empty, Form, Modal, Select, Space, Switch, Tooltip, Typography } from 'antd';
+import { ArrowRightLeft, Lock, MapPin, Sun, Sunset, Unlock } from 'lucide-react';
 import type {
   MoveTimetableEntryPayload,
+  TimetableClassSession,
   TimetableEntryItem,
   TimetablePeriod,
   TimetableRoomItem,
@@ -12,10 +13,8 @@ import {
   DAY_OF_WEEK_LABELS,
   TIMETABLE_DAYS,
   TIMETABLE_PERIOD_NUMBERS,
-  getLessonKindColor,
-  getSessionColor,
   getSessionLabel,
-  getSubjectColor,
+  getSubjectCardPalette,
 } from './labels';
 
 export interface TimetableWeeklyGridProps {
@@ -23,6 +22,7 @@ export interface TimetableWeeklyGridProps {
   entries: TimetableEntryItem[];
   rooms?: TimetableRoomItem[];
   viewMode: 'CLASS' | 'TEACHER' | 'ROOM' | 'PERSONAL';
+  classSession?: TimetableClassSession;
   editable?: boolean;
   currentVersionNumber?: number;
   loading?: boolean;
@@ -47,6 +47,7 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
   entries,
   rooms = [],
   viewMode,
+  classSession,
   editable = false,
   currentVersionNumber = 1,
   loading = false,
@@ -68,15 +69,29 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
     return <Empty description="Chưa có tiết học nào trong phạm vi hoặc phiên bản đang chọn." />;
   }
 
-  const hasMorning = entries.some((e) => e.session === 'MORNING') || periods.some((p) => p.session === 'MORNING');
+  const hasMorning =
+    entries.some((e) => e.session === 'MORNING') ||
+    ((editable || entries.length === 0) &&
+      (viewMode === 'CLASS'
+        ? classSession === 'MORNING' || classSession === 'BOTH' || !classSession
+        : periods.some((p) => p.session === 'MORNING')));
   const hasAfternoon =
     entries.some((e) => e.session === 'AFTERNOON') ||
-    (viewMode !== 'CLASS' && periods.some((p) => p.session === 'AFTERNOON'));
+    ((editable || entries.length === 0) &&
+      (viewMode === 'CLASS'
+        ? classSession === 'AFTERNOON' || classSession === 'BOTH'
+        : periods.some((p) => p.session === 'AFTERNOON')));
 
   const activeSessions: TimetableSession[] = [];
   if (hasMorning) activeSessions.push('MORNING');
   if (hasAfternoon) activeSessions.push('AFTERNOON');
   if (activeSessions.length === 0) activeSessions.push('MORNING');
+
+  const hasSaturdayEntries = entries.some((e) => e.dayOfWeek === 6);
+  const allowSaturdayWhenEditing =
+    editable && (classSession === 'MORNING' || classSession === 'AFTERNOON');
+  const visibleDays: readonly number[] =
+    hasSaturdayEntries || allowSaturdayWhenEditing ? TIMETABLE_DAYS : [1, 2, 3, 4, 5];
 
   const getPeriodTimeLabel = (session: TimetableSession, periodNo: number): string => {
     const found = periods.find((p) => p.session === session && p.periodNo === periodNo);
@@ -145,20 +160,7 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
   const renderEntryCard = (item: TimetableEntryItem) => {
     const isFixed = item.kind !== 'LESSON';
     const canDrag = editable && !isFixed && !loading;
-    const borderColor = isFixed
-      ? item.kind === 'SALUTE'
-        ? '#FCA5A5'
-        : '#FCD34D'
-      : item.isLocked
-        ? '#2563EB'
-        : '#CBD5E1';
-    const bgColor = isFixed
-      ? item.kind === 'SALUTE'
-        ? '#FEF2F2'
-        : '#FFFBEB'
-      : item.isLocked
-        ? '#EFF6FF'
-        : '#F8FAFC';
+    const palette = getSubjectCardPalette(item.subjectId, item.kind);
 
     return (
       <div
@@ -176,10 +178,10 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
           setDragOverSlot(null);
         }}
         style={{
-          border: `1px solid ${borderColor}`,
-          backgroundColor: bgColor,
-          borderRadius: 6,
-          padding: '6px 8px',
+          backgroundColor: palette.bg,
+          borderLeft: `3.5px solid ${palette.accent}`,
+          borderRadius: 10,
+          padding: '8px 10px',
           width: '100%',
           maxWidth: '100%',
           minWidth: 0,
@@ -187,73 +189,86 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
           overflowWrap: 'break-word',
           cursor: canDrag ? 'grab' : 'default',
           opacity: draggingId === item.id ? 0.55 : 1,
-          fontSize: 12,
-          lineHeight: 1.35,
+          fontSize: 12.5,
+          lineHeight: 1.4,
+          boxShadow: item.isLocked && !isFixed ? `inset 0 0 0 1px ${palette.accent}55` : 'none',
         }}
       >
         <div
           style={{
             display: 'flex',
-            flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'flex-start',
-            gap: 4,
+            gap: 6,
             minWidth: 0,
           }}
         >
-          <Tag
+          <span
             className="tkb-subject-tag"
-            color={isFixed ? getLessonKindColor(item.kind) : getSubjectColor(item.subjectId)}
             style={{
-              margin: 0,
-              fontSize: 11,
-              fontWeight: 600,
+              fontSize: 13.5,
+              fontWeight: 700,
+              color: palette.title,
               whiteSpace: 'normal',
               wordBreak: 'break-word',
               overflowWrap: 'break-word',
-              lineHeight: 1.35,
-              padding: '2px 7px',
-              maxWidth: '100%',
-              height: 'auto',
+              lineHeight: 1.3,
+              minWidth: 0,
             }}
           >
             {item.subjectName}
-          </Tag>
-          {item.isLocked && !isFixed && (
-            <Tooltip title="Tiết đã khóa — không bị xếp đè khi chạy lại thuật toán">
-              <Tag color="blue" style={{ margin: 0, fontSize: 10, padding: '0 4px', flexShrink: 0 }}>
-                <Lock size={10} style={{ verticalAlign: 'middle', marginRight: 2 }} />
-                Khóa
-              </Tag>
+          </span>
+          {(isFixed || item.isLocked) && (
+            <Tooltip
+              title={
+                isFixed
+                  ? 'Tiết cố định theo quy định nhà trường'
+                  : 'Tiết đã khóa — không bị xếp đè khi chạy lại thuật toán'
+              }
+            >
+              <Lock
+                size={13}
+                color={isFixed ? '#64748B' : palette.title}
+                style={{ flexShrink: 0, marginTop: 2 }}
+              />
             </Tooltip>
           )}
         </div>
 
-        <div style={{ marginTop: 4, color: '#334155', minWidth: 0, overflowWrap: 'break-word' }}>
+        <div style={{ marginTop: 3, color: '#334155', minWidth: 0, overflowWrap: 'break-word' }}>
           {viewMode !== 'CLASS' && (
-            <div>
-              Lớp: <strong>{item.className}</strong>
-            </div>
+            <div style={{ fontWeight: 600, color: '#1E293B' }}>Lớp {item.className}</div>
           )}
           {viewMode !== 'TEACHER' && item.teacherName && (
-            <div style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-              GV: {item.teacherName}
+            <div style={{ overflowWrap: 'break-word', wordBreak: 'break-word', fontSize: 12.5 }}>
+              {item.teacherName}
             </div>
           )}
           {viewMode !== 'ROOM' && item.roomName && (
-            <div style={{ color: '#64748B', fontSize: 11, overflowWrap: 'break-word' }}>
-              Phòng: {item.roomName}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                color: '#64748B',
+                fontSize: 12,
+                marginTop: 2,
+                overflowWrap: 'break-word',
+              }}
+            >
+              <MapPin size={12} style={{ flexShrink: 0 }} />
+              <span>{item.roomName}</span>
             </div>
           )}
         </div>
 
         {canDrag && (
-          <Space className="tkb-entry-actions" size={4} wrap style={{ marginTop: 4 }}>
+          <Space className="tkb-entry-actions" size={8} wrap style={{ marginTop: 6 }}>
             <Button
               size="small"
               type="link"
               aria-label={`Chuyển tiết ${item.subjectName} ${DAY_OF_WEEK_LABELS[item.dayOfWeek]} tiết ${item.periodNo}`}
-              style={{ padding: 0, height: 20, fontSize: 11 }}
+              style={{ padding: 0, height: 18, fontSize: 11.5, color: palette.title }}
               icon={<ArrowRightLeft size={11} />}
               onClick={() => handleOpenMoveModal(item)}
             >
@@ -263,11 +278,11 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
               size="small"
               type="link"
               aria-label={item.isLocked ? `Bỏ khóa tiết ${item.subjectName}` : `Khóa tiết ${item.subjectName}`}
-              style={{ padding: 0, height: 20, fontSize: 11 }}
+              style={{ padding: 0, height: 18, fontSize: 11.5, color: '#475569' }}
               icon={item.isLocked ? <Unlock size={11} /> : <Lock size={11} />}
               onClick={() => void handleToggleLock(item)}
             >
-              {item.isLocked ? 'Bỏ khóa' : 'Khóa tiết'}
+              {item.isLocked ? 'Mở khóa' : 'Khóa'}
             </Button>
           </Space>
         )}
@@ -279,51 +294,62 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
     <div className="tkb-weekly-wrapper" style={{ width: '100%', minWidth: 0 }}>
       {/* Lưới tuần cho máy tính */}
       <div className="tkb-desktop-grid" style={{ overflowX: 'auto' }}>
-        {activeSessions.map((session) => (
-          <div key={session} style={{ marginBottom: 20 }}>
-            <div style={{ marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Tag color={getSessionColor(session)} style={{ fontWeight: 600 }}>
-                {getSessionLabel(session)}
-              </Tag>
-              {editable && (
-                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                  Kéo thả thẻ tiết học sang ô khác hoặc bấm &ldquo;Đổi ô&rdquo; để chỉnh tay (tự động khóa tiết và kiểm trùng tức thì).
-                </Typography.Text>
-              )}
-            </div>
-
+        {activeSessions.map((session, sessionIdx) => {
+          const isAfternoon = session === 'AFTERNOON';
+          const periodOffset = isAfternoon ? 5 : 0;
+          return (
             <table
+              key={session}
               style={{
                 width: '100%',
-                minWidth: 780,
+                minWidth: visibleDays.length === 5 ? 700 : 820,
                 borderCollapse: 'collapse',
                 tableLayout: 'fixed',
-                border: '1px solid #E2E8F0',
+                borderTop: sessionIdx > 0 ? '1px solid #E2E8F0' : 'none',
                 background: '#FFFFFF',
               }}
             >
               <thead>
-                <tr style={{ backgroundColor: '#F1F5F9' }}>
+                <tr style={{ backgroundColor: '#F8FAFC' }}>
                   <th
                     style={{
-                      width: 100,
-                      padding: '8px 6px',
-                      border: '1px solid #E2E8F0',
-                      color: '#173B5B',
-                      fontSize: 12,
+                      width: 122,
+                      padding: '13px 10px',
+                      borderRight: '1px solid #E2E8F0',
+                      borderBottom: '1px solid #E2E8F0',
+                      color: '#334155',
+                      fontSize: 13,
+                      fontWeight: 600,
                       whiteSpace: 'nowrap',
+                      textAlign: 'center',
                     }}
                   >
-                    Tiết / Giờ
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                      }}
+                    >
+                      {isAfternoon ? (
+                        <Sunset size={15} color="#6366F1" />
+                      ) : (
+                        <Sun size={15} color="#F59E0B" />
+                      )}
+                      <span>{getSessionLabel(session)}</span>
+                    </span>
                   </th>
-                  {TIMETABLE_DAYS.map((day) => (
+                  {visibleDays.map((day, idx) => (
                     <th
                       key={day}
                       style={{
-                        padding: '8px 6px',
-                        border: '1px solid #E2E8F0',
-                        color: '#173B5B',
-                        fontSize: 13,
+                        padding: '13px 8px',
+                        borderRight: idx < visibleDays.length - 1 ? '1px solid #E2E8F0' : 'none',
+                        borderBottom: '1px solid #E2E8F0',
+                        color: '#1E293B',
+                        fontSize: 13.5,
+                        fontWeight: 600,
                         textAlign: 'center',
                       }}
                     >
@@ -338,19 +364,22 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
                     <th
                       scope="row"
                       style={{
-                        padding: '8px 6px',
-                        border: '1px solid #E2E8F0',
-                        backgroundColor: '#F8FAFC',
+                        padding: '12px 8px',
+                        borderRight: '1px solid #E2E8F0',
+                        borderBottom: '1px solid #F1F5F9',
+                        backgroundColor: '#FFFFFF',
                         textAlign: 'center',
                         verticalAlign: 'middle',
                       }}
                     >
-                      <div style={{ fontWeight: 700, color: '#173B5B', fontSize: 12 }}>Tiết {periodNo}</div>
-                      <div style={{ fontSize: 11, color: '#64748B', fontWeight: 400 }}>
+                      <div style={{ fontWeight: 700, color: '#0F172A', fontSize: 13.5 }}>
+                        Tiết {periodNo + periodOffset}
+                      </div>
+                      <div style={{ fontSize: 11.5, color: '#64748B', fontWeight: 400, marginTop: 2 }}>
                         {getPeriodTimeLabel(session, periodNo)}
                       </div>
                     </th>
-                    {TIMETABLE_DAYS.map((day) => {
+                    {visibleDays.map((day, idx) => {
                       const slotKey = `${session}:${periodNo}:${day}`;
                       const cellItems = slotEntriesMap.get(slotKey) ?? [];
                       const isDragOver = dragOverSlot === slotKey;
@@ -373,15 +402,16 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
                             void handleDropOnSlot(session, periodNo, day);
                           }}
                           style={{
-                            padding: 6,
-                            border: '1px solid #E2E8F0',
+                            padding: 7,
+                            borderRight: idx < visibleDays.length - 1 ? '1px solid #F1F5F9' : 'none',
+                            borderBottom: '1px solid #F1F5F9',
                             verticalAlign: 'top',
-                            height: 76,
+                            height: 86,
                             backgroundColor: isDragOver ? '#DBEAFE' : '#FFFFFF',
                             transition: 'background-color 0.12s ease',
                           }}
                         >
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
                             {cellItems.map(renderEntryCard)}
                           </div>
                         </td>
@@ -391,13 +421,13 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
                 ))}
               </tbody>
             </table>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Bố cục thẻ theo ngày cho màn hình di động (không tràn ngang 390px) */}
       <div className="tkb-mobile-cards">
-        {TIMETABLE_DAYS.map((day) => {
+        {visibleDays.map((day) => {
           const dayEntries = entries
             .filter((e) => e.dayOfWeek === day)
             .sort((a, b) => {
@@ -474,7 +504,7 @@ export const TimetableWeeklyGrid: React.FC<TimetableWeeklyGridProps> = ({
           <Form.Item name="dayOfWeek" label="Ngày trong tuần" rules={[{ required: true }]}>
             <Select
               aria-label="Chọn ngày chuyển tiết"
-              options={TIMETABLE_DAYS.map((d) => ({ value: d, label: DAY_OF_WEEK_LABELS[d] }))}
+              options={visibleDays.map((d) => ({ value: d, label: DAY_OF_WEEK_LABELS[d] }))}
             />
           </Form.Item>
           <Form.Item name="session" label="Buổi học" rules={[{ required: true }]}>

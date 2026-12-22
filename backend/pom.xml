@@ -25,6 +25,7 @@
         <minio.version>8.5.17</minio.version>
         <jjwt.version>0.12.6</jjwt.version>
         <poi.version>5.4.0</poi.version>
+        <openpdf.version>2.0.3</openpdf.version>
     </properties>
 
     <dependencies>
@@ -108,6 +109,13 @@
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
             <version>${poi.version}</version>
+        </dependency>
+
+        <!-- OpenPDF for Student Report Card PDF Export -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>${openpdf.version}</version>
         </dependency>
 
         <!-- Developer Tools -->

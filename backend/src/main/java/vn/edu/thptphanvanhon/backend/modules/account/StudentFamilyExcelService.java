@@ -105,11 +105,11 @@ public class StudentFamilyExcelService {
             }
             String[][] samples = {
                     {"", "Nguyễn", "Minh", "Khôi", "15/05/2011", "Nam", "Kinh", "Xã Bà Điểm, TP.HCM",
-                            "Nguyễn Văn Bình", "0900880001", "binh.ph@demo.example.test",
-                            "Lê Thị Mai", "0900880002", "mai.ph@demo.example.test", "", "", ""},
+                            "Nguyễn Văn Bình", "0900880001", "binh.ph@thptphanvanhon.edu.vn",
+                            "Lê Thị Mai", "0900880002", "mai.ph@thptphanvanhon.edu.vn", "", "", ""},
                     {"", "Nguyễn", "Ngọc", "Hân", "22/08/2011", "Nữ", "Kinh", "Xã Bà Điểm, TP.HCM",
-                            "Nguyễn Văn Bình", "0900880001", "binh.ph@demo.example.test",
-                            "Lê Thị Mai", "0900880002", "mai.ph@demo.example.test", "", "", ""}
+                            "Nguyễn Văn Bình", "0900880001", "binh.ph@thptphanvanhon.edu.vn",
+                            "Lê Thị Mai", "0900880002", "mai.ph@thptphanvanhon.edu.vn", "", "", ""}
             };
             for (int i = 0; i < samples.length; i++) {
                 Row r = guide.createRow(4 + i);

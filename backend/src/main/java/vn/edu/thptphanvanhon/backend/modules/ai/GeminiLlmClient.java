@@ -50,6 +50,31 @@ public class GeminiLlmClient {
 
     public record ChatTurn(String question, String answer) {}
 
+    public record ArticleCategoryContext(String id, String name) {}
+
+    public record ArticleAttachmentContext(String fileId, String fileName, String role, String caption) {}
+
+    public record DraftGalleryProposal(String fileId, String caption) {}
+
+    public record ArticleDraftProposal(
+            String action,
+            String title,
+            String summary,
+            String content,
+            String categoryId,
+            String channel,
+            String urgency,
+            Boolean isFeatured,
+            String scheduledAtIso,
+            String coverFileId,
+            List<DraftGalleryProposal> gallery,
+            String assistantReply) {}
+
+    public record ArticleDraftOutcome(
+            Optional<ArticleDraftProposal> proposal,
+            boolean dailyLimitReached,
+            String model) {}
+
     private final ObjectMapper mapper;
     private final HttpClient httpClient;
 
@@ -355,6 +380,209 @@ public class GeminiLlmClient {
         return out;
     }
 
+    /**
+     * Sinh hoặc chỉnh sửa bản nháp bài viết CMS có cấu trúc JSON.
+     * - Chặn tuyệt đối mã HS, mã CB, CCCD 12 số (không gửi sang LLM).
+     * - Tự động thay SĐT / Email công vụ thành placeholder [SDT_i], [EMAIL_i] trước khi gửi và khôi phục sạch trong kết quả.
+     */
+    public ArticleDraftOutcome generateOrEditArticleDraft(
+            String userRequest,
+            String currentDraftJson,
+            List<ArticleCategoryContext> activeCategories,
+            List<ArticleAttachmentContext> newAttachments,
+            boolean canPublishDirectly,
+            String currentVnDateTimeIso,
+            List<ChatTurn> history) {
+        if (!isConfigured() || userRequest == null || userRequest.isBlank()) {
+            return new ArticleDraftOutcome(Optional.empty(), false, activeModel());
+        }
+        StringBuilder attRawBuf = new StringBuilder();
+        if (newAttachments != null && !newAttachments.isEmpty()) {
+            for (ArticleAttachmentContext att : newAttachments) {
+                attRawBuf.append("- fileId=").append(att.fileId())
+                        .append(", fileName=").append(att.fileName() == null ? "" : att.fileName())
+                        .append(", role=").append(att.role() == null ? "AUTO" : att.role())
+                        .append(", caption=").append(att.caption() == null ? "" : att.caption())
+                        .append('\n');
+            }
+        }
+        String attRaw = attRawBuf.toString();
+        String sep = "\n<<<PVH_DRAFT_SEP>>>\n";
+        String combinedWithSep = userRequest + sep + (currentDraftJson == null ? "" : currentDraftJson) + sep + attRaw;
+
+        // Tạm tách các UUID kỹ thuật (fileId/coverFileId) để tránh khớp nhầm regex 12 số CCCD hoặc SĐT trên chuỗi hex UUID
+        Map<String, String> uuidTokens = new LinkedHashMap<>();
+        String uuidProtected = protectUuids(combinedWithSep, uuidTokens);
+
+        if (AiTextUtils.containsStrictPersonalIdentifier(uuidProtected)) {
+            log.warn("Blocked LLM article drafting because strict personal identifier (student/staff code or CCCD) was present");
+            return new ArticleDraftOutcome(Optional.empty(), false, activeModel());
+        }
+
+        // Mask SĐT & Email công vụ trên toàn bộ yêu cầu + bản nháp hiện tại + chú thích/tên tệp ảnh để khôi phục nguyên vẹn sau khi LLM trả lời
+        AiTextUtils.MaskedContacts masked = AiTextUtils.maskContactsForLlm(uuidProtected);
+        if (AiTextUtils.containsSensitiveIdentifier(masked.maskedText())) {
+            log.warn("Blocked LLM article drafting because sensitive identifier remained after contact masking");
+            return new ArticleDraftOutcome(Optional.empty(), false, activeModel());
+        }
+        String restoredUuids = restoreTokens(masked.maskedText(), uuidTokens);
+        String[] split = restoredUuids.split(java.util.regex.Pattern.quote(sep), -1);
+        String maskedRequest = split.length > 0 ? split[0] : "";
+        String maskedDraft = split.length > 1 ? split[1] : "";
+        String maskedAttachments = split.length > 2 ? split[2] : "";
+
+        StringBuilder catBuf = new StringBuilder();
+        if (activeCategories != null) {
+            for (ArticleCategoryContext cat : activeCategories) {
+                catBuf.append("- ").append(cat.id()).append(": ").append(cat.name()).append('\n');
+            }
+        }
+
+        String systemPrompt = """
+                Bạn là Trợ lý biên tập nội dung chính thức của Trường THPT Phan Văn Hớn (TP. Hồ Chí Minh).
+                Nhiệm vụ: dựa trên yêu cầu của cán bộ, bản nháp hiện tại (nếu có) và danh sách ảnh đính kèm mới (nếu có), hãy tạo hoặc chỉnh sửa bài viết chuẩn mực giáo dục và CHỈ trả về DUY NHẤT một đối tượng JSON hợp lệ (KHÔNG kèm markdown ```json hay giải thích ngoài JSON).
+
+                CẤU TRÚC JSON BẮT BUỘC:
+                {
+                  "action": "DRAFT_EDIT | SAVE_DRAFT | SUBMIT_REVIEW | PUBLISH_NOW | SCHEDULE_PUBLISH | DISCARD",
+                  "title": "Tiêu đề tiếng Việt chuẩn mực, súc tích (tối đa 200 ký tự)",
+                  "summary": "Tóm tắt 1-2 câu rõ ý (tối đa 2000 ký tự)",
+                  "content": "Nội dung bài viết Markdown chuẩn (chỉ dùng ##, ###, **in đậm**, *in nghiêng*, - gạch đầu dòng, > trích dẫn; KHÔNG dùng HTML hay LaTeX)",
+                  "categoryId": "CHỈ chọn 1 mã từ DANH MỤC HOẠT ĐỘNG",
+                  "channel": "ARTICLE | ANNOUNCEMENT | DEPARTMENT_FEED | CULTURE",
+                  "urgency": "NORMAL | URGENT | CRITICAL",
+                  "isFeatured": false,
+                  "scheduledAtIso": "yyyy-MM-dd'T'HH:mm:ss+07:00 hoặc null",
+                  "coverFileId": "UUID ảnh bìa từ bản nháp/ảnh mới hoặc null",
+                  "gallery": [{"fileId": "UUID", "caption": "Chú thích tiếng Việt ngắn gọn"}],
+                  "assistantReply": "Phản hồi tiếng Việt thân thiện, ngắn gọn thông báo đã làm gì và gợi ý bước tiếp theo"
+                }
+
+                QUY TẮC BẮT BUỘC:
+                1. Khi CHỈNH SỬA bản nháp hiện có: chỉ sửa đúng phần người dùng yêu cầu, GIỮ NGUYÊN toàn bộ nội dung, metadata và ảnh chưa được yêu cầu thay đổi.
+                2. TUYỆT ĐỐI KHÔNG tự bịa UUID ảnh. Chỉ dùng đúng fileId có trong bản nháp hiện tại hoặc danh sách ẢNH ĐÍNH KÈM MỚI.
+                3. Quyền xuất bản hiện tại của người dùng: %s.
+                   - Nếu người dùng KHÔNG có quyền xuất bản trực tiếp, TUYỆT ĐỐI không đặt action là PUBLISH_NOW hay SCHEDULE_PUBLISH (hãy dùng SUBMIT_REVIEW khi người dùng muốn đăng/gửi duyệt).
+                   - Mặc định luôn đặt action = "DRAFT_EDIT" để người dùng rà lại Thẻ xem trước trước khi xuất bản; CHỈ đặt PUBLISH_NOW / SCHEDULE_PUBLISH / SUBMIT_REVIEW khi người dùng đang xác nhận đăng trên bản nháp đã có HOẶC ghi rõ "không cần hỏi lại" / "không cần xác nhận".
+                4. GIỮ NGUYÊN chính xác các placeholder như [SDT_1], [EMAIL_1] nếu có trong yêu cầu/bản nháp (không tự xóa hoặc thay đổi).
+                5. Thời điểm hiện tại tại Việt Nam (Asia/Ho_Chi_Minh): %s. Hãy tính chính xác scheduledAtIso theo múi giờ +07:00 nếu người dùng có hẹn giờ đăng.
+                """.formatted(
+                canPublishDirectly ? "Ban Giám hiệu (được đăng ngay / hẹn giờ)" : "Biên tập viên CMS (cần gửi BGH duyệt)",
+                currentVnDateTimeIso) + "\n" + NO_LATEX_RULE;
+
+        String userPrompt = "DANH MỤC HOẠT ĐỘNG:\n" + catBuf
+                + "\nBẢN NHÁP HIỆN TẠI (JSON, rỗng nếu tạo bài mới):\n" + (maskedDraft.isBlank() ? "(chưa có)" : maskedDraft)
+                + "\n\nẢNH ĐÍNH KÈM MỚI TRONG LƯỢT NÀY:\n" + (maskedAttachments.isBlank() ? "(không có)" : maskedAttachments)
+                + "\nYÊU CẦU MỚI NHẤT CỦA NGƯỜI DÙNG:\n" + maskedRequest;
+
+        LlmOutcome rawOut = invokeActiveProvider(systemPrompt, userPrompt, history, true, 4096);
+        if (rawOut.text().isEmpty()) {
+            return new ArticleDraftOutcome(Optional.empty(), rawOut.dailyLimitReached(), rawOut.model());
+        }
+        try {
+            String jsonText = extractJsonObject(rawOut.text().get());
+            if (jsonText.isBlank()) {
+                log.warn("LLM article draft response did not contain a valid JSON object; falling back to local builder");
+                return new ArticleDraftOutcome(Optional.empty(), rawOut.dailyLimitReached(), rawOut.model());
+            }
+            JsonNode node = mapper.readTree(jsonText);
+            if (!node.isObject()) {
+                return new ArticleDraftOutcome(Optional.empty(), rawOut.dailyLimitReached(), rawOut.model());
+            }
+            Map<String, String> placeholders = masked.placeholders();
+            String action = textOrNull(node.get("action"));
+            String title = sanitizePlainDisplay(AiTextUtils.restoreMaskedContacts(textOrNull(node.get("title")), placeholders));
+            String summary = sanitizePlainDisplay(AiTextUtils.restoreMaskedContacts(textOrNull(node.get("summary")), placeholders));
+            String content = sanitizePlainDisplay(AiTextUtils.restoreMaskedContacts(textOrNull(node.get("content")), placeholders));
+            String categoryId = textOrNull(node.get("categoryId"));
+            String channel = textOrNull(node.get("channel"));
+            String urgency = textOrNull(node.get("urgency"));
+            Boolean isFeatured = node.has("isFeatured") && node.get("isFeatured").isBoolean()
+                    ? node.get("isFeatured").asBoolean()
+                    : null;
+            String scheduledAtIso = textOrNull(node.get("scheduledAtIso"));
+            String coverFileId = textOrNull(node.get("coverFileId"));
+            List<DraftGalleryProposal> galleryList = null;
+            JsonNode gNode = node.get("gallery");
+            if (gNode != null && gNode.isArray()) {
+                galleryList = new ArrayList<>();
+                for (JsonNode item : gNode) {
+                    String fid = textOrNull(item.get("fileId"));
+                    String cap = sanitizePlainDisplay(AiTextUtils.restoreMaskedContacts(textOrNull(item.get("caption")), placeholders));
+                    if (fid != null && !fid.isBlank()) {
+                        galleryList.add(new DraftGalleryProposal(fid.trim(), cap == null ? "" : cap));
+                    }
+                }
+            }
+            String assistantReply = sanitizePlainDisplay(AiTextUtils.restoreMaskedContacts(textOrNull(node.get("assistantReply")), placeholders));
+            ArticleDraftProposal proposal = new ArticleDraftProposal(
+                    action,
+                    title.isBlank() ? null : title,
+                    summary.isBlank() ? null : summary,
+                    content.isBlank() ? null : content,
+                    categoryId,
+                    channel,
+                    urgency,
+                    isFeatured,
+                    scheduledAtIso,
+                    coverFileId,
+                    galleryList == null ? null : List.copyOf(galleryList),
+                    assistantReply.isBlank() ? null : assistantReply);
+            return new ArticleDraftOutcome(Optional.of(proposal), rawOut.dailyLimitReached(), rawOut.model());
+        } catch (Exception ex) {
+            log.warn("Could not parse LLM article draft JSON ({}); falling back to local builder", ex.getClass().getSimpleName());
+            return new ArticleDraftOutcome(Optional.empty(), rawOut.dailyLimitReached(), rawOut.model());
+        }
+    }
+
+    private static final java.util.regex.Pattern UUID_PATTERN = java.util.regex.Pattern.compile(
+            "\\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\b");
+
+    private static String protectUuids(String raw, Map<String, String> tokens) {
+        if (raw == null || raw.isEmpty()) return "";
+        java.util.regex.Matcher m = UUID_PATTERN.matcher(raw);
+        StringBuilder sb = new StringBuilder();
+        int idx = 1;
+        while (m.find()) {
+            String token = "PVHUUIDTOKEN" + (idx++) + "END";
+            tokens.put(token, m.group());
+            m.appendReplacement(sb, token);
+        }
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    private static String restoreTokens(String raw, Map<String, String> tokens) {
+        if (raw == null || raw.isEmpty() || tokens.isEmpty()) return raw == null ? "" : raw;
+        String out = raw;
+        for (Map.Entry<String, String> entry : tokens.entrySet()) {
+            out = out.replace(entry.getKey(), entry.getValue());
+        }
+        return out;
+    }
+
+    private static String extractJsonObject(String raw) {
+        if (raw == null) return "";
+        String s = raw.trim();
+        if (s.startsWith("```")) {
+            s = s.replaceFirst("^```(?:json)?\\s*", "").replaceFirst("\\s*```$", "").trim();
+        }
+        int start = s.indexOf('{');
+        int end = s.lastIndexOf('}');
+        if (start < 0 || end <= start) {
+            return "";
+        }
+        return s.substring(start, end + 1);
+    }
+
+    private static String textOrNull(JsonNode node) {
+        if (node == null || node.isNull() || node.isMissingNode()) {
+            return null;
+        }
+        String v = node.asString("").trim();
+        return v.isEmpty() || "null".equalsIgnoreCase(v) ? null : v;
+    }
+
     private boolean tryAcquireDailySlot() {
         synchronized (quotaLock) {
             LocalDate today = LocalDate.now(AiTextUtils.VN_ZONE);
@@ -398,6 +626,11 @@ public class GeminiLlmClient {
     }
 
     private LlmOutcome invokeActiveProvider(String systemPrompt, String userPrompt, List<ChatTurn> history) {
+        return invokeActiveProvider(systemPrompt, userPrompt, history, false, DEFAULT_MAX_OUTPUT_TOKENS);
+    }
+
+    private LlmOutcome invokeActiveProvider(
+            String systemPrompt, String userPrompt, List<ChatTurn> history, boolean jsonMode, int maxOutputTokens) {
         String act = activeProvider();
         String mdl = activeModel();
         if (!tryAcquireDailySlot()) {
@@ -407,9 +640,9 @@ public class GeminiLlmClient {
         List<ChatTurn> cleanHistory = sanitizeHistory(history);
         try {
             Optional<String> out = switch (act) {
-                case "anthropic" -> callAnthropic(systemPrompt, userPrompt, cleanHistory);
-                case "openai" -> callOpenAi(systemPrompt, userPrompt, cleanHistory);
-                default -> callGemini(systemPrompt, userPrompt, cleanHistory);
+                case "anthropic" -> callAnthropic(systemPrompt, userPrompt, cleanHistory, maxOutputTokens);
+                case "openai" -> callOpenAi(systemPrompt, userPrompt, cleanHistory, jsonMode, maxOutputTokens);
+                default -> callGemini(systemPrompt, userPrompt, cleanHistory, jsonMode, maxOutputTokens);
             };
             return new LlmOutcome(out, false, mdl);
         } catch (InterruptedException ex) {
@@ -422,7 +655,8 @@ public class GeminiLlmClient {
         }
     }
 
-    private Optional<String> callGemini(String systemPrompt, String userPrompt, List<ChatTurn> history) throws Exception {
+    private Optional<String> callGemini(
+            String systemPrompt, String userPrompt, List<ChatTurn> history, boolean jsonMode, int maxOutputTokens) throws Exception {
         if (geminiApiKey.isEmpty()) {
             return Optional.empty();
         }
@@ -436,13 +670,17 @@ public class GeminiLlmClient {
         }
         contents.add(Map.of("role", "user", "parts", List.of(Map.of("text", userPrompt))));
 
+        Map<String, Object> generationConfig = new LinkedHashMap<>();
+        generationConfig.put("temperature", 0.2);
+        generationConfig.put("maxOutputTokens", maxOutputTokens);
+        if (jsonMode) {
+            generationConfig.put("responseMimeType", "application/json");
+        }
+
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))));
         body.put("contents", contents);
-        body.put("generationConfig", Map.of(
-                "temperature", 0.2,
-                "maxOutputTokens", DEFAULT_MAX_OUTPUT_TOKENS
-        ));
+        body.put("generationConfig", generationConfig);
 
         byte[] payload = mapper.writeValueAsBytes(body);
         HttpRequest req = HttpRequest.newBuilder(uri)
@@ -489,7 +727,8 @@ public class GeminiLlmClient {
         return sb.isEmpty() ? Optional.empty() : Optional.of(sb.toString());
     }
 
-    private Optional<String> callAnthropic(String systemPrompt, String userPrompt, List<ChatTurn> history) throws Exception {
+    private Optional<String> callAnthropic(
+            String systemPrompt, String userPrompt, List<ChatTurn> history, int maxOutputTokens) throws Exception {
         if (anthropicApiKey.isEmpty()) {
             return Optional.empty();
         }
@@ -505,7 +744,7 @@ public class GeminiLlmClient {
 
         Map<String, Object> body = Map.of(
                 "model", anthropicModel,
-                "max_tokens", DEFAULT_MAX_OUTPUT_TOKENS,
+                "max_tokens", maxOutputTokens,
                 "system", systemPrompt,
                 "messages", messages
         );
@@ -532,7 +771,8 @@ public class GeminiLlmClient {
         return text.isEmpty() ? Optional.empty() : Optional.of(text);
     }
 
-    private Optional<String> callOpenAi(String systemPrompt, String userPrompt, List<ChatTurn> history) throws Exception {
+    private Optional<String> callOpenAi(
+            String systemPrompt, String userPrompt, List<ChatTurn> history, boolean jsonMode, int maxOutputTokens) throws Exception {
         if (openaiApiKey.isEmpty()) {
             return Optional.empty();
         }
@@ -547,12 +787,14 @@ public class GeminiLlmClient {
         }
         messages.add(Map.of("role", "user", "content", userPrompt));
 
-        Map<String, Object> body = Map.of(
-                "model", openaiModel,
-                "temperature", 0.2,
-                "max_tokens", DEFAULT_MAX_OUTPUT_TOKENS,
-                "messages", messages
-        );
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("model", openaiModel);
+        body.put("temperature", 0.2);
+        body.put("max_tokens", maxOutputTokens);
+        body.put("messages", messages);
+        if (jsonMode) {
+            body.put("response_format", Map.of("type", "json_object"));
+        }
         HttpRequest req = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(19))
                 .header("Content-Type", "application/json")

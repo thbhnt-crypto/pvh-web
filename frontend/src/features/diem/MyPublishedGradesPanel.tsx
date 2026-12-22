@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Alert, Button, Card, Descriptions, Select, Space, Table, Tag, Typography } from 'antd';
+import { Alert, Button, Card, Descriptions, Select, Space, Table, Tag, Typography, message } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { FileSpreadsheet } from 'lucide-react';
+import { FileSpreadsheet, FileText } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import { academicApi } from '@/api/academic';
 import { diemApi } from './api';
+import { exportStudentReportCardPdf } from './excelTransfer';
 import {
   COMMENT_GRADE_COLORS,
   COMMENT_GRADE_LABELS,
@@ -87,6 +88,7 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
   const effectiveStudentId = selectedStudentId ?? studentOptions[0]?.value;
 
   const [selectedTermNum, setSelectedTermNum] = useState<1 | 2>(1);
+  const [exportingPdf, setExportingPdf] = useState(false);
 
   const resultsQuery = useQuery({
     queryKey: ['diem', 'student-results', effectiveStudentId, academicYearId, user?.id],
@@ -256,11 +258,37 @@ export const MyPublishedGradesPanel: React.FC<MyPublishedGradesPanelProps> = ({
           </Space>
 
           {effectiveStudentId && (
-            <Link to={`/portal/hoc-ba/${effectiveStudentId}`}>
-              <Button type="primary" ghost icon={<FileSpreadsheet size={15} />}>
-                Mở Học bạ 3 năm & In PDF
+            <Space wrap>
+              <Button
+                type="primary"
+                icon={<FileText size={15} />}
+                loading={exportingPdf}
+                onClick={async () => {
+                  if (exportingPdf) return;
+                  setExportingPdf(true);
+                  try {
+                    const { filename } = await exportStudentReportCardPdf(
+                      effectiveStudentId,
+                      activeTermSummary?.termId
+                    );
+                    void message.success(`Đã tải phiếu báo điểm: ${filename}`);
+                  } catch (err) {
+                    void message.error(
+                      err instanceof Error ? err.message : 'Không thể xuất phiếu báo điểm PDF.'
+                    );
+                  } finally {
+                    setExportingPdf(false);
+                  }
+                }}
+              >
+                Xuất phiếu điểm HK{selectedTermNum} (PDF)
               </Button>
-            </Link>
+              <Link to={`/portal/hoc-ba/${effectiveStudentId}`}>
+                <Button type="primary" ghost icon={<FileSpreadsheet size={15} />}>
+                  Mở Học bạ 3 năm & In PDF
+                </Button>
+              </Link>
+            </Space>
           )}
         </div>
 

@@ -1,9 +1,14 @@
 import { apiClient } from '@/api/client';
 import { authApi } from '@/api/auth';
+import { attendanceApi } from '@/api/attendance';
 import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
 import type {
   AiAnswerResponse,
+  AiAttachmentInput,
+  AiContentDraftDto,
+  AiDraftActionRequest,
+  AiDraftActionResponse,
   AiRoleGroup,
   AiSuggestionsResponse,
   AiToolMode,
@@ -31,6 +36,7 @@ export const AI_ANSWER_MODE_LABELS: Record<string, string> = {
   LLM_GEMINI: 'Trợ lý thông minh (Gemini)',
   LLM_GENERATED: 'Tổng hợp có nguồn kiểm chứng',
   TEMPLATE_TOOL: 'Công cụ biên tập nhà trường',
+  CONTENT_ASSISTANT: 'Trợ lý biên tập & đăng bài',
   DEMO_EXCERPT: 'Trích đoạn hướng dẫn nhà trường',
   SEARCH: 'Trích đoạn tài liệu nhà trường',
   POLICY: 'Quy tắc phân quyền & bảo mật',
@@ -51,6 +57,10 @@ const FRIENDLY_ERROR_BY_CODE: Record<string, string> = {
     'Trợ lý đang tạm bận xử lý. Vui lòng thử lại sau giây lát hoặc chọn một câu hỏi gợi ý bên trên.',
   AI_TOOL_FORBIDDEN:
     'Công cụ này chỉ dành cho Ban Giám hiệu, Giáo vụ hoặc Văn phòng nhà trường.',
+  CMS_FORBIDDEN:
+    'Tài khoản hiện tại không có quyền biên tập hoặc tự xuất bản bài viết lên cổng thông tin.',
+  PUBLIC_ATTACHMENTS_FORBIDDEN:
+    'Cổng công khai không hỗ trợ đính kèm hình ảnh hoặc đăng bài viết.',
   RATE_LIMITED:
     'Bạn gửi câu hỏi quá nhanh. Vui lòng chờ ít giây rồi gửi tiếp.',
   TOO_MANY_REQUESTS:
@@ -219,6 +229,37 @@ export function normalizeCitationHref(rawUrl: string | null | undefined): string
   return `/${trimmed}`;
 }
 
+const CMS_AUTHOR_ROLES = [
+  'admin',
+  'principal',
+  'hieu_truong',
+  'pho_hieu_truong',
+  'giao_vu',
+  'doan_truong',
+  'van_phong',
+];
+const CMS_PUBLISHER_ROLES = ['principal', 'hieu_truong', 'pho_hieu_truong'];
+
+export function hasCmsAutoPostPermission(
+  user: Principal | null | undefined,
+  publicView = false
+): boolean {
+  if (publicView || !user) return false;
+  return (user.grants ?? []).some(
+    (g) => g.scopeType === 'GLOBAL' && g.scopeId === '*' && CMS_AUTHOR_ROLES.includes(g.roleId)
+  );
+}
+
+export function hasCmsDirectPublishPermission(
+  user: Principal | null | undefined,
+  publicView = false
+): boolean {
+  if (publicView || !user) return false;
+  return (user.grants ?? []).some(
+    (g) => g.scopeType === 'GLOBAL' && g.scopeId === '*' && CMS_PUBLISHER_ROLES.includes(g.roleId)
+  );
+}
+
 export function formatTurnBadgeLabel(ans: AiAnswerResponse): { text: string; color: string } {
   if (ans.refused) {
     const statusText = (ans.status && AI_STATUS_LABELS[ans.status]) || 'Lưu ý phạm vi hỗ trợ';
@@ -228,9 +269,11 @@ export function formatTurnBadgeLabel(ans: AiAnswerResponse): { text: string; col
     const color =
       ans.answerMode === 'PERSONAL_DATA'
         ? 'green'
-        : ans.answerMode === 'LLM_GEMINI' || ans.answerMode === 'LLM_GENERATED'
-          ? 'purple'
-          : 'blue';
+        : ans.answerMode === 'CONTENT_ASSISTANT'
+          ? 'geekblue'
+          : ans.answerMode === 'LLM_GEMINI' || ans.answerMode === 'LLM_GENERATED'
+            ? 'purple'
+            : 'blue';
     return { text: AI_ANSWER_MODE_LABELS[ans.answerMode], color };
   }
   if (ans.tier === 1) {
@@ -266,6 +309,7 @@ export const schoolAiApi = {
         suggestions: resolvedSuggestions,
         capabilities: data?.capabilities,
         sessionTurns: Array.isArray(data?.sessionTurns) ? data.sessionTurns : [],
+        contentDraft: data?.contentDraft ?? null,
       };
     } catch {
       return {
@@ -274,6 +318,7 @@ export const schoolAiApi = {
         disclaimer: AI_PRIVACY_DISCLAIMER,
         suggestions: fallback.suggestions,
         sessionTurns: [],
+        contentDraft: null,
       };
     }
   },
@@ -284,6 +329,8 @@ export const schoolAiApi = {
       studentId?: number | null;
       resetSession?: boolean;
       mode?: AiToolMode;
+      attachments?: AiAttachmentInput[];
+      forceContentDraft?: boolean;
     },
     opts: { publicView?: boolean; isAuthenticated?: boolean } = {}
   ): Promise<AiAnswerResponse> {
@@ -295,17 +342,25 @@ export const schoolAiApi = {
 
     const mode = params.mode ?? 'ask';
     const usePublic = Boolean(opts.publicView || !opts.isAuthenticated);
-    const endpoint = usePublic ? `/public/ai/${mode}` : `/ai/${mode}`;
+    const isDraftPostMode = mode === 'draft-post' && !usePublic;
+    const effectiveMode = isDraftPostMode ? 'ask' : mode;
+    const endpoint = usePublic ? `/public/ai/${effectiveMode}` : `/ai/${effectiveMode}`;
 
     const body: Record<string, unknown> = {
       question: params.question.trim(),
     };
-    if (mode === 'ask') {
+    if (effectiveMode === 'ask') {
       if (params.studentId != null) {
         body.studentId = params.studentId;
       }
       if (params.resetSession) {
         body.resetSession = true;
+      }
+      if (!usePublic && Array.isArray(params.attachments) && params.attachments.length > 0) {
+        body.attachments = params.attachments;
+      }
+      if (!usePublic && (isDraftPostMode || params.forceContentDraft)) {
+        body.forceContentDraft = true;
       }
     }
 
@@ -328,6 +383,41 @@ export const schoolAiApi = {
       disclaimer: raw?.disclaimer || AI_PRIVACY_DISCLAIMER,
       structuredData: raw?.structuredData ?? null,
       suggestedQuestions: Array.isArray(raw?.suggestedQuestions) ? raw.suggestedQuestions : [],
+      contentDraft: raw?.contentDraft ?? null,
+    };
+  },
+
+  async getContentDraft(): Promise<AiContentDraftDto | null> {
+    return apiClient.get<AiContentDraftDto | null>('/ai/content-draft');
+  },
+
+  async runContentDraftAction(req: AiDraftActionRequest): Promise<AiDraftActionResponse> {
+    try {
+      await authApi.getCsrf();
+    } catch {
+      // ignore prefetch failure
+    }
+    return apiClient.post<AiDraftActionResponse>('/ai/content-draft/action', req);
+  },
+
+  async uploadChatImage(file: File): Promise<{ id: string; originalName: string; contentType: string }> {
+    const allowed = ['image/png', 'image/jpeg'];
+    if (!allowed.includes(file.type)) {
+      throw new Error('Chỉ hỗ trợ ảnh định dạng PNG hoặc JPEG.');
+    }
+    if (file.size <= 0 || file.size > 10 * 1024 * 1024) {
+      throw new Error('Dung lượng ảnh tối đa 10 MB.');
+    }
+    try {
+      await authApi.getCsrf();
+    } catch {
+      // ignore prefetch failure
+    }
+    const uploaded = await attendanceApi.upload(file);
+    return {
+      id: uploaded.id,
+      originalName: uploaded.name || file.name || 'image.png',
+      contentType: uploaded.contentType || file.type,
     };
   },
 

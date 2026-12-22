@@ -36,7 +36,7 @@ class SdoReportService {
     private static final String PERIODS="""
             SELECT p.*,y.name AS year_name FROM sdo_reporting_periods p JOIN academic_years y ON y.id=p.academic_year_id
             """;
-    private static final String EXCLUDED="Loại lớp DEMO-12A1 và DEMO-12A2 vì là lớp fixture kiểm thử, không thuộc bộ lớp trường mô phỏng.";
+    private static final String EXCLUDED="Số liệu tổng hợp từ danh sách học sinh đang học và đã tốt nghiệp trong năm học.";
 
     record Input(Long yearId,String title,String kind,LocalDate asOfDate) {}
     record Version(Long version) {}

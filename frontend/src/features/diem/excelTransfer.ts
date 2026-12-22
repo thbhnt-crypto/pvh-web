@@ -512,3 +512,64 @@ export function exportLibraryStatisticsExcel() {
     'thong-ke-thu-vien.xlsx'
   );
 }
+
+export async function downloadPdfFile(
+  path: string,
+  params?: Record<string, string | number | boolean | undefined | null>,
+  fallbackFilename = 'phieu-bao-diem.pdf'
+): Promise<{ filename: string; sizeBytes: number }> {
+  const url = buildQueryUrl(path, params);
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: 'GET',
+      credentials: 'include',
+      headers: {
+        Accept: 'application/pdf, application/octet-stream, application/json',
+      },
+    });
+  } catch {
+    throw new ApiError(0, 'Không thể kết nối tới máy chủ để tải tệp PDF.');
+  }
+
+  if (!res.ok) {
+    throw await parseErrorResponse(res, 'Không thể tải tệp PDF từ máy chủ.');
+  }
+
+  const blob = await res.blob();
+  const filename = parseContentDispositionFilename(
+    res.headers.get('content-disposition'),
+    fallbackFilename
+  );
+
+  const objectUrl = URL.createObjectURL(blob);
+  try {
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  }
+
+  return { filename, sizeBytes: blob.size };
+}
+
+export function exportStudentReportCardPdf(studentId: number, termId?: number) {
+  return downloadPdfFile(
+    `/grading/students/${studentId}/report-card/pdf`,
+    termId != null ? { termId } : undefined,
+    `Phieu-bao-diem-HS-${studentId}.pdf`
+  );
+}
+
+export function exportClassReportCardsPdf(classId: number, termId?: number) {
+  return downloadPdfFile(
+    `/grading/classes/${classId}/report-cards/pdf`,
+    termId != null ? { termId } : undefined,
+    `Phieu-bao-diem-lop-${classId}.pdf`
+  );
+}

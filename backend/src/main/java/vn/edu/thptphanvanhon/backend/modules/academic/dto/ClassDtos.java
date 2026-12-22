@@ -21,6 +21,12 @@ public class ClassDtos {
         private String homeroomTeacherName;
         private String roomNumber;
         private int studentCount;
+        private String session;
+
+        public ClassDto(Long id, Long academicYearId, String name, int gradeLevel,
+                        Long homeroomTeacherId, String homeroomTeacherName, String roomNumber, int studentCount) {
+            this(id, academicYearId, name, gradeLevel, homeroomTeacherId, homeroomTeacherName, roomNumber, studentCount, "BOTH");
+        }
     }
 
     @Data
@@ -40,6 +46,11 @@ public class ClassDtos {
 
         private Long homeroomTeacherId;
         private String roomNumber;
+        private String session;
+
+        public CreateClassRequest(Long academicYearId, String name, int gradeLevel, Long homeroomTeacherId, String roomNumber) {
+            this(academicYearId, name, gradeLevel, homeroomTeacherId, roomNumber, null);
+        }
     }
 
     @Data

@@ -111,17 +111,22 @@ final class AdmissionApiSource implements AdmissionSource {
     record SourceResponse(List<Applicant> applications) {}
 
     static List<Applicant> sample() {
+        List<String> lastNames = List.of("Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Võ", "Đặng", "Bùi");
         List<String> firstNames = List.of("An", "Linh", "Huy", "Hà", "Bảo", "Nhi", "Khang", "Mai");
+        List<String> schools = List.of(
+                "THCS Phan Công Hớn", "THCS Nguyễn Ảnh Thủ", "THCS Xuân Thới Thượng", "THCS Bà Điểm",
+                "THCS Đông Thạnh", "THCS Trung Mỹ Tây 1", "THCS Lý Chính Thắng 1", "THCS Tân Xuân");
         var sample = new ArrayList<Applicant>();
         for (int i = 1; i <= 180; i++) {
             BigDecimal math = BigDecimal.valueOf(60L + i % 39, 1);
             BigDecimal lit = BigDecimal.valueOf(59L + (i * 3) % 39, 1);
             BigDecimal lang = BigDecimal.valueOf(60L + (i * 7) % 39, 1);
-            sample.add(new Applicant("DEMO27-" + String.format("%04d", i), "27" + String.format("%04d", i),
-                    "Học sinh mô phỏng " + firstNames.get((i - 1) % firstNames.size()) + " " + i,
+            String fullName = lastNames.get((i - 1) % lastNames.size()) + " Minh " + firstNames.get((i - 1) % firstNames.size()) + " " + i;
+            sample.add(new Applicant("TS27-" + String.format("%04d", i), "27" + String.format("%04d", i),
+                    fullName,
                     LocalDate.of(2012, 1 + i % 12, 1 + i % 28), i % 2 == 0 ? "FEMALE" : "MALE",
-                    "Kinh", "THCS Mô phỏng " + (1 + i % 8), math, lit, lang, math.add(lit).add(lang),
-                    1 + i % 3, null, "ph-m10-2027-" + i + "@example.test", null));
+                    "Kinh", schools.get(i % schools.size()), math, lit, lang, math.add(lit).add(lang),
+                    1 + i % 3, null, "ph-m10-2027-" + i + "@thptphanvanhon.edu.vn", null));
         }
         return List.copyOf(sample);
     }

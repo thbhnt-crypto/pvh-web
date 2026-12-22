@@ -53,8 +53,22 @@ public class PortalNewsStore {
                 String.class);
     }
 
+    List<String> enabledKeys() {
+        return jdbc.queryForList("SELECT key FROM news_sources WHERE enabled ORDER BY consumer DESC, key", String.class);
+    }
+
+    boolean existsSource(String key) {
+        Integer count = jdbc.queryForObject("SELECT COUNT(*) FROM news_sources WHERE key = ?", Integer.class, key);
+        return count != null && count > 0;
+    }
+
     boolean lockIfDue(String key) {
         return !jdbc.queryForList("SELECT key FROM news_sources WHERE key = ? AND " + DUE + " FOR UPDATE SKIP LOCKED",
+                String.class, key).isEmpty();
+    }
+
+    boolean lockForManualSync(String key) {
+        return !jdbc.queryForList("SELECT key FROM news_sources WHERE key = ? FOR UPDATE SKIP LOCKED",
                 String.class, key).isEmpty();
     }
 
@@ -69,32 +83,49 @@ public class PortalNewsStore {
         return jdbc.queryForObject("INSERT INTO news_sync_runs(source_key) VALUES (?) RETURNING id", Long.class, key);
     }
 
+    private static final int MAX_URL_LEN = 1024;
+    private static final int MAX_TITLE_LEN = 500;
+    private static final int MAX_SUMMARY_LEN = 2000;
+    private static final int MAX_DATE_LEN = 40;
+    private static final int MAX_META_LEN = 80;
+    private static final int MAX_ERROR_LEN = 500;
+    private static final java.util.Set<String> VALID_COVER_SOURCES = java.util.Set.of("FEED", "ARTICLE", "NONE");
+
     void finishRun(long id, String key, Instant checkedAt, boolean success, String error, int found, int created) {
-        String status = error == null ? "OK" : "FAILED";
+        String safeError = clip(error, MAX_ERROR_LEN);
+        String status = safeError == null ? "OK" : "FAILED";
         OffsetDateTime finishedAt = offset(checkedAt);
         jdbc.update("""
                 UPDATE news_sync_runs SET finished_at = ?, status = ?, items_found = ?, items_new = ?, error = ?
                 WHERE id = ?
-                """, finishedAt, status, found, created, error, id);
+                """, finishedAt, status, found, created, safeError, id);
         jdbc.update("""
                 UPDATE news_sources SET last_checked_at = ?,
                     last_success_at = CASE WHEN ? THEN ? ELSE last_success_at END,
                     last_status = ?, last_error = ?, failure_count = CASE WHEN ? THEN 0 ELSE failure_count + 1 END,
                     updated_at = ?, version = version + 1
                 WHERE key = ?
-                """, finishedAt, success, finishedAt, status, error, error == null, finishedAt, key);
+                """, finishedAt, success, finishedAt, status, safeError, safeError == null, finishedAt, key);
     }
 
     int replaceFeeds(String key, Map<String, List<StoredItem>> feeds, Instant syncedAt) {
         Map<String, StoredItem> byUrl = new LinkedHashMap<>();
-        feeds.values().forEach(items -> items.forEach(item -> byUrl.put(item.url(), item)));
+        feeds.values().forEach(items -> items.forEach(item -> {
+            if (isValidUrl(item.url())) {
+                byUrl.put(item.url(), item);
+            }
+        }));
         int created = byUrl.values().stream().sorted(Comparator.comparing(StoredItem::url))
                 .mapToInt(item -> upsert(key, item, syncedAt)).sum();
 
         feeds.forEach((mode, items) -> {
             jdbc.update("DELETE FROM news_source_feed_items WHERE source_key = ? AND mode = ?", key, mode);
             Map<String, StoredItem> distinct = new LinkedHashMap<>();
-            items.forEach(item -> distinct.put(item.url(), item));
+            items.forEach(item -> {
+                if (isValidUrl(item.url())) {
+                    distinct.put(item.url(), item);
+                }
+            });
             int ordinal = 0;
             for (StoredItem item : distinct.values()) {
                 jdbc.update("""
@@ -107,13 +138,26 @@ public class PortalNewsStore {
     }
 
     private int upsert(String key, StoredItem item, Instant syncedAt) {
+        String title = clip(item.title(), MAX_TITLE_LEN);
+        if (title == null || title.isBlank()) {
+            title = "(Không tiêu đề)";
+        }
+        String summary = clip(item.summary(), MAX_SUMMARY_LEN);
+        String listedDate = clip(item.listedDate(), MAX_DATE_LEN);
+        String cover = item.cover() != null && item.cover().length() <= MAX_URL_LEN ? item.cover() : null;
+        String coverSource = cover == null ? "NONE"
+                : (item.coverSource() != null && VALID_COVER_SOURCES.contains(item.coverSource()) ? item.coverSource() : "NONE");
+        String docType = clip(item.documentType(), MAX_META_LEN);
+        String docNumber = clip(item.documentNumber(), MAX_META_LEN);
+        String topic = clip(item.topic(), MAX_META_LEN);
+
         int inserted = jdbc.update("""
                 INSERT INTO external_news_items(source_key, external_url, title, summary, published_at,
                     listed_date_text, cover_url, cover_source, document_type, document_number, topic, first_seen_at, last_seen_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT (external_url) DO NOTHING
-                """, key, item.url(), item.title(), item.summary(), offset(item.publishedAt()), item.listedDate(),
-                item.cover(), item.coverSource(), item.documentType(), item.documentNumber(), item.topic(),
+                """, key, item.url(), title, summary, offset(item.publishedAt()), listedDate,
+                cover, coverSource, docType, docNumber, topic,
                 offset(syncedAt), offset(syncedAt));
         if (inserted == 0) {
             jdbc.update("""
@@ -127,11 +171,23 @@ public class PortalNewsStore {
                         topic = COALESCE(NULLIF(?, ''), topic), last_seen_at = GREATEST(last_seen_at, ?),
                         version = version + 1
                     WHERE external_url = ?
-                    """, item.title(), item.summary(), offset(item.publishedAt()), item.listedDate(),
-                    item.cover(), item.cover(), item.coverSource(), item.documentType(), item.documentNumber(), item.topic(),
+                    """, title, summary, offset(item.publishedAt()), listedDate,
+                    cover, cover, coverSource, docType, docNumber, topic,
                     offset(syncedAt), item.url());
         }
         return inserted;
+    }
+
+    private static boolean isValidUrl(String url) {
+        return url != null && !url.isBlank() && url.length() <= MAX_URL_LEN;
+    }
+
+    private static String clip(String value, int maxLen) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.length() <= maxLen ? trimmed : trimmed.substring(0, maxLen);
     }
 
     FeedState feed(String key, String mode) {

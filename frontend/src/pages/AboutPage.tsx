@@ -26,7 +26,6 @@ export const AboutPage: React.FC = () => {
         <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#173B5B', marginBottom: 16 }}>
           Giới thiệu Trường THPT Phan Văn Hớn
         </h1>
-        <p style={{ color:'#64748B',fontSize:13 }}>Nội dung giới thiệu minh họa của bản DEMO; số liệu và cơ cấu tổ chức cần nhà trường xác nhận trước khi công bố chính thức.</p>
 
         <div style={{ fontSize: '15px', lineHeight: 1.8, color: '#334155' }}>
           <p>

@@ -138,7 +138,7 @@ export const AdmissionManagementPage: React.FC = () => {
     form.setFieldsValue({
       intakeYear: 2027,
       academicYearId: null,
-      demo: true,
+      demo: false,
       quota: 180,
       plannedClasses: 4,
       enrollmentDeadline: '2027-07-15',

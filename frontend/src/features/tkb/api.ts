@@ -8,6 +8,8 @@ import type {
   MyTimetableData,
   MyTimetableParams,
   TeacherUnavailabilitySlot,
+  TimetableClassItem,
+  TimetableClassSession,
   TimetableConfig,
   TimetableConstraintItem,
   TimetableDataResult,
@@ -98,6 +100,18 @@ export const timetableApi = {
       payload
     );
     return { data: Array.isArray(data) ? data : [], fromFixture: false };
+  },
+
+  async updateClassSession(
+    classId: number,
+    session: TimetableClassSession,
+    _viewer?: Principal | null
+  ): Promise<TimetableDataResult<TimetableClassItem>> {
+    const data = await apiClient.put<TimetableClassItem, { session: TimetableClassSession }>(
+      `/timetable/classes/${classId}/session`,
+      { session }
+    );
+    return { data, fromFixture: false };
   },
 
   async listVersions(
@@ -198,6 +212,14 @@ export const timetableApi = {
       TimetableWorkflowPayload
     >(`/timetable/versions/${versionId}/publish`, { version });
     return { data: normalizeVersionSummaryResponse(raw), fromFixture: false };
+  },
+
+  async deleteVersion(
+    versionId: number,
+    _viewer?: Principal | null
+  ): Promise<TimetableDataResult<{ deletedId: number }>> {
+    const data = await apiClient.delete<{ deletedId: number }>(`/timetable/versions/${versionId}`);
+    return { data: data ?? { deletedId: versionId }, fromFixture: false };
   },
 
   async getMyTimetable(

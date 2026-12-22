@@ -227,7 +227,7 @@ public class SchoolKnowledgeSearchService {
                 FROM users u
                 LEFT JOIN user_role_scopes g ON g.user_id = u.id
                 WHERE u.status = 'ACTIVE'
-                ORDER BY (u.username = 'demo_school_staff_0043') DESC,
+                ORDER BY (u.username IN ('cb0043', 'demo_school_staff_0043')) DESC,
                          (g.role_id IN ('hieu_truong', 'principal', 'giao_vu')) DESC,
                          u.id ASC
                 LIMIT 1

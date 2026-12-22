@@ -1,6 +1,7 @@
 package vn.edu.thptphanvanhon.backend.modules.portal;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -10,10 +11,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,6 +36,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Staff moderation endpoints for public contact Q&A (HDA: public_questions)
@@ -50,6 +59,8 @@ public class PortalModerationController {
     private final JdbcTemplate jdbc;
     private final AcademicAccess access;
     private final AuditService audit;
+    private final PortalNewsStore newsStore;
+    private final PortalNewsSync newsSync;
 
     public record PublicQuestionDto(
             Long id,
@@ -99,6 +110,48 @@ public class PortalModerationController {
             @Size(max = 500) String reason
     ) {}
 
+    public record NewsSourceDto(
+            String key,
+            String name,
+            String url,
+            String kind,
+            String consumer,
+            boolean enabled,
+            int refreshSeconds,
+            OffsetDateTime lastCheckedAt,
+            OffsetDateTime lastSuccessAt,
+            String lastStatus,
+            String lastError,
+            int failureCount,
+            long itemCount,
+            long version
+    ) {}
+
+    public record NewsSourceUpdateInput(
+            @NotNull @Min(0) Long version,
+            @NotNull Boolean enabled,
+            @Min(60) @Max(86400) Integer refreshSeconds
+    ) {}
+
+    public record SourceSyncResultDto(
+            String sourceKey,
+            String status,
+            int itemsFound,
+            int itemsNew,
+            String error,
+            boolean skipped
+    ) {}
+
+    public record BatchSyncResultDto(
+            int totalSources,
+            int okCount,
+            int failedCount,
+            int skippedCount,
+            int totalItemsFound,
+            int totalItemsNew,
+            List<SourceSyncResultDto> results
+    ) {}
+
     private static final RowMapper<PublicQuestionDto> QUESTION_MAPPER = (rs, i) -> new PublicQuestionDto(
             rs.getLong("id"),
             rs.getObject("created_at", OffsetDateTime.class),
@@ -129,6 +182,23 @@ public class PortalModerationController {
             rs.getBoolean("hidden"),
             rs.getObject("hidden_by", Long.class),
             rs.getString("hidden_reason"),
+            rs.getLong("version")
+    );
+
+    private static final RowMapper<NewsSourceDto> SOURCE_MAPPER = (rs, i) -> new NewsSourceDto(
+            rs.getString("key"),
+            rs.getString("name"),
+            rs.getString("url"),
+            rs.getString("kind"),
+            rs.getString("consumer"),
+            rs.getBoolean("enabled"),
+            rs.getInt("refresh_seconds"),
+            rs.getObject("last_checked_at", OffsetDateTime.class),
+            rs.getObject("last_success_at", OffsetDateTime.class),
+            rs.getString("last_status"),
+            rs.getString("last_error"),
+            rs.getInt("failure_count"),
+            rs.getLong("item_count"),
             rs.getLong("version")
     );
 
@@ -358,6 +428,141 @@ public class PortalModerationController {
                 Map.of("hidden", existing.hidden(), "version", existing.version()),
                 Map.of("hidden", after.hidden(), "reason", after.hiddenReason() == null ? "" : after.hiddenReason(), "version", after.version()));
         return ApiResponse.ok(after);
+    }
+
+    @GetMapping("/external-news/sources")
+    public ApiResponse<List<NewsSourceDto>> listNewsSources(Authentication auth) {
+        requireModerator(auth);
+        List<NewsSourceDto> rows = jdbc.query("""
+                SELECT src.key, src.name, src.url, src.kind, src.consumer, src.enabled, src.refresh_seconds,
+                       src.last_checked_at, src.last_success_at, src.last_status, src.last_error,
+                       src.failure_count, src.version,
+                       (SELECT COUNT(*) FROM external_news_items item WHERE item.source_key = src.key) AS item_count
+                FROM news_sources src
+                ORDER BY CASE WHEN src.consumer = 'PORTAL' THEN 0 ELSE 1 END, src.key
+                """, SOURCE_MAPPER);
+        return ApiResponse.ok(rows);
+    }
+
+    @PutMapping("/external-news/sources/{key}")
+    @Transactional
+    public ApiResponse<NewsSourceDto> updateNewsSource(
+            @PathVariable String key,
+            @Valid @RequestBody NewsSourceUpdateInput input,
+            Authentication auth) {
+        UserPrincipal p = requireModerator(auth);
+        NewsSourceDto existing = loadNewsSource(key);
+        int nextRefresh = input.refreshSeconds() != null ? input.refreshSeconds() : existing.refreshSeconds();
+        int updated = jdbc.update("""
+                UPDATE news_sources
+                SET enabled = ?,
+                    refresh_seconds = ?,
+                    updated_at = clock_timestamp(),
+                    version = version + 1
+                WHERE key = ? AND version = ?
+                """, input.enabled(), nextRefresh, key, input.version());
+        if (updated == 0) {
+            throw new AppException(HttpStatus.CONFLICT, "STALE_VERSION",
+                    "Cấu hình nguồn tin đã được cập nhật bởi phiên khác. Vui lòng tải lại.");
+        }
+        NewsSourceDto after = loadNewsSource(key);
+        audit.recordChange(p.getId().toString(), "VAN_PHONG",
+                "EXTERNAL_NEWS_SOURCE_UPDATED", "NEWS_SOURCE", key,
+                Map.of("enabled", existing.enabled(), "refreshSeconds", existing.refreshSeconds(), "version", existing.version()),
+                Map.of("enabled", after.enabled(), "refreshSeconds", after.refreshSeconds(), "version", after.version()));
+        return ApiResponse.ok(after);
+    }
+
+    @PostMapping("/external-news/sources/{key}/sync")
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public ApiResponse<SourceSyncResultDto> syncNewsSource(
+            @PathVariable String key,
+            Authentication auth) {
+        UserPrincipal p = requireModerator(auth);
+        if (!newsStore.existsSource(key)) {
+            throw new AppException(HttpStatus.NOT_FOUND, "NEWS_SOURCE_NOT_FOUND", "Không tìm thấy nguồn tin: " + key);
+        }
+        PortalNewsSync.SyncResult outcome = newsSync.refreshNow(key);
+        audit.record(p.getId().toString(), "VAN_PHONG", "EXTERNAL_NEWS_SOURCE_SYNCED", "NEWS_SOURCE",
+                key, null, null, null, outcome.status());
+        return ApiResponse.ok(toSyncDto(outcome));
+    }
+
+    @PostMapping("/external-news/sync")
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public ApiResponse<BatchSyncResultDto> syncAllEnabledSources(Authentication auth) {
+        UserPrincipal p = requireModerator(auth);
+        List<String> keys = newsStore.enabledKeys();
+        if (keys.isEmpty()) {
+            return ApiResponse.ok(new BatchSyncResultDto(0, 0, 0, 0, 0, 0, List.of()));
+        }
+        List<SourceSyncResultDto> results = new ArrayList<>();
+        ExecutorService pool = Executors.newFixedThreadPool(Math.min(4, keys.size()));
+        try {
+            List<Callable<PortalNewsSync.SyncResult>> tasks = keys.stream()
+                    .<Callable<PortalNewsSync.SyncResult>>map(key -> () -> newsSync.refreshNow(key))
+                    .toList();
+            List<Future<PortalNewsSync.SyncResult>> futures = pool.invokeAll(tasks, 30, TimeUnit.SECONDS);
+            for (int i = 0; i < futures.size(); i++) {
+                String sourceKey = keys.get(i);
+                Future<PortalNewsSync.SyncResult> f = futures.get(i);
+                if (f.isCancelled()) {
+                    results.add(new SourceSyncResultDto(sourceKey, "FAILED", 0, 0, "Quá thời gian chờ phản hồi", false));
+                    continue;
+                }
+                try {
+                    results.add(toSyncDto(f.get()));
+                } catch (ExecutionException e) {
+                    Throwable cause = e.getCause() != null ? e.getCause() : e;
+                    results.add(new SourceSyncResultDto(sourceKey, "FAILED", 0, 0, NewsSyncFailure.label(cause), false));
+                }
+            }
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new AppException(HttpStatus.SERVICE_UNAVAILABLE, "SYNC_INTERRUPTED", "Tiến trình đồng bộ tin bị gián đoạn.");
+        } finally {
+            pool.shutdownNow();
+        }
+        int ok = 0;
+        int failed = 0;
+        int skipped = 0;
+        int found = 0;
+        int created = 0;
+        for (SourceSyncResultDto r : results) {
+            if (r.skipped()) {
+                skipped++;
+            } else if ("OK".equals(r.status())) {
+                ok++;
+            } else {
+                failed++;
+            }
+            found += r.itemsFound();
+            created += r.itemsNew();
+        }
+        audit.record(p.getId().toString(), "VAN_PHONG", "EXTERNAL_NEWS_BATCH_SYNCED", "NEWS_SOURCE",
+                "ALL", null, null, null, failed == 0 ? "SUCCESS" : "PARTIAL");
+        return ApiResponse.ok(new BatchSyncResultDto(keys.size(), ok, failed, skipped, found, created, results));
+    }
+
+    private static SourceSyncResultDto toSyncDto(PortalNewsSync.SyncResult outcome) {
+        return new SourceSyncResultDto(
+                outcome.sourceKey(), outcome.status(), outcome.itemsFound(),
+                outcome.itemsNew(), outcome.error(), outcome.skipped());
+    }
+
+    private NewsSourceDto loadNewsSource(String key) {
+        List<NewsSourceDto> rows = jdbc.query("""
+                SELECT src.key, src.name, src.url, src.kind, src.consumer, src.enabled, src.refresh_seconds,
+                       src.last_checked_at, src.last_success_at, src.last_status, src.last_error,
+                       src.failure_count, src.version,
+                       (SELECT COUNT(*) FROM external_news_items item WHERE item.source_key = src.key) AS item_count
+                FROM news_sources src
+                WHERE src.key = ?
+                """, SOURCE_MAPPER, key);
+        if (rows.isEmpty()) {
+            throw new AppException(HttpStatus.NOT_FOUND, "NEWS_SOURCE_NOT_FOUND", "Không tìm thấy nguồn tin: " + key);
+        }
+        return rows.getFirst();
     }
 
     private PublicQuestionDto loadQuestion(Long id) {

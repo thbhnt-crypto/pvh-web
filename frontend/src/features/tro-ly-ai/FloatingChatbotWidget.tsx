@@ -7,13 +7,16 @@ import {
   Check,
   Copy,
   ExternalLink,
+  ImagePlus,
   Maximize2,
   ThumbsDown,
   ThumbsUp,
   Trash2,
+  X,
 } from 'lucide-react';
 import { academicApi } from '@/api/academic';
 import { useAuth } from '@/context/useAuth';
+import { AiContentDraftCard } from './AiContentDraftCard';
 import { SafeAiMarkdown } from './SafeAiMarkdown';
 import { StructuredAnswerBlock } from './StructuredAnswerBlock';
 import {
@@ -21,10 +24,18 @@ import {
   AI_PRIVACY_DISCLAIMER,
   formatFriendlyAiError,
   formatTurnBadgeLabel,
+  hasCmsAutoPostPermission,
   normalizeCitationHref,
   schoolAiApi,
 } from './api';
-import type { AiChatTurn } from './types';
+import type {
+  AiAttachmentRole,
+  AiChatTurn,
+  AiContentDraftDto,
+  AiDraftActionRequest,
+  AiPendingAttachment,
+  AiSuggestionsResponse,
+} from './types';
 import './FloatingChatbotWidget.css';
 
 const BLUE = '#1668FF';
@@ -173,6 +184,10 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
   const [clearedHistory, setClearedHistory] = useState(false);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [draftActionBusy, setDraftActionBusy] = useState(false);
+  const [pendingAttachments, setPendingAttachments] = useState<AiPendingAttachment[]>([]);
+  const [unhydratedDraft, setUnhydratedDraft] = useState<AiContentDraftDto | null | undefined>(undefined);
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -191,14 +206,47 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
   const turnSeqRef = useRef(1);
   const bodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const suggestionsKey = useMemo(
+    () => ['school-ai', 'suggestions', publicView ? 'public' : (user?.id ?? 'guest')] as const,
+    [publicView, user?.id]
+  );
 
   const suggestionsQuery = useQuery({
-    queryKey: ['school-ai', 'suggestions', publicView ? 'public' : (user?.id ?? 'guest')],
+    queryKey: suggestionsKey,
     queryFn: () => schoolAiApi.getSuggestions(user, publicView),
     enabled: hasOpened,
     staleTime: 30000,
     retry: false,
   });
+
+  const canAutoPostContent =
+    !publicView &&
+    isAuthenticated &&
+    (suggestionsQuery.data?.capabilities?.canAutoPostContent ?? hasCmsAutoPostPermission(user, publicView));
+
+  const syncActiveDraft = (nextDraft: AiContentDraftDto | null) => {
+    setUnhydratedDraft(nextDraft);
+    queryClient.setQueryData<AiSuggestionsResponse>(suggestionsKey, (prev) =>
+      prev ? { ...prev, contentDraft: nextDraft } : prev
+    );
+  };
+
+  const activeDraft: AiContentDraftDto | null =
+    suggestionsQuery.data !== undefined
+      ? clearedHistory && unhydratedDraft === null
+        ? null
+        : (suggestionsQuery.data.contentDraft ?? null)
+      : (unhydratedDraft ?? null);
+
+  const invalidatePortalContentCaches = () => {
+    void Promise.all(
+      ['cms', 'public-articles', 'public-announcements', 'principal-summary'].map((key) =>
+        queryClient.invalidateQueries({ queryKey: [key] })
+      )
+    );
+  };
 
   const guardianLinksQuery = useQuery({
     queryKey: ['school-ai', 'guardian-links', user?.id],
@@ -268,7 +316,7 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
     if (el && typeof el.scrollTo === 'function') {
       el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     }
-  }, [turns.length, busy, open, errorMsg]);
+  }, [turns.length, busy, open, errorMsg, activeDraft?.updatedAt]);
 
   useEffect(() => {
     if (!open) return;
@@ -348,9 +396,127 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
     toggleOpen();
   };
 
+  const handleUploadFiles = async (files: FileList | File[]) => {
+    if (!canAutoPostContent || uploadingImage || busy) return;
+    const list = Array.from(files);
+    if (list.length === 0) return;
+    const remaining = Math.max(0, 10 - pendingAttachments.length);
+    if (remaining === 0) {
+      void message.warning('Mỗi lượt chat chỉ đính kèm tối đa 10 ảnh.');
+      return;
+    }
+    setUploadingImage(true);
+    setErrorMsg(null);
+    try {
+      const added: AiPendingAttachment[] = [];
+      for (const file of list.slice(0, remaining)) {
+        const uploaded = await schoolAiApi.uploadChatImage(file);
+        added.push({
+          fileId: uploaded.id,
+          fileName: uploaded.originalName,
+          previewUrl: `/api/v1/files/${uploaded.id}`,
+          role: 'AUTO',
+        });
+      }
+      if (added.length > 0) {
+        setPendingAttachments((prev) => [...prev, ...added]);
+        void message.success(`Đã tải lên ${added.length} ảnh.`);
+      }
+    } catch (err) {
+      void message.error(formatFriendlyAiError(err));
+    } finally {
+      setUploadingImage(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    if (!canAutoPostContent) return;
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    const files: File[] = [];
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
+      if (item.kind === 'file' && (item.type === 'image/png' || item.type === 'image/jpeg')) {
+        const f = item.getAsFile();
+        if (f) files.push(f);
+      }
+    }
+    if (files.length > 0) {
+      e.preventDefault();
+      void handleUploadFiles(files);
+    }
+  };
+
+  const handleDraftAction = async (req: AiDraftActionRequest) => {
+    if (draftActionBusy || busy) return;
+    const closingFinalizedCard =
+      req.action === 'DISCARD' &&
+      Boolean(
+        activeDraft &&
+          ['PUBLISHED', 'SCHEDULED', 'SUBMITTED'].includes(activeDraft.draftState)
+      );
+    setDraftActionBusy(true);
+    setErrorMsg(null);
+    try {
+      const res = await schoolAiApi.runContentDraftAction(req);
+      syncActiveDraft(res.draft ?? null);
+      if (closingFinalizedCard) {
+        void message.info(res.message.replace(/\*\*/g, ''));
+      } else {
+        void message.success(res.message.replace(/\*\*/g, ''));
+      }
+      if (
+        !closingFinalizedCard &&
+        ['SAVE_DRAFT', 'SUBMIT_REVIEW', 'PUBLISH_NOW', 'SCHEDULE_PUBLISH', 'DISCARD'].includes(req.action)
+      ) {
+        invalidatePortalContentCaches();
+        const seq = turnSeqRef.current++;
+        setLiveTurns((prev) => [
+          ...prev.slice(-9),
+          {
+            id: `turn-${seq}`,
+            question:
+              req.action === 'PUBLISH_NOW'
+                ? 'Đăng ngay bài viết'
+                : req.action === 'SCHEDULE_PUBLISH'
+                  ? 'Hẹn giờ đăng bài viết'
+                  : req.action === 'SUBMIT_REVIEW'
+                    ? 'Gửi Ban Giám hiệu duyệt'
+                    : req.action === 'SAVE_DRAFT'
+                      ? 'Lưu bản nháp'
+                      : 'Hủy bản nháp',
+            response: {
+              receiptId: null,
+              answer: res.message,
+              citations: [],
+              refused: false,
+              draft: res.draft != null && res.draft.draftState !== 'PUBLISHED',
+              status: 'ANSWERED',
+              answerMode: 'CONTENT_ASSISTANT',
+              tier: 2,
+              disclaimer: AI_PRIVACY_DISCLAIMER,
+              contentDraft: res.draft,
+            },
+          },
+        ]);
+      }
+    } catch (err) {
+      const friendly = formatFriendlyAiError(err);
+      setErrorMsg(friendly);
+      void message.error(friendly);
+    } finally {
+      setDraftActionBusy(false);
+    }
+  };
+
   const sendQuestion = async (rawText?: string) => {
-    const q = (rawText ?? draft).trim();
-    if (!q || submitLockRef.current || busy) return;
+    const attached = rawText === undefined && canAutoPostContent ? pendingAttachments : [];
+    const typed = (rawText ?? draft).trim();
+    const q = typed || (attached.length > 0 ? 'Đính kèm hình ảnh cho bài viết' : '');
+    if (!q || submitLockRef.current || busy || uploadingImage) return;
 
     submitLockRef.current = true;
     setBusy(true);
@@ -358,6 +524,9 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
     setErrorMsg(null);
     if (rawText === undefined) {
       setDraft('');
+      if (attached.length > 0) {
+        setPendingAttachments([]);
+      }
     }
 
     try {
@@ -366,6 +535,15 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
           question: q,
           studentId: isGuardian ? effectiveStudentId : undefined,
           mode: 'ask',
+          attachments:
+            attached.length > 0
+              ? attached.map((a) => ({
+                  fileId: a.fileId,
+                  fileName: a.fileName,
+                  role: a.role,
+                  caption: a.caption,
+                }))
+              : undefined,
         },
         {
           publicView,
@@ -379,15 +557,36 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
           id: `turn-${seq}`,
           question: q,
           response: res,
+          attachments:
+            attached.length > 0
+              ? attached.map((a) => ({
+                  fileId: a.fileId,
+                  fileName: a.fileName,
+                  previewUrl: a.previewUrl,
+                  role: a.role,
+                }))
+              : undefined,
         },
       ]);
+      if (res.answerMode === 'CONTENT_ASSISTANT') {
+        syncActiveDraft(res.contentDraft ?? null);
+        if (
+          res.contentDraft &&
+          ['SAVED_DRAFT', 'SUBMITTED', 'SCHEDULED', 'PUBLISHED'].includes(res.contentDraft.draftState)
+        ) {
+          invalidatePortalContentCaches();
+        }
+      }
       if (rawText !== undefined) {
         setDraft('');
       }
     } catch (err) {
       setErrorMsg(formatFriendlyAiError(err));
       if (rawText === undefined) {
-        setDraft(q);
+        setDraft(typed);
+        if (attached.length > 0) {
+          setPendingAttachments(attached);
+        }
       }
     } finally {
       submitLockRef.current = false;
@@ -433,12 +632,16 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
   };
 
   const handleClearSession = async () => {
-    if (busy) return;
+    if (busy || draftActionBusy) return;
     await schoolAiApi.clearConversation(isAuthenticated);
     setClearedHistory(true);
     setLiveTurns([]);
+    syncActiveDraft(null);
+    queryClient.setQueryData<AiSuggestionsResponse>(suggestionsKey, (prev) =>
+      prev ? { ...prev, sessionTurns: [], contentDraft: null } : prev
+    );
+    setPendingAttachments([]);
     setErrorMsg(null);
-    void queryClient.invalidateQueries({ queryKey: ['school-ai', 'suggestions'] });
     void message.success('Đã xóa lịch sử hội thoại trong phiên hiện tại.');
   };
 
@@ -612,7 +815,18 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
                 <div key={turn.id} className="pvh-chat-turn" data-testid="ai-chat-turn">
                   {/* Tin nhắn người dùng */}
                   <div className="pvh-chat-row-user">
-                    <div className="pvh-chat-bubble-user">{turn.question}</div>
+                    <div className="pvh-chat-bubble-user">
+                      {turn.question}
+                      {turn.attachments && turn.attachments.length > 0 && (
+                        <div className="pvh-chat-sent-attachments">
+                          {turn.attachments.map((att) => (
+                            <span key={att.fileId} className="pvh-chat-sent-chip">
+                              {att.fileName}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   {/* Phản hồi của bot */}
@@ -730,6 +944,19 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
               );
             })}
 
+            {/* Thẻ xem trước bài viết đang soạn / vừa đăng */}
+            {canAutoPostContent && activeDraft && (
+              <div className="pvh-chat-draft-wrap">
+                <AiContentDraftCard
+                  key={`draft-${activeDraft.id ?? 'active'}`}
+                  draft={activeDraft}
+                  compact
+                  busy={busy || draftActionBusy}
+                  onAction={handleDraftAction}
+                />
+              </div>
+            )}
+
             {/* Đang gõ / đang tra cứu */}
             {busy && (
               <div className="pvh-chat-turn" role="status" data-testid="ai-loading-indicator">
@@ -805,6 +1032,41 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
 
         {/* Footer nhập tin nhắn */}
         <footer className="pvh-chat-footer">
+          {canAutoPostContent && pendingAttachments.length > 0 && (
+            <div className="pvh-chat-pending-files" data-testid="ai-pending-attachments">
+              {pendingAttachments.map((att) => (
+                <div key={att.fileId} className="pvh-chat-pending-chip">
+                  <img src={att.previewUrl} alt={att.fileName} className="pvh-chat-pending-thumb" />
+                  <select
+                    aria-label={`Vai trò ảnh ${att.fileName}`}
+                    className="pvh-chat-pending-role"
+                    value={att.role}
+                    onChange={(e) => {
+                      const role = e.target.value as AiAttachmentRole;
+                      setPendingAttachments((prev) =>
+                        prev.map((item) => (item.fileId === att.fileId ? { ...item, role } : item))
+                      );
+                    }}
+                  >
+                    <option value="AUTO">Tự động</option>
+                    <option value="COVER">Ảnh bìa</option>
+                    <option value="GALLERY">Minh họa</option>
+                  </select>
+                  <button
+                    type="button"
+                    className="pvh-chat-pending-remove"
+                    aria-label={`Gỡ ảnh ${att.fileName}`}
+                    onClick={() =>
+                      setPendingAttachments((prev) => prev.filter((item) => item.fileId !== att.fileId))
+                    }
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
           <form
             className="pvh-chat-form"
             onSubmit={(e) => {
@@ -812,21 +1074,53 @@ const FloatingChatbotWidgetInner: React.FC<FloatingChatbotWidgetProps> = ({
               void sendQuestion();
             }}
           >
+            {canAutoPostContent && (
+              <>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  multiple
+                  aria-label="Chọn ảnh đính kèm bài viết"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    if (e.target.files) {
+                      void handleUploadFiles(e.target.files);
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className="pvh-chat-attach-btn"
+                  disabled={busy || uploadingImage || draftActionBusy}
+                  aria-label="Đính kèm ảnh (PNG/JPG)"
+                  title="Đính kèm ảnh (PNG/JPG)"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <ImagePlus size={17} />
+                </button>
+              </>
+            )}
             <input
               ref={inputRef}
               type="text"
               value={draft}
               disabled={busy}
-              maxLength={1000}
+              maxLength={4000}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Nhập câu hỏi của bạn..."
+              onPaste={handlePaste}
+              placeholder={
+                canAutoPostContent
+                  ? 'Hỏi trợ lý hoặc soạn/đăng bài (dán ảnh Ctrl+V)...'
+                  : 'Nhập câu hỏi của bạn...'
+              }
               aria-label="Câu hỏi cho trợ lý"
               className="pvh-chat-input"
             />
             <button
               type="submit"
               aria-label="Gửi câu hỏi"
-              disabled={busy || !draft.trim()}
+              disabled={busy || uploadingImage || (!draft.trim() && pendingAttachments.length === 0)}
               className="pvh-chat-send-btn"
             >
               <SendIcon />

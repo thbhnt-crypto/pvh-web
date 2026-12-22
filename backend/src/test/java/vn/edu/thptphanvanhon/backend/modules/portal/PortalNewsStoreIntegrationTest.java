@@ -108,6 +108,70 @@ class PortalNewsStoreIntegrationTest extends AbstractIntegrationTest {
         }
     }
 
+    @Test
+    void clipsOversizedCityFieldsWithoutDataIntegrityViolationAndRecordsRuntimeFailure() throws Exception {
+        String city = "city";
+        var loader = mock(PortalSourceLoader.class);
+        var sync = new PortalNewsSync(store, loader, transactions);
+        String longTitle = "Tiêu đề rất dài từ nguồn Sở ".repeat(30); // > 500 chars
+        String longDate = "Thứ Hai, ngày 15 tháng 12 năm 2026 08:30:00 GMT+0700"; // > 40 chars
+        String longSummary = "Tóm tắt rất dài ".repeat(200); // > 2000 chars
+        String longTopic = "Chủ đề dài ".repeat(15); // > 80 chars
+        var row = new PortalNewsArticle("9000099", "99750", longTitle, LINK, null, longDate, longSummary,
+                NewsSourceRegistry.SCHOOL_NAME, null, null, null, null, null, null);
+        when(loader.load(city)).thenReturn(new LoadedFeeds(Map.of("news", List.of(new StoredItem(
+                LINK, longTitle, longSummary, null, longDate, "https://example.com/" + "a".repeat(1100),
+                "FEED", longTopic, longTopic, longTopic, row))), null));
+
+        resetSource(city);
+        sync.refreshIfDue(city);
+
+        assertThat(store.sourceStates().get(city).status()).isEqualTo("OK");
+        String storedTitle = jdbc.queryForObject("SELECT title FROM external_news_items WHERE external_url = ?", String.class, LINK);
+        String storedDate = jdbc.queryForObject("SELECT listed_date_text FROM external_news_items WHERE external_url = ?", String.class, LINK);
+        assertThat(storedTitle).hasSizeLessThanOrEqualTo(500);
+        assertThat(storedDate).hasSizeLessThanOrEqualTo(40);
+
+        // Nếu parser gặp lỗi RuntimeException ngoài dự kiến -> vẫn ghi nhận FAILED và last_checked_at, không lặp vô hạn
+        makeDue(city);
+        when(loader.load(city)).thenThrow(new IllegalStateException("Parser crashed on unexpected HTML"));
+        sync.refreshIfDue(city);
+        assertThat(store.sourceStates().get(city).status()).isEqualTo("FAILED");
+        assertThat(store.sourceStates().get(city).lastCheckedAt()).isNotNull();
+    }
+
+    @Test
+    void refreshNowRunsImmediatelyEvenWhenNotDueAndSkipsWhenLocked() throws Exception {
+        String school = "schoolNews";
+        var loader = mock(PortalSourceLoader.class);
+        var sync = new PortalNewsSync(store, loader, transactions);
+        when(loader.load(school))
+                .thenReturn(loaded("Tin lượt 1"))
+                .thenReturn(loaded("Tin quét thủ công ngay"));
+
+        resetSource(school);
+        sync.refreshIfDue(school);
+        // Nguồn vừa quét xong (chưa tới hạn 180s), refreshIfDue sẽ bỏ qua nhưng refreshNow phải chạy ngay
+        sync.refreshIfDue(school);
+        verify(loader, times(1)).load(school);
+
+        PortalNewsSync.SyncResult manual = sync.refreshNow(school);
+        assertThat(manual.status()).isEqualTo("OK");
+        assertThat(manual.skipped()).isFalse();
+        assertThat(manual.itemsFound()).isEqualTo(1);
+        verify(loader, times(2)).load(school);
+        assertThat(jdbc.queryForObject("SELECT title FROM external_news_items WHERE external_url = ?", String.class, LINK))
+                .isEqualTo("Tin quét thủ công ngay");
+
+        // Khi worker khác đang giữ khóa hàng nguồn tin -> lockForManualSync trả false (SKIPPED an toàn)
+        assertThat(store.lockForManualSync(school)).isTrue();
+        try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            var competing = pool.submit(() -> new TransactionTemplate(transactions)
+                    .execute(status -> store.lockForManualSync(school)));
+            assertThat(competing.get(5, TimeUnit.SECONDS)).isFalse();
+        }
+    }
+
     private void resetSource(String key) {
         jdbc.update("DELETE FROM news_source_feed_items WHERE source_key = ?", key);
         jdbc.update("DELETE FROM news_sync_runs WHERE source_key = ?", key);

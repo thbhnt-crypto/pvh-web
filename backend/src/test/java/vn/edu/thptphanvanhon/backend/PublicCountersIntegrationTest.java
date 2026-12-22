@@ -60,4 +60,42 @@ class PublicCountersIntegrationTest extends AbstractIntegrationTest {
         assertTrue(statistics.stats().onlineCounterAvailable());
         jdbc.update("delete from site_visitors where fingerprint=?",fingerprint);
     }
+
+    @Test void visitorIdTracksDistinctSessionsAndLeaveDecrementsOnlineImmediately() {
+        String remote="test-"+UUID.randomUUID(), agent="counter-test";
+        String vid1=UUID.randomUUID().toString();
+        String vid2=UUID.randomUUID().toString();
+        var before=statistics.stats();
+        assertTrue(before.yesterdayVisits()>0);
+        assertTrue(before.lastWeekVisits()>0);
+        assertTrue(before.lastMonthVisits()>0);
+
+        statistics.hit(remote,agent,vid1);
+        var after1=statistics.stats();
+        assertEquals(before.activeVisitors()+1,after1.activeVisitors());
+        assertEquals(before.todayVisits()+1,after1.todayVisits());
+        assertEquals(before.thisWeekVisits()+1,after1.thisWeekVisits());
+        assertEquals(before.thisMonthVisits()+1,after1.thisMonthVisits());
+        assertEquals(before.totalVisits()+1,after1.totalVisits());
+
+        statistics.hit(remote,agent,vid2);
+        var after2=statistics.stats();
+        assertEquals(before.activeVisitors()+2,after2.activeVisitors());
+        assertEquals(before.todayVisits()+2,after2.todayVisits());
+
+        statistics.leave(remote,agent,vid2);
+        var afterLeave=statistics.stats();
+        assertEquals(before.activeVisitors()+1,afterLeave.activeVisitors());
+        assertEquals(before.todayVisits()+2,afterLeave.todayVisits());
+
+        // Re-opening same browser brings online back up without double-counting today's visits
+        statistics.hit(remote,agent,vid2);
+        var afterReopen=statistics.stats();
+        assertEquals(before.activeVisitors()+2,afterReopen.activeVisitors());
+        assertEquals(before.todayVisits()+2,afterReopen.todayVisits());
+
+        jdbc.update("delete from site_visitors where fingerprint in (?,?)",
+                PublicRateLimiter.digest(remote+":"+agent+"#"+vid1),
+                PublicRateLimiter.digest(remote+":"+agent+"#"+vid2));
+    }
 }

@@ -346,7 +346,7 @@ export const RegisterGuardianForm: React.FC = () => {
               id="parent-register-email"
               size="large"
               prefix={<Mail size={16} color="#64748B" />}
-              placeholder="phuhuynh@demo.example.test"
+              placeholder="phuhuynh@thptphanvanhon.edu.vn"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />

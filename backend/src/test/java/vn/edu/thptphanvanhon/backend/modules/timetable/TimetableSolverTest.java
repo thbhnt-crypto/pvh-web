@@ -55,6 +55,47 @@ class TimetableSolverTest {
                 .contains("LOCKED_TEACHER_OVERLAP_OR_BUSY", "WEEKLY_PERIODS");
     }
 
+    @Test
+    void schedulesTwelveFullDayClassesMonToThuAndFriMorningWithoutHardConflicts() {
+        var classes = new ArrayList<Classroom>();
+        var rooms = new ArrayList<Room>();
+        var requirements = new ArrayList<Requirement>();
+        String[] subjects = {"TOAN", "VAN", "ANH", "SU", "THE_DUC", "QPAN", "HDTN_HN",
+                "GD_DIA_PHUONG", "LY", "HOA", "SINH", "TIN_HOC", "CHUYEN_DE"};
+        int[] periods = {3, 3, 3, 2, 2, 1, 3, 1, 2, 2, 2, 2, 3};
+        for (int classroom = 1; classroom <= 12; classroom++) {
+            classes.add(new Classroom(classroom, ClassSession.BOTH, (long) classroom, classroom + 100L, 42));
+            rooms.add(new Room(classroom, "CLASSROOM", 45));
+            for (int subject = 0; subject < subjects.length; subject++) {
+                requirements.add(new Requirement(classroom, subjects[subject], 200 + subject * 5 + classroom % 4,
+                        periods[subject], subject < 2, null));
+            }
+        }
+        var problem = new Problem(classes, rooms, requirements, Set.of(), List.of(), Map.of());
+        Solution result = assertTimeout(Duration.ofSeconds(60), () -> solver.solve(problem, 202612));
+        assertThat(result.entries()).hasSize(12 * 29);
+        assertThat(result.violations()).noneMatch(issue -> issue.severity() == Severity.HARD);
+        // No Saturday lessons and no Friday afternoon lessons
+        assertThat(result.entries()).noneMatch(e -> e.slot().day() == 6);
+        assertThat(result.entries()).noneMatch(e -> e.slot().day() == 5 && e.slot().session() == Session.AFTERNOON);
+        assertThat(result.entries()).noneMatch(e -> e.slot().session() == Session.AFTERNOON && e.slot().period() == 5);
+        // Fixed SALUTE on Mon Morning P1 and HOMEROOM on Fri Morning P5
+        assertThat(result.entries().stream().filter(e -> e.kind() == Kind.SALUTE))
+                .hasSize(12)
+                .allMatch(e -> e.slot().equals(new Slot(1, Session.MORNING, 1)));
+        assertThat(result.entries().stream().filter(e -> e.kind() == Kind.HOMEROOM))
+                .hasSize(12)
+                .allMatch(e -> e.slot().equals(new Slot(5, Session.MORNING, 5)));
+        // Every class has both morning and afternoon lessons
+        for (long c = 1; c <= 12; c++) {
+            long cid = c;
+            assertThat(result.entries().stream().filter(e -> e.classId() == cid && e.slot().session() == Session.MORNING).count())
+                    .isGreaterThanOrEqualTo(18);
+            assertThat(result.entries().stream().filter(e -> e.classId() == cid && e.slot().session() == Session.AFTERNOON).count())
+                    .isGreaterThanOrEqualTo(4);
+        }
+    }
+
     private static Problem school(List<Entry> locks) {
         var classes = new ArrayList<Classroom>();
         var rooms = new ArrayList<Room>();

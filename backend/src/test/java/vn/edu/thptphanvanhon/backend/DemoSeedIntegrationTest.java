@@ -29,7 +29,7 @@ class DemoSeedIntegrationTest extends AbstractIntegrationTest {
  void seed() { new DemoDataSeeder(jdbc,passwords).run(null); }
  Long id(String name) { return jdbc.queryForObject("select id from users where username=?",Long.class,name); }
  UserPrincipal actor(String name) { return UserPrincipal.create(users.findByUsername(name).orElseThrow()); }
- Long year() { return jdbc.queryForObject("select id from academic_years where name='DEMO 2026–2027'",Long.class); }
+ Long year() { return jdbc.queryForObject("select id from academic_years where name='2026–2027'",Long.class); }
  Long classroom(String name) { return jdbc.queryForObject("select id from classes where academic_year_id=? and name=?",Long.class,year(),name); }
  Map<String,Long> counts() {
   Map<String,Long> result=new HashMap<>();
@@ -39,8 +39,8 @@ class DemoSeedIntegrationTest extends AbstractIntegrationTest {
 
  @Test void twoRunsPreserveFixtureIdsCountsPasswordsAndRevokedGrants() {
   seed(); var first=counts(); Long teacher=id("gv_chunhiem"); Long student=id("student");
-  assertEquals(40,jdbc.queryForObject("select count(*) from enrollments where class_id=? and status='STUDYING'",Integer.class,classroom("DEMO-12A1")));
-  assertEquals(1,jdbc.queryForObject("select count(*) from enrollments where class_id=? and status='STUDYING'",Integer.class,classroom("DEMO-12A2")));
+  assertEquals(40,jdbc.queryForObject("select count(*) from enrollments where class_id=? and status='STUDYING'",Integer.class,classroom("12A5")));
+  assertEquals(1,jdbc.queryForObject("select count(*) from enrollments where class_id=? and status='STUDYING'",Integer.class,classroom("12A6")));
   assertEquals(2,jdbc.queryForObject("select count(*) from youth_branches b join classes c on c.id=b.class_id where c.academic_year_id=?",Integer.class,year()));
   assertEquals(41,jdbc.queryForObject("select count(*) from youth_members m join youth_branches b on b.id=m.branch_id join classes c on c.id=b.class_id where c.academic_year_id=?",Integer.class,year()));
   seed(); assertEquals(first,counts()); assertEquals(teacher,id("gv_chunhiem")); assertEquals(student,id("student"));
@@ -55,7 +55,7 @@ class DemoSeedIntegrationTest extends AbstractIntegrationTest {
  }
 
  @Test void personasRespectClassSubjectGuardianAndTechnicalAdminBoundaries() {
-  seed(); Long year=year(),first=classroom("DEMO-12A1"),second=classroom("DEMO-12A2");
+  seed(); Long year=year(),first=classroom("12A5"),second=classroom("12A6");
   Long term=jdbc.queryForObject("select id from terms where academic_year_id=? and term_number=1",Long.class,year);
   access.attendanceClass(actor("gv_chunhiem"),first);
   assertThrows(AppException.class,() -> access.attendanceClass(actor("gv_chunhiem"),second));
@@ -69,8 +69,8 @@ class DemoSeedIntegrationTest extends AbstractIntegrationTest {
   for(String name:List.of("guardian_other","guardian_pending","guardian_rejected","admin")) assertThrows(AppException.class,() -> access.readStudent(actor(name),id("student"),year),name);
   access.readStudent(actor("guardian_other"),id("student_other"),year);
   for(String name:List.of("giao_vu","giam_thi","van_phong","thu_thu","doan_truong")) assertTrue(access.global(actor(name),name));
-  assertFalse(access.global(actor("demo_student_02"),"doan_truong"));
-  assertTrue(actor("demo_student_02").getGrants().stream().anyMatch(g -> g.getRoleId().equals("doan_truong")&&g.getScopeType().equals("CLASS")&&g.getScopeId().equals(first.toString())));
+  assertFalse(access.global(actor("hs26002"),"doan_truong"));
+  assertTrue(actor("hs26002").getGrants().stream().anyMatch(g -> g.getRoleId().equals("doan_truong")&&g.getScopeType().equals("CLASS")&&g.getScopeId().equals(first.toString())));
   String email=users.findByUsername("guardian").orElseThrow().getEmail();
   mail.enqueue(email,"Synthetic seed mail","Synthetic fixture only",Duration.ofMinutes(5));
   entities.flush();
@@ -86,7 +86,7 @@ class DemoSeedIntegrationTest extends AbstractIntegrationTest {
  @Test void oldSyntheticEmailCanUpgradeWithoutChangingCredentialsOrGrants() {
   jdbc.update("insert into users(username,email,password_hash,full_name,status) values ('student','student@demo.invalid','keep-hash','DEMO — student','DISABLED')");
   seed();
-  assertEquals("student@demo.example.test",jdbc.queryForObject("select email from users where username='student'",String.class));
+  assertEquals("student@thptphanvanhon.edu.vn",jdbc.queryForObject("select email from users where username='student'",String.class));
   assertEquals("keep-hash",jdbc.queryForObject("select password_hash from users where username='student'",String.class));
   assertEquals("DISABLED",jdbc.queryForObject("select status from users where username='student'",String.class));
   assertEquals(0,jdbc.queryForObject("select count(*) from user_role_scopes where user_id=?",Integer.class,id("student")));

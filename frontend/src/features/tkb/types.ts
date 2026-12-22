@@ -5,6 +5,8 @@
 
 export type TimetableSession = 'MORNING' | 'AFTERNOON';
 
+export type TimetableClassSession = 'MORNING' | 'AFTERNOON' | 'BOTH';
+
 export type RoomType = 'CLASSROOM' | 'LAB' | 'GYM' | 'LIBRARY';
 
 export type LessonKind = 'LESSON' | 'SALUTE' | 'HOMEROOM';
@@ -29,7 +31,7 @@ export interface TimetableClassItem {
   id: number;
   name: string;
   grade: number;
-  session: TimetableSession;
+  session: TimetableClassSession;
   roomId: number | null;
 }
 
@@ -86,6 +88,7 @@ export interface TimetableVersionPermissions {
   canSubmit: boolean;
   canApprove: boolean;
   canPublish: boolean;
+  canDelete?: boolean;
 }
 
 export interface TimetableVersionSummary {

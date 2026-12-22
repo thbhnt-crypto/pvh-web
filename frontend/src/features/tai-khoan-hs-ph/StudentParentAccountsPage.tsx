@@ -1230,7 +1230,7 @@ export const StudentParentAccountsPage: React.FC = () => {
               </Col>
               <Col xs={24} sm={8}>
                 <Form.Item name="fatherEmail" label="Email cha" rules={[{ type: 'email', message: 'Email không hợp lệ' }]}>
-                  <Input maxLength={120} placeholder="binh@demo.example.test" />
+                  <Input maxLength={120} placeholder="binh.ph@thptphanvanhon.edu.vn" />
                 </Form.Item>
               </Col>
             </Row>
@@ -1250,7 +1250,7 @@ export const StudentParentAccountsPage: React.FC = () => {
               </Col>
               <Col xs={24} sm={8}>
                 <Form.Item name="motherEmail" label="Email mẹ" rules={[{ type: 'email', message: 'Email không hợp lệ' }]}>
-                  <Input maxLength={120} placeholder="mai@demo.example.test" />
+                  <Input maxLength={120} placeholder="mai.ph@thptphanvanhon.edu.vn" />
                 </Form.Item>
               </Col>
             </Row>
@@ -1337,7 +1337,7 @@ export const StudentParentAccountsPage: React.FC = () => {
             label="Email (tùy chọn)"
             rules={[{ type: 'email', message: 'Địa chỉ email không hợp lệ' }]}
           >
-            <Input maxLength={120} placeholder="phuhuynh@demo.example.test" />
+            <Input maxLength={120} placeholder="phuhuynh@thptphanvanhon.edu.vn" />
           </Form.Item>
           <Form.Item name="address" label="Địa chỉ">
             <Input maxLength={255} />

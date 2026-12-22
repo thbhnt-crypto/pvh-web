@@ -1,8 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiClient } from '@/api/client';
 import { ApiError } from '@/types/api';
 import type { Principal } from '@/types/auth';
 import { timetableApi } from './api';
+import { TimetableWeeklyGrid } from './TimetableWeeklyGrid';
+import type { TimetableEntryItem } from './types';
 import {
   approveFixtureVersion,
   DEFAULT_TIMETABLE_TERM_ID,
@@ -164,5 +167,69 @@ describe('Timetable Auto-Solver, Manual Lock & Approval Workflow (AGY-M3 Part C)
       status: 0,
       message: 'Mất kết nối máy chủ',
     });
+  });
+});
+
+describe('TimetableWeeklyGrid Saturday column visibility', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  const sampleEntry = (dayOfWeek: number): TimetableEntryItem => ({
+    id: dayOfWeek,
+    classId: 1,
+    className: '10A1',
+    subjectId: 'TOAN',
+    subjectName: 'Toán',
+    teacherId: 101,
+    teacherName: 'Bùi Minh Thảo',
+    roomId: 1,
+    roomName: 'P.101',
+    dayOfWeek,
+    session: 'MORNING',
+    periodNo: 1,
+    kind: 'LESSON',
+    isLocked: false,
+  });
+
+  it('hides Saturday column when there are no Saturday lessons', () => {
+    render(
+      <TimetableWeeklyGrid
+        periods={[]}
+        entries={[sampleEntry(1), sampleEntry(5)]}
+        viewMode="CLASS"
+        classSession="BOTH"
+        editable
+      />
+    );
+
+    expect(screen.getAllByText('Thứ Hai').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Thứ Sáu').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Thứ Bảy')).toBeNull();
+  });
+
+  it('shows Saturday column when Saturday lessons exist or when editing a single-session class', () => {
+    const { rerender } = render(
+      <TimetableWeeklyGrid
+        periods={[]}
+        entries={[sampleEntry(1), sampleEntry(6)]}
+        viewMode="CLASS"
+        classSession="MORNING"
+      />
+    );
+
+    expect(screen.getAllByText('Thứ Bảy').length).toBeGreaterThan(0);
+
+    rerender(
+      <TimetableWeeklyGrid
+        periods={[]}
+        entries={[sampleEntry(1)]}
+        viewMode="CLASS"
+        classSession="MORNING"
+        editable
+      />
+    );
+
+    expect(screen.getAllByText('Thứ Bảy').length).toBeGreaterThan(0);
   });
 });
